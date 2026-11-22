@@ -3686,6 +3686,166 @@ fn murktide_funding_form_selects_public_graveyard_cards_in_both_seats() {
 }
 
 #[test]
+fn hogaak_form_combines_convoke_and_delve_without_mana_in_both_seats() {
+    use mtg_runner::session::Query;
+
+    struct PaymentState {
+        form: Form,
+        frame: Frame,
+        initial: Prompt,
+        payment: Option<(Action, ManaPaymentPrompt)>,
+        output: Option<Intent>,
+    }
+
+    let defs = mtg_cards::turn_scenario_definitions();
+    let config = serde_json::from_str(include_str!(
+        "../../../fixtures/matches/forest-creatures.json"
+    ))
+    .unwrap();
+    let session = Session::development(config, &defs, [Control::Human; 2]).unwrap();
+    let click = |h: &mut Harness<'_, PaymentState>, role: Role, label: &str| {
+        h.get_by_role_and_label(role, label).click_accesskit();
+        h.run();
+    };
+    for actor in [Player::One, Player::Two] {
+        let other = actor.opponent();
+        let setup = Setup {
+            active: actor,
+            life: [20; 2],
+            objects: [
+                ("Hogaak, Arisen Necropolis", actor, Zone::Graveyard),
+                ("Grizzly Bears", actor, Zone::Battlefield),
+                ("Stitcher's Supplier", actor, Zone::Battlefield),
+                ("Ornithopter", actor, Zone::Battlefield),
+                ("Forest", actor, Zone::Graveyard),
+                ("Swamp", actor, Zone::Graveyard),
+                ("Mountain", actor, Zone::Graveyard),
+                ("Island", actor, Zone::Graveyard),
+                ("Plains", actor, Zone::Graveyard),
+                ("Grizzly Bears", other, Zone::Battlefield),
+                ("Swamp", other, Zone::Graveyard),
+            ]
+            .into_iter()
+            .map(|(card, owner, zone)| SetupObject {
+                card: card.into(),
+                owner,
+                zone,
+            })
+            .collect(),
+        };
+        let spell = ObjectId(1);
+        let mut game = Game::with_turns(&defs, &setup).unwrap();
+        let before = game.snapshot().clone();
+        let mut h = Harness::builder()
+            .with_size([650.0, 950.0])
+            .with_context_setup(configure)
+            .build_ui_state(
+                |ui, s: &mut PaymentState| {
+                    let intent = if let Some((action, prompt)) = &s.payment {
+                        s.form.show_payment(ui, &s.frame, prompt, action, &[])
+                    } else {
+                        s.form.show_staged(ui, &s.frame, &s.initial)
+                    };
+                    if intent.is_some() {
+                        s.output = intent;
+                    }
+                },
+                PaymentState {
+                    form: Form::default(),
+                    frame: Frame {
+                        revision: 0,
+                        status: Status::Decision {
+                            actor,
+                            control: Control::Human,
+                        },
+                        match_view: session.observe(actor).unwrap().match_view,
+                        game: Some(game.observe(actor)),
+                        prompt: None,
+                    },
+                    initial: Prompt::Priority(game.priority_prompt(actor).unwrap()),
+                    payment: None,
+                    output: None,
+                },
+            );
+        h.run();
+        click(
+            &mut h,
+            Role::Button,
+            "Cast from graveyard: Hogaak, Arisen Necropolis",
+        );
+        assert!(matches!(
+            h.state_mut().output.take(),
+            Some(Intent::Query(Query::CreatureCast(id))) if id == spell
+        ));
+        h.state_mut().initial =
+            Prompt::CreatureCast(game.creature_cast_prompt(actor, spell).unwrap());
+        h.run();
+        click(&mut h, Role::Button, "Choose convoke payment");
+        let Some(Intent::Query(Query::ManaPayment { action, abilities })) =
+            h.state_mut().output.take()
+        else {
+            panic!("expected convoke payment query");
+        };
+        assert!(abilities.is_empty());
+        let prompt = game
+            .mana_payment_prompt(actor, &action, &abilities)
+            .unwrap();
+        h.state_mut().payment = Some((*action, prompt));
+        h.run();
+        h.get_by_role_and_label(Role::Label, "Mana cannot be spent on this spell.");
+        assert!(
+            h.query_by_role_and_label(Role::CheckBox, "Tap Grizzly Bears (#10) · Green")
+                .is_none()
+        );
+        assert!(
+            h.query_by_role_and_label(Role::CheckBox, "Swamp (#11)")
+                .is_none()
+        );
+        assert!(
+            h.query_by_role_and_label(Role::CheckBox, "Hogaak, Arisen Necropolis (#1)")
+                .is_none()
+        );
+        for card in [
+            "Forest (#5)",
+            "Swamp (#6)",
+            "Mountain (#7)",
+            "Island (#8)",
+            "Plains (#9)",
+        ] {
+            click(&mut h, Role::CheckBox, card);
+        }
+        click(&mut h, Role::CheckBox, "Tap Grizzly Bears (#2) · Green");
+        click(&mut h, Role::CheckBox, "Tap Ornithopter (#4) · colorless");
+        click(&mut h, Role::Button, "Confirm payment");
+        assert!(h.state().output.is_none());
+        click(&mut h, Role::CheckBox, "Tap Ornithopter (#4) · colorless");
+        click(
+            &mut h,
+            Role::CheckBox,
+            "Tap Stitcher's Supplier (#3) · Black",
+        );
+        assert_eq!(game.snapshot(), &before);
+        click(&mut h, Role::Button, "Confirm payment");
+        let Some(Intent::Submit(Response::Game(action))) = h.state_mut().output.take() else {
+            panic!("expected exact convoke and delve payment");
+        };
+        assert_eq!(
+            action,
+            Action::PayWithManaAbilities {
+                action: Box::new(Action::CastCreatureWithConvoke {
+                    spell,
+                    creatures: vec![ObjectId(2), ObjectId(3)],
+                    exile: (5..=9).map(ObjectId).collect(),
+                }),
+                abilities: vec![],
+            }
+        );
+        game.act(actor, &action).unwrap();
+        assert_eq!(game.observe(actor).stack[0].kind, SpellKind::Creature);
+    }
+}
+
+#[test]
 fn split_form_edits_the_half_before_funding_in_both_seats() {
     let defs = mtg_cards::turn_scenario_definitions();
     for (actor, half, amount, label) in [

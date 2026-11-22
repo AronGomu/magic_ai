@@ -1,0 +1,34 @@
+[
+  {
+    "name": "hand-mixed",
+    "origin": "Hand",
+    "convoke": ["Stitcher's Supplier", "Grizzly Bears", "Ornithopter"],
+    "graveyard": ["Ponder", "Island", "Mountain", "Swamp", "Brainstorm"],
+    "delve": ["Ponder", "Island", "Mountain", "Swamp"],
+    "taxed": false
+  },
+  {
+    "name": "graveyard-all-delve",
+    "origin": "Graveyard",
+    "convoke": ["Grizzly Bears", "Grizzly Bears"],
+    "graveyard": ["Ponder", "Island", "Mountain", "Swamp", "Brainstorm"],
+    "delve": ["Ponder", "Island", "Mountain", "Swamp", "Brainstorm"],
+    "taxed": false
+  },
+  {
+    "name": "graveyard-all-convoke",
+    "origin": "Graveyard",
+    "convoke": ["Grizzly Bears", "Grizzly Bears", "Ornithopter", "Ornithopter", "Ornithopter", "Ornithopter", "Ornithopter"],
+    "graveyard": [],
+    "delve": [],
+    "taxed": false
+  },
+  {
+    "name": "graveyard-taxed",
+    "origin": "Graveyard",
+    "convoke": ["Stitcher's Supplier", "Grizzly Bears", "Ornithopter"],
+    "graveyard": ["Ponder", "Island", "Mountain", "Swamp", "Brainstorm"],
+    "delve": ["Ponder", "Island", "Mountain", "Swamp", "Brainstorm"],
+    "taxed": true
+  }
+]

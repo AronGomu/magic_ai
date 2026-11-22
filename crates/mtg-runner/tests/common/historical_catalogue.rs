@@ -36,6 +36,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Glistening Deluge",
         "Harbinger of the Seas",
         "Hexing Squelcher",
+        "Hogaak, Arisen Necropolis",
         "Invoke the Winds",
         "Kaito, Bane of Nightmares",
         "Karn, Argent Defender",

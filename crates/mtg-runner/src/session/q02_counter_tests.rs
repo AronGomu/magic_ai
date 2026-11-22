@@ -56,6 +56,8 @@ mod grafdiggers_cage;
 mod harbinger_of_the_seas;
 #[path = "hexing_squelcher_tests.rs"]
 mod hexing_squelcher;
+#[path = "hogaak_tests.rs"]
+mod hogaak;
 #[path = "into_the_flood_maw_tests.rs"]
 mod into_the_flood_maw;
 #[path = "kaito_tests.rs"]

@@ -1246,14 +1246,63 @@ pub(super) fn announce(
             Some(*x),
             &CastPayment::Mana(*payment),
         ),
-        Action::CastCreature { spell, payment } => {
-            turns::cast_creature(defs, s, actor, *spell, &[], payment)
-        }
+        Action::CastCreature { spell, payment } => turns::cast_creature(
+            defs,
+            s,
+            actor,
+            *spell,
+            creature_payment::Payment {
+                mana: *payment,
+                ..Default::default()
+            },
+        ),
         Action::CastCreatureWithDelve {
             spell,
             exile,
             payment,
-        } if !exile.is_empty() => turns::cast_creature(defs, s, actor, *spell, exile, payment),
+        } => {
+            if exile.is_empty() {
+                return Err(if s.resolving.is_some() {
+                    Error::Choice
+                } else {
+                    Error::Payment
+                });
+            }
+            turns::cast_creature(
+                defs,
+                s,
+                actor,
+                *spell,
+                creature_payment::Payment {
+                    mana: *payment,
+                    exile,
+                    ..Default::default()
+                },
+            )
+            .map_err(|error| match error {
+                Error::Object => Error::IllegalObject,
+                _ => error,
+            })
+        }
+        Action::CastCreatureWithConvoke {
+            spell,
+            creatures,
+            exile,
+        } => turns::cast_creature(
+            defs,
+            s,
+            actor,
+            *spell,
+            creature_payment::Payment {
+                convoke: Some(creatures),
+                exile,
+                ..Default::default()
+            },
+        )
+        .map_err(|error| match error {
+            Error::Object => Error::IllegalObject,
+            _ => error,
+        }),
         _ => Err(Error::Choice),
     }
 }

@@ -581,6 +581,37 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
         );
         defs.set_creature_subtypes("Murktide Regent", ["Dragon".into()])
             .unwrap();
+        let hogaak = "Hogaak, Arisen Necropolis";
+        let mut cost = ManaCost {
+            generic: 5,
+            ..Default::default()
+        };
+        cost.hybrid[8] = 2; // B/G
+        defs.insert(
+            "Hogaak, Arisen Necropolis".into(),
+            Definition::Creature {
+                additional_types: Default::default(),
+                cost,
+                stats: Stats::Fixed {
+                    power: 8,
+                    toughness: 8,
+                },
+                keywords: [Keyword::Trample].into(),
+                abilities: CreatureAbilities {
+                    static_abilities: [
+                        StaticAbility::CantSpendManaToCast,
+                        StaticAbility::Convoke,
+                        StaticAbility::Delve,
+                        StaticAbility::CastFromOwnGraveyard,
+                    ]
+                    .into(),
+                    ..Default::default()
+                },
+            },
+        );
+        defs.mark_legendary(hogaak).unwrap();
+        defs.set_creature_subtypes(hogaak, ["Avatar".into()])
+            .unwrap();
         defs.insert(
             "Volatile Stormdrake".into(),
             Definition::Creature {

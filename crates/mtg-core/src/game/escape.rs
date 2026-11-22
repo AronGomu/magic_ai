@@ -132,6 +132,7 @@ pub(super) fn prompt(
         available,
         adventure: None,
         x: None,
+        convoke: None,
         delve: None,
         escape: Some(escape),
         alternative: None,

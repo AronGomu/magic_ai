@@ -3,7 +3,9 @@
 use mtg_core::game::*;
 use mtg_policy::{
     WorkBudget,
-    controlled::{Choice, Prompt, choose_delve_payment, choose_escape_exiles},
+    controlled::{
+        Choice, Prompt, choose_convoke_payment, choose_delve_payment, choose_escape_exiles,
+    },
     generalist::DecisionPolicy,
 };
 
@@ -102,6 +104,9 @@ fn protection_plan(
     let Ok(follow_up) = game.mana_payment_prompt(actor, cast, &[]) else {
         return Ok(None);
     };
+    if follow_up.convoke.is_some() {
+        return Ok(None);
+    }
     for source in sources.into_iter().take(MAX_PROTECTION_SOURCES) {
         budget.spend(1 + view.state.public_objects.len() as u64)?;
         let Ok(activation) = game.tap_ability_prompt_for_payment(actor, source, true) else {
@@ -378,6 +383,47 @@ fn search(
             Err(Error::IllegalObject | Error::Payment | Error::Unsupported(_)) => continue,
             Err(error) => return Err(error.to_string()),
         };
+        if let Some(convoke) = &prompt.convoke {
+            match choose_convoke_payment(convoke, prompt.delve.as_ref(), &prompt.cost, budget) {
+                Ok(Some(chosen)) => {
+                    let action = action
+                        .clone()
+                        .with_convoke_payment(chosen.creatures, chosen.exile)
+                        .ok_or("announced action cannot pay with convoke")?;
+                    return Ok(Some(Action::PayWithManaAbilities {
+                        action: Box::new(action),
+                        abilities,
+                    }));
+                }
+                Ok(None) => {}
+                Err(error) if error == WorkBudget::EXHAUSTED => break,
+                Err(error) => return Err(error),
+            }
+            // Only a sacrifice can provide additional delve cards in this search.
+            if prompt.delve.is_some() && abilities.len() < MAX_ACTIVATIONS {
+                budget.spend(prompt.mana_sources.len() as u64)?;
+                for source in prompt
+                    .mana_sources
+                    .iter()
+                    .rev()
+                    .filter(|source| {
+                        source.cost == ManaActivationCost::TapSacrifice
+                            && source.damage_controller == 0
+                    })
+                    .take(MAX_PREVIEWS - attempt - 1)
+                {
+                    if let Some(&mana) = source.choices.first() {
+                        let mut next = abilities.clone();
+                        next.push(ManaUse {
+                            source: source.source,
+                            mana,
+                        });
+                        pending.push(next);
+                    }
+                }
+            }
+            continue;
+        }
         let escape_exiles = if let Some(escape) = &prompt.escape {
             match choose_escape_exiles(escape, budget) {
                 Ok(cards) => cards,

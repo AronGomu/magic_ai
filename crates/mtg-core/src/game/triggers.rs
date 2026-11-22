@@ -219,7 +219,10 @@ pub enum StaticAbility {
     Devour {
         multiplier: u16,
     },
+    Convoke,
     Delve,
+    CantSpendManaToCast,
+    CastFromOwnGraveyard,
     /// Cast from your graveyard by paying mana and exiling other cards that
     /// together have at least this many different card types.
     Escape {

@@ -108,6 +108,7 @@ pub struct Form {
     shield_amounts: Vec<u32>,
     card_name: String,
     selected: Vec<ObjectId>,
+    convoking: Vec<ObjectId>,
     order: Option<Vec<ObjectId>>,
     target: Option<Target>,
     promise_gift: Option<bool>,
@@ -646,6 +647,7 @@ impl Form {
             }
             Action::CastCreature { spell, .. }
             | Action::CastCreatureWithDelve { spell, .. }
+            | Action::CastCreatureWithConvoke { spell, .. }
             | Action::CastSpell { spell, .. }
             | Action::CastSpellPaid { spell, .. }
             | Action::CastSpellWithX { spell, .. }
@@ -826,6 +828,11 @@ impl Form {
         if let Some(delve) = &prompt.delve {
             self.selected
                 .retain(|id| delve.candidates.iter().any(|c| c.object == *id));
+        } else if prompt.convoke.is_some() {
+            self.selected.clear();
+        }
+        if prompt.convoke.is_some() {
+            ui.label("Mana cannot be spent on this spell.");
         }
         for choice in staged {
             ui.label(format!(
@@ -894,7 +901,55 @@ impl Form {
                 }
             }
             cost = delve.remaining_cost(&cost, &self.selected).ok()?;
-            announced = announced.with_delve_exiles(self.selected.clone())?;
+            if prompt.convoke.is_none() {
+                announced = announced.with_delve_exiles(self.selected.clone())?;
+            }
+        }
+        if let Some(convoke) = &prompt.convoke {
+            self.convoking
+                .retain(|id| convoke.candidates.iter().any(|c| c.creature == *id));
+            show_mana_cost(ui, "Convoke payment remaining after delve", &cost);
+            for candidate in &convoke.candidates {
+                let id = candidate.creature;
+                let mut checked = self.convoking.contains(&id);
+                let colors = if candidate.colors.is_empty() {
+                    "colorless".into()
+                } else {
+                    candidate
+                        .colors
+                        .iter()
+                        .map(|color| format!("{color:?}"))
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                };
+                if ui
+                    .push_id(("convoke", id.0), |ui| {
+                        ui.checkbox(
+                            &mut checked,
+                            format!("Tap {} (#{}) · {colors}", candidate.card, id.0),
+                        )
+                    })
+                    .inner
+                    .changed()
+                {
+                    if checked {
+                        self.convoking.push(id);
+                    } else {
+                        self.convoking.retain(|&creature| creature != id);
+                    }
+                }
+            }
+            let action = convoke
+                .validate(&cost, &self.convoking)
+                .ok()
+                .and_then(|()| {
+                    announced.with_convoke_payment(self.convoking.clone(), self.selected.clone())
+                })
+                .map(|action| Action::PayWithManaAbilities {
+                    action: Box::new(action),
+                    abilities: staged.to_vec(),
+                });
+            return submit(ui, "Confirm payment", action);
         }
         if let Some(escape) = &prompt.escape {
             self.selected
@@ -942,11 +997,13 @@ impl Form {
         submit(ui, "Confirm payment", action)
     }
 
-    /// Keep chosen graveyard cards while reprojecting staged mana sources.
+    /// Keep chosen payment objects while reprojecting staged mana sources.
     pub fn reset_payment(&mut self) {
         let selected = std::mem::take(&mut self.selected);
+        let convoking = std::mem::take(&mut self.convoking);
         *self = Self {
             selected,
+            convoking,
             ..Self::default()
         };
     }
@@ -1253,13 +1310,18 @@ impl Form {
                 for (group, ids, query) in groups {
                     for id in *ids {
                         let query = query(*id);
-                        let group = if matches!(query, Query::CreatureCast(_))
-                            && frame.game.as_ref().is_some_and(|view| {
+                        let group = if matches!(query, Query::CreatureCast(_)) {
+                            if p.graveyard_creature_casts.contains(id) {
+                                "Cast from graveyard"
+                            } else if frame.game.as_ref().is_some_and(|view| {
                                 view.characteristics
                                     .get(id)
                                     .is_some_and(|card| card.zone == mtg_core::Zone::Graveyard)
                             }) {
-                            "Escape"
+                                "Escape"
+                            } else {
+                                group
+                            }
                         } else {
                             group
                         };
@@ -1525,6 +1587,18 @@ impl Form {
                     }));
                 }
                 None
+            }
+            Prompt::CreatureCast(p) if p.convoke.is_some() => {
+                ui.heading(format!("Cast {}", name(&names, p.spell)));
+                announce_payment(
+                    ui,
+                    "Choose convoke payment",
+                    &p.cost,
+                    Some(Action::CastCreature {
+                        spell: p.spell,
+                        payment: [0; 6],
+                    }),
+                )
             }
             Prompt::CreatureCast(p) if p.x.is_none() => {
                 ui.heading(format!("Cast {}", name(&names, p.spell)));

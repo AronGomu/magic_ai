@@ -1036,6 +1036,7 @@ impl<'a> Game<'a> {
             available,
             adventure: adventure.map(str::to_owned),
             x,
+            convoke: None,
             delve: None,
             escape: None,
             alternative,

@@ -177,6 +177,27 @@ pub struct DelvePayment {
     pub exile: Vec<ObjectId>,
 }
 
+pub struct ConvokePayment {
+    pub creatures: Vec<ObjectId>,
+    pub exile: Vec<ObjectId>,
+}
+
+pub fn choose_convoke_payment(
+    convoke: &ConvokePrompt,
+    delve: Option<&DelvePrompt>,
+    cost: &ManaCost,
+    budget: &mut WorkBudget,
+) -> Result<Option<ConvokePayment>, String> {
+    let cards = delve.map_or(&[][..], |delve| delve.candidates.as_slice());
+    budget.spend(1024 + convoke.candidates.len() as u64 + cards.len() as u64)?;
+    Ok(convoke
+        .payment(cost, cards.len())
+        .map(|(creatures, count)| ConvokePayment {
+            creatures,
+            exile: cards.iter().take(count).map(|card| card.object).collect(),
+        }))
+}
+
 /// Prefer exiling spells for their entry benefit. Use other cards only when
 /// needed to make the chosen mana pool sufficient.
 pub fn choose_delve_payment(
@@ -1282,6 +1303,11 @@ impl ControlledPolicy {
                 .iter()
                 // The combined cost is a characteristic, never a payable casting cost.
                 .filter(|(_, d)| !matches!(d, Definition::SplitSpell { .. }))
+                .filter(|(_, d)| {
+                    !d.static_abilities().is_some_and(|abilities| {
+                        abilities.contains(&StaticAbility::CantSpendManaToCast)
+                    })
+                })
                 .filter_map(|(name, d)| d.mana_cost().map(|cost| (name.clone(), cost.clone())))
                 .collect(),
         }
@@ -1830,7 +1856,18 @@ impl ControlledPolicy {
                         spell: p.spell,
                         payment: [0; 6],
                     };
-                    if let Some(delve) = &p.delve {
+                    if let Some(convoke) = &p.convoke {
+                        if funding != FundingMode::Announce {
+                            let Some(chosen) =
+                                choose_convoke_payment(convoke, p.delve.as_ref(), &p.cost, budget)?
+                            else {
+                                return Ok(Choice::Action(Action::Pass));
+                            };
+                            cast = cast
+                                .with_convoke_payment(chosen.creatures, chosen.exile)
+                                .unwrap();
+                        }
+                    } else if let Some(delve) = &p.delve {
                         if funding != FundingMode::Announce {
                             let Some(chosen) =
                                 choose_delve_payment(delve, &p.cost, p.available, budget)?

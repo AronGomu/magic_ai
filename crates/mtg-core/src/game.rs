@@ -77,12 +77,15 @@ pub use radiation::PlayerTriggeredAbility;
 mod control;
 mod crew;
 pub use crew::{CrewCandidate, CrewPrompt, CrewSource};
+mod convoke;
+mod creature_payment;
 mod deaths;
 mod delve;
 mod devour;
 mod draws;
 mod escape;
 mod mills;
+pub use convoke::{ConvokeCandidate, ConvokePrompt};
 pub use deaths::{DeathSubject, DeathWatcher};
 pub use delve::{DelveCandidate, DelvePrompt};
 pub use devour::DevourPrompt;
@@ -1246,6 +1249,11 @@ pub enum Action {
         exile: Vec<ObjectId>,
         payment: [u16; 6],
     },
+    CastCreatureWithConvoke {
+        spell: ObjectId,
+        creatures: Vec<ObjectId>,
+        exile: Vec<ObjectId>,
+    },
     CastCreatureWithEscape {
         spell: ObjectId,
         exile: Vec<ObjectId>,
@@ -1316,6 +1324,9 @@ pub struct PriorityPrompt {
     #[serde(default)]
     pub divided_damage_spells: Vec<ObjectId>,
     pub creature_spells: Vec<ObjectId>,
+    /// Creature spells cast normally from the graveyard using an origin permission.
+    #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
+    pub graveyard_creature_casts: BTreeSet<ObjectId>,
     pub untargeted_spells: Vec<ObjectId>,
     /// Announced Adventure names for the corresponding targeted or untargeted spells.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
@@ -1469,6 +1480,8 @@ pub struct CostPrompt {
     /// If present, choose X before payment. `cost` is the mana total at X = 0.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub x: Option<XCost>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub convoke: Option<ConvokePrompt>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub delve: Option<DelvePrompt>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -1822,6 +1835,7 @@ impl<'a> Game<'a> {
             split_spells: vec![],
             divided_damage_spells: vec![],
             creature_spells: vec![],
+            graveyard_creature_casts: BTreeSet::new(),
             untargeted_spells: vec![],
             adventure_spells: BTreeMap::new(),
             lands: vec![],
@@ -1997,11 +2011,11 @@ impl<'a> Game<'a> {
                     prompt.split_spells.push(*id);
                 }
                 Definition::Creature { .. } => {
-                    if self
-                        .creature_cast_prompt_for_payment(actor, *id, staged)
-                        .is_ok()
-                    {
+                    if let Ok(cast) = self.creature_cast_prompt_for_payment(actor, *id, staged) {
                         prompt.creature_spells.push(*id);
+                        if object.zone == Zone::Graveyard && cast.escape.is_none() {
+                            prompt.graveyard_creature_casts.insert(*id);
+                        }
                     }
                     if let Some(name) = self.definitions.adventure(&object.card) {
                         match self.definitions[name] {
@@ -2267,31 +2281,13 @@ impl<'a> Game<'a> {
             | Action::CastAlternative { .. }
             | Action::CastSpell { .. }
             | Action::CastSpellPaid { .. }
-            | Action::CastSpellWithX { .. } => {
+            | Action::CastSpellWithX { .. }
+            | Action::CastCreature { .. }
+            | Action::CastCreatureWithDelve { .. }
+            | Action::CastCreatureWithConvoke { .. } => {
                 casting::announce(self.definitions, s, actor, action)?
             }
             Action::PlayLand { land } => turns::play_land(self.definitions, s, actor, *land)?,
-            Action::CastCreature { spell, payment } => {
-                turns::cast_creature(self.definitions, s, actor, *spell, &[], payment)?
-            }
-            Action::CastCreatureWithDelve {
-                spell,
-                exile,
-                payment,
-            } => {
-                if exile.is_empty() {
-                    return Err(Error::Payment);
-                }
-                turns::cast_creature(self.definitions, s, actor, *spell, exile, payment).map_err(
-                    |error| {
-                        if error == Error::Object {
-                            Error::IllegalObject
-                        } else {
-                            error
-                        }
-                    },
-                )?
-            }
             Action::CastCreatureWithEscape {
                 spell,
                 exile,
