@@ -47,9 +47,7 @@ pub(super) fn resolve(defs: &Definitions, s: &mut Snapshot, player: Player) -> R
         .map_err(|_| Error::Capacity)?;
     // This is life loss, not damage; life-gain prevention cannot prevent it.
     // Radiation-specific life-loss replacements are not yet supported.
-    s.state.life[player.index()] = s.state.life[player.index()]
-        .checked_sub(i32::try_from(nonland).map_err(|_| Error::Capacity)?)
-        .ok_or(Error::Capacity)?;
+    life::lose(s, player, nonland)?;
     s.state
         .remove_player_counters(player, PlayerCounterKind::Rad, nonland);
     Ok(())

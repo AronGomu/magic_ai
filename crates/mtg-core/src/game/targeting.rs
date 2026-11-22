@@ -211,6 +211,12 @@ pub(super) fn permits(defs: &Definitions, s: &Snapshot, source: &Source, target:
     let Some(controller) = controller(s, target) else {
         return true;
     };
+    if source.controller != controller
+        && let Target::Object(id) = target
+        && characteristics::has_keyword(defs, &s.state, id, Keyword::Hexproof)
+    {
+        return false;
+    }
     let mut active = restrictions(defs, s, target, None);
     matching_protections(active.clone(), &source.qualities)
         .next()
@@ -429,6 +435,12 @@ pub(super) fn visible(
             printed
                 .iter()
                 .cloned()
+                .chain(
+                    value
+                        .abilities
+                        .contains("Hexproof")
+                        .then_some(TargetingRestriction::Hexproof),
+                )
                 .chain(
                     value
                         .granted_wards

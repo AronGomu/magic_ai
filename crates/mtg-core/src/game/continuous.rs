@@ -7,6 +7,7 @@ use layers::{Affected, Change, Characteristics, Component};
 pub enum Selection {
     Object(ObjectId),
     Source,
+    SourceDuringControllersTurnWithCounter(crate::CounterKind),
     /// The battlefield permanent this source is currently attached to.
     AttachedPermanent,
     CreaturesYouControl,
@@ -52,6 +53,13 @@ struct CounterStamp {
     identity: u64,
     timestamp: u64,
 }
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+struct EmblemAnthem {
+    identity: u64,
+    timestamp: u64,
+    player: Player,
+    subtype: String,
+}
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]
 pub(crate) struct Runtime {
     clock: u64,
@@ -63,6 +71,10 @@ pub(crate) struct Runtime {
     permanent_copy_timestamps: BTreeMap<ObjectId, u64>,
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     flying_counter_stamps: BTreeMap<ObjectId, CounterStamp>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    active_turn: Option<Player>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    emblem_anthems: Vec<EmblemAnthem>,
     controlled: BTreeSet<ObjectId>,
 }
 fn error(e: layers::LayerError) -> Error {
@@ -129,6 +141,7 @@ impl Runtime {
 pub(super) fn active(defs: &Definitions, state: &State) -> bool {
     !state.layers.effects.is_empty()
         || !state.layers.flying_counter_stamps.is_empty()
+        || !state.layers.emblem_anthems.is_empty()
         || defs.has_continuous_effects()
             && state.objects.values().any(|object| {
                 object.zone == Zone::Battlefield
@@ -152,6 +165,15 @@ fn affected(selection: &Selection, state: &State, source: ObjectId) -> Option<Af
         Selection::AllObjects => Affected::AllObjects,
         Selection::Object(id) => Affected::Object(*id),
         Selection::Source => Affected::Object(source),
+        Selection::SourceDuringControllersTurnWithCounter(counter) => {
+            if state.objects[&source].counter_count(*counter) == 0 {
+                return None;
+            }
+            Affected::ObjectControlledBy {
+                object: source,
+                player: state.layers.active_turn?,
+            }
+        }
         Selection::AttachedPermanent => Affected::Object(attached_permanent(state, source)?),
         Selection::CreaturesYouControl => Affected::CreaturesControlledBySource,
         Selection::OtherCreaturesYouControl => Affected::OtherCreaturesControlledBySource,
@@ -171,18 +193,23 @@ fn affected(selection: &Selection, state: &State, source: ObjectId) -> Option<Af
 }
 fn selected(
     selection: &Selection,
-    state: &State,
+    s: &Snapshot,
     source: ObjectId,
     actor: Player,
     values: &BTreeMap<ObjectId, Characteristics>,
 ) -> BTreeSet<ObjectId> {
-    let attached = attached_permanent(state, source);
+    let attached = attached_permanent(&s.state, source);
     values
         .iter()
         .filter(|(id, v)| match selection {
             Selection::AllObjects => true,
             Selection::Object(target) => **id == *target,
             Selection::Source => **id == source,
+            Selection::SourceDuringControllersTurnWithCounter(counter) => {
+                **id == source
+                    && v.controller == s.active
+                    && s.state.objects[&source].counter_count(*counter) > 0
+            }
             Selection::AttachedPermanent => Some(**id) == attached,
             Selection::CreaturesYouControl | Selection::OtherCreaturesYouControl => {
                 v.zone == Zone::Battlefield
@@ -227,7 +254,7 @@ pub(super) fn install(
         return Ok(());
     }
     let values = evaluate_state(defs, &s.state)?;
-    let targets = selected(&selection, &s.state, source, actor, &values);
+    let targets = selected(&selection, s, source, actor, &values);
     install_fixed(&mut s.state, source, targets, changes, duration)?;
     refresh(defs, s)
 }
@@ -318,6 +345,30 @@ pub(super) fn cleanup(s: &mut Snapshot) {
         .effects
         .retain(|e| e.duration != Duration::UntilCleanup);
 }
+pub(super) fn add_emblem_anthem(
+    state: &mut State,
+    player: Player,
+    subtype: &str,
+) -> Result<(), Error> {
+    let identity = state.layers.identity()?;
+    let timestamp = state.layers.tick()?;
+    state.layers.emblem_anthems.push(EmblemAnthem {
+        identity,
+        timestamp,
+        player,
+        subtype: subtype.into(),
+    });
+    Ok(())
+}
+
+pub(super) fn update_active_turn(s: &mut Snapshot) -> bool {
+    let Some(active) = &mut s.state.layers.active_turn else {
+        return false;
+    };
+    let previous = std::mem::replace(active, s.active);
+    previous != s.active
+}
+
 pub(super) fn refresh(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
     let live: BTreeSet<_> = s.state.objects.keys().copied().collect();
     s.state.layers.effects.retain(|e| {
@@ -340,9 +391,18 @@ pub(super) fn refresh(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error>
             .get(id)
             .is_some_and(|o| o.zone == Zone::Battlefield)
     });
+    s.state.layers.active_turn = None;
     for o in s.state.objects.values() {
         if o.zone != Zone::Battlefield {
             continue;
+        }
+        if defs.continuous_effects(&o.card).iter().any(|effect| {
+            matches!(
+                effect.selection,
+                Selection::SourceDuringControllersTurnWithCounter(_)
+            )
+        }) {
+            s.state.layers.active_turn = Some(s.active);
         }
         s.state.layers.bases.entry(o.id).or_insert(o.controller);
         if !s.state.layers.objects.contains_key(&o.id) && s.turn.is_some() {
@@ -614,6 +674,19 @@ pub(super) fn evaluate_state(
             )?;
         }
     }
+    for anthem in &state.layers.emblem_anthems {
+        add(
+            &mut components,
+            anthem.identity,
+            anthem.timestamp,
+            None,
+            Affected::BattlefieldSubtypeControlledBy {
+                subtype: anthem.subtype.clone(),
+                player: anthem.player,
+            },
+            &[Change::ModifyStats(1, 1)],
+        )?;
+    }
     let types = layers::evaluate_runtime(&base, &components).map_err(error)?;
     let grave = |owner: Option<Player>| {
         state
@@ -806,6 +879,7 @@ pub(super) fn entering(
     }
     .map_err(|_| Error::Capacity)?;
     entry.apply(&mut projected.state, id);
+    damageable::initialize(defs, &mut projected.state, id)?;
     if let Some(modification) = modification {
         modification.add_counter(&mut projected.state, id)?;
         modification.install(&mut projected.state, &[id])?;

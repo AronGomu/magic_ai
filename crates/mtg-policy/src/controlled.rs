@@ -26,6 +26,7 @@ pub enum Prompt<'a> {
     Crew(&'a CrewPrompt),
     SacrificeActivation(&'a SacrificeActivationPrompt),
     ChannelActivation(&'a ChannelActivationPrompt),
+    Ninjutsu(&'a NinjutsuPrompt),
     Triggers(&'a TriggerPrompt),
     Opening(&'a OpeningPrompt),
     Turn(&'a TurnPrompt),
@@ -54,6 +55,7 @@ pub enum Choice {
     CrewSource(ObjectId),
     SacrificeSource(ObjectId),
     ChannelSource(ObjectId),
+    NinjutsuSource(ObjectId),
     Action(Action),
     TargetedCast(ObjectId),
     CreatureCast(ObjectId),
@@ -1796,6 +1798,32 @@ impl ControlledPolicy {
                     payment: allocate(&p.cost, p.available, budget)?,
                 }
             }
+            Prompt::Ninjutsu(p) => {
+                if p.actor != view.state.actor || p.actor != view.state.priority {
+                    return Err("ninjutsu prompt does not match actor observation".into());
+                }
+                budget.spend(1 + p.attackers.len() as u64 * (1 + view.creatures.len() as u64))?;
+                let attacker = p
+                    .attackers
+                    .iter()
+                    .copied()
+                    .min_by_key(|id| {
+                        (
+                            view.creatures
+                                .iter()
+                                .find(|c| c.object == *id)
+                                .map_or(0, |c| c.power),
+                            view.mana_values.get(id).copied().unwrap_or_default(),
+                            *id,
+                        )
+                    })
+                    .ok_or("ninjutsu prompt has no unblocked attacker")?;
+                Action::ActivateNinjutsu {
+                    source: p.source,
+                    attacker,
+                    payment: allocate(&p.cost, p.available, budget)?,
+                }
+            }
             Prompt::ArtifactActivation(p) => {
                 budget.spend(1)?;
                 if p.actor != view.state.actor || p.actor != view.state.priority {
@@ -2101,6 +2129,14 @@ impl ControlledPolicy {
                 if let Some(land) = p.lands.first() {
                     return Ok(Choice::Action(Action::PlayLand { land: *land }));
                 }
+                if let Some(source) = p.ninjutsu_sources.first()
+                    && !view
+                        .stack
+                        .last()
+                        .is_some_and(|spell| spell.controller == p.actor)
+                {
+                    return Ok(Choice::NinjutsuSource(*source));
+                }
                 if view.state.life[p.actor.index()] > 1
                     && let Some(source) = p.fetch_sources.first()
                 {
@@ -2250,9 +2286,13 @@ impl ControlledPolicy {
                     return Ok(Choice::SacrificeSource(*source));
                 }
                 let mut recovery = None;
+                let mut ninja_emblem = None;
+                let mut creature_stun = None;
                 for action in &p.loyalty_actions {
                     let Action::ActivateLoyalty {
-                        source, ability, ..
+                        source,
+                        ability,
+                        target,
                     } = action
                     else {
                         continue;
@@ -2265,6 +2305,49 @@ impl ControlledPolicy {
                         .contains(&Instruction::DrawHalfLibraryRoundedUp)
                     {
                         return Ok(Choice::Action(action.clone()));
+                    }
+                    if ability
+                        .instructions
+                        .contains(&Instruction::DrawForOpponentsWhoLostLifeThisTurn)
+                        && view.state.library_sizes[p.actor.index()] > 0
+                        && view.turn.as_ref().is_some_and(|turn| {
+                            turn.life_lost_this_turn[p.actor.opponent().index()]
+                        })
+                    {
+                        return Ok(Choice::Action(action.clone()));
+                    }
+                    if ability.instructions.contains(&Instruction::GetEmblem {
+                        ability: EmblemAbility::NinjaAnthem,
+                    }) {
+                        ninja_emblem.get_or_insert(action);
+                    }
+                    if let (Some(Effect::TapCreatureAndStun { .. }), Some(Target::Object(target))) =
+                        (&ability.effect, target)
+                    {
+                        budget.spend(
+                            (2 * view.state.public_objects.len() + view.creatures.len()) as u64,
+                        )?;
+                        let power = view
+                            .creatures
+                            .iter()
+                            .find(|c| c.object == *target)
+                            .map_or(0, |c| c.power);
+                        if power >= 2
+                            && view
+                                .state
+                                .public_objects
+                                .iter()
+                                .any(|o| o.id == *target && o.controller == p.actor.opponent())
+                            && view.state.public_objects.iter().any(|o| {
+                                o.id == *source
+                                    && o.counters.get(&mtg_core::CounterKind::Loyalty).is_some_and(
+                                        |&count| i32::from(count) + i32::from(ability.delta) > 0,
+                                    )
+                            })
+                            && creature_stun.is_none_or(|(prior, _)| power > prior)
+                        {
+                            creature_stun = Some((power, action));
+                        }
                     }
                     if matches!(
                         ability.effect,
@@ -2286,6 +2369,9 @@ impl ControlledPolicy {
                     }
                 }
                 if let Some(action) = recovery {
+                    return Ok(Choice::Action(action.clone()));
+                }
+                if let Some(action) = creature_stun.map(|(_, action)| action).or(ninja_emblem) {
                     return Ok(Choice::Action(action.clone()));
                 }
                 for option in &p.variable_loyalty {

@@ -3,7 +3,10 @@ use crate::replay::{Content, GameFrame, GamePrompt, Inspection, Position, Replay
 use eframe::egui::{self, Color32, RichText, Ui};
 use mtg_core::{
     ObjectId, Player, PublicObject, Zone,
-    game::{Action, Effect, Instruction, Progress, SpellKind, Step, Target, View},
+    game::{
+        Action, Effect, EmblemAbility, Instruction, LookChoice, Progress, SpellKind, Step, Target,
+        View,
+    },
 };
 use mtg_policy::match_play;
 use mtg_runner::matches::Phase;
@@ -24,6 +27,21 @@ pub(crate) fn activation_effect_label(instructions: &[Instruction]) -> Option<St
         [Instruction::ExileOpponentsGraveyards] => "Exile each opponent's graveyard".into(),
         [Instruction::Draw { count: 1 }] => "Draw a card".into(),
         [Instruction::Draw { count }] => format!("Draw {count} cards"),
+        [Instruction::Ninjutsu { .. }] => "Ninjutsu".into(),
+        [
+            Instruction::GetEmblem {
+                ability: EmblemAbility::NinjaAnthem,
+            },
+        ] => "Get an emblem that gives Ninjas you control +1/+1".into(),
+        [
+            Instruction::Look {
+                count,
+                choice: LookChoice::Surveil,
+            },
+            Instruction::DrawForOpponentsWhoLostLifeThisTurn,
+        ] => {
+            format!("Surveil {count}, then draw if your opponent lost life this turn")
+        }
         _ => return None,
     })
 }
@@ -580,12 +598,12 @@ pub(crate) fn player_area(
 ) {
     let view = game.observation;
     let index = actor.index();
-    let hand = hand.or_else(|| {
-        view.revealed_hand
-            .first()
-            .filter(|card| card.owner == actor)
-            .map(|_| view.revealed_hand.as_slice())
-    });
+    let revealed: Vec<_> = view
+        .revealed_hand
+        .iter()
+        .filter(|card| card.owner == actor)
+        .collect();
+    let hidden_count = view.state.hand_sizes[index].saturating_sub(revealed.len());
     let own = actor == view.state.actor;
     egui::Frame::new()
         .fill(if own { TABLE } else { PANEL })
@@ -626,12 +644,12 @@ pub(crate) fn player_area(
                     view.state.library_sizes[index], view.state.hand_sizes[index]
                 ));
                 for emblem in view.emblems.iter().filter(|emblem| emblem.player == actor) {
-                    use mtg_core::game::EmblemAbility;
                     ui.label(match emblem.ability {
                         EmblemAbility::NoMaximumHandSize => "Emblem · No maximum hand size",
                         EmblemAbility::DrawOnSpellCast => {
                             "Emblem · Whenever you cast a spell, draw a card"
                         }
+                        EmblemAbility::NinjaAnthem => "Emblem · Ninjas you control get +1/+1",
                     });
                 }
                 for (zone, name) in [(Zone::Graveyard, "graveyard"), (Zone::Exile, "exile")] {
@@ -690,19 +708,17 @@ pub(crate) fn player_area(
             ui.label(
                 RichText::new(if own {
                     "YOUR HAND"
-                } else if view
-                    .revealed_hand
-                    .first()
-                    .is_some_and(|card| card.owner == actor)
-                {
+                } else if !revealed.is_empty() && hidden_count == 0 {
                     "OPPONENT HAND · REVEALED"
                 } else if hand.is_some() {
                     "OPPONENT HAND · PRIVATE INSPECTION"
+                } else if !revealed.is_empty() {
+                    "OPPONENT HAND · PARTIALLY REVEALED"
                 } else {
                     "OPPONENT HAND · HIDDEN"
                 })
                 .small()
-                .color(if !own && hand.is_some() {
+                .color(if !own && (hand.is_some() || !revealed.is_empty()) {
                     ACCENT
                 } else {
                     MUTED
@@ -720,7 +736,10 @@ pub(crate) fn player_area(
                                 card(ui, object, view, selected, detail, definitions);
                             }
                         } else {
-                            for _ in 0..view.state.hand_sizes[index] {
+                            for object in &revealed {
+                                card(ui, object, view, selected, detail, definitions);
+                            }
+                            for _ in 0..hidden_count {
                                 let (rect, _) = ui.allocate_exact_size(
                                     egui::vec2(58.0, 78.0),
                                     egui::Sense::hover(),
@@ -1075,6 +1094,7 @@ fn action_label(action: &Action) -> &'static str {
         | Action::Crew { .. }
         | Action::ActivateArtifactReturn { .. } => "activated an ability",
         Action::ActivateChannel { .. } => "activated Channel",
+        Action::ActivateNinjutsu { .. } => "activated Ninjutsu",
         Action::CastPaid { .. }
         | Action::Cast { .. }
         | Action::CastWithGift { .. }

@@ -45,7 +45,8 @@ def build():
     # The turn registry removes CreatureFixture definitions, then reinserts Craw Wurm.
     paths = ['crates/mtg-cards/src/lib.rs', damage_path]
     for module in ('gust', 'dauthi', 'mill_watchers', 'devour', 'cantrip_family', 'graveyard_lands_family', 'spells_tokens_family', 'interaction_family', 'combat_family', 'tamiyo_family', 'delver_family', 'brazen_borrower_family', 'chandra_family', 'bilbo_family',
-                   'engineered_explosives_family', 'ethereal_forager_family', 'soul_guide_lantern_family'):
+                   'engineered_explosives_family', 'ethereal_forager_family', 'soul_guide_lantern_family',
+                   'kaito_family'):
         path = f'crates/mtg-cards/src/{module}.rs'
         paths.append(path)
         names.update(registrations((ROOT/path).read_text()))

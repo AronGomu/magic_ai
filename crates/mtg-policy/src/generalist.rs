@@ -332,15 +332,27 @@ impl DecisionPolicy for GeneralistPolicy {
                 let (mut keep, mut bin): (Vec<_>, Vec<_>) = cards
                     .iter()
                     .partition(|o| !recoverable.contains(&o.id) && self.land(&o.card) == need);
-                if let Some(SpellKind::ModalInstructions { instructions, .. }) =
-                    view.stack.last().map(|spell| &spell.kind)
-                    && let Some(Instruction::Draw { count }) = instructions.last()
-                {
-                    let remaining = view.state.library_sizes[view.state.actor.index()]
-                        .saturating_sub(bin.len());
-                    let keep_for_draw = count.saturating_sub(remaining).min(bin.len());
-                    keep.extend(bin.drain(..keep_for_draw));
-                }
+                let draw = match view.stack.last().map(|spell| &spell.kind) {
+                    Some(SpellKind::ModalInstructions { instructions, .. }) => {
+                        match instructions.last() {
+                            Some(Instruction::Draw { count }) => *count,
+                            _ => 0,
+                        }
+                    }
+                    Some(SpellKind::Ability { instructions, .. })
+                        if instructions.last()
+                            == Some(&Instruction::DrawForOpponentsWhoLostLifeThisTurn) =>
+                    {
+                        usize::from(view.turn.as_ref().is_some_and(|turn| {
+                            turn.life_lost_this_turn[view.state.actor.opponent().index()]
+                        }))
+                    }
+                    _ => 0,
+                };
+                let remaining =
+                    view.state.library_sizes[view.state.actor.index()].saturating_sub(bin.len());
+                let keep_for_draw = draw.saturating_sub(remaining).min(bin.len());
+                keep.extend(bin.drain(..keep_for_draw));
                 ResolutionChoice::Surveil {
                     graveyard: bin.iter().map(|o| o.id).collect(),
                     top: keep.iter().map(|o| o.id).collect(),

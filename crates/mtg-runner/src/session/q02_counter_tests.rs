@@ -46,6 +46,8 @@ mod grafdiggers_cage;
 mod hexing_squelcher;
 #[path = "into_the_flood_maw_tests.rs"]
 mod into_the_flood_maw;
+#[path = "kaito_tests.rs"]
+mod kaito;
 #[path = "karn_argent_defender_tests.rs"]
 mod karn_argent_defender;
 #[path = "massacre_tests.rs"]

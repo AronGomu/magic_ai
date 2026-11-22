@@ -46,6 +46,8 @@ pub struct Definitions {
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     channel_abilities: BTreeMap<String, ChannelAbility>,
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    ninjutsu_costs: BTreeMap<String, ManaCost>,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     death_watchers: BTreeMap<String, Vec<DeathWatcher>>,
     #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
     opening_battlefield: BTreeSet<String>,
@@ -71,6 +73,14 @@ impl std::ops::Deref for Definitions {
     }
 }
 impl Definitions {
+    pub(super) fn tracks_life_loss(&self) -> bool {
+        self.loyalty_abilities.values().flatten().any(|ability| {
+            ability
+                .instructions
+                .contains(&Instruction::DrawForOpponentsWhoLostLifeThisTurn)
+        })
+    }
+
     pub(super) fn invalid_linked_back_face(&self) -> Option<&str> {
         let mut fronts = BTreeSet::new();
         self.cards.iter().find_map(|(name, def)| {
@@ -334,6 +344,7 @@ impl Definitions {
             phase_watchers,
             sacrifice_abilities,
             channel_abilities,
+            ninjutsu_costs,
             death_watchers,
             opening_battlefield,
             graveyard_replacements,
@@ -389,7 +400,11 @@ impl Definitions {
                 return Err(name.clone());
             }
         }
-        for name in sacrifice_abilities.keys().chain(channel_abilities.keys()) {
+        for name in sacrifice_abilities
+            .keys()
+            .chain(channel_abilities.keys())
+            .chain(ninjutsu_costs.keys())
+        {
             if !cards.contains_key(name) {
                 return Err(name.clone());
             }
@@ -432,6 +447,7 @@ impl Definitions {
         self.phase_watchers.extend(phase_watchers.clone());
         self.sacrifice_abilities.extend(sacrifice_abilities.clone());
         self.channel_abilities.extend(channel_abilities.clone());
+        self.ninjutsu_costs.extend(ninjutsu_costs.clone());
         self.death_watchers.extend(death_watchers.clone());
         self.opening_battlefield.extend(opening_battlefield.clone());
         self.graveyard_replacements
@@ -596,6 +612,24 @@ impl Definitions {
     }
     pub fn channel_ability(&self, name: &str) -> Option<&ChannelAbility> {
         self.channel_abilities.get(name)
+    }
+
+    pub fn set_ninjutsu_cost(&mut self, name: &str, cost: ManaCost) -> Result<(), Error> {
+        if !matches!(
+            self.cards.get(name),
+            Some(Definition::Creature { .. } | Definition::Planeswalker { .. })
+        ) || cost.has_phyrexian()
+        {
+            return Err(Error::Unsupported(format!(
+                "ninjutsu definition for {name}"
+            )));
+        }
+        self.ninjutsu_costs.insert(name.into(), cost);
+        Ok(())
+    }
+
+    pub(super) fn ninjutsu_cost(&self, name: &str) -> Option<&ManaCost> {
+        self.ninjutsu_costs.get(name)
     }
     /// Printed abilities that trigger as a step of the controller's turn begins.
     pub fn set_phase_watchers(
@@ -861,6 +895,7 @@ impl Definitions {
         self.phase_watchers.remove(&name);
         self.sacrifice_abilities.remove(&name);
         self.channel_abilities.remove(&name);
+        self.ninjutsu_costs.remove(&name);
         self.death_watchers.remove(&name);
         self.opening_battlefield.remove(&name);
         self.graveyard_replacements.remove(&name);
@@ -882,6 +917,7 @@ impl Definitions {
         self.phase_watchers.remove(name);
         self.sacrifice_abilities.remove(name);
         self.channel_abilities.remove(name);
+        self.ninjutsu_costs.remove(name);
         self.death_watchers.remove(name);
         self.opening_battlefield.remove(name);
         self.graveyard_replacements.remove(name);
@@ -919,6 +955,8 @@ impl Definitions {
         self.sacrifice_abilities
             .retain(|name, _| self.cards.contains_key(name));
         self.channel_abilities
+            .retain(|name, _| self.cards.contains_key(name));
+        self.ninjutsu_costs
             .retain(|name, _| self.cards.contains_key(name));
         self.death_watchers
             .retain(|name, _| self.cards.contains_key(name));
@@ -989,6 +1027,7 @@ impl FromIterator<(String, Definition)> for Definitions {
             phase_watchers: BTreeMap::new(),
             sacrifice_abilities: BTreeMap::new(),
             channel_abilities: BTreeMap::new(),
+            ninjutsu_costs: BTreeMap::new(),
             death_watchers: BTreeMap::new(),
             opening_battlefield: BTreeSet::new(),
             graveyard_replacements: BTreeMap::new(),

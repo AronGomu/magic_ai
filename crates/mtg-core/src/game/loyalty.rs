@@ -96,8 +96,7 @@ fn check_source(
     let o = s.state.objects.get(&source).ok_or(Error::IllegalObject)?;
     if o.zone != Zone::Battlefield
         || o.controller != actor
-        || !damageable::is_type(defs, &s.state, source, CardType::Planeswalker)
-        || !continuous::printed_abilities(defs, &s.state, source)
+        || defs.loyalty_abilities(&o.card).is_empty()
     {
         return Err(Error::IllegalObject);
     }

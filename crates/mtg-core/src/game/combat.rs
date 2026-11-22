@@ -16,6 +16,7 @@ pub enum Keyword {
     Deathtouch,
     Lifelink,
     Indestructible,
+    Hexproof,
     Flash,
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -152,6 +153,28 @@ fn defender(defs: &Definitions, s: &Snapshot, destination: Target) -> Option<Pla
             Some(s.state.objects[&id].controller)
         }
         _ => None,
+    }
+}
+/// CR 506.3 and 508.4. Neither a missed destination nor a changed entrant
+/// makes a new combat declaration.
+pub(super) fn put_attacking(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    id: ObjectId,
+    destination: Target,
+) {
+    let defending_player = s.active.opponent();
+    if defender(defs, s, destination) == Some(defending_player)
+        && is_creature(defs, s, id, s.active)
+    {
+        s.turn.as_mut().unwrap().combat.attackers.insert(
+            id,
+            AttackState {
+                destination: Some(destination),
+                defending_player: Some(defending_player),
+                ..Default::default()
+            },
+        );
     }
 }
 pub(super) fn prune(defs: &Definitions, s: &mut Snapshot) {
