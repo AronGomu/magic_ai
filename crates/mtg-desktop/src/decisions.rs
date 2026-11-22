@@ -836,7 +836,8 @@ impl Form {
         self.show_with_cast_funding(ui, frame, prompt, CastForm::Staged, None)
     }
 
-    pub(crate) fn show_live(
+    /// Render a staged prompt with labels from the session's card catalogue.
+    pub fn show_live(
         &mut self,
         ui: &mut Ui,
         frame: &Frame,

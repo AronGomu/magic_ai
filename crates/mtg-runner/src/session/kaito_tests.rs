@@ -782,8 +782,7 @@ fn attacker_remains_blocked_after_its_blocker_leaves_and_first_strike_allows_swa
             .state
             .public_objects
             .into_iter()
-            .filter(|o| o.card == "Mountain" && o.owner == a)
-            .last()
+            .rfind(|o| o.card == "Mountain" && o.owner == a)
             .unwrap()
             .id;
         g.act(Action::TapLand {
@@ -931,8 +930,7 @@ fn life_loss_is_event_history_and_emblems_stack_after_recasting_kaito() {
             .state
             .public_objects
             .into_iter()
-            .filter(|o| o.card == "Swamp" && o.owner == a)
-            .last()
+            .rfind(|o| o.card == "Swamp" && o.owner == a)
             .unwrap()
             .id;
         abilities.push(use_mana(swamp.0, Mana::Black));
@@ -1015,8 +1013,7 @@ fn life_loss_is_event_history_and_emblems_stack_after_recasting_kaito() {
             .state
             .public_objects
             .into_iter()
-            .filter(|o| o.card == "Swamp" && o.owner == a)
-            .last()
+            .rfind(|o| o.card == "Swamp" && o.owner == a)
             .unwrap()
             .id;
         abilities.push(use_mana(third_swamp.0, Mana::Black));
