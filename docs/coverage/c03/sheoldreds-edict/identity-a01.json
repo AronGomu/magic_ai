@@ -1,0 +1,376 @@
+{
+  "affected_variants": 33,
+  "base_commit": "b99c940bd7ec4a40dd11e32ad00b0b9ed7e115f4",
+  "catalogue_sha256": "731d5be54e59bdc7528a78e53c834fe49c21cbced4df002236c2ad1971239d10",
+  "clauses": [
+    {
+      "ability_kind": "spell_resolution_instruction",
+      "face": 0,
+      "oracle_text": "Choose one —",
+      "paragraph_id": "d8f104740f0de272d0d204669c940c6c2383c0f2f3ddd4b64022db31145cfaa9"
+    },
+    {
+      "ability_kind": "spell_resolution_instruction",
+      "face": 0,
+      "oracle_text": "• Each opponent sacrifices a creature token of their choice.",
+      "paragraph_id": "981ea9a54eee6c61a66b8c931c12383d01ab4673435969ea1ea3f28fac8a4cb3"
+    },
+    {
+      "ability_kind": "spell_resolution_instruction",
+      "face": 0,
+      "oracle_text": "• Each opponent sacrifices a nontoken creature of their choice.",
+      "paragraph_id": "62be13f3683fd88b0d4f2922657e123f64f7083f2241873b28587915ac3938f7"
+    },
+    {
+      "ability_kind": "spell_resolution_instruction",
+      "face": 0,
+      "oracle_text": "• Each opponent sacrifices a planeswalker of their choice.",
+      "paragraph_id": "87f65204ec18000fd189f19700fbf2b59c4e5d711b9841c70aef2d6aab86d020"
+    }
+  ],
+  "compiled_names_missing_from_source_scanner": [
+    "Rough",
+    "Tumble",
+    "Veil of Summer"
+  ],
+  "compiled_turn_definitions": [
+    175,
+    176
+  ],
+  "copies_by_zone": {
+    "main": 8,
+    "sideboard": 37
+  },
+  "definition_complete_variants": {
+    "base": 162,
+    "edict": 172
+  },
+  "face": {
+    "cmc": 2.0,
+    "color_identity": [
+      "B"
+    ],
+    "colors": [
+      "B"
+    ],
+    "keywords": [],
+    "layout": "normal",
+    "mana_cost": "{1}{B}",
+    "name": "Sheoldred's Edict",
+    "oracle_text": "Choose one —\n• Each opponent sacrifices a nontoken creature of their choice.\n• Each opponent sacrifices a creature token of their choice.\n• Each opponent sacrifices a planeswalker of their choice.",
+    "type_line": "Instant"
+  },
+  "frozen_variants": 1595,
+  "identity": "217062f5-96f1-454c-9507-17f34ef37070",
+  "inputs_sha256": {
+    "crates/mtg-cards/src/bilbo_family.rs": "7d7f3f30abb6edc44efdebce33d626626b2943ab75765d513ce6a6d8598d7ce9",
+    "crates/mtg-cards/src/brazen_borrower_family.rs": "43502a6311afa6cdbb8bb1dc50b4e0bd104453485db420648552d0eaac6bf6e5",
+    "crates/mtg-cards/src/cantrip_family.rs": "f25a5a151c79bf512a1265dc7bdfd0c3e8b313b1ca33d86fa9efe0bd5fad1f4c",
+    "crates/mtg-cards/src/chandra_family.rs": "b3443bcf3847a30a28252fed800d22bce3b5aba2d9edb4628168702758f89fe8",
+    "crates/mtg-cards/src/combat_family.rs": "ce105966a7c111df507fbe416a5ddb4ba3b5b2ad87a79ee853795d905648faca",
+    "crates/mtg-cards/src/damage_family.rs": "a01c25997d0f7f33f91046591e08186aada58810607b53b315d1301fc8592c3a",
+    "crates/mtg-cards/src/dauthi.rs": "f65ae55e9daf737bc9b8b5422df87297c35f495af72933a854ec20d5f9d7fa6e",
+    "crates/mtg-cards/src/delver_family.rs": "f3284d147209af50523dd0211c5748fcac5fb77b4b9a99b73081b453b3217361",
+    "crates/mtg-cards/src/devour.rs": "79b52b5f709445c95c58cb6c8cfb59616138cebfd04f0dc8ba092e1c806b60a8",
+    "crates/mtg-cards/src/engineered_explosives_family.rs": "40271b8d7936f2eb90a7a1cba3063a159b73463bdaf6f26f3877c3b90eb0972e",
+    "crates/mtg-cards/src/ethereal_forager_family.rs": "255c29c22bcbbbdb2a1699be332f6d32752a2d3a7d055e857daff025ec01dcdd",
+    "crates/mtg-cards/src/graveyard_lands_family.rs": "dd840f168a7aabd585569568b636446538159e6a3c8574ea7237a549d28665c2",
+    "crates/mtg-cards/src/gust.rs": "8ec7e44eac501d221a84987b14dec38b70d1ee3a762fe957f088c7d0e28bd0ec",
+    "crates/mtg-cards/src/interaction_family.rs": "175909c54cf0dabf1f9892d934857f607baea85401bd39312d00e716ef6af09f",
+    "crates/mtg-cards/src/kaito_family.rs": "4be6a3c550d286514373d63fc6f4f3f6eec3beee3fc628ecb4cb33ca5955490e",
+    "crates/mtg-cards/src/lib.rs": "e81dab7a6ffb2235644c04d2e2c8554ba31f1a0350992f2556c8d2939fbae5bd",
+    "crates/mtg-cards/src/mill_watchers.rs": "2bcbfa262120df542f3147bc20aad476419648140f3b1f9ce04238363b72a234",
+    "crates/mtg-cards/src/soul_guide_lantern_family.rs": "2b2d73985025feb001a50443ba8d3af14506cf87cee5538f80c5a1e1769a2c48",
+    "crates/mtg-cards/src/spells_tokens_family.rs": "c053cbb82fc04e666490e9197064480a683ffc7ee56a905cb7cf99b1273b4a74",
+    "crates/mtg-cards/src/tamiyo_family.rs": "861a1b02c07519be75ac56164799cd565d9a94e134e5d9717285abbb6a254e5f",
+    "data/card-matrix.json": "931ac221c271346c716d2b3dca30941e58a0cc63d3e9ce372561c89615997d78",
+    "data/card-mechanic-reviews.json": "665ce1729a11533be5894afc52684442cd2d971958bb0dbebd150cb659168c23",
+    "data/oracle/bulk-catalog.json": "786ae95c0491fc5f7ca4fbe1bef71e4c94419bdd0c1504e70d5c1344dc6bef32",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "data/selected-pool/frozen/admission.json": "056efdecf57ca03e52dfefb4100c77df070197c1ffe5d8540df2a7646c74b19b",
+    "data/selected-pool/frozen/pool.json": "1518509729c55dcf65edba97e3452e55fbb26f9305b3bf1642ac38888907bf13",
+    "docs/GRILL_2026_11_14_rust_mtg/legacy-scope/provisional-card-names.txt": "4598b6dddaaef569171064c81b7fb5174bd98d89e04d25bb0871a5d881d5b138",
+    "docs/coverage/c03/backlog.json": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b",
+    "fixtures/sheoldreds-edict/windows.json": "ffb0edc3574211cbac7ed10b33169c947cf8c3646178ab337ba86729e0d52f4c",
+    "tickets/parallel-implementation/selected/card-217062f5-96f1-454c-9507-17f34ef37070.md": "e256d4382bc181f53db1aa53d0a04d989dcb21ef6833ad002a22994d269f284d"
+  },
+  "oracle_source_binding": {
+    "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "object_sha256": "e83885586b3c2738080b80f80cb7ff3cf85f028c775e6a18c677a4aeb675bf39",
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "uri": "https://api.scryfall.com/cards/a9225cc3-90f0-448f-a8d9-7c6c2796d077"
+  },
+  "owner_ticket": "tickets/parallel-implementation/selected/card-217062f5-96f1-454c-9507-17f34ef37070.md",
+  "qualification_granted": false,
+  "rules_paragraphs_sha256": {
+    "101.3": "1fbfe9f57a6a47cd5ca44cebeaeb93ed2c472cf59c14dc718913a3efbefc3f5f",
+    "101.4": "2499eb6c37e702a6a77b170349756b8828f26e879b31d9764f9504cf2cae57ca",
+    "111.6": "4202d61acea16783d14be81d91a0ca9747d41ef71fc5dee7fbb5da96e804042f",
+    "115.10a": "c963ef9651ebb7449bf9a5b01d73560a01eaffa65666fee6a2676bb9af6ad31d",
+    "117.1a": "b73e2f586678e67a16702af4db195e7ad1dd4360a0f5663a660cbd6ac1ddc1c4",
+    "117.2e": "3cc9977aec73d026e2e962bd6d9975676c21f6d05f8a3b81cba69b8e008f75ba",
+    "117.5": "fbeee2fcaf8a0bd6087f26b00a628183dc63b05d7d41b161f9bea16595a1adc1",
+    "202.2": "ef2f47cef8e31df05da1cb5300a92de79ae74fc00b625a771b04c301f3647856",
+    "202.3": "022c6c08fa56cc251e7993edbccd91343ae1db9f446e375fac785f3e201947c3",
+    "400.3": "16c56515612de5e8c2dec35fe556c3c60296c21cabdefaf8f0dc3a2f02a4da1b",
+    "400.7": "cecd4e29bd49598e6b268456385ca119beff77fc43dac8121de5fcdeb5024e98",
+    "601.2b": "b29d06932bab059464552b9ff28166320206bd0def60de3639b155e1798308b2",
+    "601.2c": "2e68e453a443fd2bc4ac361f48a844d572a04ff0f7113b5c11220293e848bec4",
+    "601.2h": "2e288961acdbc8a8f9b787d9b9b45585aa0d0abec6c496033750f078cf76727f",
+    "603.10a": "49d6075d53022b378e3ddda24df27e85c82955487c4d255a791c45db800ad5fb",
+    "603.6c": "30c133611949b7b48ebad2d3453ff38c709b99235abb171c9f033f91c6d85ffe",
+    "608.2d": "1d394b507870c30a05e10ce269fa35e735f9b14797fb97cdb6db3d8b185dc504",
+    "611.3a": "987b63118f7f6cd61d8ab0284eb115ec3345449ca5409e561b3467ab50a0df14",
+    "614.1a": "ca07410f64122ff201f66199c6564534ebce6d09ed63d6a0e73c78995ce96fc4",
+    "614.6": "75c176bf99c671a8a80bea37c2515e057ac786c7fa0dc72781cda5b908922149",
+    "700.2": "3ace2a9a1a7450b7a26c03157c786728c374d9236c2142505c5bd63dade2ab2d",
+    "700.4": "053de209767946ac39ca1fc038cfcc745c8c30c9cf140f12279b22266a45ed43",
+    "701.21a": "9c1c1c256c5f768a022aefdcd84e0613e00f9da047ff4c80c3aac9a3e5cc9edc",
+    "702.11b": "3020195e04ad0b9fe3616ae2774bbd84ba00cde61a25b1545893ae2e1b1e9395",
+    "702.12b": "3c72b30ca93aaaeda1592032e9e16fdae6d266f09237da5c8d9593311e48243c",
+    "704.4": "5598c3d00ef37f9ac088d52fa0f9e9e73bf2beb7226ec484ce142f02f2818645",
+    "704.5d": "652b9cd8a669f1b2f1eca1c4ee495a2f4af756afcb89fe105ac99182332cf36b",
+    "704.5e": "e1be4a21d33893d06ecc722654ddc1f29ff86ae37c8f954c7dedfb796b1f99b8",
+    "707.10": "960c6d6e54af22cf24c8b9d5bb0f00811c76589d3a6ef828d015fe31ccc42c14"
+  },
+  "selected_definitions_by_compiled_catalogue": {
+    "base": 129,
+    "edict": 130
+  },
+  "selected_definitions_by_source_scanner": {
+    "base": 128,
+    "edict": 129
+  },
+  "selected_identities": 745,
+  "source_commit": "c9214eb40b5dab48cd3b11a461134b7a2e0d5c4b",
+  "variant_counts_by_missing_identities": {
+    "base": {
+      "0": 162,
+      "1": 30,
+      "2": 18,
+      "3": 70,
+      "4": 42,
+      "5": 26,
+      "6": 15,
+      "7": 22,
+      "8": 52,
+      "9": 50,
+      "10": 92,
+      "11": 114,
+      "12": 102,
+      "13": 80,
+      "14": 70,
+      "15": 57,
+      "16": 56,
+      "17": 39,
+      "18": 33,
+      "19": 34,
+      "20": 40,
+      "21": 25,
+      "22": 65,
+      "23": 99,
+      "24": 90,
+      "25": 70,
+      "26": 27,
+      "27": 13,
+      "31": 1,
+      "56": 1
+    },
+    "edict": {
+      "0": 172,
+      "1": 26,
+      "2": 15,
+      "3": 69,
+      "4": 40,
+      "5": 28,
+      "6": 15,
+      "7": 20,
+      "8": 52,
+      "9": 50,
+      "10": 94,
+      "11": 113,
+      "12": 103,
+      "13": 79,
+      "14": 69,
+      "15": 57,
+      "16": 56,
+      "17": 39,
+      "18": 33,
+      "19": 34,
+      "20": 41,
+      "21": 25,
+      "22": 64,
+      "23": 99,
+      "24": 90,
+      "25": 70,
+      "26": 27,
+      "27": 13,
+      "31": 1,
+      "56": 1
+    }
+  },
+  "variants_completed_by_edict": {
+    "03cff6005dd008dd0bb699d947067133c6eb84751d13372736e6e61d15ce9b1e": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "edict_copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": {
+        "base": [
+          "217062f5-96f1-454c-9507-17f34ef37070"
+        ],
+        "edict": []
+      },
+      "play_accepted": false
+    },
+    "04ecad83fe6a26dd9d674427290f76712219a6b8ecbb108f9747874387d8a08d": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "edict_copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": {
+        "base": [
+          "217062f5-96f1-454c-9507-17f34ef37070"
+        ],
+        "edict": []
+      },
+      "play_accepted": false
+    },
+    "0a8b0f7a91ea6b22bb599b5f6545e77a2253afb9ccdb6aa171dc8550d053daee": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "edict_copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": {
+        "base": [
+          "217062f5-96f1-454c-9507-17f34ef37070"
+        ],
+        "edict": []
+      },
+      "play_accepted": false
+    },
+    "128e512685848ca1a9b2cf636fcdd554a1b78a1e234bf7249e6b57f73dbddf25": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "edict_copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": {
+        "base": [
+          "217062f5-96f1-454c-9507-17f34ef37070"
+        ],
+        "edict": []
+      },
+      "play_accepted": false
+    },
+    "25c3256d6674c9ed2a8395bb42f266a451e44ac263be5293ed705f126edefb0f": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "edict_copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": {
+        "base": [
+          "217062f5-96f1-454c-9507-17f34ef37070"
+        ],
+        "edict": []
+      },
+      "play_accepted": false
+    },
+    "3fb8d3d79d4991c64be56adbb3ab86eb1a4ac5d0c3f65a03fa4b5c7bc4943567": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "edict_copies": {
+        "main": 1,
+        "sideboard": 1
+      },
+      "missing_definitions": {
+        "base": [
+          "217062f5-96f1-454c-9507-17f34ef37070"
+        ],
+        "edict": []
+      },
+      "play_accepted": false
+    },
+    "4df0486c751d0aa0dbb965d767617eda512d322fdbeb40f4a75eed2ca0ea7e88": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "edict_copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": {
+        "base": [
+          "217062f5-96f1-454c-9507-17f34ef37070"
+        ],
+        "edict": []
+      },
+      "play_accepted": false
+    },
+    "944986ce913f5da4bf2877557a471e198d9afe6ed14592eea06f3149a6c54d2c": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "edict_copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": {
+        "base": [
+          "217062f5-96f1-454c-9507-17f34ef37070"
+        ],
+        "edict": []
+      },
+      "play_accepted": false
+    },
+    "a53549620dfdf32cb34e26d1b9753fc70fb1b52b82ac114101e6eec58ed087cc": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "edict_copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": {
+        "base": [
+          "217062f5-96f1-454c-9507-17f34ef37070"
+        ],
+        "edict": []
+      },
+      "play_accepted": false
+    },
+    "f0c536bb0b09c9cfb6a42add3c683fb8c0a8f530be07a77fa6a5f1b0d7094e73": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "edict_copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": {
+        "base": [
+          "217062f5-96f1-454c-9507-17f34ef37070"
+        ],
+        "edict": []
+      },
+      "play_accepted": false
+    }
+  }
+}
