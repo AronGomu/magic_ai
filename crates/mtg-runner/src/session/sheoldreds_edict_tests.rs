@@ -576,7 +576,10 @@ fn copy_keeps_the_mode_and_uses_its_own_controllers_opponent() {
         g.pair();
         assert_eq!(choices(&g, opponent, copy.object, FILTERS[1]), [Id(6)]);
         g.act(sacrifice(Id(6)));
-        assert_eq!(g.view(caster).stack, [original.clone()]);
+        assert_eq!(
+            g.view(caster).stack.as_slice(),
+            std::slice::from_ref(&original)
+        );
         g.pair();
         assert_eq!(choices(&g, caster, original.object, FILTERS[1]), [Id(7)]);
         g.act(sacrifice(Id(7)));
