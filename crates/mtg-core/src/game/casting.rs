@@ -78,6 +78,10 @@ pub enum CastCostChoice {
         #[serde(default, skip_serializing_if = "std::ops::Not::not")]
         without_mana_cost: bool,
     },
+    Escape {
+        /// The fresh public identities of the cards exiled together for this cost.
+        exiled: Vec<ObjectId>,
+    },
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum AlternativePrompt {

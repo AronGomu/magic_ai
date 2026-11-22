@@ -193,6 +193,7 @@ fn power_is_read_at_resolution_before_the_removal_spell_enters_graveyard() {
             stats: Stats::GraveyardCardTypes {
                 power_offset: 0,
                 toughness_offset: 1,
+                controller_only: false,
             },
             keywords: Default::default(),
         },

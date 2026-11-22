@@ -492,16 +492,10 @@ fn base(defs: &Definitions, state: &State) -> BTreeMap<ObjectId, Characteristics
                         Stats::GraveyardCardTypes {
                             power_offset,
                             toughness_offset,
+                            controller_only,
                         } => {
-                            let n = state
-                                .objects
-                                .values()
-                                .filter(|o| {
-                                    o.zone == Zone::Graveyard
-                                        && !o.token
-                                        && !o.spell_copy
-                                        && !o.card_copy
-                                })
+                            let owner = controller_only.then_some(o.controller);
+                            let n = characteristics::graveyard_cards(state, owner)
                                 .flat_map(|o| state.faces(o).definition(defs).card_types())
                                 .collect::<BTreeSet<_>>()
                                 .len() as i32;
@@ -616,16 +610,7 @@ pub(super) fn evaluate_state(
     }
     let types = layers::evaluate_runtime(&base, &components).map_err(error)?;
     let grave = |owner: Option<Player>| {
-        state
-            .objects
-            .values()
-            .filter(|o| {
-                o.zone == Zone::Graveyard
-                    && !o.token
-                    && !o.spell_copy
-                    && !o.card_copy
-                    && owner.is_none_or(|p| o.owner == p)
-            })
+        characteristics::graveyard_cards(state, owner)
             .flat_map(|o| types[&o.id].types.iter().copied())
             .collect::<BTreeSet<_>>()
     };
@@ -638,9 +623,10 @@ pub(super) fn evaluate_state(
                 Stats::GraveyardCardTypes {
                     power_offset,
                     toughness_offset,
+                    controller_only,
                 } => {
                     let n = if types[&id].abilities.contains("printed") {
-                        grave(None).len() as i32
+                        grave(controller_only.then_some(types[&id].controller)).len() as i32
                     } else {
                         0
                     };

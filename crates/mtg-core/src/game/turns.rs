@@ -539,6 +539,11 @@ impl Game<'_> {
         staged: bool,
     ) -> Result<CreatureCastPrompt, Error> {
         self.require_priority(actor)?;
+        if let Some(object) = self.snapshot.state.objects.get(&spell)
+            && object.zone == Zone::Graveyard
+        {
+            return escape::prompt(self.definitions, &self.snapshot, actor, spell, staged);
+        }
         self.creature_cast_prompt_in_window(actor, spell, staged)
     }
 
@@ -583,6 +588,7 @@ impl Game<'_> {
             adventure: None,
             x,
             delve,
+            escape: None,
             alternative: None,
         })
     }
@@ -660,19 +666,31 @@ pub(super) fn creature_definition<'a>(
     permissions::require_cast_origin(defs, s, actor, id)?;
     match &defs[&object.card] {
         definition @ Definition::Creature { .. } => {
-            if !permissions::sorcery_timing(s, actor, id)
-                && !(s.turn.is_some()
-                    && continuous::current(defs, &s.state, id)
-                        .map(|v| v.abilities.contains("Flash"))
-                        .unwrap_or_else(|| definition.has_flash()))
-            {
-                return Err(Error::Timing);
-            }
+            creature_timing(defs, s, actor, id, definition)?;
             Ok(definition)
         }
         _ => Err(Error::IllegalObject),
     }
 }
+pub(super) fn creature_timing(
+    defs: &Definitions,
+    s: &Snapshot,
+    actor: Player,
+    id: ObjectId,
+    definition: &Definition,
+) -> Result<(), Error> {
+    if permissions::sorcery_timing(s, actor, id)
+        || s.turn.is_some()
+            && continuous::current(defs, &s.state, id)
+                .map(|v| v.abilities.contains("Flash"))
+                .unwrap_or_else(|| definition.has_flash())
+    {
+        Ok(())
+    } else {
+        Err(Error::Timing)
+    }
+}
+
 pub(super) fn cast_creature(
     defs: &Definitions,
     s: &mut Snapshot,
@@ -695,6 +713,16 @@ pub(super) fn cast_creature(
         casting::pay_cost(defs, s, actor, id, cost, None, &CastPayment::Mana(*payment))?;
         (casting::move_to_stack(defs, s, actor, id)?, None)
     };
+    finish_creature_cast(defs, s, actor, object, cost_choice)
+}
+
+pub(super) fn finish_creature_cast(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    actor: Player,
+    object: ObjectId,
+    cost_choice: Option<CastCostChoice>,
+) -> Result<(), Error> {
     s.stack.push(Spell {
         cost_choice,
         object,

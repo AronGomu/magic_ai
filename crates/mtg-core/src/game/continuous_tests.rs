@@ -612,6 +612,7 @@ fn removing_supported_graveyard_cda_uses_zero_for_star() {
             stats: Stats::GraveyardCardTypes {
                 power_offset: 0,
                 toughness_offset: 1,
+                controller_only: false,
             },
             keywords: Default::default(),
             abilities: Default::default(),

@@ -9,7 +9,11 @@ pub(super) enum Scope {
 
 impl Scope {
     pub(super) fn for_spell(defs: &Definitions, s: &Snapshot, spell: ObjectId) -> Self {
-        if continuous::types(defs, &s.state, spell).contains(&CardType::Creature) {
+        Self::for_types(&continuous::types(defs, &s.state, spell))
+    }
+
+    pub(super) fn for_types(types: &BTreeSet<CardType>) -> Self {
+        if types.contains(&CardType::Creature) {
             Self::Unrestricted
         } else {
             Self::NoncreatureSpell
@@ -73,27 +77,32 @@ impl Scope {
         }
         let nonmana = check_nonmana(s)?;
         if is_preview {
-            return Err(self.preview(defs, s, actor, cost.clone(), None));
+            return Err(Error::ManaPaymentPreview(Box::new(self.payment_prompt(
+                defs,
+                s,
+                actor,
+                cost.clone(),
+            ))));
         }
         Ok(nonmana)
     }
 
-    pub(super) fn preview(
+    pub(super) fn payment_prompt(
         self,
         defs: &Definitions,
         s: &Snapshot,
         actor: Player,
         cost: ManaCost,
-        delve: Option<DelvePrompt>,
-    ) -> Error {
-        Error::ManaPaymentPreview(Box::new(ManaPaymentPrompt {
+    ) -> ManaPaymentPrompt {
+        ManaPaymentPrompt {
             adventure: None,
             actor,
             cost,
             available: self.available(s, actor),
             mana_sources: sources(defs, s, actor),
-            delve,
-        }))
+            delve: None,
+            escape: None,
+        }
     }
 }
 
@@ -133,6 +142,8 @@ pub struct ManaPaymentPrompt {
     pub adventure: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub delve: Option<DelvePrompt>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub escape: Option<EscapePrompt>,
 }
 
 impl Action {
@@ -164,6 +175,7 @@ impl Action {
             Self::Cast { payment, .. }
             | Self::CastCreature { payment, .. }
             | Self::CastCreatureWithDelve { payment, .. }
+            | Self::CastCreatureWithEscape { payment, .. }
             | Self::CastSpell { payment, .. }
             | Self::CastSpellWithX { payment, .. }
             | Self::CastMode { payment, .. }
@@ -231,6 +243,15 @@ impl Action {
             _ => None,
         }
     }
+
+    /// Fill in the graveyard cards after staged mana abilities resolve.
+    pub fn with_escape_exiles(mut self, cards: Vec<ObjectId>) -> Option<Self> {
+        let Self::CastCreatureWithEscape { exile, .. } = &mut self else {
+            return None;
+        };
+        *exile = cards;
+        Some(self)
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -297,6 +318,7 @@ fn check_window(game: &Game<'_>, actor: Player, action: &Action) -> Result<(), E
         | Action::CastAlternative { .. }
         | Action::CastCreature { .. }
         | Action::CastCreatureWithDelve { .. }
+        | Action::CastCreatureWithEscape { .. }
         | Action::CastSpell { .. }
         | Action::CastSpellPaid { .. }
         | Action::CastSpellWithX { .. }

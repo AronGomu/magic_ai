@@ -79,10 +79,12 @@ mod deaths;
 mod delve;
 mod devour;
 mod draws;
+mod escape;
 mod mills;
 pub use deaths::{DeathSubject, DeathWatcher};
 pub use delve::{DelveCandidate, DelvePrompt};
 pub use devour::DevourPrompt;
+pub use escape::{EscapeCandidate, EscapePrompt};
 pub use mills::{MillAbility, MillPlayer, MillSourceZone, MillWatcher};
 mod entries;
 pub use draws::{DrawPlayer, DrawReplacement, DrawWatcher};
@@ -157,7 +159,7 @@ impl Mana {
         }
     }
 }
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize, Default)]
 pub struct ManaCost {
     /// Ordinary two-colored hybrid counts in HYBRID_COLORS order.
     #[serde(default, skip_serializing_if = "payments::no_hybrid")]
@@ -367,6 +369,8 @@ pub enum Stats {
     GraveyardCardTypes {
         power_offset: i16,
         toughness_offset: i16,
+        #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+        controller_only: bool,
     },
     ExiledWithSource,
 }
@@ -1184,6 +1188,11 @@ pub enum Action {
         exile: Vec<ObjectId>,
         payment: [u16; 6],
     },
+    CastCreatureWithEscape {
+        spell: ObjectId,
+        exile: Vec<ObjectId>,
+        payment: [u16; 6],
+    },
     PlayLand {
         land: ObjectId,
     },
@@ -1396,6 +1405,8 @@ pub struct CostPrompt {
     pub x: Option<XCost>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub delve: Option<DelvePrompt>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub escape: Option<EscapePrompt>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub alternative: Option<AlternativeCastOption>,
 }
@@ -2197,6 +2208,11 @@ impl<'a> Game<'a> {
                     },
                 )?
             }
+            Action::CastCreatureWithEscape {
+                spell,
+                exile,
+                payment,
+            } => escape::cast(self.definitions, s, actor, *spell, exile, payment)?,
             Action::Pass => {
                 s.passes += 1;
                 if s.passes == 1 {

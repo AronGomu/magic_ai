@@ -33,6 +33,7 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                     stats: Stats::GraveyardCardTypes {
                         power_offset: 0,
                         toughness_offset: 1,
+                        controller_only: false,
                     },
                 },
             ),
