@@ -1,0 +1,1865 @@
+{
+  "agreement_count": 24,
+  "fixture_sha256": "74b604d907ca430a4a62f587938059fa81011576f7338c509c2965492f53ab61",
+  "qualification_granted": false,
+  "unresolved": [
+    "short-library-One/forge",
+    "short-library-One/xmage",
+    "short-library-Two/forge",
+    "short-library-Two/xmage"
+  ],
+  "windows": {
+    "blocked-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "f16a5480bd560f61522bde5c222b90daef90563f537944152d9a4c48961bd335",
+        "rust": "e92cee7350d437cb4170097b1d43cbe96e7f89fd667e1ae82a5d1cadf0998935",
+        "xmage": "f16a5480bd560f61522bde5c222b90daef90563f537944152d9a4c48961bd335"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after": {
+          "exile": [
+            [
+              "Delver of Secrets"
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Barrowgoyf",
+              "Lotus Petal"
+            ],
+            [
+              "Grizzly Bears"
+            ]
+          ],
+          "library_sizes": [
+            3,
+            1
+          ],
+          "life": [
+            21,
+            20
+          ],
+          "own_hand": [],
+          "stack": 0,
+          "stats": null
+        },
+        "before": {
+          "exile": [
+            [
+              "Delver of Secrets"
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Lotus Petal"
+            ],
+            []
+          ],
+          "library_sizes": [
+            3,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "own_hand": [],
+          "stack": 0,
+          "stats": [
+            1,
+            2
+          ]
+        },
+        "dealt": {
+          "exile": [
+            [
+              "Delver of Secrets"
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Barrowgoyf",
+              "Lotus Petal"
+            ],
+            [
+              "Grizzly Bears"
+            ]
+          ],
+          "library_sizes": [
+            3,
+            1
+          ],
+          "life": [
+            21,
+            20
+          ],
+          "own_hand": [],
+          "stack": 0,
+          "stats": null
+        }
+      }
+    },
+    "blocked-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "f16a5480bd560f61522bde5c222b90daef90563f537944152d9a4c48961bd335",
+        "rust": "e92cee7350d437cb4170097b1d43cbe96e7f89fd667e1ae82a5d1cadf0998935",
+        "xmage": "f16a5480bd560f61522bde5c222b90daef90563f537944152d9a4c48961bd335"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after": {
+          "exile": [
+            [
+              "Delver of Secrets"
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Barrowgoyf",
+              "Lotus Petal"
+            ],
+            [
+              "Grizzly Bears"
+            ]
+          ],
+          "library_sizes": [
+            3,
+            1
+          ],
+          "life": [
+            21,
+            20
+          ],
+          "own_hand": [],
+          "stack": 0,
+          "stats": null
+        },
+        "before": {
+          "exile": [
+            [
+              "Delver of Secrets"
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Lotus Petal"
+            ],
+            []
+          ],
+          "library_sizes": [
+            3,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "own_hand": [],
+          "stack": 0,
+          "stats": [
+            1,
+            2
+          ]
+        },
+        "dealt": {
+          "exile": [
+            [
+              "Delver of Secrets"
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Barrowgoyf",
+              "Lotus Petal"
+            ],
+            [
+              "Grizzly Bears"
+            ]
+          ],
+          "library_sizes": [
+            3,
+            1
+          ],
+          "life": [
+            21,
+            20
+          ],
+          "own_hand": [],
+          "stack": 0,
+          "stats": null
+        }
+      }
+    },
+    "decline-mill-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "eb03bc887aa1c30e8aae69e3ab0245e5d8c67d29f4de9f8e08ea8e4a84f54717",
+        "rust": "66b11e3c41b5d6dba6c98e953a244c1678b80d20717605b0b592313883804163",
+        "xmage": "eb03bc887aa1c30e8aae69e3ab0245e5d8c67d29f4de9f8e08ea8e4a84f54717"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after": {
+          "exile": [
+            [
+              "Delver of Secrets"
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Lotus Petal"
+            ],
+            [
+              "Ponder"
+            ]
+          ],
+          "library_sizes": [
+            3,
+            1
+          ],
+          "life": [
+            22,
+            18
+          ],
+          "own_hand": [],
+          "stack": 0,
+          "stats": [
+            2,
+            3
+          ]
+        },
+        "before": {
+          "exile": [
+            [
+              "Delver of Secrets"
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Lotus Petal"
+            ],
+            [
+              "Ponder"
+            ]
+          ],
+          "library_sizes": [
+            3,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "own_hand": [],
+          "stack": 0,
+          "stats": [
+            2,
+            3
+          ]
+        },
+        "dealt": {
+          "exile": [
+            [
+              "Delver of Secrets"
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Lotus Petal"
+            ],
+            [
+              "Ponder"
+            ]
+          ],
+          "library_sizes": [
+            3,
+            1
+          ],
+          "life": [
+            22,
+            18
+          ],
+          "own_hand": [],
+          "stack": 1,
+          "stats": [
+            2,
+            3
+          ]
+        }
+      }
+    },
+    "decline-mill-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "eb03bc887aa1c30e8aae69e3ab0245e5d8c67d29f4de9f8e08ea8e4a84f54717",
+        "rust": "66b11e3c41b5d6dba6c98e953a244c1678b80d20717605b0b592313883804163",
+        "xmage": "eb03bc887aa1c30e8aae69e3ab0245e5d8c67d29f4de9f8e08ea8e4a84f54717"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after": {
+          "exile": [
+            [
+              "Delver of Secrets"
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Lotus Petal"
+            ],
+            [
+              "Ponder"
+            ]
+          ],
+          "library_sizes": [
+            3,
+            1
+          ],
+          "life": [
+            22,
+            18
+          ],
+          "own_hand": [],
+          "stack": 0,
+          "stats": [
+            2,
+            3
+          ]
+        },
+        "before": {
+          "exile": [
+            [
+              "Delver of Secrets"
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Lotus Petal"
+            ],
+            [
+              "Ponder"
+            ]
+          ],
+          "library_sizes": [
+            3,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "own_hand": [],
+          "stack": 0,
+          "stats": [
+            2,
+            3
+          ]
+        },
+        "dealt": {
+          "exile": [
+            [
+              "Delver of Secrets"
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Lotus Petal"
+            ],
+            [
+              "Ponder"
+            ]
+          ],
+          "library_sizes": [
+            3,
+            1
+          ],
+          "life": [
+            22,
+            18
+          ],
+          "own_hand": [],
+          "stack": 1,
+          "stats": [
+            2,
+            3
+          ]
+        }
+      }
+    },
+    "decline-recovery-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "966056def45e5dd41857aeeb06221f15cab75ddd435e5c81dae1db8db06a14ea",
+        "rust": "4df048788101f57caebca08f8574cdca6025f6a34929740dbf2739a192848f25",
+        "xmage": "966056def45e5dd41857aeeb06221f15cab75ddd435e5c81dae1db8db06a14ea"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after": {
+          "exile": [
+            [
+              "Delver of Secrets"
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Delver of Secrets",
+              "Grizzly Bears",
+              "Lotus Petal",
+              "Swamp"
+            ],
+            [
+              "Lotus Petal",
+              "Ponder",
+              "Swords to Plowshares"
+            ]
+          ],
+          "library_sizes": [
+            0,
+            1
+          ],
+          "life": [
+            23,
+            17
+          ],
+          "own_hand": [],
+          "stack": 0,
+          "stats": [
+            5,
+            6
+          ]
+        },
+        "before": {
+          "exile": [
+            [
+              "Delver of Secrets"
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Lotus Petal"
+            ],
+            [
+              "Lotus Petal",
+              "Ponder",
+              "Swords to Plowshares"
+            ]
+          ],
+          "library_sizes": [
+            3,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "own_hand": [],
+          "stack": 0,
+          "stats": [
+            3,
+            4
+          ]
+        },
+        "dealt": {
+          "exile": [
+            [
+              "Delver of Secrets"
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Lotus Petal"
+            ],
+            [
+              "Lotus Petal",
+              "Ponder",
+              "Swords to Plowshares"
+            ]
+          ],
+          "library_sizes": [
+            3,
+            1
+          ],
+          "life": [
+            23,
+            17
+          ],
+          "own_hand": [],
+          "stack": 1,
+          "stats": [
+            3,
+            4
+          ]
+        }
+      }
+    },
+    "decline-recovery-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "966056def45e5dd41857aeeb06221f15cab75ddd435e5c81dae1db8db06a14ea",
+        "rust": "4df048788101f57caebca08f8574cdca6025f6a34929740dbf2739a192848f25",
+        "xmage": "966056def45e5dd41857aeeb06221f15cab75ddd435e5c81dae1db8db06a14ea"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after": {
+          "exile": [
+            [
+              "Delver of Secrets"
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Delver of Secrets",
+              "Grizzly Bears",
+              "Lotus Petal",
+              "Swamp"
+            ],
+            [
+              "Lotus Petal",
+              "Ponder",
+              "Swords to Plowshares"
+            ]
+          ],
+          "library_sizes": [
+            0,
+            1
+          ],
+          "life": [
+            23,
+            17
+          ],
+          "own_hand": [],
+          "stack": 0,
+          "stats": [
+            5,
+            6
+          ]
+        },
+        "before": {
+          "exile": [
+            [
+              "Delver of Secrets"
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Lotus Petal"
+            ],
+            [
+              "Lotus Petal",
+              "Ponder",
+              "Swords to Plowshares"
+            ]
+          ],
+          "library_sizes": [
+            3,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "own_hand": [],
+          "stack": 0,
+          "stats": [
+            3,
+            4
+          ]
+        },
+        "dealt": {
+          "exile": [
+            [
+              "Delver of Secrets"
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Lotus Petal"
+            ],
+            [
+              "Lotus Petal",
+              "Ponder",
+              "Swords to Plowshares"
+            ]
+          ],
+          "library_sizes": [
+            3,
+            1
+          ],
+          "life": [
+            23,
+            17
+          ],
+          "own_hand": [],
+          "stack": 1,
+          "stats": [
+            3,
+            4
+          ]
+        }
+      }
+    },
+    "no-creature-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "4d16e7874786cc999c7ea715ab62dc62366d24d5a2bed09fb01569af5c20f24d",
+        "rust": "caa4cce00959a284280268dbc382148fd02dfada783664b97b081f0e3f7eabab",
+        "xmage": "4d16e7874786cc999c7ea715ab62dc62366d24d5a2bed09fb01569af5c20f24d"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after": {
+          "exile": [
+            [
+              "Delver of Secrets"
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Brainstorm",
+              "Lotus Petal",
+              "Swamp"
+            ],
+            [
+              "Ponder"
+            ]
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "life": [
+            22,
+            18
+          ],
+          "own_hand": [],
+          "stack": 0,
+          "stats": [
+            4,
+            5
+          ]
+        },
+        "before": {
+          "exile": [
+            [
+              "Delver of Secrets"
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Lotus Petal"
+            ],
+            [
+              "Ponder"
+            ]
+          ],
+          "library_sizes": [
+            3,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "own_hand": [],
+          "stack": 0,
+          "stats": [
+            2,
+            3
+          ]
+        },
+        "dealt": {
+          "exile": [
+            [
+              "Delver of Secrets"
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Lotus Petal"
+            ],
+            [
+              "Ponder"
+            ]
+          ],
+          "library_sizes": [
+            3,
+            1
+          ],
+          "life": [
+            22,
+            18
+          ],
+          "own_hand": [],
+          "stack": 1,
+          "stats": [
+            2,
+            3
+          ]
+        }
+      }
+    },
+    "no-creature-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "4d16e7874786cc999c7ea715ab62dc62366d24d5a2bed09fb01569af5c20f24d",
+        "rust": "caa4cce00959a284280268dbc382148fd02dfada783664b97b081f0e3f7eabab",
+        "xmage": "4d16e7874786cc999c7ea715ab62dc62366d24d5a2bed09fb01569af5c20f24d"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after": {
+          "exile": [
+            [
+              "Delver of Secrets"
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Brainstorm",
+              "Lotus Petal",
+              "Swamp"
+            ],
+            [
+              "Ponder"
+            ]
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "life": [
+            22,
+            18
+          ],
+          "own_hand": [],
+          "stack": 0,
+          "stats": [
+            4,
+            5
+          ]
+        },
+        "before": {
+          "exile": [
+            [
+              "Delver of Secrets"
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Lotus Petal"
+            ],
+            [
+              "Ponder"
+            ]
+          ],
+          "library_sizes": [
+            3,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "own_hand": [],
+          "stack": 0,
+          "stats": [
+            2,
+            3
+          ]
+        },
+        "dealt": {
+          "exile": [
+            [
+              "Delver of Secrets"
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Lotus Petal"
+            ],
+            [
+              "Ponder"
+            ]
+          ],
+          "library_sizes": [
+            3,
+            1
+          ],
+          "life": [
+            22,
+            18
+          ],
+          "own_hand": [],
+          "stack": 1,
+          "stats": [
+            2,
+            3
+          ]
+        }
+      }
+    },
+    "replacement-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "36304a400448a3d564b6eb8787c336bfc9e40b8c4a248fc54d33c829ca1cbe62",
+        "rust": "2e0f6b690fd84b4e43c46ab423aa43ca5dcef9510aa5be27322aff720559863e",
+        "xmage": "36304a400448a3d564b6eb8787c336bfc9e40b8c4a248fc54d33c829ca1cbe62"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after": {
+          "exile": [
+            [
+              "Delver of Secrets",
+              "Swamp"
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Lotus Petal"
+            ],
+            [
+              "Ponder"
+            ]
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "life": [
+            22,
+            18
+          ],
+          "own_hand": [
+            "Delver of Secrets"
+          ],
+          "stack": 0,
+          "stats": [
+            2,
+            3
+          ]
+        },
+        "before": {
+          "exile": [
+            [
+              "Delver of Secrets"
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Lotus Petal"
+            ],
+            [
+              "Ponder"
+            ]
+          ],
+          "library_sizes": [
+            3,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "own_hand": [],
+          "stack": 0,
+          "stats": [
+            2,
+            3
+          ]
+        },
+        "dealt": {
+          "exile": [
+            [
+              "Delver of Secrets"
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Lotus Petal"
+            ],
+            [
+              "Ponder"
+            ]
+          ],
+          "library_sizes": [
+            3,
+            1
+          ],
+          "life": [
+            22,
+            18
+          ],
+          "own_hand": [],
+          "stack": 1,
+          "stats": [
+            2,
+            3
+          ]
+        }
+      }
+    },
+    "replacement-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "36304a400448a3d564b6eb8787c336bfc9e40b8c4a248fc54d33c829ca1cbe62",
+        "rust": "2e0f6b690fd84b4e43c46ab423aa43ca5dcef9510aa5be27322aff720559863e",
+        "xmage": "36304a400448a3d564b6eb8787c336bfc9e40b8c4a248fc54d33c829ca1cbe62"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after": {
+          "exile": [
+            [
+              "Delver of Secrets",
+              "Swamp"
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Lotus Petal"
+            ],
+            [
+              "Ponder"
+            ]
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "life": [
+            22,
+            18
+          ],
+          "own_hand": [
+            "Delver of Secrets"
+          ],
+          "stack": 0,
+          "stats": [
+            2,
+            3
+          ]
+        },
+        "before": {
+          "exile": [
+            [
+              "Delver of Secrets"
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Lotus Petal"
+            ],
+            [
+              "Ponder"
+            ]
+          ],
+          "library_sizes": [
+            3,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "own_hand": [],
+          "stack": 0,
+          "stats": [
+            2,
+            3
+          ]
+        },
+        "dealt": {
+          "exile": [
+            [
+              "Delver of Secrets"
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Lotus Petal"
+            ],
+            [
+              "Ponder"
+            ]
+          ],
+          "library_sizes": [
+            3,
+            1
+          ],
+          "life": [
+            22,
+            18
+          ],
+          "own_hand": [],
+          "stack": 1,
+          "stats": [
+            2,
+            3
+          ]
+        }
+      }
+    },
+    "short-library-One": {
+      "differences": {
+        "forge": {
+          "after": {
+            "exile": [
+              [
+                "Delver of Secrets"
+              ],
+              []
+            ],
+            "graveyards": [
+              [
+                "Lotus Petal",
+                "Swamp"
+              ],
+              [
+                "Ponder"
+              ]
+            ],
+            "library_sizes": [
+              0,
+              1
+            ],
+            "life": [
+              22,
+              18
+            ],
+            "own_hand": [],
+            "stack": 0,
+            "stats": [
+              3,
+              4
+            ]
+          },
+          "before": {
+            "exile": [
+              [
+                "Delver of Secrets"
+              ],
+              []
+            ],
+            "graveyards": [
+              [
+                "Lotus Petal"
+              ],
+              [
+                "Ponder"
+              ]
+            ],
+            "library_sizes": [
+              1,
+              1
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "own_hand": [],
+            "stack": 0,
+            "stats": [
+              2,
+              3
+            ]
+          },
+          "dealt": {
+            "exile": [
+              [
+                "Delver of Secrets"
+              ],
+              []
+            ],
+            "graveyards": [
+              [
+                "Lotus Petal"
+              ],
+              [
+                "Ponder"
+              ]
+            ],
+            "library_sizes": [
+              1,
+              1
+            ],
+            "life": [
+              22,
+              18
+            ],
+            "own_hand": [],
+            "stack": 1,
+            "stats": [
+              2,
+              3
+            ]
+          }
+        },
+        "xmage": {
+          "after": {
+            "exile": [
+              [
+                "Delver of Secrets"
+              ],
+              []
+            ],
+            "graveyards": [
+              [
+                "Lotus Petal",
+                "Swamp"
+              ],
+              [
+                "Ponder"
+              ]
+            ],
+            "library_sizes": [
+              0,
+              1
+            ],
+            "life": [
+              22,
+              18
+            ],
+            "own_hand": [],
+            "stack": 0,
+            "stats": [
+              3,
+              4
+            ]
+          },
+          "before": {
+            "exile": [
+              [
+                "Delver of Secrets"
+              ],
+              []
+            ],
+            "graveyards": [
+              [
+                "Lotus Petal"
+              ],
+              [
+                "Ponder"
+              ]
+            ],
+            "library_sizes": [
+              1,
+              1
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "own_hand": [],
+            "stack": 0,
+            "stats": [
+              2,
+              3
+            ]
+          },
+          "dealt": {
+            "exile": [
+              [
+                "Delver of Secrets"
+              ],
+              []
+            ],
+            "graveyards": [
+              [
+                "Lotus Petal"
+              ],
+              [
+                "Ponder"
+              ]
+            ],
+            "library_sizes": [
+              1,
+              1
+            ],
+            "life": [
+              22,
+              18
+            ],
+            "own_hand": [],
+            "stack": 1,
+            "stats": [
+              2,
+              3
+            ]
+          }
+        }
+      },
+      "inputs_sha256": {
+        "forge": "8ce928910874b1c442efb6c40c451a8d2d627b1aff11a71eedfc60dd5d2d24f8",
+        "rust": "5879d984fe326b11222b015b91c55fcb9d29d351481decb0e68a39945cb7c485",
+        "xmage": "8ce928910874b1c442efb6c40c451a8d2d627b1aff11a71eedfc60dd5d2d24f8"
+      },
+      "matches_rust": {
+        "forge": false,
+        "xmage": false
+      },
+      "rust": {
+        "after": {
+          "exile": [
+            [
+              "Delver of Secrets"
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Lotus Petal"
+            ],
+            [
+              "Ponder"
+            ]
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "life": [
+            22,
+            18
+          ],
+          "own_hand": [],
+          "stack": 0,
+          "stats": [
+            2,
+            3
+          ]
+        },
+        "before": {
+          "exile": [
+            [
+              "Delver of Secrets"
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Lotus Petal"
+            ],
+            [
+              "Ponder"
+            ]
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "own_hand": [],
+          "stack": 0,
+          "stats": [
+            2,
+            3
+          ]
+        },
+        "dealt": {
+          "exile": [
+            [
+              "Delver of Secrets"
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Lotus Petal"
+            ],
+            [
+              "Ponder"
+            ]
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "life": [
+            22,
+            18
+          ],
+          "own_hand": [],
+          "stack": 1,
+          "stats": [
+            2,
+            3
+          ]
+        }
+      }
+    },
+    "short-library-Two": {
+      "differences": {
+        "forge": {
+          "after": {
+            "exile": [
+              [
+                "Delver of Secrets"
+              ],
+              []
+            ],
+            "graveyards": [
+              [
+                "Lotus Petal",
+                "Swamp"
+              ],
+              [
+                "Ponder"
+              ]
+            ],
+            "library_sizes": [
+              0,
+              1
+            ],
+            "life": [
+              22,
+              18
+            ],
+            "own_hand": [],
+            "stack": 0,
+            "stats": [
+              3,
+              4
+            ]
+          },
+          "before": {
+            "exile": [
+              [
+                "Delver of Secrets"
+              ],
+              []
+            ],
+            "graveyards": [
+              [
+                "Lotus Petal"
+              ],
+              [
+                "Ponder"
+              ]
+            ],
+            "library_sizes": [
+              1,
+              1
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "own_hand": [],
+            "stack": 0,
+            "stats": [
+              2,
+              3
+            ]
+          },
+          "dealt": {
+            "exile": [
+              [
+                "Delver of Secrets"
+              ],
+              []
+            ],
+            "graveyards": [
+              [
+                "Lotus Petal"
+              ],
+              [
+                "Ponder"
+              ]
+            ],
+            "library_sizes": [
+              1,
+              1
+            ],
+            "life": [
+              22,
+              18
+            ],
+            "own_hand": [],
+            "stack": 1,
+            "stats": [
+              2,
+              3
+            ]
+          }
+        },
+        "xmage": {
+          "after": {
+            "exile": [
+              [
+                "Delver of Secrets"
+              ],
+              []
+            ],
+            "graveyards": [
+              [
+                "Lotus Petal",
+                "Swamp"
+              ],
+              [
+                "Ponder"
+              ]
+            ],
+            "library_sizes": [
+              0,
+              1
+            ],
+            "life": [
+              22,
+              18
+            ],
+            "own_hand": [],
+            "stack": 0,
+            "stats": [
+              3,
+              4
+            ]
+          },
+          "before": {
+            "exile": [
+              [
+                "Delver of Secrets"
+              ],
+              []
+            ],
+            "graveyards": [
+              [
+                "Lotus Petal"
+              ],
+              [
+                "Ponder"
+              ]
+            ],
+            "library_sizes": [
+              1,
+              1
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "own_hand": [],
+            "stack": 0,
+            "stats": [
+              2,
+              3
+            ]
+          },
+          "dealt": {
+            "exile": [
+              [
+                "Delver of Secrets"
+              ],
+              []
+            ],
+            "graveyards": [
+              [
+                "Lotus Petal"
+              ],
+              [
+                "Ponder"
+              ]
+            ],
+            "library_sizes": [
+              1,
+              1
+            ],
+            "life": [
+              22,
+              18
+            ],
+            "own_hand": [],
+            "stack": 1,
+            "stats": [
+              2,
+              3
+            ]
+          }
+        }
+      },
+      "inputs_sha256": {
+        "forge": "8ce928910874b1c442efb6c40c451a8d2d627b1aff11a71eedfc60dd5d2d24f8",
+        "rust": "5879d984fe326b11222b015b91c55fcb9d29d351481decb0e68a39945cb7c485",
+        "xmage": "8ce928910874b1c442efb6c40c451a8d2d627b1aff11a71eedfc60dd5d2d24f8"
+      },
+      "matches_rust": {
+        "forge": false,
+        "xmage": false
+      },
+      "rust": {
+        "after": {
+          "exile": [
+            [
+              "Delver of Secrets"
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Lotus Petal"
+            ],
+            [
+              "Ponder"
+            ]
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "life": [
+            22,
+            18
+          ],
+          "own_hand": [],
+          "stack": 0,
+          "stats": [
+            2,
+            3
+          ]
+        },
+        "before": {
+          "exile": [
+            [
+              "Delver of Secrets"
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Lotus Petal"
+            ],
+            [
+              "Ponder"
+            ]
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "own_hand": [],
+          "stack": 0,
+          "stats": [
+            2,
+            3
+          ]
+        },
+        "dealt": {
+          "exile": [
+            [
+              "Delver of Secrets"
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Lotus Petal"
+            ],
+            [
+              "Ponder"
+            ]
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "life": [
+            22,
+            18
+          ],
+          "own_hand": [],
+          "stack": 1,
+          "stats": [
+            2,
+            3
+          ]
+        }
+      }
+    },
+    "take-creature-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "7af68de23ed876253d8b65998997ad8cfc4a6578880b4e875e35ec731e66d5bd",
+        "rust": "679d72e783d07cba57285abe6eb39b0c0453b870c031fd93012dc3c0a8c56106",
+        "xmage": "7af68de23ed876253d8b65998997ad8cfc4a6578880b4e875e35ec731e66d5bd"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after": {
+          "exile": [
+            [
+              "Delver of Secrets"
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Lotus Petal",
+              "Swamp"
+            ],
+            [
+              "Ponder"
+            ]
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "life": [
+            22,
+            18
+          ],
+          "own_hand": [
+            "Delver of Secrets"
+          ],
+          "stack": 0,
+          "stats": [
+            3,
+            4
+          ]
+        },
+        "before": {
+          "exile": [
+            [
+              "Delver of Secrets"
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Lotus Petal"
+            ],
+            [
+              "Ponder"
+            ]
+          ],
+          "library_sizes": [
+            3,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "own_hand": [],
+          "stack": 0,
+          "stats": [
+            2,
+            3
+          ]
+        },
+        "dealt": {
+          "exile": [
+            [
+              "Delver of Secrets"
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Lotus Petal"
+            ],
+            [
+              "Ponder"
+            ]
+          ],
+          "library_sizes": [
+            3,
+            1
+          ],
+          "life": [
+            22,
+            18
+          ],
+          "own_hand": [],
+          "stack": 1,
+          "stats": [
+            2,
+            3
+          ]
+        }
+      }
+    },
+    "take-creature-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "7af68de23ed876253d8b65998997ad8cfc4a6578880b4e875e35ec731e66d5bd",
+        "rust": "679d72e783d07cba57285abe6eb39b0c0453b870c031fd93012dc3c0a8c56106",
+        "xmage": "7af68de23ed876253d8b65998997ad8cfc4a6578880b4e875e35ec731e66d5bd"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after": {
+          "exile": [
+            [
+              "Delver of Secrets"
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Lotus Petal",
+              "Swamp"
+            ],
+            [
+              "Ponder"
+            ]
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "life": [
+            22,
+            18
+          ],
+          "own_hand": [
+            "Delver of Secrets"
+          ],
+          "stack": 0,
+          "stats": [
+            3,
+            4
+          ]
+        },
+        "before": {
+          "exile": [
+            [
+              "Delver of Secrets"
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Lotus Petal"
+            ],
+            [
+              "Ponder"
+            ]
+          ],
+          "library_sizes": [
+            3,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "own_hand": [],
+          "stack": 0,
+          "stats": [
+            2,
+            3
+          ]
+        },
+        "dealt": {
+          "exile": [
+            [
+              "Delver of Secrets"
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Lotus Petal"
+            ],
+            [
+              "Ponder"
+            ]
+          ],
+          "library_sizes": [
+            3,
+            1
+          ],
+          "life": [
+            22,
+            18
+          ],
+          "own_hand": [],
+          "stack": 1,
+          "stats": [
+            2,
+            3
+          ]
+        }
+      }
+    }
+  }
+}

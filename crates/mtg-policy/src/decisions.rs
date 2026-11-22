@@ -176,6 +176,13 @@ impl TurnPolicy {
             ResolutionPrompt::MayPutGraveyardCardOnLibraryTop { .. } => {
                 ResolutionChoice::PutGraveyardCardOnLibraryTop { put_card: true }
             }
+            ResolutionPrompt::MayMill { .. } => ResolutionChoice::MayMill { mill: true },
+            ResolutionPrompt::PutMilledCardInHand { cards, .. } => {
+                budget.spend(cards.len() as u64)?;
+                ResolutionChoice::PutMilledCardInHand {
+                    card: cards.first().map(|card| card.id),
+                }
+            }
             ResolutionPrompt::ExilePlayPermission { cards, .. } => {
                 budget.spend(cards.len() as u64)?;
                 ResolutionChoice::ExilePlayPermission {

@@ -2209,6 +2209,58 @@ impl Form {
                     }),
                 );
             }
+            ResolutionPrompt::MayMill { count, .. } => {
+                ui.heading(format!(
+                    "Mill {count} {}?",
+                    if *count == 1 { "card" } else { "cards" }
+                ));
+                let mill = submit(
+                    ui,
+                    "Mill",
+                    Some(Action::Resolve {
+                        choice: ResolutionChoice::MayMill { mill: true },
+                    }),
+                );
+                let decline = submit(
+                    ui,
+                    "Decline milling",
+                    Some(Action::Resolve {
+                        choice: ResolutionChoice::MayMill { mill: false },
+                    }),
+                );
+                return mill.or(decline);
+            }
+            ResolutionPrompt::PutMilledCardInHand { cards, .. } => {
+                ui.heading("Put a milled card into your hand?");
+                for card in cards {
+                    ui.push_id(card.id.0, |ui| {
+                        ui.radio_value(
+                            &mut self.selected,
+                            vec![card.id],
+                            format!("{} #{}", card.card, card.id.0),
+                        );
+                    });
+                }
+                if let Some(intent) = submit(
+                    ui,
+                    "Put into hand",
+                    self.selected
+                        .first()
+                        .filter(|&&id| cards.iter().any(|card| card.id == id))
+                        .map(|&card| Action::Resolve {
+                            choice: ResolutionChoice::PutMilledCardInHand { card: Some(card) },
+                        }),
+                ) {
+                    return Some(intent);
+                }
+                return submit(
+                    ui,
+                    "Decline putting a card into hand",
+                    Some(Action::Resolve {
+                        choice: ResolutionChoice::PutMilledCardInHand { card: None },
+                    }),
+                );
+            }
             ResolutionPrompt::MayPutGraveyardCardOnLibraryTop { target, .. } => {
                 ui.heading("Put a card on top of your library?");
                 ui.label(format!("{} is in your graveyard.", name(names, *target)));

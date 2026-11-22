@@ -1,0 +1,3246 @@
+{
+  "affected_variants": {
+    "03cff6005dd008dd0bb699d947067133c6eb84751d13372736e6e61d15ce9b1e": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 6,
+        "with_barrowgoyf": 5,
+        "with_both_hypothetical": 5,
+        "with_sheriff_only_hypothetical": 6
+      },
+      "play_accepted": false
+    },
+    "04ecad83fe6a26dd9d674427290f76712219a6b8ecbb108f9747874387d8a08d": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 6,
+        "with_barrowgoyf": 5,
+        "with_both_hypothetical": 5,
+        "with_sheriff_only_hypothetical": 6
+      },
+      "play_accepted": false
+    },
+    "0573c8bf25e15b096f763c41bf30f3f4c629c6b582b9120f2b5bfcca506e7769": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "missing_definition_counts": {
+        "base": 11,
+        "with_barrowgoyf": 10,
+        "with_both_hypothetical": 10,
+        "with_sheriff_only_hypothetical": 11
+      },
+      "play_accepted": false
+    },
+    "076ba6f3fa5d0edd9f8b9e4464d84ed2414eff9b5cee4de4084cdbb8afea3034": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 6,
+        "with_barrowgoyf": 5,
+        "with_both_hypothetical": 5,
+        "with_sheriff_only_hypothetical": 6
+      },
+      "play_accepted": false
+    },
+    "088d7b06bf4cf9d3957504bd36c5a9a94e127605e1ade688c37068f34b7af441": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "missing_definition_counts": {
+        "base": 14,
+        "with_barrowgoyf": 13,
+        "with_both_hypothetical": 13,
+        "with_sheriff_only_hypothetical": 14
+      },
+      "play_accepted": false
+    },
+    "0a7e3a774d047ed2fb19c15400191a4910fabf24de6513f6f67b1d53b4bc4180": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 9,
+        "with_barrowgoyf": 8,
+        "with_both_hypothetical": 8,
+        "with_sheriff_only_hypothetical": 9
+      },
+      "play_accepted": false
+    },
+    "0a8b0f7a91ea6b22bb599b5f6545e77a2253afb9ccdb6aa171dc8550d053daee": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 6,
+        "with_barrowgoyf": 5,
+        "with_both_hypothetical": 5,
+        "with_sheriff_only_hypothetical": 6
+      },
+      "play_accepted": false
+    },
+    "0b000f6bc330f2417bf4ff334c40f6c667035788cfee24f12126fdb87ec34a36": {
+      "copies": {
+        "main": 1,
+        "sideboard": 1
+      },
+      "missing_definition_counts": {
+        "base": 7,
+        "with_barrowgoyf": 6,
+        "with_both_hypothetical": 5,
+        "with_sheriff_only_hypothetical": 6
+      },
+      "play_accepted": false
+    },
+    "0b114c62c212b122b1981c8a3ad392a9d790b29060aa6f2d5b9d5eef4e19653f": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "missing_definition_counts": {
+        "base": 13,
+        "with_barrowgoyf": 12,
+        "with_both_hypothetical": 12,
+        "with_sheriff_only_hypothetical": 13
+      },
+      "play_accepted": false
+    },
+    "0b64bfffaefd365df8978d9aaf312238b9f047844efcaf876a2d2fd0fff51f6b": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "missing_definition_counts": {
+        "base": 12,
+        "with_barrowgoyf": 11,
+        "with_both_hypothetical": 11,
+        "with_sheriff_only_hypothetical": 12
+      },
+      "play_accepted": false
+    },
+    "0be27630ea7d444cd0e8a402100d1406abbf4dfb2bb9feb42c11dad419816619": {
+      "copies": {
+        "main": 0,
+        "sideboard": 4
+      },
+      "missing_definition_counts": {
+        "base": 13,
+        "with_barrowgoyf": 12,
+        "with_both_hypothetical": 12,
+        "with_sheriff_only_hypothetical": 13
+      },
+      "play_accepted": false
+    },
+    "0d53c0c58445fc355f0d59209f3cf5523bf826236622a668717247125f341021": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definition_counts": {
+        "base": 6,
+        "with_barrowgoyf": 5,
+        "with_both_hypothetical": 5,
+        "with_sheriff_only_hypothetical": 6
+      },
+      "play_accepted": false
+    },
+    "0f4f5ccadb1b8e49a7eea945c5777591b75388eb0fbd99856108338bf0ba3ffb": {
+      "copies": {
+        "main": 0,
+        "sideboard": 4
+      },
+      "missing_definition_counts": {
+        "base": 15,
+        "with_barrowgoyf": 14,
+        "with_both_hypothetical": 14,
+        "with_sheriff_only_hypothetical": 15
+      },
+      "play_accepted": false
+    },
+    "102045b9c6fa829d354557772416a66bc52ae3f3ef5dfa2e8645147181cd8042": {
+      "copies": {
+        "main": 0,
+        "sideboard": 4
+      },
+      "missing_definition_counts": {
+        "base": 13,
+        "with_barrowgoyf": 12,
+        "with_both_hypothetical": 12,
+        "with_sheriff_only_hypothetical": 13
+      },
+      "play_accepted": false
+    },
+    "11c2b1dc237a00e56f52b1c9755cdf861f48f8e8fe5d53bc14f88e6b4090f072": {
+      "copies": {
+        "main": 1,
+        "sideboard": 1
+      },
+      "missing_definition_counts": {
+        "base": 8,
+        "with_barrowgoyf": 7,
+        "with_both_hypothetical": 7,
+        "with_sheriff_only_hypothetical": 8
+      },
+      "play_accepted": false
+    },
+    "128e512685848ca1a9b2cf636fcdd554a1b78a1e234bf7249e6b57f73dbddf25": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_barrowgoyf": 4,
+        "with_both_hypothetical": 4,
+        "with_sheriff_only_hypothetical": 5
+      },
+      "play_accepted": false
+    },
+    "12d0f319dc67839d739c4b925c0acabd2806eefc3d3bd970ee351f2b7490268e": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_barrowgoyf": 4,
+        "with_both_hypothetical": 4,
+        "with_sheriff_only_hypothetical": 5
+      },
+      "play_accepted": false
+    },
+    "13002722e369882fa3541b4318539f3fba460bee082bdf14ef757516eca6e003": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "missing_definition_counts": {
+        "base": 12,
+        "with_barrowgoyf": 11,
+        "with_both_hypothetical": 11,
+        "with_sheriff_only_hypothetical": 12
+      },
+      "play_accepted": false
+    },
+    "13791e3d7baf802827376d87462bfaae2b86a49737e73bebb01bbb475ce2d0f4": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "missing_definition_counts": {
+        "base": 12,
+        "with_barrowgoyf": 11,
+        "with_both_hypothetical": 11,
+        "with_sheriff_only_hypothetical": 12
+      },
+      "play_accepted": false
+    },
+    "13a0d9a7a06874138bcdb0db3a8becb4764c24c70ab6b4036ef783de72ea6de6": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 6,
+        "with_barrowgoyf": 5,
+        "with_both_hypothetical": 5,
+        "with_sheriff_only_hypothetical": 6
+      },
+      "play_accepted": false
+    },
+    "14613de09a0f07a5c1e2888d21244115c06104f7b04d568d332b1dd2bd21b47d": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_barrowgoyf": 4,
+        "with_both_hypothetical": 4,
+        "with_sheriff_only_hypothetical": 5
+      },
+      "play_accepted": false
+    },
+    "14e2459edff63f3bd457648eb3f49278b4447cf14c6d8ac9e4ee92e21cb9e7cd": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "missing_definition_counts": {
+        "base": 13,
+        "with_barrowgoyf": 12,
+        "with_both_hypothetical": 12,
+        "with_sheriff_only_hypothetical": 13
+      },
+      "play_accepted": false
+    },
+    "14fb3902a46e94d538b3b709f2428210e40a12355661127ba2c52b84e4b8ac6d": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "missing_definition_counts": {
+        "base": 13,
+        "with_barrowgoyf": 12,
+        "with_both_hypothetical": 12,
+        "with_sheriff_only_hypothetical": 13
+      },
+      "play_accepted": false
+    },
+    "167a031cbeb52b038708143164109851bb44de4d5e857fdb8d7a9236cf4930ac": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definition_counts": {
+        "base": 8,
+        "with_barrowgoyf": 7,
+        "with_both_hypothetical": 7,
+        "with_sheriff_only_hypothetical": 8
+      },
+      "play_accepted": false
+    },
+    "16c22cff143f23beee9a47668fb7447d020c03da5d64fca86d62d06e1d37c28d": {
+      "copies": {
+        "main": 0,
+        "sideboard": 4
+      },
+      "missing_definition_counts": {
+        "base": 10,
+        "with_barrowgoyf": 9,
+        "with_both_hypothetical": 9,
+        "with_sheriff_only_hypothetical": 10
+      },
+      "play_accepted": false
+    },
+    "175c4f0f0a03fbca55e14a10dcab17e6866c6640a7d47c1ff9bea6769ff124c7": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "missing_definition_counts": {
+        "base": 25,
+        "with_barrowgoyf": 24,
+        "with_both_hypothetical": 24,
+        "with_sheriff_only_hypothetical": 25
+      },
+      "play_accepted": false
+    },
+    "18d05e13c14993a8732df8bc0f8f32168c8d2d0fd05bf4cb8b611aea8f1bbb2c": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 22,
+        "with_barrowgoyf": 21,
+        "with_both_hypothetical": 21,
+        "with_sheriff_only_hypothetical": 22
+      },
+      "play_accepted": false
+    },
+    "1a1cdaeeaacfe8876af71e827dc48ebbd6017d6509d17ab28e600e3b11f8c235": {
+      "copies": {
+        "main": 0,
+        "sideboard": 4
+      },
+      "missing_definition_counts": {
+        "base": 17,
+        "with_barrowgoyf": 16,
+        "with_both_hypothetical": 16,
+        "with_sheriff_only_hypothetical": 17
+      },
+      "play_accepted": false
+    },
+    "1c56e525c76b893c5bd73fe3ac328de90e7354929ccf2cd7331ea20d0525deec": {
+      "copies": {
+        "main": 1,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 12,
+        "with_barrowgoyf": 11,
+        "with_both_hypothetical": 11,
+        "with_sheriff_only_hypothetical": 12
+      },
+      "play_accepted": false
+    },
+    "1e07e9475b17aa2e2313071572e05f2192a251a0fd93d99651ec326d37046f8a": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_barrowgoyf": 4,
+        "with_both_hypothetical": 4,
+        "with_sheriff_only_hypothetical": 5
+      },
+      "play_accepted": false
+    },
+    "1f973dd0f6673edf3386e313152850c3b3466f76f9f63954cab7ab0cb900bf4a": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_barrowgoyf": 4,
+        "with_both_hypothetical": 4,
+        "with_sheriff_only_hypothetical": 5
+      },
+      "play_accepted": false
+    },
+    "21e01b8ec2ee7053b92014d647b835fd2f54941b6c382b6c127b6db7b683b3c6": {
+      "copies": {
+        "main": 0,
+        "sideboard": 4
+      },
+      "missing_definition_counts": {
+        "base": 12,
+        "with_barrowgoyf": 11,
+        "with_both_hypothetical": 11,
+        "with_sheriff_only_hypothetical": 12
+      },
+      "play_accepted": false
+    },
+    "21f120e493380e361b8dcb2636a27c53260733e8895bad55b73197ad5cf3e10d": {
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 6,
+        "with_barrowgoyf": 5,
+        "with_both_hypothetical": 5,
+        "with_sheriff_only_hypothetical": 6
+      },
+      "play_accepted": false
+    },
+    "22178ae7e6b062aed39ba424e5d496e63514f0f9258ef09da10f2962e4c7f6a3": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 11,
+        "with_barrowgoyf": 10,
+        "with_both_hypothetical": 10,
+        "with_sheriff_only_hypothetical": 11
+      },
+      "play_accepted": false
+    },
+    "224a5ca5252d76fc26b12a29d041f6dd635cbc6ddb7ad93be51682c294139c7c": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "missing_definition_counts": {
+        "base": 13,
+        "with_barrowgoyf": 12,
+        "with_both_hypothetical": 12,
+        "with_sheriff_only_hypothetical": 13
+      },
+      "play_accepted": false
+    },
+    "250d1011ebd97eb9e4a7cc4a4dc4aaf87b6a43af6570f104c1e49a86233f94ae": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 8,
+        "with_barrowgoyf": 7,
+        "with_both_hypothetical": 7,
+        "with_sheriff_only_hypothetical": 8
+      },
+      "play_accepted": false
+    },
+    "25c3256d6674c9ed2a8395bb42f266a451e44ac263be5293ed705f126edefb0f": {
+      "copies": {
+        "main": 3,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_barrowgoyf": 3,
+        "with_both_hypothetical": 3,
+        "with_sheriff_only_hypothetical": 4
+      },
+      "play_accepted": false
+    },
+    "2664554edf9e3193d2174d7c909e18d5628c878cca0ab1557695f06fcae73f2a": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "missing_definition_counts": {
+        "base": 13,
+        "with_barrowgoyf": 12,
+        "with_both_hypothetical": 12,
+        "with_sheriff_only_hypothetical": 13
+      },
+      "play_accepted": false
+    },
+    "2734658b233bc69a82a651a749a7612c6da4f75115881ef855bad2e805ea6e88": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 8,
+        "with_barrowgoyf": 7,
+        "with_both_hypothetical": 7,
+        "with_sheriff_only_hypothetical": 8
+      },
+      "play_accepted": false
+    },
+    "287b9ecd357f2d7c6ec7b354e648a5d5d238f0989667659c49fe953b4eacc685": {
+      "copies": {
+        "main": 1,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 9,
+        "with_barrowgoyf": 8,
+        "with_both_hypothetical": 8,
+        "with_sheriff_only_hypothetical": 9
+      },
+      "play_accepted": false
+    },
+    "29d870f0cd4f08ca444eb257a9aa1e092cf31a9fcd51d1f539cf43a8aef63d8e": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_barrowgoyf": 4,
+        "with_both_hypothetical": 4,
+        "with_sheriff_only_hypothetical": 5
+      },
+      "play_accepted": false
+    },
+    "2bd250b134a532b0d6bf099dd21470afc54686e7919cd36772d885d148f5692f": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_barrowgoyf": 4,
+        "with_both_hypothetical": 4,
+        "with_sheriff_only_hypothetical": 5
+      },
+      "play_accepted": false
+    },
+    "2c6ce6cbd860b79d584004c4fd80c257b87dc5e5639749fef75633a7af1d8aa8": {
+      "copies": {
+        "main": 0,
+        "sideboard": 4
+      },
+      "missing_definition_counts": {
+        "base": 16,
+        "with_barrowgoyf": 15,
+        "with_both_hypothetical": 15,
+        "with_sheriff_only_hypothetical": 16
+      },
+      "play_accepted": false
+    },
+    "2c9ef2f6fbdae87fc496c087116a46120a8da7db67b18109c5010428d241ca47": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_barrowgoyf": 3,
+        "with_both_hypothetical": 3,
+        "with_sheriff_only_hypothetical": 4
+      },
+      "play_accepted": false
+    },
+    "2ef239ed3f431c09075a29a1b3a53cf56222029b4c9df37474fd5c43d9d5cee5": {
+      "copies": {
+        "main": 0,
+        "sideboard": 4
+      },
+      "missing_definition_counts": {
+        "base": 10,
+        "with_barrowgoyf": 9,
+        "with_both_hypothetical": 9,
+        "with_sheriff_only_hypothetical": 10
+      },
+      "play_accepted": false
+    },
+    "2fbe90fb637c17d440e7d724a8719e37dc194fb19585b3699b8fb69f259f20ef": {
+      "copies": {
+        "main": 1,
+        "sideboard": 1
+      },
+      "missing_definition_counts": {
+        "base": 7,
+        "with_barrowgoyf": 6,
+        "with_both_hypothetical": 6,
+        "with_sheriff_only_hypothetical": 7
+      },
+      "play_accepted": false
+    },
+    "3023c5c9bb59b984ca2a52984b5e97f6bb043fceab57e67fe1ba60e3cce1fea0": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 7,
+        "with_barrowgoyf": 6,
+        "with_both_hypothetical": 6,
+        "with_sheriff_only_hypothetical": 7
+      },
+      "play_accepted": false
+    },
+    "307cf2e8045a9289415a5ba0c594d4e35a7712a28602988539f55c2668f347fb": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_barrowgoyf": 4,
+        "with_both_hypothetical": 4,
+        "with_sheriff_only_hypothetical": 5
+      },
+      "play_accepted": false
+    },
+    "315ebd351edaada737442398831cb30bb9bb38966a2cb85d5e33d09168203515": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "missing_definition_counts": {
+        "base": 14,
+        "with_barrowgoyf": 13,
+        "with_both_hypothetical": 13,
+        "with_sheriff_only_hypothetical": 14
+      },
+      "play_accepted": false
+    },
+    "34a26c1bbd2bc9b42a2ba818e4ecf90084468dd2dae3b105c0aa02825ac7f55b": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definition_counts": {
+        "base": 6,
+        "with_barrowgoyf": 5,
+        "with_both_hypothetical": 5,
+        "with_sheriff_only_hypothetical": 6
+      },
+      "play_accepted": false
+    },
+    "353f828acc47144a1804366a504452140b3c78ca767768b11791f63a33fee7c2": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definition_counts": {
+        "base": 6,
+        "with_barrowgoyf": 5,
+        "with_both_hypothetical": 5,
+        "with_sheriff_only_hypothetical": 6
+      },
+      "play_accepted": false
+    },
+    "359af255a6a913262d2ff42dca61e2ec86be546c968e6ee80768ffa952c7c2ab": {
+      "copies": {
+        "main": 0,
+        "sideboard": 4
+      },
+      "missing_definition_counts": {
+        "base": 16,
+        "with_barrowgoyf": 15,
+        "with_both_hypothetical": 15,
+        "with_sheriff_only_hypothetical": 16
+      },
+      "play_accepted": false
+    },
+    "388b2fcf3738057b326dfc12343f879b5a4a9e9b8febf14d0210f5914f4a4d1f": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 7,
+        "with_barrowgoyf": 6,
+        "with_both_hypothetical": 6,
+        "with_sheriff_only_hypothetical": 7
+      },
+      "play_accepted": false
+    },
+    "39638f15e844a87fe243392b1a89b7233519c3a634a6ba0e4fdfa0149155cd3b": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 7,
+        "with_barrowgoyf": 6,
+        "with_both_hypothetical": 6,
+        "with_sheriff_only_hypothetical": 7
+      },
+      "play_accepted": false
+    },
+    "3b6c9975d19045a471d3cf311913ddcf0b7a3a2711a4a28d5c2bf130cf298b10": {
+      "copies": {
+        "main": 0,
+        "sideboard": 4
+      },
+      "missing_definition_counts": {
+        "base": 22,
+        "with_barrowgoyf": 21,
+        "with_both_hypothetical": 21,
+        "with_sheriff_only_hypothetical": 22
+      },
+      "play_accepted": false
+    },
+    "3ecc95145311a486456597b0c39d7859526bd366e0ff64baa6921fd830777304": {
+      "copies": {
+        "main": 0,
+        "sideboard": 4
+      },
+      "missing_definition_counts": {
+        "base": 16,
+        "with_barrowgoyf": 15,
+        "with_both_hypothetical": 15,
+        "with_sheriff_only_hypothetical": 16
+      },
+      "play_accepted": false
+    },
+    "3fb8d3d79d4991c64be56adbb3ab86eb1a4ac5d0c3f65a03fa4b5c7bc4943567": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_barrowgoyf": 3,
+        "with_both_hypothetical": 3,
+        "with_sheriff_only_hypothetical": 4
+      },
+      "play_accepted": false
+    },
+    "407bc871405aa60a50dc0d3d07faef6c1a0a2e1c687d9f456cb12a1c41f1ee42": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 9,
+        "with_barrowgoyf": 8,
+        "with_both_hypothetical": 8,
+        "with_sheriff_only_hypothetical": 9
+      },
+      "play_accepted": false
+    },
+    "40b3969d8bf359773d429e72681a4a167ac2799ee0ef6b6f41719edd316a9ae1": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "missing_definition_counts": {
+        "base": 15,
+        "with_barrowgoyf": 14,
+        "with_both_hypothetical": 14,
+        "with_sheriff_only_hypothetical": 15
+      },
+      "play_accepted": false
+    },
+    "41eaf896bd230f9e4e6367b0e870b8b7f87bdc8f53605ac93e790e49f09d5da1": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "missing_definition_counts": {
+        "base": 12,
+        "with_barrowgoyf": 11,
+        "with_both_hypothetical": 11,
+        "with_sheriff_only_hypothetical": 12
+      },
+      "play_accepted": false
+    },
+    "4354da0379a92bb64a7ed5039b43cae9754bf65773b4f8510d2fc51f22272a41": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 22,
+        "with_barrowgoyf": 21,
+        "with_both_hypothetical": 21,
+        "with_sheriff_only_hypothetical": 22
+      },
+      "play_accepted": false
+    },
+    "43ea23b0770c39108ff821b669289aba88192e8155c8fd53874ff180beee48c3": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "missing_definition_counts": {
+        "base": 12,
+        "with_barrowgoyf": 11,
+        "with_both_hypothetical": 11,
+        "with_sheriff_only_hypothetical": 12
+      },
+      "play_accepted": false
+    },
+    "47b40ffd9d9cdd21ef916d9ab1fb24dbe57db1bbc153007dcba96e5d83411eec": {
+      "copies": {
+        "main": 0,
+        "sideboard": 4
+      },
+      "missing_definition_counts": {
+        "base": 15,
+        "with_barrowgoyf": 14,
+        "with_both_hypothetical": 14,
+        "with_sheriff_only_hypothetical": 15
+      },
+      "play_accepted": false
+    },
+    "4abc4b2586732d42c930cd8188c39bda5c39efabcfc61d515e5125084f7bc1a3": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "missing_definition_counts": {
+        "base": 11,
+        "with_barrowgoyf": 10,
+        "with_both_hypothetical": 10,
+        "with_sheriff_only_hypothetical": 11
+      },
+      "play_accepted": false
+    },
+    "4af824b3202c361d7cfbf0882e8ea9a000a5f996d427e4acff434266228716eb": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_barrowgoyf": 3,
+        "with_both_hypothetical": 3,
+        "with_sheriff_only_hypothetical": 4
+      },
+      "play_accepted": false
+    },
+    "4c5e3848f1e5653abe6eca6fece4c684d33ade6e6069e56e9cb99d7a380d3a42": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_barrowgoyf": 4,
+        "with_both_hypothetical": 4,
+        "with_sheriff_only_hypothetical": 5
+      },
+      "play_accepted": false
+    },
+    "4c9b3c1b54b6c9274ad26dc34973aee878fd229b5d6de300fa61150ab5c7885c": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "missing_definition_counts": {
+        "base": 13,
+        "with_barrowgoyf": 12,
+        "with_both_hypothetical": 12,
+        "with_sheriff_only_hypothetical": 13
+      },
+      "play_accepted": false
+    },
+    "4cbfd5b6b792897569c8b9bfd447b0301786e85c09360de3849d028546b0243c": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_barrowgoyf": 4,
+        "with_both_hypothetical": 4,
+        "with_sheriff_only_hypothetical": 5
+      },
+      "play_accepted": false
+    },
+    "4df0486c751d0aa0dbb965d767617eda512d322fdbeb40f4a75eed2ca0ea7e88": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_barrowgoyf": 4,
+        "with_both_hypothetical": 4,
+        "with_sheriff_only_hypothetical": 5
+      },
+      "play_accepted": false
+    },
+    "4e663303fc79a395585940ded940c532ed2d8edf3fa8384f408b67de0752c9b4": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 6,
+        "with_barrowgoyf": 5,
+        "with_both_hypothetical": 5,
+        "with_sheriff_only_hypothetical": 6
+      },
+      "play_accepted": false
+    },
+    "4f393a3efd6e1e5ee70618bce009a95cd80a52776d6bd46982392fcc8c1ecb93": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_barrowgoyf": 4,
+        "with_both_hypothetical": 4,
+        "with_sheriff_only_hypothetical": 5
+      },
+      "play_accepted": false
+    },
+    "4f4a6d3ce89dbcb08af0ccb59ae77bf7b94a89c14c749d42a36e64ca936960a8": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 13,
+        "with_barrowgoyf": 12,
+        "with_both_hypothetical": 12,
+        "with_sheriff_only_hypothetical": 13
+      },
+      "play_accepted": false
+    },
+    "50f1299d6f58f3146e5b500f09fa098b8acfb8403d7c9bd5fe7f9821c386e7c5": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_barrowgoyf": 4,
+        "with_both_hypothetical": 4,
+        "with_sheriff_only_hypothetical": 5
+      },
+      "play_accepted": false
+    },
+    "51297c7b2f4e2ce744fda28d846154ad8b96d2c00fecae123b30e0a833b9ceea": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 13,
+        "with_barrowgoyf": 12,
+        "with_both_hypothetical": 12,
+        "with_sheriff_only_hypothetical": 13
+      },
+      "play_accepted": false
+    },
+    "515f4a956abc26255df5a61e0cdcdf17d0d6d95ee7072fe2b95e4a009bb4d6fa": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "missing_definition_counts": {
+        "base": 7,
+        "with_barrowgoyf": 6,
+        "with_both_hypothetical": 6,
+        "with_sheriff_only_hypothetical": 7
+      },
+      "play_accepted": false
+    },
+    "5284a65cc6dc5a40c910723658f350227cd03bf1ce1b39dfb9ba16c50128e0dc": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 6,
+        "with_barrowgoyf": 5,
+        "with_both_hypothetical": 5,
+        "with_sheriff_only_hypothetical": 6
+      },
+      "play_accepted": false
+    },
+    "55252bd4c9e65f88acb2f24927d416256356985983d8743e799ef634db3ecdc1": {
+      "copies": {
+        "main": 0,
+        "sideboard": 4
+      },
+      "missing_definition_counts": {
+        "base": 14,
+        "with_barrowgoyf": 13,
+        "with_both_hypothetical": 13,
+        "with_sheriff_only_hypothetical": 14
+      },
+      "play_accepted": false
+    },
+    "56142e110fca785b43d5a37acf18b0db0be8ff54f36b571c9178c8d2c00d7fa9": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_barrowgoyf": 4,
+        "with_both_hypothetical": 4,
+        "with_sheriff_only_hypothetical": 5
+      },
+      "play_accepted": false
+    },
+    "56e148cfe79a977748c80da0e9de95a5147beefa06c392b4ac14faa0bbb2b71d": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "missing_definition_counts": {
+        "base": 10,
+        "with_barrowgoyf": 9,
+        "with_both_hypothetical": 9,
+        "with_sheriff_only_hypothetical": 10
+      },
+      "play_accepted": false
+    },
+    "58031e1c0e9146b44cb627b168f8b27d3cc8e793a74df3a125ee5a2621dd3198": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "missing_definition_counts": {
+        "base": 7,
+        "with_barrowgoyf": 6,
+        "with_both_hypothetical": 6,
+        "with_sheriff_only_hypothetical": 7
+      },
+      "play_accepted": false
+    },
+    "58b015af86ec31d276633b9cccc6ba18aa011b2d61b1e327a1c44879363816e3": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 23,
+        "with_barrowgoyf": 22,
+        "with_both_hypothetical": 22,
+        "with_sheriff_only_hypothetical": 23
+      },
+      "play_accepted": false
+    },
+    "591648994e3a177aa0cc32b7d4ab04db00afadcbb3bca56ef3a1adc9f850861b": {
+      "copies": {
+        "main": 0,
+        "sideboard": 4
+      },
+      "missing_definition_counts": {
+        "base": 13,
+        "with_barrowgoyf": 12,
+        "with_both_hypothetical": 12,
+        "with_sheriff_only_hypothetical": 13
+      },
+      "play_accepted": false
+    },
+    "59885b770a35e2d4a7194b6857cf877123b9b9369e3fc173d622ce0d8e5fa140": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 7,
+        "with_barrowgoyf": 6,
+        "with_both_hypothetical": 6,
+        "with_sheriff_only_hypothetical": 7
+      },
+      "play_accepted": false
+    },
+    "59cf2521630f0a4ff3ea7f0ec56795c25c86ec21de598df7811e50001d576644": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "missing_definition_counts": {
+        "base": 11,
+        "with_barrowgoyf": 10,
+        "with_both_hypothetical": 10,
+        "with_sheriff_only_hypothetical": 11
+      },
+      "play_accepted": false
+    },
+    "5a3c5d8c226b5004a047fe7c1fbf16184579ed4be161144e6256aaf626ee4942": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "missing_definition_counts": {
+        "base": 12,
+        "with_barrowgoyf": 11,
+        "with_both_hypothetical": 11,
+        "with_sheriff_only_hypothetical": 12
+      },
+      "play_accepted": false
+    },
+    "5a8ea44207cefa1ea78ed137e10f72adc42ddc39930d979c5539afaefd26ad6b": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_barrowgoyf": 4,
+        "with_both_hypothetical": 4,
+        "with_sheriff_only_hypothetical": 5
+      },
+      "play_accepted": false
+    },
+    "5aa38e07acd9afd941c9252b32250a2def7864b367d35c4fdcb97267a8b8f539": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 7,
+        "with_barrowgoyf": 6,
+        "with_both_hypothetical": 6,
+        "with_sheriff_only_hypothetical": 7
+      },
+      "play_accepted": false
+    },
+    "5ad7d2b45ec7780dd8a2ecc98b25a33a0feb5afdf97f9612d203937920681600": {
+      "copies": {
+        "main": 0,
+        "sideboard": 4
+      },
+      "missing_definition_counts": {
+        "base": 11,
+        "with_barrowgoyf": 10,
+        "with_both_hypothetical": 10,
+        "with_sheriff_only_hypothetical": 11
+      },
+      "play_accepted": false
+    },
+    "5b8f22e2dcc1d5a80d8809d22fc299b319888e14f5915a4b134de6530ea6d786": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "missing_definition_counts": {
+        "base": 14,
+        "with_barrowgoyf": 13,
+        "with_both_hypothetical": 13,
+        "with_sheriff_only_hypothetical": 14
+      },
+      "play_accepted": false
+    },
+    "5c5ec3cae1fd33e3f014ba2448fba2bc5dd3f6b5e5942465c7a0e14ac5f6b8f9": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 15,
+        "with_barrowgoyf": 14,
+        "with_both_hypothetical": 14,
+        "with_sheriff_only_hypothetical": 15
+      },
+      "play_accepted": false
+    },
+    "5d2840d1fa80ef1245c8700948c0c51e8e4ad42491825212620d74a2e43da026": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 6,
+        "with_barrowgoyf": 5,
+        "with_both_hypothetical": 5,
+        "with_sheriff_only_hypothetical": 6
+      },
+      "play_accepted": false
+    },
+    "6391ee1b48e2020389afe5bb99b7ea2678d90121960fbaa37038b7228b3496bc": {
+      "copies": {
+        "main": 0,
+        "sideboard": 4
+      },
+      "missing_definition_counts": {
+        "base": 14,
+        "with_barrowgoyf": 13,
+        "with_both_hypothetical": 13,
+        "with_sheriff_only_hypothetical": 14
+      },
+      "play_accepted": false
+    },
+    "6413a026f5a91120a13012a242a0fa8dad01d081294442d5cdbd4092f30ff4f2": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "missing_definition_counts": {
+        "base": 2,
+        "with_barrowgoyf": 1,
+        "with_both_hypothetical": 0,
+        "with_sheriff_only_hypothetical": 1
+      },
+      "play_accepted": false
+    },
+    "6567b1d1fddc243a7f7a53e15f2d4c13b6d0373129d635715931bde497220de3": {
+      "copies": {
+        "main": 0,
+        "sideboard": 4
+      },
+      "missing_definition_counts": {
+        "base": 13,
+        "with_barrowgoyf": 12,
+        "with_both_hypothetical": 12,
+        "with_sheriff_only_hypothetical": 13
+      },
+      "play_accepted": false
+    },
+    "665949c3c0eb36e9e74b6acc0ddb08c02ec0abff50b132e40520ca259791c332": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_barrowgoyf": 4,
+        "with_both_hypothetical": 4,
+        "with_sheriff_only_hypothetical": 5
+      },
+      "play_accepted": false
+    },
+    "67ef8b838634de2ee97516803e2b8f7e021bcc8aea8c919acadf1de19d02207a": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "missing_definition_counts": {
+        "base": 12,
+        "with_barrowgoyf": 11,
+        "with_both_hypothetical": 11,
+        "with_sheriff_only_hypothetical": 12
+      },
+      "play_accepted": false
+    },
+    "6aae94c3bab39eb1409cd7d35f7bcf022d6f54e62b1f234fc9e6b1dc72a67ed7": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_barrowgoyf": 3,
+        "with_both_hypothetical": 3,
+        "with_sheriff_only_hypothetical": 4
+      },
+      "play_accepted": false
+    },
+    "6be7eecb03fec656af3b46a4fdeeb86ac0820dcf47d876a99d718210cee9f8e3": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definition_counts": {
+        "base": 9,
+        "with_barrowgoyf": 8,
+        "with_both_hypothetical": 8,
+        "with_sheriff_only_hypothetical": 9
+      },
+      "play_accepted": false
+    },
+    "6c5ca99959dd6221a77e3a375ccf3c63bc9031ff4771623f1b6165838970b168": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 6,
+        "with_barrowgoyf": 5,
+        "with_both_hypothetical": 5,
+        "with_sheriff_only_hypothetical": 6
+      },
+      "play_accepted": false
+    },
+    "6df81a515fd93d75eb19316bbdd5aaf540c0ad3f71824413234bf5021a9d5f54": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 6,
+        "with_barrowgoyf": 5,
+        "with_both_hypothetical": 5,
+        "with_sheriff_only_hypothetical": 6
+      },
+      "play_accepted": false
+    },
+    "6e13a214fe030bc0663948065831c7bfd7e1f6698fa631c369e111609d6bf3c5": {
+      "copies": {
+        "main": 0,
+        "sideboard": 4
+      },
+      "missing_definition_counts": {
+        "base": 12,
+        "with_barrowgoyf": 11,
+        "with_both_hypothetical": 11,
+        "with_sheriff_only_hypothetical": 12
+      },
+      "play_accepted": false
+    },
+    "6ecc3ce314d1dcc63d9018ae9e232ba7517f6d56d57aa10301910cf74b0b3698": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 13,
+        "with_barrowgoyf": 12,
+        "with_both_hypothetical": 12,
+        "with_sheriff_only_hypothetical": 13
+      },
+      "play_accepted": false
+    },
+    "6f100a7b0bc04b16231ee6fc210935e620183da4e53a485215882927c6cbccd5": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_barrowgoyf": 3,
+        "with_both_hypothetical": 3,
+        "with_sheriff_only_hypothetical": 4
+      },
+      "play_accepted": false
+    },
+    "702adab79701868a1b9a646eb248d248124b7707fe4389e2941658315d1a4522": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_barrowgoyf": 4,
+        "with_both_hypothetical": 4,
+        "with_sheriff_only_hypothetical": 5
+      },
+      "play_accepted": false
+    },
+    "70da44ee177ca902efecbf9bbbf3217cb46a34b87e4e679a8236729c54db3ddd": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "missing_definition_counts": {
+        "base": 11,
+        "with_barrowgoyf": 10,
+        "with_both_hypothetical": 10,
+        "with_sheriff_only_hypothetical": 11
+      },
+      "play_accepted": false
+    },
+    "7234b0748d196747918b1a3915220329184191389fe4c0896e32a669c76b184f": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_barrowgoyf": 4,
+        "with_both_hypothetical": 4,
+        "with_sheriff_only_hypothetical": 5
+      },
+      "play_accepted": false
+    },
+    "745f4a9377a81e4dce4d7865f5a03392d704e03e347e4c0d41396fb487883ab1": {
+      "copies": {
+        "main": 0,
+        "sideboard": 4
+      },
+      "missing_definition_counts": {
+        "base": 16,
+        "with_barrowgoyf": 15,
+        "with_both_hypothetical": 15,
+        "with_sheriff_only_hypothetical": 16
+      },
+      "play_accepted": false
+    },
+    "753c5335a5eaca6d1f0d374686ce0dd9d40528764ebb5c89188e617b4dbfbc95": {
+      "copies": {
+        "main": 0,
+        "sideboard": 4
+      },
+      "missing_definition_counts": {
+        "base": 12,
+        "with_barrowgoyf": 11,
+        "with_both_hypothetical": 11,
+        "with_sheriff_only_hypothetical": 12
+      },
+      "play_accepted": false
+    },
+    "7679f0ba3444dca70741318af4e7cdd36b3c1d0ee8f17e1efc55a004c5b0be36": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "missing_definition_counts": {
+        "base": 12,
+        "with_barrowgoyf": 11,
+        "with_both_hypothetical": 11,
+        "with_sheriff_only_hypothetical": 12
+      },
+      "play_accepted": false
+    },
+    "7757b5c47bdadef479db38d2eff7abb317da099b1356aed383dd73cfd368640b": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 10,
+        "with_barrowgoyf": 9,
+        "with_both_hypothetical": 9,
+        "with_sheriff_only_hypothetical": 10
+      },
+      "play_accepted": false
+    },
+    "79836e112a827eb1c2aea4721467c5d19be59bc84e9f4f69191bdf2d81fed7c8": {
+      "copies": {
+        "main": 0,
+        "sideboard": 4
+      },
+      "missing_definition_counts": {
+        "base": 12,
+        "with_barrowgoyf": 11,
+        "with_both_hypothetical": 11,
+        "with_sheriff_only_hypothetical": 12
+      },
+      "play_accepted": false
+    },
+    "7a51f96948fb0068a5a270603487f35af827f7e58cf87469468dd84797f4be17": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_barrowgoyf": 4,
+        "with_both_hypothetical": 4,
+        "with_sheriff_only_hypothetical": 5
+      },
+      "play_accepted": false
+    },
+    "7ef157df39984984b8b204b22899688c65a50b6b57b3b5b27c101459bdc33903": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "missing_definition_counts": {
+        "base": 14,
+        "with_barrowgoyf": 13,
+        "with_both_hypothetical": 13,
+        "with_sheriff_only_hypothetical": 14
+      },
+      "play_accepted": false
+    },
+    "7fa99b76697f46fa1756e273eabb03be5b4fd558269df03b1c09f83ec1726a6b": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "missing_definition_counts": {
+        "base": 12,
+        "with_barrowgoyf": 11,
+        "with_both_hypothetical": 11,
+        "with_sheriff_only_hypothetical": 12
+      },
+      "play_accepted": false
+    },
+    "8045d21ccb370fd42e31a8ef2471df35d381d53ea7ba32f8397d2ba8d67bcef9": {
+      "copies": {
+        "main": 0,
+        "sideboard": 4
+      },
+      "missing_definition_counts": {
+        "base": 14,
+        "with_barrowgoyf": 13,
+        "with_both_hypothetical": 13,
+        "with_sheriff_only_hypothetical": 14
+      },
+      "play_accepted": false
+    },
+    "8141c6e9b460ab75919d51b2249ead6462917196ddd04c4745d9efb69dab4d1f": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 6,
+        "with_barrowgoyf": 5,
+        "with_both_hypothetical": 5,
+        "with_sheriff_only_hypothetical": 6
+      },
+      "play_accepted": false
+    },
+    "81b5358f59223692efaa023ea28dcbf1765da0b4a00747400aa646d10cff145e": {
+      "copies": {
+        "main": 0,
+        "sideboard": 4
+      },
+      "missing_definition_counts": {
+        "base": 13,
+        "with_barrowgoyf": 12,
+        "with_both_hypothetical": 12,
+        "with_sheriff_only_hypothetical": 13
+      },
+      "play_accepted": false
+    },
+    "8201309d601baa89391cdd441dd78d8d823182efdb60028861f8934dea74fd73": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 21,
+        "with_barrowgoyf": 20,
+        "with_both_hypothetical": 20,
+        "with_sheriff_only_hypothetical": 21
+      },
+      "play_accepted": false
+    },
+    "822ff09d82ed820d32b51cbd7190ca4f4ce04bbc0148d3b60f71669b64e975cf": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 14,
+        "with_barrowgoyf": 13,
+        "with_both_hypothetical": 13,
+        "with_sheriff_only_hypothetical": 14
+      },
+      "play_accepted": false
+    },
+    "82d331994f27cd987f8f1e336bc5a0d95c4df5c32f7fa699a87cb1c7e0255bcf": {
+      "copies": {
+        "main": 0,
+        "sideboard": 4
+      },
+      "missing_definition_counts": {
+        "base": 12,
+        "with_barrowgoyf": 11,
+        "with_both_hypothetical": 11,
+        "with_sheriff_only_hypothetical": 12
+      },
+      "play_accepted": false
+    },
+    "834368299892e897e3169ee3fd23b0e9feac828ba79ac7fe16bf2a47eceb14cf": {
+      "copies": {
+        "main": 0,
+        "sideboard": 4
+      },
+      "missing_definition_counts": {
+        "base": 16,
+        "with_barrowgoyf": 15,
+        "with_both_hypothetical": 15,
+        "with_sheriff_only_hypothetical": 16
+      },
+      "play_accepted": false
+    },
+    "8565ef6965b161e1915cfa52355d0223df9dcc5c7060b7f0c30a8bf0a86fe52e": {
+      "copies": {
+        "main": 0,
+        "sideboard": 4
+      },
+      "missing_definition_counts": {
+        "base": 13,
+        "with_barrowgoyf": 12,
+        "with_both_hypothetical": 12,
+        "with_sheriff_only_hypothetical": 13
+      },
+      "play_accepted": false
+    },
+    "86237ec96b2327d8921ef9bf129cfa1cdaafa65a4b83716492b823d7647de252": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definition_counts": {
+        "base": 8,
+        "with_barrowgoyf": 7,
+        "with_both_hypothetical": 7,
+        "with_sheriff_only_hypothetical": 8
+      },
+      "play_accepted": false
+    },
+    "897ba1fd0c94461ae4b74b82a53e1edbf59b48ed3638548ec51ce9c4665da54e": {
+      "copies": {
+        "main": 0,
+        "sideboard": 4
+      },
+      "missing_definition_counts": {
+        "base": 12,
+        "with_barrowgoyf": 11,
+        "with_both_hypothetical": 11,
+        "with_sheriff_only_hypothetical": 12
+      },
+      "play_accepted": false
+    },
+    "8b58a16d22e2d30f89dbf2aae66e3bf45bcaa88c5786868c8352eea086fa6542": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "missing_definition_counts": {
+        "base": 14,
+        "with_barrowgoyf": 13,
+        "with_both_hypothetical": 13,
+        "with_sheriff_only_hypothetical": 14
+      },
+      "play_accepted": false
+    },
+    "8cfa0e0b5ad25b25e946cf4a8d7563c1f7525ad285a7fc7129fa91a03d480130": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_barrowgoyf": 3,
+        "with_both_hypothetical": 3,
+        "with_sheriff_only_hypothetical": 4
+      },
+      "play_accepted": false
+    },
+    "8e674b38897010369d9a3a6e7b059ed7ac74989f2a46dee4cc130fe0361c0186": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_barrowgoyf": 4,
+        "with_both_hypothetical": 4,
+        "with_sheriff_only_hypothetical": 5
+      },
+      "play_accepted": false
+    },
+    "90713bed4dc8274eace1ba4d4ead55b4f01269bf71874d0d544ab2e37232153e": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 6,
+        "with_barrowgoyf": 5,
+        "with_both_hypothetical": 5,
+        "with_sheriff_only_hypothetical": 6
+      },
+      "play_accepted": false
+    },
+    "9193a141b8f251ad57ea4f30800d0d5f87cc5a05e24a52ab96661b10650bedbb": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_barrowgoyf": 4,
+        "with_both_hypothetical": 4,
+        "with_sheriff_only_hypothetical": 5
+      },
+      "play_accepted": false
+    },
+    "9321e27fce652cab49b3f2e9edf7f83243379706e3cb6afc7ad0eae6375c883f": {
+      "copies": {
+        "main": 0,
+        "sideboard": 4
+      },
+      "missing_definition_counts": {
+        "base": 13,
+        "with_barrowgoyf": 12,
+        "with_both_hypothetical": 12,
+        "with_sheriff_only_hypothetical": 13
+      },
+      "play_accepted": false
+    },
+    "944986ce913f5da4bf2877557a471e198d9afe6ed14592eea06f3149a6c54d2c": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 6,
+        "with_barrowgoyf": 5,
+        "with_both_hypothetical": 5,
+        "with_sheriff_only_hypothetical": 6
+      },
+      "play_accepted": false
+    },
+    "946a0836bcd3201826d6502e199a52cb482570eb8b57db79995f3a89e1dc8b01": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 21,
+        "with_barrowgoyf": 20,
+        "with_both_hypothetical": 20,
+        "with_sheriff_only_hypothetical": 21
+      },
+      "play_accepted": false
+    },
+    "94cc92e0df6a0ff453af5e4acd0b12e14976de9799912a158f089b676ca81994": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definition_counts": {
+        "base": 6,
+        "with_barrowgoyf": 5,
+        "with_both_hypothetical": 5,
+        "with_sheriff_only_hypothetical": 6
+      },
+      "play_accepted": false
+    },
+    "95c2d4ceed0324f6b27c2994f743f2bef543918802fc48e18b7eaa842a07baf1": {
+      "copies": {
+        "main": 0,
+        "sideboard": 4
+      },
+      "missing_definition_counts": {
+        "base": 13,
+        "with_barrowgoyf": 12,
+        "with_both_hypothetical": 12,
+        "with_sheriff_only_hypothetical": 13
+      },
+      "play_accepted": false
+    },
+    "96b5fbf3991b2f1c5134d504781a5df0065d645b0ef2736621b5b1c68df98295": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 6,
+        "with_barrowgoyf": 5,
+        "with_both_hypothetical": 5,
+        "with_sheriff_only_hypothetical": 6
+      },
+      "play_accepted": false
+    },
+    "96bb75369fcb154b357b0238d09ece2e61f0dc1066e3607fccd59cfbbf207da7": {
+      "copies": {
+        "main": 3,
+        "sideboard": 1
+      },
+      "missing_definition_counts": {
+        "base": 6,
+        "with_barrowgoyf": 5,
+        "with_both_hypothetical": 5,
+        "with_sheriff_only_hypothetical": 6
+      },
+      "play_accepted": false
+    },
+    "9909f7dc2628f53c46cd444a66dea65d796bcdacf27bd2f2224f1c70fbd6b845": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 21,
+        "with_barrowgoyf": 20,
+        "with_both_hypothetical": 20,
+        "with_sheriff_only_hypothetical": 21
+      },
+      "play_accepted": false
+    },
+    "992b734f029c6b01204b9ae1364c7f9a632ae2b5ba5be2f57074312b9e796cf4": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 6,
+        "with_barrowgoyf": 5,
+        "with_both_hypothetical": 5,
+        "with_sheriff_only_hypothetical": 6
+      },
+      "play_accepted": false
+    },
+    "99c8b4715de53b485282ec40170082cb2045c5b81f7a2559c4be52c10983b9c9": {
+      "copies": {
+        "main": 0,
+        "sideboard": 4
+      },
+      "missing_definition_counts": {
+        "base": 16,
+        "with_barrowgoyf": 15,
+        "with_both_hypothetical": 15,
+        "with_sheriff_only_hypothetical": 16
+      },
+      "play_accepted": false
+    },
+    "9b6bded56c6c2be39202f4255b0bf4f37227602fbb397c10ee6bfab0ed3592e2": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "missing_definition_counts": {
+        "base": 14,
+        "with_barrowgoyf": 13,
+        "with_both_hypothetical": 13,
+        "with_sheriff_only_hypothetical": 14
+      },
+      "play_accepted": false
+    },
+    "9d99994e115415a3fcb44db7a80dcce22fdde0404827e55f7f39dee124f16be7": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 6,
+        "with_barrowgoyf": 5,
+        "with_both_hypothetical": 5,
+        "with_sheriff_only_hypothetical": 6
+      },
+      "play_accepted": false
+    },
+    "9de5777b1e5d5c6c0c6542aea4c6cc870692edd14d845c2031c7e8934762e064": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "missing_definition_counts": {
+        "base": 11,
+        "with_barrowgoyf": 10,
+        "with_both_hypothetical": 10,
+        "with_sheriff_only_hypothetical": 11
+      },
+      "play_accepted": false
+    },
+    "a13826a09c2f94a62ea1c3b298da942e07f7447497a257f4750bdde36313ca06": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 12,
+        "with_barrowgoyf": 11,
+        "with_both_hypothetical": 11,
+        "with_sheriff_only_hypothetical": 12
+      },
+      "play_accepted": false
+    },
+    "a2fb77a07be99a09d064937a7de06c13704858d6c9429d224d715454ed26b28f": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 6,
+        "with_barrowgoyf": 5,
+        "with_both_hypothetical": 5,
+        "with_sheriff_only_hypothetical": 6
+      },
+      "play_accepted": false
+    },
+    "a4a806a46226f9230c108ff4bbed3584121908b17f132f56dba24c047f45e701": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 13,
+        "with_barrowgoyf": 12,
+        "with_both_hypothetical": 12,
+        "with_sheriff_only_hypothetical": 13
+      },
+      "play_accepted": false
+    },
+    "a4bff264a45f6d4620c96a50c3567e0021215d1b20c6672e9a36fbfb5c31d94e": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 6,
+        "with_barrowgoyf": 5,
+        "with_both_hypothetical": 5,
+        "with_sheriff_only_hypothetical": 6
+      },
+      "play_accepted": false
+    },
+    "a53549620dfdf32cb34e26d1b9753fc70fb1b52b82ac114101e6eec58ed087cc": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_barrowgoyf": 4,
+        "with_both_hypothetical": 4,
+        "with_sheriff_only_hypothetical": 5
+      },
+      "play_accepted": false
+    },
+    "a5b5738085807997afdf16824378f5d7227b56ac3032a8b46dfa44fe2c87304e": {
+      "copies": {
+        "main": 0,
+        "sideboard": 4
+      },
+      "missing_definition_counts": {
+        "base": 15,
+        "with_barrowgoyf": 14,
+        "with_both_hypothetical": 14,
+        "with_sheriff_only_hypothetical": 15
+      },
+      "play_accepted": false
+    },
+    "a7300576d31979d1d92d65e4abfcc5e6ea248d197b2c8699d81a0bf42fb03dbc": {
+      "copies": {
+        "main": 0,
+        "sideboard": 4
+      },
+      "missing_definition_counts": {
+        "base": 14,
+        "with_barrowgoyf": 13,
+        "with_both_hypothetical": 13,
+        "with_sheriff_only_hypothetical": 14
+      },
+      "play_accepted": false
+    },
+    "a7be3c7b437d619fcbc35e144018476ed6f59aa0836f9faf6f1f4ab1d129a651": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "missing_definition_counts": {
+        "base": 12,
+        "with_barrowgoyf": 11,
+        "with_both_hypothetical": 11,
+        "with_sheriff_only_hypothetical": 12
+      },
+      "play_accepted": false
+    },
+    "a85c6c45d7e4df482d98e33a8c1b233499ccbb273f51daf1c08e6406fc006f97": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_barrowgoyf": 4,
+        "with_both_hypothetical": 4,
+        "with_sheriff_only_hypothetical": 5
+      },
+      "play_accepted": false
+    },
+    "aa3ba238bf4af3f452ea3cd311f8b8f245c46451f83f769501fc9b735c17cee0": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 6,
+        "with_barrowgoyf": 5,
+        "with_both_hypothetical": 5,
+        "with_sheriff_only_hypothetical": 6
+      },
+      "play_accepted": false
+    },
+    "b0ea8d935b2de70268a73731ec414c8d560eb7b648151845fbfb17720e9dff7f": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_barrowgoyf": 4,
+        "with_both_hypothetical": 4,
+        "with_sheriff_only_hypothetical": 5
+      },
+      "play_accepted": false
+    },
+    "b11a293f4a7871afb0a60433becb4539e4951aaa5e466692897dac910903ebb5": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_barrowgoyf": 3,
+        "with_both_hypothetical": 3,
+        "with_sheriff_only_hypothetical": 4
+      },
+      "play_accepted": false
+    },
+    "b130c6711e3bd0988cb72131d06e452fff371b602cceae38c36773b70d436d74": {
+      "copies": {
+        "main": 1,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 9,
+        "with_barrowgoyf": 8,
+        "with_both_hypothetical": 8,
+        "with_sheriff_only_hypothetical": 9
+      },
+      "play_accepted": false
+    },
+    "b13c1bb1d24552382fd8dd3490b4144f3bd5df8e02593cb5cf869fd3bfd834ef": {
+      "copies": {
+        "main": 0,
+        "sideboard": 4
+      },
+      "missing_definition_counts": {
+        "base": 12,
+        "with_barrowgoyf": 11,
+        "with_both_hypothetical": 11,
+        "with_sheriff_only_hypothetical": 12
+      },
+      "play_accepted": false
+    },
+    "b284bc08fd87be9cab0b81c2243344a78afa345d639150115b874fa7be9dc85b": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "missing_definition_counts": {
+        "base": 12,
+        "with_barrowgoyf": 11,
+        "with_both_hypothetical": 11,
+        "with_sheriff_only_hypothetical": 12
+      },
+      "play_accepted": false
+    },
+    "b61f043d39f1781cb2c71bee351abb9969dc95535fdb4a5fa6bb9a51f32e3620": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "missing_definition_counts": {
+        "base": 13,
+        "with_barrowgoyf": 12,
+        "with_both_hypothetical": 12,
+        "with_sheriff_only_hypothetical": 13
+      },
+      "play_accepted": false
+    },
+    "b77dca55740f55746508277af9d06200919180bef8e03cd7db94647a708fe395": {
+      "copies": {
+        "main": 0,
+        "sideboard": 4
+      },
+      "missing_definition_counts": {
+        "base": 13,
+        "with_barrowgoyf": 12,
+        "with_both_hypothetical": 12,
+        "with_sheriff_only_hypothetical": 13
+      },
+      "play_accepted": false
+    },
+    "b7e802ae440bff8cfad2ef79a92f58597b832f3f363d09140b144fda7e6ed823": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 11,
+        "with_barrowgoyf": 10,
+        "with_both_hypothetical": 10,
+        "with_sheriff_only_hypothetical": 11
+      },
+      "play_accepted": false
+    },
+    "b823ae75ae9a89dc37155241487966ed1c06c053501116677a49e64cc5191440": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 10,
+        "with_barrowgoyf": 9,
+        "with_both_hypothetical": 9,
+        "with_sheriff_only_hypothetical": 10
+      },
+      "play_accepted": false
+    },
+    "b88510e52efc663a6d24f8d6d3997d14c03bdc4814bd85af115dbb8c612ed29d": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definition_counts": {
+        "base": 10,
+        "with_barrowgoyf": 9,
+        "with_both_hypothetical": 9,
+        "with_sheriff_only_hypothetical": 10
+      },
+      "play_accepted": false
+    },
+    "b931fce15db5b24eaac530f3262d4987f98a14671b6c0094e1d13b344231aa2e": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 21,
+        "with_barrowgoyf": 20,
+        "with_both_hypothetical": 20,
+        "with_sheriff_only_hypothetical": 21
+      },
+      "play_accepted": false
+    },
+    "b9a123905310cd5c0fb8439608a2b00ac9fdf3619d0f85e851ba6472090220b6": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 21,
+        "with_barrowgoyf": 20,
+        "with_both_hypothetical": 20,
+        "with_sheriff_only_hypothetical": 21
+      },
+      "play_accepted": false
+    },
+    "ba3d9608415d42c8470718201faa2e225275a07ebc70f8fe2881c378c2a92c44": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_barrowgoyf": 4,
+        "with_both_hypothetical": 4,
+        "with_sheriff_only_hypothetical": 5
+      },
+      "play_accepted": false
+    },
+    "bb01908c0804118045fc9d263e9198fa294381aed85f84d2ab9c6028c81df5de": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "missing_definition_counts": {
+        "base": 14,
+        "with_barrowgoyf": 13,
+        "with_both_hypothetical": 13,
+        "with_sheriff_only_hypothetical": 14
+      },
+      "play_accepted": false
+    },
+    "be4c6a08adfefdbe6955cba4ffd4a51cc36eee2e87ddc5db9e3c3e8945bdfd25": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 9,
+        "with_barrowgoyf": 8,
+        "with_both_hypothetical": 8,
+        "with_sheriff_only_hypothetical": 9
+      },
+      "play_accepted": false
+    },
+    "c01faa2dce76512c65697d69514c4de1fe9744f9ad02a4a21166d872f734c21e": {
+      "copies": {
+        "main": 0,
+        "sideboard": 4
+      },
+      "missing_definition_counts": {
+        "base": 11,
+        "with_barrowgoyf": 10,
+        "with_both_hypothetical": 10,
+        "with_sheriff_only_hypothetical": 11
+      },
+      "play_accepted": false
+    },
+    "c0c300bf3014c31bee67007881d689911e97b42fa835becdb9c65cd717bdc1fb": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definition_counts": {
+        "base": 9,
+        "with_barrowgoyf": 8,
+        "with_both_hypothetical": 8,
+        "with_sheriff_only_hypothetical": 9
+      },
+      "play_accepted": false
+    },
+    "c0d60cbc15418141bf63c30336def3b5a0b424cb57da8694daa47e4c5f6a48f5": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "missing_definition_counts": {
+        "base": 10,
+        "with_barrowgoyf": 9,
+        "with_both_hypothetical": 9,
+        "with_sheriff_only_hypothetical": 10
+      },
+      "play_accepted": false
+    },
+    "c0e449bd80e2f4bb80929048e569986fdac310d3d90e0365d17f65cdb9cb2e37": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 6,
+        "with_barrowgoyf": 5,
+        "with_both_hypothetical": 5,
+        "with_sheriff_only_hypothetical": 6
+      },
+      "play_accepted": false
+    },
+    "c15822a65b76e744b322daaab9d9cada5a817bdba14c2531dac2e359676875aa": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_barrowgoyf": 4,
+        "with_both_hypothetical": 4,
+        "with_sheriff_only_hypothetical": 5
+      },
+      "play_accepted": false
+    },
+    "c20ba7378d9904879c7c54fc7fcf64911582a23dab9460b7aa27039e9b9144c0": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_barrowgoyf": 4,
+        "with_both_hypothetical": 4,
+        "with_sheriff_only_hypothetical": 5
+      },
+      "play_accepted": false
+    },
+    "c25ba0890b01435d834e4f46f5fe6dbd071e30b8ce744e89566e51856f77912c": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_barrowgoyf": 4,
+        "with_both_hypothetical": 4,
+        "with_sheriff_only_hypothetical": 5
+      },
+      "play_accepted": false
+    },
+    "c27ab44d45145dbf46b4806f56b44dfc39e05bd248d795fb5a461165ae469c7a": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 7,
+        "with_barrowgoyf": 6,
+        "with_both_hypothetical": 6,
+        "with_sheriff_only_hypothetical": 7
+      },
+      "play_accepted": false
+    },
+    "c28aba5e4566b478d0fee6d77d76053f212aa16bc0f398aa2394930fa44e54d5": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "missing_definition_counts": {
+        "base": 14,
+        "with_barrowgoyf": 13,
+        "with_both_hypothetical": 13,
+        "with_sheriff_only_hypothetical": 14
+      },
+      "play_accepted": false
+    },
+    "c58ce84d4ebf1fa79d6580e500c95f692405ea4d780d3157aa8ac8b30ad39209": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 7,
+        "with_barrowgoyf": 6,
+        "with_both_hypothetical": 6,
+        "with_sheriff_only_hypothetical": 7
+      },
+      "play_accepted": false
+    },
+    "c6e5a084adcbf2496ca2a4ae847d4cb72e441cdd161f30b7a8ff77aee3ef5402": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "missing_definition_counts": {
+        "base": 25,
+        "with_barrowgoyf": 24,
+        "with_both_hypothetical": 24,
+        "with_sheriff_only_hypothetical": 25
+      },
+      "play_accepted": false
+    },
+    "c99e2ef63e1ca12cb62cea6976c3b172867368969276d374daea9d3681079544": {
+      "copies": {
+        "main": 3,
+        "sideboard": 1
+      },
+      "missing_definition_counts": {
+        "base": 7,
+        "with_barrowgoyf": 6,
+        "with_both_hypothetical": 6,
+        "with_sheriff_only_hypothetical": 7
+      },
+      "play_accepted": false
+    },
+    "ca04f35a084126360142454837cd2fd457673381119414ea9a83c35ff5317e49": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 6,
+        "with_barrowgoyf": 5,
+        "with_both_hypothetical": 5,
+        "with_sheriff_only_hypothetical": 6
+      },
+      "play_accepted": false
+    },
+    "ca61ce4c9e5117ac233bd8c761470686f0f70aff513873392d6ce6fcfa1c7657": {
+      "copies": {
+        "main": 0,
+        "sideboard": 4
+      },
+      "missing_definition_counts": {
+        "base": 12,
+        "with_barrowgoyf": 11,
+        "with_both_hypothetical": 11,
+        "with_sheriff_only_hypothetical": 12
+      },
+      "play_accepted": false
+    },
+    "caedc89687d073b4953b6c30d6187c8c945bfaff8bee2ffd0e9ffee708eca445": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definition_counts": {
+        "base": 12,
+        "with_barrowgoyf": 11,
+        "with_both_hypothetical": 11,
+        "with_sheriff_only_hypothetical": 12
+      },
+      "play_accepted": false
+    },
+    "caf429fbaebd70ccdab022960a1057ee86ef4626b4005ff9945c787fce8dce8c": {
+      "copies": {
+        "main": 0,
+        "sideboard": 4
+      },
+      "missing_definition_counts": {
+        "base": 13,
+        "with_barrowgoyf": 12,
+        "with_both_hypothetical": 12,
+        "with_sheriff_only_hypothetical": 13
+      },
+      "play_accepted": false
+    },
+    "cb7ab4993a4d4d89846dae97535769b88b961609b8044ff1cf3271af5321d87e": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 13,
+        "with_barrowgoyf": 12,
+        "with_both_hypothetical": 12,
+        "with_sheriff_only_hypothetical": 13
+      },
+      "play_accepted": false
+    },
+    "cbda2c1645539216731955b8e503b8e7fb6815f9ce79ed4cbc1e1c6475bdfccf": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "missing_definition_counts": {
+        "base": 13,
+        "with_barrowgoyf": 12,
+        "with_both_hypothetical": 12,
+        "with_sheriff_only_hypothetical": 13
+      },
+      "play_accepted": false
+    },
+    "d4dc22d657f910fde1f67aa75d9087bce0c70da8e055053ce2c2834badb2e0a7": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 6,
+        "with_barrowgoyf": 5,
+        "with_both_hypothetical": 5,
+        "with_sheriff_only_hypothetical": 6
+      },
+      "play_accepted": false
+    },
+    "d6ccfbea48fe2f7bd645144f48085b5db715382473ff93428515e596313c3122": {
+      "copies": {
+        "main": 0,
+        "sideboard": 4
+      },
+      "missing_definition_counts": {
+        "base": 12,
+        "with_barrowgoyf": 11,
+        "with_both_hypothetical": 11,
+        "with_sheriff_only_hypothetical": 12
+      },
+      "play_accepted": false
+    },
+    "d7325bceb0b7c12d01efcd6e303cb6eedee2f5612dcf4ac923635544ea23b360": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_barrowgoyf": 4,
+        "with_both_hypothetical": 4,
+        "with_sheriff_only_hypothetical": 5
+      },
+      "play_accepted": false
+    },
+    "d75a046abc2587546b8de7da015765709267e0e1f3d2d58b86fdb61abcdb7682": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "missing_definition_counts": {
+        "base": 13,
+        "with_barrowgoyf": 12,
+        "with_both_hypothetical": 12,
+        "with_sheriff_only_hypothetical": 13
+      },
+      "play_accepted": false
+    },
+    "d83431019c883382a736c5915dc3f7c2ae482cc72c738e431583e9ee9e0c3b47": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definition_counts": {
+        "base": 7,
+        "with_barrowgoyf": 6,
+        "with_both_hypothetical": 6,
+        "with_sheriff_only_hypothetical": 7
+      },
+      "play_accepted": false
+    },
+    "d9ac183dee8c63b6e3ebc8d32bbf72691709239d2d8c4a9a14e9ad4489b2ab0d": {
+      "copies": {
+        "main": 1,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 7,
+        "with_barrowgoyf": 6,
+        "with_both_hypothetical": 6,
+        "with_sheriff_only_hypothetical": 7
+      },
+      "play_accepted": false
+    },
+    "da66a35c6593fc1c0a3a2bf2b10d2bfbd9022aae3077afc92a15eef97ae2b7e5": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 6,
+        "with_barrowgoyf": 5,
+        "with_both_hypothetical": 5,
+        "with_sheriff_only_hypothetical": 6
+      },
+      "play_accepted": false
+    },
+    "dac151a60ecfe8c50eff52bd207bfa27c5acccadabe0afc1409364c6e69b4be4": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 7,
+        "with_barrowgoyf": 6,
+        "with_both_hypothetical": 6,
+        "with_sheriff_only_hypothetical": 7
+      },
+      "play_accepted": false
+    },
+    "dc5c5eb3a1d3ee6a016d2543e9643bbbd78b96d4e62910ed5e52dc4a71771818": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "missing_definition_counts": {
+        "base": 11,
+        "with_barrowgoyf": 10,
+        "with_both_hypothetical": 10,
+        "with_sheriff_only_hypothetical": 11
+      },
+      "play_accepted": false
+    },
+    "ddf0749c60d468df70e21557e376e524067c757b9f8d398668b96a7cba73241d": {
+      "copies": {
+        "main": 0,
+        "sideboard": 4
+      },
+      "missing_definition_counts": {
+        "base": 13,
+        "with_barrowgoyf": 12,
+        "with_both_hypothetical": 12,
+        "with_sheriff_only_hypothetical": 13
+      },
+      "play_accepted": false
+    },
+    "df979b6486e582847798138630a5c439e253c3548ff752d11fe30922d4027ab3": {
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 6,
+        "with_barrowgoyf": 5,
+        "with_both_hypothetical": 5,
+        "with_sheriff_only_hypothetical": 6
+      },
+      "play_accepted": false
+    },
+    "df9a9eac88769f5214626eb8792784f899b41ae404d3bf0e84c17f5ec7f35bc1": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 6,
+        "with_barrowgoyf": 5,
+        "with_both_hypothetical": 5,
+        "with_sheriff_only_hypothetical": 6
+      },
+      "play_accepted": false
+    },
+    "dfcf546cc09e0aae19666b9dbcf1e957a1942cb3b09b54b8b1cc37a2f91b8e8b": {
+      "copies": {
+        "main": 0,
+        "sideboard": 4
+      },
+      "missing_definition_counts": {
+        "base": 13,
+        "with_barrowgoyf": 12,
+        "with_both_hypothetical": 12,
+        "with_sheriff_only_hypothetical": 13
+      },
+      "play_accepted": false
+    },
+    "e143138b9909cfe5038830957fbfa3b81553051db23e44dd8fccd4dc6aa70079": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_barrowgoyf": 4,
+        "with_both_hypothetical": 4,
+        "with_sheriff_only_hypothetical": 5
+      },
+      "play_accepted": false
+    },
+    "e143f2905c12bb016a9db5f98bed339311ed4b07980a96298b9a99a118765a03": {
+      "copies": {
+        "main": 3,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 9,
+        "with_barrowgoyf": 8,
+        "with_both_hypothetical": 8,
+        "with_sheriff_only_hypothetical": 9
+      },
+      "play_accepted": false
+    },
+    "e2b66c357a2071d21c8e2ab6d689437ac2c3e04e74575860db8ec2b49861bc84": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definition_counts": {
+        "base": 6,
+        "with_barrowgoyf": 5,
+        "with_both_hypothetical": 5,
+        "with_sheriff_only_hypothetical": 6
+      },
+      "play_accepted": false
+    },
+    "e2c1951d45566e6a0be7350bd73f166a80bc5f1e083abaf2224866e45adce15b": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 7,
+        "with_barrowgoyf": 6,
+        "with_both_hypothetical": 6,
+        "with_sheriff_only_hypothetical": 7
+      },
+      "play_accepted": false
+    },
+    "e3de11528c59b1c3a7e0c211713764faba20df337530fe454886b580aa51849c": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_barrowgoyf": 4,
+        "with_both_hypothetical": 4,
+        "with_sheriff_only_hypothetical": 5
+      },
+      "play_accepted": false
+    },
+    "e750027994829c5acd0cbee4e8688248e096508f8f2afa52b857414c865edaed": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "missing_definition_counts": {
+        "base": 13,
+        "with_barrowgoyf": 12,
+        "with_both_hypothetical": 12,
+        "with_sheriff_only_hypothetical": 13
+      },
+      "play_accepted": false
+    },
+    "e7ce910c2df34e65672287d629a340f3e89379e8950e9bd00c01604d0aac85b0": {
+      "copies": {
+        "main": 0,
+        "sideboard": 4
+      },
+      "missing_definition_counts": {
+        "base": 11,
+        "with_barrowgoyf": 10,
+        "with_both_hypothetical": 10,
+        "with_sheriff_only_hypothetical": 11
+      },
+      "play_accepted": false
+    },
+    "e7e3ec7d0b5628bd0af30e70c8d8ccb3b1fcd3c0e2ada026d0a5ce16bb07a9c6": {
+      "copies": {
+        "main": 1,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 12,
+        "with_barrowgoyf": 11,
+        "with_both_hypothetical": 11,
+        "with_sheriff_only_hypothetical": 12
+      },
+      "play_accepted": false
+    },
+    "e8e90493f55c9bcc8322b93eb5fe266ed82f1d3ec11e4e2fc358405c4916d670": {
+      "copies": {
+        "main": 0,
+        "sideboard": 4
+      },
+      "missing_definition_counts": {
+        "base": 13,
+        "with_barrowgoyf": 12,
+        "with_both_hypothetical": 12,
+        "with_sheriff_only_hypothetical": 13
+      },
+      "play_accepted": false
+    },
+    "ead067220fec1685351cc0a5576abd5c9aee089549872b15835c65276a6897b2": {
+      "copies": {
+        "main": 0,
+        "sideboard": 4
+      },
+      "missing_definition_counts": {
+        "base": 12,
+        "with_barrowgoyf": 11,
+        "with_both_hypothetical": 11,
+        "with_sheriff_only_hypothetical": 12
+      },
+      "play_accepted": false
+    },
+    "ec8b3b9d3ee6db5b555aa6d0753c40414f52b1ac49151d93f0560dbbdc3e487e": {
+      "copies": {
+        "main": 0,
+        "sideboard": 4
+      },
+      "missing_definition_counts": {
+        "base": 12,
+        "with_barrowgoyf": 11,
+        "with_both_hypothetical": 11,
+        "with_sheriff_only_hypothetical": 12
+      },
+      "play_accepted": false
+    },
+    "ef51c562aca543abc51d71761044eebc98f0f2ac56d68108b56372ee014e185c": {
+      "copies": {
+        "main": 0,
+        "sideboard": 4
+      },
+      "missing_definition_counts": {
+        "base": 14,
+        "with_barrowgoyf": 13,
+        "with_both_hypothetical": 13,
+        "with_sheriff_only_hypothetical": 14
+      },
+      "play_accepted": false
+    },
+    "ef6702dcc7f09b591de24b06c7e5e26be1efa11648d4142f87cccbeb589ff792": {
+      "copies": {
+        "main": 0,
+        "sideboard": 4
+      },
+      "missing_definition_counts": {
+        "base": 15,
+        "with_barrowgoyf": 14,
+        "with_both_hypothetical": 14,
+        "with_sheriff_only_hypothetical": 15
+      },
+      "play_accepted": false
+    },
+    "f0c536bb0b09c9cfb6a42add3c683fb8c0a8f530be07a77fa6a5f1b0d7094e73": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_barrowgoyf": 4,
+        "with_both_hypothetical": 4,
+        "with_sheriff_only_hypothetical": 5
+      },
+      "play_accepted": false
+    },
+    "f16a625a5b65ed0b6922cee4a7a27fe171bf8505fb6ac52046e133b68d9fa299": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_barrowgoyf": 4,
+        "with_both_hypothetical": 4,
+        "with_sheriff_only_hypothetical": 5
+      },
+      "play_accepted": false
+    },
+    "f2155bb6845d3a7dd9066fc71934ec62292423c42a12d4e525f9e7e646d7880e": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "missing_definition_counts": {
+        "base": 14,
+        "with_barrowgoyf": 13,
+        "with_both_hypothetical": 13,
+        "with_sheriff_only_hypothetical": 14
+      },
+      "play_accepted": false
+    },
+    "f3ccef2b3350b196bf8cff7484dfe6549b5392b090d94072fa457e7cffd6d000": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "missing_definition_counts": {
+        "base": 12,
+        "with_barrowgoyf": 11,
+        "with_both_hypothetical": 11,
+        "with_sheriff_only_hypothetical": 12
+      },
+      "play_accepted": false
+    },
+    "f721356e0ba1b671c671292104a5cefb17b7966494d707f4610317c58dd7e63f": {
+      "copies": {
+        "main": 1,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 7,
+        "with_barrowgoyf": 6,
+        "with_both_hypothetical": 6,
+        "with_sheriff_only_hypothetical": 7
+      },
+      "play_accepted": false
+    },
+    "f76658486eb2433dee98e0e38a54007cdf8d6cb90c7a15dcb164ec61d12e9875": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_barrowgoyf": 4,
+        "with_both_hypothetical": 4,
+        "with_sheriff_only_hypothetical": 5
+      },
+      "play_accepted": false
+    },
+    "f8a3ae813819b5d62d6bbb2ac4bd90b6d6ccd0b07ddd2feb889db7bad69367e1": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_barrowgoyf": 4,
+        "with_both_hypothetical": 4,
+        "with_sheriff_only_hypothetical": 5
+      },
+      "play_accepted": false
+    },
+    "f9cabdafb89e70134835c0809415b20fc6bb8f3df45b58a42bf0643787270cad": {
+      "copies": {
+        "main": 3,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 15,
+        "with_barrowgoyf": 14,
+        "with_both_hypothetical": 14,
+        "with_sheriff_only_hypothetical": 15
+      },
+      "play_accepted": false
+    },
+    "fbe9cabc748437cea7cfbbd48849fc5427b4b4d5bba00b0ed371a7fcf86d67f3": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 18,
+        "with_barrowgoyf": 17,
+        "with_both_hypothetical": 17,
+        "with_sheriff_only_hypothetical": 18
+      },
+      "play_accepted": false
+    },
+    "fc2476c957f5d089af755a0e49eb9d57e8ba0f7a42a0b9f2cd115468f0ec480d": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_barrowgoyf": 4,
+        "with_both_hypothetical": 4,
+        "with_sheriff_only_hypothetical": 5
+      },
+      "play_accepted": false
+    },
+    "fd0e093020a5a57bea667383fe9688bf7570cc085d0066b39f335b672a449dc2": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 6,
+        "with_barrowgoyf": 5,
+        "with_both_hypothetical": 5,
+        "with_sheriff_only_hypothetical": 6
+      },
+      "play_accepted": false
+    },
+    "fd536015b3afcfc2629b27052a1075b9ebd7ebbe45b61a32e02c4d8e2cab4919": {
+      "copies": {
+        "main": 0,
+        "sideboard": 4
+      },
+      "missing_definition_counts": {
+        "base": 12,
+        "with_barrowgoyf": 11,
+        "with_both_hypothetical": 11,
+        "with_sheriff_only_hypothetical": 12
+      },
+      "play_accepted": false
+    },
+    "ff46767e9d88060c03118a654ddc038e8cddfc0c748edbf3d3dbd9e086b5ca32": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_barrowgoyf": 4,
+        "with_both_hypothetical": 4,
+        "with_sheriff_only_hypothetical": 5
+      },
+      "play_accepted": false
+    }
+  },
+  "base_commit": "ce7ebc5cf60a9ad101919cf9a00b16498bf5c7a0",
+  "catalogue_sha256": "18a55e698f9b1fc2d205d4c868d8084a7ffbd466f3cab6a0b7912e80d2b137c2",
+  "clauses": [
+    {
+      "face": 0,
+      "oracle_text": "Deathtouch, lifelink",
+      "paragraph_id": "4c49741d8763174652a2de7824b6ed1622a0bcef386e203a05d8427d3a2fb73a"
+    },
+    {
+      "face": 0,
+      "oracle_text": "Barrowgoyf's power is equal to the number of card types among cards in all graveyards and its toughness is equal to that number plus 1.",
+      "paragraph_id": "8064390431f04d2a2e05dbe32c8329ce39b8f049d8d590b9cd8b84870846cfda"
+    },
+    {
+      "face": 0,
+      "oracle_text": "Whenever this creature deals combat damage to a player, you may mill that many cards. If you do, you may put a creature card from among them into your hand.",
+      "paragraph_id": "d184b6c2a1687bf3f528f0765875e0775e0b3a8c3666a4236b93c90980e46828"
+    }
+  ],
+  "compiled_names_missing_from_source_scanner": [
+    "Rough",
+    "Tumble",
+    "Veil of Summer"
+  ],
+  "compiled_turn_definitions": [
+    169,
+    170
+  ],
+  "copies_by_zone": {
+    "main": 29,
+    "sideboard": 556
+  },
+  "definition_basis": "Compiled turn catalogue matched to the canonical or front-face frozen name",
+  "definition_complete_variants": {
+    "base": 129,
+    "with_barrowgoyf": 129,
+    "with_both_hypothetical": 130,
+    "with_sheriff_only_hypothetical": 129
+  },
+  "face": {
+    "cmc": 3.0,
+    "color_identity": [
+      "B"
+    ],
+    "colors": [
+      "B"
+    ],
+    "keywords": [
+      "Lifelink",
+      "Mill",
+      "Deathtouch"
+    ],
+    "layout": "normal",
+    "mana_cost": "{2}{B}",
+    "name": "Barrowgoyf",
+    "oracle_text": "Deathtouch, lifelink\nBarrowgoyf's power is equal to the number of card types among cards in all graveyards and its toughness is equal to that number plus 1.\nWhenever this creature deals combat damage to a player, you may mill that many cards. If you do, you may put a creature card from among them into your hand.",
+    "power": "*",
+    "toughness": "1+*",
+    "type_line": "Creature — Lhurgoyf"
+  },
+  "frozen_variants": 1595,
+  "inputs_sha256": {
+    "crates/mtg-cards/src/bilbo_family.rs": "7d7f3f30abb6edc44efdebce33d626626b2943ab75765d513ce6a6d8598d7ce9",
+    "crates/mtg-cards/src/brazen_borrower_family.rs": "43502a6311afa6cdbb8bb1dc50b4e0bd104453485db420648552d0eaac6bf6e5",
+    "crates/mtg-cards/src/cantrip_family.rs": "f25a5a151c79bf512a1265dc7bdfd0c3e8b313b1ca33d86fa9efe0bd5fad1f4c",
+    "crates/mtg-cards/src/chandra_family.rs": "b3443bcf3847a30a28252fed800d22bce3b5aba2d9edb4628168702758f89fe8",
+    "crates/mtg-cards/src/combat_family.rs": "b314dcd4620e745d78fffe6b3e07e7d3a149aac4a75c8c8086ba4b346808979f",
+    "crates/mtg-cards/src/damage_family.rs": "c1f22731e66b8c9900cc8ed1f899e8c78ad3163970bd6c635a54c0fea21b2e4c",
+    "crates/mtg-cards/src/dauthi.rs": "f65ae55e9daf737bc9b8b5422df87297c35f495af72933a854ec20d5f9d7fa6e",
+    "crates/mtg-cards/src/delver_family.rs": "f3284d147209af50523dd0211c5748fcac5fb77b4b9a99b73081b453b3217361",
+    "crates/mtg-cards/src/devour.rs": "79b52b5f709445c95c58cb6c8cfb59616138cebfd04f0dc8ba092e1c806b60a8",
+    "crates/mtg-cards/src/engineered_explosives_family.rs": "40271b8d7936f2eb90a7a1cba3063a159b73463bdaf6f26f3877c3b90eb0972e",
+    "crates/mtg-cards/src/ethereal_forager_family.rs": "255c29c22bcbbbdb2a1699be332f6d32752a2d3a7d055e857daff025ec01dcdd",
+    "crates/mtg-cards/src/graveyard_lands_family.rs": "8431c95d85a3598e0ca449cb181e5698c87592082f0b7e2efca9e409f9928083",
+    "crates/mtg-cards/src/gust.rs": "8ec7e44eac501d221a84987b14dec38b70d1ee3a762fe957f088c7d0e28bd0ec",
+    "crates/mtg-cards/src/interaction_family.rs": "0f377f18b0eccdd7f9709c56345a21b1d01c32237b6128f5cd3396d5f5ea76f2",
+    "crates/mtg-cards/src/lib.rs": "045abeb6532032b14f92652f7a55a636083d09876866d249a2d82a4694ab8a4c",
+    "crates/mtg-cards/src/mill_watchers.rs": "2bcbfa262120df542f3147bc20aad476419648140f3b1f9ce04238363b72a234",
+    "crates/mtg-cards/src/soul_guide_lantern_family.rs": "2b2d73985025feb001a50443ba8d3af14506cf87cee5538f80c5a1e1769a2c48",
+    "crates/mtg-cards/src/spells_tokens_family.rs": "a6269d8e0f11ba725127dc188748d9bcc40dd8651c8040474c9a5a65f97a0b1c",
+    "crates/mtg-cards/src/tamiyo_family.rs": "861a1b02c07519be75ac56164799cd565d9a94e134e5d9717285abbb6a254e5f",
+    "data/card-matrix.json": "931ac221c271346c716d2b3dca30941e58a0cc63d3e9ce372561c89615997d78",
+    "data/card-mechanic-reviews.json": "665ce1729a11533be5894afc52684442cd2d971958bb0dbebd150cb659168c23",
+    "data/oracle/bulk-catalog.json": "786ae95c0491fc5f7ca4fbe1bef71e4c94419bdd0c1504e70d5c1344dc6bef32",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "data/selected-pool/frozen/admission.json": "056efdecf57ca03e52dfefb4100c77df070197c1ffe5d8540df2a7646c74b19b",
+    "data/selected-pool/frozen/pool.json": "1518509729c55dcf65edba97e3452e55fbb26f9305b3bf1642ac38888907bf13",
+    "docs/GRILL_2026_11_14_rust_mtg/legacy-scope/provisional-card-names.txt": "4598b6dddaaef569171064c81b7fb5174bd98d89e04d25bb0871a5d881d5b138",
+    "docs/coverage/c03/backlog.json": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b",
+    "tickets/parallel-implementation/selected/card-2038138e-2e52-41e4-90fc-443fa054c5c0.md": "b77737e1db9205cba9a8ad171a23167cd162f86ccb01da6219f1bd45b90f4582",
+    "tickets/parallel-implementation/selected/card-74c0164c-130f-4572-9066-626c77f6e2ff.md": "13caf9fff1466b63acb123bd9ae2a717d2cd4bff295cfb99bab68908773e6200"
+  },
+  "joint_variant_gap": {
+    "6413a026f5a91120a13012a242a0fa8dad01d081294442d5cdbd4092f30ff4f2": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copy_counts": {
+        "2038138e-2e52-41e4-90fc-443fa054c5c0": {
+          "main": 0,
+          "sideboard": 1
+        },
+        "74c0164c-130f-4572-9066-626c77f6e2ff": {
+          "main": 0,
+          "sideboard": 3
+        }
+      },
+      "missing_definitions": {
+        "base": [
+          "2038138e-2e52-41e4-90fc-443fa054c5c0",
+          "74c0164c-130f-4572-9066-626c77f6e2ff"
+        ],
+        "with_barrowgoyf": [
+          "2038138e-2e52-41e4-90fc-443fa054c5c0"
+        ],
+        "with_both_hypothetical": [],
+        "with_sheriff_only_hypothetical": [
+          "74c0164c-130f-4572-9066-626c77f6e2ff"
+        ]
+      },
+      "play_accepted": false
+    }
+  },
+  "keyword_rule_bindings": {
+    "Deathtouch": {
+      "fallback": "Exact Oracle text and reviewed family primitives; source ability-word labels do not define separate rules",
+      "headings": []
+    },
+    "Lifelink": {
+      "fallback": "Exact Oracle text and reviewed family primitives; source ability-word labels do not define separate rules",
+      "headings": []
+    },
+    "Mill": {
+      "fallback": "Exact Oracle text and reviewed family primitives; source ability-word labels do not define separate rules",
+      "headings": []
+    }
+  },
+  "name": "Barrowgoyf",
+  "oracle_id": "74c0164c-130f-4572-9066-626c77f6e2ff",
+  "oracle_source_binding": {
+    "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "object_sha256": "1d84aa848e165a064fd64eb27d15b52ed5e793729a5919e64101cc7fae6533f1",
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "uri": "https://api.scryfall.com/cards/fcf0c46b-a37c-4475-99a1-bff6bc0cf2db"
+  },
+  "qualification_granted": false,
+  "rules_paragraphs_sha256": {
+    "113.7a": "6eafae30a8edc3e7edf339f3ddde24448548b1168c84306e00b01ad4028ffe3d",
+    "115.1d": "76e4c216e1617452123333e32560d4a51944f083b64d24e004285ad24f296c19",
+    "118.11": "ad24a420df20d92ca5fbd42e90f505b4ea1d8126231c8e2a16fc847d6c84f4d9",
+    "118.12": "55bf9351a53857215502513065c12df3654963e4f9afcb00d33d2b38b86e7675",
+    "118.3": "e605b30bef23a9941eca834824c1deb5b940d75b1879d1349e785c2b91234e7a",
+    "120.3a": "05425a3790fc888651c30e96c9119d737a2fc9a068f420047274cb7310ea0c94",
+    "120.3f": "448142785eba9dd995c8c4969e86fcfac2b0a3a5a8747dee6a25ec5be8842db0",
+    "120.8": "f0954355e2df004958869db8eef522147074d5762ffdbe2c9799d97b929b0243",
+    "205.2a": "d8b1aeb6ec6f41f4ef085ae3e58f7c220ac26a278ab04d960f8979c763017578",
+    "300.2": "501b08435a617eee1c0e43049d799925930dfa399dca27f4bbeb379c25cfe206",
+    "302.6": "c432b8106e4836fc5d2797943fb8bd6354596ca7a01add481e41986e8bad5a1a",
+    "400.7": "cecd4e29bd49598e6b268456385ca119beff77fc43dac8121de5fcdeb5024e98",
+    "400.7j": "0f13423df45dcadc300a332aceb223a1436807cb2a0f45c6c13e58148db3f910",
+    "510.2": "b742eba15d7fab5422afd7de68c66a8985e08dd5e7a36fbf136be5f0a755083a",
+    "601.2": "c8f97ba9a314210b7c1467e284c495099dde0afa7f207b530893c96f8f8ab46a",
+    "603.2g": "18d7a809c275a1def333d29aad36e6e648c0f9d37ff5d7ebfc2b7c4edd26ca4a",
+    "603.3a": "999ec08e8cd927aff2cda5d7b8d8a54b65d59d9975b670459dd6926b82a60eb9",
+    "603.3b": "81584e76d6cb11e4f87018ba5c6fc6b48a2351e003eae16d74a39745c909b22c",
+    "603.5": "1149438f50a9f8cfb090b3e3192ba4931e2c1a7a221fb46aed934f1139e1e48f",
+    "604.3": "134c0f3ac398bd4096d14e134b6f1bafeccb6c1282d8db91ddde16681b1a20d9",
+    "608.2d": "1d394b507870c30a05e10ce269fa35e735f9b14797fb97cdb6db3d8b185dc504",
+    "613.4a": "68e1a52977ab8904e6ac2b56a5e8b446ae57ee9fdae0d9d392c12f91f47b1f37",
+    "701.17a": "5ebf61fa3fb77ea38c285c347dd89c17bf4e6dca3bd937911463a44a8825c19c",
+    "701.17b": "4a50226ec91b2f100da7db063622640a50640381e9d934458e809469eac81d33",
+    "701.17c": "4ca3204a469c8184ea1fde38078aa751a8570fde633b4ad6b2285b6e111f1fd7",
+    "701.17d": "f3b4162e15928db90c4d999d9f414fba6035f892edf2f71b5d7fac1f6a4144b3",
+    "702.15a": "f25182d0a2a3af793d6ed9c36f3d1da1e2911bdd6fc83d6ad1b45d3ab61d7712",
+    "702.15b": "8b090f6a35ed798015a40256cf4d63b57562f188dc892368308c36eaa18719a2",
+    "702.15c": "d18caeabf68c4521ecc445fabc688a6266ff020fe9894fdea5d47260e679c754",
+    "702.15d": "2cd3f69d7e7ca3da481159d65feef3851ac38555ce294730bfcba2dd3190594e",
+    "702.15e": "4507f135d32af57ffee3715f29fd1437209731ce74d6bf288c6ecb63dea89185",
+    "702.15f": "3e910ffb9033d5b07e4058ee48fe83f54bedb7f350f12e8745f3aefe164779ad",
+    "702.2a": "b9b526346c87a87b378c7437d64a07e9ed31ec908d94d52ba2eaebadcc190797",
+    "702.2b": "a0a66f6d81c2f3cd2ef9b94a1da8b0901715005c620a4cc9b1efddc603a8e5f0",
+    "702.2c": "6c18497127ff16f76092433db9a4acae802a92e1833f7481807dcc6da52c69f7",
+    "702.2d": "0a67a4b25bd98530a43e177810309318d7f9b4bc72d315d3d121ac64bc323aa2",
+    "702.2e": "63db8c9056e8e0ef2706a6a5cdb7e02afa73e8ebde379c072bcd42da42c73a84",
+    "702.2f": "2419daa1a039c9270bed6218769660a38db84ab0c2cc252e3a024fd527b0ee78",
+    "704.5g": "540e8e18f0d07b6aac029eaab5a723b1710087fab9f7da0d76c1f7b834cccb97",
+    "704.5h": "a3bc2a9efe9ccdefc25761e2d485177e2c3ff2d7a5e0e7550762b6679a7e996d",
+    "707.2": "c987f80ee4a530ad8d26a002f7ad3b50991761d44af4839b71339569d8211f24"
+  },
+  "selected_definitions": {
+    "base": 123,
+    "with_barrowgoyf": 124,
+    "with_both_hypothetical": 125,
+    "with_sheriff_only_hypothetical": 124
+  },
+  "selected_identities": 745,
+  "variant_counts_by_missing_identities": {
+    "base": {
+      "0": 129,
+      "2": 2,
+      "3": 3,
+      "4": 60,
+      "5": 74,
+      "6": 63,
+      "7": 38,
+      "8": 62,
+      "9": 72,
+      "10": 104,
+      "11": 78,
+      "12": 92,
+      "13": 91,
+      "14": 71,
+      "15": 59,
+      "16": 59,
+      "17": 48,
+      "18": 36,
+      "19": 28,
+      "20": 28,
+      "21": 30,
+      "22": 64,
+      "23": 84,
+      "24": 88,
+      "25": 82,
+      "26": 33,
+      "27": 14,
+      "28": 1,
+      "31": 1,
+      "56": 1
+    },
+    "with_barrowgoyf": {
+      "0": 129,
+      "1": 1,
+      "2": 1,
+      "3": 11,
+      "4": 89,
+      "5": 70,
+      "6": 47,
+      "7": 26,
+      "8": 65,
+      "9": 71,
+      "10": 108,
+      "11": 95,
+      "12": 92,
+      "13": 78,
+      "14": 63,
+      "15": 58,
+      "16": 54,
+      "17": 48,
+      "18": 35,
+      "19": 28,
+      "20": 33,
+      "21": 28,
+      "22": 62,
+      "23": 83,
+      "24": 90,
+      "25": 80,
+      "26": 33,
+      "27": 14,
+      "28": 1,
+      "31": 1,
+      "56": 1
+    },
+    "with_both_hypothetical": {
+      "0": 130,
+      "2": 1,
+      "3": 11,
+      "4": 89,
+      "5": 71,
+      "6": 46,
+      "7": 26,
+      "8": 65,
+      "9": 71,
+      "10": 108,
+      "11": 95,
+      "12": 92,
+      "13": 78,
+      "14": 63,
+      "15": 58,
+      "16": 54,
+      "17": 48,
+      "18": 35,
+      "19": 28,
+      "20": 33,
+      "21": 28,
+      "22": 62,
+      "23": 83,
+      "24": 90,
+      "25": 80,
+      "26": 33,
+      "27": 14,
+      "28": 1,
+      "31": 1,
+      "56": 1
+    },
+    "with_sheriff_only_hypothetical": {
+      "0": 129,
+      "1": 1,
+      "2": 1,
+      "3": 3,
+      "4": 60,
+      "5": 74,
+      "6": 64,
+      "7": 37,
+      "8": 62,
+      "9": 72,
+      "10": 104,
+      "11": 78,
+      "12": 92,
+      "13": 91,
+      "14": 71,
+      "15": 59,
+      "16": 59,
+      "17": 48,
+      "18": 36,
+      "19": 28,
+      "20": 28,
+      "21": 30,
+      "22": 64,
+      "23": 84,
+      "24": 88,
+      "25": 82,
+      "26": 33,
+      "27": 14,
+      "28": 1,
+      "31": 1,
+      "56": 1
+    }
+  }
+}

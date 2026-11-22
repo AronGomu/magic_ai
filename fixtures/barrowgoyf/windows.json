@@ -1,0 +1,49 @@
+[
+  {
+    "name": "take-creature",
+    "opponent_graveyard": ["Ponder"],
+    "library": ["Swamp", "Delver of Secrets", "Grizzly Bears"],
+    "mill": true,
+    "recovery": "Delver of Secrets"
+  },
+  {
+    "name": "decline-mill",
+    "opponent_graveyard": ["Ponder"],
+    "library": ["Swamp", "Delver of Secrets", "Grizzly Bears"],
+    "mill": false
+  },
+  {
+    "name": "decline-recovery",
+    "opponent_graveyard": ["Ponder", "Swords to Plowshares", "Lotus Petal"],
+    "library": ["Swamp", "Delver of Secrets", "Grizzly Bears"],
+    "mill": true
+  },
+  {
+    "name": "no-creature",
+    "opponent_graveyard": ["Ponder"],
+    "library": ["Swamp", "Brainstorm", "Grizzly Bears"],
+    "mill": true
+  },
+  {
+    "name": "replacement",
+    "opponent_graveyard": ["Ponder"],
+    "opponent_permanent": "Dauthi Voidwalker",
+    "library": ["Swamp", "Delver of Secrets", "Grizzly Bears"],
+    "mill": true,
+    "recovery": "Delver of Secrets"
+  },
+  {
+    "name": "short-library",
+    "opponent_graveyard": ["Ponder"],
+    "library": ["Swamp"],
+    "mill": true
+  },
+  {
+    "name": "blocked",
+    "opponent_graveyard": [],
+    "opponent_permanent": "Grizzly Bears",
+    "block": true,
+    "library": ["Swamp", "Delver of Secrets", "Grizzly Bears"],
+    "mill": false
+  }
+]

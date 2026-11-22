@@ -178,6 +178,13 @@ definition-complete variants. The closest three affected variants each lack
 three definitions. Production admission and campaign qualification remain open.
 [Moonshadow validation receipt](../../docs/coverage/c03/moonshadow/REPORT.md)
 
+At `ce7ebc5c`, Barrowgoyf raises compiled coverage from 123 to 124 of
+745 selected identities. One Dimir Tempo variant needs both Barrowgoyf
+and Shoot the Sheriff. With both definitions it would become the 130th
+of 1,595 definition-complete variants. Production admission and campaign
+qualification remain open.
+[Barrowgoyf validation receipt](../../docs/coverage/c03/barrowgoyf/REPORT.md)
+
 ## Registry coverage checkpoint
 
 A source audit at `c85608c2` found definitions for 75 of the 745 frozen

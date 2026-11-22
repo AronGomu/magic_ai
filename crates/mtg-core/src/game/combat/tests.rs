@@ -502,3 +502,67 @@ fn converging_combat_portions_trigger_once_with_total_damage() {
         5
     );
 }
+
+#[test]
+fn optional_mill_binds_positive_damage_after_prevention() {
+    let mut defs = defs();
+    defs.set_combat_damage_player_abilities(
+        "bear",
+        vec![CombatDamagePlayerAbility::MayMillThenPutCardInHand {
+            card_type: CardType::Creature,
+        }],
+    )
+    .unwrap();
+    for prevented in [0, 1, 2] {
+        let mut g = game(&defs, "bear");
+        let player = Target::Player(B);
+        if prevented > 0 {
+            g.snapshot.damage_replacements.push(DamageReplacement {
+                target: player,
+                source: ObjectId(5),
+                source_card: "bear".into(),
+                kind: DamageReplacementKind::Shield {
+                    remaining: prevented,
+                    from_colors: None,
+                },
+            });
+        }
+        attack(&mut g, player);
+        declare_blockers(&defs, &mut g.snapshot, &[]).unwrap();
+        begin_damage(&defs, &mut g.snapshot, false);
+        g.act(
+            A,
+            &Action::AssignCombatDamage {
+                assignments: vec![portion(1, player, 2)],
+            },
+        )
+        .unwrap();
+        g.act(
+            B,
+            &Action::AssignCombatDamage {
+                assignments: vec![],
+            },
+        )
+        .unwrap();
+        let dealt = 2 - prevented;
+        assert_eq!(g.snapshot.state.life, [20, 20 - dealt as i32]);
+        if dealt == 0 {
+            assert!(g.snapshot.stack.is_empty());
+        } else {
+            let [trigger] = g.snapshot.stack.as_slice() else {
+                panic!("expected one damage trigger");
+            };
+            assert_eq!(
+                trigger.kind,
+                SpellKind::TriggeredAbility {
+                    source: ObjectId(1),
+                    source_card: "bear".into(),
+                    instructions: vec![Instruction::MayMillThenPutCardInHand {
+                        count: dealt as usize,
+                        card_type: CardType::Creature,
+                    }],
+                }
+            );
+        }
+    }
+}
