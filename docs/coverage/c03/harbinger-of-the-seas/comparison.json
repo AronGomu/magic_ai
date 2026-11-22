@@ -1,0 +1,1617 @@
+{
+  "cases": {
+    "harbinger-One": {
+      "differences": {
+        "forge": {},
+        "xmage": {
+          "first_entry.life_offer": {
+            "native": 2,
+            "rust": null
+          },
+          "first_entry.mana_choices": {
+            "native": [],
+            "rust": [
+              "Blue"
+            ]
+          },
+          "first_entry.tapped": {
+            "native": true,
+            "rust": false
+          },
+          "removals[0].entrant_mana_choices": {
+            "native": [],
+            "rust": [
+              "Blue",
+              "Red"
+            ]
+          }
+        }
+      },
+      "projection_sha256": {
+        "forge": "6c645088bbcfec028f7bbe7c648209a7f59c39c98bc73f63edfaa5a5719f279e",
+        "rust": "6d3489c1c49493e7ff7f57d603af142c4662c738b51cb36a7bfaea3d416ecab1",
+        "xmage": "ec047d77b9feeeec38d7eae7dbfe089e819e6a506a6337355ae2f28abf1d5d06"
+      },
+      "rust_checkpoints": {
+        "before": {
+          "dual": {
+            "basic": false,
+            "subtypes": [
+              "Forest",
+              "Island"
+            ]
+          },
+          "forest": {
+            "basic": true,
+            "subtypes": [
+              "Forest"
+            ]
+          },
+          "wasteland": {
+            "basic": false,
+            "subtypes": []
+          },
+          "wasteland_destroy": true
+        },
+        "casts": [
+          {
+            "mana_paid": 3,
+            "mana_value": 3,
+            "on_stack": {
+              "dual": {
+                "basic": false,
+                "subtypes": [
+                  "Forest",
+                  "Island"
+                ]
+              },
+              "forest": {
+                "basic": true,
+                "subtypes": [
+                  "Forest"
+                ]
+              },
+              "wasteland": {
+                "basic": false,
+                "subtypes": []
+              },
+              "wasteland_destroy": true
+            },
+            "resolved": {
+              "dual": {
+                "basic": false,
+                "subtypes": [
+                  "Island"
+                ]
+              },
+              "forest": {
+                "basic": true,
+                "subtypes": [
+                  "Forest"
+                ]
+              },
+              "wasteland": {
+                "basic": false,
+                "subtypes": [
+                  "Island"
+                ]
+              },
+              "wasteland_destroy": false
+            },
+            "spell": "Harbinger of the Seas"
+          }
+        ],
+        "first_entry": {
+          "land": {
+            "basic": false,
+            "subtypes": [
+              "Island"
+            ]
+          },
+          "life": 20,
+          "life_offer": null,
+          "mana_choices": [
+            "Blue"
+          ],
+          "tapped": false
+        },
+        "removals": [
+          {
+            "entrant": {
+              "basic": false,
+              "subtypes": [
+                "Island",
+                "Mountain"
+              ]
+            },
+            "entrant_mana_choices": [
+              "Blue",
+              "Red"
+            ],
+            "entrant_tap_preserved": true,
+            "on_stack": {
+              "dual": {
+                "basic": false,
+                "subtypes": [
+                  "Island"
+                ]
+              },
+              "forest": {
+                "basic": true,
+                "subtypes": [
+                  "Forest"
+                ]
+              },
+              "wasteland": {
+                "basic": false,
+                "subtypes": [
+                  "Island"
+                ]
+              },
+              "wasteland_destroy": false
+            },
+            "removed_by": "Lightning Bolt",
+            "resolved": {
+              "dual": {
+                "basic": false,
+                "subtypes": [
+                  "Forest",
+                  "Island"
+                ]
+              },
+              "forest": {
+                "basic": true,
+                "subtypes": [
+                  "Forest"
+                ]
+              },
+              "wasteland": {
+                "basic": false,
+                "subtypes": []
+              },
+              "wasteland_destroy": true
+            },
+            "source": "Harbinger of the Seas",
+            "source_in_graveyard": true
+          }
+        ],
+        "restored_entry": {
+          "land": {
+            "basic": false,
+            "subtypes": [
+              "Island",
+              "Mountain"
+            ]
+          },
+          "life": 18,
+          "life_offer": 2,
+          "mana_choices": [
+            "Blue",
+            "Red"
+          ],
+          "tapped": false
+        }
+      }
+    },
+    "harbinger-Two": {
+      "differences": {
+        "forge": {},
+        "xmage": {
+          "first_entry.life_offer": {
+            "native": 2,
+            "rust": null
+          },
+          "first_entry.mana_choices": {
+            "native": [],
+            "rust": [
+              "Blue"
+            ]
+          },
+          "first_entry.tapped": {
+            "native": true,
+            "rust": false
+          },
+          "removals[0].entrant_mana_choices": {
+            "native": [],
+            "rust": [
+              "Blue",
+              "Red"
+            ]
+          }
+        }
+      },
+      "projection_sha256": {
+        "forge": "6c645088bbcfec028f7bbe7c648209a7f59c39c98bc73f63edfaa5a5719f279e",
+        "rust": "6d3489c1c49493e7ff7f57d603af142c4662c738b51cb36a7bfaea3d416ecab1",
+        "xmage": "ec047d77b9feeeec38d7eae7dbfe089e819e6a506a6337355ae2f28abf1d5d06"
+      },
+      "rust_checkpoints": {
+        "before": {
+          "dual": {
+            "basic": false,
+            "subtypes": [
+              "Forest",
+              "Island"
+            ]
+          },
+          "forest": {
+            "basic": true,
+            "subtypes": [
+              "Forest"
+            ]
+          },
+          "wasteland": {
+            "basic": false,
+            "subtypes": []
+          },
+          "wasteland_destroy": true
+        },
+        "casts": [
+          {
+            "mana_paid": 3,
+            "mana_value": 3,
+            "on_stack": {
+              "dual": {
+                "basic": false,
+                "subtypes": [
+                  "Forest",
+                  "Island"
+                ]
+              },
+              "forest": {
+                "basic": true,
+                "subtypes": [
+                  "Forest"
+                ]
+              },
+              "wasteland": {
+                "basic": false,
+                "subtypes": []
+              },
+              "wasteland_destroy": true
+            },
+            "resolved": {
+              "dual": {
+                "basic": false,
+                "subtypes": [
+                  "Island"
+                ]
+              },
+              "forest": {
+                "basic": true,
+                "subtypes": [
+                  "Forest"
+                ]
+              },
+              "wasteland": {
+                "basic": false,
+                "subtypes": [
+                  "Island"
+                ]
+              },
+              "wasteland_destroy": false
+            },
+            "spell": "Harbinger of the Seas"
+          }
+        ],
+        "first_entry": {
+          "land": {
+            "basic": false,
+            "subtypes": [
+              "Island"
+            ]
+          },
+          "life": 20,
+          "life_offer": null,
+          "mana_choices": [
+            "Blue"
+          ],
+          "tapped": false
+        },
+        "removals": [
+          {
+            "entrant": {
+              "basic": false,
+              "subtypes": [
+                "Island",
+                "Mountain"
+              ]
+            },
+            "entrant_mana_choices": [
+              "Blue",
+              "Red"
+            ],
+            "entrant_tap_preserved": true,
+            "on_stack": {
+              "dual": {
+                "basic": false,
+                "subtypes": [
+                  "Island"
+                ]
+              },
+              "forest": {
+                "basic": true,
+                "subtypes": [
+                  "Forest"
+                ]
+              },
+              "wasteland": {
+                "basic": false,
+                "subtypes": [
+                  "Island"
+                ]
+              },
+              "wasteland_destroy": false
+            },
+            "removed_by": "Lightning Bolt",
+            "resolved": {
+              "dual": {
+                "basic": false,
+                "subtypes": [
+                  "Forest",
+                  "Island"
+                ]
+              },
+              "forest": {
+                "basic": true,
+                "subtypes": [
+                  "Forest"
+                ]
+              },
+              "wasteland": {
+                "basic": false,
+                "subtypes": []
+              },
+              "wasteland_destroy": true
+            },
+            "source": "Harbinger of the Seas",
+            "source_in_graveyard": true
+          }
+        ],
+        "restored_entry": {
+          "land": {
+            "basic": false,
+            "subtypes": [
+              "Island",
+              "Mountain"
+            ]
+          },
+          "life": 18,
+          "life_offer": 2,
+          "mana_choices": [
+            "Blue",
+            "Red"
+          ],
+          "tapped": false
+        }
+      }
+    },
+    "harbinger-then-moon-One": {
+      "differences": {
+        "forge": {},
+        "xmage": {
+          "first_entry.life_offer": {
+            "native": 2,
+            "rust": null
+          },
+          "first_entry.mana_choices": {
+            "native": [],
+            "rust": [
+              "Red"
+            ]
+          },
+          "first_entry.tapped": {
+            "native": true,
+            "rust": false
+          },
+          "removals[0].entrant_mana_choices": {
+            "native": [],
+            "rust": [
+              "Blue"
+            ]
+          },
+          "removals[1].entrant_mana_choices": {
+            "native": [],
+            "rust": [
+              "Blue",
+              "Red"
+            ]
+          }
+        }
+      },
+      "projection_sha256": {
+        "forge": "cbaabfdb847fef2cc628bf67ce1e47468b9fec5af5e1ee7c43b03a726a9f2743",
+        "rust": "f7a1363b86413d8277b65de4f1b612f748a28338266700fa5e80100676e99927",
+        "xmage": "a15805d747d4d0d9bec44ab355ae1c0bc8dedc3fb9fdb187b9974cab4675d7f7"
+      },
+      "rust_checkpoints": {
+        "before": {
+          "dual": {
+            "basic": false,
+            "subtypes": [
+              "Forest",
+              "Island"
+            ]
+          },
+          "forest": {
+            "basic": true,
+            "subtypes": [
+              "Forest"
+            ]
+          },
+          "wasteland": {
+            "basic": false,
+            "subtypes": []
+          },
+          "wasteland_destroy": true
+        },
+        "casts": [
+          {
+            "mana_paid": 3,
+            "mana_value": 3,
+            "on_stack": {
+              "dual": {
+                "basic": false,
+                "subtypes": [
+                  "Forest",
+                  "Island"
+                ]
+              },
+              "forest": {
+                "basic": true,
+                "subtypes": [
+                  "Forest"
+                ]
+              },
+              "wasteland": {
+                "basic": false,
+                "subtypes": []
+              },
+              "wasteland_destroy": true
+            },
+            "resolved": {
+              "dual": {
+                "basic": false,
+                "subtypes": [
+                  "Island"
+                ]
+              },
+              "forest": {
+                "basic": true,
+                "subtypes": [
+                  "Forest"
+                ]
+              },
+              "wasteland": {
+                "basic": false,
+                "subtypes": [
+                  "Island"
+                ]
+              },
+              "wasteland_destroy": false
+            },
+            "spell": "Harbinger of the Seas"
+          },
+          {
+            "mana_paid": 3,
+            "mana_value": 3,
+            "on_stack": {
+              "dual": {
+                "basic": false,
+                "subtypes": [
+                  "Island"
+                ]
+              },
+              "forest": {
+                "basic": true,
+                "subtypes": [
+                  "Forest"
+                ]
+              },
+              "wasteland": {
+                "basic": false,
+                "subtypes": [
+                  "Island"
+                ]
+              },
+              "wasteland_destroy": false
+            },
+            "resolved": {
+              "dual": {
+                "basic": false,
+                "subtypes": [
+                  "Mountain"
+                ]
+              },
+              "forest": {
+                "basic": true,
+                "subtypes": [
+                  "Forest"
+                ]
+              },
+              "wasteland": {
+                "basic": false,
+                "subtypes": [
+                  "Mountain"
+                ]
+              },
+              "wasteland_destroy": false
+            },
+            "spell": "Blood Moon"
+          }
+        ],
+        "first_entry": {
+          "land": {
+            "basic": false,
+            "subtypes": [
+              "Mountain"
+            ]
+          },
+          "life": 20,
+          "life_offer": null,
+          "mana_choices": [
+            "Red"
+          ],
+          "tapped": false
+        },
+        "removals": [
+          {
+            "entrant": {
+              "basic": false,
+              "subtypes": [
+                "Island"
+              ]
+            },
+            "entrant_mana_choices": [
+              "Blue"
+            ],
+            "entrant_tap_preserved": true,
+            "on_stack": {
+              "dual": {
+                "basic": false,
+                "subtypes": [
+                  "Mountain"
+                ]
+              },
+              "forest": {
+                "basic": true,
+                "subtypes": [
+                  "Forest"
+                ]
+              },
+              "wasteland": {
+                "basic": false,
+                "subtypes": [
+                  "Mountain"
+                ]
+              },
+              "wasteland_destroy": false
+            },
+            "removed_by": "Disenchant",
+            "resolved": {
+              "dual": {
+                "basic": false,
+                "subtypes": [
+                  "Island"
+                ]
+              },
+              "forest": {
+                "basic": true,
+                "subtypes": [
+                  "Forest"
+                ]
+              },
+              "wasteland": {
+                "basic": false,
+                "subtypes": [
+                  "Island"
+                ]
+              },
+              "wasteland_destroy": false
+            },
+            "source": "Blood Moon",
+            "source_in_graveyard": true
+          },
+          {
+            "entrant": {
+              "basic": false,
+              "subtypes": [
+                "Island",
+                "Mountain"
+              ]
+            },
+            "entrant_mana_choices": [
+              "Blue",
+              "Red"
+            ],
+            "entrant_tap_preserved": true,
+            "on_stack": {
+              "dual": {
+                "basic": false,
+                "subtypes": [
+                  "Island"
+                ]
+              },
+              "forest": {
+                "basic": true,
+                "subtypes": [
+                  "Forest"
+                ]
+              },
+              "wasteland": {
+                "basic": false,
+                "subtypes": [
+                  "Island"
+                ]
+              },
+              "wasteland_destroy": false
+            },
+            "removed_by": "Lightning Bolt",
+            "resolved": {
+              "dual": {
+                "basic": false,
+                "subtypes": [
+                  "Forest",
+                  "Island"
+                ]
+              },
+              "forest": {
+                "basic": true,
+                "subtypes": [
+                  "Forest"
+                ]
+              },
+              "wasteland": {
+                "basic": false,
+                "subtypes": []
+              },
+              "wasteland_destroy": true
+            },
+            "source": "Harbinger of the Seas",
+            "source_in_graveyard": true
+          }
+        ],
+        "restored_entry": {
+          "land": {
+            "basic": false,
+            "subtypes": [
+              "Island",
+              "Mountain"
+            ]
+          },
+          "life": 18,
+          "life_offer": 2,
+          "mana_choices": [
+            "Blue",
+            "Red"
+          ],
+          "tapped": false
+        }
+      }
+    },
+    "harbinger-then-moon-Two": {
+      "differences": {
+        "forge": {},
+        "xmage": {
+          "first_entry.life_offer": {
+            "native": 2,
+            "rust": null
+          },
+          "first_entry.mana_choices": {
+            "native": [],
+            "rust": [
+              "Red"
+            ]
+          },
+          "first_entry.tapped": {
+            "native": true,
+            "rust": false
+          },
+          "removals[0].entrant_mana_choices": {
+            "native": [],
+            "rust": [
+              "Blue"
+            ]
+          },
+          "removals[1].entrant_mana_choices": {
+            "native": [],
+            "rust": [
+              "Blue",
+              "Red"
+            ]
+          }
+        }
+      },
+      "projection_sha256": {
+        "forge": "cbaabfdb847fef2cc628bf67ce1e47468b9fec5af5e1ee7c43b03a726a9f2743",
+        "rust": "f7a1363b86413d8277b65de4f1b612f748a28338266700fa5e80100676e99927",
+        "xmage": "a15805d747d4d0d9bec44ab355ae1c0bc8dedc3fb9fdb187b9974cab4675d7f7"
+      },
+      "rust_checkpoints": {
+        "before": {
+          "dual": {
+            "basic": false,
+            "subtypes": [
+              "Forest",
+              "Island"
+            ]
+          },
+          "forest": {
+            "basic": true,
+            "subtypes": [
+              "Forest"
+            ]
+          },
+          "wasteland": {
+            "basic": false,
+            "subtypes": []
+          },
+          "wasteland_destroy": true
+        },
+        "casts": [
+          {
+            "mana_paid": 3,
+            "mana_value": 3,
+            "on_stack": {
+              "dual": {
+                "basic": false,
+                "subtypes": [
+                  "Forest",
+                  "Island"
+                ]
+              },
+              "forest": {
+                "basic": true,
+                "subtypes": [
+                  "Forest"
+                ]
+              },
+              "wasteland": {
+                "basic": false,
+                "subtypes": []
+              },
+              "wasteland_destroy": true
+            },
+            "resolved": {
+              "dual": {
+                "basic": false,
+                "subtypes": [
+                  "Island"
+                ]
+              },
+              "forest": {
+                "basic": true,
+                "subtypes": [
+                  "Forest"
+                ]
+              },
+              "wasteland": {
+                "basic": false,
+                "subtypes": [
+                  "Island"
+                ]
+              },
+              "wasteland_destroy": false
+            },
+            "spell": "Harbinger of the Seas"
+          },
+          {
+            "mana_paid": 3,
+            "mana_value": 3,
+            "on_stack": {
+              "dual": {
+                "basic": false,
+                "subtypes": [
+                  "Island"
+                ]
+              },
+              "forest": {
+                "basic": true,
+                "subtypes": [
+                  "Forest"
+                ]
+              },
+              "wasteland": {
+                "basic": false,
+                "subtypes": [
+                  "Island"
+                ]
+              },
+              "wasteland_destroy": false
+            },
+            "resolved": {
+              "dual": {
+                "basic": false,
+                "subtypes": [
+                  "Mountain"
+                ]
+              },
+              "forest": {
+                "basic": true,
+                "subtypes": [
+                  "Forest"
+                ]
+              },
+              "wasteland": {
+                "basic": false,
+                "subtypes": [
+                  "Mountain"
+                ]
+              },
+              "wasteland_destroy": false
+            },
+            "spell": "Blood Moon"
+          }
+        ],
+        "first_entry": {
+          "land": {
+            "basic": false,
+            "subtypes": [
+              "Mountain"
+            ]
+          },
+          "life": 20,
+          "life_offer": null,
+          "mana_choices": [
+            "Red"
+          ],
+          "tapped": false
+        },
+        "removals": [
+          {
+            "entrant": {
+              "basic": false,
+              "subtypes": [
+                "Island"
+              ]
+            },
+            "entrant_mana_choices": [
+              "Blue"
+            ],
+            "entrant_tap_preserved": true,
+            "on_stack": {
+              "dual": {
+                "basic": false,
+                "subtypes": [
+                  "Mountain"
+                ]
+              },
+              "forest": {
+                "basic": true,
+                "subtypes": [
+                  "Forest"
+                ]
+              },
+              "wasteland": {
+                "basic": false,
+                "subtypes": [
+                  "Mountain"
+                ]
+              },
+              "wasteland_destroy": false
+            },
+            "removed_by": "Disenchant",
+            "resolved": {
+              "dual": {
+                "basic": false,
+                "subtypes": [
+                  "Island"
+                ]
+              },
+              "forest": {
+                "basic": true,
+                "subtypes": [
+                  "Forest"
+                ]
+              },
+              "wasteland": {
+                "basic": false,
+                "subtypes": [
+                  "Island"
+                ]
+              },
+              "wasteland_destroy": false
+            },
+            "source": "Blood Moon",
+            "source_in_graveyard": true
+          },
+          {
+            "entrant": {
+              "basic": false,
+              "subtypes": [
+                "Island",
+                "Mountain"
+              ]
+            },
+            "entrant_mana_choices": [
+              "Blue",
+              "Red"
+            ],
+            "entrant_tap_preserved": true,
+            "on_stack": {
+              "dual": {
+                "basic": false,
+                "subtypes": [
+                  "Island"
+                ]
+              },
+              "forest": {
+                "basic": true,
+                "subtypes": [
+                  "Forest"
+                ]
+              },
+              "wasteland": {
+                "basic": false,
+                "subtypes": [
+                  "Island"
+                ]
+              },
+              "wasteland_destroy": false
+            },
+            "removed_by": "Lightning Bolt",
+            "resolved": {
+              "dual": {
+                "basic": false,
+                "subtypes": [
+                  "Forest",
+                  "Island"
+                ]
+              },
+              "forest": {
+                "basic": true,
+                "subtypes": [
+                  "Forest"
+                ]
+              },
+              "wasteland": {
+                "basic": false,
+                "subtypes": []
+              },
+              "wasteland_destroy": true
+            },
+            "source": "Harbinger of the Seas",
+            "source_in_graveyard": true
+          }
+        ],
+        "restored_entry": {
+          "land": {
+            "basic": false,
+            "subtypes": [
+              "Island",
+              "Mountain"
+            ]
+          },
+          "life": 18,
+          "life_offer": 2,
+          "mana_choices": [
+            "Blue",
+            "Red"
+          ],
+          "tapped": false
+        }
+      }
+    },
+    "moon-then-harbinger-One": {
+      "differences": {
+        "forge": {},
+        "xmage": {
+          "first_entry.life_offer": {
+            "native": 2,
+            "rust": null
+          },
+          "first_entry.mana_choices": {
+            "native": [],
+            "rust": [
+              "Blue"
+            ]
+          },
+          "first_entry.tapped": {
+            "native": true,
+            "rust": false
+          },
+          "removals[0].entrant_mana_choices": {
+            "native": [],
+            "rust": [
+              "Red"
+            ]
+          },
+          "removals[1].entrant_mana_choices": {
+            "native": [],
+            "rust": [
+              "Blue",
+              "Red"
+            ]
+          }
+        }
+      },
+      "projection_sha256": {
+        "forge": "6ca16e2116bb3117f3ccebe92f99aeef5481edb4665b125be2a5fb727856df38",
+        "rust": "f52281062732d79de97550bc327e7341bb55bffd8c22f71a9afe2ccb3bcaa73b",
+        "xmage": "ad5a33ed2186a6ee46d70ea8c99c6a5c72fb1db525ffd7dc764da10bc7b27c38"
+      },
+      "rust_checkpoints": {
+        "before": {
+          "dual": {
+            "basic": false,
+            "subtypes": [
+              "Forest",
+              "Island"
+            ]
+          },
+          "forest": {
+            "basic": true,
+            "subtypes": [
+              "Forest"
+            ]
+          },
+          "wasteland": {
+            "basic": false,
+            "subtypes": []
+          },
+          "wasteland_destroy": true
+        },
+        "casts": [
+          {
+            "mana_paid": 3,
+            "mana_value": 3,
+            "on_stack": {
+              "dual": {
+                "basic": false,
+                "subtypes": [
+                  "Forest",
+                  "Island"
+                ]
+              },
+              "forest": {
+                "basic": true,
+                "subtypes": [
+                  "Forest"
+                ]
+              },
+              "wasteland": {
+                "basic": false,
+                "subtypes": []
+              },
+              "wasteland_destroy": true
+            },
+            "resolved": {
+              "dual": {
+                "basic": false,
+                "subtypes": [
+                  "Mountain"
+                ]
+              },
+              "forest": {
+                "basic": true,
+                "subtypes": [
+                  "Forest"
+                ]
+              },
+              "wasteland": {
+                "basic": false,
+                "subtypes": [
+                  "Mountain"
+                ]
+              },
+              "wasteland_destroy": false
+            },
+            "spell": "Blood Moon"
+          },
+          {
+            "mana_paid": 3,
+            "mana_value": 3,
+            "on_stack": {
+              "dual": {
+                "basic": false,
+                "subtypes": [
+                  "Mountain"
+                ]
+              },
+              "forest": {
+                "basic": true,
+                "subtypes": [
+                  "Forest"
+                ]
+              },
+              "wasteland": {
+                "basic": false,
+                "subtypes": [
+                  "Mountain"
+                ]
+              },
+              "wasteland_destroy": false
+            },
+            "resolved": {
+              "dual": {
+                "basic": false,
+                "subtypes": [
+                  "Island"
+                ]
+              },
+              "forest": {
+                "basic": true,
+                "subtypes": [
+                  "Forest"
+                ]
+              },
+              "wasteland": {
+                "basic": false,
+                "subtypes": [
+                  "Island"
+                ]
+              },
+              "wasteland_destroy": false
+            },
+            "spell": "Harbinger of the Seas"
+          }
+        ],
+        "first_entry": {
+          "land": {
+            "basic": false,
+            "subtypes": [
+              "Island"
+            ]
+          },
+          "life": 20,
+          "life_offer": null,
+          "mana_choices": [
+            "Blue"
+          ],
+          "tapped": false
+        },
+        "removals": [
+          {
+            "entrant": {
+              "basic": false,
+              "subtypes": [
+                "Mountain"
+              ]
+            },
+            "entrant_mana_choices": [
+              "Red"
+            ],
+            "entrant_tap_preserved": true,
+            "on_stack": {
+              "dual": {
+                "basic": false,
+                "subtypes": [
+                  "Island"
+                ]
+              },
+              "forest": {
+                "basic": true,
+                "subtypes": [
+                  "Forest"
+                ]
+              },
+              "wasteland": {
+                "basic": false,
+                "subtypes": [
+                  "Island"
+                ]
+              },
+              "wasteland_destroy": false
+            },
+            "removed_by": "Lightning Bolt",
+            "resolved": {
+              "dual": {
+                "basic": false,
+                "subtypes": [
+                  "Mountain"
+                ]
+              },
+              "forest": {
+                "basic": true,
+                "subtypes": [
+                  "Forest"
+                ]
+              },
+              "wasteland": {
+                "basic": false,
+                "subtypes": [
+                  "Mountain"
+                ]
+              },
+              "wasteland_destroy": false
+            },
+            "source": "Harbinger of the Seas",
+            "source_in_graveyard": true
+          },
+          {
+            "entrant": {
+              "basic": false,
+              "subtypes": [
+                "Island",
+                "Mountain"
+              ]
+            },
+            "entrant_mana_choices": [
+              "Blue",
+              "Red"
+            ],
+            "entrant_tap_preserved": true,
+            "on_stack": {
+              "dual": {
+                "basic": false,
+                "subtypes": [
+                  "Mountain"
+                ]
+              },
+              "forest": {
+                "basic": true,
+                "subtypes": [
+                  "Forest"
+                ]
+              },
+              "wasteland": {
+                "basic": false,
+                "subtypes": [
+                  "Mountain"
+                ]
+              },
+              "wasteland_destroy": false
+            },
+            "removed_by": "Disenchant",
+            "resolved": {
+              "dual": {
+                "basic": false,
+                "subtypes": [
+                  "Forest",
+                  "Island"
+                ]
+              },
+              "forest": {
+                "basic": true,
+                "subtypes": [
+                  "Forest"
+                ]
+              },
+              "wasteland": {
+                "basic": false,
+                "subtypes": []
+              },
+              "wasteland_destroy": true
+            },
+            "source": "Blood Moon",
+            "source_in_graveyard": true
+          }
+        ],
+        "restored_entry": {
+          "land": {
+            "basic": false,
+            "subtypes": [
+              "Island",
+              "Mountain"
+            ]
+          },
+          "life": 18,
+          "life_offer": 2,
+          "mana_choices": [
+            "Blue",
+            "Red"
+          ],
+          "tapped": false
+        }
+      }
+    },
+    "moon-then-harbinger-Two": {
+      "differences": {
+        "forge": {},
+        "xmage": {
+          "first_entry.life_offer": {
+            "native": 2,
+            "rust": null
+          },
+          "first_entry.mana_choices": {
+            "native": [],
+            "rust": [
+              "Blue"
+            ]
+          },
+          "first_entry.tapped": {
+            "native": true,
+            "rust": false
+          },
+          "removals[0].entrant_mana_choices": {
+            "native": [],
+            "rust": [
+              "Red"
+            ]
+          },
+          "removals[1].entrant_mana_choices": {
+            "native": [],
+            "rust": [
+              "Blue",
+              "Red"
+            ]
+          }
+        }
+      },
+      "projection_sha256": {
+        "forge": "6ca16e2116bb3117f3ccebe92f99aeef5481edb4665b125be2a5fb727856df38",
+        "rust": "f52281062732d79de97550bc327e7341bb55bffd8c22f71a9afe2ccb3bcaa73b",
+        "xmage": "ad5a33ed2186a6ee46d70ea8c99c6a5c72fb1db525ffd7dc764da10bc7b27c38"
+      },
+      "rust_checkpoints": {
+        "before": {
+          "dual": {
+            "basic": false,
+            "subtypes": [
+              "Forest",
+              "Island"
+            ]
+          },
+          "forest": {
+            "basic": true,
+            "subtypes": [
+              "Forest"
+            ]
+          },
+          "wasteland": {
+            "basic": false,
+            "subtypes": []
+          },
+          "wasteland_destroy": true
+        },
+        "casts": [
+          {
+            "mana_paid": 3,
+            "mana_value": 3,
+            "on_stack": {
+              "dual": {
+                "basic": false,
+                "subtypes": [
+                  "Forest",
+                  "Island"
+                ]
+              },
+              "forest": {
+                "basic": true,
+                "subtypes": [
+                  "Forest"
+                ]
+              },
+              "wasteland": {
+                "basic": false,
+                "subtypes": []
+              },
+              "wasteland_destroy": true
+            },
+            "resolved": {
+              "dual": {
+                "basic": false,
+                "subtypes": [
+                  "Mountain"
+                ]
+              },
+              "forest": {
+                "basic": true,
+                "subtypes": [
+                  "Forest"
+                ]
+              },
+              "wasteland": {
+                "basic": false,
+                "subtypes": [
+                  "Mountain"
+                ]
+              },
+              "wasteland_destroy": false
+            },
+            "spell": "Blood Moon"
+          },
+          {
+            "mana_paid": 3,
+            "mana_value": 3,
+            "on_stack": {
+              "dual": {
+                "basic": false,
+                "subtypes": [
+                  "Mountain"
+                ]
+              },
+              "forest": {
+                "basic": true,
+                "subtypes": [
+                  "Forest"
+                ]
+              },
+              "wasteland": {
+                "basic": false,
+                "subtypes": [
+                  "Mountain"
+                ]
+              },
+              "wasteland_destroy": false
+            },
+            "resolved": {
+              "dual": {
+                "basic": false,
+                "subtypes": [
+                  "Island"
+                ]
+              },
+              "forest": {
+                "basic": true,
+                "subtypes": [
+                  "Forest"
+                ]
+              },
+              "wasteland": {
+                "basic": false,
+                "subtypes": [
+                  "Island"
+                ]
+              },
+              "wasteland_destroy": false
+            },
+            "spell": "Harbinger of the Seas"
+          }
+        ],
+        "first_entry": {
+          "land": {
+            "basic": false,
+            "subtypes": [
+              "Island"
+            ]
+          },
+          "life": 20,
+          "life_offer": null,
+          "mana_choices": [
+            "Blue"
+          ],
+          "tapped": false
+        },
+        "removals": [
+          {
+            "entrant": {
+              "basic": false,
+              "subtypes": [
+                "Mountain"
+              ]
+            },
+            "entrant_mana_choices": [
+              "Red"
+            ],
+            "entrant_tap_preserved": true,
+            "on_stack": {
+              "dual": {
+                "basic": false,
+                "subtypes": [
+                  "Island"
+                ]
+              },
+              "forest": {
+                "basic": true,
+                "subtypes": [
+                  "Forest"
+                ]
+              },
+              "wasteland": {
+                "basic": false,
+                "subtypes": [
+                  "Island"
+                ]
+              },
+              "wasteland_destroy": false
+            },
+            "removed_by": "Lightning Bolt",
+            "resolved": {
+              "dual": {
+                "basic": false,
+                "subtypes": [
+                  "Mountain"
+                ]
+              },
+              "forest": {
+                "basic": true,
+                "subtypes": [
+                  "Forest"
+                ]
+              },
+              "wasteland": {
+                "basic": false,
+                "subtypes": [
+                  "Mountain"
+                ]
+              },
+              "wasteland_destroy": false
+            },
+            "source": "Harbinger of the Seas",
+            "source_in_graveyard": true
+          },
+          {
+            "entrant": {
+              "basic": false,
+              "subtypes": [
+                "Island",
+                "Mountain"
+              ]
+            },
+            "entrant_mana_choices": [
+              "Blue",
+              "Red"
+            ],
+            "entrant_tap_preserved": true,
+            "on_stack": {
+              "dual": {
+                "basic": false,
+                "subtypes": [
+                  "Mountain"
+                ]
+              },
+              "forest": {
+                "basic": true,
+                "subtypes": [
+                  "Forest"
+                ]
+              },
+              "wasteland": {
+                "basic": false,
+                "subtypes": [
+                  "Mountain"
+                ]
+              },
+              "wasteland_destroy": false
+            },
+            "removed_by": "Disenchant",
+            "resolved": {
+              "dual": {
+                "basic": false,
+                "subtypes": [
+                  "Forest",
+                  "Island"
+                ]
+              },
+              "forest": {
+                "basic": true,
+                "subtypes": [
+                  "Forest"
+                ]
+              },
+              "wasteland": {
+                "basic": false,
+                "subtypes": []
+              },
+              "wasteland_destroy": true
+            },
+            "source": "Blood Moon",
+            "source_in_graveyard": true
+          }
+        ],
+        "restored_entry": {
+          "land": {
+            "basic": false,
+            "subtypes": [
+              "Island",
+              "Mountain"
+            ]
+          },
+          "life": 18,
+          "life_offer": 2,
+          "mana_choices": [
+            "Blue",
+            "Red"
+          ],
+          "tapped": false
+        }
+      }
+    }
+  },
+  "exact_matches": {
+    "forge": 6,
+    "xmage": 0
+  },
+  "fixture_sha256": "8ad75b83f731ca0ad7a940d4bc3838aaa8725e5a9f12cab3cde2961d1c7f1ddc",
+  "project_source_commits": {
+    "forge": "c663e77ca4bf7cb0147f190de1cce5133608a143",
+    "rust": "0122b2e914304ee9fc57812bb83be2508b11527b",
+    "xmage": "c663e77ca4bf7cb0147f190de1cce5133608a143"
+  },
+  "reference_revisions": {
+    "forge": "75a77f431f84c32dda05c43a44980acbaef872f0",
+    "xmage": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8"
+  },
+  "windows_with_seats": 6
+}

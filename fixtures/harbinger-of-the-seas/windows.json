@@ -1,0 +1,5 @@
+[
+  {"name": "harbinger", "sources": ["Harbinger of the Seas"]},
+  {"name": "moon-then-harbinger", "sources": ["Blood Moon", "Harbinger of the Seas"]},
+  {"name": "harbinger-then-moon", "sources": ["Harbinger of the Seas", "Blood Moon"]}
+]

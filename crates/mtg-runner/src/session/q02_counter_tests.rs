@@ -48,6 +48,8 @@ mod ghost_vacuum;
 mod glistening_deluge;
 #[path = "grafdiggers_cage_tests.rs"]
 mod grafdiggers_cage;
+#[path = "harbinger_of_the_seas_tests.rs"]
+mod harbinger_of_the_seas;
 #[path = "hexing_squelcher_tests.rs"]
 mod hexing_squelcher;
 #[path = "into_the_flood_maw_tests.rs"]
