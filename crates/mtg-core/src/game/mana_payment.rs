@@ -100,6 +100,7 @@ impl Scope {
             cost,
             available: self.available(s, actor),
             mana_sources: sources(defs, s, actor),
+            life: None,
             delve: None,
             escape: None,
         }
@@ -138,6 +139,9 @@ pub struct ManaPaymentPrompt {
     pub cost: ManaCost,
     pub available: [u16; 6],
     pub mana_sources: Vec<ManaPrompt>,
+    /// Additional life due for the locked announcement, including X = 0.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub life: Option<u16>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub adventure: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]

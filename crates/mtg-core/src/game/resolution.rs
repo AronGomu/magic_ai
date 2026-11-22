@@ -36,6 +36,8 @@ pub enum Instruction {
         changes: Vec<layers::Change>,
         duration: continuous::Duration,
     },
+    /// Give all current creatures -X/-X until cleanup.
+    ReduceCreatureStatsByXUntilEndOfTurn,
     DiscardHand {
         player: Player,
         count: usize,
@@ -955,10 +957,10 @@ impl<'a> Game<'a> {
             .apply(&permissions::mana_cost(s, actor, spell, printed))?;
             (cost, None)
         } else {
-            (
-                permissions::spell_cost(defs, s, actor, spell, printed)?,
-                None,
-            )
+            let cost = permissions::spell_cost(defs, s, actor, spell, printed)?;
+            let x = matches!(def, Definition::SpellWithLifeCostX { .. })
+                .then(|| XCost::life(life::payable(defs, s, actor)));
+            (cost, x)
         };
         let alternative = if let Definition::AlternativeSpell { alternative, .. } = def
             && let Some(choice) = casting::alternative_prompt(defs, s, actor, spell, alternative)
@@ -1416,7 +1418,8 @@ fn spell_definition<'a>(
         }
         Definition::Spell { timing, .. }
         | Definition::AlternativeSpell { timing, .. }
-        | Definition::VariableSpell { timing, .. } => {
+        | Definition::VariableSpell { timing, .. }
+        | Definition::SpellWithLifeCostX { timing, .. } => {
             if *timing == SpellTiming::Sorcery && !permissions::sorcery_timing(s, actor, id) {
                 return Err(Error::Timing);
             }
@@ -1451,7 +1454,8 @@ pub(super) fn cast(
 ) -> Result<(), Error> {
     let (definition, adventure) = spell_definition(defs, s, actor, id)?;
     let printed = definition.mana_cost().expect("castable spell has a cost");
-    if x.is_some() != definition.has_variable_mana_cost() {
+    let life_cost = matches!(definition, Definition::SpellWithLifeCostX { .. });
+    if x.is_some() != (definition.has_variable_mana_cost() || life_cost) {
         return Err(Error::Choice);
     }
     let variable_payment = match (x, payment) {
@@ -1461,9 +1465,28 @@ pub(super) fn cast(
     };
     let (object, cost_choice) = if let Some((x, mana)) = variable_payment {
         let free = permissions::free(s, actor, id);
-        let (cost, variable) = spell_costs::for_variable_spell(defs, s, actor, id, printed)?;
-        let total = variable.total(&cost, x)?;
-        mana_payment::Scope::for_spell(defs, s, id).spend(defs, s, actor, &total, mana)?;
+        let scope = mana_payment::Scope::for_spell(defs, s, id);
+        if life_cost {
+            let total = permissions::spell_cost(defs, s, actor, id, printed)?;
+            scope
+                .prepare(defs, s, actor, &total, mana, |s| {
+                    life::can_pay(defs, s, actor, u32::from(x))
+                        .then_some(())
+                        .ok_or(Error::Payment)
+                })
+                .map_err(|mut error| {
+                    if let Error::ManaPaymentPreview(prompt) = &mut error {
+                        prompt.life = Some(x);
+                    }
+                    error
+                })?;
+            life::pay(defs, s, actor, u32::from(x))?;
+            scope.deduct(s, actor, mana);
+        } else {
+            let (cost, variable) = spell_costs::for_variable_spell(defs, s, actor, id, printed)?;
+            let total = variable.total(&cost, x)?;
+            scope.spend(defs, s, actor, &total, mana)?;
+        }
         (
             casting::move_to_stack(defs, s, actor, id)?,
             free.then_some(CastCostChoice::WithoutManaCost),
@@ -1485,7 +1508,8 @@ pub(super) fn cast(
         kind: match definition {
             Definition::Spell { instructions, .. }
             | Definition::AlternativeSpell { instructions, .. }
-            | Definition::VariableSpell { instructions, .. } => SpellKind::Instructions {
+            | Definition::VariableSpell { instructions, .. }
+            | Definition::SpellWithLifeCostX { instructions, .. } => SpellKind::Instructions {
                 instructions: instructions.clone(),
                 x,
             },
@@ -1656,6 +1680,35 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                 let spell = &s.resolving.as_ref().unwrap().spell;
                 let source = spell.kind.source().unwrap_or(spell.object);
                 continuous::install(defs, s, source, actor, selection, changes, duration)?;
+                None
+            }
+            Some(Instruction::ReduceCreatureStatsByXUntilEndOfTurn) => {
+                let spell = &s.resolving.as_ref().unwrap().spell;
+                let x = spell.announced_x().ok_or(Error::Choice)?;
+                if x > 0 {
+                    // Two i16 modifiers can express the full u16 announcement range.
+                    let amount = -i32::from(x);
+                    let first = amount.max(i32::from(i16::MIN)) as i16;
+                    let rest = (amount - i32::from(first)) as i16;
+                    let mut changes = vec![layers::Change::ModifyStats(first, first)];
+                    if rest != 0 {
+                        changes.push(layers::Change::ModifyStats(rest, rest));
+                    }
+                    continuous::install(
+                        defs,
+                        s,
+                        spell.object,
+                        actor,
+                        continuous::Selection::Matching {
+                            zone: Zone::Battlefield,
+                            card_type: Some(CardType::Creature),
+                            color: None,
+                            controller: None,
+                        },
+                        changes,
+                        continuous::Duration::UntilCleanup,
+                    )?;
+                }
                 None
             }
             Some(Instruction::Crew) => {

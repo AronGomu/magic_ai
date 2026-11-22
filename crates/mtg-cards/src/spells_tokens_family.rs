@@ -187,6 +187,18 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         );
         defs.insert(
+            "Toxic Deluge".into(),
+            Definition::SpellWithLifeCostX {
+                cost: ManaCost {
+                    required: [0, 0, 1, 0, 0, 0],
+                    generic: 2,
+                    ..Default::default()
+                },
+                timing: SpellTiming::Sorcery,
+                instructions: vec![Instruction::ReduceCreatureStatsByXUntilEndOfTurn],
+            },
+        );
+        defs.insert(
             "Boomerang Basics".into(),
             Definition::TargetedSpell {
                 cost: ManaCost {

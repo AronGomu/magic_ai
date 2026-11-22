@@ -114,6 +114,8 @@ mod submerge;
 mod tamiyo;
 #[path = "tormods_crypt_tests.rs"]
 mod tormods_crypt;
+#[path = "toxic_deluge_tests.rs"]
+mod toxic_deluge;
 #[path = "unable_to_scream_tests.rs"]
 mod unable_to_scream;
 #[path = "unlicensed_hearse_tests.rs"]

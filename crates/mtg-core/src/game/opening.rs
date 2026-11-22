@@ -150,6 +150,7 @@ impl<'a> Game<'a> {
                         | Definition::Spell { .. }
                         | Definition::AlternativeSpell { .. }
                         | Definition::VariableSpell { .. }
+                        | Definition::SpellWithLifeCostX { .. }
                         | Definition::Creature { .. }
                 )
             ) {

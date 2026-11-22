@@ -363,7 +363,12 @@ impl Form {
         let Some(variable) = prompt.x else {
             return Some((prompt.cost.clone(), Action::CastSpell { spell, payment }));
         };
-        count_input(ui, "Choose X", &mut self.x, variable.maximum);
+        let label = if variable.pay_life {
+            "Choose X life to pay"
+        } else {
+            "Choose X"
+        };
+        count_input(ui, label, &mut self.x, variable.maximum);
         let total = variable.total(&prompt.cost, self.x).ok()?;
         Some((
             total,
@@ -676,7 +681,7 @@ impl Form {
             ui.label(format!("Gift promised to {}", player(*recipient)));
         }
         match displayed {
-            Action::CastSpellWithX { x, .. } => {
+            Action::CastSpellWithX { x, .. } if prompt.life.is_none() => {
                 ui.label(format!("X = {x}"));
             }
             Action::CastMode { mode, .. }
@@ -739,6 +744,9 @@ impl Form {
                 ui.label(format!("Pay {life} life for Phyrexian symbols"));
             }
             _ => {}
+        }
+        if let Some(life) = prompt.life {
+            ui.label(format!("Pay {life} life (X = {life})"));
         }
         let query = |abilities| {
             Intent::Query(Query::ManaPayment {

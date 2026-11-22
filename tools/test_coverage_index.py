@@ -32,11 +32,11 @@ class CoverageIndexTests(unittest.TestCase):
     def test_definition_membership_review_and_qualification_are_independent(self):
         report = build()
         self.assertEqual(report, build())
-        self.assertEqual(report['counts']['turn_definitions'], 172)
+        self.assertEqual(report['counts']['turn_definitions'], 173)
         # Pin the exact live catalogue membership, independently of historical receipts.
         registered = sorted(r['name'] for r in report['cards'] if r['definition_registered'])
         self.assertEqual(hashlib.sha256(json.dumps(registered, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest(),
-                         '0af70d2f36de23ed94a6bcd9c6c9a06fa2f954fcb0a74d2a6145c5d6a3996f36')
+                         'de619ca5fcc8876d6f7106cfc370c579cb8d290ad19481b64bfa8372cb76f8f5')
         for module in ('damage_family', 'cantrip_family', 'graveyard_lands_family',
                        'spells_tokens_family', 'interaction_family', 'combat_family',
                        'delver_family', 'brazen_borrower_family', 'chandra_family', 'bilbo_family',
@@ -58,6 +58,10 @@ class CoverageIndexTests(unittest.TestCase):
         self.assertTrue(massacre['definition_registered'])
         self.assertEqual(massacre['oracle_id'], 'ce1866e9-28de-4bcc-9999-11958e6c13a6')
         self.assertFalse(massacre['whole_card_or_deck_certified'])
+        deluge = cards['Toxic Deluge']
+        self.assertTrue(deluge['definition_registered'])
+        self.assertEqual(deluge['oracle_id'], 'afaef788-34d1-460b-b884-9d7ae6ddeb18')
+        self.assertFalse(deluge['whole_card_or_deck_certified'])
         moonshadow = cards['Moonshadow']
         self.assertTrue(moonshadow['definition_registered'])
         self.assertEqual(moonshadow['oracle_id'], 'a3635b3f-839c-4fe5-83a5-7c70e8630184')

@@ -314,6 +314,7 @@ pub struct ControlledPolicy {
     legendary: std::collections::BTreeSet<String>,
     nonbasic_damage: std::collections::BTreeMap<String, u16>,
     artifact_sweeps: std::collections::BTreeSet<String>,
+    life_cost_creature_sweeps: std::collections::BTreeSet<String>,
     modes: std::collections::BTreeMap<String, Vec<Effect>>,
     types: std::collections::BTreeMap<String, std::collections::BTreeSet<CardType>>,
     opening: LandCountPolicy,
@@ -564,6 +565,9 @@ impl ControlledPolicy {
         if self.artifact_sweeps.contains(name) {
             return Ok(Self::opposing_artifact_threshold(view, budget)?.is_some());
         }
+        if self.life_cost_creature_sweeps.contains(name) {
+            return Ok(Self::creature_sweep_x(view, u16::MAX, budget)?.is_some());
+        }
         let Some(amount_per_land) = self.nonbasic_damage.get(name) else {
             return Ok(true);
         };
@@ -601,6 +605,35 @@ impl ControlledPolicy {
             })
             .filter_map(|o| u16::try_from(*view.mana_values.get(&o.id)?).ok())
             .min())
+    }
+
+    fn creature_sweep_x(
+        view: &View,
+        maximum: u16,
+        budget: &mut WorkBudget,
+    ) -> Result<Option<u16>, String> {
+        let actor = view.state.actor;
+        let life = view.state.life[actor.index()];
+        let maximum = i32::from(maximum).min(life.saturating_sub(1));
+        budget.spend(view.creatures.len() as u64)?;
+        let mut thresholds = std::collections::BTreeMap::new();
+        for creature in &view.creatures {
+            if (1..=maximum).contains(&creature.toughness) {
+                let controller = view.characteristics[&creature.object].controller;
+                *thresholds.entry(creature.toughness).or_insert(0i64) +=
+                    if controller == actor { -1 } else { 1 };
+            }
+        }
+        let (mut advantage, mut best) = (0, 0);
+        let mut x = None;
+        for (threshold, change) in thresholds {
+            advantage += change;
+            if advantage > best {
+                best = advantage;
+                x = u16::try_from(threshold).ok();
+            }
+        }
+        Ok(x)
     }
 
     fn useful_sacrifice_sweep(
@@ -981,6 +1014,19 @@ impl ControlledPolicy {
                     _ => None,
                 })
                 .collect(),
+            life_cost_creature_sweeps: definitions
+                .iter()
+                .filter_map(|(name, definition)| {
+                    if let Definition::SpellWithLifeCostX { instructions, .. } = definition
+                        && instructions.as_slice()
+                            == [Instruction::ReduceCreatureStatsByXUntilEndOfTurn]
+                    {
+                        Some(name.clone())
+                    } else {
+                        None
+                    }
+                })
+                .collect(),
             modes: definitions
                 .iter()
                 .filter_map(|(n, d)| {
@@ -1024,6 +1070,10 @@ impl ControlledPolicy {
                                 ..
                             }
                             | Definition::VariableSpell {
+                                timing: SpellTiming::Sorcery,
+                                ..
+                            }
+                            | Definition::SpellWithLifeCostX {
                                 timing: SpellTiming::Sorcery,
                                 ..
                             }
@@ -1183,6 +1233,7 @@ impl ControlledPolicy {
                             | Definition::Spell { .. }
                             | Definition::AlternativeSpell { .. }
                             | Definition::VariableSpell { .. }
+                            | Definition::SpellWithLifeCostX { .. }
                             | Definition::TieredSpell { .. }
                     )
                 })
@@ -1676,6 +1727,12 @@ impl ControlledPolicy {
                     let x = if self.artifact_sweeps.contains(&card.card) {
                         let Some(x) = Self::opposing_artifact_threshold(view, budget)?
                             .filter(|&x| x <= variable.maximum)
+                        else {
+                            return Ok(Choice::Action(Action::Pass));
+                        };
+                        x
+                    } else if self.life_cost_creature_sweeps.contains(&card.card) {
+                        let Some(x) = Self::creature_sweep_x(view, variable.maximum, budget)?
                         else {
                             return Ok(Choice::Action(Action::Pass));
                         };

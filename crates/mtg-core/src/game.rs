@@ -619,6 +619,12 @@ pub enum Definition {
         timing: SpellTiming,
         instructions: Vec<Instruction>,
     },
+    /// An untargeted spell with a mandatory additional cost of X life.
+    SpellWithLifeCostX {
+        cost: ManaCost,
+        timing: SpellTiming,
+        instructions: Vec<Instruction>,
+    },
     CreatureFixture {
         stats: Stats,
     },
@@ -1418,7 +1424,7 @@ pub struct CostPrompt {
     pub available: [u16; 6],
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub adventure: Option<String>,
-    /// If present, choose X before payment. `cost` is the total at X = 0.
+    /// If present, choose X before payment. `cost` is the mana total at X = 0.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub x: Option<XCost>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -1976,6 +1982,7 @@ impl<'a> Game<'a> {
                 Definition::Spell { .. }
                 | Definition::AlternativeSpell { .. }
                 | Definition::VariableSpell { .. }
+                | Definition::SpellWithLifeCostX { .. }
                     if self
                         .spell_cast_prompt_for_payment(actor, *id, staged)
                         .is_ok() =>

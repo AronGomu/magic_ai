@@ -234,6 +234,7 @@ impl Definition {
             | Self::Spell { cost, .. }
             | Self::AlternativeSpell { cost, .. }
             | Self::VariableSpell { cost, .. }
+            | Self::SpellWithLifeCostX { cost, .. }
             | Self::Creature { cost, .. } => Some(cost),
             _ => None,
         }
@@ -431,6 +432,7 @@ pub(super) fn card_types(def: &Definition) -> BTreeSet<CardType> {
         | Definition::Spell { timing, .. }
         | Definition::AlternativeSpell { timing, .. }
         | Definition::VariableSpell { timing, .. }
+        | Definition::SpellWithLifeCostX { timing, .. }
         | Definition::TieredSpell { timing, .. }
         | Definition::SplitSpellHalf { timing, .. }
         | Definition::TargetedSpell { timing, .. }

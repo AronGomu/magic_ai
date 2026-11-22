@@ -1,0 +1,995 @@
+{
+  "affected_variant_gaps": {
+    "0b000f6bc330f2417bf4ff334c40f6c667035788cfee24f12126fdb87ec34a36": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_after": [
+        "37688720-03de-4eca-a82d-a0afe8d58adc",
+        "ed1e5d24-c8a8-48fe-a88f-1003ad432477"
+      ],
+      "missing_before": [
+        "37688720-03de-4eca-a82d-a0afe8d58adc",
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18",
+        "ed1e5d24-c8a8-48fe-a88f-1003ad432477"
+      ]
+    },
+    "0fde0a5b2d7b4fbc9d4c941543aabbf209fef0eebbd9da994f3ea09e0e20e707": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_after": [],
+      "missing_before": [
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18"
+      ]
+    },
+    "12d0f319dc67839d739c4b925c0acabd2806eefc3d3bd970ee351f2b7490268e": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_after": [],
+      "missing_before": [
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18"
+      ]
+    },
+    "1e01beb2ec6bddd7cfd2efaffd01672b0cf2bed16291c95bf4af04473c5158e0": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_after": [
+        "01160cb5-6d83-4317-9522-74083b3a83bb",
+        "229d6627-1292-4ae1-8849-b0f956fa6540",
+        "26005003-afcb-4c32-a760-be950246ff0f",
+        "2f2c549d-0293-4b9d-b9a8-ff392800f3a5",
+        "32fbb638-ab14-4e8b-a07a-d4c44e3496f2",
+        "33e85a8a-86df-4cdc-a9cc-8cbabe92c3c0",
+        "3aa83ed2-f48b-4ce6-a614-2c54ddf50538",
+        "3ceee5c2-321c-49ec-ba49-1fac7f6ee2cc",
+        "5c58353a-fd60-4528-bf0d-669626cda0b2",
+        "78a2972c-14f4-41f3-99f9-167948bdd73a",
+        "80433c2c-5196-42e0-b9fa-d7b12783f5fd",
+        "97369152-3b85-4cf1-aeb9-b3a8f1c37611",
+        "a20dd48d-d344-4db1-b0e9-a2b71c3cc9d1",
+        "ae1f2ab5-c6a5-4d49-a746-3cb4668bf805",
+        "cce3dcc3-57bb-4b95-8b70-337c67bb3c4e",
+        "dade5835-ccaf-45e3-b9a3-46017e0384b3",
+        "e11966cd-2ee3-4df4-b099-abf42dcdf0db",
+        "fd74f8eb-0253-42dd-8277-186d4934da38"
+      ],
+      "missing_before": [
+        "01160cb5-6d83-4317-9522-74083b3a83bb",
+        "229d6627-1292-4ae1-8849-b0f956fa6540",
+        "26005003-afcb-4c32-a760-be950246ff0f",
+        "2f2c549d-0293-4b9d-b9a8-ff392800f3a5",
+        "32fbb638-ab14-4e8b-a07a-d4c44e3496f2",
+        "33e85a8a-86df-4cdc-a9cc-8cbabe92c3c0",
+        "3aa83ed2-f48b-4ce6-a614-2c54ddf50538",
+        "3ceee5c2-321c-49ec-ba49-1fac7f6ee2cc",
+        "5c58353a-fd60-4528-bf0d-669626cda0b2",
+        "78a2972c-14f4-41f3-99f9-167948bdd73a",
+        "80433c2c-5196-42e0-b9fa-d7b12783f5fd",
+        "97369152-3b85-4cf1-aeb9-b3a8f1c37611",
+        "a20dd48d-d344-4db1-b0e9-a2b71c3cc9d1",
+        "ae1f2ab5-c6a5-4d49-a746-3cb4668bf805",
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18",
+        "cce3dcc3-57bb-4b95-8b70-337c67bb3c4e",
+        "dade5835-ccaf-45e3-b9a3-46017e0384b3",
+        "e11966cd-2ee3-4df4-b099-abf42dcdf0db",
+        "fd74f8eb-0253-42dd-8277-186d4934da38"
+      ]
+    },
+    "21f120e493380e361b8dcb2636a27c53260733e8895bad55b73197ad5cf3e10d": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_after": [
+        "217062f5-96f1-454c-9507-17f34ef37070"
+      ],
+      "missing_before": [
+        "217062f5-96f1-454c-9507-17f34ef37070",
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18"
+      ]
+    },
+    "279607eabdd514cabe72c6c35be99bc8bad2e30c872054d7ea360341d32ae010": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_after": [
+        "01160cb5-6d83-4317-9522-74083b3a83bb",
+        "0d49187a-1c37-4c3a-afc2-fac2bbc6b29a",
+        "229d6627-1292-4ae1-8849-b0f956fa6540",
+        "26005003-afcb-4c32-a760-be950246ff0f",
+        "2993dc7d-723d-4a9b-94bd-4bb02a9f7243",
+        "2f2c549d-0293-4b9d-b9a8-ff392800f3a5",
+        "32fbb638-ab14-4e8b-a07a-d4c44e3496f2",
+        "33e85a8a-86df-4cdc-a9cc-8cbabe92c3c0",
+        "3aa83ed2-f48b-4ce6-a614-2c54ddf50538",
+        "4b515bb0-f275-4400-8032-3173b799ab40",
+        "5c58353a-fd60-4528-bf0d-669626cda0b2",
+        "78a2972c-14f4-41f3-99f9-167948bdd73a",
+        "80433c2c-5196-42e0-b9fa-d7b12783f5fd",
+        "97369152-3b85-4cf1-aeb9-b3a8f1c37611",
+        "a20dd48d-d344-4db1-b0e9-a2b71c3cc9d1",
+        "ae1f2ab5-c6a5-4d49-a746-3cb4668bf805",
+        "c04197ad-d2f3-499f-b863-bed0c869519c",
+        "c7d8beb6-472c-4758-9876-e8cbf98f4f72",
+        "cce3dcc3-57bb-4b95-8b70-337c67bb3c4e",
+        "d0be5969-0442-4557-a5fc-bee56e1835c2",
+        "d75b9c82-1b49-4c3e-a1b5-aeef57d6644b",
+        "dade5835-ccaf-45e3-b9a3-46017e0384b3",
+        "e11966cd-2ee3-4df4-b099-abf42dcdf0db",
+        "fd74f8eb-0253-42dd-8277-186d4934da38"
+      ],
+      "missing_before": [
+        "01160cb5-6d83-4317-9522-74083b3a83bb",
+        "0d49187a-1c37-4c3a-afc2-fac2bbc6b29a",
+        "229d6627-1292-4ae1-8849-b0f956fa6540",
+        "26005003-afcb-4c32-a760-be950246ff0f",
+        "2993dc7d-723d-4a9b-94bd-4bb02a9f7243",
+        "2f2c549d-0293-4b9d-b9a8-ff392800f3a5",
+        "32fbb638-ab14-4e8b-a07a-d4c44e3496f2",
+        "33e85a8a-86df-4cdc-a9cc-8cbabe92c3c0",
+        "3aa83ed2-f48b-4ce6-a614-2c54ddf50538",
+        "4b515bb0-f275-4400-8032-3173b799ab40",
+        "5c58353a-fd60-4528-bf0d-669626cda0b2",
+        "78a2972c-14f4-41f3-99f9-167948bdd73a",
+        "80433c2c-5196-42e0-b9fa-d7b12783f5fd",
+        "97369152-3b85-4cf1-aeb9-b3a8f1c37611",
+        "a20dd48d-d344-4db1-b0e9-a2b71c3cc9d1",
+        "ae1f2ab5-c6a5-4d49-a746-3cb4668bf805",
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18",
+        "c04197ad-d2f3-499f-b863-bed0c869519c",
+        "c7d8beb6-472c-4758-9876-e8cbf98f4f72",
+        "cce3dcc3-57bb-4b95-8b70-337c67bb3c4e",
+        "d0be5969-0442-4557-a5fc-bee56e1835c2",
+        "d75b9c82-1b49-4c3e-a1b5-aeef57d6644b",
+        "dade5835-ccaf-45e3-b9a3-46017e0384b3",
+        "e11966cd-2ee3-4df4-b099-abf42dcdf0db",
+        "fd74f8eb-0253-42dd-8277-186d4934da38"
+      ]
+    },
+    "287b9ecd357f2d7c6ec7b354e648a5d5d238f0989667659c49fe953b4eacc685": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_after": [
+        "217062f5-96f1-454c-9507-17f34ef37070",
+        "3bc8a406-3ae7-4f56-a33c-b4a2c115b917",
+        "48390b8d-db41-48a5-9bac-316660ab7252",
+        "776341cb-d2ec-423f-9250-92dc8bd8d503",
+        "93723b12-db34-4047-885e-8606415b1553"
+      ],
+      "missing_before": [
+        "217062f5-96f1-454c-9507-17f34ef37070",
+        "3bc8a406-3ae7-4f56-a33c-b4a2c115b917",
+        "48390b8d-db41-48a5-9bac-316660ab7252",
+        "776341cb-d2ec-423f-9250-92dc8bd8d503",
+        "93723b12-db34-4047-885e-8606415b1553",
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18"
+      ]
+    },
+    "2d2c33eb974c62c3c607974ac000fb327d428d45e3efad36d476b57262716f87": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_after": [
+        "706833f7-af50-45bf-8f1d-d3a5a31cf2c8"
+      ],
+      "missing_before": [
+        "706833f7-af50-45bf-8f1d-d3a5a31cf2c8",
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18"
+      ]
+    },
+    "2fbe90fb637c17d440e7d724a8719e37dc194fb19585b3699b8fb69f259f20ef": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_after": [
+        "217062f5-96f1-454c-9507-17f34ef37070",
+        "776341cb-d2ec-423f-9250-92dc8bd8d503",
+        "84910453-e5dc-4bff-8554-86a5f4ab2746"
+      ],
+      "missing_before": [
+        "217062f5-96f1-454c-9507-17f34ef37070",
+        "776341cb-d2ec-423f-9250-92dc8bd8d503",
+        "84910453-e5dc-4bff-8554-86a5f4ab2746",
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18"
+      ]
+    },
+    "353f828acc47144a1804366a504452140b3c78ca767768b11791f63a33fee7c2": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_after": [],
+      "missing_before": [
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18"
+      ]
+    },
+    "388b2fcf3738057b326dfc12343f879b5a4a9e9b8febf14d0210f5914f4a4d1f": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_after": [
+        "4236851b-5366-43a1-bde4-f525b4fbcbce"
+      ],
+      "missing_before": [
+        "4236851b-5366-43a1-bde4-f525b4fbcbce",
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18"
+      ]
+    },
+    "3b6c9975d19045a471d3cf311913ddcf0b7a3a2711a4a28d5c2bf130cf298b10": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_after": [
+        "01160cb5-6d83-4317-9522-74083b3a83bb",
+        "229d6627-1292-4ae1-8849-b0f956fa6540",
+        "26005003-afcb-4c32-a760-be950246ff0f",
+        "2cb98ca9-d7bb-416b-a17e-ee5f8e4d78f2",
+        "2f2c549d-0293-4b9d-b9a8-ff392800f3a5",
+        "32fbb638-ab14-4e8b-a07a-d4c44e3496f2",
+        "33e85a8a-86df-4cdc-a9cc-8cbabe92c3c0",
+        "3aa83ed2-f48b-4ce6-a614-2c54ddf50538",
+        "5c58353a-fd60-4528-bf0d-669626cda0b2",
+        "66f28905-c7fc-4ada-8fa0-199626d9bedb",
+        "78a2972c-14f4-41f3-99f9-167948bdd73a",
+        "80433c2c-5196-42e0-b9fa-d7b12783f5fd",
+        "8fcf50cd-e6d0-4516-850f-d42ee75dcc3a",
+        "97369152-3b85-4cf1-aeb9-b3a8f1c37611",
+        "a20dd48d-d344-4db1-b0e9-a2b71c3cc9d1",
+        "ae1f2ab5-c6a5-4d49-a746-3cb4668bf805",
+        "d0be5969-0442-4557-a5fc-bee56e1835c2",
+        "d75b9c82-1b49-4c3e-a1b5-aeef57d6644b",
+        "dade5835-ccaf-45e3-b9a3-46017e0384b3",
+        "e11966cd-2ee3-4df4-b099-abf42dcdf0db"
+      ],
+      "missing_before": [
+        "01160cb5-6d83-4317-9522-74083b3a83bb",
+        "229d6627-1292-4ae1-8849-b0f956fa6540",
+        "26005003-afcb-4c32-a760-be950246ff0f",
+        "2cb98ca9-d7bb-416b-a17e-ee5f8e4d78f2",
+        "2f2c549d-0293-4b9d-b9a8-ff392800f3a5",
+        "32fbb638-ab14-4e8b-a07a-d4c44e3496f2",
+        "33e85a8a-86df-4cdc-a9cc-8cbabe92c3c0",
+        "3aa83ed2-f48b-4ce6-a614-2c54ddf50538",
+        "5c58353a-fd60-4528-bf0d-669626cda0b2",
+        "66f28905-c7fc-4ada-8fa0-199626d9bedb",
+        "78a2972c-14f4-41f3-99f9-167948bdd73a",
+        "80433c2c-5196-42e0-b9fa-d7b12783f5fd",
+        "8fcf50cd-e6d0-4516-850f-d42ee75dcc3a",
+        "97369152-3b85-4cf1-aeb9-b3a8f1c37611",
+        "a20dd48d-d344-4db1-b0e9-a2b71c3cc9d1",
+        "ae1f2ab5-c6a5-4d49-a746-3cb4668bf805",
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18",
+        "d0be5969-0442-4557-a5fc-bee56e1835c2",
+        "d75b9c82-1b49-4c3e-a1b5-aeef57d6644b",
+        "dade5835-ccaf-45e3-b9a3-46017e0384b3",
+        "e11966cd-2ee3-4df4-b099-abf42dcdf0db"
+      ]
+    },
+    "4e663303fc79a395585940ded940c532ed2d8edf3fa8384f408b67de0752c9b4": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_after": [],
+      "missing_before": [
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18"
+      ]
+    },
+    "5284a65cc6dc5a40c910723658f350227cd03bf1ce1b39dfb9ba16c50128e0dc": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_after": [],
+      "missing_before": [
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18"
+      ]
+    },
+    "69ef08845ff11898720c37bdf3885e4c036bd22ededf1f6a6fd63e023c86c696": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_after": [
+        "018107d1-ebf7-4657-bc91-c8374af55cc5",
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "e670d1c9-5e28-4df8-aad9-d08d19dc74e9",
+        "e996cd67-739c-40f4-b276-0042acf26c71"
+      ],
+      "missing_before": [
+        "018107d1-ebf7-4657-bc91-c8374af55cc5",
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18",
+        "e670d1c9-5e28-4df8-aad9-d08d19dc74e9",
+        "e996cd67-739c-40f4-b276-0042acf26c71"
+      ]
+    },
+    "6be7eecb03fec656af3b46a4fdeeb86ac0820dcf47d876a99d718210cee9f8e3": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_after": [
+        "018107d1-ebf7-4657-bc91-c8374af55cc5",
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "b431a73b-cf4c-4154-810f-82b7c6099e66",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fd74f8eb-0253-42dd-8277-186d4934da38"
+      ],
+      "missing_before": [
+        "018107d1-ebf7-4657-bc91-c8374af55cc5",
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18",
+        "b431a73b-cf4c-4154-810f-82b7c6099e66",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fd74f8eb-0253-42dd-8277-186d4934da38"
+      ]
+    },
+    "6df81a515fd93d75eb19316bbdd5aaf540c0ad3f71824413234bf5021a9d5f54": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_after": [],
+      "missing_before": [
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18"
+      ]
+    },
+    "8376575caecd56d5d4bc6f7b6ab674a5504cfd47a28b36b9ef73a8f91bb0437b": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_after": [
+        "217062f5-96f1-454c-9507-17f34ef37070",
+        "3bc8a406-3ae7-4f56-a33c-b4a2c115b917",
+        "48390b8d-db41-48a5-9bac-316660ab7252",
+        "776341cb-d2ec-423f-9250-92dc8bd8d503",
+        "84910453-e5dc-4bff-8554-86a5f4ab2746",
+        "93723b12-db34-4047-885e-8606415b1553"
+      ],
+      "missing_before": [
+        "217062f5-96f1-454c-9507-17f34ef37070",
+        "3bc8a406-3ae7-4f56-a33c-b4a2c115b917",
+        "48390b8d-db41-48a5-9bac-316660ab7252",
+        "776341cb-d2ec-423f-9250-92dc8bd8d503",
+        "84910453-e5dc-4bff-8554-86a5f4ab2746",
+        "93723b12-db34-4047-885e-8606415b1553",
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18"
+      ]
+    },
+    "86237ec96b2327d8921ef9bf129cfa1cdaafa65a4b83716492b823d7647de252": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_after": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "803815c5-12be-48b3-a101-f416c1ef9b7b",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "e996cd67-739c-40f4-b276-0042acf26c71"
+      ],
+      "missing_before": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "803815c5-12be-48b3-a101-f416c1ef9b7b",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18",
+        "e996cd67-739c-40f4-b276-0042acf26c71"
+      ]
+    },
+    "96b5fbf3991b2f1c5134d504781a5df0065d645b0ef2736621b5b1c68df98295": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_after": [
+        "217062f5-96f1-454c-9507-17f34ef37070"
+      ],
+      "missing_before": [
+        "217062f5-96f1-454c-9507-17f34ef37070",
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18"
+      ]
+    },
+    "981558d373f640a060819bebf7049c9e3cd89cd04a4ff3d0ae5d15b8ffc6ec19": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_after": [
+        "0127c13f-7b0f-44c3-8b35-97f306c5f239",
+        "fc9ec820-4245-4a96-b009-5308a818ca58"
+      ],
+      "missing_before": [
+        "0127c13f-7b0f-44c3-8b35-97f306c5f239",
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18",
+        "fc9ec820-4245-4a96-b009-5308a818ca58"
+      ]
+    },
+    "9be8c788733f84c5a3db60e69e83674431b05f5c630a92d8f386dfd0e8aac3c7": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_after": [
+        "33d405ea-7a9a-4970-b70f-9c05d90dd6f0",
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016"
+      ],
+      "missing_before": [
+        "33d405ea-7a9a-4970-b70f-9c05d90dd6f0",
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18"
+      ]
+    },
+    "9d99994e115415a3fcb44db7a80dcce22fdde0404827e55f7f39dee124f16be7": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_after": [
+        "b95f704d-96b9-437e-8c49-aba874139e12"
+      ],
+      "missing_before": [
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18",
+        "b95f704d-96b9-437e-8c49-aba874139e12"
+      ]
+    },
+    "a2fb77a07be99a09d064937a7de06c13704858d6c9429d224d715454ed26b28f": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_after": [
+        "776341cb-d2ec-423f-9250-92dc8bd8d503"
+      ],
+      "missing_before": [
+        "776341cb-d2ec-423f-9250-92dc8bd8d503",
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18"
+      ]
+    },
+    "b130c6711e3bd0988cb72131d06e452fff371b602cceae38c36773b70d436d74": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_after": [
+        "217062f5-96f1-454c-9507-17f34ef37070",
+        "3bc8a406-3ae7-4f56-a33c-b4a2c115b917",
+        "48390b8d-db41-48a5-9bac-316660ab7252",
+        "776341cb-d2ec-423f-9250-92dc8bd8d503",
+        "93723b12-db34-4047-885e-8606415b1553"
+      ],
+      "missing_before": [
+        "217062f5-96f1-454c-9507-17f34ef37070",
+        "3bc8a406-3ae7-4f56-a33c-b4a2c115b917",
+        "48390b8d-db41-48a5-9bac-316660ab7252",
+        "776341cb-d2ec-423f-9250-92dc8bd8d503",
+        "93723b12-db34-4047-885e-8606415b1553",
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18"
+      ]
+    },
+    "c0c300bf3014c31bee67007881d689911e97b42fa835becdb9c65cd717bdc1fb": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_after": [
+        "84910453-e5dc-4bff-8554-86a5f4ab2746",
+        "c7d8beb6-472c-4758-9876-e8cbf98f4f72",
+        "d8239a86-7184-4005-ba1e-2dddcd756c47",
+        "fd74f8eb-0253-42dd-8277-186d4934da38"
+      ],
+      "missing_before": [
+        "84910453-e5dc-4bff-8554-86a5f4ab2746",
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18",
+        "c7d8beb6-472c-4758-9876-e8cbf98f4f72",
+        "d8239a86-7184-4005-ba1e-2dddcd756c47",
+        "fd74f8eb-0253-42dd-8277-186d4934da38"
+      ]
+    },
+    "c1b24ae84a6167bee17fd8182591484dcd26403f2b0926cd81ac9474dc71cc84": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_after": [
+        "5825997b-10d7-4a36-972c-a80ddd90b8ed",
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "e996cd67-739c-40f4-b276-0042acf26c71"
+      ],
+      "missing_before": [
+        "5825997b-10d7-4a36-972c-a80ddd90b8ed",
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18",
+        "e996cd67-739c-40f4-b276-0042acf26c71"
+      ]
+    },
+    "d4dc22d657f910fde1f67aa75d9087bce0c70da8e055053ce2c2834badb2e0a7": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_after": [],
+      "missing_before": [
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18"
+      ]
+    },
+    "d83431019c883382a736c5915dc3f7c2ae482cc72c738e431583e9ee9e0c3b47": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_after": [
+        "4236851b-5366-43a1-bde4-f525b4fbcbce"
+      ],
+      "missing_before": [
+        "4236851b-5366-43a1-bde4-f525b4fbcbce",
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18"
+      ]
+    },
+    "d9ac183dee8c63b6e3ebc8d32bbf72691709239d2d8c4a9a14e9ad4489b2ab0d": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_after": [
+        "217062f5-96f1-454c-9507-17f34ef37070",
+        "c1cbbda0-e02b-4b9c-8669-ea87ca629520"
+      ],
+      "missing_before": [
+        "217062f5-96f1-454c-9507-17f34ef37070",
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18",
+        "c1cbbda0-e02b-4b9c-8669-ea87ca629520"
+      ]
+    },
+    "dac151a60ecfe8c50eff52bd207bfa27c5acccadabe0afc1409364c6e69b4be4": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_after": [
+        "776341cb-d2ec-423f-9250-92dc8bd8d503"
+      ],
+      "missing_before": [
+        "776341cb-d2ec-423f-9250-92dc8bd8d503",
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18"
+      ]
+    },
+    "e143f2905c12bb016a9db5f98bed339311ed4b07980a96298b9a99a118765a03": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_after": [
+        "04b7362d-0490-4cb0-b5d7-2a7732f659ce",
+        "1f438b8f-fe23-4f3b-ab2e-f6c33676c462",
+        "776341cb-d2ec-423f-9250-92dc8bd8d503",
+        "e9b6a394-691c-425a-9307-76d8edc7375e",
+        "fc9ec820-4245-4a96-b009-5308a818ca58"
+      ],
+      "missing_before": [
+        "04b7362d-0490-4cb0-b5d7-2a7732f659ce",
+        "1f438b8f-fe23-4f3b-ab2e-f6c33676c462",
+        "776341cb-d2ec-423f-9250-92dc8bd8d503",
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18",
+        "e9b6a394-691c-425a-9307-76d8edc7375e",
+        "fc9ec820-4245-4a96-b009-5308a818ca58"
+      ]
+    },
+    "e2b66c357a2071d21c8e2ab6d689437ac2c3e04e74575860db8ec2b49861bc84": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_after": [],
+      "missing_before": [
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18"
+      ]
+    },
+    "e2c1951d45566e6a0be7350bd73f166a80bc5f1e083abaf2224866e45adce15b": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_after": [
+        "217062f5-96f1-454c-9507-17f34ef37070",
+        "84910453-e5dc-4bff-8554-86a5f4ab2746"
+      ],
+      "missing_before": [
+        "217062f5-96f1-454c-9507-17f34ef37070",
+        "84910453-e5dc-4bff-8554-86a5f4ab2746",
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18"
+      ]
+    },
+    "e6e4be88626184c9ff2664d603af49d13544208b562ab072ace04659620ed7fb": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_after": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fc9ec820-4245-4a96-b009-5308a818ca58"
+      ],
+      "missing_before": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fc9ec820-4245-4a96-b009-5308a818ca58"
+      ]
+    },
+    "f721356e0ba1b671c671292104a5cefb17b7966494d707f4610317c58dd7e63f": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_after": [
+        "33d405ea-7a9a-4970-b70f-9c05d90dd6f0",
+        "4236851b-5366-43a1-bde4-f525b4fbcbce"
+      ],
+      "missing_before": [
+        "33d405ea-7a9a-4970-b70f-9c05d90dd6f0",
+        "4236851b-5366-43a1-bde4-f525b4fbcbce",
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18"
+      ]
+    },
+    "fbe9cabc748437cea7cfbbd48849fc5427b4b4d5bba00b0ed371a7fcf86d67f3": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_after": [
+        "01160cb5-6d83-4317-9522-74083b3a83bb",
+        "229d6627-1292-4ae1-8849-b0f956fa6540",
+        "26005003-afcb-4c32-a760-be950246ff0f",
+        "2f2c549d-0293-4b9d-b9a8-ff392800f3a5",
+        "32fbb638-ab14-4e8b-a07a-d4c44e3496f2",
+        "33e85a8a-86df-4cdc-a9cc-8cbabe92c3c0",
+        "3aa83ed2-f48b-4ce6-a614-2c54ddf50538",
+        "5c58353a-fd60-4528-bf0d-669626cda0b2",
+        "78a2972c-14f4-41f3-99f9-167948bdd73a",
+        "80433c2c-5196-42e0-b9fa-d7b12783f5fd",
+        "97369152-3b85-4cf1-aeb9-b3a8f1c37611",
+        "a20dd48d-d344-4db1-b0e9-a2b71c3cc9d1",
+        "ae1f2ab5-c6a5-4d49-a746-3cb4668bf805",
+        "cce3dcc3-57bb-4b95-8b70-337c67bb3c4e",
+        "dade5835-ccaf-45e3-b9a3-46017e0384b3",
+        "e11966cd-2ee3-4df4-b099-abf42dcdf0db"
+      ],
+      "missing_before": [
+        "01160cb5-6d83-4317-9522-74083b3a83bb",
+        "229d6627-1292-4ae1-8849-b0f956fa6540",
+        "26005003-afcb-4c32-a760-be950246ff0f",
+        "2f2c549d-0293-4b9d-b9a8-ff392800f3a5",
+        "32fbb638-ab14-4e8b-a07a-d4c44e3496f2",
+        "33e85a8a-86df-4cdc-a9cc-8cbabe92c3c0",
+        "3aa83ed2-f48b-4ce6-a614-2c54ddf50538",
+        "5c58353a-fd60-4528-bf0d-669626cda0b2",
+        "78a2972c-14f4-41f3-99f9-167948bdd73a",
+        "80433c2c-5196-42e0-b9fa-d7b12783f5fd",
+        "97369152-3b85-4cf1-aeb9-b3a8f1c37611",
+        "a20dd48d-d344-4db1-b0e9-a2b71c3cc9d1",
+        "ae1f2ab5-c6a5-4d49-a746-3cb4668bf805",
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18",
+        "cce3dcc3-57bb-4b95-8b70-337c67bb3c4e",
+        "dade5835-ccaf-45e3-b9a3-46017e0384b3",
+        "e11966cd-2ee3-4df4-b099-abf42dcdf0db"
+      ]
+    },
+    "fc391d635e3dfd2eb09fc620f21255d5d5294474147392682d2825eec8c5a3e7": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_after": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "e996cd67-739c-40f4-b276-0042acf26c71"
+      ],
+      "missing_before": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18",
+        "e996cd67-739c-40f4-b276-0042acf26c71"
+      ]
+    }
+  },
+  "affected_variants": 38,
+  "base_commit": "b99c940bd7ec4a40dd11e32ad00b0b9ed7e115f4",
+  "catalogue_sha256": "fa6c1affc1d9676ba1ef347c080d9c6d6b2f02c4cf5041800ab64b70af51cd36",
+  "clauses": [
+    {
+      "ability_kind": "spell_resolution_instruction",
+      "face": 0,
+      "oracle_text": "All creatures get -X/-X until end of turn.",
+      "paragraph_id": "0887cdc6fb27df7596edba4729d5898921aaf6d033d5f4b9c7e5be7f7cce7c3e"
+    },
+    {
+      "ability_kind": "additional_or_alternative_cost_permission",
+      "face": 0,
+      "oracle_text": "As an additional cost to cast this spell, pay X life.",
+      "paragraph_id": "71c1f619b89903b5d1f3f65a137bd2dd250f5ed986084350537a4b2ba9119f68"
+    }
+  ],
+  "compiled_names_missing_from_source_scanner": [
+    "Rough",
+    "Tumble",
+    "Veil of Summer"
+  ],
+  "compiled_turn_definitions": {
+    "base": 175,
+    "with_deluge": 176
+  },
+  "completed_variants": {
+    "0fde0a5b2d7b4fbc9d4c941543aabbf209fef0eebbd9da994f3ea09e0e20e707": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "play_accepted": false
+    },
+    "12d0f319dc67839d739c4b925c0acabd2806eefc3d3bd970ee351f2b7490268e": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "play_accepted": false
+    },
+    "353f828acc47144a1804366a504452140b3c78ca767768b11791f63a33fee7c2": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "play_accepted": false
+    },
+    "4e663303fc79a395585940ded940c532ed2d8edf3fa8384f408b67de0752c9b4": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "play_accepted": false
+    },
+    "5284a65cc6dc5a40c910723658f350227cd03bf1ce1b39dfb9ba16c50128e0dc": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "play_accepted": false
+    },
+    "6df81a515fd93d75eb19316bbdd5aaf540c0ad3f71824413234bf5021a9d5f54": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "play_accepted": false
+    },
+    "d4dc22d657f910fde1f67aa75d9087bce0c70da8e055053ce2c2834badb2e0a7": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "play_accepted": false
+    },
+    "e2b66c357a2071d21c8e2ab6d689437ac2c3e04e74575860db8ec2b49861bc84": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "play_accepted": false
+    }
+  },
+  "copies_by_zone": {
+    "main": 0,
+    "sideboard": 45
+  },
+  "definition_complete_variants": {
+    "base": 162,
+    "with_deluge": 170
+  },
+  "face": {
+    "cmc": 3.0,
+    "color_identity": [
+      "B"
+    ],
+    "colors": [
+      "B"
+    ],
+    "keywords": [],
+    "layout": "normal",
+    "mana_cost": "{2}{B}",
+    "name": "Toxic Deluge",
+    "oracle_text": "As an additional cost to cast this spell, pay X life.\nAll creatures get -X/-X until end of turn.",
+    "type_line": "Sorcery"
+  },
+  "frozen_variants": 1595,
+  "identity": "afaef788-34d1-460b-b884-9d7ae6ddeb18",
+  "inputs_sha256": {
+    "crates/mtg-cards/src/bilbo_family.rs": "7d7f3f30abb6edc44efdebce33d626626b2943ab75765d513ce6a6d8598d7ce9",
+    "crates/mtg-cards/src/brazen_borrower_family.rs": "43502a6311afa6cdbb8bb1dc50b4e0bd104453485db420648552d0eaac6bf6e5",
+    "crates/mtg-cards/src/cantrip_family.rs": "f25a5a151c79bf512a1265dc7bdfd0c3e8b313b1ca33d86fa9efe0bd5fad1f4c",
+    "crates/mtg-cards/src/chandra_family.rs": "b3443bcf3847a30a28252fed800d22bce3b5aba2d9edb4628168702758f89fe8",
+    "crates/mtg-cards/src/combat_family.rs": "ce105966a7c111df507fbe416a5ddb4ba3b5b2ad87a79ee853795d905648faca",
+    "crates/mtg-cards/src/damage_family.rs": "a01c25997d0f7f33f91046591e08186aada58810607b53b315d1301fc8592c3a",
+    "crates/mtg-cards/src/dauthi.rs": "f65ae55e9daf737bc9b8b5422df87297c35f495af72933a854ec20d5f9d7fa6e",
+    "crates/mtg-cards/src/delver_family.rs": "f3284d147209af50523dd0211c5748fcac5fb77b4b9a99b73081b453b3217361",
+    "crates/mtg-cards/src/devour.rs": "79b52b5f709445c95c58cb6c8cfb59616138cebfd04f0dc8ba092e1c806b60a8",
+    "crates/mtg-cards/src/engineered_explosives_family.rs": "40271b8d7936f2eb90a7a1cba3063a159b73463bdaf6f26f3877c3b90eb0972e",
+    "crates/mtg-cards/src/ethereal_forager_family.rs": "255c29c22bcbbbdb2a1699be332f6d32752a2d3a7d055e857daff025ec01dcdd",
+    "crates/mtg-cards/src/graveyard_lands_family.rs": "dd840f168a7aabd585569568b636446538159e6a3c8574ea7237a549d28665c2",
+    "crates/mtg-cards/src/gust.rs": "8ec7e44eac501d221a84987b14dec38b70d1ee3a762fe957f088c7d0e28bd0ec",
+    "crates/mtg-cards/src/interaction_family.rs": "175909c54cf0dabf1f9892d934857f607baea85401bd39312d00e716ef6af09f",
+    "crates/mtg-cards/src/kaito_family.rs": "4be6a3c550d286514373d63fc6f4f3f6eec3beee3fc628ecb4cb33ca5955490e",
+    "crates/mtg-cards/src/lib.rs": "e81dab7a6ffb2235644c04d2e2c8554ba31f1a0350992f2556c8d2939fbae5bd",
+    "crates/mtg-cards/src/mill_watchers.rs": "2bcbfa262120df542f3147bc20aad476419648140f3b1f9ce04238363b72a234",
+    "crates/mtg-cards/src/soul_guide_lantern_family.rs": "2b2d73985025feb001a50443ba8d3af14506cf87cee5538f80c5a1e1769a2c48",
+    "crates/mtg-cards/src/spells_tokens_family.rs": "a9469c012d136fedb37ae4557b86e1947efc40c3a260bfa47ec28579eab8aa84",
+    "crates/mtg-cards/src/tamiyo_family.rs": "861a1b02c07519be75ac56164799cd565d9a94e134e5d9717285abbb6a254e5f",
+    "data/card-matrix.json": "931ac221c271346c716d2b3dca30941e58a0cc63d3e9ce372561c89615997d78",
+    "data/card-mechanic-reviews.json": "665ce1729a11533be5894afc52684442cd2d971958bb0dbebd150cb659168c23",
+    "data/oracle/bulk-catalog.json": "786ae95c0491fc5f7ca4fbe1bef71e4c94419bdd0c1504e70d5c1344dc6bef32",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "data/selected-pool/frozen/admission.json": "056efdecf57ca03e52dfefb4100c77df070197c1ffe5d8540df2a7646c74b19b",
+    "data/selected-pool/frozen/pool.json": "1518509729c55dcf65edba97e3452e55fbb26f9305b3bf1642ac38888907bf13",
+    "docs/GRILL_2026_11_14_rust_mtg/legacy-scope/provisional-card-names.txt": "4598b6dddaaef569171064c81b7fb5174bd98d89e04d25bb0871a5d881d5b138",
+    "docs/coverage/c03/backlog.json": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b",
+    "fixtures/toxic-deluge/windows.json": "d3e6de42702837a677727d48802eb40a6d5bfe70a6d6e3c3b7a7b2e51c8a290b",
+    "tickets/parallel-implementation/selected/card-afaef788-34d1-460b-b884-9d7ae6ddeb18.md": "64002675ad55bb2162ab7988206dfe1b34a4e113c106f753d32160304dd6653c"
+  },
+  "oracle_source_binding": {
+    "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "object_sha256": "838f52c6fcb039b862e35adaf535700a72076b5d640b553c9c96454ea7893188",
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "uri": "https://api.scryfall.com/cards/1df2c2a6-94a9-4365-9bd5-dd5f2854c562"
+  },
+  "owner_ticket": "tickets/parallel-implementation/selected/card-afaef788-34d1-460b-b884-9d7ae6ddeb18.md",
+  "qualification_granted": false,
+  "rules_paragraphs_sha256": {
+    "107.3a": "b464699bc7c5003bb6c10c04907caa055bb53a16b075d769fe01438bb147fec2",
+    "107.3b": "6ac73489006ac350e1eb41bf8003e372407d202f1979ba80f9f63e3bc5d335fc",
+    "118.8": "fd3bf6c49ac250b7eeba93f7fc4c909b0dbadcc56b8a1cde06738df08613f946",
+    "118.8d": "92bdf8da92dd9749f56a9d2d6113cce244c2c9aa4dbcc5a75f5b75e963b29efa",
+    "119.4": "3ab79ef171a8f6bc7f7359885110a7ac1302c4872f88826cdb01ef65b3bcaa27",
+    "119.4b": "f779fde0148aa9e6151ad7ce813d43fdb913ddb19b8f3e2566a4f41ad66329a0",
+    "202.3": "022c6c08fa56cc251e7993edbccd91343ae1db9f446e375fac785f3e201947c3",
+    "307.1": "d476073b3ea516d800daaad6729a146d2eb2d4a01dd767bfc7e2c370dfe2d725",
+    "400.7": "cecd4e29bd49598e6b268456385ca119beff77fc43dac8121de5fcdeb5024e98",
+    "514.2": "4040f2df1c5ddc1560dc3f47f47651d9884c06e4c1999e9b52564f40d28c2ac0",
+    "601.2b": "b29d06932bab059464552b9ff28166320206bd0def60de3639b155e1798308b2",
+    "601.2f": "0e5bab9baa20723de7bca986f8aad67092fb5cb90121850d21971bc7c6ec7df8",
+    "601.2g": "2e1360bd5e7e13b76ca1eb35e53e1958252a84074b0d270c0d7c697834e5c24e",
+    "601.2h": "2e288961acdbc8a8f9b787d9b9b45585aa0d0abec6c496033750f078cf76727f",
+    "611.2a": "6aa732bca1e81d1cb3bf1ab31da95d71d650c57ca3043eb95302eb58441b69d0",
+    "611.2c": "0497598a342a17385da1d08c2d74ba40f389b2724abbed5e102f86875ea6bea8",
+    "613.4c": "69a916fddbf924278f8e8b9b542b09786e037633ea5a8f3d64ac25c0974a77e3",
+    "701.5a": "e12d8d9147e97f5409dad2038d5e9db0e3c63b14414d8ee8e6586bdb4ff77de7",
+    "704.3": "af9d4c6d9584be2f1672b07a71c2e76d8acde30a005567a7b74c2f21295fc1ae",
+    "704.5a": "c7194366d1f4f3ea1c396cd4d1699458364938d44a56dcee8600fa009fde87cf",
+    "704.5f": "452a1331ed845686e664d5dc0b2263998a302a931e4a954698c661fafc7d8bee",
+    "707.10": "960c6d6e54af22cf24c8b9d5bb0f00811c76589d3a6ef828d015fe31ccc42c14"
+  },
+  "selected_definitions": {
+    "base": 129,
+    "with_deluge": 130
+  },
+  "selected_definitions_scanned": {
+    "base": 128,
+    "with_deluge": 129
+  },
+  "selected_identities": 745,
+  "source_commit": "fefd9fd811f3b0eed48b32a7a6441c5ce16e8504",
+  "variant_counts_by_missing_identities": {
+    "base": {
+      "0": 162,
+      "1": 30,
+      "2": 18,
+      "3": 70,
+      "4": 42,
+      "5": 26,
+      "6": 15,
+      "7": 22,
+      "8": 58,
+      "9": 70,
+      "10": 107,
+      "11": 94,
+      "12": 93,
+      "13": 78,
+      "14": 63,
+      "15": 56,
+      "16": 55,
+      "17": 47,
+      "18": 35,
+      "19": 28,
+      "20": 35,
+      "21": 26,
+      "22": 67,
+      "23": 96,
+      "24": 90,
+      "25": 71,
+      "26": 26,
+      "27": 13,
+      "31": 1,
+      "56": 1
+    },
+    "with_deluge": {
+      "0": 170,
+      "1": 30,
+      "2": 15,
+      "3": 68,
+      "4": 43,
+      "5": 26,
+      "6": 13,
+      "7": 20,
+      "8": 58,
+      "9": 70,
+      "10": 107,
+      "11": 94,
+      "12": 93,
+      "13": 78,
+      "14": 63,
+      "15": 56,
+      "16": 56,
+      "17": 46,
+      "18": 36,
+      "19": 27,
+      "20": 36,
+      "21": 25,
+      "22": 67,
+      "23": 96,
+      "24": 91,
+      "25": 70,
+      "26": 26,
+      "27": 13,
+      "31": 1,
+      "56": 1
+    }
+  }
+}

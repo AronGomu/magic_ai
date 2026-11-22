@@ -5434,3 +5434,142 @@ fn kaito_form_selects_an_attacker_and_announces_ninjutsu_in_both_seats() {
         );
     }
 }
+
+#[test]
+fn toxic_deluge_form_keeps_life_x_fixed_through_mana_funding_in_both_seats() {
+    use mtg_runner::session::Query;
+
+    let defs = mtg_cards::turn_scenario_definitions();
+    let config = serde_json::from_str(include_str!(
+        "../../../fixtures/matches/forest-creatures.json"
+    ))
+    .unwrap();
+    let session = Session::development(config, &defs, [Control::Human; 2]).unwrap();
+    for actor in [Player::One, Player::Two] {
+        let setup = Setup {
+            active: actor,
+            life: [6; 2],
+            objects: [
+                ("Toxic Deluge", actor, Zone::Hand),
+                ("Swamp", actor, Zone::Battlefield),
+                ("Swamp", actor, Zone::Battlefield),
+                ("Swamp", actor, Zone::Battlefield),
+                ("Grizzly Bears", actor.opponent(), Zone::Battlefield),
+            ]
+            .into_iter()
+            .map(|(card, owner, zone)| SetupObject {
+                card: card.into(),
+                owner,
+                zone,
+            })
+            .collect(),
+        };
+        let mut game = Game::with_turns(&defs, &setup).unwrap();
+        let frame = Frame {
+            revision: 0,
+            status: Status::Decision {
+                actor,
+                control: Control::Human,
+            },
+            match_view: session.observe(actor).unwrap().match_view,
+            game: Some(game.observe(actor)),
+            prompt: None,
+        };
+        type GameForm = (FormState, Option<(Action, Vec<ManaUse>)>);
+        let mut h = Harness::builder()
+            .with_size([600.0, 900.0])
+            .with_context_setup(configure)
+            .build_ui_state(
+                |ui, (state, funding): &mut GameForm| {
+                    let intent = match (&state.prompt, funding) {
+                        (Prompt::ManaPayment(prompt), Some((action, uses))) => state
+                            .form
+                            .show_payment(ui, &state.frame, prompt, action, uses),
+                        _ => state.form.show_staged(ui, &state.frame, &state.prompt),
+                    };
+                    if intent.is_some() {
+                        state.output = intent;
+                    }
+                },
+                (
+                    FormState {
+                        form: Form::default(),
+                        frame,
+                        prompt: Prompt::Priority(
+                            game.priority_prompt_for_payment(actor, true).unwrap(),
+                        ),
+                        output: None,
+                    },
+                    None,
+                ),
+            );
+        let click_button = |h: &mut Harness<'_, GameForm>, label| {
+            h.get_by_role_and_label(Role::Button, label)
+                .click_accesskit();
+            h.run();
+        };
+        h.run();
+        click_button(&mut h, "Cast: Toxic Deluge");
+        let Some(Intent::Query(Query::SpellCast(spell))) = h.state_mut().0.output.take() else {
+            panic!("expected untargeted cast query");
+        };
+        h.state_mut().0.prompt = Prompt::SpellCast(
+            game.spell_cast_prompt_for_payment(actor, spell, true)
+                .unwrap(),
+        );
+        h.run();
+        h.get_by_role_and_label(Role::SpinButton, "Choose X life to pay")
+            .set_value_accesskit(3.0);
+        h.run();
+
+        let initial = game.snapshot().clone();
+        for (index, label) in [
+            "Continue to payment",
+            "Swamp (#2): Add Black",
+            "Swamp (#3): Add Black",
+            "Swamp (#4): Add Black",
+        ]
+        .into_iter()
+        .enumerate()
+        {
+            click_button(&mut h, label);
+            let (state, funding) = h.state_mut();
+            let Some(Intent::Query(Query::ManaPayment { action, abilities })) = state.output.take()
+            else {
+                panic!("expected staged funding");
+            };
+            assert_eq!(
+                *action,
+                Action::CastSpellWithX {
+                    spell,
+                    x: 3,
+                    payment: [0; 6],
+                },
+            );
+            let payment = game
+                .mana_payment_prompt(actor, &action, &abilities)
+                .unwrap();
+            assert_eq!(payment.life, Some(3));
+            assert_eq!(payment.cost.generic, 2);
+            assert_eq!(payment.cost.required[2], 1);
+            assert_eq!(usize::from(payment.available[2]), index);
+            state.prompt = Prompt::ManaPayment(payment);
+            state.form.reset_payment();
+            *funding = Some((*action, abilities));
+            h.run();
+            h.get_by_role_and_label(Role::Label, "Pay 3 life (X = 3)");
+        }
+        assert_eq!(game.snapshot(), &initial);
+        click_button(&mut h, "Confirm payment");
+        let Some(Intent::Submit(Response::Game(action))) = h.state_mut().0.output.take() else {
+            panic!("expected funded Toxic Deluge");
+        };
+        game.act(actor, &action).unwrap();
+        for player in [actor, actor.opponent()] {
+            let view = game.observe(player);
+            assert_eq!(view.state.life[actor.index()], 3);
+            assert_eq!(view.stack[0].announced_x(), Some(3));
+            assert_eq!(view.mana_values[&view.stack[0].object], 3);
+        }
+    }
+}

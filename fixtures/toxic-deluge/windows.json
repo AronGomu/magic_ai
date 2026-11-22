@@ -1,0 +1,7 @@
+[
+  {"name": "zero", "life": 6, "x": 0, "swamps": 3},
+  {"name": "temporal", "life": 6, "x": 3, "swamps": 3},
+  {"name": "countered", "life": 6, "x": 2, "swamps": 3},
+  {"name": "short-mana", "life": 6, "x": 2, "swamps": 2},
+  {"name": "off-turn", "life": 6, "x": 2, "swamps": 3}
+]
