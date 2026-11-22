@@ -241,6 +241,36 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         );
         defs.insert(
+            "Glistening Deluge".into(),
+            Definition::Spell {
+                cost: ManaCost {
+                    required: [0, 0, 2, 0, 0, 0],
+                    generic: 1,
+                    ..Default::default()
+                },
+                timing: SpellTiming::Sorcery,
+                instructions: vec![
+                    Instruction::ContinuousEffect {
+                        selection: continuous::Selection::Matching {
+                            zone: mtg_core::Zone::Battlefield,
+                            card_type: Some(CardType::Creature),
+                            color: None,
+                            controller: None,
+                        },
+                        changes: vec![layers::Change::ModifyStats(-1, -1)],
+                        duration: continuous::Duration::UntilCleanup,
+                    },
+                    Instruction::ContinuousEffect {
+                        selection: continuous::Selection::CreaturesOfAnyColor(
+                            [Color::Green, Color::White].into(),
+                        ),
+                        changes: vec![layers::Change::ModifyStats(-2, -2)],
+                        duration: continuous::Duration::UntilCleanup,
+                    },
+                ],
+            },
+        );
+        defs.insert(
             "Toxic Deluge".into(),
             Definition::SpellWithLifeCostX {
                 cost: ManaCost {

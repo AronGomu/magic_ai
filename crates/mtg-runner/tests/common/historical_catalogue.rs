@@ -30,6 +30,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Fish Token",
         "Grafdigger's Cage",
         "Ghost Vacuum",
+        "Glistening Deluge",
         "Hexing Squelcher",
         "Invoke the Winds",
         "Kaito, Bane of Nightmares",

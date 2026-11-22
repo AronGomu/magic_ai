@@ -12,6 +12,8 @@ pub enum Selection {
     AttachedPermanent,
     CreaturesYouControl,
     OtherCreaturesYouControl,
+    /// Battlefield creatures with at least one of the listed current colors.
+    CreaturesOfAnyColor(BTreeSet<Color>),
     NonbasicLands,
     Matching {
         zone: Zone,
@@ -177,6 +179,7 @@ fn affected(selection: &Selection, state: &State, source: ObjectId) -> Option<Af
         Selection::AttachedPermanent => Affected::Object(attached_permanent(state, source)?),
         Selection::CreaturesYouControl => Affected::CreaturesControlledBySource,
         Selection::OtherCreaturesYouControl => Affected::OtherCreaturesControlledBySource,
+        Selection::CreaturesOfAnyColor(colors) => Affected::CreaturesOfAnyColor(colors.clone()),
         Selection::NonbasicLands => Affected::NonbasicLands,
         Selection::Matching {
             zone,
@@ -217,6 +220,7 @@ fn selected(
                     && v.types.contains(&CardType::Creature)
                     && (*selection != Selection::OtherCreaturesYouControl || **id != source)
             }
+            Selection::CreaturesOfAnyColor(colors) => v.is_creature_of_any_color(colors),
             Selection::NonbasicLands => v.zone == Zone::Battlefield && v.is_nonbasic_land(),
             Selection::Matching {
                 zone,
