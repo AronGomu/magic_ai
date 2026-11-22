@@ -3,6 +3,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
     // Compare the frozen catalogue before subsequent registrations.
     for name in [
         "Clue Token",
+        "Barrowgoyf",
         "Bilbo, Thief in the Night",
         "Blood Moon",
         "Boseiju, Who Endures",

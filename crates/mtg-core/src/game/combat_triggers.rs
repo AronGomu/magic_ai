@@ -95,6 +95,9 @@ pub enum CombatDamagePlayerAbility {
         kind: PlayerCounterKind,
         amount: CombatDamageAmount,
     },
+    MayMillThenPutCardInHand {
+        card_type: CardType,
+    },
 }
 
 pub(super) fn detect(
@@ -120,6 +123,12 @@ pub(super) fn detect(
                         CombatDamageAmount::Fixed(n) => *n,
                         CombatDamageAmount::Dealt => dealt,
                     },
+                }
+            }
+            CombatDamagePlayerAbility::MayMillThenPutCardInHand { card_type } => {
+                Instruction::MayMillThenPutCardInHand {
+                    count: dealt as usize,
+                    card_type: *card_type,
                 }
             }
         };

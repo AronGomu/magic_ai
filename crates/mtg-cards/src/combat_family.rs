@@ -225,6 +225,32 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
         defs.set_creature_subtypes("Moonshadow", ["Elemental".into()])
             .unwrap();
         defs.insert(
+            "Barrowgoyf".into(),
+            Definition::Creature {
+                additional_types: Default::default(),
+                abilities: Default::default(),
+                cost: ManaCost {
+                    required: [0, 0, 1, 0, 0, 0],
+                    generic: 2,
+                    ..Default::default()
+                },
+                stats: Stats::GraveyardCardTypes {
+                    power_offset: 0,
+                    toughness_offset: 1,
+                },
+                keywords: [Keyword::Deathtouch, Keyword::Lifelink].into(),
+            },
+        );
+        defs.set_creature_subtypes("Barrowgoyf", ["Lhurgoyf".into()])
+            .unwrap();
+        defs.set_combat_damage_player_abilities(
+            "Barrowgoyf",
+            vec![CombatDamagePlayerAbility::MayMillThenPutCardInHand {
+                card_type: CardType::Creature,
+            }],
+        )
+        .unwrap();
+        defs.insert(
             "Mockingbird".into(),
             Definition::Creature {
                 additional_types: Default::default(),

@@ -4807,3 +4807,166 @@ fn ethereal_forager_attack_form_returns_or_declines_in_both_seats() {
         }
     }
 }
+
+#[test]
+fn barrowgoyf_forms_offer_both_optional_choices_in_both_seats() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    for actor in [Player::One, Player::Two] {
+        let setup = Setup {
+            active: actor,
+            life: [20; 2],
+            objects: [
+                ("Barrowgoyf", actor, Zone::Battlefield),
+                ("Lotus Petal", actor, Zone::Graveyard),
+                ("Ponder", actor.opponent(), Zone::Graveyard),
+                ("Delver of Secrets", actor, Zone::Exile),
+                ("Swamp", actor, Zone::Library),
+                ("Delver of Secrets", actor, Zone::Library),
+                ("Grizzly Bears", actor, Zone::Library),
+                ("Lightning Bolt", actor.opponent(), Zone::Hand),
+            ]
+            .map(|(card, owner, zone)| SetupObject {
+                card: card.into(),
+                owner,
+                zone,
+            })
+            .into(),
+        };
+        let mut game = Game::with_turns(&defs, &setup).unwrap();
+        let mut case = Case {
+            schema: 5,
+            name: "Barrowgoyf combat choices".into(),
+            source: Source {
+                engine: "project-original".into(),
+                revision: "C03 v1".into(),
+                file: file!().into(),
+                method: "barrowgoyf_forms_offer_both_optional_choices_in_both_seats".into(),
+                license: "project".into(),
+            },
+            flow: Flow::Turns,
+            setup: Some(setup),
+            opening: None,
+            random_outcomes: vec![],
+            decisions: vec![],
+            assertions: vec![],
+        };
+        let mut actions = vec![Action::Pass; 4];
+        actions.extend([
+            Action::DeclareAttackers {
+                attackers: vec![ObjectId(1)],
+            },
+            Action::Pass,
+            Action::Pass,
+            Action::DeclareBlockers { blocks: vec![] },
+            Action::Pass,
+            Action::Pass,
+            Action::AssignCombatDamage {
+                assignments: vec![DamageAssignment {
+                    source: ObjectId(1),
+                    damage: vec![DamagePortion {
+                        recipient: Target::Player(actor.opponent()),
+                        amount: 2,
+                    }],
+                }],
+            },
+            Action::AssignCombatDamage {
+                assignments: vec![],
+            },
+            Action::Pass,
+            Action::Pass,
+        ]);
+        for action in actions {
+            let who = game.decision_actor().unwrap();
+            game.act(who, &action).unwrap();
+            case.decisions.push(Decision { actor: who, action });
+        }
+        let prompt = |game: &Game<'_>, seat| {
+            Prompt::Resolution(game.resolution_prompt(seat).unwrap().unwrap())
+        };
+        assert_eq!(
+            prompt(&game, actor),
+            Prompt::Resolution(ResolutionPrompt::MayMill { actor, count: 2 })
+        );
+        let mill = |mill| Action::Resolve {
+            choice: ResolutionChoice::MayMill { mill },
+        };
+        for (accept, label) in [(true, "Mill"), (false, "Decline milling")] {
+            let index = case.decisions.len();
+            case.decisions.push(Decision {
+                actor,
+                action: mill(accept),
+            });
+            exercise_case(
+                &case.name,
+                &case,
+                &defs,
+                index,
+                prompt,
+                |h| {
+                    h.get_by_label("Mill 2 cards?");
+                    assert!(
+                        h.query_by_role_and_label(Role::RadioButton, "Delver of Secrets #6")
+                            .is_none()
+                    );
+                    click(h, Role::Button, label);
+                },
+                false,
+            );
+            case.decisions.pop();
+        }
+
+        game.act(actor, &mill(true)).unwrap();
+        case.decisions.push(Decision {
+            actor,
+            action: mill(true),
+        });
+        let Prompt::Resolution(ResolutionPrompt::PutMilledCardInHand { cards, .. }) =
+            prompt(&game, actor)
+        else {
+            panic!("expected a freshly milled card");
+        };
+        assert_eq!(cards.len(), 1);
+        let choice = &cards[0];
+        let label = format!("{} #{}", choice.card, choice.id.0);
+        for card in [Some(choice.id), None] {
+            let index = case.decisions.len();
+            case.decisions.push(Decision {
+                actor,
+                action: Action::Resolve {
+                    choice: ResolutionChoice::PutMilledCardInHand { card },
+                },
+            });
+            exercise_case(
+                &case.name,
+                &case,
+                &defs,
+                index,
+                prompt,
+                |h| {
+                    h.get_by_label("Put a milled card into your hand?");
+                    h.get_by_role_and_label(Role::RadioButton, &label);
+                    for absent in [
+                        "Delver of Secrets #4",
+                        "Grizzly Bears #7",
+                        "Lightning Bolt #8",
+                    ] {
+                        assert!(
+                            h.query_by_role_and_label(Role::RadioButton, absent)
+                                .is_none()
+                        );
+                    }
+                    click(h, Role::Button, "Put into hand");
+                    assert!(h.state().output.is_none());
+                    if card.is_some() {
+                        click(h, Role::RadioButton, &label);
+                        click(h, Role::Button, "Put into hand");
+                    } else {
+                        click(h, Role::Button, "Decline putting a card into hand");
+                    }
+                },
+                false,
+            );
+            case.decisions.pop();
+        }
+    }
+}

@@ -102,6 +102,10 @@ pub enum Instruction {
     MayPutGraveyardCardOnLibraryTop {
         target: ObjectId,
     },
+    MayMillThenPutCardInHand {
+        count: usize,
+        card_type: CardType,
+    },
     ChooseExiledForFreePlay {
         counter: crate::CounterKind,
     },
@@ -340,6 +344,12 @@ pub enum ResolutionChoice {
     PutGraveyardCardOnLibraryTop {
         put_card: bool,
     },
+    MayMill {
+        mill: bool,
+    },
+    PutMilledCardInHand {
+        card: Option<ObjectId>,
+    },
     ExilePlayPermission {
         card: ObjectId,
     },
@@ -456,6 +466,14 @@ pub enum ResolutionPrompt {
     MayPutGraveyardCardOnLibraryTop {
         actor: Player,
         target: ObjectId,
+    },
+    MayMill {
+        actor: Player,
+        count: usize,
+    },
+    PutMilledCardInHand {
+        actor: Player,
+        cards: Vec<PublicObject>,
     },
     ExilePlayPermission {
         actor: Player,
@@ -627,7 +645,9 @@ impl ResolutionPrompt {
             Self::CastFromGraveyard { actor, .. } => *actor,
             Self::ReturnSourceToHand { actor, .. }
             | Self::ReturnLinkedCardToHand { actor, .. }
-            | Self::MayPutGraveyardCardOnLibraryTop { actor, .. } => *actor,
+            | Self::MayPutGraveyardCardOnLibraryTop { actor, .. }
+            | Self::MayMill { actor, .. }
+            | Self::PutMilledCardInHand { actor, .. } => *actor,
             Self::ExilePlayPermission { actor, .. } => *actor,
             Self::Amass { actor, .. } | Self::SearchNameAndExile { actor, .. } => *actor,
             Self::NameCard { actor, .. } => *actor,
@@ -683,6 +703,13 @@ enum Pending {
     },
     MayPutGraveyardCardOnLibraryTop {
         target: ObjectId,
+    },
+    MayMillThenPutCardInHand {
+        count: usize,
+        card_type: CardType,
+    },
+    PutMilledCardInHand {
+        cards: Vec<ObjectId>,
     },
     ExilePlayPermission {
         counter: crate::CounterKind,
@@ -1024,6 +1051,14 @@ impl<'a> Game<'a> {
                     target: *target,
                 }
             }
+            Pending::MayMillThenPutCardInHand { count, .. } => ResolutionPrompt::MayMill {
+                actor,
+                count: *count,
+            },
+            Pending::PutMilledCardInHand { cards } => ResolutionPrompt::PutMilledCardInHand {
+                actor,
+                cards: cards.iter().map(public).collect(),
+            },
             Pending::ExilePlayPermission { counter } => ResolutionPrompt::ExilePlayPermission {
                 actor,
                 cards: permissions::candidates(&self.snapshot, actor, *counter)
@@ -1733,6 +1768,12 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                 mills::mill(defs, s, actor, count)?;
                 None
             }
+            Some(Instruction::MayMillThenPutCardInHand { count, card_type }) => {
+                let library = &s.turn.as_ref().ok_or(Error::Timing)?.libraries[actor.index()];
+                // Optional milling requires the full count (CR 118.12, 701.17b).
+                (library.len() >= count)
+                    .then_some(Pending::MayMillThenPutCardInHand { count, card_type })
+            }
             Some(Instruction::ExileAllGraveyards) => {
                 zones::exile_graveyard_cards(defs, s, None)?;
                 None
@@ -2401,6 +2442,44 @@ pub(super) fn choose(
         ) => {
             if *put_card {
                 zones::move_to_library_top(defs, s, *target)?;
+            }
+        }
+        (
+            Pending::MayMillThenPutCardInHand { count, card_type },
+            ResolutionChoice::MayMill { mill },
+        ) => {
+            if *mill {
+                let count = *count;
+                let card_type = *card_type;
+                // Follow fresh identities into public destinations, including
+                // cards exiled by replacement (CR 400.7j, 701.17c).
+                let cards: Vec<_> = mills::mill(defs, s, actor, count)?
+                    .into_iter()
+                    .map(|milled| milled.object)
+                    .filter(|&id| {
+                        let object = &s.state.objects[&id];
+                        object.is_card()
+                            && matches!(object.zone, Zone::Graveyard | Zone::Exile)
+                            && continuous::types(defs, &s.state, id).contains(&card_type)
+                    })
+                    .collect();
+                if !cards.is_empty() {
+                    next_pending = Some(Pending::PutMilledCardInHand { cards });
+                }
+            }
+        }
+        (
+            Pending::PutMilledCardInHand { cards },
+            ResolutionChoice::PutMilledCardInHand { card },
+        ) => {
+            if let Some(id) = card {
+                if !cards.contains(id) {
+                    return Err(Error::Choice);
+                }
+                // Both players saw which public card moved. Its hand identity
+                // is private in the resulting observation.
+                s.revealed_cards.push(s.state.objects[id].card.clone());
+                zones::move_object(defs, s, *id, Zone::Hand)?;
             }
         }
         (
