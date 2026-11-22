@@ -1,0 +1,160 @@
+{
+  "artifacts_sha256": {
+    "REPORT.md": "c9e70a2b187c7e025d55288474f116ed2add88a3260bf589c9ef18fd3613d85d",
+    "comparison.json": "bf9fbbfa2d80711b7870bf11f8c702cbc5f0adbcb0204300a273342fa62ce5ad",
+    "identity-a01.json": "f5077146cb06dc97285dec8a0f1ea681b909a9d6e25f0fc256051edc4f4dda35",
+    "raw.tar.gz": "70b4f46554b955b30b124dd1d2164e29bf02d65054ecaf4a10add09e837aad10"
+  },
+  "base_commit": "534bec4a9d31b83858b5b61a2138b83ba857ed7c",
+  "base_tree": "41a3cbaa7c31d57fa2929106187809cf6664912e",
+  "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+  "definition_delta": {
+    "compiled_selected_definitions_before_after": [
+      133,
+      134
+    ],
+    "definition_complete_variants_before_after": [
+      192,
+      195
+    ],
+    "new_definition_complete_variants": [
+      "6c5ca99959dd6221a77e3a375ccf3c63bc9031ff4771623f1b6165838970b168",
+      "992b734f029c6b01204b9ae1364c7f9a632ae2b5ba5be2f57074312b9e796cf4",
+      "fd0e093020a5a57bea667383fe9688bf7570cc085d0066b39f335b672a449dc2"
+    ],
+    "scanner_selected_definitions_before_after": [
+      132,
+      133
+    ]
+  },
+  "evidence_tools_sha256": {
+    "tools/snow-covered-swamp/audit.py": "7a3f065f9f456ecc190765360175c29775b8646e5b7d947c82814c1ff6964090",
+    "tools/snow-covered-swamp/compare.py": "7c67e3fd379bbb5e98787e11662b12e80060039c1213b0ff119d89264d2136ea"
+  },
+  "isolation": {
+    "host_display_or_input_used": false,
+    "input_method": "Rust engine actions and headless Session submission. Native test actions and in-process callbacks.",
+    "serial_build_lock": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+    "test_surface": "Headless Rust processes and AWT headless Forge/XMage JVMs in disposable sources, caches and runtime paths."
+  },
+  "native": {
+    "forge": {
+      "adapter_inputs_manifest_sha256": "e8712348295e03aab9d19de1f43f6402751bbc944418aa407c1ade900e14d875",
+      "authored_matched_windows": 22,
+      "compiled_adapter_manifest_sha256": "832a32ade23a0fb5bd6cd0aa7bb53a5e6629f6c693a869b5632c5402b2e79bf1",
+      "engine_revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "engine_source_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "java": "openjdk version \"27\" 2026-09-15",
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "reference_sources_manifest_sha256": "4bf18521a660143df2069a19e70f9d2f547d38fc571099a3bf90ed8f630c346a",
+      "unchanged_native_cases_passed": [
+        "forge.ai.FlatMonteCarloGraveyardLandsTest.printWhatEachDeckIsRead"
+      ]
+    },
+    "xmage": {
+      "adapter_inputs_manifest_sha256": "cd2ba88614d139a3095bb2027decc02f01b3782e23ae3df0fd9f963eb125ab75",
+      "authored_matched_windows": 22,
+      "compiled_adapter_manifest_sha256": "5938079549b88f6234b180c40f4172f2d34e427495a00fae3eea7795cb4f5929",
+      "engine_revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "engine_source_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "java": "openjdk version \"27\" 2026-09-15",
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "reference_sources_manifest_sha256": "8038a78a7456e5fb329d8779100397659a2816d07ee9819682439c682c1424e6",
+      "unchanged_native_cases_passed": [
+        "org.mage.test.cards.single.dmu.SerraParagonTest.testLandGainsAbility",
+        "org.mage.test.cards.single.khm.DraugrNecromancerTest.testCastAdventureCreatureFromExileWithSnow",
+        "org.mage.test.cards.single.khm.DraugrNecromancerTest.testCastAdventureSpellFromExileWithSnow",
+        "org.mage.test.cards.single.khm.DraugrNecromancerTest.testCastFromExileWithSnow",
+        "org.mage.test.cards.single.khm.DraugrNecromancerTest.testCastMDFCBackFromExileWithSnow",
+        "org.mage.test.cards.single.khm.DraugrNecromancerTest.testCastMDFCFrontFromExileWithSnow",
+        "org.mage.test.sets.BoosterGenerationTest.testMastersEditionII"
+      ]
+    }
+  },
+  "qualification_granted": false,
+  "remaining": {
+    "A01": "Qualified paired matches, sideboarding, worker-count parity, and interruption and resume trace equivalence.",
+    "C03": "Independent review and integration-head validation, including outstanding interaction and native-original dispositions.",
+    "Dimir Tempo deck gate": "Production admission and exact-variant acceptance for the three lists.",
+    "M07": "Snow-mana payment and provenance for effects that depend on the Snow source.",
+    "P03": "Manual live human acceptance for the card."
+  },
+  "replays": {
+    "definitions_content_hash": "bda56fb540794f56c5a8edfeb3ce3f8d827a9dfa384fc4eabb4e17bcb806b372",
+    "development_matches_replayed_with_fixture_definitions": 3,
+    "engine_source_hash": "35288ec0ce2eb366c6c1abd3815d2fdae0f76ce168aa1c3fcaa73eee6e4a14e0",
+    "game_checkpoints_per_development_recording": 431,
+    "games_per_development_recording": 3,
+    "repeat_byte_identical_development_matches": 3,
+    "repeat_byte_identical_projections": 22,
+    "repeat_byte_identical_rules": 22,
+    "schema": 60,
+    "stock_rules_checkpoints": 90,
+    "stock_rules_seat_observations": 180,
+    "stock_rules_verified": 22,
+    "stock_runner_sha256": "20a981724ee9c5bdc577ebe3a85c3bfdd020dec9eba1630124a43022562ff610",
+    "tampered_rules_rejected": [
+      "wrong-snow-observation",
+      "wrong-fetch-tape",
+      "wrong-snuff-cost"
+    ]
+  },
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+  "source_commit": "5f82afe69be560f35c0dc45531b01be397f886c3",
+  "source_inputs_sha256": {
+    "crates/mtg-cards/src/graveyard_lands_family.rs": "43cc77fef44630a827de0d75db6e6c24e544c7ccc3b9b7b4c3c868689a7a3027",
+    "crates/mtg-cards/tests/family_registration.rs": "9d4169ea3c89dae34d09d4ddeaddfcd8e6b92195cefcd97c946402d0cd27adf5",
+    "crates/mtg-runner/tests/basic_land_decisions.rs": "9bad3740db5b579d64d5ea07ac47ab55002fd6884c08972b9fe060591a8545b3",
+    "crates/mtg-runner/tests/basic_land_decisions/snow_covered_swamp.rs": "ff991929a231d51a75ea86b2f565dba9f073e85ab9b3f92f86b1103e371cf02a",
+    "crates/mtg-runner/tests/common/historical_catalogue.rs": "5f882afce9b306312cbe2a477b2714786c0d6a1be469da996b4b7523df4357c3",
+    "fixtures/snow-covered-swamp/windows.json": "67476a58cbaa54f4b8144a24c97209a316f836a25bde3e04070eb412cae2b9d7",
+    "tools/snow-covered-swamp/forge/MagicAiSnowCoveredSwampTest.java": "1c5fa7d36240f156e6cbb37ee139c7c1dd05a24e917d9b2e364f9adf1645d85b",
+    "tools/snow-covered-swamp/run-native.sh": "50f352120630c33f4a0d3b903f1fe10e285eeecd66582b76e311f3da4c3cc04b",
+    "tools/snow-covered-swamp/xmage/MagicAiSnowCoveredSwampTest.java": "78f92bd3b406381789357ed75bc83720f06ddbc08ab34e3e54f065144db5280d",
+    "tools/test_coverage_index.py": "973fd86860e57dbf0203acc6eba7b1def43298795b59270ede9c42760126e880"
+  },
+  "source_tree": "2d30806d9195325e79f80bab2952e3be0677ac67",
+  "validation": {
+    "accepted_p02b_catalogue_hashes": "passed",
+    "archived_runtime_sources_verified": 94,
+    "clippy_changed_packages_all_targets": "not run before handoff because the shared build lock was held",
+    "formatting": "passed",
+    "frozen_pool_byte_verification": "passed",
+    "generated_c03_files_byte_verified": 846,
+    "historical_a01_audits_sha256": {
+      "artifacts/a01-registry-current-iP65lO/gaps.json": "11a95fedb1ad389b17b0bd915fc210f6b7003cc1448f64ee5dcd7479c952e855",
+      "artifacts/a01-registry-gap-0vPRbn/gaps.json": "4845845bec9a74eeeaf5d5e2490a62081a020642cd39eea6290901aa981afe4c"
+    },
+    "prior_snow_basic_projections_byte_verified": {
+      "island": 14,
+      "mountain": 4
+    },
+    "python_tests_passed": 23,
+    "retained_in_archive": [
+      "Initial Rust fixture compile error from inline array method calls in json! values.",
+      "Initial Python run without the ignored history in this worktree. The rerun read the old bytes through temporary primary-checkout links."
+    ],
+    "rust": {
+      "basic_land_regression": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 19
+      },
+      "catalogue_and_historical": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 36
+      },
+      "swamp_repeat": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 5
+      },
+      "workspace_lib": {
+        "failed": 0,
+        "ignored": 8,
+        "passed": 685
+      }
+    }
+  }
+}

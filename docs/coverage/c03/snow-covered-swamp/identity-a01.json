@@ -1,0 +1,210 @@
+{
+  "affected_variants": 26,
+  "basic_deck_limit_exception": true,
+  "clause": {
+    "ability_kind": "rules_helper_or_reminder_text",
+    "face": 0,
+    "oracle_text": "({T}: Add {B}.)",
+    "paragraph_id": "5ad0718d1920ec4ca2dc64a9aff6383c8d801d418cfda034ed19aa016d16dfb4"
+  },
+  "compiled_definitions_sha256_before_after": [
+    "3453d00593ad9f086cb1d89397abeb210e0dda9cfa90437d51747e808abc9138",
+    "bda56fb540794f56c5a8edfeb3ce3f8d827a9dfa384fc4eabb4e17bcb806b372"
+  ],
+  "compiled_selected_definitions_before_after": [
+    133,
+    134
+  ],
+  "compiled_turn_definitions_before_after": [
+    179,
+    180
+  ],
+  "copies_by_zone": {
+    "main": 28,
+    "sideboard": 0
+  },
+  "definition_complete_variants_before_after": [
+    192,
+    195
+  ],
+  "face": {
+    "cmc": 0.0,
+    "color_identity": [
+      "B"
+    ],
+    "colors": [],
+    "keywords": [],
+    "layout": "normal",
+    "mana_cost": "",
+    "name": "Snow-Covered Swamp",
+    "oracle_text": "({T}: Add {B}.)",
+    "type_line": "Basic Snow Land — Swamp"
+  },
+  "frozen_variants": 1595,
+  "inputs_sha256": {
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "data/selected-pool/frozen/admission.json": "056efdecf57ca03e52dfefb4100c77df070197c1ffe5d8540df2a7646c74b19b",
+    "data/selected-pool/frozen/pool.json": "1518509729c55dcf65edba97e3452e55fbb26f9305b3bf1642ac38888907bf13",
+    "docs/coverage/c03/backlog.json": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b",
+    "tickets/parallel-implementation/selected/card-d8239a86-7184-4005-ba1e-2dddcd756c47.md": "6204abf1f87e2ffa9610f87f8bb4cce087dcfa201cbfbb6bd78286e4e89e705e"
+  },
+  "new_definition_complete_variants": {
+    "6c5ca99959dd6221a77e3a375ccf3c63bc9031ff4771623f1b6165838970b168": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies_by_zone": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "missing_definitions_after": [],
+      "missing_definitions_before": [
+        "d8239a86-7184-4005-ba1e-2dddcd756c47"
+      ],
+      "play_accepted": false
+    },
+    "992b734f029c6b01204b9ae1364c7f9a632ae2b5ba5be2f57074312b9e796cf4": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies_by_zone": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "missing_definitions_after": [],
+      "missing_definitions_before": [
+        "d8239a86-7184-4005-ba1e-2dddcd756c47"
+      ],
+      "play_accepted": false
+    },
+    "fd0e093020a5a57bea667383fe9688bf7570cc085d0066b39f335b672a449dc2": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies_by_zone": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "missing_definitions_after": [],
+      "missing_definitions_before": [
+        "d8239a86-7184-4005-ba1e-2dddcd756c47"
+      ],
+      "play_accepted": false
+    }
+  },
+  "oracle_id": "d8239a86-7184-4005-ba1e-2dddcd756c47",
+  "oracle_source_binding": {
+    "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "object_sha256": "480e5c2df116da166c5fdeaad2439e129003933ff8e137ede4ba8bd5f5ea9f7b",
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "uri": "https://api.scryfall.com/cards/6aa85af8-15f5-4620-8aea-0b45c28372ed"
+  },
+  "qualification_granted": false,
+  "rules_paragraphs_sha256": {
+    "100.2a": "c8ff39507c2d658c7662bba8a0f91d357ac55d0dccd6ab0ba88c43af882b1b63",
+    "106.4": "a578d027e65943cb93b495d58cd933902f62d971d1ceb5f404eeaa2c72f01c9e",
+    "107.4a": "c89a5af8830f4ae0fbe1c3a945881ba13a924d9542506c77f76241ab528b64a5",
+    "116.2a": "dbed30e56a60d7953f219a070fe8469e06e58386103ae6284c44625609199931",
+    "117.1d": "c0f411278536c8f1074d53452c7334292a96b50c5272e28e8e2eb229c81ff683",
+    "118.9": "5017659bc26486cc6309e08f66f03d3ff4680d66c646ebd6c46f5c13a0e24151",
+    "119.4": "3ab79ef171a8f6bc7f7359885110a7ac1302c4872f88826cdb01ef65b3bcaa27",
+    "202.3a": "e83b2c2897acce77ba3447d316e4bfa3fa249a8b195f0484b48b93e06aa6ff67",
+    "205.4b": "473c54838694871d9598f47adc2822f8eac5385316827b6b39516612a2979054",
+    "205.4c": "93f39d3f62123b317f70371d03cb2d80cb28cb487c02b60261d79234a9ee9c55",
+    "205.4g": "e622c6eb633578a8831a01adb55d45c31c827609c97cd7c1796298b3cd42a2c8",
+    "207.2a": "0ecb80c2bf98267c2564b42b66a50e44e1f79489c3e78a82dcb4e822bdb7ebe4",
+    "305.1": "7b1530f942edf44a28bc15dc93bb53ce2c51dfcc552d44c8aecafbde946a980a",
+    "305.2": "73989911bce72c16e2d489706286c8c90be14913378942db1bdefddf39f2ff58",
+    "305.3": "2930d5df8d8adcddf5fd82fd0ea86953d375b2dc0133ae9c8c6cda94ba19d705",
+    "305.4": "e69ae3523e1c167decd566707509404f5fd5f74df641910358b5b3fe789a520d",
+    "305.6": "d090745c828f704a26a01190b840f6b25df153980a3793825886d59cf399a0e9",
+    "400.7": "cecd4e29bd49598e6b268456385ca119beff77fc43dac8121de5fcdeb5024e98",
+    "601.2b": "b29d06932bab059464552b9ff28166320206bd0def60de3639b155e1798308b2",
+    "601.2g": "2e1360bd5e7e13b76ca1eb35e53e1958252a84074b0d270c0d7c697834e5c24e",
+    "601.2h": "2e288961acdbc8a8f9b787d9b9b45585aa0d0abec6c496033750f078cf76727f",
+    "605.1a": "ab1518e4c1e43bc256e57837e21bf57b5244655d36b7753201efb02d1a648e89",
+    "605.3a": "815b98f7997a3391832e90c81d0a8252f686ba180e5bd3dd7c52da44832b3f09",
+    "605.3b": "07ca77acc153aa35336d59801f8e65acaac715840389af7957b94d1cb580df50",
+    "701.23a": "f420684504dbcbb4529cfd985bec5d7f73bcd14ae4b631fc021de87d2ffadbc0",
+    "701.23b": "03236cc98056bb4576d6d9b53fffe596409f555dfd94afa30832f7a1fbd5b729",
+    "701.24a": "7edec0284daa4304c59c5a4b1bffb086ecc9622ad939987a07464f3816cc9514",
+    "704.5f": "452a1331ed845686e664d5dc0b2263998a302a931e4a954698c661fafc7d8bee"
+  },
+  "scanner_selected_definitions_before_after": [
+    132,
+    133
+  ],
+  "scanner_turn_definitions_before_after": [
+    176,
+    177
+  ],
+  "selected_identities": 745,
+  "variant_counts_by_missing_identities_before_after": [
+    {
+      "0": 192,
+      "1": 21,
+      "2": 6,
+      "3": 73,
+      "4": 44,
+      "5": 20,
+      "6": 11,
+      "7": 18,
+      "8": 58,
+      "9": 70,
+      "10": 109,
+      "11": 97,
+      "12": 91,
+      "13": 76,
+      "14": 62,
+      "15": 56,
+      "16": 57,
+      "17": 45,
+      "18": 36,
+      "19": 27,
+      "20": 37,
+      "21": 25,
+      "22": 66,
+      "23": 96,
+      "24": 91,
+      "25": 70,
+      "26": 26,
+      "27": 13,
+      "31": 1,
+      "56": 1
+    },
+    {
+      "0": 195,
+      "1": 18,
+      "2": 6,
+      "3": 75,
+      "4": 43,
+      "5": 19,
+      "6": 13,
+      "7": 17,
+      "8": 57,
+      "9": 71,
+      "10": 109,
+      "11": 97,
+      "12": 94,
+      "13": 76,
+      "14": 62,
+      "15": 52,
+      "16": 57,
+      "17": 45,
+      "18": 36,
+      "19": 27,
+      "20": 37,
+      "21": 25,
+      "22": 66,
+      "23": 97,
+      "24": 90,
+      "25": 70,
+      "26": 27,
+      "27": 12,
+      "31": 1,
+      "56": 1
+    }
+  ]
+}
