@@ -543,10 +543,7 @@ fn cabal_therapy_bot_uses_a_controlled_token_and_never_names_from_hidden_cards()
             );
             let spell = id(&g, actor, Graveyard, THERAPY);
             let token = id(&g, actor, Battlefield, "Fish Token");
-            let cast = flashback(spell, other, token)
-                .with_mana_allocation([0; 6])
-                .unwrap();
-            g.bot(&staged(cast, vec![]));
+            g.bot(&flashback(spell, other, token));
             assert_eq!(g.view(actor).stack.len(), 1);
             assert!(names(&g, actor, Battlefield).is_empty());
             assert!(names(&g, actor, Graveyard).is_empty());
