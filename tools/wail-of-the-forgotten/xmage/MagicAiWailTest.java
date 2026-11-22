@@ -201,12 +201,16 @@ public class MagicAiWailTest extends CardTestPlayerBase {
         Ability printed = hand.getSpellAbility().copy();
         printed.setControllerId(caster.getId());
         Modes modes = printed.getModes();
+        // Card construction leaves a default mode selected. Measure a fresh announcement.
+        modes.clearSelectedModes();
         List<Integer> available = new ArrayList<>();
         List<List<String>> candidates = new ArrayList<>();
         List<Mode> possible = modes.getAvailableModes(printed, game);
         for (int i = 0; i < 3; i++) {
             Mode option = modes.get(modes.getModeId(i + 1));
-            if (possible.contains(option)) available.add(i);
+            if (possible.contains(option) && option.getTargets().canChoose(caster.getId(), printed, game)) {
+                available.add(i);
+            }
             candidates.add(option.getTargets().isEmpty() ? Collections.emptyList() : option.getTargets().get(0)
                     .possibleTargets(caster.getId(), printed, game).stream()
                     .map(id -> label(game, id)).sorted().collect(Collectors.toList()));
