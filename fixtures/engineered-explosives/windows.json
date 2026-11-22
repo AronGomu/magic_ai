@@ -1,0 +1,65 @@
+[
+  {
+    "name": "zero",
+    "x": 0,
+    "sources": [],
+    "paid": [0, 0, 0, 0, 0, 0],
+    "caster_battlefield": ["Mishra's Bauble"],
+    "opponent_battlefield": ["Tormod's Crypt", "Delver of Secrets"],
+    "caster_graveyard": ["Engineered Explosives", "Mishra's Bauble"],
+    "opponent_graveyard": ["Tormod's Crypt"]
+  },
+  {
+    "name": "colorless",
+    "x": 2,
+    "sources": [["Ancient Tomb", "Colorless"]],
+    "paid": [0, 0, 0, 0, 0, 2],
+    "caster_battlefield": [],
+    "opponent_battlefield": ["Tormod's Crypt", "Grizzly Bears"],
+    "caster_graveyard": ["Engineered Explosives"],
+    "opponent_graveyard": ["Tormod's Crypt"]
+  },
+  {
+    "name": "repeat",
+    "x": 2,
+    "sources": [["Island", "Blue"], ["Island", "Blue"]],
+    "paid": [0, 2, 0, 0, 0, 0],
+    "caster_battlefield": ["Delver of Secrets"],
+    "opponent_battlefield": ["Ghost Vacuum", "Grizzly Bears", "Mishra's Bauble"],
+    "caster_graveyard": ["Delver of Secrets", "Engineered Explosives"],
+    "opponent_graveyard": ["Ghost Vacuum"]
+  },
+  {
+    "name": "mixed",
+    "x": 4,
+    "sources": [["Island", "Blue"], ["Mountain", "Red"], ["Ancient Tomb", "Colorless"]],
+    "paid": [0, 1, 0, 1, 0, 2],
+    "caster_battlefield": ["Dauthi Voidwalker", "Grizzly Bears"],
+    "opponent_battlefield": ["Delver of Secrets", "Grizzly Bears", "Mishra's Bauble", "Up the Beanstalk"],
+    "caster_graveyard": ["Dauthi Voidwalker", "Engineered Explosives", "Grizzly Bears"],
+    "opponent_graveyard": [],
+    "opponent_exile": ["Grizzly Bears", "Up the Beanstalk"]
+  },
+  {
+    "name": "taxed-zero",
+    "x": 0,
+    "sources": [["Island", "Blue"]],
+    "paid": [0, 1, 0, 0, 0, 0],
+    "cast_first": "Urza's Bauble",
+    "caster_battlefield": [],
+    "opponent_battlefield": ["Damping Sphere", "Delver of Secrets", "Tormod's Crypt"],
+    "caster_graveyard": ["Engineered Explosives"],
+    "opponent_graveyard": ["Delver of Secrets"]
+  },
+  {
+    "name": "sacrifice-replaced",
+    "x": 1,
+    "sources": [["Island", "Blue"]],
+    "paid": [0, 1, 0, 0, 0, 0],
+    "caster_battlefield": ["Delver of Secrets"],
+    "opponent_battlefield": ["Dauthi Voidwalker", "Ghost Vacuum"],
+    "caster_graveyard": [],
+    "caster_exile": ["Delver of Secrets", "Engineered Explosives"],
+    "opponent_graveyard": ["Ghost Vacuum"]
+  }
+]

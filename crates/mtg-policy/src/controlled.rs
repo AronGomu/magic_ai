@@ -585,6 +585,43 @@ impl ControlledPolicy {
             .filter_map(|o| u16::try_from(*view.mana_values.get(&o.id)?).ok())
             .min())
     }
+
+    fn useful_sacrifice_sweep(
+        view: &View,
+        source: &mtg_core::PublicObject,
+        ability: &SacrificeAbility,
+        budget: &mut WorkBudget,
+    ) -> Result<Option<bool>, String> {
+        let Some(counter) = ability.instructions.iter().find_map(|instruction| {
+            if let Instruction::DestroyNonlandsWithManaValueEqualToSourceCounters {
+                counter, ..
+            } = instruction
+            {
+                Some(counter)
+            } else {
+                None
+            }
+        }) else {
+            return Ok(None);
+        };
+        let mana_value = u32::from(source.counters.get(counter).copied().unwrap_or(0));
+        budget.spend(view.state.public_objects.len() as u64)?;
+        let mut hits = [0; 2];
+        for object in &view.state.public_objects {
+            if object.zone == mtg_core::Zone::Battlefield
+                && object.id != source.id
+                && view.mana_values.get(&object.id) == Some(&mana_value)
+                && view.characteristics.get(&object.id).is_some_and(|current| {
+                    !current.types.contains(&CardType::Land)
+                        && !current.abilities.contains("Indestructible")
+                })
+            {
+                hits[object.controller.index()] += 1;
+            }
+        }
+        let actor = view.state.actor;
+        Ok(Some(hits[actor.opponent().index()] > hits[actor.index()]))
+    }
     fn useful_graveyard_exile(
         &self,
         view: &View,
@@ -701,6 +738,12 @@ impl ControlledPolicy {
                 continue;
             }
             if let Some(ability) = self.sacrifice_abilities.get(&source.card) {
+                if let Some(useful) = Self::useful_sacrifice_sweep(view, source, ability, budget)? {
+                    if useful {
+                        costs.push(ability.cost.clone());
+                    }
+                    continue;
+                }
                 budget.spend(view.state.public_objects.len() as u64)?;
                 if view.state.public_objects.iter().any(|o| {
                     o.controller == actor
@@ -2082,6 +2125,9 @@ impl ControlledPolicy {
                         .sacrifice_abilities
                         .get(&card.card)
                         .ok_or("missing sacrifice metadata")?;
+                    if Self::useful_sacrifice_sweep(view, card, ability, budget)? == Some(false) {
+                        continue;
+                    }
                     let counter = ability.instructions.iter().find_map(|i| {
                         if let Instruction::ChooseExiledForFreePlay { counter } = i {
                             Some(*counter)

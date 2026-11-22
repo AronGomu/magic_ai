@@ -45,6 +45,7 @@ pub enum CounterKind {
     Defense,
     Flying,
     Stun,
+    Charge,
 }
 /// Player counters with implemented rules; these are independent of objects.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]

@@ -1341,26 +1341,30 @@ impl Form {
                 )
             }
             Prompt::SacrificeActivation(p) => {
-                ui.heading("Choose a permanent to sacrifice");
-                target(
-                    ui,
-                    &mut self.target,
-                    &p.candidates
-                        .iter()
-                        .map(|id| Target::Object(*id))
-                        .collect::<Vec<_>>(),
-                    &names,
-                );
-                let action = match self.target {
-                    Some(Target::Object(sacrifice)) if p.candidates.contains(&sacrifice) => {
-                        Some(Action::ActivateSacrifice {
-                            source: p.source,
-                            sacrifice,
-                            payment: [0; 6],
-                        })
+                let sacrifice = if p.candidates == [p.source] {
+                    ui.heading(format!("Sacrifice {}", name(&names, p.source)));
+                    Some(p.source)
+                } else {
+                    ui.heading("Choose a permanent to sacrifice");
+                    for &id in &p.candidates {
+                        ui.push_id(id.0, |ui| {
+                            ui.radio_value(
+                                &mut self.target,
+                                Some(Target::Object(id)),
+                                name(&names, id),
+                            );
+                        });
                     }
-                    _ => None,
+                    match self.target {
+                        Some(Target::Object(id)) if p.candidates.contains(&id) => Some(id),
+                        _ => None,
+                    }
                 };
+                let action = sacrifice.map(|sacrifice| Action::ActivateSacrifice {
+                    source: p.source,
+                    sacrifice,
+                    payment: [0; 6],
+                });
                 announce_payment(ui, "Pay and sacrifice", &p.cost, action)
             }
             Prompt::ArtifactActivation(p) => {

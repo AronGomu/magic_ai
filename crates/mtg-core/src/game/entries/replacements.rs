@@ -11,7 +11,7 @@ pub(in crate::game) struct Entry {
     pub attached_to: Option<ObjectId>,
     pub tapped: bool,
     pub exiled: bool,
-    pub counters: u16,
+    pub counters: BTreeMap<crate::CounterKind, u16>,
     done: bool,
     applied: BTreeSet<(ReplacementId, Option<String>)>,
 }
@@ -36,7 +36,7 @@ impl Entry {
             attached_to: None,
             tapped: false,
             exiled: false,
-            counters: 0,
+            counters: BTreeMap::new(),
             done: false,
             applied: BTreeSet::new(),
         }
@@ -71,6 +71,14 @@ impl Entry {
             (id.source == self.source.unwrap_or(ObjectId(0))).then(|| self.card().into());
         (id, definition)
     }
+
+    fn add_counters(&mut self, kind: crate::CounterKind, count: u16) -> Result<(), Error> {
+        if count != 0 {
+            let total = self.counters.entry(kind).or_default();
+            *total = total.checked_add(count).ok_or(Error::Capacity)?;
+        }
+        Ok(())
+    }
 }
 
 enum Change {
@@ -85,7 +93,10 @@ enum Change {
     PayLifeOrTap(u16),
     Exile,
     Devour(DevourPrompt),
-    Counters(u16),
+    Counters {
+        kind: crate::CounterKind,
+        count: u16,
+    },
 }
 
 impl Change {
@@ -98,7 +109,7 @@ impl Change {
             | Self::PayLifeOrTap(_)
             | Self::Exile
             | Self::Devour(_)
-            | Self::Counters(_) => 3,
+            | Self::Counters { .. } => 3,
         }
     }
 }
@@ -224,11 +235,9 @@ pub(super) fn plan(
             }
             Change::Devour(prompt) => {
                 let count = devour::choose(s, prompt, &mut sacrifices)?;
-                entry.counters = entry.counters.checked_add(count).ok_or(Error::Capacity)?;
+                entry.add_counters(crate::CounterKind::PlusOnePlusOne, count)?;
             }
-            Change::Counters(count) => {
-                entry.counters = entry.counters.checked_add(count).ok_or(Error::Capacity)?;
-            }
+            Change::Counters { kind, count } => entry.add_counters(kind, count)?,
         }
     }
     for player in [Player::One, Player::Two] {
@@ -294,6 +303,7 @@ fn options(
                     | StaticAbility::MayEnterAsCopy { .. }
                     | StaticAbility::MayEnterAsCopyWithinManaSpent { .. }
                     | StaticAbility::EnterWithCountersForDelvedSpells
+                    | StaticAbility::Sunburst
             )
         })
     {
@@ -512,7 +522,36 @@ fn options(
                 }
                 (
                     format!("Enter with {count} +1/+1 counters"),
-                    Change::Counters(count),
+                    Change::Counters {
+                        kind: crate::CounterKind::PlusOnePlusOne,
+                        count,
+                    },
+                )
+            }
+            StaticAbility::Sunburst => {
+                // CR 702.44: read the cost of the resolving spell and ignore
+                // type-changing effects when selecting the kind of counter.
+                let Some(SpellKind::VariableArtifact { colors_spent, .. }) = s
+                    .resolving
+                    .as_ref()
+                    .map(|resolution| &resolution.spell)
+                    .filter(|spell| Some(spell.object) == entry.source)
+                    .map(|spell| &spell.kind)
+                else {
+                    continue;
+                };
+                if colors_spent.is_empty() {
+                    continue;
+                }
+                let count = colors_spent.len() as u16;
+                let (kind, label) = if definition.card_types().contains(&CardType::Creature) {
+                    (crate::CounterKind::PlusOnePlusOne, "+1/+1")
+                } else {
+                    (crate::CounterKind::Charge, "charge")
+                };
+                (
+                    format!("Enter with {count} {label} counters"),
+                    Change::Counters { kind, count },
                 )
             }
             _ => continue,

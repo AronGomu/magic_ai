@@ -227,6 +227,7 @@ impl Definition {
             | Self::Aura { cost, .. }
             | Self::Fortification { cost, .. }
             | Self::Artifact { cost, .. }
+            | Self::VariableArtifact { cost, .. }
             | Self::Vehicle { cost, .. }
             | Self::Instant { cost, .. }
             | Self::AlternativeInstant { cost, .. }
@@ -251,7 +252,7 @@ impl Definition {
     }
     pub(super) fn has_variable_mana_cost(&self) -> bool {
         match self {
-            Self::VariableSpell { .. } => true,
+            Self::VariableSpell { .. } | Self::VariableArtifact { .. } => true,
             Self::Creature { abilities, .. } => abilities.variable_mana_cost,
             _ => false,
         }
@@ -409,6 +410,7 @@ pub(super) fn card_types(def: &Definition) -> BTreeSet<CardType> {
         | Definition::Fortification { .. }
         | Definition::TokenArtifact { .. }
         | Definition::Artifact { .. }
+        | Definition::VariableArtifact { .. }
         | Definition::Vehicle { .. } => [CardType::Artifact].into(),
         Definition::BasicLand { .. }
         | Definition::ManaLand { .. }

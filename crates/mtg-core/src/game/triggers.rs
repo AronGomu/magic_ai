@@ -293,6 +293,7 @@ pub enum StaticAbility {
         template_type: CardType,
         additions: PermanentCopyAdditions,
     },
+    Sunburst,
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum EntryTrigger {

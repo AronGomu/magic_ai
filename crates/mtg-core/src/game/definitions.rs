@@ -516,6 +516,18 @@ impl Definitions {
                 "sacrifice ability requires a subtype and an ordinary mana cost".into(),
             ));
         }
+        if !ability.sacrifice_source
+            && ability.instructions.iter().any(|instruction| {
+                matches!(
+                    instruction,
+                    Instruction::DestroyNonlandsWithManaValueEqualToSourceCounters { .. }
+                )
+            })
+        {
+            return Err(Error::Unsupported(
+                "counter-based destruction requires self-sacrifice".into(),
+            ));
+        }
         self.sacrifice_abilities.insert(name.into(), ability);
         Ok(())
     }

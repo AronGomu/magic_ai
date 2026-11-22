@@ -2504,6 +2504,228 @@ fn meltdown_form_announces_x_before_funding_in_both_seats() {
 }
 
 #[test]
+fn engineered_explosives_forms_fund_sunburst_and_self_sacrifice_in_both_seats() {
+    use mtg_core::CounterKind;
+    use mtg_runner::session::Query;
+
+    type FundingForm = (FormState, Option<(Action, Vec<ManaUse>)>);
+    fn click_button(h: &mut Harness<'_, FundingForm>, label: &str) {
+        h.get_by_role_and_label(Role::Button, label)
+            .click_accesskit();
+        h.run();
+    }
+    fn payment(
+        h: &mut Harness<'_, FundingForm>,
+        game: &Game<'_>,
+        actor: Player,
+        labels: &[&str],
+    ) -> Action {
+        let before = game.snapshot().clone();
+        for (index, label) in labels.iter().enumerate() {
+            click_button(h, label);
+            let (state, funding) = h.state_mut();
+            let Some(Intent::Query(Query::ManaPayment { action, abilities })) = state.output.take()
+            else {
+                panic!("expected a staged payment query")
+            };
+            let prompt = game
+                .mana_payment_prompt(actor, &action, &abilities)
+                .unwrap();
+            assert_eq!(prompt.cost.generic, 2);
+            assert_eq!(abilities.len(), index);
+            state.prompt = Prompt::ManaPayment(prompt);
+            state.form.reset_payment();
+            *funding = Some((*action, abilities));
+            h.run();
+            assert_eq!(
+                h.get_by_role_and_label(Role::Button, "Confirm payment")
+                    .accesskit_node()
+                    .is_disabled(),
+                index < labels.len() - 1
+            );
+        }
+        assert_eq!(game.snapshot(), &before);
+        click_button(h, "Confirm payment");
+        let Some(Intent::Submit(Response::Game(funded))) = h.state_mut().0.output.take() else {
+            panic!("expected a funded action")
+        };
+        funded
+    }
+
+    let defs = mtg_cards::turn_scenario_definitions();
+    let config = serde_json::from_str(include_str!(
+        "../../../fixtures/matches/forest-creatures.json"
+    ))
+    .unwrap();
+    let session = Session::development(config, &defs, [Control::Human; 2]).unwrap();
+    for actor in [Player::One, Player::Two] {
+        let opponent = actor.opponent();
+        let setup = Setup {
+            active: actor,
+            life: [20; 2],
+            objects: [
+                ("Engineered Explosives", actor, Zone::Hand),
+                ("Island", actor, Zone::Battlefield),
+                ("Mountain", actor, Zone::Battlefield),
+                ("Swamp", actor, Zone::Battlefield),
+                ("Swamp", actor, Zone::Battlefield),
+                ("Grizzly Bears", opponent, Zone::Battlefield),
+                ("Lightning Bolt", opponent, Zone::Hand),
+            ]
+            .into_iter()
+            .map(|(card, owner, zone)| SetupObject {
+                card: card.into(),
+                owner,
+                zone,
+            })
+            .collect(),
+        };
+        let mut game = Game::with_turns(&defs, &setup).unwrap();
+        let frame = |game: &Game<'_>| Frame {
+            revision: 0,
+            status: Status::Decision {
+                actor,
+                control: Control::Human,
+            },
+            match_view: session.observe(actor).unwrap().match_view,
+            game: Some(game.observe(actor)),
+            prompt: None,
+        };
+        let mut h = Harness::builder()
+            .with_size([650.0, 950.0])
+            .with_context_setup(configure)
+            .build_ui_state(
+                |ui, (state, funding): &mut FundingForm| {
+                    let intent = match (&state.prompt, funding) {
+                        (Prompt::ManaPayment(prompt), Some((action, uses))) => state
+                            .form
+                            .show_payment(ui, &state.frame, prompt, action, uses),
+                        _ => state.form.show_staged(ui, &state.frame, &state.prompt),
+                    };
+                    if intent.is_some() {
+                        state.output = intent;
+                    }
+                },
+                (
+                    FormState {
+                        form: Form::default(),
+                        frame: frame(&game),
+                        prompt: Prompt::Priority(
+                            game.priority_prompt_for_payment(actor, true).unwrap(),
+                        ),
+                        output: None,
+                    },
+                    None,
+                ),
+            );
+        h.run();
+        click_button(&mut h, "Cast: Engineered Explosives");
+        let Some(Intent::Query(Query::SpellCast(spell))) = h.state_mut().0.output.take() else {
+            panic!("expected artifact cast")
+        };
+        h.state_mut().0.prompt = Prompt::SpellCast(
+            game.spell_cast_prompt_for_payment(actor, spell, true)
+                .unwrap(),
+        );
+        h.run();
+        h.get_by_role_and_label(Role::SpinButton, "Choose X")
+            .set_value_accesskit(2.0);
+        h.run();
+        let funded = payment(
+            &mut h,
+            &game,
+            actor,
+            &[
+                "Continue to payment",
+                "Island (#2): Add Blue",
+                "Mountain (#3): Add Red",
+            ],
+        );
+        h.get_by_label("X = 2");
+        let Action::PayWithManaAbilities { ref action, .. } = funded else {
+            unreachable!()
+        };
+        assert_eq!(
+            **action,
+            Action::CastSpellWithX {
+                spell,
+                x: 2,
+                payment: [0, 1, 0, 1, 0, 0]
+            }
+        );
+        game.act(actor, &funded).unwrap();
+        game.act(actor, &Action::Pass).unwrap();
+        game.act(opponent, &Action::Pass).unwrap();
+        let view = game.observe(actor);
+        let source = view
+            .state
+            .public_objects
+            .iter()
+            .find(|o| o.card == "Engineered Explosives" && o.zone == Zone::Battlefield)
+            .unwrap();
+        assert_eq!(source.counters[&CounterKind::Charge], 2);
+        let (state, funding) = h.state_mut();
+        state.frame = frame(&game);
+        state.prompt = Prompt::Priority(game.priority_prompt_for_payment(actor, true).unwrap());
+        state.form = Form::default();
+        *funding = None;
+        h.run();
+        click_button(&mut h, "Activate: Engineered Explosives");
+        let Some(Intent::Query(Query::SacrificeActivation(id))) = h.state_mut().0.output.take()
+        else {
+            panic!("expected sacrifice activation")
+        };
+        assert_eq!(id, source.id);
+        h.state_mut().0.prompt = Prompt::SacrificeActivation(
+            game.sacrifice_activation_prompt_for_payment(actor, id, true)
+                .unwrap(),
+        );
+        h.run();
+        h.get_by_label("Sacrifice Engineered Explosives");
+        assert!(h.query_by_label("Choose a target").is_none());
+        assert!(h.query_by_label("Lightning Bolt").is_none());
+        let funded = payment(
+            &mut h,
+            &game,
+            actor,
+            &[
+                "Pay and sacrifice",
+                "Swamp (#4): Add Black",
+                "Swamp (#5): Add Black",
+            ],
+        );
+        let Action::PayWithManaAbilities { ref action, .. } = funded else {
+            unreachable!()
+        };
+        assert_eq!(
+            **action,
+            Action::ActivateSacrifice {
+                source: id,
+                sacrifice: id,
+                payment: [0, 0, 2, 0, 0, 0]
+            }
+        );
+        game.act(actor, &funded).unwrap();
+        assert!(
+            game.observe(actor)
+                .state
+                .public_objects
+                .iter()
+                .any(|o| o.card == "Engineered Explosives" && o.zone == Zone::Graveyard)
+        );
+        game.act(actor, &Action::Pass).unwrap();
+        game.act(opponent, &Action::Pass).unwrap();
+        assert!(
+            game.observe(actor)
+                .state
+                .public_objects
+                .iter()
+                .any(|o| o.card == "Grizzly Bears" && o.zone == Zone::Graveyard)
+        );
+    }
+}
+
+#[test]
 fn fire_magic_form_announces_firaga_before_funding_in_both_seats() {
     let _shutdown = mtg_desktop::worker_process::ShutdownGuard;
     let defs = mtg_cards::turn_scenario_definitions();
