@@ -132,6 +132,38 @@ impl SpellCostModifiers {
         Ok(cost)
     }
 
+    /// Add announced mana costs before applying the increases and reductions.
+    pub(super) fn apply_with_additional_mana(
+        self,
+        base: &ManaCost,
+        additional: &ManaCost,
+        times: u16,
+    ) -> Result<ManaCost, Error> {
+        let mut cost = base.clone();
+        for (total, extra) in cost
+            .required
+            .iter_mut()
+            .chain(&mut cost.hybrid)
+            .chain(&mut cost.phyrexian)
+            .zip(
+                additional
+                    .required
+                    .into_iter()
+                    .chain(additional.hybrid)
+                    .chain(additional.phyrexian),
+            )
+        {
+            *total = extra
+                .checked_mul(times)
+                .and_then(|amount| total.checked_add(amount))
+                .ok_or(Error::Capacity)?;
+        }
+        let generic = u64::from(base.generic) + u64::from(additional.generic) * u64::from(times);
+        cost.generic = self.generic(generic)?;
+        self.apply_required(&mut cost.required)?;
+        Ok(cost)
+    }
+
     pub(super) fn variable(self, base: &ManaCost, free: bool) -> Result<(ManaCost, XCost), Error> {
         let cost = self.apply(base)?;
         if free {

@@ -43,6 +43,29 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             );
         }
         defs.insert(
+            "Bloodchief's Thirst".into(),
+            Definition::TargetedKickerSpell {
+                cost: ManaCost {
+                    required: [0, 0, 1, 0, 0, 0],
+                    ..Default::default()
+                },
+                timing: SpellTiming::Sorcery,
+                effect: Effect::DestroyPermanentWithTypes {
+                    types: [CardType::Creature, CardType::Planeswalker].into(),
+                    maximum_mana_value: Some(2),
+                },
+                kicker: ManaCost {
+                    required: [0, 0, 1, 0, 0, 0],
+                    generic: 2,
+                    ..Default::default()
+                },
+                kicked_effect: Effect::DestroyPermanentWithTypes {
+                    types: [CardType::Creature, CardType::Planeswalker].into(),
+                    maximum_mana_value: None,
+                },
+            },
+        );
+        defs.insert(
             "Sheoldred's Edict".into(),
             Definition::ModalSpell {
                 cost: ManaCost {

@@ -4,8 +4,8 @@ use eframe::egui::{self, Color32, RichText, Ui};
 use mtg_core::{
     ObjectId, Player, PublicObject, Zone,
     game::{
-        Action, Effect, EmblemAbility, Instruction, LookChoice, Progress, SpellKind, Step, Target,
-        View,
+        Action, CastCostChoice, Effect, EmblemAbility, Instruction, LookChoice, Progress,
+        SpellKind, Step, Target, View,
     },
 };
 use mtg_policy::match_play;
@@ -933,6 +933,9 @@ pub(crate) fn details(
                             if let SpellKind::Tiered { name, .. } = &spell.kind {
                                 ui.label(name);
                             }
+                            if let Some(CastCostChoice::Kicked { .. }) = spell.cost_choice {
+                                ui.label("Kicked");
+                            }
                             if let SpellKind::Targeted {
                                 effect: Effect::ReturnOpponentNonlandPermanentWithGift { recipient, .. },
                                 ..
@@ -1111,6 +1114,7 @@ fn action_label(action: &Action) -> &'static str {
         | Action::CastSplit { .. }
         | Action::CastDividedDamage { .. }
         | Action::CastReplicate { .. } => "cast a spell",
+        Action::CastKicked { .. } => "cast a kicked spell",
         _ => "made a game decision",
     }
 }

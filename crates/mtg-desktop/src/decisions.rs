@@ -42,9 +42,9 @@ fn mana_label(p: &ManaPrompt, mana: Mana) -> String {
     label
 }
 
-fn show_mana_cost(ui: &mut Ui, cost: &ManaCost) {
+fn show_mana_cost(ui: &mut Ui, label: &str, cost: &ManaCost) {
     ui.label(format!(
-        "Cost: {} generic · W {} U {} B {} R {} G {} C {}",
+        "{label}: {} generic · W {} U {} B {} R {} G {} C {}",
         cost.generic,
         cost.required[0],
         cost.required[1],
@@ -111,6 +111,7 @@ pub struct Form {
     order: Option<Vec<ObjectId>>,
     target: Option<Target>,
     promise_gift: Option<bool>,
+    pay_kicker: Option<bool>,
     mode_targets: Vec<Target>,
     copy_targets: Vec<Option<ObjectId>>,
     modal_copy_targets: Vec<Option<Target>>,
@@ -441,7 +442,7 @@ impl Form {
             }
             self.payment_for = Some(cost.clone());
         }
-        show_mana_cost(ui, cost);
+        show_mana_cost(ui, "Cost", cost);
         ui.label("Choose mana to spend from your pool");
         for (i, label) in ["White", "Blue", "Black", "Red", "Green", "Colorless"]
             .iter()
@@ -589,10 +590,16 @@ impl Form {
             Action::Resolve {
                 choice: ResolutionChoice::CastFromGraveyard { cast: Some(cast) },
             } => cast.as_ref(),
+            Action::Resolve {
+                choice: ResolutionChoice::CastCardCopy { cast: Some(cast) },
+            } if matches!(cast.as_ref(), Action::CastKicked { .. }) => cast.as_ref(),
             _ => announcement,
         };
         let heading = match displayed {
             Action::CastSplit { half, .. } => format!("Fund the cast of {half}"),
+            Action::CastKicked { spell, .. } => {
+                format!("Fund the kicked cast of {}", name(&names, *spell))
+            }
             Action::CastCreatureWithEscape { spell, .. } => {
                 format!("Pay the escape cost for {}", name(&names, *spell))
             }
@@ -650,6 +657,7 @@ impl Form {
             Action::Cast { target, .. }
             | Action::CastPaid { target, .. }
             | Action::CastWithGift { target, .. }
+            | Action::CastKicked { target, .. }
             | Action::CastAlternative { target, .. }
             | Action::CastMode { target, .. }
             | Action::CastReplicate { target, .. }
@@ -1296,7 +1304,7 @@ impl Form {
                 let payment = match cast_form {
                     CastForm::Pooled => self.mana(ui, &half.cost, p.available),
                     _ => {
-                        show_mana_cost(ui, &half.cost);
+                        show_mana_cost(ui, "Cost", &half.cost);
                         Some([0; 6])
                     }
                 };
@@ -1344,11 +1352,30 @@ impl Form {
                 } else {
                     (&p.targets, None)
                 };
+                let kicker = if let Some(kicker) = &p.kicker {
+                    show_mana_cost(ui, "Kicker cost", &kicker.additional_cost);
+                    let previous = self.pay_kicker;
+                    ui.add_enabled_ui(!targets.is_empty(), |ui| {
+                        ui.radio_value(&mut self.pay_kicker, Some(false), "Cast without kicker");
+                    });
+                    ui.add_enabled_ui(!kicker.targets.is_empty(), |ui| {
+                        ui.radio_value(&mut self.pay_kicker, Some(true), "Pay kicker");
+                    });
+                    if previous != self.pay_kicker {
+                        self.target = None;
+                    }
+                    self.pay_kicker?.then_some(kicker.as_ref())
+                } else {
+                    None
+                };
+                let targets = kicker.map_or(targets, |kicker| &kicker.targets);
                 if self.target.is_some_and(|target| !targets.contains(&target)) {
                     self.target = None;
                 }
                 target(ui, &mut self.target, targets, &names);
-                let cost = if let Some(replicate) = &p.replicate {
+                let cost = if let Some(kicker) = kicker {
+                    kicker.total_cost.clone()
+                } else if let Some(replicate) = &p.replicate {
                     count_input(
                         ui,
                         "Additional copies (replicate)",
@@ -1363,7 +1390,8 @@ impl Form {
                     ui,
                     &cost,
                     p.available,
-                    matches!(cast_form, CastForm::Pooled).then_some(p.mana_payable),
+                    matches!(cast_form, CastForm::Pooled)
+                        .then_some(kicker.is_some() || p.mana_payable),
                     (
                         p.alternative.as_ref(),
                         &p.alternative_mana,
@@ -1378,6 +1406,13 @@ impl Form {
                             return Action::CastMode {
                                 spell: p.spell,
                                 mode: *mode,
+                                target,
+                                payment: mana,
+                            };
+                        }
+                        if kicker.is_some() {
+                            return Action::CastKicked {
+                                spell: p.spell,
                                 target,
                                 payment: mana,
                             };
@@ -1576,7 +1611,7 @@ impl Form {
                 });
                 let label = if let Some(option) = option {
                     if !cost.is_zero() {
-                        show_mana_cost(ui, cost);
+                        show_mana_cost(ui, "Cost", cost);
                     }
                     match (option.tap, cost.is_zero()) {
                         (true, true) => "Tap and sacrifice",

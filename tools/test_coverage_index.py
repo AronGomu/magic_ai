@@ -32,11 +32,11 @@ class CoverageIndexTests(unittest.TestCase):
     def test_definition_membership_review_and_qualification_are_independent(self):
         report = build()
         self.assertEqual(report, build())
-        self.assertEqual(report['counts']['turn_definitions'], 175)
+        self.assertEqual(report['counts']['turn_definitions'], 176)
         # Pin the exact live catalogue membership, independently of historical receipts.
         registered = sorted(r['name'] for r in report['cards'] if r['definition_registered'])
         self.assertEqual(hashlib.sha256(json.dumps(registered, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest(),
-                         '21b9271d47be797ab251487eb4f9e9ee4e2d7b59911d8eb793fbb171824fb287')
+                         '59b75cc8307eaf600c5fc88436a7904566a1791e0a801e0c6d585bff14292035')
         for module in ('damage_family', 'cantrip_family', 'graveyard_lands_family',
                        'spells_tokens_family', 'interaction_family', 'combat_family',
                        'delver_family', 'brazen_borrower_family', 'chandra_family', 'bilbo_family',
@@ -87,6 +87,11 @@ class CoverageIndexTests(unittest.TestCase):
         self.assertEqual(edict['oracle_id'], '217062f5-96f1-454c-9507-17f34ef37070')
         self.assertEqual(edict['bulk_oracle_matches'], [edict['oracle_id']])
         self.assertFalse(edict['whole_card_or_deck_certified'])
+        thirst = cards["Bloodchief's Thirst"]
+        self.assertTrue(thirst['definition_registered'])
+        self.assertEqual(thirst['oracle_id'], '4236851b-5366-43a1-bde4-f525b4fbcbce')
+        self.assertEqual(thirst['bulk_oracle_matches'], [thirst['oracle_id']])
+        self.assertFalse(thirst['whole_card_or_deck_certified'])
         karn = cards['Karn, Argent Defender']
         self.assertTrue(karn['definition_registered'])
         self.assertEqual(karn['oracle_id'], 'aecc621f-67da-41a7-9d47-05ded302ae35')

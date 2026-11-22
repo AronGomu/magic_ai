@@ -96,6 +96,7 @@ mod graveyard_cast;
 pub use attachments::Enchant;
 pub use casting::{
     AlternativeCost, AlternativePayment, AlternativePrompt, CastCostChoice, CastPayment, Color,
+    KickerPrompt,
 };
 pub use classes::{ClassLevel, ClassLevelPrompt};
 pub use entries::{EntryController, EntryWatcher, TokenCreationReplacement};
@@ -242,6 +243,11 @@ pub enum Effect {
     DestroyCreatureByManaValue {
         maximum: u32,
         revolt_maximum: u32,
+    },
+    /// Destroy a permanent with any of these current types, optionally limited by mana value.
+    DestroyPermanentWithTypes {
+        types: BTreeSet<CardType>,
+        maximum_mana_value: Option<u32>,
     },
     DestroyNonOutlawCreature,
     RevealHandDiscardNonland {
@@ -541,6 +547,14 @@ pub enum Definition {
         cost: ManaCost,
         timing: SpellTiming,
         effect: Effect,
+    },
+    /// A single optional mana kicker cost selects the targeting and effect for this cast.
+    TargetedKickerSpell {
+        cost: ManaCost,
+        timing: SpellTiming,
+        effect: Effect,
+        kicker: ManaCost,
+        kicked_effect: Effect,
     },
     /// Bounce an opposing creature, or an opposing nonland permanent if a token was promised.
     GiftBounceSpell {
@@ -1054,6 +1068,11 @@ pub enum Action {
         target: Target,
         payment: CastPayment,
     },
+    CastKicked {
+        spell: ObjectId,
+        target: Target,
+        payment: [u16; 6],
+    },
     KeepLegend {
         object: ObjectId,
     },
@@ -1298,6 +1317,8 @@ pub struct CastPrompt {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub gift: Option<Box<GiftPrompt>>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub kicker: Option<Box<KickerPrompt>>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub adventure: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub phyrexian: Option<PhyrexianPrompt>,
@@ -1309,7 +1330,7 @@ pub struct CastPrompt {
     pub alternative: Option<AlternativePrompt>,
     pub actor: Player,
     pub spell: ObjectId,
-    /// Targets when no gift is promised.
+    /// Targets for the cast without an optional additional cost.
     pub targets: Vec<Target>,
     #[serde(default, skip_serializing_if = "TargetCount::is_one")]
     pub target_count: TargetCount,
@@ -1346,7 +1367,9 @@ impl TargetCount {
 }
 impl CastPrompt {
     pub fn has_targets(&self) -> bool {
-        !self.targets.is_empty() || self.gift.as_ref().is_some_and(|p| !p.targets.is_empty())
+        !self.targets.is_empty()
+            || self.gift.as_ref().is_some_and(|p| !p.targets.is_empty())
+            || self.kicker.as_ref().is_some_and(|p| !p.targets.is_empty())
     }
 
     pub fn targeted_action(
@@ -1923,6 +1946,7 @@ impl<'a> Game<'a> {
                 | Definition::Instant { .. }
                 | Definition::AlternativeInstant { .. }
                 | Definition::TargetedSpell { .. }
+                | Definition::TargetedKickerSpell { .. }
                 | Definition::GiftBounceSpell { .. }
                 | Definition::Aura { .. }
                     if self
@@ -2216,6 +2240,7 @@ impl<'a> Game<'a> {
             Action::CastPaid { .. }
             | Action::Cast { .. }
             | Action::CastWithGift { .. }
+            | Action::CastKicked { .. }
             | Action::CastReplicate { .. }
             | Action::CastDividedDamage { .. }
             | Action::CastMode { .. }
@@ -2740,6 +2765,7 @@ impl<'a> Game<'a> {
                                     | Effect::DestroyPermanentOfColor { .. }
                                     | Effect::DestroyIfColor { .. }
                                     | Effect::DestroyNonOutlawCreature
+                                    | Effect::DestroyPermanentWithTypes { .. }
                                     | Effect::DestroyCreatureByManaValue { .. } => {
                                         let Target::Object(id) = target else {
                                             unreachable!()
@@ -3229,6 +3255,14 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
             if characteristics::creature_subtypes(definitions, &s.state, id).is_some_and(|types|
                 !types.iter().any(|kind| matches!(kind.as_str(),
                     "Assassin" | "Mercenary" | "Pirate" | "Rogue" | "Warlock")))),
+        Effect::DestroyPermanentWithTypes {
+            types,
+            maximum_mana_value,
+        } => matches!(target, Target::Object(id) if s.state.objects.get(&id).is_some_and(|o| {
+            o.zone == Zone::Battlefield
+                && maximum_mana_value.is_none_or(|limit| s.mana_value(definitions, o) <= limit)
+                && !types.is_disjoint(&continuous::types(definitions, &s.state, id))
+        })),
         Effect::Equip
         | Effect::DestroyCreatureByManaValue { .. }
         | Effect::ExchangeControlOrSacrificeSource

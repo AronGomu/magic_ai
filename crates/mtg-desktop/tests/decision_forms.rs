@@ -5456,6 +5456,186 @@ fn barrowgoyf_forms_offer_both_optional_choices_in_both_seats() {
 }
 
 #[test]
+fn bloodchiefs_thirst_forms_choose_kicker_before_target_and_lock_payment() {
+    use egui_kittest::kittest::NodeT;
+    use mtg_runner::session::Query;
+
+    type FundingForm = (FormState, Option<(Action, Vec<ManaUse>)>);
+    fn click(h: &mut Harness<'_, FundingForm>, role: Role, label: &str) {
+        h.get_by_role_and_label(role, label).click_accesskit();
+        h.run();
+    }
+    fn preview(
+        h: &mut Harness<'_, FundingForm>,
+        game: &Game<'_>,
+        actor: Player,
+    ) -> ManaPaymentPrompt {
+        let (state, funding) = h.state_mut();
+        let Some(Intent::Query(Query::ManaPayment { action, abilities })) = state.output.take()
+        else {
+            panic!("expected a funding query");
+        };
+        let prompt = game
+            .mana_payment_prompt(actor, &action, &abilities)
+            .unwrap();
+        state.prompt = Prompt::ManaPayment(prompt.clone());
+        state.form.reset_payment();
+        *funding = Some((*action, abilities));
+        h.run();
+        prompt
+    }
+
+    let defs = mtg_cards::turn_scenario_definitions();
+    let config = serde_json::from_str(include_str!(
+        "../../../fixtures/matches/forest-creatures.json"
+    ))
+    .unwrap();
+    let session = Session::development(config, &defs, [Control::Human; 2]).unwrap();
+    let target = Target::Object(ObjectId(7));
+    for actor in [Player::One, Player::Two] {
+        let opponent = actor.opponent();
+        let setup = Setup {
+            active: actor,
+            life: [20; 2],
+            objects: [
+                ("Bloodchief's Thirst", actor, Zone::Hand),
+                ("Swamp", actor, Zone::Battlefield),
+                ("Swamp", actor, Zone::Battlefield),
+                ("Island", actor, Zone::Battlefield),
+                ("Forest", actor, Zone::Battlefield),
+                ("Grizzly Bears", opponent, Zone::Battlefield),
+                ("Kaito, Bane of Nightmares", opponent, Zone::Battlefield),
+                ("Ponder", opponent, Zone::Hand),
+            ]
+            .map(|(card, owner, zone)| SetupObject {
+                card: card.into(),
+                owner,
+                zone,
+            })
+            .into(),
+        };
+        let mut game = Game::with_turns(&defs, &setup).unwrap();
+        let before = game.snapshot().clone();
+        let mut h = Harness::builder()
+            .with_size([620.0, 850.0])
+            .with_context_setup(configure)
+            .build_ui_state(
+                |ui, (state, funding): &mut FundingForm| {
+                    let intent = match (&state.prompt, funding) {
+                        (Prompt::ManaPayment(prompt), Some((action, uses))) => state
+                            .form
+                            .show_payment(ui, &state.frame, prompt, action, uses),
+                        _ => state.form.show_staged(ui, &state.frame, &state.prompt),
+                    };
+                    if intent.is_some() {
+                        state.output = intent;
+                    }
+                },
+                (
+                    FormState {
+                        form: Form::default(),
+                        frame: Frame {
+                            revision: 0,
+                            status: Status::Decision {
+                                actor,
+                                control: Control::Human,
+                            },
+                            match_view: session.observe(actor).unwrap().match_view,
+                            game: Some(game.observe(actor)),
+                            prompt: None,
+                        },
+                        prompt: Prompt::Priority(
+                            game.priority_prompt_for_payment(actor, true).unwrap(),
+                        ),
+                        output: None,
+                    },
+                    None,
+                ),
+            );
+        h.run();
+        click(&mut h, Role::Button, "Cast: Bloodchief's Thirst");
+        let Some(Intent::Query(Query::TargetedCast(card))) = h.state_mut().0.output.take() else {
+            panic!("expected targeted cast query")
+        };
+        h.state_mut().0.prompt =
+            Prompt::TargetedCast(game.cast_prompt_for_payment(actor, card, true).unwrap());
+        h.run();
+        assert!(
+            h.query_by_role_and_label(Role::RadioButton, "Grizzly Bears")
+                .is_none()
+        );
+        assert!(h.query_by_label("Ponder").is_none());
+        click(&mut h, Role::RadioButton, "Cast without kicker");
+        assert!(
+            h.query_by_role_and_label(Role::RadioButton, "Kaito, Bane of Nightmares")
+                .is_none()
+        );
+        click(&mut h, Role::RadioButton, "Grizzly Bears");
+        click(&mut h, Role::RadioButton, "Pay kicker");
+        assert!(
+            h.get_by_role_and_label(Role::Button, "Continue to payment")
+                .accesskit_node()
+                .is_disabled()
+        );
+        click(&mut h, Role::RadioButton, "Kaito, Bane of Nightmares");
+        click(&mut h, Role::Button, "Continue to payment");
+        let locked = preview(&mut h, &game, actor);
+        assert_eq!(locked.cost.generic, 2);
+        assert_eq!(locked.cost.required, [0, 0, 2, 0, 0, 0]);
+        h.get_by_label("Fund the kicked cast of Bloodchief's Thirst");
+
+        let mut uses = vec![];
+        for (label, id, mana) in [
+            ("Swamp (#2): Add Black", 2, Mana::Black),
+            ("Island (#4): Add Blue", 4, Mana::Blue),
+            ("Forest (#5): Add Green", 5, Mana::Green),
+            ("Swamp (#3): Add Black", 3, Mana::Black),
+        ] {
+            assert!(
+                h.get_by_role_and_label(Role::Button, "Confirm payment")
+                    .accesskit_node()
+                    .is_disabled()
+            );
+            click(&mut h, Role::Button, label);
+            uses.push(ManaUse {
+                source: ObjectId(id),
+                mana,
+            });
+            assert_eq!(preview(&mut h, &game, actor).cost, locked.cost);
+        }
+        assert_eq!(game.snapshot(), &before);
+        click(&mut h, Role::Button, "Confirm payment");
+        let Some(Intent::Submit(Response::Game(action))) = h.state_mut().0.output.take() else {
+            panic!("expected an atomic funded cast")
+        };
+        assert_eq!(
+            action,
+            Action::PayWithManaAbilities {
+                action: Box::new(Action::CastKicked {
+                    spell: card,
+                    target,
+                    payment: [0, 1, 2, 0, 1, 0]
+                }),
+                abilities: uses,
+            }
+        );
+        game.act(actor, &action).unwrap();
+        game.act(actor, &Action::Pass).unwrap();
+        game.act(opponent, &Action::Pass).unwrap();
+        let view = game.observe(opponent);
+        assert!(
+            view.stack.is_empty()
+                && view
+                    .state
+                    .public_objects
+                    .iter()
+                    .any(|object| object.card == "Kaito, Bane of Nightmares"
+                        && object.zone == Zone::Graveyard)
+        );
+    }
+}
+
+#[test]
 fn kaito_form_selects_an_attacker_and_announces_ninjutsu_in_both_seats() {
     let defs = mtg_cards::turn_scenario_definitions();
     for actor in [Player::One, Player::Two] {

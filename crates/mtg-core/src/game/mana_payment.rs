@@ -177,6 +177,7 @@ impl Action {
                 });
             }
             Self::Cast { payment, .. }
+            | Self::CastKicked { payment, .. }
             | Self::CastCreature { payment, .. }
             | Self::CastCreatureWithDelve { payment, .. }
             | Self::CastCreatureWithEscape { payment, .. }
@@ -320,6 +321,7 @@ fn check_window(game: &Game<'_>, actor: Player, action: &Action) -> Result<(), E
         Action::Cast { .. }
         | Action::CastPaid { .. }
         | Action::CastWithGift { .. }
+        | Action::CastKicked { .. }
         | Action::CastAlternative { .. }
         | Action::CastCreature { .. }
         | Action::CastCreatureWithDelve { .. }

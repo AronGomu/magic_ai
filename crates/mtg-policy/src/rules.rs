@@ -3,7 +3,7 @@
 use crate::WorkBudget;
 use mtg_core::{
     ObjectId, Player,
-    game::{Action, CastPayment, CastPrompt, PriorityPrompt, Target, View},
+    game::{Action, CastPayment, CastPrompt, KickerPrompt, PriorityPrompt, Target, View},
 };
 use serde::{Deserialize, Serialize};
 
@@ -43,6 +43,27 @@ pub(crate) fn cast_actor(view: &View, actor: mtg_core::Player) -> bool {
 #[derive(Default)]
 pub struct DamagePolicy;
 impl DamagePolicy {
+    pub(crate) fn kicker_target<'a>(
+        view: &View,
+        prompt: &'a CastPrompt,
+        budget: &mut WorkBudget,
+    ) -> Result<Option<(Target, &'a KickerPrompt)>, String> {
+        let Some(kicker) = &prompt.kicker else {
+            return Ok(None);
+        };
+        if !cast_actor(view, prompt.actor) {
+            return Err("prompt actor does not match observation/priority".into());
+        }
+        if !prompt.targets.is_empty() {
+            return Ok(None);
+        }
+        budget.spend(1)?;
+        Ok(kicker
+            .targets
+            .first()
+            .map(|&target| (target, kicker.as_ref())))
+    }
+
     pub(crate) fn target(
         view: &View,
         prompt: &CastPrompt,
@@ -98,6 +119,13 @@ impl RulesPolicy for DamagePolicy {
         prompt: &CastPrompt,
         budget: &mut WorkBudget,
     ) -> Result<Action, String> {
+        if let Some((target, kicker)) = Self::kicker_target(view, prompt, budget)? {
+            return Ok(Action::CastKicked {
+                spell: prompt.spell,
+                target,
+                payment: payment(&kicker.total_cost, prompt.available, budget)?,
+            });
+        }
         let (target, recipient) = Self::target(view, prompt, budget)?;
         let payment = if !prompt.mana_payable
             || matches!(
@@ -368,6 +396,7 @@ mod tests {
         let game = Game::new(&defs, &setup("Mountain")).unwrap();
         let prompt = CastPrompt {
             gift: None,
+            kicker: None,
             adventure: None,
             phyrexian: None,
             alternative_mana: ManaCost::default(),

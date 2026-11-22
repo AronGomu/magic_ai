@@ -291,6 +291,13 @@ fn targeted_action(
     if funding != FundingMode::Announce {
         return DamagePolicy.cast(view, prompt, budget);
     }
+    if let Some((target, _)) = DamagePolicy::kicker_target(view, prompt, budget)? {
+        return Ok(Action::CastKicked {
+            spell: prompt.spell,
+            target,
+            payment: [0; 6],
+        });
+    }
     let (target, recipient) = DamagePolicy::target(view, prompt, budget)?;
     let payment = announce_cast_payment(
         &prompt.cost,
@@ -1101,6 +1108,10 @@ impl ControlledPolicy {
                                 timing: SpellTiming::Sorcery,
                                 ..
                             }
+                            | Definition::TargetedKickerSpell {
+                                timing: SpellTiming::Sorcery,
+                                ..
+                            }
                             | Definition::GiftBounceSpell {
                                 timing: SpellTiming::Sorcery,
                                 ..
@@ -1216,11 +1227,15 @@ impl ControlledPolicy {
                         Definition::Instant { effect, .. }
                         | Definition::AlternativeInstant { effect, .. }
                         | Definition::TargetedSpell { effect, .. }
+                        | Definition::TargetedKickerSpell { effect, .. }
                         | Definition::ReplicateSpell { effect, .. } => effect,
                         _ => return None,
                     };
-                    matches!(effect, Effect::DamageToCreatureOrPlaneswalker { .. })
-                        .then_some(name.clone())
+                    (matches!(effect, Effect::DamageToCreatureOrPlaneswalker { .. })
+                        || matches!(effect, Effect::DestroyPermanentWithTypes { types, .. }
+                            if types.len() == 2 && types.contains(&CardType::Creature)
+                                && types.contains(&CardType::Planeswalker)))
+                    .then_some(name.clone())
                 })
                 .collect(),
             nonbasic_lands: definitions
@@ -1678,6 +1693,15 @@ impl ControlledPolicy {
                             .iter()
                             .any(|s| *target == Target::Object(s.object) && s.controller == p.actor)
                 });
+                if let Some(kicker) = &mut filtered.kicker {
+                    budget.spend(kicker.targets.len() as u64)?;
+                    kicker.targets.retain(|target| {
+                        matches!(target, Target::Object(id)
+                            if view.characteristics.get(id).is_some_and(|object|
+                                object.controller != p.actor
+                                    && !object.abilities.contains("Indestructible")))
+                    });
+                }
                 if !filtered.has_targets() {
                     Action::Pass
                 } else {

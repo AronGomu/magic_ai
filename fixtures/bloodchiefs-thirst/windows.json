@@ -1,0 +1,63 @@
+[
+  {
+    "name": "unkicked-boundary",
+    "caster": ["Ornithopter"],
+    "opponent": ["Grizzly Bears", "Kaito, Bane of Nightmares", "Nihil Spellbomb"],
+    "kicked": false,
+    "target": "Grizzly Bears",
+    "unkicked_targets": ["Grizzly Bears", "Ornithopter"],
+    "kicked_targets": ["Grizzly Bears", "Kaito, Bane of Nightmares", "Ornithopter"],
+    "destination": "Graveyard"
+  },
+  {
+    "name": "kicked-boundary",
+    "caster": ["Ornithopter"],
+    "opponent": ["Grizzly Bears", "Kaito, Bane of Nightmares", "Nihil Spellbomb"],
+    "kicked": true,
+    "target": "Grizzly Bears",
+    "unkicked_targets": ["Grizzly Bears", "Ornithopter"],
+    "kicked_targets": ["Grizzly Bears", "Kaito, Bane of Nightmares", "Ornithopter"],
+    "destination": "Graveyard"
+  },
+  {
+    "name": "kicked-walker",
+    "caster": [],
+    "opponent": ["Kaito, Bane of Nightmares", "Nihil Spellbomb"],
+    "kicked": true,
+    "target": "Kaito, Bane of Nightmares",
+    "unkicked_targets": [],
+    "kicked_targets": ["Kaito, Bane of Nightmares"],
+    "destination": "Graveyard"
+  },
+  {
+    "name": "indestructible",
+    "caster": [],
+    "opponent": ["Darksteel Gargoyle"],
+    "kicked": true,
+    "target": "Darksteel Gargoyle",
+    "unkicked_targets": [],
+    "kicked_targets": ["Darksteel Gargoyle"],
+    "destination": "Battlefield"
+  },
+  {
+    "name": "graveyard-replacement",
+    "caster": ["Leyline of the Void"],
+    "opponent": ["Delver of Secrets"],
+    "kicked": false,
+    "target": "Delver of Secrets",
+    "unkicked_targets": ["Delver of Secrets"],
+    "kicked_targets": ["Delver of Secrets"],
+    "destination": "Exile"
+  },
+  {
+    "name": "target-left",
+    "caster": [],
+    "opponent": ["Grizzly Bears"],
+    "kicked": false,
+    "target": "Grizzly Bears",
+    "unkicked_targets": ["Grizzly Bears"],
+    "kicked_targets": ["Grizzly Bears"],
+    "destination": "Graveyard",
+    "response": "Lightning Bolt"
+  }
+]

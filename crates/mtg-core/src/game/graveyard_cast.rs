@@ -113,6 +113,7 @@ pub(super) fn cast(
         Action::Cast { spell, .. }
         | Action::CastPaid { spell, .. }
         | Action::CastWithGift { spell, .. }
+        | Action::CastKicked { spell, .. }
         | Action::CastAlternative { spell, .. }
         | Action::CastMode { spell, .. }
         | Action::CastModeWithTargets { spell, .. }
