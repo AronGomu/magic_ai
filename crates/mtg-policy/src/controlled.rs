@@ -3,7 +3,10 @@ use crate::{
     WorkBudget,
     decisions::TurnPolicy,
     opening::{LandCountPolicy, OpeningPolicy},
-    rules::{DamagePolicy, RulesPolicy, cast_actor, first_alternative_payment, payment},
+    rules::{
+        DamagePolicy, RulesPolicy, cast_actor, first_alternative_payment,
+        first_discard_or_life_payment, payment,
+    },
 };
 use mtg_core::{ObjectId, PublicObject, game::*};
 
@@ -299,14 +302,22 @@ fn targeted_action(
         });
     }
     let (target, recipient) = DamagePolicy::target(view, prompt, budget)?;
-    let payment = announce_cast_payment(
-        &prompt.cost,
-        prompt.available,
-        prompt.mana_payable,
-        prompt.phyrexian.as_ref(),
-        prompt.alternative.as_ref(),
-        budget,
-    )?;
+    let payment = if let Some(additional) = &prompt.discard_or_life {
+        budget.spend(1)?;
+        CastPayment::ManaAndAdditional {
+            additional: first_discard_or_life_payment(additional)?,
+            payment: [0; 6],
+        }
+    } else {
+        announce_cast_payment(
+            &prompt.cost,
+            prompt.available,
+            prompt.mana_payable,
+            prompt.phyrexian.as_ref(),
+            prompt.alternative.as_ref(),
+            budget,
+        )?
+    };
     Ok(prompt.targeted_action(target, recipient, payment))
 }
 
@@ -1226,6 +1237,7 @@ impl ControlledPolicy {
                     let effect = match definition {
                         Definition::Instant { effect, .. }
                         | Definition::AlternativeInstant { effect, .. }
+                        | Definition::TargetedSpellWithDiscardOrLife { effect, .. }
                         | Definition::TargetedSpell { effect, .. }
                         | Definition::TargetedKickerSpell { effect, .. }
                         | Definition::ReplicateSpell { effect, .. } => effect,
@@ -1649,6 +1661,14 @@ impl ControlledPolicy {
                     })
                 });
                 let mut filtered = p.clone();
+                if filtered.discard_or_life.as_ref().is_some_and(|choice| {
+                    choice.discard_candidates.is_empty()
+                        && choice
+                            .life
+                            .is_some_and(|life| i32::from(life) >= view.state.life[p.actor.index()])
+                }) {
+                    return Ok(Choice::Action(Action::Pass));
+                }
                 // A legal life payment can still lose the game before the
                 // spell resolves. Leave it to humans, and let staged
                 // funding try the printed mana cost instead.

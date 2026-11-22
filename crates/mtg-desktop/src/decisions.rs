@@ -117,6 +117,7 @@ pub struct Form {
     modal_copy_targets: Vec<Option<Target>>,
     alternative: Option<ObjectId>,
     use_alternative: bool,
+    additional_payment: Option<AdditionalPayment>,
     life_symbols: [u16; 5],
     life_for: Option<ManaCost>,
     payment: [u16; 6],
@@ -461,6 +462,36 @@ impl Form {
             .is_ok()
             .then_some(self.payment)
     }
+
+    fn discard_or_life(
+        &mut self,
+        ui: &mut Ui,
+        prompt: &DiscardOrLifePrompt,
+        names: &BTreeMap<ObjectId, String>,
+    ) -> Option<AdditionalPayment> {
+        ui.label("Choose an additional cost");
+        for &card in &prompt.discard_candidates {
+            ui.push_id(card.0, |ui| {
+                ui.radio_value(
+                    &mut self.additional_payment,
+                    Some(AdditionalPayment::Discard { card }),
+                    format!("Discard {}", name(names, card)),
+                );
+            });
+        }
+        if let Some(life) = prompt.life {
+            ui.radio_value(
+                &mut self.additional_payment,
+                Some(AdditionalPayment::PayLife),
+                format!("Pay {life} life"),
+            );
+        }
+        self.additional_payment.filter(|choice| match choice {
+            AdditionalPayment::Discard { card } => prompt.discard_candidates.contains(card),
+            AdditionalPayment::PayLife => prompt.life.is_some(),
+        })
+    }
+
     fn payment(
         &mut self,
         ui: &mut Ui,
@@ -592,7 +623,17 @@ impl Form {
             } => cast.as_ref(),
             Action::Resolve {
                 choice: ResolutionChoice::CastCardCopy { cast: Some(cast) },
-            } if matches!(cast.as_ref(), Action::CastKicked { .. }) => cast.as_ref(),
+            } if matches!(
+                cast.as_ref(),
+                Action::CastKicked { .. }
+                    | Action::CastPaid {
+                        payment: CastPayment::ManaAndAdditional { .. },
+                        ..
+                    }
+            ) =>
+            {
+                cast.as_ref()
+            }
             _ => announcement,
         };
         let heading = match displayed {
@@ -700,6 +741,16 @@ impl Form {
             Action::CastReplicate { times, .. } => {
                 ui.label(format!("Replicate {times} times"));
             }
+            Action::CastPaid {
+                payment:
+                    CastPayment::ManaAndAdditional {
+                        additional: AdditionalPayment::Discard { card },
+                        ..
+                    },
+                ..
+            } => {
+                ui.label(format!("Additional cost: discard {}", name(&names, *card)));
+            }
             Action::CastAlternative { alternative, .. }
             | Action::CastPaid {
                 payment:
@@ -754,7 +805,17 @@ impl Form {
             _ => {}
         }
         if let Some(life) = prompt.life {
-            ui.label(format!("Pay {life} life (X = {life})"));
+            if matches!(
+                displayed,
+                Action::CastPaid {
+                    payment: CastPayment::ManaAndAdditional { .. },
+                    ..
+                }
+            ) {
+                ui.label(format!("Additional cost: pay {life} life"));
+            } else {
+                ui.label(format!("Pay {life} life (X = {life})"));
+            }
         }
         let query = |abilities| {
             Intent::Query(Query::ManaPayment {
@@ -1373,6 +1434,27 @@ impl Form {
                     self.target = None;
                 }
                 target(ui, &mut self.target, targets, &names);
+                if let Some(prompt) = &p.discard_or_life {
+                    let additional = self.discard_or_life(ui, prompt, &names);
+                    let mana = if matches!(cast_form, CastForm::Pooled) {
+                        self.mana(ui, &p.cost, p.available)
+                    } else {
+                        Some([0; 6])
+                    };
+                    let action = self.target.zip(additional.zip(mana)).map(
+                        |(target, (additional, payment))| {
+                            p.targeted_action(
+                                target,
+                                None,
+                                CastPayment::ManaAndAdditional {
+                                    additional,
+                                    payment,
+                                },
+                            )
+                        },
+                    );
+                    return cast_form.finish(ui, "Cast spell", Some(p.cost.clone()), action);
+                }
                 let cost = if let Some(kicker) = kicker {
                     kicker.total_cost.clone()
                 } else if let Some(replicate) = &p.replicate {
@@ -2201,7 +2283,7 @@ fn cast_payment_cost(
     payment: Option<&CastPayment>,
 ) -> Option<ManaCost> {
     match payment? {
-        CastPayment::Mana(_) => Some(printed.clone()),
+        CastPayment::Mana(_) | CastPayment::ManaAndAdditional { .. } => Some(printed.clone()),
         CastPayment::Alternative(_) | CastPayment::AlternativeAndMana { .. } => {
             Some(alternative.clone())
         }

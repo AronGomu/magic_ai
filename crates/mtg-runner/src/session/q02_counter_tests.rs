@@ -6,6 +6,8 @@ use mtg_core::{ObjectId as Id, Zone, Zone::*};
 mod barrowgoyf;
 #[path = "bilbo_tests.rs"]
 mod bilbo;
+#[path = "bitter_triumph_tests.rs"]
+mod bitter_triumph;
 #[path = "blood_moon_tests.rs"]
 mod blood_moon;
 #[path = "bloodchiefs_thirst_tests.rs"]

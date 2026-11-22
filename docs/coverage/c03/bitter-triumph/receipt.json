@@ -1,0 +1,250 @@
+{
+  "base_commit": "16c7cb1c71ca044ed1f3bf38941ce572502c44af",
+  "evidence_sha256": {
+    "comparison.json": "686189e3d560f88800aa58a2721b27e96f7455fe0f1e82949ce78f58483044e5",
+    "identity-a01.json": "cd2f0f411f1f728386857dae7a20de6bc633b28b7881497bfb36f13770e00dae",
+    "raw.tar.gz": "378a1a28d8c7583ca0bcee8cbeff33491e0f0ced89e95d907cdeb11b170166a7"
+  },
+  "focus_isolation": {
+    "host_display_session_and_compositor_environment_removed": true,
+    "host_focus_workspace_and_input_used": false,
+    "native": "Headless JVMs with private source archives, Maven cache copies, JVM home and XDG runtime.",
+    "policy": "docs/TEST_FOCUS_POLICY.md",
+    "policy_sha256": "6cf3d0780991f04245a79d79ffa92f09088e029f62f7121d95fa2ada1cd68d15",
+    "rust": "Private XDG runtime and temp paths. In-memory egui and application-local AccessKit only.",
+    "rust_build_lock": [
+      "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+      "Queued:2026-11-22T15:16:11Z",
+      "Acquired:2026-11-22T15:25:10Z",
+      "Released:2026-11-22T15:31:24Z"
+    ]
+  },
+  "native": {
+    "forge": {
+      "adapter_source_sha256": "d75b3d4d55c9030d856e725f8dcff3ef099f6c83635a517c58bc3eb08d12d0ce",
+      "authored_scenarios_passed": 22,
+      "build_lock": [
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+        "Queued:2026-11-22T15:16:11Z",
+        "Acquired:2026-11-22T15:31:24Z",
+        "Released:2026-11-22T15:32:01Z"
+      ],
+      "compiled_adapter_manifest_sha256": "78d59897095dda24ecbf5c0ce1abd3e541693eb335b584ce3c78e41ec12c3d05",
+      "input_sha256": "a0b50ad77037e76fc4db7c8fa588648b00dbc8785f36a23aab7d7603e923414c",
+      "java": "openjdk version \"27\" 2026-09-15",
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "native_source_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78  -",
+      "native_source_manifest_sha256": "5de8611bc17d6845264a74b1d0eaecb8b2a88e0510baf7c012686f53e8ec39e6",
+      "original_test_source_name_hits": 3,
+      "source_revision": "75a77f431f84c32dda05c43a44980acbaef872f0"
+    },
+    "xmage": {
+      "adapter_source_sha256": "44d1047d3175e3239e09483685791abf2d7c5aaf71fe85c0999eade450c1bc62",
+      "authored_scenarios_passed": 22,
+      "build_lock": [
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+        "Queued:2026-11-22T15:23:14Z",
+        "Acquired:2026-11-22T15:32:01Z",
+        "Released:2026-11-22T15:33:26Z"
+      ],
+      "compiled_adapter_manifest_sha256": "fcb107b5ff9895ad562b29b74c5a2832b8009e08c965b27cc00fd3b243ea3d8d",
+      "input_sha256": "a0b50ad77037e76fc4db7c8fa588648b00dbc8785f36a23aab7d7603e923414c",
+      "java": "openjdk version \"27\" 2026-09-15",
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "native_source_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d  -",
+      "native_source_manifest_sha256": "dc1ca44ee0b5c5e953d28c39e5a0599cd0383681ef937d78ea4057f88fb90233",
+      "original_test_source_name_hits": 0,
+      "source_revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8"
+    }
+  },
+  "native_comparisons_matched": 42,
+  "native_comparisons_total": 44,
+  "native_remaining": [
+    "no-additional-cost-One/xmage",
+    "no-additional-cost-Two/xmage"
+  ],
+  "original_case_dispositions": {
+    "forge": "Three incidental decklist entries in Flat Monte Carlo Standard sources.",
+    "xmage": "No direct printed card name in the pinned test sources."
+  },
+  "paired_projections_byte_identical": 22,
+  "paired_recordings_byte_identical": 36,
+  "qualification_granted": false,
+  "remaining_qualification": [
+    "Independent C03 review, broader interactions and manual live desktop acceptance",
+    "Production admission and A01 paired matches, sideboarding, worker-count parity and resumed-trace equivalence"
+  ],
+  "replay": {
+    "definitions_content_hash": "551d5337dfa70993cdedc556b43c13789556955cbea43e7bf2fd29cb2e362daf",
+    "desktop_inspections_verified": 28,
+    "desktop_perspectives_verified": 300,
+    "engine_source_hash": "06db20111ba2e45104797a48136485ba2de34b4e4ca4a490ad177837bcbb2df5",
+    "fixture_only_strict_checkpoints": 48,
+    "fixture_only_strict_recordings": 8,
+    "strict_runner_checkpoints": 150,
+    "strict_runner_recordings": 28,
+    "tampered_payloads_rejected_by_both_readers": [
+      "opponent-discard",
+      "second-seat-life",
+      "switched-cost",
+      "wrong-target"
+    ]
+  },
+  "runtime": {
+    "binaries_sha256": {
+      "mtg-desktop": "28a74bbd81a56d6c0d65f55e5206ebe16593d7dac0be1313c15cb28c7c5dfec1",
+      "mtg-runner": "3f76f360d9776a7c351c79be3c75bd388b21f66085b6ff12acad8fea54d909e6"
+    },
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "replay_schema": 60,
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)"
+  },
+  "source": {
+    "commit": "77e195d1e73a1ea674a2195b451b72a08de07036",
+    "tree": "0e89b4fd6a61721b300371587bd58256372006db"
+  },
+  "source_guards": {
+    "crates/mtg-cards/tests/family_registration.rs": "9a1c2999019ff38a79980c458ce54371b9f338591571ebe2749c7dad046ab001",
+    "tools/test_coverage_index.py": "e66da4ec3a3515978c9d51459c2289a0df51ac334f3791b34941731aa91d0c3d"
+  },
+  "validation": {
+    "binaries": {
+      "exit": 0,
+      "log_sha256": "f1e77d91a8293f881f1785def78429e76a070121e91c5d54986a188933de67a6"
+    },
+    "cards-policy-replay": {
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "8ab84ce9efcd061d369e2f68c15ae69250085f097405c640a739f02183490c3d",
+      "passed": 273
+    },
+    "catalogue-base": {
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "catalogue-base-build": {
+      "exit": 0,
+      "log_sha256": "7606e101fb58130a09d224f7f83158578b49360eb6e835589f2d349c51e4f146"
+    },
+    "catalogue-current": {
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "catalogue-current-build": {
+      "exit": 0,
+      "log_sha256": "af1d2cf35aacaf94dd1c8a40bb1eb81981171b00ae7b6668106f5acb3a38e60c"
+    },
+    "clippy": {
+      "exit": 0,
+      "log_sha256": "6645d0e260a2f82bcdbcad6d7ae7d89b3132c1a01486804a30cc078e6b9e0da3"
+    },
+    "coverage": {
+      "exit": 0,
+      "log_sha256": "5c85734c5c192651c39596d9f9e021d3804d9208ad2e7f55ab0174b075efa694",
+      "passed": 35
+    },
+    "desktop": {
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "b0e9dafca24c7e5ec28f2a6a3c8852a56c8cfbbb9b325a301332825a2d63f8e2",
+      "passed": 65
+    },
+    "focused": {
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "ff8c7d6ba8cdcb899185d36c159ff5b6441455534159cae46f46e688c6ee6813",
+      "passed": 5
+    },
+    "formatting": {
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "frozen-pool": {
+      "exit": 0,
+      "log_sha256": "bdc8cd9729634c8da227111217797615486d5b283bbf364115396f9b884b20d7"
+    },
+    "generated-c03": {
+      "exit": 0,
+      "log_sha256": "9a34e4f2ece79c2c6a8fe4970351347b55f08998541645baf53afee2b3753367",
+      "summary": {
+        "cards": 745,
+        "deck_gates": 20,
+        "generated_files": 846,
+        "mechanics": 8,
+        "new_cards": 712,
+        "objects": 67,
+        "qualification_granted": false,
+        "reused_card_owners": 33,
+        "variants": 1595
+      }
+    },
+    "historical-replays": {
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "2daa73676831060c0e489da5911470727e22d85ccb2b2b815669f8d14988a4c5",
+      "passed": 27
+    },
+    "identity": {
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "libraries": {
+      "exit": 0,
+      "failed": 0,
+      "ignored": 8,
+      "log_sha256": "8d7acd2790433926e39f4678fe1224c501b9aea5c0b6c56d23edca248b7ced41",
+      "passed": 696
+    },
+    "preserved-coverage": {
+      "exit": 0,
+      "log_sha256": "6aefc63ed127804265f4444669ff14ccc35f6e932d7b0cfa1207b4414165ecdb",
+      "summary": {
+        "candidate_identities": 1309,
+        "changed_card": "7fd61a18-6e4f-40c5-aa00-3d101ec1ec82",
+        "completed_original_translations": 7,
+        "exact_in_both": 314,
+        "full_goal_complete": false,
+        "historical_sources_verified": 94,
+        "metadata_only_references": 119,
+        "native_scenarios": 329,
+        "other_candidate_rows_preserved": 1308,
+        "retained_discrepancies": 15,
+        "reviewed_cards": 68,
+        "runtime_unchanged": null,
+        "verification_mode": "historical",
+        "whole_card_or_deck_certified": false
+      }
+    },
+    "repeat": {
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "6e66ba7a6f1218ebe4e30a3dcf919da139316833521e4ad951ac4ee3a2ccee35",
+      "passed": 5
+    },
+    "replay-readers": {
+      "exit": 0,
+      "log_sha256": "9958ecd98d2cb492b069f619bb1db6813a0509ad17b58d90a09acdc4d4f6c368",
+      "summary": {
+        "definitions_content_hash": "551d5337dfa70993cdedc556b43c13789556955cbea43e7bf2fd29cb2e362daf",
+        "desktop_inspections_verified": 28,
+        "desktop_perspectives_verified": 300,
+        "engine_source_hash": "06db20111ba2e45104797a48136485ba2de34b4e4ca4a490ad177837bcbb2df5",
+        "fixture_only_strict_checkpoints": 48,
+        "fixture_only_strict_recordings": 8,
+        "strict_runner_checkpoints": 150,
+        "strict_runner_recordings": 28,
+        "tampered_payloads_rejected_by_both_readers": [
+          "opponent-discard",
+          "second-seat-life",
+          "switched-cost",
+          "wrong-target"
+        ]
+      }
+    }
+  }
+}

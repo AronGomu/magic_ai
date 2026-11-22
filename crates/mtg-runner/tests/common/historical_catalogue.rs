@@ -5,6 +5,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Clue Token",
         "Barrowgoyf",
         "Bilbo, Thief in the Night",
+        "Bitter Triumph",
         "Blood Moon",
         "Bloodchief's Thirst",
         "Boseiju, Who Endures",

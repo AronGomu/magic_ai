@@ -127,11 +127,18 @@ impl RulesPolicy for DamagePolicy {
             });
         }
         let (target, recipient) = Self::target(view, prompt, budget)?;
-        let payment = if !prompt.mana_payable
+        let payment = if let Some(additional) = &prompt.discard_or_life {
+            budget.spend(1)?;
+            CastPayment::ManaAndAdditional {
+                additional: first_discard_or_life_payment(additional)?,
+                payment: payment(&prompt.cost, prompt.available, budget)?,
+            }
+        } else if !prompt.mana_payable
             || matches!(
                 prompt.alternative,
                 Some(mtg_core::game::AlternativePrompt::WithoutManaCost)
-            ) {
+            )
+        {
             budget.spend(1)?;
             if prompt.phyrexian.is_some() {
                 budget.spend(if prompt.cost.has_hybrid() { 1024 } else { 18 })?;
@@ -163,6 +170,20 @@ impl RulesPolicy for DamagePolicy {
             CastPayment::Mana(payment(&prompt.cost, prompt.available, budget)?)
         };
         Ok(prompt.targeted_action(target, recipient, payment))
+    }
+}
+
+pub(crate) fn first_discard_or_life_payment(
+    prompt: &mtg_core::game::DiscardOrLifePrompt,
+) -> Result<mtg_core::game::AdditionalPayment, String> {
+    use mtg_core::game::AdditionalPayment;
+    if let Some(&card) = prompt.discard_candidates.first() {
+        Ok(AdditionalPayment::Discard { card })
+    } else {
+        prompt
+            .life
+            .map(|_| AdditionalPayment::PayLife)
+            .ok_or_else(|| "no payable additional cost".into())
     }
 }
 
@@ -395,6 +416,7 @@ mod tests {
         let defs = definitions();
         let game = Game::new(&defs, &setup("Mountain")).unwrap();
         let prompt = CastPrompt {
+            discard_or_life: None,
             gift: None,
             kicker: None,
             adventure: None,

@@ -32,11 +32,11 @@ class CoverageIndexTests(unittest.TestCase):
     def test_definition_membership_review_and_qualification_are_independent(self):
         report = build()
         self.assertEqual(report, build())
-        self.assertEqual(report['counts']['turn_definitions'], 179)
+        self.assertEqual(report['counts']['turn_definitions'], 180)
         # Pin the exact live catalogue membership, independently of historical receipts.
         registered = sorted(r['name'] for r in report['cards'] if r['definition_registered'])
         self.assertEqual(hashlib.sha256(json.dumps(registered, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest(),
-                         'ab60f438da009ea149752c269fd8ab379130c639785bec08c7f1f38b7929272a')
+                         '268dd9bacfaca9879d34cc6e6fb5f33184008eff34d7a0e1c3d594cb4eb4d2be')
         for module in ('damage_family', 'cantrip_family', 'graveyard_lands_family',
                        'spells_tokens_family', 'interaction_family', 'combat_family',
                        'delver_family', 'brazen_borrower_family', 'chandra_family', 'bilbo_family',
@@ -46,6 +46,10 @@ class CoverageIndexTests(unittest.TestCase):
 
         self.assertEqual(report['counts']['reviews'], 68)
         cards = {r['name']: r for r in report['cards']}
+        bitter_triumph = cards['Bitter Triumph']
+        self.assertTrue(bitter_triumph['definition_registered'])
+        self.assertEqual(bitter_triumph['bulk_oracle_matches'], ['776341cb-d2ec-423f-9250-92dc8bd8d503'])
+        self.assertFalse(bitter_triumph['whole_card_or_deck_certified'])
         betrayal = cards['Strategic Betrayal']
         self.assertTrue(betrayal['definition_registered'])
         self.assertEqual(betrayal['bulk_oracle_matches'], ['0127c13f-7b0f-44c3-8b35-97f306c5f239'])

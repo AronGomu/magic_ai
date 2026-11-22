@@ -6065,3 +6065,172 @@ fn glistening_deluge_form_announces_only_fixed_mana_in_both_seats() {
         );
     }
 }
+
+#[test]
+fn bitter_triumph_funds_each_additional_cost_in_both_seats() {
+    use mtg_runner::session::Query;
+
+    struct StagedCast {
+        base: FormState,
+        payment: Option<(Action, Vec<ManaUse>)>,
+    }
+
+    let defs = mtg_cards::turn_scenario_definitions();
+    let config = serde_json::from_str(include_str!(
+        "../../../fixtures/matches/forest-creatures.json"
+    ))
+    .unwrap();
+    let session = Session::development(config, &defs, [Control::Human; 2]).unwrap();
+
+    for actor in [Player::One, Player::Two] {
+        for (label, summary, additional, life) in [
+            (
+                "Discard Ponder",
+                "Additional cost: discard Ponder",
+                AdditionalPayment::Discard { card: ObjectId(2) },
+                20,
+            ),
+            (
+                "Pay 3 life",
+                "Additional cost: pay 3 life",
+                AdditionalPayment::PayLife,
+                17,
+            ),
+        ] {
+            let spell = ObjectId(1);
+            let opponent = actor.opponent();
+            let setup = Setup {
+                active: actor,
+                life: [20; 2],
+                objects: [
+                    ("Bitter Triumph", actor, Zone::Hand),
+                    ("Ponder", actor, Zone::Hand),
+                    ("Brainstorm", opponent, Zone::Hand),
+                    ("Swamp", actor, Zone::Battlefield),
+                    ("Forest", actor, Zone::Battlefield),
+                    ("Grizzly Bears", opponent, Zone::Battlefield),
+                    ("Chandra, Chill of Compliance", opponent, Zone::Battlefield),
+                ]
+                .into_iter()
+                .map(|(card, owner, zone)| SetupObject {
+                    card: card.into(),
+                    owner,
+                    zone,
+                })
+                .collect(),
+            };
+            let mut game = Game::with_turns(&defs, &setup).unwrap();
+            let before = game.snapshot().clone();
+            let actor_frame = Frame {
+                revision: 0,
+                status: Status::Decision {
+                    actor,
+                    control: Control::Human,
+                },
+                match_view: session.observe(actor).unwrap().match_view,
+                game: Some(game.observe(actor)),
+                prompt: None,
+            };
+            let mut h = Harness::builder()
+                .with_size([650.0, 900.0])
+                .with_context_setup(configure)
+                .build_ui_state(
+                    |ui, s: &mut StagedCast| {
+                        let base = &mut s.base;
+                        let intent = match (&base.prompt, &s.payment) {
+                            (Prompt::ManaPayment(prompt), Some((action, uses))) => base
+                                .form
+                                .show_payment(ui, &base.frame, prompt, action, uses),
+                            _ => base.form.show_staged(ui, &base.frame, &base.prompt),
+                        };
+                        if intent.is_some() {
+                            base.output = intent;
+                        }
+                    },
+                    StagedCast {
+                        base: FormState {
+                            form: Form::default(),
+                            frame: actor_frame,
+                            prompt: Prompt::Priority(
+                                game.priority_prompt_for_payment(actor, true).unwrap(),
+                            ),
+                            output: None,
+                        },
+                        payment: None,
+                    },
+                );
+            h.run();
+            h.get_by_role_and_label(Role::Button, "Cast: Bitter Triumph")
+                .click_accesskit();
+            h.run();
+            assert!(matches!(
+                h.state_mut().base.output.take(),
+                Some(Intent::Query(Query::TargetedCast(id))) if id == spell
+            ));
+            h.state_mut().base.prompt =
+                Prompt::TargetedCast(game.cast_prompt_for_payment(actor, spell, true).unwrap());
+            h.run();
+            assert!(
+                h.query_by_role_and_label(Role::RadioButton, "Discard Bitter Triumph")
+                    .is_none()
+            );
+            assert!(
+                h.query_by_role_and_label(Role::RadioButton, "Discard Brainstorm")
+                    .is_none()
+            );
+            h.get_by_role_and_label(Role::RadioButton, "Grizzly Bears");
+            h.get_by_role_and_label(Role::RadioButton, "Chandra, Chill of Compliance")
+                .click_accesskit();
+            h.run();
+            h.get_by_role_and_label(Role::RadioButton, label)
+                .click_accesskit();
+            h.run();
+            let expected = Action::CastPaid {
+                spell,
+                target: Target::Object(ObjectId(7)),
+                payment: CastPayment::ManaAndAdditional {
+                    additional,
+                    payment: [0; 6],
+                },
+            };
+            for button in [
+                "Continue to payment",
+                "Swamp (#4): Add Black",
+                "Forest (#5): Add Green",
+            ] {
+                h.get_by_role_and_label(Role::Button, button)
+                    .click_accesskit();
+                h.run();
+                let s = h.state_mut();
+                let Some(Intent::Query(Query::ManaPayment { action, abilities })) =
+                    s.base.output.take()
+                else {
+                    panic!("expected the locked funding request from {button}")
+                };
+                assert_eq!(*action, expected);
+                s.base.prompt = Prompt::ManaPayment(
+                    game.mana_payment_prompt(actor, &action, &abilities)
+                        .unwrap(),
+                );
+                s.payment = Some((*action, abilities));
+                s.base.form.reset_payment();
+                h.run();
+                h.get_by_label(summary);
+                h.get_by_label("Target: Chandra, Chill of Compliance");
+            }
+            assert_eq!(game.snapshot(), &before);
+            h.get_by_role_and_label(Role::Button, "Confirm payment")
+                .click_accesskit();
+            h.run();
+            let Some(Intent::Submit(Response::Game(action))) = h.state_mut().base.output.take()
+            else {
+                panic!("expected the funded cast")
+            };
+            game.act(actor, &action).unwrap();
+            let view = game.observe(opponent);
+            assert_eq!(view.state.life[actor.index()], life);
+            assert_eq!(view.stack.len(), 1);
+            assert!(!view.characteristics.contains_key(&ObjectId(2)));
+        }
+    }
+}

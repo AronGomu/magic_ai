@@ -1,0 +1,114 @@
+[
+  {
+    "name": "discard-creature",
+    "opponent": [["Grizzly Bears", "Battlefield"], ["Chandra, Chill of Compliance", "Battlefield"]],
+    "discard": "Ponder",
+    "target": "Grizzly Bears",
+    "targets": ["Chandra, Chill of Compliance", "Grizzly Bears"],
+    "cost_options": ["Discard", "Life"],
+    "pay": "Discard",
+    "end_zone": "Graveyard"
+  },
+  {
+    "name": "life-off-turn-planeswalker",
+    "opponent": [["Chandra, Chill of Compliance", "Battlefield"]],
+    "discard": "Ponder",
+    "target": "Chandra, Chill of Compliance",
+    "targets": ["Chandra, Chill of Compliance"],
+    "cost_options": ["Discard", "Life"],
+    "pay": "Life",
+    "off_turn": true,
+    "end_zone": "Graveyard"
+  },
+  {
+    "name": "discard-at-two",
+    "opponent": [["Grizzly Bears", "Battlefield"]],
+    "discard": "Ponder",
+    "target": "Grizzly Bears",
+    "targets": ["Grizzly Bears"],
+    "cost_options": ["Discard"],
+    "pay": "Discard",
+    "life": 2,
+    "end_zone": "Graveyard"
+  },
+  {
+    "name": "no-additional-cost",
+    "opponent": [["Grizzly Bears", "Battlefield"]],
+    "target": "Grizzly Bears",
+    "targets": ["Grizzly Bears"],
+    "cost_options": [],
+    "life": 2,
+    "end_zone": "Battlefield"
+  },
+  {
+    "name": "life-prohibited",
+    "opponent": [["Angel of Jubilation", "Battlefield"], ["Grizzly Bears", "Battlefield"]],
+    "discard": "Ponder",
+    "target": "Grizzly Bears",
+    "targets": ["Angel of Jubilation", "Grizzly Bears"],
+    "cost_options": ["Discard"],
+    "pay": "Discard",
+    "end_zone": "Graveyard"
+  },
+  {
+    "name": "target-departs",
+    "opponent": [["Grizzly Bears", "Battlefield"], ["Plains", "Battlefield"]],
+    "target": "Grizzly Bears",
+    "targets": ["Grizzly Bears"],
+    "cost_options": ["Life"],
+    "pay": "Life",
+    "response": "Swords to Plowshares",
+    "end_zone": "Exile"
+  },
+  {
+    "name": "target-gains-hexproof",
+    "opponent": [["Grizzly Bears", "Battlefield"], ["Forest", "Battlefield"]],
+    "discard": "Ponder",
+    "target": "Grizzly Bears",
+    "targets": ["Grizzly Bears"],
+    "cost_options": ["Discard", "Life"],
+    "pay": "Discard",
+    "response": "Veil of Summer",
+    "end_zone": "Battlefield"
+  },
+  {
+    "name": "indestructible",
+    "opponent": [["Darksteel Gargoyle", "Battlefield"]],
+    "target": "Darksteel Gargoyle",
+    "targets": ["Darksteel Gargoyle"],
+    "cost_options": ["Life"],
+    "pay": "Life",
+    "end_zone": "Battlefield"
+  },
+  {
+    "name": "regeneration",
+    "opponent": [["Grizzly Bears", "Battlefield"], ["Forest", "Battlefield"]],
+    "target": "Grizzly Bears",
+    "targets": ["Grizzly Bears"],
+    "cost_options": ["Life"],
+    "pay": "Life",
+    "response": "Mending Touch",
+    "end_zone": "Battlefield"
+  },
+  {
+    "name": "discard-and-destroy-into-exile",
+    "opponent": [["Dauthi Voidwalker", "Battlefield"]],
+    "caster": [["Grizzly Bears", "Battlefield"]],
+    "discard": "Ponder",
+    "target": "Grizzly Bears",
+    "targets": ["Dauthi Voidwalker", "Grizzly Bears"],
+    "cost_options": ["Discard", "Life"],
+    "pay": "Discard",
+    "end_zone": "Exile"
+  },
+  {
+    "name": "mana-tax",
+    "opponent": [["Thalia, Guardian of Thraben", "Battlefield"], ["Grizzly Bears", "Battlefield"]],
+    "caster": [["Mountain", "Battlefield"]],
+    "target": "Grizzly Bears",
+    "targets": ["Grizzly Bears", "Thalia, Guardian of Thraben"],
+    "cost_options": ["Life"],
+    "pay": "Life",
+    "end_zone": "Graveyard"
+  }
+]
