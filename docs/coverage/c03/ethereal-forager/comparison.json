@@ -1,0 +1,2357 @@
+{
+  "agreements": {
+    "forge": 12,
+    "xmage": 10
+  },
+  "comparisons_per_engine": 12,
+  "differences": {
+    "source-removed-One": {
+      "xmage": {
+        "final": {
+          "rust": {
+            "forager_zone": "Graveyard",
+            "returned": [
+              "Lightning Bolt"
+            ],
+            "zones": {
+              "exile": [
+                [
+                  "Forest",
+                  "Ponder",
+                  "Ponder"
+                ],
+                [
+                  "Brainstorm"
+                ]
+              ],
+              "graveyard": [
+                [
+                  "Ethereal Forager"
+                ],
+                [
+                  "Lightning Bolt",
+                  "Ponder"
+                ]
+              ]
+            }
+          },
+          "xmage": {
+            "forager_zone": "Graveyard",
+            "returned": [],
+            "zones": {
+              "exile": [
+                [
+                  "Forest",
+                  "Lightning Bolt",
+                  "Ponder",
+                  "Ponder"
+                ],
+                [
+                  "Brainstorm"
+                ]
+              ],
+              "graveyard": [
+                [
+                  "Ethereal Forager"
+                ],
+                [
+                  "Lightning Bolt",
+                  "Ponder"
+                ]
+              ]
+            }
+          }
+        },
+        "offered": {
+          "rust": [
+            "Lightning Bolt",
+            "Ponder"
+          ],
+          "xmage": []
+        }
+      }
+    },
+    "source-removed-Two": {
+      "xmage": {
+        "final": {
+          "rust": {
+            "forager_zone": "Graveyard",
+            "returned": [
+              "Lightning Bolt"
+            ],
+            "zones": {
+              "exile": [
+                [
+                  "Forest",
+                  "Ponder",
+                  "Ponder"
+                ],
+                [
+                  "Brainstorm"
+                ]
+              ],
+              "graveyard": [
+                [
+                  "Ethereal Forager"
+                ],
+                [
+                  "Lightning Bolt",
+                  "Ponder"
+                ]
+              ]
+            }
+          },
+          "xmage": {
+            "forager_zone": "Graveyard",
+            "returned": [],
+            "zones": {
+              "exile": [
+                [
+                  "Forest",
+                  "Lightning Bolt",
+                  "Ponder",
+                  "Ponder"
+                ],
+                [
+                  "Brainstorm"
+                ]
+              ],
+              "graveyard": [
+                [
+                  "Ethereal Forager"
+                ],
+                [
+                  "Lightning Bolt",
+                  "Ponder"
+                ]
+              ]
+            }
+          }
+        },
+        "offered": {
+          "rust": [
+            "Lightning Bolt",
+            "Ponder"
+          ],
+          "xmage": []
+        }
+      }
+    }
+  },
+  "qualification_granted": false,
+  "scope": "Diff the paired Rust, Forge and XMage Ethereal Forager observations.",
+  "windows": {
+    "decline-One": {
+      "forge": {
+        "attack_triggers": 1,
+        "cast": {
+          "mana_spent": 4,
+          "mana_value": 6,
+          "zones": {
+            "exile": [
+              [
+                "Lightning Bolt",
+                "Ponder",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "entry": {
+          "flying": true,
+          "size": [
+            3,
+            3
+          ]
+        },
+        "final": {
+          "forager_zone": "Battlefield",
+          "returned": [],
+          "zones": {
+            "exile": [
+              [
+                "Lightning Bolt",
+                "Ponder",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "offered": [
+          "Lightning Bolt",
+          "Ponder"
+        ]
+      },
+      "rust": {
+        "attack_triggers": 1,
+        "cast": {
+          "mana_spent": 4,
+          "mana_value": 6,
+          "zones": {
+            "exile": [
+              [
+                "Lightning Bolt",
+                "Ponder",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "entry": {
+          "flying": true,
+          "size": [
+            3,
+            3
+          ]
+        },
+        "final": {
+          "forager_zone": "Battlefield",
+          "returned": [],
+          "zones": {
+            "exile": [
+              [
+                "Lightning Bolt",
+                "Ponder",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "offered": [
+          "Lightning Bolt",
+          "Ponder"
+        ]
+      },
+      "xmage": {
+        "attack_triggers": 1,
+        "cast": {
+          "mana_spent": 4,
+          "mana_value": 6,
+          "zones": {
+            "exile": [
+              [
+                "Lightning Bolt",
+                "Ponder",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "entry": {
+          "flying": true,
+          "size": [
+            3,
+            3
+          ]
+        },
+        "final": {
+          "forager_zone": "Battlefield",
+          "returned": [],
+          "zones": {
+            "exile": [
+              [
+                "Lightning Bolt",
+                "Ponder",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "offered": [
+          "Lightning Bolt",
+          "Ponder"
+        ]
+      }
+    },
+    "decline-Two": {
+      "forge": {
+        "attack_triggers": 1,
+        "cast": {
+          "mana_spent": 4,
+          "mana_value": 6,
+          "zones": {
+            "exile": [
+              [
+                "Lightning Bolt",
+                "Ponder",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "entry": {
+          "flying": true,
+          "size": [
+            3,
+            3
+          ]
+        },
+        "final": {
+          "forager_zone": "Battlefield",
+          "returned": [],
+          "zones": {
+            "exile": [
+              [
+                "Lightning Bolt",
+                "Ponder",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "offered": [
+          "Lightning Bolt",
+          "Ponder"
+        ]
+      },
+      "rust": {
+        "attack_triggers": 1,
+        "cast": {
+          "mana_spent": 4,
+          "mana_value": 6,
+          "zones": {
+            "exile": [
+              [
+                "Lightning Bolt",
+                "Ponder",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "entry": {
+          "flying": true,
+          "size": [
+            3,
+            3
+          ]
+        },
+        "final": {
+          "forager_zone": "Battlefield",
+          "returned": [],
+          "zones": {
+            "exile": [
+              [
+                "Lightning Bolt",
+                "Ponder",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "offered": [
+          "Lightning Bolt",
+          "Ponder"
+        ]
+      },
+      "xmage": {
+        "attack_triggers": 1,
+        "cast": {
+          "mana_spent": 4,
+          "mana_value": 6,
+          "zones": {
+            "exile": [
+              [
+                "Lightning Bolt",
+                "Ponder",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "entry": {
+          "flying": true,
+          "size": [
+            3,
+            3
+          ]
+        },
+        "final": {
+          "forager_zone": "Battlefield",
+          "returned": [],
+          "zones": {
+            "exile": [
+              [
+                "Lightning Bolt",
+                "Ponder",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "offered": [
+          "Lightning Bolt",
+          "Ponder"
+        ]
+      }
+    },
+    "lands-only-One": {
+      "forge": {
+        "attack_triggers": 1,
+        "cast": {
+          "mana_spent": 4,
+          "mana_value": 6,
+          "zones": {
+            "exile": [
+              [
+                "Forest",
+                "Mountain",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "entry": {
+          "flying": true,
+          "size": [
+            3,
+            3
+          ]
+        },
+        "final": {
+          "forager_zone": "Battlefield",
+          "returned": [],
+          "zones": {
+            "exile": [
+              [
+                "Forest",
+                "Mountain",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "offered": []
+      },
+      "rust": {
+        "attack_triggers": 1,
+        "cast": {
+          "mana_spent": 4,
+          "mana_value": 6,
+          "zones": {
+            "exile": [
+              [
+                "Forest",
+                "Mountain",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "entry": {
+          "flying": true,
+          "size": [
+            3,
+            3
+          ]
+        },
+        "final": {
+          "forager_zone": "Battlefield",
+          "returned": [],
+          "zones": {
+            "exile": [
+              [
+                "Forest",
+                "Mountain",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "offered": []
+      },
+      "xmage": {
+        "attack_triggers": 1,
+        "cast": {
+          "mana_spent": 4,
+          "mana_value": 6,
+          "zones": {
+            "exile": [
+              [
+                "Forest",
+                "Mountain",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "entry": {
+          "flying": true,
+          "size": [
+            3,
+            3
+          ]
+        },
+        "final": {
+          "forager_zone": "Battlefield",
+          "returned": [],
+          "zones": {
+            "exile": [
+              [
+                "Forest",
+                "Mountain",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "offered": []
+      }
+    },
+    "lands-only-Two": {
+      "forge": {
+        "attack_triggers": 1,
+        "cast": {
+          "mana_spent": 4,
+          "mana_value": 6,
+          "zones": {
+            "exile": [
+              [
+                "Forest",
+                "Mountain",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "entry": {
+          "flying": true,
+          "size": [
+            3,
+            3
+          ]
+        },
+        "final": {
+          "forager_zone": "Battlefield",
+          "returned": [],
+          "zones": {
+            "exile": [
+              [
+                "Forest",
+                "Mountain",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "offered": []
+      },
+      "rust": {
+        "attack_triggers": 1,
+        "cast": {
+          "mana_spent": 4,
+          "mana_value": 6,
+          "zones": {
+            "exile": [
+              [
+                "Forest",
+                "Mountain",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "entry": {
+          "flying": true,
+          "size": [
+            3,
+            3
+          ]
+        },
+        "final": {
+          "forager_zone": "Battlefield",
+          "returned": [],
+          "zones": {
+            "exile": [
+              [
+                "Forest",
+                "Mountain",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "offered": []
+      },
+      "xmage": {
+        "attack_triggers": 1,
+        "cast": {
+          "mana_spent": 4,
+          "mana_value": 6,
+          "zones": {
+            "exile": [
+              [
+                "Forest",
+                "Mountain",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "entry": {
+          "flying": true,
+          "size": [
+            3,
+            3
+          ]
+        },
+        "final": {
+          "forager_zone": "Battlefield",
+          "returned": [],
+          "zones": {
+            "exile": [
+              [
+                "Forest",
+                "Mountain",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "offered": []
+      }
+    },
+    "mana-only-One": {
+      "forge": {
+        "attack_triggers": 1,
+        "cast": {
+          "mana_spent": 6,
+          "mana_value": 6,
+          "zones": {
+            "exile": [
+              [
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Lightning Bolt",
+                "Ponder"
+              ],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "entry": {
+          "flying": true,
+          "size": [
+            3,
+            3
+          ]
+        },
+        "final": {
+          "forager_zone": "Battlefield",
+          "returned": [],
+          "zones": {
+            "exile": [
+              [
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Lightning Bolt",
+                "Ponder"
+              ],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "offered": []
+      },
+      "rust": {
+        "attack_triggers": 1,
+        "cast": {
+          "mana_spent": 6,
+          "mana_value": 6,
+          "zones": {
+            "exile": [
+              [
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Lightning Bolt",
+                "Ponder"
+              ],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "entry": {
+          "flying": true,
+          "size": [
+            3,
+            3
+          ]
+        },
+        "final": {
+          "forager_zone": "Battlefield",
+          "returned": [],
+          "zones": {
+            "exile": [
+              [
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Lightning Bolt",
+                "Ponder"
+              ],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "offered": []
+      },
+      "xmage": {
+        "attack_triggers": 1,
+        "cast": {
+          "mana_spent": 6,
+          "mana_value": 6,
+          "zones": {
+            "exile": [
+              [
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Lightning Bolt",
+                "Ponder"
+              ],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "entry": {
+          "flying": true,
+          "size": [
+            3,
+            3
+          ]
+        },
+        "final": {
+          "forager_zone": "Battlefield",
+          "returned": [],
+          "zones": {
+            "exile": [
+              [
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Lightning Bolt",
+                "Ponder"
+              ],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "offered": []
+      }
+    },
+    "mana-only-Two": {
+      "forge": {
+        "attack_triggers": 1,
+        "cast": {
+          "mana_spent": 6,
+          "mana_value": 6,
+          "zones": {
+            "exile": [
+              [
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Lightning Bolt",
+                "Ponder"
+              ],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "entry": {
+          "flying": true,
+          "size": [
+            3,
+            3
+          ]
+        },
+        "final": {
+          "forager_zone": "Battlefield",
+          "returned": [],
+          "zones": {
+            "exile": [
+              [
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Lightning Bolt",
+                "Ponder"
+              ],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "offered": []
+      },
+      "rust": {
+        "attack_triggers": 1,
+        "cast": {
+          "mana_spent": 6,
+          "mana_value": 6,
+          "zones": {
+            "exile": [
+              [
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Lightning Bolt",
+                "Ponder"
+              ],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "entry": {
+          "flying": true,
+          "size": [
+            3,
+            3
+          ]
+        },
+        "final": {
+          "forager_zone": "Battlefield",
+          "returned": [],
+          "zones": {
+            "exile": [
+              [
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Lightning Bolt",
+                "Ponder"
+              ],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "offered": []
+      },
+      "xmage": {
+        "attack_triggers": 1,
+        "cast": {
+          "mana_spent": 6,
+          "mana_value": 6,
+          "zones": {
+            "exile": [
+              [
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Lightning Bolt",
+                "Ponder"
+              ],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "entry": {
+          "flying": true,
+          "size": [
+            3,
+            3
+          ]
+        },
+        "final": {
+          "forager_zone": "Battlefield",
+          "returned": [],
+          "zones": {
+            "exile": [
+              [
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Lightning Bolt",
+                "Ponder"
+              ],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "offered": []
+      }
+    },
+    "return-instant-One": {
+      "forge": {
+        "attack_triggers": 1,
+        "cast": {
+          "mana_spent": 3,
+          "mana_value": 6,
+          "zones": {
+            "exile": [
+              [
+                "Forest",
+                "Lightning Bolt",
+                "Ponder",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Mountain"
+              ],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "entry": {
+          "flying": true,
+          "size": [
+            3,
+            3
+          ]
+        },
+        "final": {
+          "forager_zone": "Battlefield",
+          "returned": [
+            "Lightning Bolt"
+          ],
+          "zones": {
+            "exile": [
+              [
+                "Forest",
+                "Ponder",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Mountain"
+              ],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "offered": [
+          "Lightning Bolt",
+          "Ponder"
+        ]
+      },
+      "rust": {
+        "attack_triggers": 1,
+        "cast": {
+          "mana_spent": 3,
+          "mana_value": 6,
+          "zones": {
+            "exile": [
+              [
+                "Forest",
+                "Lightning Bolt",
+                "Ponder",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Mountain"
+              ],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "entry": {
+          "flying": true,
+          "size": [
+            3,
+            3
+          ]
+        },
+        "final": {
+          "forager_zone": "Battlefield",
+          "returned": [
+            "Lightning Bolt"
+          ],
+          "zones": {
+            "exile": [
+              [
+                "Forest",
+                "Ponder",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Mountain"
+              ],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "offered": [
+          "Lightning Bolt",
+          "Ponder"
+        ]
+      },
+      "xmage": {
+        "attack_triggers": 1,
+        "cast": {
+          "mana_spent": 3,
+          "mana_value": 6,
+          "zones": {
+            "exile": [
+              [
+                "Forest",
+                "Lightning Bolt",
+                "Ponder",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Mountain"
+              ],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "entry": {
+          "flying": true,
+          "size": [
+            3,
+            3
+          ]
+        },
+        "final": {
+          "forager_zone": "Battlefield",
+          "returned": [
+            "Lightning Bolt"
+          ],
+          "zones": {
+            "exile": [
+              [
+                "Forest",
+                "Ponder",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Mountain"
+              ],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "offered": [
+          "Lightning Bolt",
+          "Ponder"
+        ]
+      }
+    },
+    "return-instant-Two": {
+      "forge": {
+        "attack_triggers": 1,
+        "cast": {
+          "mana_spent": 3,
+          "mana_value": 6,
+          "zones": {
+            "exile": [
+              [
+                "Forest",
+                "Lightning Bolt",
+                "Ponder",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Mountain"
+              ],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "entry": {
+          "flying": true,
+          "size": [
+            3,
+            3
+          ]
+        },
+        "final": {
+          "forager_zone": "Battlefield",
+          "returned": [
+            "Lightning Bolt"
+          ],
+          "zones": {
+            "exile": [
+              [
+                "Forest",
+                "Ponder",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Mountain"
+              ],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "offered": [
+          "Lightning Bolt",
+          "Ponder"
+        ]
+      },
+      "rust": {
+        "attack_triggers": 1,
+        "cast": {
+          "mana_spent": 3,
+          "mana_value": 6,
+          "zones": {
+            "exile": [
+              [
+                "Forest",
+                "Lightning Bolt",
+                "Ponder",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Mountain"
+              ],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "entry": {
+          "flying": true,
+          "size": [
+            3,
+            3
+          ]
+        },
+        "final": {
+          "forager_zone": "Battlefield",
+          "returned": [
+            "Lightning Bolt"
+          ],
+          "zones": {
+            "exile": [
+              [
+                "Forest",
+                "Ponder",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Mountain"
+              ],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "offered": [
+          "Lightning Bolt",
+          "Ponder"
+        ]
+      },
+      "xmage": {
+        "attack_triggers": 1,
+        "cast": {
+          "mana_spent": 3,
+          "mana_value": 6,
+          "zones": {
+            "exile": [
+              [
+                "Forest",
+                "Lightning Bolt",
+                "Ponder",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Mountain"
+              ],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "entry": {
+          "flying": true,
+          "size": [
+            3,
+            3
+          ]
+        },
+        "final": {
+          "forager_zone": "Battlefield",
+          "returned": [
+            "Lightning Bolt"
+          ],
+          "zones": {
+            "exile": [
+              [
+                "Forest",
+                "Ponder",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Mountain"
+              ],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "offered": [
+          "Lightning Bolt",
+          "Ponder"
+        ]
+      }
+    },
+    "return-sorcery-One": {
+      "forge": {
+        "attack_triggers": 1,
+        "cast": {
+          "mana_spent": 2,
+          "mana_value": 6,
+          "zones": {
+            "exile": [
+              [
+                "Forest",
+                "Lightning Bolt",
+                "Mountain",
+                "Ponder",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "entry": {
+          "flying": true,
+          "size": [
+            3,
+            3
+          ]
+        },
+        "final": {
+          "forager_zone": "Battlefield",
+          "returned": [
+            "Ponder"
+          ],
+          "zones": {
+            "exile": [
+              [
+                "Forest",
+                "Lightning Bolt",
+                "Mountain",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "offered": [
+          "Lightning Bolt",
+          "Ponder"
+        ]
+      },
+      "rust": {
+        "attack_triggers": 1,
+        "cast": {
+          "mana_spent": 2,
+          "mana_value": 6,
+          "zones": {
+            "exile": [
+              [
+                "Forest",
+                "Lightning Bolt",
+                "Mountain",
+                "Ponder",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "entry": {
+          "flying": true,
+          "size": [
+            3,
+            3
+          ]
+        },
+        "final": {
+          "forager_zone": "Battlefield",
+          "returned": [
+            "Ponder"
+          ],
+          "zones": {
+            "exile": [
+              [
+                "Forest",
+                "Lightning Bolt",
+                "Mountain",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "offered": [
+          "Lightning Bolt",
+          "Ponder"
+        ]
+      },
+      "xmage": {
+        "attack_triggers": 1,
+        "cast": {
+          "mana_spent": 2,
+          "mana_value": 6,
+          "zones": {
+            "exile": [
+              [
+                "Forest",
+                "Lightning Bolt",
+                "Mountain",
+                "Ponder",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "entry": {
+          "flying": true,
+          "size": [
+            3,
+            3
+          ]
+        },
+        "final": {
+          "forager_zone": "Battlefield",
+          "returned": [
+            "Ponder"
+          ],
+          "zones": {
+            "exile": [
+              [
+                "Forest",
+                "Lightning Bolt",
+                "Mountain",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "offered": [
+          "Lightning Bolt",
+          "Ponder"
+        ]
+      }
+    },
+    "return-sorcery-Two": {
+      "forge": {
+        "attack_triggers": 1,
+        "cast": {
+          "mana_spent": 2,
+          "mana_value": 6,
+          "zones": {
+            "exile": [
+              [
+                "Forest",
+                "Lightning Bolt",
+                "Mountain",
+                "Ponder",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "entry": {
+          "flying": true,
+          "size": [
+            3,
+            3
+          ]
+        },
+        "final": {
+          "forager_zone": "Battlefield",
+          "returned": [
+            "Ponder"
+          ],
+          "zones": {
+            "exile": [
+              [
+                "Forest",
+                "Lightning Bolt",
+                "Mountain",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "offered": [
+          "Lightning Bolt",
+          "Ponder"
+        ]
+      },
+      "rust": {
+        "attack_triggers": 1,
+        "cast": {
+          "mana_spent": 2,
+          "mana_value": 6,
+          "zones": {
+            "exile": [
+              [
+                "Forest",
+                "Lightning Bolt",
+                "Mountain",
+                "Ponder",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "entry": {
+          "flying": true,
+          "size": [
+            3,
+            3
+          ]
+        },
+        "final": {
+          "forager_zone": "Battlefield",
+          "returned": [
+            "Ponder"
+          ],
+          "zones": {
+            "exile": [
+              [
+                "Forest",
+                "Lightning Bolt",
+                "Mountain",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "offered": [
+          "Lightning Bolt",
+          "Ponder"
+        ]
+      },
+      "xmage": {
+        "attack_triggers": 1,
+        "cast": {
+          "mana_spent": 2,
+          "mana_value": 6,
+          "zones": {
+            "exile": [
+              [
+                "Forest",
+                "Lightning Bolt",
+                "Mountain",
+                "Ponder",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "entry": {
+          "flying": true,
+          "size": [
+            3,
+            3
+          ]
+        },
+        "final": {
+          "forager_zone": "Battlefield",
+          "returned": [
+            "Ponder"
+          ],
+          "zones": {
+            "exile": [
+              [
+                "Forest",
+                "Lightning Bolt",
+                "Mountain",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "offered": [
+          "Lightning Bolt",
+          "Ponder"
+        ]
+      }
+    },
+    "source-removed-One": {
+      "forge": {
+        "attack_triggers": 1,
+        "cast": {
+          "mana_spent": 3,
+          "mana_value": 6,
+          "zones": {
+            "exile": [
+              [
+                "Forest",
+                "Lightning Bolt",
+                "Ponder",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "entry": {
+          "flying": true,
+          "size": [
+            3,
+            3
+          ]
+        },
+        "final": {
+          "forager_zone": "Graveyard",
+          "returned": [
+            "Lightning Bolt"
+          ],
+          "zones": {
+            "exile": [
+              [
+                "Forest",
+                "Ponder",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ethereal Forager"
+              ],
+              [
+                "Lightning Bolt",
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "offered": [
+          "Lightning Bolt",
+          "Ponder"
+        ]
+      },
+      "rust": {
+        "attack_triggers": 1,
+        "cast": {
+          "mana_spent": 3,
+          "mana_value": 6,
+          "zones": {
+            "exile": [
+              [
+                "Forest",
+                "Lightning Bolt",
+                "Ponder",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "entry": {
+          "flying": true,
+          "size": [
+            3,
+            3
+          ]
+        },
+        "final": {
+          "forager_zone": "Graveyard",
+          "returned": [
+            "Lightning Bolt"
+          ],
+          "zones": {
+            "exile": [
+              [
+                "Forest",
+                "Ponder",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ethereal Forager"
+              ],
+              [
+                "Lightning Bolt",
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "offered": [
+          "Lightning Bolt",
+          "Ponder"
+        ]
+      },
+      "xmage": {
+        "attack_triggers": 1,
+        "cast": {
+          "mana_spent": 3,
+          "mana_value": 6,
+          "zones": {
+            "exile": [
+              [
+                "Forest",
+                "Lightning Bolt",
+                "Ponder",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "entry": {
+          "flying": true,
+          "size": [
+            3,
+            3
+          ]
+        },
+        "final": {
+          "forager_zone": "Graveyard",
+          "returned": [],
+          "zones": {
+            "exile": [
+              [
+                "Forest",
+                "Lightning Bolt",
+                "Ponder",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ethereal Forager"
+              ],
+              [
+                "Lightning Bolt",
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "offered": []
+      }
+    },
+    "source-removed-Two": {
+      "forge": {
+        "attack_triggers": 1,
+        "cast": {
+          "mana_spent": 3,
+          "mana_value": 6,
+          "zones": {
+            "exile": [
+              [
+                "Forest",
+                "Lightning Bolt",
+                "Ponder",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "entry": {
+          "flying": true,
+          "size": [
+            3,
+            3
+          ]
+        },
+        "final": {
+          "forager_zone": "Graveyard",
+          "returned": [
+            "Lightning Bolt"
+          ],
+          "zones": {
+            "exile": [
+              [
+                "Forest",
+                "Ponder",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ethereal Forager"
+              ],
+              [
+                "Lightning Bolt",
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "offered": [
+          "Lightning Bolt",
+          "Ponder"
+        ]
+      },
+      "rust": {
+        "attack_triggers": 1,
+        "cast": {
+          "mana_spent": 3,
+          "mana_value": 6,
+          "zones": {
+            "exile": [
+              [
+                "Forest",
+                "Lightning Bolt",
+                "Ponder",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "entry": {
+          "flying": true,
+          "size": [
+            3,
+            3
+          ]
+        },
+        "final": {
+          "forager_zone": "Graveyard",
+          "returned": [
+            "Lightning Bolt"
+          ],
+          "zones": {
+            "exile": [
+              [
+                "Forest",
+                "Ponder",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ethereal Forager"
+              ],
+              [
+                "Lightning Bolt",
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "offered": [
+          "Lightning Bolt",
+          "Ponder"
+        ]
+      },
+      "xmage": {
+        "attack_triggers": 1,
+        "cast": {
+          "mana_spent": 3,
+          "mana_value": 6,
+          "zones": {
+            "exile": [
+              [
+                "Forest",
+                "Lightning Bolt",
+                "Ponder",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [],
+              [
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "entry": {
+          "flying": true,
+          "size": [
+            3,
+            3
+          ]
+        },
+        "final": {
+          "forager_zone": "Graveyard",
+          "returned": [],
+          "zones": {
+            "exile": [
+              [
+                "Forest",
+                "Lightning Bolt",
+                "Ponder",
+                "Ponder"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ethereal Forager"
+              ],
+              [
+                "Lightning Bolt",
+                "Ponder"
+              ]
+            ]
+          }
+        },
+        "offered": []
+      }
+    }
+  }
+}

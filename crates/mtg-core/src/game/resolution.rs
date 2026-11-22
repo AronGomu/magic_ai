@@ -90,6 +90,11 @@ pub enum Instruction {
     },
     Radiation,
     MayReturnSourceFromGraveyard,
+    MayReturnLinkedInstantOrSorcery {
+        /// Bound to the current source when the attack trigger is created.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        link: Option<ExileLink>,
+    },
     MayPutGraveyardCardOnLibraryTop {
         target: ObjectId,
     },
@@ -317,6 +322,9 @@ pub enum ResolutionChoice {
     ReturnSourceToHand {
         return_card: bool,
     },
+    ReturnLinkedCardToHand {
+        card: Option<ObjectId>,
+    },
     PutGraveyardCardOnLibraryTop {
         put_card: bool,
     },
@@ -428,6 +436,10 @@ pub enum ResolutionPrompt {
     ReturnSourceToHand {
         actor: Player,
         source: ObjectId,
+    },
+    ReturnLinkedCardToHand {
+        actor: Player,
+        cards: Vec<PublicObject>,
     },
     MayPutGraveyardCardOnLibraryTop {
         actor: Player,
@@ -602,6 +614,7 @@ impl ResolutionPrompt {
             Self::CastCardCopy(prompt) => prompt.actor,
             Self::CastFromGraveyard { actor, .. } => *actor,
             Self::ReturnSourceToHand { actor, .. }
+            | Self::ReturnLinkedCardToHand { actor, .. }
             | Self::MayPutGraveyardCardOnLibraryTop { actor, .. } => *actor,
             Self::ExilePlayPermission { actor, .. } => *actor,
             Self::Amass { actor, .. } | Self::SearchNameAndExile { actor, .. } => *actor,
@@ -652,6 +665,9 @@ enum Pending {
     },
     ReturnSourceToHand {
         source: ObjectId,
+    },
+    ReturnLinkedInstantOrSorcery {
+        link: ExileLink,
     },
     MayPutGraveyardCardOnLibraryTop {
         target: ObjectId,
@@ -969,6 +985,18 @@ impl<'a> Game<'a> {
                 actor,
                 source: *source,
             },
+            Pending::ReturnLinkedInstantOrSorcery { link } => {
+                ResolutionPrompt::ReturnLinkedCardToHand {
+                    actor,
+                    cards: linked_instants_or_sorceries(
+                        self.definitions,
+                        &self.snapshot.state,
+                        *link,
+                    )
+                    .map(|id| public(&id))
+                    .collect(),
+                }
+            }
             Pending::MayPutGraveyardCardOnLibraryTop { target } => {
                 ResolutionPrompt::MayPutGraveyardCardOnLibraryTop {
                     actor,
@@ -1430,6 +1458,16 @@ pub(super) fn begin(
     });
     advance(defs, s)
 }
+fn linked_instants_or_sorceries(
+    defs: &Definitions,
+    state: &State,
+    link: ExileLink,
+) -> impl Iterator<Item = ObjectId> {
+    zones::linked_cards(state, link)
+        .map(|card| card.id)
+        .filter(|&id| characteristics::is_instant_or_sorcery(defs, state, id))
+}
+
 fn hand(s: &Snapshot, actor: Player) -> Vec<ObjectId> {
     s.state
         .objects
@@ -1633,6 +1671,11 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                         .is_some_and(|o| o.zone == Zone::Graveyard)
                 })
                 .map(|source| Pending::ReturnSourceToHand { source }),
+            Some(Instruction::MayReturnLinkedInstantOrSorcery { link }) => link.and_then(|link| {
+                linked_instants_or_sorceries(defs, &s.state, link)
+                    .next()
+                    .map(|_| Pending::ReturnLinkedInstantOrSorcery { link })
+            }),
             Some(Instruction::MayPutGraveyardCardOnLibraryTop { target }) => {
                 Some(Pending::MayPutGraveyardCardOnLibraryTop { target })
             }
@@ -2280,6 +2323,19 @@ pub(super) fn choose(
             }
             if *return_card {
                 zones::move_object(defs, s, *source, Zone::Hand)?;
+            }
+        }
+        (
+            Pending::ReturnLinkedInstantOrSorcery { link },
+            ResolutionChoice::ReturnLinkedCardToHand { card },
+        ) => {
+            if let Some(id) = card {
+                if !linked_instants_or_sorceries(defs, &s.state, *link)
+                    .any(|allowed| allowed == *id)
+                {
+                    return Err(Error::Choice);
+                }
+                zones::move_object(defs, s, *id, Zone::Hand)?;
             }
         }
         (

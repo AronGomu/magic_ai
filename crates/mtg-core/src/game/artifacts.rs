@@ -37,7 +37,7 @@ impl ArtifactAbility {
 }
 
 /// The battlefield identity and, for acquired abilities, the copy effect
-/// that supplied the pair (CR 607.2a, 607.5). Stack copies keep this link.
+/// that supplied the pair (CR 607.2a, 607.2q, 607.5). Stack copies keep this link.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ExileLink {
     pub source: ObjectId,
@@ -461,15 +461,8 @@ pub(super) fn push(s: &mut Snapshot, actor: Player, kind: SpellKind) -> Result<(
     Ok(())
 }
 
-pub(super) fn linked_cards(state: &State, link: ExileLink) -> impl Iterator<Item = &crate::Object> {
-    state
-        .objects
-        .values()
-        .filter(move |o| o.zone == Zone::Exile && o.is_card() && o.exiled_with == Some(link))
-}
-
 fn linked_creatures(defs: &Definitions, s: &Snapshot, link: ExileLink) -> Vec<ObjectId> {
-    linked_cards(&s.state, link)
+    zones::linked_cards(&s.state, link)
         .filter(|o| continuous::types(defs, &s.state, o.id).contains(&CardType::Creature))
         .map(|o| o.id)
         .collect()

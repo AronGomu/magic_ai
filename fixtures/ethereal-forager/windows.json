@@ -1,0 +1,8 @@
+[
+  {"name":"mana-only","graveyard":["Lightning Bolt","Ponder"],"delve":[]},
+  {"name":"return-instant","graveyard":["Lightning Bolt","Ponder","Forest","Mountain"],"delve":["Lightning Bolt","Ponder","Forest"],"return":"Lightning Bolt"},
+  {"name":"return-sorcery","graveyard":["Lightning Bolt","Ponder","Forest","Mountain"],"delve":["Lightning Bolt","Ponder","Forest","Mountain"],"return":"Ponder","torpor_orb":true},
+  {"name":"decline","graveyard":["Lightning Bolt","Ponder"],"delve":["Lightning Bolt","Ponder"]},
+  {"name":"lands-only","graveyard":["Ponder","Forest","Mountain"],"delve":["Forest","Mountain"]},
+  {"name":"source-removed","graveyard":["Lightning Bolt","Ponder","Forest"],"delve":["Lightning Bolt","Ponder","Forest"],"return":"Lightning Bolt","remove_source":true}
+]

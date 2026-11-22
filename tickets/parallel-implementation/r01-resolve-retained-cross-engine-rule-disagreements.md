@@ -96,3 +96,10 @@ in both seats. Pinned XMage still offers the two-life payment. Rust and
 pinned Forge enter Steam Vents untapped as a Mountain without that choice.
 The shared discrepancy remains open for disposition.
 [Validation and comparison](../../docs/coverage/c03/steam-vents/REPORT.md)
+
+## Ethereal Forager after source departure
+
+Pinned XMage offers no linked cards after Forager leaves the battlefield
+in response to its attack trigger. Rust and pinned Forge retain the
+choice in both seats. The two differences remain open for disposition.
+[Validation and comparison](../../docs/coverage/c03/ethereal-forager/REPORT.md)

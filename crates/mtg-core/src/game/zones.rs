@@ -658,6 +658,13 @@ pub(super) fn move_to_linked_exile(
     Ok(())
 }
 
+pub(super) fn linked_cards(state: &State, link: ExileLink) -> impl Iterator<Item = &crate::Object> {
+    state
+        .objects
+        .values()
+        .filter(move |o| o.zone == Zone::Exile && o.is_card() && o.exiled_with == Some(link))
+}
+
 pub(super) fn move_to_graveyard(
     defs: &Definitions,
     s: &mut Snapshot,

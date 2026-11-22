@@ -22,6 +22,8 @@ mod damping_sphere;
 mod daze_windows;
 #[path = "delver_tests.rs"]
 mod delver;
+#[path = "ethereal_forager_tests.rs"]
+mod ethereal_forager;
 #[path = "q02_falls_tests.rs"]
 mod falls;
 #[path = "fire_magic_tests.rs"]

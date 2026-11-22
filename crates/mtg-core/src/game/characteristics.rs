@@ -569,7 +569,7 @@ pub(super) fn creature_stats(
 }
 
 pub(super) fn linked_exile_stats(state: &State, object: &crate::Object) -> (i32, i32) {
-    let count = artifacts::linked_cards(state, ExileLink::of(object)).count();
+    let count = zones::linked_cards(state, ExileLink::of(object)).count();
     let count = i32::try_from(count).unwrap_or(i32::MAX);
     (count, count)
 }

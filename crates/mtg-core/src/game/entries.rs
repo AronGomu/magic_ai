@@ -385,6 +385,9 @@ fn commit_entries(
                 .map_err(|_| Error::Capacity)?,
         };
         entry.apply(&mut s.state, id);
+        if let Some(source) = entry.source {
+            delve::link_to_permanent(defs, s, source, id);
+        }
         let object = s.state.objects.get_mut(&id).unwrap();
         object.chosen_name = chosen_name;
         object.tapped = entry.tapped;

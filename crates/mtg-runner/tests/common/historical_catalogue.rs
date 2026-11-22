@@ -19,6 +19,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Veil of Summer",
         "Disenchant",
         "Eon Hub",
+        "Ethereal Forager",
         "Fire Magic",
         "Fish Token",
         "Grafdigger's Cage",

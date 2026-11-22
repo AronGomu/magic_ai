@@ -37,14 +37,17 @@ pub(super) fn declared_attack(
     {
         let card = source.card.clone();
         let controller = source.controller;
+        let link = ExileLink::of(source);
         for ability in &abilities.attack_triggers {
-            triggers::queue(
-                s,
-                attacker,
-                card.clone(),
-                controller,
-                ability.instructions.clone(),
-            )?;
+            let mut instructions = ability.instructions.clone();
+            for instruction in &mut instructions {
+                if let Instruction::MayReturnLinkedInstantOrSorcery { link: bound @ None } =
+                    instruction
+                {
+                    *bound = Some(link);
+                }
+            }
+            triggers::queue(s, attacker, card.clone(), controller, instructions)?;
         }
     }
     if s.attack_debuffs.is_empty() {
