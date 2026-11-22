@@ -176,6 +176,7 @@ public class MagicAiDarkMatterManipulatorTest extends CardTestPlayerBase {
         }
         castAndMill();
         if (window.has("crypt")) {
+            waitStackResolved(1, MAIN, b);
             activateAbility(1, MAIN, b, "{T}, Sacrifice", a);
             runCode("observe the Crypt activation", 1, MAIN, b, (info, player, game) -> {
                 assertEquals(1, game.getStack().size());
