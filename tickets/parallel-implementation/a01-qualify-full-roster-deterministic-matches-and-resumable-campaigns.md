@@ -185,6 +185,14 @@ of 1,595 definition-complete variants. Production admission and campaign
 qualification remain open.
 [Barrowgoyf validation receipt](../../docs/coverage/c03/barrowgoyf/REPORT.md)
 
+At `c93762ec`, Nethergoyf raises compiled coverage from 124 to 125 of
+745 selected identities. One frozen Dimir Tempo variant needs four
+Nethergoyf and two Kaito, Bane of Nightmares in its main deck. With
+both definitions it would become the 130th of 1,595 definition-complete
+variants at that checkpoint. Production admission and campaign
+qualification remain open.
+[Nethergoyf validation receipt](../../docs/coverage/c03/nethergoyf/REPORT.md)
+
 ## Registry coverage checkpoint
 
 A source audit at `c85608c2` found definitions for 75 of the 745 frozen
