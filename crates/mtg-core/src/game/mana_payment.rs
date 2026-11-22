@@ -190,6 +190,7 @@ impl Action {
                     },
             } => payment,
             Self::CastPaid { payment, .. }
+            | Self::CastSpellPaid { payment, .. }
             | Self::CastWithGift { payment, .. }
             | Self::CastDividedDamage { payment, .. } => match payment {
                 CastPayment::Mana(payment)
@@ -297,6 +298,7 @@ fn check_window(game: &Game<'_>, actor: Player, action: &Action) -> Result<(), E
         | Action::CastCreature { .. }
         | Action::CastCreatureWithDelve { .. }
         | Action::CastSpell { .. }
+        | Action::CastSpellPaid { .. }
         | Action::CastSpellWithX { .. }
         | Action::CastMode { .. }
         | Action::CastModeWithTargets { .. }

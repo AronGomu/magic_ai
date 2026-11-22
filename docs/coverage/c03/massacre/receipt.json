@@ -1,0 +1,240 @@
+{
+  "base_commit": "4c4309d4750169890ec1e48eda4231295253a6d9",
+  "files_sha256": {
+    "REPORT.md": "2e0e3adb9e6a6d061f4e9bf6a813d294c64c5e66ab4916bba6be684cec37b12e",
+    "comparison.json": "dcd4b38d03e3a4faf3db7e4289fba7c08964f7b44014ecead1a57171fc105c08",
+    "identity-a01.json": "d98b07eb3af9562cc8d52e319ad8b0a37adfc9d085f1fd7381400a74dfb9f029",
+    "raw.tar.gz": "7204959f8f99de4595bcc198df251a8befb163858db2b43d1fc480445929ec01"
+  },
+  "implementation_commit": "e4277326a93299072aaa4af8018aabe7581fbf1a",
+  "implementation_sources_sha256": {
+    "crates/mtg-cards/src/spells_tokens_family.rs": "a6269d8e0f11ba725127dc188748d9bcc40dd8651c8040474c9a5a65f97a0b1c",
+    "crates/mtg-cards/tests/family_registration.rs": "caddef91d652dc9645a1d6c623016b3746dcd690371be6bf7911fbd60ef31a8b",
+    "crates/mtg-core/src/game.rs": "c58d0d63659e5b99db1ad6cedf474e8ca96474f48a11cdcb67caaa51e7fc1763",
+    "crates/mtg-core/src/game/card_copy.rs": "eef6e204428cd0280c5e56aaadcdbd0e9668feee3cf17054eb52f627ec77f0e7",
+    "crates/mtg-core/src/game/casting.rs": "e5cbf5a926c4921239a41c01070cd7328f8e9f91e3b5c12b6522b8ed50bdfdd7",
+    "crates/mtg-core/src/game/characteristics.rs": "7cabb0bde8eba901cd927bf3e44118009c29cb93e55f315fb168ee2dfb5c44bf",
+    "crates/mtg-core/src/game/graveyard_cast.rs": "156ea34ea0f468ca0901b1194585b3eca436b422b7ea1396905f86c38725ef96",
+    "crates/mtg-core/src/game/mana_payment.rs": "e7fe845c23c28024c7b558d39375327846fc536154929a77a62a98336b3a2bdd",
+    "crates/mtg-core/src/game/opening.rs": "7578d2c9113126ad7e89b607ccffdac746498529787c0b4f3f1641c878430655",
+    "crates/mtg-core/src/game/resolution.rs": "24007a73e043cd53923d2439cd2f47c5ada963a73d4dc37019f8f8906d0cbc20",
+    "crates/mtg-core/src/game/turns.rs": "0b42d544301b79cd614ad4d71951911705abe3254bf51c0b5f54021d863cddfa",
+    "crates/mtg-desktop/src/decisions.rs": "cd9e853b37639d8a71e4be9f460d02ec6b40cc38d87ea40ffed81020a50aaf91",
+    "crates/mtg-desktop/src/ui.rs": "9b94d8e57b0ac05cd601b1bfa399836d2339e7d06fcc05024f46ab7c438c2f48",
+    "crates/mtg-desktop/tests/decision_forms.rs": "d67aebba03e8a363b5aff970277dd363db404b957c3bee15037e3533e0d7d1b0",
+    "crates/mtg-policy/src/controlled.rs": "f7590623b54a47a0db9c91dcf289f832547c5a356afecad36aef73020d26649c",
+    "crates/mtg-policy/src/generalist.rs": "734bc349fdf0b210ae21357d3b4a0df768644b4b9bf6a287927070da08a7b4b2",
+    "crates/mtg-runner/src/session/massacre_tests.rs": "2fbaf7e97f6167c24b47e309618779c3c129c07f73cc80f23ee48c5c0d7ddeca",
+    "crates/mtg-runner/src/session/q02_counter_tests.rs": "64a60a2c03f90ae960de192b1d24118416af4b92fd291e7f1f733f71eb317768",
+    "crates/mtg-runner/tests/common/historical_catalogue.rs": "f16c98e43e75264e33c8401804dd627f4a66217addcebd0f232390769dda5d8b",
+    "fixtures/massacre/windows.json": "d5d6adc0e619e9f4ea7469ece58ee3673e727279001c11d206a16c5dd727edac",
+    "tools/massacre/audit.py": "8088e96614b7c111d3cc45d72452874bd775dade8fb0ef792636974fab0990e9",
+    "tools/massacre/compare.py": "1ea1fbde727c346f42014004c68a68f8efdad8d0931aa7fc9218745089f0a3f9",
+    "tools/massacre/forge/MagicAiMassacreTest.java": "b22350f17155f68d3a2785beb24b13063aede01b7c6cfbfc61293f96d70e5b10",
+    "tools/massacre/run-native.sh": "16b8a1ef0a16d247dd60563f45ae24d7e77c03f9086e004fec5a8ff20f7dc0a5",
+    "tools/massacre/xmage/MagicAiMassacreTest.java": "cb55f819ffcf1630c35e665d2fed82cbdd5aa41fe7b433d25143d3eac15ef8dd",
+    "tools/test_coverage_index.py": "191040d12f0a492237480bf4de8c167ff0dfb5a5da36858b3ede8c94d12bcff8"
+  },
+  "implementation_tree": "58185711b7a8f05596bf9c33d32559aa0822ffe0",
+  "native": {
+    "forge": {
+      "adapter_sha256": "b22350f17155f68d3a2785beb24b13063aede01b7c6cfbfc61293f96d70e5b10",
+      "archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "authored_passed": 18,
+      "original_methods_passed": [],
+      "reports_sha256": {
+        "TEST-forge.ai.simulation.MagicAiMassacreTest.xml": "ba69622b1b466136d1eccaab5271c2e6f960c7186007b39704f652021d5f9157"
+      },
+      "source_pin": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "test_selectors": "MagicAiMassacreTest"
+    },
+    "xmage": {
+      "adapter_sha256": "cb55f819ffcf1630c35e665d2fed82cbdd5aa41fe7b433d25143d3eac15ef8dd",
+      "archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "authored_passed": 18,
+      "original_methods_passed": [
+        "testMassBoostEffectLocked",
+        "testToxicDeluge",
+        "test_Not_Playable_WithOpponentGainingLive",
+        "test_Playable_WithOpponentGainingLive"
+      ],
+      "reports_sha256": {
+        "TEST-org.mage.test.cards.continuous.InfestTest.xml": "b73d3514b2e1085ad2de18b2581749f974b35bd2b2905d61cf0da817c7ad7ed3",
+        "TEST-org.mage.test.cards.cost.additional.PayXLifeTest.xml": "a52a3286e06c36be56bd737d3ae9e3328e831e8e94b962e7113745d9b79fa03c",
+        "TEST-org.mage.test.cards.cost.alternate.UseAlternateSourceCostsTest.xml": "32f7ead609395af3e4337419aa6845b6c14845c7020cbe610c1fe9017f488446",
+        "TEST-org.mage.test.magicai.MagicAiMassacreTest.xml": "7b3eb5b9fe647a947a54e2982c897f7fc77bcb1e1029c571149bdde122ad9c27"
+      },
+      "source_pin": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "test_selectors": "MagicAiMassacreTest,InfestTest#testMassBoostEffectLocked,PayXLifeTest#testToxicDeluge,UseAlternateSourceCostsTest#test_Playable_WithOpponentGainingLive+test_Not_Playable_WithOpponentGainingLive"
+    }
+  },
+  "native_exact_matches": {
+    "forge": 18,
+    "xmage": 18
+  },
+  "qualification_granted": false,
+  "remaining_gates": [
+    "Independent C03 owner review and broader upstream applicability review",
+    "Live graphical acceptance and production play admission",
+    "A01 roster-wide paired matches, sideboarding, worker-count parity and resumable campaigns",
+    "Integrate against advanced main and recompute the combined live registry guards"
+  ],
+  "replay": {
+    "byte_identical_repeats": {
+      "projections": 18,
+      "sessions": 22
+    },
+    "cli_sha256": {
+      "mtg-desktop": "7fe8a6d23ffe0020622d78710e1a1689dd20a5551e1669b07cb4bce49f649070",
+      "mtg-runner": "3dfbb0e55d9e8edf0fb90462ce32e36c6cd2aeae57e3ad7e98e4233530d24ad3"
+    },
+    "content_sha256": {
+      "fixed-creatures-and-cleanup-One.json": "d2db674c410867286b0eff12b66c24c17d45f83818a514cd390a476a8a58ab2c",
+      "fixed-creatures-and-cleanup-Two.json": "d2db674c410867286b0eff12b66c24c17d45f83818a514cd390a476a8a58ab2c",
+      "missing-plains-One.json": "d2db674c410867286b0eff12b66c24c17d45f83818a514cd390a476a8a58ab2c",
+      "missing-plains-Two.json": "d2db674c410867286b0eff12b66c24c17d45f83818a514cd390a476a8a58ab2c",
+      "missing-swamp-One.json": "d2db674c410867286b0eff12b66c24c17d45f83818a514cd390a476a8a58ab2c",
+      "missing-swamp-Two.json": "d2db674c410867286b0eff12b66c24c17d45f83818a514cd390a476a8a58ab2c",
+      "off-turn-One.json": "d2db674c410867286b0eff12b66c24c17d45f83818a514cd390a476a8a58ab2c",
+      "off-turn-Two.json": "d2db674c410867286b0eff12b66c24c17d45f83818a514cd390a476a8a58ab2c",
+      "ordinary-One.json": "d2db674c410867286b0eff12b66c24c17d45f83818a514cd390a476a8a58ab2c",
+      "ordinary-Two.json": "d2db674c410867286b0eff12b66c24c17d45f83818a514cd390a476a8a58ab2c",
+      "ordinary-with-waiver-One.json": "d2db674c410867286b0eff12b66c24c17d45f83818a514cd390a476a8a58ab2c",
+      "ordinary-with-waiver-Two.json": "d2db674c410867286b0eff12b66c24c17d45f83818a514cd390a476a8a58ab2c",
+      "overwritten-land-subtypes-One.json": "d2db674c410867286b0eff12b66c24c17d45f83818a514cd390a476a8a58ab2c",
+      "overwritten-land-subtypes-Two.json": "d2db674c410867286b0eff12b66c24c17d45f83818a514cd390a476a8a58ab2c",
+      "reversed-controllers-One.json": "d2db674c410867286b0eff12b66c24c17d45f83818a514cd390a476a8a58ab2c",
+      "reversed-controllers-Two.json": "d2db674c410867286b0eff12b66c24c17d45f83818a514cd390a476a8a58ab2c",
+      "stack-and-counter-One.json": "d2db674c410867286b0eff12b66c24c17d45f83818a514cd390a476a8a58ab2c",
+      "stack-and-counter-Two.json": "d2db674c410867286b0eff12b66c24c17d45f83818a514cd390a476a8a58ab2c",
+      "tapped-dual-lands-One.json": "d2db674c410867286b0eff12b66c24c17d45f83818a514cd390a476a8a58ab2c",
+      "tapped-dual-lands-Two.json": "d2db674c410867286b0eff12b66c24c17d45f83818a514cd390a476a8a58ab2c",
+      "tax-then-sacrifice-One.json": "1c01188d4d1f55c9d8fb504003399def94e9c0b2b68fe728a97f2916b3e9f48a",
+      "tax-then-sacrifice-Two.json": "1c01188d4d1f55c9d8fb504003399def94e9c0b2b68fe728a97f2916b3e9f48a"
+    },
+    "desktop_perspectives_verified": 220,
+    "engine_source_hash": "196fcbac24e1a5c027c37a9ceea75165f6b2ae70b66ab82dc1bf0af67ddc8387",
+    "inspections_verified": 20,
+    "recording_sha256": {
+      "fixed-creatures-and-cleanup-One.json": "5d4d5ebc3ae7493b8466313dc5b99211f34cd1375a8739c458f06af82dc51ab0",
+      "fixed-creatures-and-cleanup-Two.json": "5d3404fdc0051d89ccfce70aea00dc97de4b4aab04117919c3497b2aa2403d8b",
+      "missing-plains-One.json": "a36729429ce02d9b2a2ed6e9be009e1e3b5faa7df3708a67271d5745c535948f",
+      "missing-plains-Two.json": "fb924f9bb1947fde86b5a37084dadb74a29e9d50f2069188981ae7da18dd75bd",
+      "missing-swamp-One.json": "87575b5d5c8a7424ab6d2e9ba0ae88aee1d9f112c6e6ab6eb18f2e3b77a74726",
+      "missing-swamp-Two.json": "614f8b7d3426e423b7155a4486b1252ea14321d99840e23c31c8494008dac080",
+      "off-turn-One.json": "eb252bb9a96d35eca9044f99a3004b879764939ed97da6060d83d85d0c291e10",
+      "off-turn-Two.json": "75c4dd620b61368f7fc7d8c51a9f14af9cbc5293278ab7620aae93eebc791813",
+      "ordinary-One.json": "17f31d9d487fab49c66b1cabbcb67ff8723506500c6fe50528f8876201c956ac",
+      "ordinary-Two.json": "a9decaa7046927c00e469a27e76f55b74ca12a261d89791b43ea651819729d2b",
+      "ordinary-with-waiver-One.json": "d6060bef75684cc455580da955b0dd49b73ebea8887bd390b0617ed7a1db44af",
+      "ordinary-with-waiver-Two.json": "7489d1d5e2af9cdb59baf396f8fc58716a965c68f54ad501076ba85c182d7213",
+      "overwritten-land-subtypes-One.json": "d549c21fd5f5c7003c54f765e05543ca1b4a4d872dfe99bfed951194fce5fc37",
+      "overwritten-land-subtypes-Two.json": "c9c430d9c16a732cc481b358e75c495c79bd0e2089a6acb2d476755663261f07",
+      "reversed-controllers-One.json": "72098294fa8bdb56e33586129473c98a96e72b724abeeeb378e02d076860f910",
+      "reversed-controllers-Two.json": "2cfee3c9f47e5f27182b391ccd339e935dd0607768c24c7fa97ea8f110a3d8bb",
+      "stack-and-counter-One.json": "d469ff3b66a97954d4eb1852a71eb705cc3f313634cb5702ba8132950ae672e0",
+      "stack-and-counter-Two.json": "94d845052b432cbc816607c52b03d60162400fe20d5ad779b5239f9018d78235",
+      "tapped-dual-lands-One.json": "c31e4567e6a5081ae99cd5870c130f202951eeb812365a798dae81ecdca84798",
+      "tapped-dual-lands-Two.json": "d14b8759199f2a888a82425915fe75145c4fbbaab5598edb7fdb7499abec658d",
+      "tax-then-sacrifice-One.json": "f55833acc1a7be0d535e9823b3a5b48ca11e65b0634123b991c8cebe356c105d",
+      "tax-then-sacrifice-Two.json": "927010c1ae66d92f301b7fddf397bcacef567917b954a708f395b99faf28ee82"
+    },
+    "rules_verified": 20,
+    "schema": 60,
+    "tampered_payloads_rejected": 4
+  },
+  "retained_harness_failures": [
+    "Rust initial cases used the staged Session query for pooled assertions",
+    "XMage first adapter used Java type inference on a Java 8 test module",
+    "XMage first execution needed an active dual-land mana action after untap and a wait for Massacre to leave the stack"
+  ],
+  "test_focus": {
+    "build_lock": "Exclusive flock on Git-common magic-ai-serial-build.lock",
+    "display": "Host display, session bus and compositor endpoints cleared",
+    "input": "Session calls, scripted native decisions and in-memory egui/AccessKit",
+    "native_engines": "Headless JVMs with disposable source, Maven caches, Java homes and XDG paths",
+    "policy": "docs/TEST_FOCUS_POLICY.md"
+  },
+  "validation": {
+    "accepted_p02b_catalogue_bytes": "passed",
+    "archived_a01_audits": [
+      "artifacts/a01-registry-gap-0vPRbn/gaps.json: OK",
+      "artifacts/a01-registry-current-iP65lO/gaps.json: OK"
+    ],
+    "clippy_warnings_denied": "passed",
+    "fmt": "passed",
+    "frozen_s02_bytes_verified": true,
+    "generated_c03_files_verified": 846,
+    "historical_source_bindings_verified": 94,
+    "logs_sha256": {
+      "c03.log": "9a34e4f2ece79c2c6a8fe4970351347b55f08998541645baf53afee2b3753367",
+      "cards-replay.log": "3777f7909b6ce8104beed441030a46b9e5252dd8682a1dbf19ecc6417606aa1a",
+      "cargo-version.log": "14ab5dfd23578f447306a242015826f1669cdcb09ea7c3773c0aed7e33b803fc",
+      "checks.log": "3a10995a4ac0c11170c711766089545f35993449a9de4e6862c98644b3dc5573",
+      "cli-build.log": "1a71b0c21d49c2e5cd852c1fb3c64074f208243172394577a903320a26a0657d",
+      "clippy.log": "9039ef4886f8f5e4c31920f1c47ed44cede0b86c4c00dfdf9824aa4ef0f18405",
+      "desktop-forms.log": "0cac4abf3f520543eb8324d7f057e1632ef3b0f52d5ee531cbf1bab5bc4f5a2b",
+      "early-check.log": "b9a392196928fa09417bab784c8fa49a52c854c42f11eed30d6469bed373866a",
+      "engine-regressions.log": "da1af19dec45118853128c085e55739d89ba1db0a9a49967ebcb4d0b318f0b52",
+      "fmt.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "forge-first.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "forge.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "freeze.log": "bdc8cd9729634c8da227111217797615486d5b283bbf364115396f9b884b20d7",
+      "historical-a01.log": "0945feb8c1139b7ca301de1d9e0d6ed4acc9a2f3c0b7cd96e113eaca121574af",
+      "historical-catalogue.log": "575fbc3d94658ca6a085c08ec46e2e27dd5177d1310d07bce7d1516063c1a630",
+      "historical-coverage.log": "6aefc63ed127804265f4444669ff14ccc35f6e932d7b0cfa1207b4414165ecdb",
+      "python-tests.log": "cf0eaac82d405431b27df5a5a58f06ac05f74d67a36d3b922891b6335b78cf75",
+      "repeat-diff.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "replay-cli.log": "886cb069d0e984ba36d1a9a3cd809712e1599575e889cc2dbcb4ed37efb1431f",
+      "rust-corrected.log": "d93591131f2476b0f8fd9feb782c28004d599711412058126373d89cf18c6c80",
+      "rust-final.log": "ebae5edcd2dd4fd0192b3853c3ba38072a83f961972671291debb582802924ea",
+      "rust-first.log": "e0282127668d853b09935f8c8c4070e008ed78d2ee4c447edd78281d44107eff",
+      "rust-precommit.log": "5837799d5144afcbd4ce442c20bea66ca7747d1471921d7313339147f43dfdcc",
+      "rust-repeat.log": "d3cd26d67878235b1dc8c0a801c86ad5d32639cdf2debdb8432931d063a5fcf1",
+      "rustc-version.log": "5ceb9590041aa7c7fac067f941fef4ba7b210666dd5d363a2fa298b490f3cd5e",
+      "workspace-libraries.log": "91f006f69de088464ed5e8eaefb6dc6d7cb4a3cbbe4f6860ad73d120d96a3501",
+      "xmage-corrected.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "xmage-first.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "xmage-staged.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "xmage.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "python_tests_passed": 23,
+    "rust_suites": {
+      "cards-replay": {
+        "ignored": 0,
+        "log_sha256": "3777f7909b6ce8104beed441030a46b9e5252dd8682a1dbf19ecc6417606aa1a",
+        "passed": 258
+      },
+      "desktop-forms": {
+        "ignored": 0,
+        "log_sha256": "0cac4abf3f520543eb8324d7f057e1632ef3b0f52d5ee531cbf1bab5bc4f5a2b",
+        "passed": 43
+      },
+      "engine-regressions": {
+        "ignored": 0,
+        "log_sha256": "da1af19dec45118853128c085e55739d89ba1db0a9a49967ebcb4d0b318f0b52",
+        "passed": 29
+      },
+      "historical-catalogue": {
+        "ignored": 0,
+        "log_sha256": "575fbc3d94658ca6a085c08ec46e2e27dd5177d1310d07bce7d1516063c1a630",
+        "passed": 27
+      },
+      "rust-final": {
+        "ignored": 0,
+        "log_sha256": "ebae5edcd2dd4fd0192b3853c3ba38072a83f961972671291debb582802924ea",
+        "passed": 3
+      },
+      "rust-repeat": {
+        "ignored": 0,
+        "log_sha256": "d3cd26d67878235b1dc8c0a801c86ad5d32639cdf2debdb8432931d063a5fcf1",
+        "passed": 3
+      },
+      "workspace-libraries": {
+        "ignored": 8,
+        "log_sha256": "91f006f69de088464ed5e8eaefb6dc6d7cb4a3cbbe4f6860ad73d120d96a3501",
+        "passed": 615
+      }
+    }
+  }
+}

@@ -144,6 +144,31 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         );
         defs.insert(
+            "Massacre".into(),
+            Definition::AlternativeSpell {
+                cost: ManaCost {
+                    required: [0, 0, 2, 0, 0, 0],
+                    generic: 2,
+                    ..Default::default()
+                },
+                timing: SpellTiming::Sorcery,
+                instructions: vec![Instruction::ContinuousEffect {
+                    selection: continuous::Selection::Matching {
+                        zone: mtg_core::Zone::Battlefield,
+                        card_type: Some(CardType::Creature),
+                        color: None,
+                        controller: None,
+                    },
+                    changes: vec![layers::Change::ModifyStats(-2, -2)],
+                    duration: continuous::Duration::UntilCleanup,
+                }],
+                alternative: AlternativeCost::WithoutManaCostIfLandTypes {
+                    you_control: BasicLandType::Swamp,
+                    opponent_controls: BasicLandType::Plains,
+                },
+            },
+        );
+        defs.insert(
             "Boomerang Basics".into(),
             Definition::TargetedSpell {
                 cost: ManaCost {

@@ -46,6 +46,8 @@ mod hexing_squelcher;
 mod into_the_flood_maw;
 #[path = "karn_argent_defender_tests.rs"]
 mod karn_argent_defender;
+#[path = "massacre_tests.rs"]
+mod massacre;
 #[path = "meltdown_tests.rs"]
 mod meltdown;
 #[path = "q02_mistrise_originals.rs"]

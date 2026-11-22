@@ -1,0 +1,221 @@
+{
+  "cases": {
+    "fixed-creatures-and-cleanup-One": {
+      "checkpoints": [
+        "before_resolution",
+        "cast",
+        "cleanup",
+        "initial",
+        "later",
+        "resolved"
+      ],
+      "projection_sha256": {
+        "forge": "9403c17170b1f9725d8787c604a511c7bb88646e39265836353a6b11d973b736",
+        "rust": "f917515c82d741bf7b6583cd7643784d65c60bada50fbb1244aa2fe2f67baadf",
+        "xmage": "9403c17170b1f9725d8787c604a511c7bb88646e39265836353a6b11d973b736"
+      }
+    },
+    "fixed-creatures-and-cleanup-Two": {
+      "checkpoints": [
+        "before_resolution",
+        "cast",
+        "cleanup",
+        "initial",
+        "later",
+        "resolved"
+      ],
+      "projection_sha256": {
+        "forge": "9403c17170b1f9725d8787c604a511c7bb88646e39265836353a6b11d973b736",
+        "rust": "f917515c82d741bf7b6583cd7643784d65c60bada50fbb1244aa2fe2f67baadf",
+        "xmage": "9403c17170b1f9725d8787c604a511c7bb88646e39265836353a6b11d973b736"
+      }
+    },
+    "missing-plains-One": {
+      "checkpoints": [
+        "initial",
+        "resolved"
+      ],
+      "projection_sha256": {
+        "forge": "a8672cd98ac6a8a2e1a5b196dcd890bca221527f47d08cc44a9ed470b4d81e17",
+        "rust": "2b8b178e9a318c125621e3a25379de55b0f76ee8bd717855e52b2deeb1c2c0ea",
+        "xmage": "a8672cd98ac6a8a2e1a5b196dcd890bca221527f47d08cc44a9ed470b4d81e17"
+      }
+    },
+    "missing-plains-Two": {
+      "checkpoints": [
+        "initial",
+        "resolved"
+      ],
+      "projection_sha256": {
+        "forge": "a8672cd98ac6a8a2e1a5b196dcd890bca221527f47d08cc44a9ed470b4d81e17",
+        "rust": "2b8b178e9a318c125621e3a25379de55b0f76ee8bd717855e52b2deeb1c2c0ea",
+        "xmage": "a8672cd98ac6a8a2e1a5b196dcd890bca221527f47d08cc44a9ed470b4d81e17"
+      }
+    },
+    "missing-swamp-One": {
+      "checkpoints": [
+        "initial",
+        "resolved"
+      ],
+      "projection_sha256": {
+        "forge": "a8672cd98ac6a8a2e1a5b196dcd890bca221527f47d08cc44a9ed470b4d81e17",
+        "rust": "2b8b178e9a318c125621e3a25379de55b0f76ee8bd717855e52b2deeb1c2c0ea",
+        "xmage": "a8672cd98ac6a8a2e1a5b196dcd890bca221527f47d08cc44a9ed470b4d81e17"
+      }
+    },
+    "missing-swamp-Two": {
+      "checkpoints": [
+        "initial",
+        "resolved"
+      ],
+      "projection_sha256": {
+        "forge": "a8672cd98ac6a8a2e1a5b196dcd890bca221527f47d08cc44a9ed470b4d81e17",
+        "rust": "2b8b178e9a318c125621e3a25379de55b0f76ee8bd717855e52b2deeb1c2c0ea",
+        "xmage": "a8672cd98ac6a8a2e1a5b196dcd890bca221527f47d08cc44a9ed470b4d81e17"
+      }
+    },
+    "off-turn-One": {
+      "checkpoints": [
+        "initial",
+        "resolved"
+      ],
+      "projection_sha256": {
+        "forge": "a8672cd98ac6a8a2e1a5b196dcd890bca221527f47d08cc44a9ed470b4d81e17",
+        "rust": "2b8b178e9a318c125621e3a25379de55b0f76ee8bd717855e52b2deeb1c2c0ea",
+        "xmage": "a8672cd98ac6a8a2e1a5b196dcd890bca221527f47d08cc44a9ed470b4d81e17"
+      }
+    },
+    "off-turn-Two": {
+      "checkpoints": [
+        "initial",
+        "resolved"
+      ],
+      "projection_sha256": {
+        "forge": "a8672cd98ac6a8a2e1a5b196dcd890bca221527f47d08cc44a9ed470b4d81e17",
+        "rust": "2b8b178e9a318c125621e3a25379de55b0f76ee8bd717855e52b2deeb1c2c0ea",
+        "xmage": "a8672cd98ac6a8a2e1a5b196dcd890bca221527f47d08cc44a9ed470b4d81e17"
+      }
+    },
+    "ordinary-One": {
+      "checkpoints": [
+        "cast",
+        "initial",
+        "resolved"
+      ],
+      "projection_sha256": {
+        "forge": "1c53a4c1a9971a2dc3117dad317e2cabed12d1d3faf853e9c1920c675d42a8ff",
+        "rust": "86ca01f8427fbdee78cff1eed61fa261c6a208e54b77c0780fc36ab9ace589ab",
+        "xmage": "1c53a4c1a9971a2dc3117dad317e2cabed12d1d3faf853e9c1920c675d42a8ff"
+      }
+    },
+    "ordinary-Two": {
+      "checkpoints": [
+        "cast",
+        "initial",
+        "resolved"
+      ],
+      "projection_sha256": {
+        "forge": "1c53a4c1a9971a2dc3117dad317e2cabed12d1d3faf853e9c1920c675d42a8ff",
+        "rust": "86ca01f8427fbdee78cff1eed61fa261c6a208e54b77c0780fc36ab9ace589ab",
+        "xmage": "1c53a4c1a9971a2dc3117dad317e2cabed12d1d3faf853e9c1920c675d42a8ff"
+      }
+    },
+    "ordinary-with-waiver-One": {
+      "checkpoints": [
+        "cast",
+        "initial",
+        "resolved"
+      ],
+      "projection_sha256": {
+        "forge": "0d7b9bf44f32555dc670ef6f2b916f0be9e9f3b22fd95bdad82ce907023128e4",
+        "rust": "0be02d041cdf37cfa62187ed587560f96742f5f30d463545ac438300943b4ecd",
+        "xmage": "0d7b9bf44f32555dc670ef6f2b916f0be9e9f3b22fd95bdad82ce907023128e4"
+      }
+    },
+    "ordinary-with-waiver-Two": {
+      "checkpoints": [
+        "cast",
+        "initial",
+        "resolved"
+      ],
+      "projection_sha256": {
+        "forge": "0d7b9bf44f32555dc670ef6f2b916f0be9e9f3b22fd95bdad82ce907023128e4",
+        "rust": "0be02d041cdf37cfa62187ed587560f96742f5f30d463545ac438300943b4ecd",
+        "xmage": "0d7b9bf44f32555dc670ef6f2b916f0be9e9f3b22fd95bdad82ce907023128e4"
+      }
+    },
+    "overwritten-land-subtypes-One": {
+      "checkpoints": [
+        "initial",
+        "resolved"
+      ],
+      "projection_sha256": {
+        "forge": "a8672cd98ac6a8a2e1a5b196dcd890bca221527f47d08cc44a9ed470b4d81e17",
+        "rust": "2b8b178e9a318c125621e3a25379de55b0f76ee8bd717855e52b2deeb1c2c0ea",
+        "xmage": "a8672cd98ac6a8a2e1a5b196dcd890bca221527f47d08cc44a9ed470b4d81e17"
+      }
+    },
+    "overwritten-land-subtypes-Two": {
+      "checkpoints": [
+        "initial",
+        "resolved"
+      ],
+      "projection_sha256": {
+        "forge": "a8672cd98ac6a8a2e1a5b196dcd890bca221527f47d08cc44a9ed470b4d81e17",
+        "rust": "2b8b178e9a318c125621e3a25379de55b0f76ee8bd717855e52b2deeb1c2c0ea",
+        "xmage": "a8672cd98ac6a8a2e1a5b196dcd890bca221527f47d08cc44a9ed470b4d81e17"
+      }
+    },
+    "reversed-controllers-One": {
+      "checkpoints": [
+        "initial",
+        "resolved"
+      ],
+      "projection_sha256": {
+        "forge": "a8672cd98ac6a8a2e1a5b196dcd890bca221527f47d08cc44a9ed470b4d81e17",
+        "rust": "2b8b178e9a318c125621e3a25379de55b0f76ee8bd717855e52b2deeb1c2c0ea",
+        "xmage": "a8672cd98ac6a8a2e1a5b196dcd890bca221527f47d08cc44a9ed470b4d81e17"
+      }
+    },
+    "reversed-controllers-Two": {
+      "checkpoints": [
+        "initial",
+        "resolved"
+      ],
+      "projection_sha256": {
+        "forge": "a8672cd98ac6a8a2e1a5b196dcd890bca221527f47d08cc44a9ed470b4d81e17",
+        "rust": "2b8b178e9a318c125621e3a25379de55b0f76ee8bd717855e52b2deeb1c2c0ea",
+        "xmage": "a8672cd98ac6a8a2e1a5b196dcd890bca221527f47d08cc44a9ed470b4d81e17"
+      }
+    },
+    "tapped-dual-lands-One": {
+      "checkpoints": [
+        "cast",
+        "initial",
+        "resolved"
+      ],
+      "projection_sha256": {
+        "forge": "ff2013ae956af159f9467055669c1e47f9d4b7a28e1a43ac82f80ecccb64507e",
+        "rust": "e192d409cdfec01cf02ee9fe64eb939fd5ce379b53ddfd3f61dce67e4cb09c6c",
+        "xmage": "ff2013ae956af159f9467055669c1e47f9d4b7a28e1a43ac82f80ecccb64507e"
+      }
+    },
+    "tapped-dual-lands-Two": {
+      "checkpoints": [
+        "cast",
+        "initial",
+        "resolved"
+      ],
+      "projection_sha256": {
+        "forge": "ff2013ae956af159f9467055669c1e47f9d4b7a28e1a43ac82f80ecccb64507e",
+        "rust": "e192d409cdfec01cf02ee9fe64eb939fd5ce379b53ddfd3f61dce67e4cb09c6c",
+        "xmage": "ff2013ae956af159f9467055669c1e47f9d4b7a28e1a43ac82f80ecccb64507e"
+      }
+    }
+  },
+  "exact_matches": {
+    "forge": 18,
+    "xmage": 18
+  },
+  "fixture_sha256": "d5d6adc0e619e9f4ea7469ece58ee3673e727279001c11d206a16c5dd727edac"
+}

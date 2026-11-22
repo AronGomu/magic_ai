@@ -121,6 +121,7 @@ pub(super) fn cast(
         | Action::CastDividedDamage { spell, .. }
         | Action::CastReplicate { spell, .. }
         | Action::CastSpell { spell, .. }
+        | Action::CastSpellPaid { spell, .. }
         | Action::CastSpellWithX { spell, .. }
         | Action::CastCreature { spell, .. }
         | Action::CastCreatureWithDelve { spell, .. }

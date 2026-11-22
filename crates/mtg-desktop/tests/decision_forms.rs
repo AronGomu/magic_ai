@@ -3026,6 +3026,116 @@ fn submerge_form_casts_without_choosing_a_land_in_both_seats() {
 }
 
 #[test]
+fn massacre_form_offers_printed_and_alternative_payment_without_a_target() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    let spell = ObjectId(1);
+    for actor in [Player::One, Player::Two] {
+        let mut case = Case {
+            schema: 5,
+            flow: Flow::Turns,
+            name: format!("massacre-form-{actor:?}"),
+            source: Source {
+                engine: "project-original".into(),
+                revision: "Massacre form v1".into(),
+                file: file!().into(),
+                method: "massacre_form_offers_printed_and_alternative_payment_without_a_target"
+                    .into(),
+                license: "project".into(),
+            },
+            setup: Some(Setup {
+                active: actor,
+                life: [20; 2],
+                objects: [
+                    ("Massacre", actor, Zone::Hand),
+                    ("Underground Sea", actor, Zone::Battlefield),
+                    ("Tundra", actor.opponent(), Zone::Battlefield),
+                    ("Grizzly Bears", actor.opponent(), Zone::Battlefield),
+                    ("Swamp", actor, Zone::Battlefield),
+                    ("Mountain", actor, Zone::Battlefield),
+                    ("Mountain", actor, Zone::Battlefield),
+                ]
+                .into_iter()
+                .map(|(card, owner, zone)| SetupObject {
+                    card: card.into(),
+                    owner,
+                    zone,
+                })
+                .collect(),
+            }),
+            opening: None,
+            random_outcomes: vec![],
+            decisions: vec![Decision {
+                actor,
+                action: Action::CastSpellPaid {
+                    spell,
+                    payment: CastPayment::Alternative(AlternativePayment::WithoutManaCost),
+                },
+            }],
+            assertions: vec![],
+        };
+        for staged in [false, true] {
+            exercise_case(
+                &case.name,
+                &case,
+                &defs,
+                0,
+                |g, actor| {
+                    Prompt::SpellCast(
+                        g.spell_cast_prompt_for_payment(actor, spell, staged)
+                            .unwrap(),
+                    )
+                },
+                |h| {
+                    if staged {
+                        click(h, Role::CheckBox, "Use alternative cost");
+                    }
+                    h.get_by_role_and_label(Role::Label, "Cast without paying the mana cost");
+                    assert!(
+                        h.query_by_role_and_label(Role::RadioButton, "Grizzly Bears")
+                            .is_none()
+                    );
+                    click(h, Role::Button, "Cast spell");
+                },
+                staged,
+            );
+        }
+        case.decisions = [
+            (2, Mana::Black),
+            (5, Mana::Black),
+            (6, Mana::Red),
+            (7, Mana::Red),
+        ]
+        .into_iter()
+        .map(|(source, mana)| Decision {
+            actor,
+            action: Action::TapLand {
+                source: ObjectId(source),
+                mana,
+            },
+        })
+        .chain([Decision {
+            actor,
+            action: Action::CastSpell {
+                spell,
+                payment: [0, 0, 2, 2, 0, 0],
+            },
+        }])
+        .collect();
+        exercise_case(
+            &case.name,
+            &case,
+            &defs,
+            4,
+            |g, actor| {
+                Prompt::SpellCast(g.spell_cast_prompt_for_payment(actor, spell, true).unwrap())
+            },
+            |h| click(h, Role::Button, "Continue to payment"),
+            true,
+        );
+    }
+}
+
+#[test]
 fn murktide_funding_form_selects_public_graveyard_cards_in_both_seats() {
     use mtg_runner::session::Query;
 

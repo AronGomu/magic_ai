@@ -587,6 +587,7 @@ impl Form {
             Action::CastCreature { spell, .. }
             | Action::CastCreatureWithDelve { spell, .. }
             | Action::CastSpell { spell, .. }
+            | Action::CastSpellPaid { spell, .. }
             | Action::CastSpellWithX { spell, .. }
             | Action::Cast { spell, .. }
             | Action::CastPaid { spell, .. }
@@ -677,6 +678,12 @@ impl Form {
                     | CastPayment::AlternativeAndMana { alternative, .. },
                 ..
             }
+            | Action::CastSpellPaid {
+                payment:
+                    CastPayment::Alternative(alternative)
+                    | CastPayment::AlternativeAndMana { alternative, .. },
+                ..
+            }
             | Action::CastDividedDamage {
                 payment:
                     CastPayment::Alternative(alternative)
@@ -694,6 +701,10 @@ impl Form {
                 }
             },
             Action::CastPaid {
+                payment: CastPayment::Phyrexian { life_symbols, .. },
+                ..
+            }
+            | Action::CastSpellPaid {
                 payment: CastPayment::Phyrexian { life_symbols, .. },
                 ..
             }
@@ -1297,6 +1308,32 @@ impl Form {
                         payment: [0; 6],
                     }),
                 )
+            }
+            Prompt::SpellCast(p) if p.alternative.is_some() => {
+                let alternative = p.alternative.as_ref()?;
+                ui.heading(format!("Cast {}", name(&names, p.spell)));
+                let mana_payable = matches!(cast_form, CastForm::Pooled)
+                    .then(|| p.cost.mana_payment(p.available).is_some());
+                let payment = self.payment(
+                    ui,
+                    &p.cost,
+                    p.available,
+                    mana_payable,
+                    (Some(&alternative.choice), &alternative.cost, None),
+                    &names,
+                );
+                let cost = cast_payment_cost(&p.cost, &alternative.cost, payment.as_ref());
+                let action = payment.map(|payment| match payment {
+                    CastPayment::Mana(payment) => Action::CastSpell {
+                        spell: p.spell,
+                        payment,
+                    },
+                    payment => Action::CastSpellPaid {
+                        spell: p.spell,
+                        payment,
+                    },
+                });
+                cast_form.finish(ui, "Cast spell", cost, action)
             }
             Prompt::CreatureCast(p) | Prompt::SpellCast(p) => {
                 let title = p.adventure.clone().unwrap_or_else(|| name(&names, p.spell));
@@ -2064,6 +2101,9 @@ impl Form {
                 return announce_payment(ui, label, cost, Some(resolve(Some(Box::new(action)))));
             }
             ResolutionCastOptions::Split(cast) => Prompt::SplitCast(cast.clone()),
+            ResolutionCastOptions::Untargeted(cast) if cast.alternative.is_some() => {
+                Prompt::SpellCast(cast.clone())
+            }
             ResolutionCastOptions::Untargeted(cast) => {
                 let (cost, action) = self.untargeted_announcement(ui, cast)?;
                 return announce_payment(ui, label, &cost, Some(resolve(Some(Box::new(action)))));

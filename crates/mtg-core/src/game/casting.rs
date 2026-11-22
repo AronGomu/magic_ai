@@ -945,11 +945,19 @@ pub(super) fn announce(
             alternative,
         } => cast(defs, s, actor, *spell, *target, None, Some(alternative)),
         Action::CastSpell { spell, payment } => {
+            resolution::cast(defs, s, actor, *spell, None, &CastPayment::Mana(*payment))
+        }
+        Action::CastSpellPaid { spell, payment } => {
             resolution::cast(defs, s, actor, *spell, None, payment)
         }
-        Action::CastSpellWithX { spell, x, payment } => {
-            resolution::cast(defs, s, actor, *spell, Some(*x), payment)
-        }
+        Action::CastSpellWithX { spell, x, payment } => resolution::cast(
+            defs,
+            s,
+            actor,
+            *spell,
+            Some(*x),
+            &CastPayment::Mana(*payment),
+        ),
         Action::CastCreature { spell, payment } => {
             turns::cast_creature(defs, s, actor, *spell, &[], payment)
         }

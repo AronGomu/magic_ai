@@ -906,7 +906,15 @@ impl<'a> Game<'a> {
                 None,
             )
         };
-        if !staged && !can_pay(&cost, &available) {
+        let alternative = if let Definition::AlternativeSpell { alternative, .. } = def
+            && let Some(choice) = casting::alternative_prompt(defs, s, actor, spell, alternative)
+        {
+            let cost = permissions::spell_cost(defs, s, actor, spell, &ManaCost::default())?;
+            (staged || can_pay(&cost, &available)).then_some(AlternativeCastOption { choice, cost })
+        } else {
+            None
+        };
+        if !staged && !can_pay(&cost, &available) && alternative.is_none() {
             return Err(Error::Payment);
         }
         Ok(CostPrompt {
@@ -917,6 +925,7 @@ impl<'a> Game<'a> {
             adventure: adventure.map(str::to_owned),
             x,
             delve: None,
+            alternative,
         })
     }
     pub fn resolution_prompt(&self, actor: Player) -> Result<Option<ResolutionPrompt>, Error> {
@@ -1340,7 +1349,9 @@ fn spell_definition<'a>(
         Definition::Creature { .. } if definition.has_variable_mana_cost() => {
             Ok((turns::creature_definition(defs, s, actor, id)?, None))
         }
-        Definition::Spell { timing, .. } | Definition::VariableSpell { timing, .. } => {
+        Definition::Spell { timing, .. }
+        | Definition::AlternativeSpell { timing, .. }
+        | Definition::VariableSpell { timing, .. } => {
             if *timing == SpellTiming::Sorcery && !permissions::sorcery_timing(s, actor, id) {
                 return Err(Error::Timing);
             }
@@ -1371,42 +1382,35 @@ pub(super) fn cast(
     actor: Player,
     id: ObjectId,
     x: Option<u16>,
-    payment: &[u16; 6],
+    payment: &CastPayment,
 ) -> Result<(), Error> {
     let (definition, adventure) = spell_definition(defs, s, actor, id)?;
     let printed = definition.mana_cost().expect("castable spell has a cost");
     if x.is_some() != definition.has_variable_mana_cost() {
         return Err(Error::Choice);
     }
-    let (object, cost_choice) = if let Some(x) = x {
+    let variable_payment = match (x, payment) {
+        (Some(x), CastPayment::Mana(mana)) => Some((x, mana)),
+        (Some(_), _) => return Err(Error::Payment),
+        (None, _) => None,
+    };
+    let (object, cost_choice) = if let Some((x, mana)) = variable_payment {
         let free = permissions::free(s, actor, id);
         let (cost, variable) = spell_costs::for_variable_spell(defs, s, actor, id, printed)?;
         let total = variable.total(&cost, x)?;
-        mana_payment::Scope::for_spell(defs, s, id).spend(defs, s, actor, &total, payment)?;
+        mana_payment::Scope::for_spell(defs, s, id).spend(defs, s, actor, &total, mana)?;
         (
             casting::move_to_stack(defs, s, actor, id)?,
             free.then_some(CastCostChoice::WithoutManaCost),
         )
     } else if let Some(name) = adventure {
-        casting::cast_adventure(
-            defs,
-            s,
-            actor,
-            id,
-            name,
-            printed,
-            &CastPayment::Mana(*payment),
-        )?
+        casting::cast_adventure(defs, s, actor, id, name, printed, payment)?
     } else {
-        let cost_choice = casting::pay_cost(
-            defs,
-            s,
-            actor,
-            id,
-            printed,
-            None,
-            &CastPayment::Mana(*payment),
-        )?;
+        let alternative = match definition {
+            Definition::AlternativeSpell { alternative, .. } => Some(alternative),
+            _ => None,
+        };
+        let cost_choice = casting::pay_cost(defs, s, actor, id, printed, alternative, payment)?;
         (casting::move_to_stack(defs, s, actor, id)?, cost_choice)
     };
     s.stack.push(Spell {
@@ -1415,21 +1419,28 @@ pub(super) fn cast(
         controller: actor,
         kind: match definition {
             Definition::Spell { instructions, .. }
+            | Definition::AlternativeSpell { instructions, .. }
             | Definition::VariableSpell { instructions, .. } => SpellKind::Instructions {
                 instructions: instructions.clone(),
                 x,
             },
-            Definition::Creature { .. } => SpellKind::VariableCreature {
-                x: x.expect("variable creature requires X"),
-                mana_spent: payment.iter().copied().map(u32::from).sum(),
-            },
-            Definition::VariableArtifact { .. } => SpellKind::VariableArtifact {
-                x: x.expect("variable artifact requires X"),
-                colors_spent: Color::ALL
-                    .into_iter()
-                    .filter(|&color| payment[Mana::from(color).index()] != 0)
-                    .collect(),
-            },
+            Definition::Creature { .. } => {
+                let (x, mana) = variable_payment.expect("variable creature requires X");
+                SpellKind::VariableCreature {
+                    x,
+                    mana_spent: mana.iter().copied().map(u32::from).sum(),
+                }
+            }
+            Definition::VariableArtifact { .. } => {
+                let (x, mana) = variable_payment.expect("variable artifact requires X");
+                SpellKind::VariableArtifact {
+                    x,
+                    colors_spent: Color::ALL
+                        .into_iter()
+                        .filter(|&color| mana[Mana::from(color).index()] != 0)
+                        .collect(),
+                }
+            }
             _ => SpellKind::Permanent,
         },
     });

@@ -61,6 +61,7 @@ pub(super) fn template<'a>(
                     | Definition::SplitSpell { .. }
                     | Definition::DividedCreatureDamage { .. }
                     | Definition::Spell { .. }
+                    | Definition::AlternativeSpell { .. }
                     | Definition::VariableSpell { .. }
             )
         )
@@ -173,6 +174,7 @@ pub(super) fn cast(
         | Action::CastDividedDamage { spell, .. }
         | Action::CastReplicate { spell, .. }
         | Action::CastSpell { spell, .. }
+        | Action::CastSpellPaid { spell, .. }
         | Action::CastSpellWithX { spell, .. }
             if *spell == copy =>
         {
