@@ -752,13 +752,7 @@ fn wail_rechecks_player_hexproof_and_bypasses_draw_replacements() {
             ],
         ));
         g.pair();
-        if let Some(Prompt::Resolution(ResolutionPrompt::Amass { .. })) =
-            g.0.observe(other).unwrap().prompt
-        {
-            g.act(Action::Resolve {
-                choice: ResolutionChoice::Amass { army: None },
-            });
-        }
+        card(&g, actor, "Zombie Army Token", Battlefield);
         g.pair();
         choose_keep(&mut g, actor, "Ponder");
         assert_eq!(g.view(other).state.own_hand[0].card, "Forest");
