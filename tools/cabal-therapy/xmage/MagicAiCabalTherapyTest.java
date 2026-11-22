@@ -77,7 +77,7 @@ public class MagicAiCabalTherapyTest extends CardTestPlayerBase {
         int[] counters = new int[2];
         runCode("Therapy before announcement", 1, MAIN, actor, (info, player, game) -> {
             physical[0] = (flashback ? player.getGraveyard() : player.getHand()).getCards(game).stream()
-                    .filter(card -> card.getName().equals(THERAPY)).findFirst().orElseThrow().getId();
+                    .filter(card -> card.getName().equals(THERAPY)).findFirst().orElseThrow(() -> new AssertionError(THERAPY)).getId();
             counters[0] = game.getState().getZoneChangeCounter(physical[0]);
         });
         if (flashback) {
@@ -90,7 +90,7 @@ public class MagicAiCabalTherapyTest extends CardTestPlayerBase {
         if (choice != null) setChoice(actor, choice);
         runCode("Therapy on the stack", 1, MAIN, actor, (info, player, game) -> {
             Spell spell = game.getStack().stream().filter(Spell.class::isInstance).map(Spell.class::cast)
-                    .filter(item -> item.getName().equals(THERAPY)).findFirst().orElseThrow();
+                    .filter(item -> item.getName().equals(THERAPY)).findFirst().orElseThrow(() -> new AssertionError(THERAPY));
             assertEquals(physical[0], spell.getCard().getId());
             counters[1] = game.getState().getZoneChangeCounter(physical[0]);
             assertNotEquals(counters[0], counters[1]);
