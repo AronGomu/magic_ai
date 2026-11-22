@@ -578,12 +578,26 @@ pub(super) fn creature_subtypes(
     state: &State,
     id: ObjectId,
 ) -> Option<BTreeSet<String>> {
-    creature_stats(defs, state, id)?;
-    let object = &state.objects[&id];
-    if let Some(value) = continuous::current(defs, state, id) {
-        return Some(value.subtypes);
+    let object = state.objects.get(&id)?;
+    if object.zone != Zone::Battlefield {
+        return None;
     }
-    let mut types = defs.creature_subtypes(state.faces(object).effective);
+    if let Some(value) = continuous::current(defs, state, id) {
+        return value
+            .types
+            .contains(&CardType::Creature)
+            .then_some(value.subtypes);
+    }
+    let face = state.faces(object);
+    if !face
+        .definition(defs)
+        .card_types()
+        .contains(&CardType::Creature)
+    {
+        return None;
+    }
+    let mut types = defs.creature_subtypes(face.effective);
+    types.extend(object.copy_additions.creature_subtypes.iter().cloned());
     types.extend(object.added_subtypes.iter().cloned());
     Some(types)
 }

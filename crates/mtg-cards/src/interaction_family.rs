@@ -784,6 +784,18 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         );
         defs.insert(
+            "Shoot the Sheriff".into(),
+            Definition::TargetedSpell {
+                cost: ManaCost {
+                    generic: 1,
+                    required: [0, 0, 1, 0, 0, 0],
+                    ..Default::default()
+                },
+                timing: SpellTiming::Instant,
+                effect: Effect::DestroyNonOutlawCreature,
+            },
+        );
+        defs.insert(
             "Fatal Push".into(),
             Definition::TargetedSpell {
                 cost: ManaCost {

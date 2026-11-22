@@ -31,6 +31,15 @@ pub trait RulesPolicy {
     ) -> Result<Action, String>;
 }
 
+pub(crate) fn cast_actor(view: &View, actor: mtg_core::Player) -> bool {
+    view.state.actor == actor
+        && view
+            .resolving
+            .as_ref()
+            .map_or(view.state.priority, |r| r.decision_actor)
+            == actor
+}
+
 #[derive(Default)]
 pub struct DamagePolicy;
 impl DamagePolicy {
@@ -40,7 +49,7 @@ impl DamagePolicy {
         budget: &mut WorkBudget,
     ) -> Result<(Target, Option<Player>), String> {
         budget.spend(1)?;
-        if view.state.actor != prompt.actor || view.state.priority != prompt.actor {
+        if !cast_actor(view, prompt.actor) {
             return Err("prompt actor does not match observation/priority".into());
         }
         // Decline the gift when a creature is already a legal target.

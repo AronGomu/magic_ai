@@ -1,0 +1,67 @@
+[
+  {
+    "name": "ordinary",
+    "caster": [["Swamp", "Battlefield"], ["Island", "Battlefield"], ["Grizzly Bears", "Battlefield"], ["Dauthi Voidwalker", "Battlefield"]],
+    "opponent": [["Child of Night", "Battlefield"], ["Mishra's Bauble", "Battlefield"]],
+    "target": "Grizzly Bears",
+    "initial_targets": ["Child of Night", "Grizzly Bears"],
+    "end_zone": "Graveyard"
+  },
+  {
+    "name": "ability-loss-keeps-outlaw-type",
+    "caster": [["Swamp", "Battlefield"], ["Island", "Battlefield"], ["Island", "Battlefield"], ["Unable to Scream", "Hand"]],
+    "opponent": [["Dauthi Voidwalker", "Battlefield"], ["Child of Night", "Battlefield"]],
+    "target": "Child of Night",
+    "before": "Unable to Scream",
+    "before_target": "Dauthi Voidwalker",
+    "initial_targets": ["Child of Night"],
+    "end_zone": "Graveyard"
+  },
+  {
+    "name": "loses-outlaw-type",
+    "caster": [["Swamp", "Battlefield"], ["Swamp", "Battlefield"], ["Island", "Battlefield"], ["Island", "Battlefield"], ["Nameless Inversion", "Hand"]],
+    "opponent": [["Witch of the Moors", "Battlefield"], ["Child of Night", "Battlefield"]],
+    "target": "Witch of the Moors",
+    "before": "Nameless Inversion",
+    "initial_targets": ["Child of Night"],
+    "ready_targets": ["Child of Night", "Witch of the Moors"],
+    "end_zone": "Graveyard",
+    "fixture_only": true
+  },
+  {
+    "name": "gains-outlaw-type",
+    "caster": [["Swamp", "Battlefield"], ["Island", "Battlefield"]],
+    "opponent": [["Grizzly Bears", "Battlefield"], ["Forest", "Battlefield"], ["Island", "Battlefield"], ["Wings of Velis Vel", "Hand"]],
+    "target": "Grizzly Bears",
+    "response": "Wings of Velis Vel",
+    "initial_targets": ["Grizzly Bears"],
+    "end_zone": "Battlefield",
+    "fixture_only": true
+  },
+  {
+    "name": "target-exiled",
+    "caster": [["Swamp", "Battlefield"], ["Island", "Battlefield"], ["Grizzly Bears", "Battlefield"]],
+    "opponent": [["Child of Night", "Battlefield"], ["Plains", "Battlefield"], ["Swords to Plowshares", "Hand"]],
+    "target": "Grizzly Bears",
+    "response": "Swords to Plowshares",
+    "initial_targets": ["Child of Night", "Grizzly Bears"],
+    "end_zone": "Exile"
+  },
+  {
+    "name": "graveyard-replacement",
+    "caster": [["Swamp", "Battlefield"], ["Island", "Battlefield"], ["Grizzly Bears", "Battlefield"]],
+    "opponent": [["Dauthi Voidwalker", "Battlefield"]],
+    "target": "Grizzly Bears",
+    "initial_targets": ["Grizzly Bears"],
+    "end_zone": "Exile"
+  },
+  {
+    "name": "indestructible-and-outlaws",
+    "caster": [["Swamp", "Battlefield"], ["Island", "Battlefield"], ["Dauthi Voidwalker", "Battlefield"]],
+    "opponent": [["Royal Assassin", "Battlefield"], ["Cateran Persuader", "Battlefield"], ["Fathom Fleet Firebrand", "Battlefield"], ["Witch of the Moors", "Battlefield"], ["Universal Automaton", "Battlefield"], ["Darksteel Gargoyle", "Battlefield"], ["Novice Occultist", "Battlefield"], ["Mishra's Bauble", "Battlefield"]],
+    "target": "Darksteel Gargoyle",
+    "initial_targets": ["Darksteel Gargoyle", "Novice Occultist"],
+    "end_zone": "Battlefield",
+    "fixture_only": true
+  }
+]

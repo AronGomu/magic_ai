@@ -1,0 +1,427 @@
+{
+  "barrowgoyf_basis": "Hypothetical definition membership pending companion integration",
+  "base_commit": "ce7ebc5cf60a9ad101919cf9a00b16498bf5c7a0",
+  "catalogue_sha256": "3f1c8a6fd51d0682c839f10275369d30b2d33e0e6dc4659b2268164acfdcb8b9",
+  "clause": {
+    "face": 0,
+    "oracle_text": "Destroy target non-outlaw creature. (Assassins, Mercenaries, Pirates, Rogues, and Warlocks are outlaws. Everyone else is fair game.)",
+    "paragraph_id": "82afbfe441bb4ec630d1db1f2eb1a16425b72aab1107db4bf7f2691043e52e11"
+  },
+  "compiled_names_missing_from_source_scanner": [
+    "Rough",
+    "Tumble",
+    "Veil of Summer"
+  ],
+  "compiled_turn_definitions": {
+    "base": 169,
+    "with_shoot_the_sheriff": 170
+  },
+  "definition_basis": "Compiled turn catalogue matched to frozen canonical and front-face names",
+  "definition_complete_variants": {
+    "base": 129,
+    "with_barrowgoyf": 129,
+    "with_both": 130,
+    "with_shoot_the_sheriff": 129
+  },
+  "face": {
+    "cmc": 2.0,
+    "color_identity": [
+      "B"
+    ],
+    "colors": [
+      "B"
+    ],
+    "keywords": [],
+    "layout": "normal",
+    "mana_cost": "{1}{B}",
+    "name": "Shoot the Sheriff",
+    "oracle_text": "Destroy target non-outlaw creature. (Assassins, Mercenaries, Pirates, Rogues, and Warlocks are outlaws. Everyone else is fair game.)",
+    "type_line": "Instant"
+  },
+  "frozen_variants": 1595,
+  "inputs_sha256": {
+    "crates/mtg-cards/src/bilbo_family.rs": "7d7f3f30abb6edc44efdebce33d626626b2943ab75765d513ce6a6d8598d7ce9",
+    "crates/mtg-cards/src/brazen_borrower_family.rs": "43502a6311afa6cdbb8bb1dc50b4e0bd104453485db420648552d0eaac6bf6e5",
+    "crates/mtg-cards/src/cantrip_family.rs": "f25a5a151c79bf512a1265dc7bdfd0c3e8b313b1ca33d86fa9efe0bd5fad1f4c",
+    "crates/mtg-cards/src/chandra_family.rs": "b3443bcf3847a30a28252fed800d22bce3b5aba2d9edb4628168702758f89fe8",
+    "crates/mtg-cards/src/combat_family.rs": "0675dd3a72895463307a53d61e3728473740669b545bb63c931605bc6762ef26",
+    "crates/mtg-cards/src/damage_family.rs": "c1f22731e66b8c9900cc8ed1f899e8c78ad3163970bd6c635a54c0fea21b2e4c",
+    "crates/mtg-cards/src/dauthi.rs": "f65ae55e9daf737bc9b8b5422df87297c35f495af72933a854ec20d5f9d7fa6e",
+    "crates/mtg-cards/src/delver_family.rs": "f3284d147209af50523dd0211c5748fcac5fb77b4b9a99b73081b453b3217361",
+    "crates/mtg-cards/src/devour.rs": "79b52b5f709445c95c58cb6c8cfb59616138cebfd04f0dc8ba092e1c806b60a8",
+    "crates/mtg-cards/src/engineered_explosives_family.rs": "40271b8d7936f2eb90a7a1cba3063a159b73463bdaf6f26f3877c3b90eb0972e",
+    "crates/mtg-cards/src/ethereal_forager_family.rs": "255c29c22bcbbbdb2a1699be332f6d32752a2d3a7d055e857daff025ec01dcdd",
+    "crates/mtg-cards/src/graveyard_lands_family.rs": "8431c95d85a3598e0ca449cb181e5698c87592082f0b7e2efca9e409f9928083",
+    "crates/mtg-cards/src/gust.rs": "8ec7e44eac501d221a84987b14dec38b70d1ee3a762fe957f088c7d0e28bd0ec",
+    "crates/mtg-cards/src/interaction_family.rs": "175909c54cf0dabf1f9892d934857f607baea85401bd39312d00e716ef6af09f",
+    "crates/mtg-cards/src/lib.rs": "045abeb6532032b14f92652f7a55a636083d09876866d249a2d82a4694ab8a4c",
+    "crates/mtg-cards/src/mill_watchers.rs": "2bcbfa262120df542f3147bc20aad476419648140f3b1f9ce04238363b72a234",
+    "crates/mtg-cards/src/soul_guide_lantern_family.rs": "2b2d73985025feb001a50443ba8d3af14506cf87cee5538f80c5a1e1769a2c48",
+    "crates/mtg-cards/src/spells_tokens_family.rs": "a6269d8e0f11ba725127dc188748d9bcc40dd8651c8040474c9a5a65f97a0b1c",
+    "crates/mtg-cards/src/tamiyo_family.rs": "861a1b02c07519be75ac56164799cd565d9a94e134e5d9717285abbb6a254e5f",
+    "data/card-matrix.json": "931ac221c271346c716d2b3dca30941e58a0cc63d3e9ce372561c89615997d78",
+    "data/card-mechanic-reviews.json": "665ce1729a11533be5894afc52684442cd2d971958bb0dbebd150cb659168c23",
+    "data/oracle/bulk-catalog.json": "786ae95c0491fc5f7ca4fbe1bef71e4c94419bdd0c1504e70d5c1344dc6bef32",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "data/selected-pool/frozen/admission.json": "056efdecf57ca03e52dfefb4100c77df070197c1ffe5d8540df2a7646c74b19b",
+    "data/selected-pool/frozen/pool.json": "1518509729c55dcf65edba97e3452e55fbb26f9305b3bf1642ac38888907bf13",
+    "docs/GRILL_2026_11_14_rust_mtg/legacy-scope/provisional-card-names.txt": "4598b6dddaaef569171064c81b7fb5174bd98d89e04d25bb0871a5d881d5b138",
+    "docs/coverage/c03/backlog.json": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b",
+    "tickets/parallel-implementation/selected/card-2038138e-2e52-41e4-90fc-443fa054c5c0.md": "b77737e1db9205cba9a8ad171a23167cd162f86ccb01da6219f1bd45b90f4582",
+    "tickets/parallel-implementation/selected/card-74c0164c-130f-4572-9066-626c77f6e2ff.md": "13caf9fff1466b63acb123bd9ae2a717d2cd4bff295cfb99bab68908773e6200"
+  },
+  "name": "Shoot the Sheriff",
+  "newly_definition_complete_variants": {
+    "with_barrowgoyf": [],
+    "with_both": [
+      "6413a026f5a91120a13012a242a0fa8dad01d081294442d5cdbd4092f30ff4f2"
+    ],
+    "with_shoot_the_sheriff": []
+  },
+  "oracle_id": "2038138e-2e52-41e4-90fc-443fa054c5c0",
+  "oracle_source_binding": {
+    "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "object_sha256": "dc5d5e41146d4ac517f8dd21e61272ba88a9c590ea17d096f6a3bb04a91d4d17",
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "uri": "https://api.scryfall.com/cards/180d6528-c524-4bb8-8a72-b3775cd2c177"
+  },
+  "qualification_granted": false,
+  "rules_paragraphs_sha256": {
+    "110.4a": "a78666924b06ef97f359ff81342eddf1d59dd4c488b9b687c1a9690d99358c1c",
+    "115.1a": "df411e629794d1c56c50f0bdf2cb6838844513f818e0ea444e1122a2568c4a9a",
+    "205.3m": "830d5a9168354cdd9465c0b0d789a6fab90638d7787a3896f2c5d2718fa3e9aa",
+    "304.1": "015f19bc1064bb92a6309edf250ac74ad02754aa7d32cec3049023cab759940f",
+    "400.7": "cecd4e29bd49598e6b268456385ca119beff77fc43dac8121de5fcdeb5024e98",
+    "601.2c": "2e68e453a443fd2bc4ac361f48a844d572a04ff0f7113b5c11220293e848bec4",
+    "601.2f": "0e5bab9baa20723de7bca986f8aad67092fb5cb90121850d21971bc7c6ec7df8",
+    "601.2g": "2e1360bd5e7e13b76ca1eb35e53e1958252a84074b0d270c0d7c697834e5c24e",
+    "601.2h": "2e288961acdbc8a8f9b787d9b9b45585aa0d0abec6c496033750f078cf76727f",
+    "608.2b": "86d54f6f6f03d52decaea9892ce74f682fcfa43a93e612930b3a2564a3c4c542",
+    "608.2n": "ae9d5b939cbe5569a44fbed371cda067b46f2d278549b77dd04b91dad3f5f16e",
+    "613.1d": "a35adc2c8389013ba540687337d2dacf287d5328957c3951a39964c09cb7bf03",
+    "614.6": "75c176bf99c671a8a80bea37c2515e057ac786c7fa0dc72781cda5b908922149",
+    "700.12": "20f32c3fa0ead734670cc7f814108fca6a0235c2bbe309503c61a6f5169b688c",
+    "701.8a": "8b1e29d305c15856a6bacedfe2ea33dcaa949fddad656aee3ab38a16131d7b0f",
+    "701.8c": "55e13d2c518ef47679dfc17c55bffaca3aed23e718b2bdcf42d936f5d1f3a7f1",
+    "702.11b": "3020195e04ad0b9fe3616ae2774bbd84ba00cde61a25b1545893ae2e1b1e9395",
+    "702.12b": "3c72b30ca93aaaeda1592032e9e16fdae6d266f09237da5c8d9593311e48243c",
+    "702.16b": "7f0881a9ed80889c5d4ff03c7d104b19fbb391b054232e69986bca4d07a4fec8",
+    "702.18a": "f9ba8bd0ffbfe8d46e946b4b917d2a84b42b8182690bc7ed9e579713de08a985",
+    "702.21a": "90a69da9509895f791e5f43677d89ee9f21aa2d91644ed944af10885e0bdd538",
+    "702.73a": "31dbac5549847f6e3efa14f7f1642c971e526ba6c0708b5972a806df43006f71"
+  },
+  "selected_definitions": {
+    "base": 123,
+    "with_barrowgoyf": 124,
+    "with_both": 125,
+    "with_shoot_the_sheriff": 124
+  },
+  "selected_identities": 745,
+  "sheriff_variants": {
+    "0b000f6bc330f2417bf4ff334c40f6c667035788cfee24f12126fdb87ec34a36": {
+      "barrowgoyf_copies": {
+        "main": 1,
+        "sideboard": 1
+      },
+      "deck_sizes": {
+        "main": 60,
+        "sideboard": 15
+      },
+      "missing": {
+        "base": [
+          {
+            "name": "Shoot the Sheriff",
+            "oracle_id": "2038138e-2e52-41e4-90fc-443fa054c5c0"
+          },
+          {
+            "name": "Snuff Out",
+            "oracle_id": "324824cb-f938-401c-b9b5-d8908b431ef0"
+          },
+          {
+            "name": "Baleful Strix",
+            "oracle_id": "37688720-03de-4eca-a82d-a0afe8d58adc"
+          },
+          {
+            "name": "Barrowgoyf",
+            "oracle_id": "74c0164c-130f-4572-9066-626c77f6e2ff"
+          },
+          {
+            "name": "Toxic Deluge",
+            "oracle_id": "afaef788-34d1-460b-b884-9d7ae6ddeb18"
+          },
+          {
+            "name": "Hurkyl's Recall",
+            "oracle_id": "ed1e5d24-c8a8-48fe-a88f-1003ad432477"
+          },
+          {
+            "name": "Kaito, Bane of Nightmares",
+            "oracle_id": "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+          }
+        ],
+        "with_barrowgoyf": [
+          {
+            "name": "Shoot the Sheriff",
+            "oracle_id": "2038138e-2e52-41e4-90fc-443fa054c5c0"
+          },
+          {
+            "name": "Snuff Out",
+            "oracle_id": "324824cb-f938-401c-b9b5-d8908b431ef0"
+          },
+          {
+            "name": "Baleful Strix",
+            "oracle_id": "37688720-03de-4eca-a82d-a0afe8d58adc"
+          },
+          {
+            "name": "Toxic Deluge",
+            "oracle_id": "afaef788-34d1-460b-b884-9d7ae6ddeb18"
+          },
+          {
+            "name": "Hurkyl's Recall",
+            "oracle_id": "ed1e5d24-c8a8-48fe-a88f-1003ad432477"
+          },
+          {
+            "name": "Kaito, Bane of Nightmares",
+            "oracle_id": "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+          }
+        ],
+        "with_both": [
+          {
+            "name": "Snuff Out",
+            "oracle_id": "324824cb-f938-401c-b9b5-d8908b431ef0"
+          },
+          {
+            "name": "Baleful Strix",
+            "oracle_id": "37688720-03de-4eca-a82d-a0afe8d58adc"
+          },
+          {
+            "name": "Toxic Deluge",
+            "oracle_id": "afaef788-34d1-460b-b884-9d7ae6ddeb18"
+          },
+          {
+            "name": "Hurkyl's Recall",
+            "oracle_id": "ed1e5d24-c8a8-48fe-a88f-1003ad432477"
+          },
+          {
+            "name": "Kaito, Bane of Nightmares",
+            "oracle_id": "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+          }
+        ],
+        "with_shoot_the_sheriff": [
+          {
+            "name": "Snuff Out",
+            "oracle_id": "324824cb-f938-401c-b9b5-d8908b431ef0"
+          },
+          {
+            "name": "Baleful Strix",
+            "oracle_id": "37688720-03de-4eca-a82d-a0afe8d58adc"
+          },
+          {
+            "name": "Barrowgoyf",
+            "oracle_id": "74c0164c-130f-4572-9066-626c77f6e2ff"
+          },
+          {
+            "name": "Toxic Deluge",
+            "oracle_id": "afaef788-34d1-460b-b884-9d7ae6ddeb18"
+          },
+          {
+            "name": "Hurkyl's Recall",
+            "oracle_id": "ed1e5d24-c8a8-48fe-a88f-1003ad432477"
+          },
+          {
+            "name": "Kaito, Bane of Nightmares",
+            "oracle_id": "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+          }
+        ]
+      },
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "sheriff_copies": {
+        "main": 0,
+        "sideboard": 1
+      }
+    },
+    "6413a026f5a91120a13012a242a0fa8dad01d081294442d5cdbd4092f30ff4f2": {
+      "barrowgoyf_copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "deck_sizes": {
+        "main": 60,
+        "sideboard": 15
+      },
+      "missing": {
+        "base": [
+          {
+            "name": "Shoot the Sheriff",
+            "oracle_id": "2038138e-2e52-41e4-90fc-443fa054c5c0"
+          },
+          {
+            "name": "Barrowgoyf",
+            "oracle_id": "74c0164c-130f-4572-9066-626c77f6e2ff"
+          }
+        ],
+        "with_barrowgoyf": [
+          {
+            "name": "Shoot the Sheriff",
+            "oracle_id": "2038138e-2e52-41e4-90fc-443fa054c5c0"
+          }
+        ],
+        "with_both": [],
+        "with_shoot_the_sheriff": [
+          {
+            "name": "Barrowgoyf",
+            "oracle_id": "74c0164c-130f-4572-9066-626c77f6e2ff"
+          }
+        ]
+      },
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "sheriff_copies": {
+        "main": 0,
+        "sideboard": 1
+      }
+    }
+  },
+  "source_scanner_names_missing_from_compiled": [],
+  "variant_completed_with_pair": "6413a026f5a91120a13012a242a0fa8dad01d081294442d5cdbd4092f30ff4f2",
+  "variant_counts_by_missing_identities": {
+    "base": {
+      "0": 129,
+      "2": 2,
+      "3": 3,
+      "4": 60,
+      "5": 74,
+      "6": 63,
+      "7": 38,
+      "8": 62,
+      "9": 72,
+      "10": 104,
+      "11": 78,
+      "12": 92,
+      "13": 91,
+      "14": 71,
+      "15": 59,
+      "16": 59,
+      "17": 48,
+      "18": 36,
+      "19": 28,
+      "20": 28,
+      "21": 30,
+      "22": 64,
+      "23": 84,
+      "24": 88,
+      "25": 82,
+      "26": 33,
+      "27": 14,
+      "28": 1,
+      "31": 1,
+      "56": 1
+    },
+    "with_barrowgoyf": {
+      "0": 129,
+      "1": 1,
+      "2": 1,
+      "3": 11,
+      "4": 89,
+      "5": 70,
+      "6": 47,
+      "7": 26,
+      "8": 65,
+      "9": 71,
+      "10": 108,
+      "11": 95,
+      "12": 92,
+      "13": 78,
+      "14": 63,
+      "15": 58,
+      "16": 54,
+      "17": 48,
+      "18": 35,
+      "19": 28,
+      "20": 33,
+      "21": 28,
+      "22": 62,
+      "23": 83,
+      "24": 90,
+      "25": 80,
+      "26": 33,
+      "27": 14,
+      "28": 1,
+      "31": 1,
+      "56": 1
+    },
+    "with_both": {
+      "0": 130,
+      "2": 1,
+      "3": 11,
+      "4": 89,
+      "5": 71,
+      "6": 46,
+      "7": 26,
+      "8": 65,
+      "9": 71,
+      "10": 108,
+      "11": 95,
+      "12": 92,
+      "13": 78,
+      "14": 63,
+      "15": 58,
+      "16": 54,
+      "17": 48,
+      "18": 35,
+      "19": 28,
+      "20": 33,
+      "21": 28,
+      "22": 62,
+      "23": 83,
+      "24": 90,
+      "25": 80,
+      "26": 33,
+      "27": 14,
+      "28": 1,
+      "31": 1,
+      "56": 1
+    },
+    "with_shoot_the_sheriff": {
+      "0": 129,
+      "1": 1,
+      "2": 1,
+      "3": 3,
+      "4": 60,
+      "5": 74,
+      "6": 64,
+      "7": 37,
+      "8": 62,
+      "9": 72,
+      "10": 104,
+      "11": 78,
+      "12": 92,
+      "13": 91,
+      "14": 71,
+      "15": 59,
+      "16": 59,
+      "17": 48,
+      "18": 36,
+      "19": 28,
+      "20": 28,
+      "21": 30,
+      "22": 64,
+      "23": 84,
+      "24": 88,
+      "25": 82,
+      "26": 33,
+      "27": 14,
+      "28": 1,
+      "31": 1,
+      "56": 1
+    }
+  }
+}

@@ -235,6 +235,7 @@ pub enum Effect {
         maximum: u32,
         revolt_maximum: u32,
     },
+    DestroyNonOutlawCreature,
     RevealHandDiscardNonland {
         life_loss: u16,
     },
@@ -2679,6 +2680,7 @@ impl<'a> Game<'a> {
                                     | Effect::DestroyArtifactOrEnchantment
                                     | Effect::DestroyPermanentOfColor { .. }
                                     | Effect::DestroyIfColor { .. }
+                                    | Effect::DestroyNonOutlawCreature
                                     | Effect::DestroyCreatureByManaValue { .. } => {
                                         let Target::Object(id) = target else {
                                             unreachable!()
@@ -3154,6 +3156,11 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
                 || damageable::is_type(definitions, &s.state, id, CardType::Planeswalker)),
         Effect::PutCreatureOnLibraryTop => matches!(target, Target::Object(id)
             if damageable::is_type(definitions, &s.state, id, CardType::Creature)),
+        // CR 700.12: any one of these current creature subtypes makes an outlaw.
+        Effect::DestroyNonOutlawCreature => matches!(target, Target::Object(id)
+            if characteristics::creature_subtypes(definitions, &s.state, id).is_some_and(|types|
+                !types.iter().any(|kind| matches!(kind.as_str(),
+                    "Assassin" | "Mercenary" | "Pirate" | "Rogue" | "Warlock")))),
         Effect::Equip
         | Effect::DestroyCreatureByManaValue { .. }
         | Effect::ExchangeControlOrSacrificeSource

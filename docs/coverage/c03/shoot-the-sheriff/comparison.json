@@ -1,0 +1,820 @@
+{
+  "agreement_count": 28,
+  "fixture_sha256": "92cc94f7ec00b38c88aa36df883014d57db8a9870947260864408dfb9066c06f",
+  "qualification_granted": false,
+  "unresolved": [],
+  "windows": {
+    "ability-loss-keeps-outlaw-type-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "505640a411c251eb8593f596d149baee1c2b62d7e0ece0d0710c608d3cf1e5dd",
+        "rust": "9cd151a819133150532e8d623620c3f720e509831897ae0d171c7742fb1e3d69",
+        "xmage": "505640a411c251eb8593f596d149baee1c2b62d7e0ece0d0710c608d3cf1e5dd"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_response": null,
+        "cast": {
+          "black_paid": 1,
+          "controller": "opponent",
+          "mana_paid": 2,
+          "mana_value": 2,
+          "stack_size": 1,
+          "target": "Child of Night"
+        },
+        "initial_targets": [
+          "Child of Night"
+        ],
+        "ready_targets": [
+          "Child of Night"
+        ],
+        "settled": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Shoot the Sheriff"
+            ],
+            [
+              "Child of Night"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_outlaw_types": null,
+          "target_present": false
+        }
+      }
+    },
+    "ability-loss-keeps-outlaw-type-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "505640a411c251eb8593f596d149baee1c2b62d7e0ece0d0710c608d3cf1e5dd",
+        "rust": "9cd151a819133150532e8d623620c3f720e509831897ae0d171c7742fb1e3d69",
+        "xmage": "505640a411c251eb8593f596d149baee1c2b62d7e0ece0d0710c608d3cf1e5dd"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_response": null,
+        "cast": {
+          "black_paid": 1,
+          "controller": "opponent",
+          "mana_paid": 2,
+          "mana_value": 2,
+          "stack_size": 1,
+          "target": "Child of Night"
+        },
+        "initial_targets": [
+          "Child of Night"
+        ],
+        "ready_targets": [
+          "Child of Night"
+        ],
+        "settled": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Shoot the Sheriff"
+            ],
+            [
+              "Child of Night"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_outlaw_types": null,
+          "target_present": false
+        }
+      }
+    },
+    "gains-outlaw-type-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "dddbe4168b3033246a3e53b86047b3a76fac6576a48331ad6113304ef929e7f4",
+        "rust": "cb8d82327e0165ffde5f869030e109d950c3aabd54db9d8748733e4b51c7ce32",
+        "xmage": "dddbe4168b3033246a3e53b86047b3a76fac6576a48331ad6113304ef929e7f4"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_response": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [],
+            [
+              "Wings of Velis Vel"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1,
+          "target_outlaw_types": [
+            "Assassin",
+            "Mercenary",
+            "Pirate",
+            "Rogue",
+            "Warlock"
+          ],
+          "target_present": true
+        },
+        "cast": {
+          "black_paid": 1,
+          "controller": "opponent",
+          "mana_paid": 2,
+          "mana_value": 2,
+          "stack_size": 1,
+          "target": "Grizzly Bears"
+        },
+        "initial_targets": [
+          "Grizzly Bears"
+        ],
+        "ready_targets": [
+          "Grizzly Bears"
+        ],
+        "settled": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Shoot the Sheriff"
+            ],
+            [
+              "Wings of Velis Vel"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_outlaw_types": [
+            "Assassin",
+            "Mercenary",
+            "Pirate",
+            "Rogue",
+            "Warlock"
+          ],
+          "target_present": true
+        }
+      }
+    },
+    "gains-outlaw-type-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "dddbe4168b3033246a3e53b86047b3a76fac6576a48331ad6113304ef929e7f4",
+        "rust": "cb8d82327e0165ffde5f869030e109d950c3aabd54db9d8748733e4b51c7ce32",
+        "xmage": "dddbe4168b3033246a3e53b86047b3a76fac6576a48331ad6113304ef929e7f4"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_response": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [],
+            [
+              "Wings of Velis Vel"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1,
+          "target_outlaw_types": [
+            "Assassin",
+            "Mercenary",
+            "Pirate",
+            "Rogue",
+            "Warlock"
+          ],
+          "target_present": true
+        },
+        "cast": {
+          "black_paid": 1,
+          "controller": "opponent",
+          "mana_paid": 2,
+          "mana_value": 2,
+          "stack_size": 1,
+          "target": "Grizzly Bears"
+        },
+        "initial_targets": [
+          "Grizzly Bears"
+        ],
+        "ready_targets": [
+          "Grizzly Bears"
+        ],
+        "settled": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Shoot the Sheriff"
+            ],
+            [
+              "Wings of Velis Vel"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_outlaw_types": [
+            "Assassin",
+            "Mercenary",
+            "Pirate",
+            "Rogue",
+            "Warlock"
+          ],
+          "target_present": true
+        }
+      }
+    },
+    "graveyard-replacement-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "f348dfe9e243017e199420bd6e20209e523485b788b193a390d118055bd93119",
+        "rust": "f7755559164ef77f87d1b2d7f17d394b8e4e2d039569a3c0166323d9ee9df717",
+        "xmage": "f348dfe9e243017e199420bd6e20209e523485b788b193a390d118055bd93119"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_response": null,
+        "cast": {
+          "black_paid": 1,
+          "controller": "caster",
+          "mana_paid": 2,
+          "mana_value": 2,
+          "stack_size": 1,
+          "target": "Grizzly Bears"
+        },
+        "initial_targets": [
+          "Grizzly Bears"
+        ],
+        "ready_targets": [
+          "Grizzly Bears"
+        ],
+        "settled": {
+          "exile": [
+            [
+              "Grizzly Bears",
+              "Shoot the Sheriff"
+            ],
+            []
+          ],
+          "graveyard": [
+            [],
+            []
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_outlaw_types": null,
+          "target_present": false
+        }
+      }
+    },
+    "graveyard-replacement-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "f348dfe9e243017e199420bd6e20209e523485b788b193a390d118055bd93119",
+        "rust": "f7755559164ef77f87d1b2d7f17d394b8e4e2d039569a3c0166323d9ee9df717",
+        "xmage": "f348dfe9e243017e199420bd6e20209e523485b788b193a390d118055bd93119"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_response": null,
+        "cast": {
+          "black_paid": 1,
+          "controller": "caster",
+          "mana_paid": 2,
+          "mana_value": 2,
+          "stack_size": 1,
+          "target": "Grizzly Bears"
+        },
+        "initial_targets": [
+          "Grizzly Bears"
+        ],
+        "ready_targets": [
+          "Grizzly Bears"
+        ],
+        "settled": {
+          "exile": [
+            [
+              "Grizzly Bears",
+              "Shoot the Sheriff"
+            ],
+            []
+          ],
+          "graveyard": [
+            [],
+            []
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_outlaw_types": null,
+          "target_present": false
+        }
+      }
+    },
+    "indestructible-and-outlaws-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "7d6100fc11798c8806c6f0f8bb71999362be90b871a2d394054cd38f871acc3b",
+        "rust": "1f25cef7c493162e4eb02f068aeafafcef1696f4fecb04fa9a6a62f78b66c2fe",
+        "xmage": "7d6100fc11798c8806c6f0f8bb71999362be90b871a2d394054cd38f871acc3b"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_response": null,
+        "cast": {
+          "black_paid": 1,
+          "controller": "opponent",
+          "mana_paid": 2,
+          "mana_value": 2,
+          "stack_size": 1,
+          "target": "Darksteel Gargoyle"
+        },
+        "initial_targets": [
+          "Darksteel Gargoyle",
+          "Novice Occultist"
+        ],
+        "ready_targets": [
+          "Darksteel Gargoyle",
+          "Novice Occultist"
+        ],
+        "settled": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Shoot the Sheriff"
+            ],
+            []
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_outlaw_types": [],
+          "target_present": true
+        }
+      }
+    },
+    "indestructible-and-outlaws-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "7d6100fc11798c8806c6f0f8bb71999362be90b871a2d394054cd38f871acc3b",
+        "rust": "1f25cef7c493162e4eb02f068aeafafcef1696f4fecb04fa9a6a62f78b66c2fe",
+        "xmage": "7d6100fc11798c8806c6f0f8bb71999362be90b871a2d394054cd38f871acc3b"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_response": null,
+        "cast": {
+          "black_paid": 1,
+          "controller": "opponent",
+          "mana_paid": 2,
+          "mana_value": 2,
+          "stack_size": 1,
+          "target": "Darksteel Gargoyle"
+        },
+        "initial_targets": [
+          "Darksteel Gargoyle",
+          "Novice Occultist"
+        ],
+        "ready_targets": [
+          "Darksteel Gargoyle",
+          "Novice Occultist"
+        ],
+        "settled": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Shoot the Sheriff"
+            ],
+            []
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_outlaw_types": [],
+          "target_present": true
+        }
+      }
+    },
+    "loses-outlaw-type-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "a602746de2bc4f39e8bb6774bbb5cb5839ebb77d099c0fad70e6ead4a5651faa",
+        "rust": "3dde65141b6e4670f4594fc3d05081be90b3576a869ac7cb388d2ede574a1e3d",
+        "xmage": "a602746de2bc4f39e8bb6774bbb5cb5839ebb77d099c0fad70e6ead4a5651faa"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_response": null,
+        "cast": {
+          "black_paid": 1,
+          "controller": "opponent",
+          "mana_paid": 2,
+          "mana_value": 2,
+          "stack_size": 1,
+          "target": "Witch of the Moors"
+        },
+        "initial_targets": [
+          "Child of Night"
+        ],
+        "ready_targets": [
+          "Child of Night",
+          "Witch of the Moors"
+        ],
+        "settled": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Nameless Inversion",
+              "Shoot the Sheriff"
+            ],
+            [
+              "Witch of the Moors"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_outlaw_types": null,
+          "target_present": false
+        }
+      }
+    },
+    "loses-outlaw-type-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "a602746de2bc4f39e8bb6774bbb5cb5839ebb77d099c0fad70e6ead4a5651faa",
+        "rust": "3dde65141b6e4670f4594fc3d05081be90b3576a869ac7cb388d2ede574a1e3d",
+        "xmage": "a602746de2bc4f39e8bb6774bbb5cb5839ebb77d099c0fad70e6ead4a5651faa"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_response": null,
+        "cast": {
+          "black_paid": 1,
+          "controller": "opponent",
+          "mana_paid": 2,
+          "mana_value": 2,
+          "stack_size": 1,
+          "target": "Witch of the Moors"
+        },
+        "initial_targets": [
+          "Child of Night"
+        ],
+        "ready_targets": [
+          "Child of Night",
+          "Witch of the Moors"
+        ],
+        "settled": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Nameless Inversion",
+              "Shoot the Sheriff"
+            ],
+            [
+              "Witch of the Moors"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_outlaw_types": null,
+          "target_present": false
+        }
+      }
+    },
+    "ordinary-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "d0f59c0f7521e7ab59ad49f6f8d9d97c521bb8e7c50cfcc9173e5647606e8771",
+        "rust": "79bdf444c1b97280347cd55a93343a17b02406b81b676518832193da7b4dfd15",
+        "xmage": "d0f59c0f7521e7ab59ad49f6f8d9d97c521bb8e7c50cfcc9173e5647606e8771"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_response": null,
+        "cast": {
+          "black_paid": 1,
+          "controller": "caster",
+          "mana_paid": 2,
+          "mana_value": 2,
+          "stack_size": 1,
+          "target": "Grizzly Bears"
+        },
+        "initial_targets": [
+          "Child of Night",
+          "Grizzly Bears"
+        ],
+        "ready_targets": [
+          "Child of Night",
+          "Grizzly Bears"
+        ],
+        "settled": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Grizzly Bears",
+              "Shoot the Sheriff"
+            ],
+            []
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_outlaw_types": null,
+          "target_present": false
+        }
+      }
+    },
+    "ordinary-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "d0f59c0f7521e7ab59ad49f6f8d9d97c521bb8e7c50cfcc9173e5647606e8771",
+        "rust": "79bdf444c1b97280347cd55a93343a17b02406b81b676518832193da7b4dfd15",
+        "xmage": "d0f59c0f7521e7ab59ad49f6f8d9d97c521bb8e7c50cfcc9173e5647606e8771"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_response": null,
+        "cast": {
+          "black_paid": 1,
+          "controller": "caster",
+          "mana_paid": 2,
+          "mana_value": 2,
+          "stack_size": 1,
+          "target": "Grizzly Bears"
+        },
+        "initial_targets": [
+          "Child of Night",
+          "Grizzly Bears"
+        ],
+        "ready_targets": [
+          "Child of Night",
+          "Grizzly Bears"
+        ],
+        "settled": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Grizzly Bears",
+              "Shoot the Sheriff"
+            ],
+            []
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_outlaw_types": null,
+          "target_present": false
+        }
+      }
+    },
+    "target-exiled-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "1f0028a5bec8680e4179af8b706bfb140d66285de958e4a26ade7f2363d6de5a",
+        "rust": "2bba57c17f75c242f81b08d80c0cd9d78c1501c1b38cc9558440044208d9062a",
+        "xmage": "1f0028a5bec8680e4179af8b706bfb140d66285de958e4a26ade7f2363d6de5a"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_response": {
+          "exile": [
+            [
+              "Grizzly Bears"
+            ],
+            []
+          ],
+          "graveyard": [
+            [],
+            [
+              "Swords to Plowshares"
+            ]
+          ],
+          "life": [
+            22,
+            20
+          ],
+          "stack_size": 1,
+          "target_outlaw_types": null,
+          "target_present": false
+        },
+        "cast": {
+          "black_paid": 1,
+          "controller": "caster",
+          "mana_paid": 2,
+          "mana_value": 2,
+          "stack_size": 1,
+          "target": "Grizzly Bears"
+        },
+        "initial_targets": [
+          "Child of Night",
+          "Grizzly Bears"
+        ],
+        "ready_targets": [
+          "Child of Night",
+          "Grizzly Bears"
+        ],
+        "settled": {
+          "exile": [
+            [
+              "Grizzly Bears"
+            ],
+            []
+          ],
+          "graveyard": [
+            [
+              "Shoot the Sheriff"
+            ],
+            [
+              "Swords to Plowshares"
+            ]
+          ],
+          "life": [
+            22,
+            20
+          ],
+          "stack_size": 0,
+          "target_outlaw_types": null,
+          "target_present": false
+        }
+      }
+    },
+    "target-exiled-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "1f0028a5bec8680e4179af8b706bfb140d66285de958e4a26ade7f2363d6de5a",
+        "rust": "2bba57c17f75c242f81b08d80c0cd9d78c1501c1b38cc9558440044208d9062a",
+        "xmage": "1f0028a5bec8680e4179af8b706bfb140d66285de958e4a26ade7f2363d6de5a"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_response": {
+          "exile": [
+            [
+              "Grizzly Bears"
+            ],
+            []
+          ],
+          "graveyard": [
+            [],
+            [
+              "Swords to Plowshares"
+            ]
+          ],
+          "life": [
+            22,
+            20
+          ],
+          "stack_size": 1,
+          "target_outlaw_types": null,
+          "target_present": false
+        },
+        "cast": {
+          "black_paid": 1,
+          "controller": "caster",
+          "mana_paid": 2,
+          "mana_value": 2,
+          "stack_size": 1,
+          "target": "Grizzly Bears"
+        },
+        "initial_targets": [
+          "Child of Night",
+          "Grizzly Bears"
+        ],
+        "ready_targets": [
+          "Child of Night",
+          "Grizzly Bears"
+        ],
+        "settled": {
+          "exile": [
+            [
+              "Grizzly Bears"
+            ],
+            []
+          ],
+          "graveyard": [
+            [
+              "Shoot the Sheriff"
+            ],
+            [
+              "Swords to Plowshares"
+            ]
+          ],
+          "life": [
+            22,
+            20
+          ],
+          "stack_size": 0,
+          "target_outlaw_types": null,
+          "target_present": false
+        }
+      }
+    }
+  }
+}

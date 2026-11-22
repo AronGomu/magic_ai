@@ -1,0 +1,259 @@
+{
+  "base_commit": "ce7ebc5cf60a9ad101919cf9a00b16498bf5c7a0",
+  "comparison_sha256": "feb66173c5a81452d646875f46ab1b0dc284b77b32da957e09506aa5d1fad73d",
+  "focus": {
+    "display_compositor_and_session_bus_unset": true,
+    "host_focus_changed": false,
+    "input": "Engine actions, scripted reference choices, and application-local egui input",
+    "mode": "Headless Session and CLI, JVM AWT headless, in-memory egui forms",
+    "private_xdg_and_java_homes": true,
+    "shared_build_lock": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+    "user_driven_desktop_acceptance": "pending"
+  },
+  "identity_a01_sha256": "571a97b85a7f090369cf1c0386ba1a7a6ff85bb9c44db92a8a11d9171cda778d",
+  "native": {
+    "forge": {
+      "adapter_cases_passed": 14,
+      "archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "classes_manifest_sha256": "56c58ef662886b53a62d1d2ee0dea6dcfec063099be361871d263b633b48a9b3",
+      "jdk": "openjdk version \"27\" 2026-09-15",
+      "logs_sha256": {
+        "adapter.log": "d1e0fc5a22e19e29a6be3132bd208673a8a98b4555ce815f53df52e9f5499c15",
+        "build-lock.log": "2a89d7c31958eab72fc59510670777d1a35e75197aaf74cdbd585664ee86683b",
+        "original-decks.log": "8d01c8dd72b538a81ff9a921318735b6753478cbba7ddcb26e762b1c0306527b",
+        "originals.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sources-check.log": "4fc06097026fc70ae5fdc3ca2a889e7ec5fc667e72a0e26a75bc868b421dfe6e"
+      },
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "originals_passed": [],
+      "projection_sha256": {
+        "ability-loss-keeps-outlaw-type-One.json": "505640a411c251eb8593f596d149baee1c2b62d7e0ece0d0710c608d3cf1e5dd",
+        "ability-loss-keeps-outlaw-type-Two.json": "505640a411c251eb8593f596d149baee1c2b62d7e0ece0d0710c608d3cf1e5dd",
+        "gains-outlaw-type-One.json": "dddbe4168b3033246a3e53b86047b3a76fac6576a48331ad6113304ef929e7f4",
+        "gains-outlaw-type-Two.json": "dddbe4168b3033246a3e53b86047b3a76fac6576a48331ad6113304ef929e7f4",
+        "graveyard-replacement-One.json": "f348dfe9e243017e199420bd6e20209e523485b788b193a390d118055bd93119",
+        "graveyard-replacement-Two.json": "f348dfe9e243017e199420bd6e20209e523485b788b193a390d118055bd93119",
+        "indestructible-and-outlaws-One.json": "7d6100fc11798c8806c6f0f8bb71999362be90b871a2d394054cd38f871acc3b",
+        "indestructible-and-outlaws-Two.json": "7d6100fc11798c8806c6f0f8bb71999362be90b871a2d394054cd38f871acc3b",
+        "loses-outlaw-type-One.json": "a602746de2bc4f39e8bb6774bbb5cb5839ebb77d099c0fad70e6ead4a5651faa",
+        "loses-outlaw-type-Two.json": "a602746de2bc4f39e8bb6774bbb5cb5839ebb77d099c0fad70e6ead4a5651faa",
+        "ordinary-One.json": "d0f59c0f7521e7ab59ad49f6f8d9d97c521bb8e7c50cfcc9173e5647606e8771",
+        "ordinary-Two.json": "d0f59c0f7521e7ab59ad49f6f8d9d97c521bb8e7c50cfcc9173e5647606e8771",
+        "target-exiled-One.json": "1f0028a5bec8680e4179af8b706bfb140d66285de958e4a26ade7f2363d6de5a",
+        "target-exiled-Two.json": "1f0028a5bec8680e4179af8b706bfb140d66285de958e4a26ade7f2363d6de5a"
+      },
+      "reports_sha256": {
+        "TEST-forge.ai.simulation.MagicAiShootTheSheriffTest.xml": "3760d206c8e7ce7a7fb91501b089b7e4fd48dbaca6089bb3dba2c52cc153256f"
+      },
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "source_manifest_sha256": "7f261efdebff638e6e40373d520b30a58427c7cca4306bf1a5a8b28d0978af62",
+      "test_selectors": "MagicAiShootTheSheriffTest"
+    },
+    "xmage": {
+      "adapter_cases_passed": 14,
+      "archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "classes_manifest_sha256": "6813e6faea744bf4cd8bcc0f9a23928514577dc1cd8428b2ec72446c89910a45",
+      "jdk": "openjdk version \"27\" 2026-09-15",
+      "logs_sha256": {
+        "adapter.log": "8743cf1132254cade01929c90294f0ad87e0fea97532b595e95d0586c95c8542",
+        "build-lock.log": "49ea95eef7dde3262a4a3841b080d1f007f8d15f7fc77cb1721aa573f6cdcb52",
+        "originals.log": "ae32a4f8d7d32776b635f76f592ac96bb78247f6a3d12bcf6a902b209ca53f89",
+        "sources-check.log": "6a07cfb0647ff5e5ed51e23e843cecc632ab9502fbd983b5ca2137f3966c50a1"
+      },
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "originals_passed": [
+        {
+          "case": "test_Copy_StopOnLTB_DeathTrigger",
+          "class": "org.mage.test.cards.single.mh3.ShiftingWoodlandTest"
+        },
+        {
+          "case": "test_Copy_StopOnLTB",
+          "class": "org.mage.test.cards.single.mh3.ShiftingWoodlandTest"
+        }
+      ],
+      "projection_sha256": {
+        "ability-loss-keeps-outlaw-type-One.json": "505640a411c251eb8593f596d149baee1c2b62d7e0ece0d0710c608d3cf1e5dd",
+        "ability-loss-keeps-outlaw-type-Two.json": "505640a411c251eb8593f596d149baee1c2b62d7e0ece0d0710c608d3cf1e5dd",
+        "gains-outlaw-type-One.json": "dddbe4168b3033246a3e53b86047b3a76fac6576a48331ad6113304ef929e7f4",
+        "gains-outlaw-type-Two.json": "dddbe4168b3033246a3e53b86047b3a76fac6576a48331ad6113304ef929e7f4",
+        "graveyard-replacement-One.json": "f348dfe9e243017e199420bd6e20209e523485b788b193a390d118055bd93119",
+        "graveyard-replacement-Two.json": "f348dfe9e243017e199420bd6e20209e523485b788b193a390d118055bd93119",
+        "indestructible-and-outlaws-One.json": "7d6100fc11798c8806c6f0f8bb71999362be90b871a2d394054cd38f871acc3b",
+        "indestructible-and-outlaws-Two.json": "7d6100fc11798c8806c6f0f8bb71999362be90b871a2d394054cd38f871acc3b",
+        "loses-outlaw-type-One.json": "a602746de2bc4f39e8bb6774bbb5cb5839ebb77d099c0fad70e6ead4a5651faa",
+        "loses-outlaw-type-Two.json": "a602746de2bc4f39e8bb6774bbb5cb5839ebb77d099c0fad70e6ead4a5651faa",
+        "ordinary-One.json": "d0f59c0f7521e7ab59ad49f6f8d9d97c521bb8e7c50cfcc9173e5647606e8771",
+        "ordinary-Two.json": "d0f59c0f7521e7ab59ad49f6f8d9d97c521bb8e7c50cfcc9173e5647606e8771",
+        "target-exiled-One.json": "1f0028a5bec8680e4179af8b706bfb140d66285de958e4a26ade7f2363d6de5a",
+        "target-exiled-Two.json": "1f0028a5bec8680e4179af8b706bfb140d66285de958e4a26ade7f2363d6de5a"
+      },
+      "reports_sha256": {
+        "TEST-org.mage.test.cards.single.mh3.ShiftingWoodlandTest.xml": "c2ac1a1ecede37cb391cbb5a83f56fe1698583e4212bc138b9ba84ceb6a4cd43",
+        "TEST-org.mage.test.magicai.MagicAiShootTheSheriffTest.xml": "ad45ee700415c03827ad9da40d7d30dd8de9aadce47b588b78a2e9a083fa9bea"
+      },
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "source_manifest_sha256": "5615ff494abccc12aa488fa618e3c17025d54b5718d9dfd4f7309f955a7fd786",
+      "test_selectors": "MagicAiShootTheSheriffTest,ShiftingWoodlandTest#test_Copy_StopOnLTB+test_Copy_StopOnLTB_DeathTrigger"
+    }
+  },
+  "native_agreement": {
+    "differences": [],
+    "matches": 28
+  },
+  "preservation": {
+    "frozen_s02_verified": true,
+    "generated_c03_files_verified": 846,
+    "historical_a01_hash_checks": [
+      "artifacts/a01-registry-gap-0vPRbn/gaps.json: OK",
+      "artifacts/a01-registry-current-iP65lO/gaps.json: OK"
+    ],
+    "historical_source_checkout": "ce7ebc5cf60a9ad101919cf9a00b16498bf5c7a0",
+    "historical_sources_verified": 94,
+    "live_coverage_and_c03_unit_tests_passed": 17
+  },
+  "project_inputs_sha256": {
+    "AGENTS.md": "4ede388d7f9e4f1454fbfdd351ecb94495abdf971eb2eb890db5e18f9f09244e",
+    "Cargo.lock": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+    "Cargo.toml": "df706dadda9738d0d886d6a3e609bd9ffd8223a53f879a7be615f014a7c79dc2",
+    "crates/mtg-cards/src/interaction_family.rs": "175909c54cf0dabf1f9892d934857f607baea85401bd39312d00e716ef6af09f",
+    "crates/mtg-cards/tests/family_registration.rs": "5ea57412562a239282ef86b68e1b8784ec6a6bcc81e12b0e634d33d0da2119c1",
+    "crates/mtg-core/src/game.rs": "0342714953d89c33889324ad2c68205b3bbda146d0aad4c6fabdea011a70e6d3",
+    "crates/mtg-core/src/game/characteristics.rs": "17092a1214442cb2eb47ebb03f64e27eab80ad95d9ee36b77453d870513a7f0c",
+    "crates/mtg-runner/src/session/q02_counter_tests.rs": "b190e112364e68e4e920147e8ef15ecc58a135d4a6ba6b60e5700d62192e5873",
+    "crates/mtg-runner/src/session/shoot_the_sheriff_tests.rs": "6c0d05c21c57dd81c687edaa1f50372254766e731be9d2158787d51b8a0c264a",
+    "crates/mtg-runner/tests/common/historical_catalogue.rs": "134ad3955b6750278e3e10d0849a1117b0406b72bf97a799cdb4f17fa2237885",
+    "docs/TEST_FOCUS_POLICY.md": "6cf3d0780991f04245a79d79ffa92f09088e029f62f7121d95fa2ada1cd68d15",
+    "fixtures/shoot-the-sheriff/windows.json": "92cc94f7ec00b38c88aa36df883014d57db8a9870947260864408dfb9066c06f",
+    "tools/delver/compare.py": "8165c62df11c20a3866636d29453981bb0c6538f87f5a4039dacc743fce5bb6a",
+    "tools/shoot-the-sheriff/audit.py": "8143a51739584d7efb87ef769ea5b661cb42e143e21a331accedff1088c81b77",
+    "tools/shoot-the-sheriff/forge/MagicAiShootTheSheriffTest.java": "8e91da0cc67d911b205a9989dc37060858f5d1f1ba6b0b75400de7fc9e89a3a3",
+    "tools/shoot-the-sheriff/run-native.sh": "c12b71a0831ff70b427fac19ab7c8e8d48a88fb87d437504b322723befa99774",
+    "tools/shoot-the-sheriff/verify-replays.py": "0cef3b2fa218dec383af363b1c04a897f8cf3d2b3d60a1e3958f78dd247d6bf7",
+    "tools/shoot-the-sheriff/xmage/MagicAiShootTheSheriffTest.java": "e2f57a580f2eb961953266a83fad812b8da8e5b13a2027b7a48ab6efc3680c9e",
+    "tools/test_coverage_index.py": "0b249e78df20369c41543258e4f2ada07fbcc11d30943bfe7cfa07a8978e6807"
+  },
+  "qualification_granted": false,
+  "raw_archive_sha256": "caea4c8146ed11fd7661a85a02b547913528ec7955981e3452e1abe5c6508c68",
+  "remaining": [
+    "Independent C03 whole-card review on the integrated head",
+    "Exact Rust translations of the Shifting Woodland native originals",
+    "User-driven desktop acceptance",
+    "Production deck admission and A01 paired full matches with sideboarding, worker-count parity and resume equivalence"
+  ],
+  "runtime_implementation_commit": "d183b0d88b110c03da3f498266feb8818eaa1a22",
+  "rust": {
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "cli": {
+      "desktop_perspectives_verified": 172,
+      "inspections_verified": 14,
+      "runner_recordings_verified": 14,
+      "tampered_payloads_rejected": 6
+    },
+    "format": "passed",
+    "logs_sha256": {
+      "cards-replay.log": "e45b7c3c753ad557c6d5574434addd8e3a5242901ccb2a2a457077d1de320370",
+      "cargo-version.log": "14ab5dfd23578f447306a242015826f1669cdcb09ea7c3773c0aed7e33b803fc",
+      "cli-build.log": "15532247e787fd60577cd93f55f1019572203d9039458b8db651f550545a9cb9",
+      "clippy.log": "fb526e304b71dbc7cd9492b274d295b44f7b1988566ffaf6fe49c9d782b35702",
+      "desktop-forms.log": "e4b9099df91326c0a0ecd94cd45502702b3bb7730ac78e6f9ff762575b6e8a4e",
+      "desktop-headless-corrected.log": "d7e147c9e8eade52982901aba8cf523b214567e481cf46497830b335f6d7f945",
+      "desktop-headless-superseded.log": "6839b05ee69038170dffe88565f31ec48b8b4d4828299e89c1cde0a5229e9e2b",
+      "desktop-headless.log": "eb5ba7f4159fa69b20378a1759e2e9f8e8ec3177c43d152d8454df89b507d6af",
+      "fmt-final.log": "1abe2e2d2b270f49d5f7527feac2f451f17860630edbb22d256660b8c28b2740",
+      "historical-catalogue.log": "5812ccd3237358c72a1d18e26febdd26df5c03386cf8a35172f4607e23f23cd3",
+      "repeat-diff.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "replay-cli-first.log": "df45578b54d742b7028fc0d214b7c2b7d60dc5efea726042aa116940dc0e3470",
+      "replay-cli.log": "df45578b54d742b7028fc0d214b7c2b7d60dc5efea726042aa116940dc0e3470",
+      "rust-final.log": "74c9696bf9b7eb23f35740e36a8966c429f587031690da08e46c895551057179",
+      "rust-repeat.log": "b009da2968e20c535955f676422bbdeb9f5ec5e868eb00a99586dc45077a3bbd",
+      "rustc-version.log": "5ceb9590041aa7c7fac067f941fef4ba7b210666dd5d363a2fa298b490f3cd5e",
+      "workspace-libraries.log": "0e1af8b76c7e969433e8bbc1298366a778278be89caff2caeb9192ba63b2292c"
+    },
+    "observations_verified": 248,
+    "repeated_recording_and_projection_sha256": {
+      "fixture-recordings": {
+        "gains-outlaw-type-One.json": "b548c2e677f20203df3a3d1904898c2668fb2db031b97570a6dd16a5fca59eef",
+        "gains-outlaw-type-Two.json": "eb62fcd3de3170f8892cac8fbff6b5f41fe728fd20ad87ff52ffd25156713f71",
+        "indestructible-and-outlaws-One.json": "6f9cd8370701697a61476a353c52bec44e67885a7d05d0cd2633d6fe13f8115f",
+        "indestructible-and-outlaws-Two.json": "30637111f1477d8528a19082f8046d9125bf1949b33aea46f42874712eed76fb",
+        "loses-outlaw-type-One.json": "3541ce3b13df5c478e4578a39c212855c82f3e96fbf1c30fe710f364f1714427",
+        "loses-outlaw-type-Two.json": "c31f72b3e3471f48a6a8075ddb7043da8882ff862efa53f39b64e3a9be5a0ac1"
+      },
+      "recordings": {
+        "ability-loss-keeps-outlaw-type-One.json": "3e1c0564c1e862d29448cad6794d3b3201d7d99734b12533e9137986a92f8b32",
+        "ability-loss-keeps-outlaw-type-Two.json": "9be37f5dafd826c09ec5b7e103aa2e81fb8983e3ea9763737259d8c120509278",
+        "graveyard-replacement-One.json": "a14bab36b31d7c958bc59df473fc03e9ffda71b44126549eb47517a7c62f4101",
+        "graveyard-replacement-Two.json": "c71bf7e386ed3b025182afb39e033f31160accc2789911319cdbee6df491c6e1",
+        "ordinary-One.json": "6b5e942b0167e0ac70ad124dfcb5b821dc55629ede5b9049f31039f51d281fd9",
+        "ordinary-Two.json": "0e1ed19dee794da7497cf1a1204c4c50bcde50fb04b0b22380f6fab3f669bea2",
+        "sheriff-bot-fund-One.json": "b201a8356e8806bc382e8716f443047313669e726bfefa5faa833b7c1033e3de",
+        "sheriff-bot-fund-Two.json": "537018b469cd73724d396a2143368b2a471bdbd336eec294e7ec1ec15b1c775e",
+        "sheriff-bot-pass-One.json": "8d0e9c808282249212409c504bfc47e747aad41f688d2597178945ff27fdbf94",
+        "sheriff-bot-pass-Two.json": "b24f6f81205d6422d45441ab52e1f34c83c6ff9274dd49b89e9cc7e4b1ecdf1c",
+        "sheriff-crewed-vehicle-One.json": "8cce9beb894438fd0d9390dd3a1258fe18aebbb8a4901bd0a14cf32b537067ec",
+        "sheriff-crewed-vehicle-Two.json": "76f235d825a17b4a38be26cbe4994dee91994d999bf2482772b8ec4973a24fb7",
+        "target-exiled-One.json": "919d21e2d3a3b31adf811259aac31371583ac576617b83a86f14aab665e3e0d0",
+        "target-exiled-Two.json": "3809dc935196ede97cf7aedb83dd4edd0539d2522c011aff84a6098cf73c6dea"
+      },
+      "rust": {
+        "ability-loss-keeps-outlaw-type-One.json": "9cd151a819133150532e8d623620c3f720e509831897ae0d171c7742fb1e3d69",
+        "ability-loss-keeps-outlaw-type-Two.json": "9cd151a819133150532e8d623620c3f720e509831897ae0d171c7742fb1e3d69",
+        "gains-outlaw-type-One.json": "cb8d82327e0165ffde5f869030e109d950c3aabd54db9d8748733e4b51c7ce32",
+        "gains-outlaw-type-Two.json": "cb8d82327e0165ffde5f869030e109d950c3aabd54db9d8748733e4b51c7ce32",
+        "graveyard-replacement-One.json": "f7755559164ef77f87d1b2d7f17d394b8e4e2d039569a3c0166323d9ee9df717",
+        "graveyard-replacement-Two.json": "f7755559164ef77f87d1b2d7f17d394b8e4e2d039569a3c0166323d9ee9df717",
+        "indestructible-and-outlaws-One.json": "1f25cef7c493162e4eb02f068aeafafcef1696f4fecb04fa9a6a62f78b66c2fe",
+        "indestructible-and-outlaws-Two.json": "1f25cef7c493162e4eb02f068aeafafcef1696f4fecb04fa9a6a62f78b66c2fe",
+        "loses-outlaw-type-One.json": "3dde65141b6e4670f4594fc3d05081be90b3576a869ac7cb388d2ede574a1e3d",
+        "loses-outlaw-type-Two.json": "3dde65141b6e4670f4594fc3d05081be90b3576a869ac7cb388d2ede574a1e3d",
+        "ordinary-One.json": "79bdf444c1b97280347cd55a93343a17b02406b81b676518832193da7b4dfd15",
+        "ordinary-Two.json": "79bdf444c1b97280347cd55a93343a17b02406b81b676518832193da7b4dfd15",
+        "target-exiled-One.json": "2bba57c17f75c242f81b08d80c0cd9d78c1501c1b38cc9558440044208d9062a",
+        "target-exiled-Two.json": "2bba57c17f75c242f81b08d80c0cd9d78c1501c1b38cc9558440044208d9062a"
+      }
+    },
+    "replay_checkpoints": 124,
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+    "test_groups": {
+      "cards-replay": {
+        "ignored": 0,
+        "passed": 258,
+        "sha256": "e45b7c3c753ad557c6d5574434addd8e3a5242901ccb2a2a457077d1de320370"
+      },
+      "desktop-forms": {
+        "ignored": 0,
+        "passed": 43,
+        "sha256": "e4b9099df91326c0a0ecd94cd45502702b3bb7730ac78e6f9ff762575b6e8a4e"
+      },
+      "desktop-headless-corrected": {
+        "ignored": 0,
+        "passed": 11,
+        "sha256": "d7e147c9e8eade52982901aba8cf523b214567e481cf46497830b335f6d7f945"
+      },
+      "historical-catalogue": {
+        "ignored": 0,
+        "passed": 27,
+        "sha256": "5812ccd3237358c72a1d18e26febdd26df5c03386cf8a35172f4607e23f23cd3"
+      },
+      "rust-final": {
+        "ignored": 0,
+        "passed": 3,
+        "sha256": "74c9696bf9b7eb23f35740e36a8966c429f587031690da08e46c895551057179"
+      },
+      "rust-repeat": {
+        "ignored": 0,
+        "passed": 3,
+        "sha256": "b009da2968e20c535955f676422bbdeb9f5ec5e868eb00a99586dc45077a3bbd"
+      },
+      "workspace-libraries": {
+        "ignored": 8,
+        "passed": 629,
+        "sha256": "0e1af8b76c7e969433e8bbc1298366a778278be89caff2caeb9192ba63b2292c"
+      }
+    },
+    "workspace_clippy_all_targets_warnings_denied": "passed"
+  },
+  "schema": 1,
+  "validation_commit": "a2ceab67dd23fd3d73b55a6f9dd20ab078ee330f",
+  "validation_tree": "35acb9828ab6b3f24d373af6e344b05b66c0e212"
+}

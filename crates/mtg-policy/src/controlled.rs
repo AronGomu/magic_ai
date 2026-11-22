@@ -3,7 +3,7 @@ use crate::{
     WorkBudget,
     decisions::TurnPolicy,
     opening::{LandCountPolicy, OpeningPolicy},
-    rules::{DamagePolicy, RulesPolicy, first_alternative_payment, payment},
+    rules::{DamagePolicy, RulesPolicy, cast_actor, first_alternative_payment, payment},
 };
 use mtg_core::{ObjectId, PublicObject, game::*};
 
@@ -93,15 +93,6 @@ fn exile_lookup_work(view: &View) -> u64 {
 }
 fn playable_lookup_work(view: &View) -> u64 {
     view.state.own_hand.len() as u64 + exile_lookup_work(view)
-}
-
-fn cast_actor(view: &View, actor: mtg_core::Player) -> bool {
-    view.state.actor == actor
-        && view
-            .resolving
-            .as_ref()
-            .map_or(view.state.priority, |r| r.decision_actor)
-            == actor
 }
 
 fn casting_card<'a>(
