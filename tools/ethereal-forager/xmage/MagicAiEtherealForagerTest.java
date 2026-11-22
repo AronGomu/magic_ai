@@ -12,8 +12,11 @@ import mage.constants.PhaseStep;
 import mage.constants.RangeOfInfluence;
 import mage.constants.Zone;
 import mage.game.Game;
+import mage.game.permanent.Permanent;
 import mage.game.stack.Spell;
 import mage.game.stack.StackAbility;
+import mage.game.stack.StackObject;
+import mage.players.Player;
 import mage.target.TargetCard;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -24,7 +27,11 @@ import org.mage.test.serverside.base.CardTestPlayerBase;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.UUID;
@@ -53,10 +60,10 @@ public final class MagicAiEtherealForagerTest extends CardTestPlayerBase {
 
     @Parameterized.Parameters(name = "{0}, mirrored={2}")
     public static List<Object[]> windows() throws Exception {
-        var rows = new ArrayList<Object[]>();
-        var path = Path.of(System.getProperty("magicai.forager.input"));
-        JsonParser.parseString(Files.readString(path)).getAsJsonArray().forEach(entry -> {
-            var row = entry.getAsJsonObject();
+        List<Object[]> rows = new ArrayList<Object[]>();
+        Path path = Paths.get(System.getProperty("magicai.forager.input"));
+        JsonParser.parseString(new String(Files.readAllBytes(path), StandardCharsets.UTF_8)).getAsJsonArray().forEach(entry -> {
+            JsonObject row = entry.getAsJsonObject();
             for (boolean mirrored : new boolean[] {false, true}) {
                 rows.add(new Object[] {row.get("name").getAsString(), row, mirrored});
             }
@@ -65,16 +72,16 @@ public final class MagicAiEtherealForagerTest extends CardTestPlayerBase {
     }
 
     private JsonObject zones(Game game) {
-        var graveyard = new ArrayList<List<String>>();
-        var exile = new ArrayList<List<String>>();
-        for (var player : List.of(actor, other)) {
+        List<List<String>> graveyard = new ArrayList<List<String>>();
+        List<List<String>> exile = new ArrayList<List<String>>();
+        for (TestPlayer player : Arrays.asList(actor, other)) {
             graveyard.add(game.getPlayer(player.getId()).getGraveyard().getCards(game).stream()
                     .map(Card::getName).sorted().collect(Collectors.toList()));
             exile.add(game.getExile().getAllCards(game).stream()
                     .filter(card -> card.getOwnerId().equals(player.getId())).map(Card::getName)
                     .sorted().collect(Collectors.toList()));
         }
-        var state = new JsonObject();
+        JsonObject state = new JsonObject();
         state.add("graveyard", JSON.toJsonTree(graveyard));
         state.add("exile", JSON.toJsonTree(exile));
         return state;
@@ -83,15 +90,15 @@ public final class MagicAiEtherealForagerTest extends CardTestPlayerBase {
     private void capture(Game game) {
         if (game.getTurnNum() == 1 && game.getTurnStepType() == MAIN) {
             if (forager == null) {
-                var player = game.getPlayer(actor.getId());
+                Player player = game.getPlayer(actor.getId());
                 forager = player.getHand().getCards(game).stream()
-                        .filter(card -> card.getName().equals(FORAGER)).findFirst().orElseThrow().getId();
+                        .filter(card -> card.getName().equals(FORAGER)).findFirst().orElseThrow(AssertionError::new).getId();
                 player.getGraveyard().getCards(game).forEach(card -> graveyardIds.put(card.getName(), card.getId()));
             }
             if (!trace.has("cast")) {
-                for (var item : game.getStack()) {
+                for (StackObject item : game.getStack()) {
                     if (!(item instanceof Spell) || !item.getSourceId().equals(forager)) continue;
-                    var cast = new JsonObject();
+                    JsonObject cast = new JsonObject();
                     cast.add("zones", zones(game));
                     cast.addProperty("mana_spent", game.getBattlefield().getAllActivePermanents(actor.getId())
                             .stream().filter(card -> card.getName().equals("Island") && card.isTapped()).count());
@@ -99,17 +106,17 @@ public final class MagicAiEtherealForagerTest extends CardTestPlayerBase {
                     trace.add("cast", cast);
                 }
             }
-            var creature = game.getPermanent(forager);
+            Permanent creature = game.getPermanent(forager);
             if (creature != null && !trace.has("entry")) {
-                var entry = new JsonObject();
+                JsonObject entry = new JsonObject();
                 entry.addProperty("flying", creature.hasAbility(FlyingAbility.getInstance(), game));
-                entry.add("size", JSON.toJsonTree(List.of(creature.getPower().getValue(),
+                entry.add("size", JSON.toJsonTree(Arrays.asList(creature.getPower().getValue(),
                         creature.getToughness().getValue())));
                 trace.add("entry", entry);
             }
         }
         if (game.getTurnNum() == 3 && game.getTurnStepType() == ATTACK && !trace.has("attack_triggers")) {
-            var triggers = game.getStack().stream().filter(item -> item instanceof StackAbility
+            List<StackObject> triggers = game.getStack().stream().filter(item -> item instanceof StackAbility
                     && item.getSourceId().equals(forager)).collect(Collectors.toList());
             if (!triggers.isEmpty()) {
                 assertTrue(triggers.stream().allMatch(item -> item.getStackAbility().getTargets().isEmpty()));
@@ -143,13 +150,13 @@ public final class MagicAiEtherealForagerTest extends CardTestPlayerBase {
             assertEquals(actor.getId(), getId());
             assertEquals(0, choice.getMinNumberOfTargets());
             assertEquals(1, choice.getMaxNumberOfTargets());
-            var legal = cards.getCards(game).stream()
+            List<Card> legal = cards.getCards(game).stream()
                     .filter(card -> choice.canTarget(getId(), card.getId(), source, cards, game))
                     .collect(Collectors.toList());
             trace.add("offered", JSON.toJsonTree(legal.stream().map(Card::getName).sorted().collect(Collectors.toList())));
             if (!row.has("return")) return false;
-            var wanted = graveyardIds.get(row.get("return").getAsString());
-            var selected = legal.stream().filter(card -> card.getId().equals(wanted))
+            UUID wanted = graveyardIds.get(row.get("return").getAsString());
+            Card selected = legal.stream().filter(card -> card.getId().equals(wanted))
                     .findFirst().orElse(null);
             if (selected == null) return false;
             choice.add(selected.getId(), game);
@@ -177,7 +184,7 @@ public final class MagicAiEtherealForagerTest extends CardTestPlayerBase {
         addCard(Zone.GRAVEYARD, other, "Ponder");
         row.getAsJsonArray("graveyard").forEach(card -> addCard(Zone.GRAVEYARD, actor, card.getAsString()));
         if (row.has("torpor_orb")) addCard(Zone.BATTLEFIELD, other, "Torpor Orb");
-        var delved = new ArrayList<String>();
+        List<String> delved = new ArrayList<String>();
         row.getAsJsonArray("delve").forEach(card -> delved.add(card.getAsString()));
         int islands = 6 - delved.size();
         addCard(Zone.BATTLEFIELD, actor, "Island", islands);
@@ -195,17 +202,17 @@ public final class MagicAiEtherealForagerTest extends CardTestPlayerBase {
             addCard(Zone.BATTLEFIELD, other, "Mountain");
             castSpell(3, ATTACK, other, "Lightning Bolt", FORAGER);
         }
-        trace.add("offered", JSON.toJsonTree(List.of()));
+        trace.add("offered", JSON.toJsonTree(Collections.emptyList()));
         setStrictChooseMode(true);
         setStopAt(3, PhaseStep.END_COMBAT);
         execute();
 
-        var game = currentGame;
+        Game game = currentGame;
         assertTrue(trace.has("cast"));
         assertTrue(trace.has("entry"));
         assertTrue(trace.has("attack_triggers"));
         assertTrue(game.getStack().isEmpty());
-        var end = new JsonObject();
+        JsonObject end = new JsonObject();
         end.add("zones", zones(game));
         end.addProperty("forager_zone", game.getState().getZone(forager) == Zone.BATTLEFIELD
                 ? "Battlefield" : game.getState().getZone(forager) == Zone.GRAVEYARD ? "Graveyard"
@@ -213,7 +220,8 @@ public final class MagicAiEtherealForagerTest extends CardTestPlayerBase {
         end.add("returned", JSON.toJsonTree(game.getPlayer(actor.getId()).getHand().getCards(game).stream()
                 .map(Card::getName).filter(delved::contains).sorted().collect(Collectors.toList())));
         trace.add("final", end);
-        Files.writeString(Path.of(System.getProperty("magicai.forager.output"),
-                row.get("name").getAsString() + (mirrored ? "-Two.json" : "-One.json")), JSON.toJson(trace));
+        Files.write(Paths.get(System.getProperty("magicai.forager.output"),
+                row.get("name").getAsString() + (mirrored ? "-Two.json" : "-One.json")),
+                JSON.toJson(trace).getBytes(StandardCharsets.UTF_8));
     }
 }
