@@ -155,7 +155,9 @@ pub(super) fn remove_defense(
         .get(&CounterKind::Defense)
         .copied()
         .unwrap_or(0);
-    damageable::remove_counters(&mut s.state, id, CounterKind::Defense, amount)?;
+    s.state
+        .remove_counters(id, CounterKind::Defense, amount)
+        .map_err(|_| Error::Object)?;
     if old > 0 && amount >= u32::from(old) && is_siege(defs, &s.state, id) {
         let o = &s.state.objects[&id];
         let Definition::Siege { back_face, .. } = &defs[&o.card] else {

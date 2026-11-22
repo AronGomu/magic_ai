@@ -25,23 +25,6 @@ pub(super) fn initialize(defs: &Definitions, state: &mut State, id: ObjectId) ->
         .map_err(|_| Error::Capacity)
 }
 
-pub(super) fn remove_counters(
-    state: &mut State,
-    id: ObjectId,
-    kind: CounterKind,
-    amount: u32,
-) -> Result<(), Error> {
-    let object = state.objects.get_mut(&id).ok_or(Error::Object)?;
-    let old = u32::from(object.counters.get(&kind).copied().unwrap_or(0));
-    let remaining = old.saturating_sub(amount) as u16;
-    if remaining == 0 {
-        object.counters.remove(&kind);
-    } else {
-        object.counters.insert(kind, remaining);
-    }
-    Ok(())
-}
-
 /// VEIL activation seam: apply a signed loyalty cost to a real planeswalker.
 /// This is a cost primitive, not an activation action. The caller must validate
 /// controller, priority, sorcery timing, restrictions and once-per-turn use in its

@@ -724,24 +724,20 @@ pub(super) fn evaluate_state(
         }
         // Counters and resolving prowess bonuses are independent of the ability
         // that produced them; losing prowess does not erase an existing bonus.
-        let n = object
-            .counters
-            .get(&crate::CounterKind::PlusOnePlusOne)
-            .copied()
-            .unwrap_or(0);
-        let p = i32::from(n) + i32::from(object.temporary_stats[0]);
-        let t = i32::from(n) + i32::from(object.temporary_stats[1]);
+        let modifier = object.stat_counter_modifier();
+        let p = modifier + i32::from(object.temporary_stats[0]);
+        let t = modifier + i32::from(object.temporary_stats[1]);
         if p != 0 || t != 0 {
             // Split counters from i16 temporary bonuses to retain full u16 range.
             let mut changes = vec![Change::ModifyStats(
                 object.temporary_stats[0],
                 object.temporary_stats[1],
             )];
-            let mut remaining = u32::from(n);
-            while remaining > 0 {
-                let chunk = remaining.min(i16::MAX as u32) as i16;
+            let mut remaining = modifier;
+            while remaining != 0 {
+                let chunk = remaining.clamp(i32::from(i16::MIN), i32::from(i16::MAX)) as i16;
                 changes.push(Change::ModifyStats(chunk, chunk));
-                remaining -= chunk as u32;
+                remaining -= i32::from(chunk);
             }
             add(
                 &mut components,

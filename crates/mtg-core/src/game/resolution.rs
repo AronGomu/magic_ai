@@ -23,6 +23,10 @@ pub enum Instruction {
     /// Fixed source identity; prevention lasts through this turn's cleanup.
     PreventDamageToSourceUntilEndOfTurn,
     RegenerateSource,
+    RemoveCountersFromSource {
+        kind: crate::CounterKind,
+        count: u16,
+    },
     ReplaceDamageUntilEndOfTurn {
         target: Target,
         kind: DamageReplacementKind,
@@ -1546,6 +1550,20 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                 let spell = s.resolving.as_ref().unwrap().spell.clone();
                 let source = spell.kind.source().unwrap_or(spell.object);
                 destruction::shield(s, &spell, source);
+                None
+            }
+            Some(Instruction::RemoveCountersFromSource { kind, count }) => {
+                let spell = &s.resolving.as_ref().unwrap().spell;
+                let source = spell.kind.source().unwrap_or(spell.object);
+                if s.state
+                    .objects
+                    .get(&source)
+                    .is_some_and(|object| object.zone == Zone::Battlefield)
+                {
+                    s.state
+                        .remove_counters(source, kind, u32::from(count))
+                        .map_err(|_| Error::Object)?;
+                }
                 None
             }
             Some(Instruction::ContinuousEffect {

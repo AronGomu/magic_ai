@@ -130,8 +130,8 @@ pub use resolution::{
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 pub use triggers::{
-    CastAbility, CastFilter, CastTrigger, DelayedTrigger, EntryTrigger, StaticAbility,
-    TriggerPrompt, TriggerTargetPrompt, TriggeredAbility,
+    CastAbility, CastFilter, CastTrigger, DelayedTrigger, EntryTrigger, PermanentGraveyardTrigger,
+    StaticAbility, TriggerPrompt, TriggerTargetPrompt, TriggeredAbility,
 };
 pub use turns::{DiscardPrompt, Step, TurnEffect, TurnPrompt, TurnSchedule, TurnView};
 
@@ -344,6 +344,19 @@ pub enum CardType {
     Land,
     Planeswalker,
     Sorcery,
+}
+impl CardType {
+    fn is_permanent(self) -> bool {
+        matches!(
+            self,
+            Self::Artifact
+                | Self::Battle
+                | Self::Creature
+                | Self::Enchantment
+                | Self::Land
+                | Self::Planeswalker
+        )
+    }
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Stats {
@@ -3249,7 +3262,9 @@ fn apply_damage(
                     if kind == crate::CounterKind::Defense {
                         siege::remove_defense(defs, s, id, amount)?;
                     } else {
-                        damageable::remove_counters(&mut s.state, id, kind, amount)?;
+                        s.state
+                            .remove_counters(id, kind, amount)
+                            .map_err(|_| Error::Object)?;
                     }
                 }
             }

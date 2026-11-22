@@ -681,6 +681,28 @@ pub(super) fn move_to_graveyard(
     )
 }
 
+pub(super) fn apply_state_based_moves(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    dying: &[ObjectId],
+    regenerable: &BTreeSet<ObjectId>,
+    detach: &[ObjectId],
+    cancel_counters: &[(ObjectId, u16)],
+) -> Result<(), Error> {
+    plan_and_move(
+        defs,
+        s,
+        dying,
+        Zone::Graveyard,
+        regenerable,
+        MovePurpose::StateBased {
+            detach,
+            cancel_counters,
+        },
+    )?;
+    Ok(())
+}
+
 pub(super) fn move_resolved_adventure(
     defs: &Definitions,
     s: &mut Snapshot,
@@ -745,13 +767,17 @@ pub(super) fn is_card_moving_to_exile(object: &crate::Object, destination: Zone)
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
-enum MovePurpose {
+enum MovePurpose<'a> {
     Normal,
     LinkedExile(ExileLink),
     Cost(ZoneCost),
     Draw,
     Entry,
     ResolvedAdventure(Player),
+    StateBased {
+        detach: &'a [ObjectId],
+        cancel_counters: &'a [(ObjectId, u16)],
+    },
 }
 
 fn stack_replacement(source: ObjectId) -> ReplacementId {
@@ -768,7 +794,7 @@ fn plan_and_move(
     ids: &[ObjectId],
     destination: Zone,
     regenerable: &BTreeSet<ObjectId>,
-    purpose: MovePurpose,
+    purpose: MovePurpose<'_>,
 ) -> Result<Vec<ObjectId>, Error> {
     let mut seen = BTreeSet::new();
     for id in ids {
@@ -918,6 +944,30 @@ fn plan_and_move(
         s.deathtouch_damage.remove(id);
         moved.push(fresh);
     }
+    if let MovePurpose::StateBased {
+        detach,
+        cancel_counters,
+    } = purpose
+    {
+        // LKI was captured above. Arrivals see the other simultaneous SBAs too.
+        for &id in detach {
+            if let Some(object) = s.state.objects.get_mut(&id) {
+                object.attached_to = None;
+            }
+        }
+        for &(id, count) in cancel_counters {
+            if s.state.objects.contains_key(&id) {
+                for kind in [
+                    crate::CounterKind::PlusOnePlusOne,
+                    crate::CounterKind::MinusOneMinusOne,
+                ] {
+                    s.state
+                        .remove_counters(id, kind, u32::from(count))
+                        .map_err(|_| Error::Object)?;
+                }
+            }
+        }
+    }
     if purpose != MovePurpose::Entry
         && moved
             .iter()
@@ -931,6 +981,9 @@ fn plan_and_move(
     for trigger in graveyard_triggers {
         trigger.queue(s)?;
     }
+    if destination == Zone::Graveyard {
+        triggers::graveyard_arrivals(defs, s, &moved)?;
+    }
     if exiled_card && purpose != MovePurpose::Entry {
         triggers::card_exiled(defs, s)?;
     }
@@ -940,7 +993,7 @@ fn graveyard_options(
     defs: &Definitions,
     s: &Snapshot,
     object: &crate::Object,
-    purpose: MovePurpose,
+    purpose: MovePurpose<'_>,
 ) -> Vec<ReplacementOption> {
     let mut effects = vec![];
     if matches!(purpose, MovePurpose::ResolvedAdventure(_)) {

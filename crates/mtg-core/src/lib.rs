@@ -46,6 +46,21 @@ pub enum CounterKind {
     Flying,
     Stun,
     Charge,
+    MinusOneMinusOne,
+}
+impl CounterKind {
+    pub fn label(self) -> &'static str {
+        match self {
+            Self::Void => "Void",
+            Self::PlusOnePlusOne => "+1/+1",
+            Self::Loyalty => "Loyalty",
+            Self::Defense => "Defense",
+            Self::Flying => "Flying",
+            Self::Stun => "Stun",
+            Self::Charge => "Charge",
+            Self::MinusOneMinusOne => "-1/-1",
+        }
+    }
 }
 /// Player counters with implemented rules; these are independent of objects.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
@@ -108,6 +123,15 @@ pub struct Object {
 impl Object {
     pub(crate) fn is_card(&self) -> bool {
         !self.token && !self.spell_copy && !self.card_copy
+    }
+
+    pub(crate) fn counter_count(&self, kind: CounterKind) -> u16 {
+        self.counters.get(&kind).copied().unwrap_or(0)
+    }
+
+    pub(crate) fn stat_counter_modifier(&self) -> i32 {
+        i32::from(self.counter_count(CounterKind::PlusOnePlusOne))
+            - i32::from(self.counter_count(CounterKind::MinusOneMinusOne))
     }
 
     pub(crate) fn untap(&mut self) {
@@ -386,10 +410,7 @@ impl State {
     ) -> Result<(), RuleError> {
         let object = self.objects.get(&id).ok_or(RuleError::UnknownObject)?;
         let count = object
-            .counters
-            .get(&kind)
-            .copied()
-            .unwrap_or(0)
+            .counter_count(kind)
             .checked_add(amount)
             .ok_or(RuleError::CounterCapacity)?;
         if amount > 0 {
@@ -401,6 +422,25 @@ impl State {
                 .unwrap()
                 .counters
                 .insert(kind, count);
+        }
+        Ok(())
+    }
+
+    pub(crate) fn remove_counters(
+        &mut self,
+        id: ObjectId,
+        kind: CounterKind,
+        amount: u32,
+    ) -> Result<(), RuleError> {
+        let object = self.objects.get_mut(&id).ok_or(RuleError::UnknownObject)?;
+        let remaining = u32::from(object.counter_count(kind)).saturating_sub(amount) as u16;
+        if remaining == 0 {
+            object.counters.remove(&kind);
+            if kind == CounterKind::Flying {
+                self.layers.clear_flying_counter(id);
+            }
+        } else {
+            object.counters.insert(kind, remaining);
         }
         Ok(())
     }
