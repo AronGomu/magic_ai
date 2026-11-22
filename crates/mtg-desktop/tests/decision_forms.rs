@@ -5985,3 +5985,83 @@ fn toxic_deluge_form_keeps_life_x_fixed_through_mana_funding_in_both_seats() {
         }
     }
 }
+
+#[test]
+fn glistening_deluge_form_announces_only_fixed_mana_in_both_seats() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    let spell = ObjectId(1);
+    for actor in [Player::One, Player::Two] {
+        let case = Case {
+            schema: 5,
+            flow: Flow::Turns,
+            name: format!("glistening-deluge-form-{actor:?}"),
+            source: Source {
+                engine: "project-original".into(),
+                revision: "Glistening Deluge form v1".into(),
+                file: file!().into(),
+                method: "glistening_deluge_form_announces_only_fixed_mana_in_both_seats".into(),
+                license: "project".into(),
+            },
+            setup: Some(Setup {
+                active: actor,
+                life: [20; 2],
+                objects: [
+                    ("Glistening Deluge", actor, Zone::Hand),
+                    ("Swamp", actor, Zone::Battlefield),
+                    ("Swamp", actor, Zone::Battlefield),
+                    ("Mountain", actor, Zone::Battlefield),
+                    ("Grizzly Bears", actor.opponent(), Zone::Battlefield),
+                ]
+                .into_iter()
+                .map(|(card, owner, zone)| SetupObject {
+                    card: card.into(),
+                    owner,
+                    zone,
+                })
+                .collect(),
+            }),
+            opening: None,
+            random_outcomes: vec![],
+            decisions: [(2, Mana::Black), (3, Mana::Black), (4, Mana::Red)]
+                .into_iter()
+                .map(|(id, mana)| Decision {
+                    actor,
+                    action: Action::TapLand {
+                        source: ObjectId(id),
+                        mana,
+                    },
+                })
+                .chain([Decision {
+                    actor,
+                    action: Action::CastSpell {
+                        spell,
+                        payment: [0, 0, 2, 1, 0, 0],
+                    },
+                }])
+                .collect(),
+            assertions: vec![],
+        };
+        exercise_case(
+            &case.name,
+            &case,
+            &defs,
+            3,
+            |game, actor| {
+                let prompt = game
+                    .spell_cast_prompt_for_payment(actor, spell, true)
+                    .unwrap();
+                assert_eq!(prompt.cost.generic, 1);
+                assert_eq!(prompt.cost.required, [0, 0, 2, 0, 0, 0]);
+                Prompt::SpellCast(prompt)
+            },
+            |h| {
+                assert!(h.query_by_label("Choose a target").is_none());
+                assert!(h.query_by_label("Choose X").is_none());
+                assert!(h.query_by_label("Choose X life to pay").is_none());
+                assert!(h.query_by_label("Use alternative cost").is_none());
+                click(h, Role::Button, "Cast spell");
+            },
+            true,
+        );
+    }
+}

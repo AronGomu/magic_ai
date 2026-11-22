@@ -42,6 +42,8 @@ mod fire_magic;
 mod flusterstorm;
 #[path = "ghost_vacuum_tests.rs"]
 mod ghost_vacuum;
+#[path = "glistening_deluge_tests.rs"]
+mod glistening_deluge;
 #[path = "grafdiggers_cage_tests.rs"]
 mod grafdiggers_cage;
 #[path = "hexing_squelcher_tests.rs"]

@@ -1,0 +1,42 @@
+[
+  {
+    "name": "mixed-colors",
+    "lands": ["Swamp", "Swamp", "Mountain"],
+    "battlefield": [["Fusion Elemental", "Darksteel Gargoyle", "Grizzly Bears"], ["Siege Mastodon", "Craw Wurm", "Mishra's Bauble"]]
+  },
+  {
+    "name": "temporal",
+    "lands": ["Swamp", "Swamp", "Mountain"],
+    "battlefield": [["Craw Wurm"], ["Grizzly Bears", "Zulaport Cutthroat"]]
+  },
+  {
+    "name": "painted",
+    "lands": ["Swamp", "Swamp", "Mountain"],
+    "battlefield": [["Painter's Servant", "Myr Enforcer"], ["Darksteel Gargoyle"]]
+  },
+  {
+    "name": "unpainted",
+    "lands": ["Swamp", "Swamp", "Mountain"],
+    "battlefield": [["Painter's Servant", "Myr Enforcer"], ["Darksteel Gargoyle"]]
+  },
+  {
+    "name": "countered",
+    "lands": ["Swamp", "Swamp", "Mountain"],
+    "battlefield": [["Craw Wurm"], ["Grizzly Bears"]]
+  },
+  {
+    "name": "wrong-colors",
+    "lands": ["Swamp", "Mountain", "Mountain"],
+    "battlefield": [["Grizzly Bears"], []]
+  },
+  {
+    "name": "off-turn",
+    "lands": ["Swamp", "Swamp", "Mountain"],
+    "battlefield": [[], ["Grizzly Bears"]]
+  },
+  {
+    "name": "empty-board",
+    "lands": ["Swamp", "Swamp", "Mountain"],
+    "battlefield": [["Mishra's Bauble"], []]
+  }
+]

@@ -33,6 +33,12 @@ impl Characteristics {
         self.types.contains(&CardType::Land) && !self.supertypes.contains("Basic")
     }
 
+    pub(super) fn is_creature_of_any_color(&self, colors: &BTreeSet<Color>) -> bool {
+        self.zone == Zone::Battlefield
+            && self.types.contains(&CardType::Creature)
+            && !self.colors.is_disjoint(colors)
+    }
+
     pub(super) fn has_basic_land_type(&self, land_type: BasicLandType) -> bool {
         self.types.contains(&CardType::Land) && self.subtypes.contains(land_type.subtype())
     }
@@ -225,6 +231,7 @@ pub enum Affected {
     },
     CreaturesControlledBySource,
     OtherCreaturesControlledBySource,
+    CreaturesOfAnyColor(BTreeSet<Color>),
     NonbasicLands,
     Type(CardType),
     AllObjects,
@@ -443,6 +450,7 @@ fn plan(
                 }
                 Affected::Type(t) => v.types.contains(t),
                 Affected::NonbasicLands => v.zone == Zone::Battlefield && v.is_nonbasic_land(),
+                Affected::CreaturesOfAnyColor(colors) => v.is_creature_of_any_color(colors),
                 Affected::CreaturesControlledBySource
                 | Affected::OtherCreaturesControlledBySource => {
                     v.zone == Zone::Battlefield
