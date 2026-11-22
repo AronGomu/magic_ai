@@ -1,0 +1,370 @@
+{
+  "affected_variants": {
+    "08ea9d3093a0c4708f6d432afbffc9fdfde4a899810e30e2f7de822b2b6c65e1": {
+      "archetypes": [
+        "Hogaak Tempo"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "remaining_identities": {
+        "d00ade82-caab-43c6-9756-6e9e6edfc519": "Once Upon a Time"
+      }
+    },
+    "1160c3debce5fecf2d494de578ffb24e09c4810bc3fdc8f01f5dbe82379a0b74": {
+      "archetypes": [
+        "Hogaak Tempo"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "remaining_identities": {}
+    },
+    "2734658b233bc69a82a651a749a7612c6da4f75115881ef855bad2e805ea6e88": {
+      "archetypes": [
+        "Hogaak Tempo"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "remaining_identities": {
+        "48712d36-5c13-4ded-87a4-68106da4a5cd": "Mindbreak Trap"
+      }
+    },
+    "4354da0379a92bb64a7ed5039b43cae9754bf65773b4f8510d2fc51f22272a41": {
+      "archetypes": [
+        "Sewer-Cam Combo"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "remaining_identities": {
+        "022b42a6-ee0f-4080-b973-c1b68938c3be": "Phyrexian Dragon Engine",
+        "0540eaca-0e03-4831-955a-192ae2b87d35": "Lich's Relic",
+        "25c83d45-581f-48ba-b6bb-feb66e8a65c7": "Sewer-veillance Cam",
+        "39451b4d-cd7a-40da-b457-cb51b609173f": "Seat of the Synod",
+        "4c6a0c30-b547-4eff-8ff4-0ca25803c076": "Urza's Saga",
+        "63dfe794-5f56-41ec-9883-5523b41cc3e0": "Arena of Glory",
+        "749d2994-44e7-40d3-8630-7bebed239e9e": "Haywire Mite",
+        "9fc28e1f-f4ea-4bf8-9442-a36dba3b3b29": "Goblin Welder",
+        "b72fd535-0051-4f59-9d99-75895f751006": "Twinshot Sniper",
+        "c112852f-61d5-4b94-b864-c7d0b5333b29": "Loki, God of Mischief",
+        "c1d6cce8-085f-42cb-8b0c-b6fbbf88b16a": "Goblin Engineer",
+        "c259e16f-2a44-4552-8678-815f757a02e8": "Agatha's Soul Cauldron",
+        "c77dc11e-d95d-4e7e-bb24-d971c179e9b0": "Legion Extruder",
+        "da3e7d3d-2ca0-40c3-9602-fca37c92f507": "Emry, Lurker of the Loch",
+        "de2440de-e948-4811-903c-0bbe376ff64d": "Mox Opal",
+        "decfde5e-ea53-4b15-8f69-51da7ef39d15": "Skateboard",
+        "ee6099b0-fb1f-42f1-b862-7708c6e36d05": "Lion's Eye Diamond",
+        "f4819061-b0b5-48ab-af7b-6525c3d2eab7": "Great Furnace",
+        "fedbd40b-e3a5-449c-a8a3-b42e9da191a9": "Chromatic Star"
+      }
+    },
+    "57d121e2ac4e3f11e08404e3dd1d987b979f08ae6175c98e8a14e020055ed7b6": {
+      "archetypes": [
+        "Hogaak Tempo"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "remaining_identities": {}
+    },
+    "6ea243490c4219ab001bf679b65343f3701d239b92002e37846b1777018a547e": {
+      "archetypes": [
+        "Hogaak Tempo"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "remaining_identities": {}
+    },
+    "82521690dce5b1ee685753b9d026ba8c1dcd66dd4bc6daea2464f02e7ccb9c44": {
+      "archetypes": [
+        "Rakdos Reanimator"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "remaining_identities": {
+        "018107d1-ebf7-4657-bc91-c8374af55cc5": "Cabal Therapy",
+        "1a3a274d-41da-47db-ad41-5720f36a7963": "Unmask",
+        "22a78443-db21-4656-b38a-e3e3186fd94b": "Collective Brutality",
+        "3d6fa57a-aa53-4b5c-b8af-a7612c823117": "Faithless Looting",
+        "3ea3c681-f0ad-45a2-bc25-2813efd8d560": "Goryo's Vengeance",
+        "43985bbc-a0f6-4812-984e-392bc8562633": "Blood Crypt",
+        "53f7c868-b03e-4fc2-8dcf-a75bbfa3272b": "Dark Ritual",
+        "797bb53d-b111-41fe-95d7-64cb0f833b22": "Stronghold Gambit",
+        "82563a5f-cae4-4ece-876c-0df245d2dc58": "Raph & Mikey, Troublemakers",
+        "a044474a-cd72-4e9d-bd8d-a08f2de9cdc0": "Reanimate",
+        "aa1a6646-c1e6-4bff-9092-43ee3e137914": "Archon of Cruelty",
+        "abbcb153-0763-44c6-964f-b4ff0eb64257": "Atraxa, Grand Unifier",
+        "b83a3ba0-249e-4c39-bbf0-cb005413f7d2": "Show and Tell",
+        "c0d8fef4-65f4-4769-982d-b397d2b7e977": "Animate Dead",
+        "f759d112-76db-4091-a22b-b9f19ab6fa5f": "Griselbrand"
+      }
+    },
+    "a02afe196ccfc525e4412a8acd4bcb67d5051614afd2d8bafbb8c7a6020d4864": {
+      "archetypes": [
+        "Sewer-Cam Combo"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "remaining_identities": {
+        "022b42a6-ee0f-4080-b973-c1b68938c3be": "Phyrexian Dragon Engine",
+        "0540eaca-0e03-4831-955a-192ae2b87d35": "Lich's Relic",
+        "25c83d45-581f-48ba-b6bb-feb66e8a65c7": "Sewer-veillance Cam",
+        "39451b4d-cd7a-40da-b457-cb51b609173f": "Seat of the Synod",
+        "3c43efd6-b1a8-452c-ae20-9a936c3340ab": "Treasure Vault",
+        "41785f7b-3d02-4b7f-86ff-b381f626142e": "Absolute Grace",
+        "4c6a0c30-b547-4eff-8ff4-0ca25803c076": "Urza's Saga",
+        "4d739edc-4e02-4b35-a2a0-e9685c6e2889": "Diversion Unit",
+        "522e8db5-857e-492f-afed-d60cd2ce3dcd": "Pinnacle Emissary",
+        "63dfe794-5f56-41ec-9883-5523b41cc3e0": "Arena of Glory",
+        "749d2994-44e7-40d3-8630-7bebed239e9e": "Haywire Mite",
+        "7fffbe7f-ad78-4bb6-a611-c37e495c6ee0": "Kappa Cannoneer",
+        "9fc28e1f-f4ea-4bf8-9442-a36dba3b3b29": "Goblin Welder",
+        "b34b5b3f-7f17-4292-814e-634408a5d7a5": "Sudden Demise",
+        "c1d6cce8-085f-42cb-8b0c-b6fbbf88b16a": "Goblin Engineer",
+        "c259e16f-2a44-4552-8678-815f757a02e8": "Agatha's Soul Cauldron",
+        "c77dc11e-d95d-4e7e-bb24-d971c179e9b0": "Legion Extruder",
+        "da3e7d3d-2ca0-40c3-9602-fca37c92f507": "Emry, Lurker of the Loch",
+        "dade5835-ccaf-45e3-b9a3-46017e0384b3": "Ensnaring Bridge",
+        "de2440de-e948-4811-903c-0bbe376ff64d": "Mox Opal",
+        "decfde5e-ea53-4b15-8f69-51da7ef39d15": "Skateboard",
+        "ee6099b0-fb1f-42f1-b862-7708c6e36d05": "Lion's Eye Diamond",
+        "fedbd40b-e3a5-449c-a8a3-b42e9da191a9": "Chromatic Star"
+      }
+    },
+    "c1b24ae84a6167bee17fd8182591484dcd26403f2b0926cd81ac9474dc71cc84": {
+      "archetypes": [
+        "Hogaak Tempo"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "remaining_identities": {}
+    },
+    "c65dbd92337a80cd0aee3055172fbc91fedbf2171f26f7411be038f0b2fe8730": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "remaining_identities": {}
+    },
+    "da1e6dbb3d564ed9fc2b93804c353aef8202ca7707d1206b45dce6f94f0301be": {
+      "archetypes": [
+        "Hogaak Tempo"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "remaining_identities": {}
+    },
+    "dad1ab76d5bb52da6de636e93affdf541c599cb701ab004ff214a0cf6591c74c": {
+      "archetypes": [
+        "Hogaak Tempo"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "remaining_identities": {
+        "030b5408-f216-43e4-8593-f78d22821876": "Wail of the Forgotten"
+      }
+    },
+    "f7500b41917657463168d354e318e61d3c5478ca20d48a40db78bc6cbc7c1b50": {
+      "archetypes": [
+        "Hogaak Tempo"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "remaining_identities": {}
+    }
+  },
+  "base_commit": "5420fe083dbde388d8b73d81cbd37cf9b4b6649f",
+  "clause": {
+    "ability_kind": "spell_resolution_instruction",
+    "exception_review": null,
+    "face": 0,
+    "oracle_text": "Destroy target creature or enchantment an opponent controls. You lose life equal to that permanent's mana value.",
+    "paragraph_id": "0e9611cd2c4262c08d56bfe50d1cd7362f8587938c00004ae47fd954665c0516",
+    "quoted_nested_effects": [],
+    "review_status": "reviewed_inventory_not_qualification",
+    "reviewed_families": [
+      "combat-life-damage-and-counters",
+      "continuous-replacement-and-prohibition",
+      "costs-permissions-and-mana",
+      "definitions-and-characteristics",
+      "zones-library-and-decisions"
+    ]
+  },
+  "compiled_catalogues_sha256": {
+    "base": "218eed08a6b2ee6d1d99f56d3aa7ffd49bf6834b1c37f3e7b5fc14b18e978501",
+    "current": "c907ebb78297607d7ea8d1a0e383473293f8958136558fc77f9579930cd21359"
+  },
+  "copies_by_zone": {
+    "main": 0,
+    "sideboard": 17
+  },
+  "definition_complete_variants": {
+    "base": 277,
+    "current": 284
+  },
+  "face": {
+    "cmc": 2.0,
+    "color_identity": [
+      "B"
+    ],
+    "colors": [
+      "B"
+    ],
+    "keywords": [],
+    "layout": "normal",
+    "mana_cost": "{1}{B}",
+    "name": "Feed the Swarm",
+    "oracle_text": "Destroy target creature or enchantment an opponent controls. You lose life equal to that permanent's mana value.",
+    "type_line": "Sorcery"
+  },
+  "frozen_variants": 1595,
+  "identity": "5825997b-10d7-4a36-972c-a80ddd90b8ed",
+  "inputs_sha256": {
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "data/selected-pool/frozen/admission.json": "056efdecf57ca03e52dfefb4100c77df070197c1ffe5d8540df2a7646c74b19b",
+    "data/selected-pool/frozen/pool.json": "1518509729c55dcf65edba97e3452e55fbb26f9305b3bf1642ac38888907bf13",
+    "docs/coverage/c03/backlog.json": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b",
+    "fixtures/feed-the-swarm/windows.json": "e13efe9200ee42eb49c03c4259c2466d3422bc6019317ed7426cf50c16c013f0",
+    "tickets/parallel-implementation/selected/card-5825997b-10d7-4a36-972c-a80ddd90b8ed.md": "f508d4a208007761d22dfd2e8838f90d88b1da4872a7d4ab4d5b5524562a605f"
+  },
+  "missing_definition_histograms": {
+    "base": {
+      "0": 277,
+      "1": 47,
+      "2": 32,
+      "3": 9,
+      "4": 1,
+      "5": 1,
+      "6": 4,
+      "7": 15,
+      "8": 57,
+      "9": 76,
+      "10": 110,
+      "11": 96,
+      "12": 93,
+      "13": 79,
+      "14": 57,
+      "15": 58,
+      "16": 50,
+      "17": 45,
+      "18": 35,
+      "19": 29,
+      "20": 38,
+      "21": 33,
+      "22": 75,
+      "23": 98,
+      "24": 83,
+      "25": 63,
+      "26": 21,
+      "27": 11,
+      "30": 1,
+      "56": 1
+    },
+    "current": {
+      "0": 284,
+      "1": 43,
+      "2": 29,
+      "3": 9,
+      "4": 1,
+      "5": 1,
+      "6": 4,
+      "7": 15,
+      "8": 57,
+      "9": 76,
+      "10": 110,
+      "11": 96,
+      "12": 93,
+      "13": 79,
+      "14": 57,
+      "15": 59,
+      "16": 49,
+      "17": 45,
+      "18": 35,
+      "19": 30,
+      "20": 37,
+      "21": 33,
+      "22": 75,
+      "23": 99,
+      "24": 82,
+      "25": 63,
+      "26": 21,
+      "27": 11,
+      "30": 1,
+      "56": 1
+    }
+  },
+  "new_definition_complete_variant_ids": [
+    "1160c3debce5fecf2d494de578ffb24e09c4810bc3fdc8f01f5dbe82379a0b74",
+    "57d121e2ac4e3f11e08404e3dd1d987b979f08ae6175c98e8a14e020055ed7b6",
+    "6ea243490c4219ab001bf679b65343f3701d239b92002e37846b1777018a547e",
+    "c1b24ae84a6167bee17fd8182591484dcd26403f2b0926cd81ac9474dc71cc84",
+    "c65dbd92337a80cd0aee3055172fbc91fedbf2171f26f7411be038f0b2fe8730",
+    "da1e6dbb3d564ed9fc2b93804c353aef8202ca7707d1206b45dce6f94f0301be",
+    "f7500b41917657463168d354e318e61d3c5478ca20d48a40db78bc6cbc7c1b50"
+  ],
+  "oracle_source_binding": {
+    "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "object_sha256": "f90f077679d58521a6e63e4df716701aba3adba651e9d953930e63b7b0b2442a",
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "uri": "https://api.scryfall.com/cards/2246c098-1071-4cc3-a60a-802406e2827b"
+  },
+  "owner_ticket": "tickets/parallel-implementation/selected/card-5825997b-10d7-4a36-972c-a80ddd90b8ed.md",
+  "production_admission_granted": false,
+  "qualification_granted": false,
+  "registered_definitions": {
+    "base": 187,
+    "current": 188
+  },
+  "registered_selected_identities": {
+    "base": 141,
+    "current": 142
+  },
+  "rules_paragraphs_sha256": {
+    "109.5": "dd0562cfb8a971a40de86bf6d8d1a093f156d02a65b95fce995c4166e5ae3c8f",
+    "119.3": "9a5ff675580c92511c80b8e4c7af38dfcccf68396feb69b0ffe82b369eed7186",
+    "202.3": "022c6c08fa56cc251e7993edbccd91343ae1db9f446e375fac785f3e201947c3",
+    "202.3a": "e83b2c2897acce77ba3447d316e4bfa3fa249a8b195f0484b48b93e06aa6ff67",
+    "202.3b": "df047bbe1b8de995c6031afb7985f90cfc10101c59dc0ee9e12edaccbcfc7732",
+    "202.3e": "20a5360757711758fc4ee25a6b41bfb03ead2b8f979b69bb1550571356d5a9b5",
+    "307.1": "d476073b3ea516d800daaad6729a146d2eb2d4a01dd767bfc7e2c370dfe2d725",
+    "400.7": "cecd4e29bd49598e6b268456385ca119beff77fc43dac8121de5fcdeb5024e98",
+    "601.2c": "2e68e453a443fd2bc4ac361f48a844d572a04ff0f7113b5c11220293e848bec4",
+    "601.2f": "0e5bab9baa20723de7bca986f8aad67092fb5cb90121850d21971bc7c6ec7df8",
+    "601.2g": "2e1360bd5e7e13b76ca1eb35e53e1958252a84074b0d270c0d7c697834e5c24e",
+    "601.2h": "2e288961acdbc8a8f9b787d9b9b45585aa0d0abec6c496033750f078cf76727f",
+    "608.2b": "86d54f6f6f03d52decaea9892ce74f682fcfa43a93e612930b3a2564a3c4c542",
+    "608.2c": "44f2057e47f7054f6c4561dbee417fc1df2b984260409fc6564c9dd073551678",
+    "608.2h": "4020079ffa4c17c408cd844d206d0c21192cd2e7f207e9c6cfbf887f015d343c",
+    "701.8a": "8b1e29d305c15856a6bacedfe2ea33dcaa949fddad656aee3ab38a16131d7b0f",
+    "701.8c": "55e13d2c518ef47679dfc17c55bffaca3aed23e718b2bdcf42d936f5d1f3a7f1",
+    "702.12b": "3c72b30ca93aaaeda1592032e9e16fdae6d266f09237da5c8d9593311e48243c",
+    "704.5a": "c7194366d1f4f3ea1c396cd4d1699458364938d44a56dcee8600fa009fde87cf"
+  },
+  "selected_identities": 745,
+  "source_commit": "cea417c4c0516614d57273dd550bf1a1eda7e86d"
+}
