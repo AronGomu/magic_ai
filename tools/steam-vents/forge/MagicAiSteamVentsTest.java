@@ -34,7 +34,6 @@ import static org.testng.Assert.*;
 
 public class MagicAiSteamVentsTest extends AITest {
     private static final Gson JSON = new Gson();
-    private static final String VENTS = "Steam Vents";
 
     @DataProvider
     public Object[][] windows() throws Exception {
@@ -54,8 +53,9 @@ public class MagicAiSteamVentsTest extends AITest {
     private static String manaName(SpellAbility ability) {
         return switch (ability.getManaPart().getOrigProduced()) {
             case "U" -> "Blue";
+            case "B" -> "Black";
             case "R" -> "Red";
-            default -> throw new AssertionError("unexpected Steam Vents mana " + ability);
+            default -> throw new AssertionError("unexpected shock land mana " + ability);
         };
     }
 
@@ -66,6 +66,7 @@ public class MagicAiSteamVentsTest extends AITest {
 
     @Test(dataProvider = "windows")
     public void vents(JsonObject input, JsonObject w, int seat) throws Exception {
+        String landName = input.has("land") ? input.get("land").getAsString() : "Steam Vents";
         var game = initAndCreateGame();
         Player a = game.getRegisteredPlayers().get(seat);
         Player b = game.getRegisteredPlayers().get(1 - seat);
@@ -74,7 +75,7 @@ public class MagicAiSteamVentsTest extends AITest {
         game.getPhaseHandler().devModeSet(PhaseType.MAIN1, a);
         game.getPhaseHandler().setPriority(a);
         var secondLand = addCardToZone("Island", a, ZoneType.Hand);
-        addCardToZone(VENTS, b, ZoneType.Library);
+        addCardToZone(landName, b, ZoneType.Library);
         if (w.has("blood_moon")) addCard("Blood Moon", b);
         boolean fetching = w.has("fetch");
         var result = new JsonObject();
@@ -85,7 +86,7 @@ public class MagicAiSteamVentsTest extends AITest {
             @Override
             public boolean payCostToPreventEffect(Cost cost, SpellAbility ability, boolean alreadyPaid,
                                                   FCollectionView<Player> allPayers) {
-                return decideEntry(cost, ability, alreadyPaid, allPayers, a, w, result);
+                return decideEntry(cost, ability, alreadyPaid, allPayers, a, landName, w, result);
             }
 
             @Override
@@ -97,7 +98,7 @@ public class MagicAiSteamVentsTest extends AITest {
                 assertEquals(destination, ZoneType.Battlefield);
                 assertTrue(result.get("search").isJsonNull());
                 assertTrue(choices.stream().allMatch(c -> c.getOwner() == a));
-                var selected = choices.stream().filter(c -> c.getName().equals(VENTS))
+                var selected = choices.stream().filter(c -> c.getName().equals(landName))
                         .findFirst().orElseThrow();
                 var search = new JsonObject();
                 search.add("candidates", JSON.toJsonTree(choices.stream().map(Card::getName).sorted().toList()));
@@ -107,7 +108,7 @@ public class MagicAiSteamVentsTest extends AITest {
             }
         });
 
-        Card ventCard;
+        Card enteringCard;
         long previousTimestamp;
         if (fetching) {
             String fetch = w.get("fetch").getAsString();
@@ -115,8 +116,8 @@ public class MagicAiSteamVentsTest extends AITest {
             var library = input.getAsJsonArray("library").asList().stream().map(e -> e.getAsString()).toList();
             var initial = library.stream().map(name -> addCardToZone(name, a, ZoneType.Library)).toList();
             assertEquals(names(a, ZoneType.Library), library);
-            ventCard = initial.stream().filter(c -> VENTS.equals(c.getName())).findFirst().orElseThrow();
-            previousTimestamp = ventCard.getGameTimestamp();
+            enteringCard = initial.stream().filter(c -> landName.equals(c.getName())).findFirst().orElseThrow();
+            previousTimestamp = enteringCard.getGameTimestamp();
             var ability = source.getSpellAbilities().stream()
                     .filter(sa -> sa.getApi() == ApiType.ChangeZone).findFirst().orElseThrow();
             ability.setActivatingPlayer(a);
@@ -145,12 +146,12 @@ public class MagicAiSteamVentsTest extends AITest {
             assertFalse(result.get("search").isJsonNull());
             result.add("library", JSON.toJsonTree(names(a, ZoneType.Library)));
         } else {
-            ventCard = addCardToZone(VENTS, a, ZoneType.Hand);
-            assertTrue(ventCard.getType().hasSubtype("Island"));
-            assertTrue(ventCard.getType().hasSubtype("Mountain"));
-            previousTimestamp = ventCard.getGameTimestamp();
+            enteringCard = addCardToZone(landName, a, ZoneType.Hand);
+            assertTrue(enteringCard.getType().hasSubtype("Island"));
+            assertTrue(enteringCard.getType().hasSubtype(landName.equals("Watery Grave") ? "Swamp" : "Mountain"));
+            previousTimestamp = enteringCard.getGameTimestamp();
             settle(game);
-            var land = new LandAbility(ventCard, ventCard.getCurrentState());
+            var land = new LandAbility(enteringCard, enteringCard.getCurrentState());
             land.setActivatingPlayer(b);
             game.getPhaseHandler().setPriority(b);
             assertFalse(land.canPlay());
@@ -161,11 +162,11 @@ public class MagicAiSteamVentsTest extends AITest {
         }
         settle(game);
         game.getPhaseHandler().setPriority(a);
-        var entered = game.getCardState(ventCard);
+        var entered = game.getCardState(enteringCard);
         assertTrue(entered.isInZone(ZoneType.Battlefield));
         assertSame(entered.getOwner(), a);
         assertSame(entered.getController(), a);
-        assertEquals(entered.getId(), ventCard.getId());
+        assertEquals(entered.getId(), enteringCard.getId());
         assertNotEquals(entered.getGameTimestamp(), previousTimestamp);
         assertTrue(entered.isLand() && entered.isColorless());
         assertFalse(entered.getType().isBasicLand());
@@ -179,7 +180,7 @@ public class MagicAiSteamVentsTest extends AITest {
         state.addProperty("name", entered.getName());
         state.addProperty("tapped", entered.isTapped());
         state.addProperty("mana_value", entered.getCMC());
-        state.add("subtypes", JSON.toJsonTree(Stream.of("Island", "Mountain")
+        state.add("subtypes", JSON.toJsonTree(Stream.of("Forest", "Island", "Mountain", "Plains", "Swamp")
                 .filter(entered.getType()::hasSubtype).toList()));
         state.add("mana_choices", JSON.toJsonTree(usable.stream().map(MagicAiSteamVentsTest::manaName)
                 .distinct().sorted().toList()));
@@ -192,19 +193,24 @@ public class MagicAiSteamVentsTest extends AITest {
             var mana = usable.stream().filter(sa -> manaName(sa).equals(color)).findFirst().orElseThrow();
             assertTrue(ComputerUtil.playNoStack(a, mana, game, false));
             assertTrue(entered.isTapped() && game.getStack().isEmpty());
-            int blue = a.getManaPool().getAmountOfColor(MagicColor.BLUE);
-            int red = a.getManaPool().getAmountOfColor(MagicColor.RED);
-            assertEquals(blue + red, 1);
-            result.addProperty("mana_made", blue == 1 ? "Blue" : "Red");
+            byte produced = switch (color) {
+                case "Black" -> MagicColor.BLACK;
+                case "Blue" -> MagicColor.BLUE;
+                case "Red" -> MagicColor.RED;
+                default -> throw new AssertionError("unexpected mana choice " + color);
+            };
+            assertEquals(a.getManaPool().totalMana(), 1);
+            assertEquals(a.getManaPool().getAmountOfColor(produced), 1);
+            result.addProperty("mana_made", color);
         }
         Files.writeString(Path.of(System.getProperty("magicai.vents.output"),
                 w.get("name").getAsString() + (seat == 0 ? "-One.json" : "-Two.json")), result.toString());
     }
 
     private static boolean decideEntry(Cost cost, SpellAbility ability, boolean alreadyPaid,
-                                       FCollectionView<Player> payers, Player actor, JsonObject w,
+                                       FCollectionView<Player> payers, Player actor, String landName, JsonObject w,
                                        JsonObject result) {
-        assertEquals(ability.getHostCard().getName(), VENTS);
+        assertEquals(ability.getHostCard().getName(), landName);
         assertFalse(alreadyPaid);
         assertEquals(payers.size(), 1);
         var payLife = (CostPayLife) cost.getCostParts().get(0);

@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
-# Run Steam Vents against pinned native engines using a headless test adapter.
+# Run shock land windows against pinned native engines using a headless test adapter.
 set -euo pipefail
-if (( $# != 2 )); then
-    printf 'Usage: %s forge|xmage FRESH_OUTPUT\n' "$0" >&2
+if (( $# < 2 || $# > 3 )); then
+    printf 'Usage: %s forge|xmage FRESH_OUTPUT [steam-vents|watery-grave]\n' "$0" >&2
     exit 2
 fi
 cd "$(git rev-parse --show-toplevel)"
 engine=$1
 out=$(realpath -m "$2")
+suite=${3:-steam-vents}
 class=MagicAiSteamVentsTest
 extra=()
 case "$engine" in
@@ -32,14 +33,37 @@ case "$engine" in
             Mage.Tests/src/test/java/org/mage/test/{cards/abilities/enters/{BloodMoonTest,ValakutTheMoltenPinnacleTest},utils/ManaUtilTest}.java
         )
         ;;
-    *) printf 'Usage: %s forge|xmage FRESH_OUTPUT\n' "$0" >&2; exit 2 ;;
+    *) printf 'Usage: %s forge|xmage FRESH_OUTPUT [steam-vents|watery-grave]\n' "$0" >&2; exit 2 ;;
+esac
+case "$suite" in
+    steam-vents) original_pattern='Steam Vents|SteamVents|shock.?lands?' ;;
+    watery-grave)
+        original_pattern='Watery Grave|WateryGrave|shock.?lands?'
+        case "$engine" in
+            forge)
+                selectors+=',FlatMonteCarloStandardScenarioTest#spiderManCopiesTheExcruciatorWhenARestlessReefIsThereToFinish+theAiDoesNotHardCastTheExcruciatorWithoutAFinisher'
+                sources+=(
+                    forge-gui/res/cardsfolder/{w/watery_grave,p/polluted_delta}.txt
+                    forge-gui-desktop/src/test/java/forge/ai/FlatMonteCarloStandardScenarioTest.java
+                )
+                ;;
+            xmage)
+                selectors+=',ManaFlareTest#testWateryGrave'
+                sources+=(
+                    Mage.Sets/src/mage/cards/{w/WateryGrave,p/PollutedDelta}.java
+                    Mage.Tests/src/test/java/org/mage/test/cards/mana/ManaFlareTest.java
+                )
+                ;;
+        esac
+        ;;
+    *) printf 'Unknown shock land fixture: %s\n' "$suite" >&2; exit 2 ;;
 esac
 common=$(git rev-parse --path-format=absolute --git-common-dir)
 deps=${VENTS_REFERENCE_DEPS:-$(dirname "$common")/.tmp}
 reference="$deps/references/$engine"
 lock="$common/magic-ai-serial-build.lock"
 mkdir "$out"
-cp fixtures/steam-vents/windows.json "$out/input.json"
+cp "fixtures/$suite/windows.json" "$out/input.json"
 cp "tools/steam-vents/$engine/$class.java" "$out/adapter.java"
 git rev-parse HEAD 'HEAD^{tree}' >"$out/project.revision"
 (cd "$out" && sha256sum input.json adapter.java) >"$out/inputs.sha256"
@@ -48,7 +72,7 @@ pin=$(python3 -c 'import json,sys; print(json.load(open("data/reference-engines.
 printf '%s\n' "$pin" >"$out/revision"
 printf '%s\n' "$selectors" >"$out/test-selectors"
 status=0
-git -C "$reference" grep -inE 'Steam Vents|SteamVents|shock.?lands?' "$pin" \
+git -C "$reference" grep -inE "$original_pattern" "$pin" \
     -- ':(glob)**/src/test/**' >"$out/originals.log" || status=$?
 if (( status > 1 )); then exit "$status"; fi
 

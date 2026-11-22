@@ -1,0 +1,1935 @@
+{
+  "agreements": {
+    "forge": 18,
+    "xmage": 16
+  },
+  "comparisons_per_engine": 18,
+  "differences": {
+    "play-blood-moon-One": {
+      "xmage": "pinned_xmage_applies_the_printed_entry_replacement_under_blood_moon"
+    },
+    "play-blood-moon-Two": {
+      "xmage": "pinned_xmage_applies_the_printed_entry_replacement_under_blood_moon"
+    }
+  },
+  "qualification_granted": false,
+  "scope": "Compare complete paired Watery Grave windows and retain exact native rule divergences.",
+  "windows": {
+    "fetch-decline-One": {
+      "forge": {
+        "activation": {
+          "graveyard": [
+            "Polluted Delta"
+          ],
+          "library_size": 7,
+          "life": 19,
+          "stack_size": 1
+        },
+        "choice": {
+          "amount": 2,
+          "life_before": 19
+        },
+        "entered": {
+          "land_plays": 0,
+          "library_size": 6,
+          "life": 19,
+          "mana_choices": [],
+          "mana_value": 0,
+          "name": "Watery Grave",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Swamp"
+          ],
+          "tapped": true
+        },
+        "library": [
+          "Island",
+          "Swamp",
+          "Mountain",
+          "Plains",
+          "Forest",
+          "Ponder"
+        ],
+        "mana_made": null,
+        "search": {
+          "candidates": [
+            "Island",
+            "Swamp",
+            "Watery Grave"
+          ],
+          "selected": "Watery Grave"
+        }
+      },
+      "rust": {
+        "activation": {
+          "graveyard": [
+            "Polluted Delta"
+          ],
+          "library_size": 7,
+          "life": 19,
+          "stack_size": 1
+        },
+        "choice": {
+          "amount": 2,
+          "life_before": 19
+        },
+        "entered": {
+          "land_plays": 0,
+          "library_size": 6,
+          "life": 19,
+          "mana_choices": [],
+          "mana_value": 0,
+          "name": "Watery Grave",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Swamp"
+          ],
+          "tapped": true
+        },
+        "library": [
+          "Island",
+          "Swamp",
+          "Mountain",
+          "Plains",
+          "Forest",
+          "Ponder"
+        ],
+        "mana_made": null,
+        "search": {
+          "candidates": [
+            "Island",
+            "Swamp",
+            "Watery Grave"
+          ],
+          "selected": "Watery Grave"
+        }
+      },
+      "xmage": {
+        "activation": {
+          "graveyard": [
+            "Polluted Delta"
+          ],
+          "library_size": 7,
+          "life": 19,
+          "stack_size": 1
+        },
+        "choice": {
+          "amount": 2,
+          "life_before": 19
+        },
+        "entered": {
+          "land_plays": 0,
+          "library_size": 6,
+          "life": 19,
+          "mana_choices": [],
+          "mana_value": 0,
+          "name": "Watery Grave",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Swamp"
+          ],
+          "tapped": true
+        },
+        "library": [
+          "Island",
+          "Swamp",
+          "Mountain",
+          "Plains",
+          "Forest",
+          "Ponder"
+        ],
+        "mana_made": null,
+        "search": {
+          "candidates": [
+            "Island",
+            "Swamp",
+            "Watery Grave"
+          ],
+          "selected": "Watery Grave"
+        }
+      }
+    },
+    "fetch-decline-Two": {
+      "forge": {
+        "activation": {
+          "graveyard": [
+            "Polluted Delta"
+          ],
+          "library_size": 7,
+          "life": 19,
+          "stack_size": 1
+        },
+        "choice": {
+          "amount": 2,
+          "life_before": 19
+        },
+        "entered": {
+          "land_plays": 0,
+          "library_size": 6,
+          "life": 19,
+          "mana_choices": [],
+          "mana_value": 0,
+          "name": "Watery Grave",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Swamp"
+          ],
+          "tapped": true
+        },
+        "library": [
+          "Island",
+          "Swamp",
+          "Mountain",
+          "Plains",
+          "Forest",
+          "Ponder"
+        ],
+        "mana_made": null,
+        "search": {
+          "candidates": [
+            "Island",
+            "Swamp",
+            "Watery Grave"
+          ],
+          "selected": "Watery Grave"
+        }
+      },
+      "rust": {
+        "activation": {
+          "graveyard": [
+            "Polluted Delta"
+          ],
+          "library_size": 7,
+          "life": 19,
+          "stack_size": 1
+        },
+        "choice": {
+          "amount": 2,
+          "life_before": 19
+        },
+        "entered": {
+          "land_plays": 0,
+          "library_size": 6,
+          "life": 19,
+          "mana_choices": [],
+          "mana_value": 0,
+          "name": "Watery Grave",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Swamp"
+          ],
+          "tapped": true
+        },
+        "library": [
+          "Island",
+          "Swamp",
+          "Mountain",
+          "Plains",
+          "Forest",
+          "Ponder"
+        ],
+        "mana_made": null,
+        "search": {
+          "candidates": [
+            "Island",
+            "Swamp",
+            "Watery Grave"
+          ],
+          "selected": "Watery Grave"
+        }
+      },
+      "xmage": {
+        "activation": {
+          "graveyard": [
+            "Polluted Delta"
+          ],
+          "library_size": 7,
+          "life": 19,
+          "stack_size": 1
+        },
+        "choice": {
+          "amount": 2,
+          "life_before": 19
+        },
+        "entered": {
+          "land_plays": 0,
+          "library_size": 6,
+          "life": 19,
+          "mana_choices": [],
+          "mana_value": 0,
+          "name": "Watery Grave",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Swamp"
+          ],
+          "tapped": true
+        },
+        "library": [
+          "Island",
+          "Swamp",
+          "Mountain",
+          "Plains",
+          "Forest",
+          "Ponder"
+        ],
+        "mana_made": null,
+        "search": {
+          "candidates": [
+            "Island",
+            "Swamp",
+            "Watery Grave"
+          ],
+          "selected": "Watery Grave"
+        }
+      }
+    },
+    "fetch-island-pay-One": {
+      "forge": {
+        "activation": {
+          "graveyard": [
+            "Flooded Strand"
+          ],
+          "library_size": 7,
+          "life": 19,
+          "stack_size": 1
+        },
+        "choice": {
+          "amount": 2,
+          "life_before": 19
+        },
+        "entered": {
+          "land_plays": 0,
+          "library_size": 6,
+          "life": 17,
+          "mana_choices": [
+            "Black",
+            "Blue"
+          ],
+          "mana_value": 0,
+          "name": "Watery Grave",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Swamp"
+          ],
+          "tapped": false
+        },
+        "library": [
+          "Island",
+          "Swamp",
+          "Mountain",
+          "Plains",
+          "Forest",
+          "Ponder"
+        ],
+        "mana_made": "Blue",
+        "search": {
+          "candidates": [
+            "Island",
+            "Plains",
+            "Watery Grave"
+          ],
+          "selected": "Watery Grave"
+        }
+      },
+      "rust": {
+        "activation": {
+          "graveyard": [
+            "Flooded Strand"
+          ],
+          "library_size": 7,
+          "life": 19,
+          "stack_size": 1
+        },
+        "choice": {
+          "amount": 2,
+          "life_before": 19
+        },
+        "entered": {
+          "land_plays": 0,
+          "library_size": 6,
+          "life": 17,
+          "mana_choices": [
+            "Black",
+            "Blue"
+          ],
+          "mana_value": 0,
+          "name": "Watery Grave",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Swamp"
+          ],
+          "tapped": false
+        },
+        "library": [
+          "Island",
+          "Swamp",
+          "Mountain",
+          "Plains",
+          "Forest",
+          "Ponder"
+        ],
+        "mana_made": "Blue",
+        "search": {
+          "candidates": [
+            "Island",
+            "Plains",
+            "Watery Grave"
+          ],
+          "selected": "Watery Grave"
+        }
+      },
+      "xmage": {
+        "activation": {
+          "graveyard": [
+            "Flooded Strand"
+          ],
+          "library_size": 7,
+          "life": 19,
+          "stack_size": 1
+        },
+        "choice": {
+          "amount": 2,
+          "life_before": 19
+        },
+        "entered": {
+          "land_plays": 0,
+          "library_size": 6,
+          "life": 17,
+          "mana_choices": [
+            "Black",
+            "Blue"
+          ],
+          "mana_value": 0,
+          "name": "Watery Grave",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Swamp"
+          ],
+          "tapped": false
+        },
+        "library": [
+          "Island",
+          "Swamp",
+          "Mountain",
+          "Plains",
+          "Forest",
+          "Ponder"
+        ],
+        "mana_made": "Blue",
+        "search": {
+          "candidates": [
+            "Island",
+            "Plains",
+            "Watery Grave"
+          ],
+          "selected": "Watery Grave"
+        }
+      }
+    },
+    "fetch-island-pay-Two": {
+      "forge": {
+        "activation": {
+          "graveyard": [
+            "Flooded Strand"
+          ],
+          "library_size": 7,
+          "life": 19,
+          "stack_size": 1
+        },
+        "choice": {
+          "amount": 2,
+          "life_before": 19
+        },
+        "entered": {
+          "land_plays": 0,
+          "library_size": 6,
+          "life": 17,
+          "mana_choices": [
+            "Black",
+            "Blue"
+          ],
+          "mana_value": 0,
+          "name": "Watery Grave",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Swamp"
+          ],
+          "tapped": false
+        },
+        "library": [
+          "Island",
+          "Swamp",
+          "Mountain",
+          "Plains",
+          "Forest",
+          "Ponder"
+        ],
+        "mana_made": "Blue",
+        "search": {
+          "candidates": [
+            "Island",
+            "Plains",
+            "Watery Grave"
+          ],
+          "selected": "Watery Grave"
+        }
+      },
+      "rust": {
+        "activation": {
+          "graveyard": [
+            "Flooded Strand"
+          ],
+          "library_size": 7,
+          "life": 19,
+          "stack_size": 1
+        },
+        "choice": {
+          "amount": 2,
+          "life_before": 19
+        },
+        "entered": {
+          "land_plays": 0,
+          "library_size": 6,
+          "life": 17,
+          "mana_choices": [
+            "Black",
+            "Blue"
+          ],
+          "mana_value": 0,
+          "name": "Watery Grave",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Swamp"
+          ],
+          "tapped": false
+        },
+        "library": [
+          "Island",
+          "Swamp",
+          "Mountain",
+          "Plains",
+          "Forest",
+          "Ponder"
+        ],
+        "mana_made": "Blue",
+        "search": {
+          "candidates": [
+            "Island",
+            "Plains",
+            "Watery Grave"
+          ],
+          "selected": "Watery Grave"
+        }
+      },
+      "xmage": {
+        "activation": {
+          "graveyard": [
+            "Flooded Strand"
+          ],
+          "library_size": 7,
+          "life": 19,
+          "stack_size": 1
+        },
+        "choice": {
+          "amount": 2,
+          "life_before": 19
+        },
+        "entered": {
+          "land_plays": 0,
+          "library_size": 6,
+          "life": 17,
+          "mana_choices": [
+            "Black",
+            "Blue"
+          ],
+          "mana_value": 0,
+          "name": "Watery Grave",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Swamp"
+          ],
+          "tapped": false
+        },
+        "library": [
+          "Island",
+          "Swamp",
+          "Mountain",
+          "Plains",
+          "Forest",
+          "Ponder"
+        ],
+        "mana_made": "Blue",
+        "search": {
+          "candidates": [
+            "Island",
+            "Plains",
+            "Watery Grave"
+          ],
+          "selected": "Watery Grave"
+        }
+      }
+    },
+    "fetch-swamp-pay-One": {
+      "forge": {
+        "activation": {
+          "graveyard": [
+            "Bloodstained Mire"
+          ],
+          "library_size": 7,
+          "life": 19,
+          "stack_size": 1
+        },
+        "choice": {
+          "amount": 2,
+          "life_before": 19
+        },
+        "entered": {
+          "land_plays": 0,
+          "library_size": 6,
+          "life": 17,
+          "mana_choices": [
+            "Black",
+            "Blue"
+          ],
+          "mana_value": 0,
+          "name": "Watery Grave",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Swamp"
+          ],
+          "tapped": false
+        },
+        "library": [
+          "Island",
+          "Swamp",
+          "Mountain",
+          "Plains",
+          "Forest",
+          "Ponder"
+        ],
+        "mana_made": "Black",
+        "search": {
+          "candidates": [
+            "Mountain",
+            "Swamp",
+            "Watery Grave"
+          ],
+          "selected": "Watery Grave"
+        }
+      },
+      "rust": {
+        "activation": {
+          "graveyard": [
+            "Bloodstained Mire"
+          ],
+          "library_size": 7,
+          "life": 19,
+          "stack_size": 1
+        },
+        "choice": {
+          "amount": 2,
+          "life_before": 19
+        },
+        "entered": {
+          "land_plays": 0,
+          "library_size": 6,
+          "life": 17,
+          "mana_choices": [
+            "Black",
+            "Blue"
+          ],
+          "mana_value": 0,
+          "name": "Watery Grave",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Swamp"
+          ],
+          "tapped": false
+        },
+        "library": [
+          "Island",
+          "Swamp",
+          "Mountain",
+          "Plains",
+          "Forest",
+          "Ponder"
+        ],
+        "mana_made": "Black",
+        "search": {
+          "candidates": [
+            "Mountain",
+            "Swamp",
+            "Watery Grave"
+          ],
+          "selected": "Watery Grave"
+        }
+      },
+      "xmage": {
+        "activation": {
+          "graveyard": [
+            "Bloodstained Mire"
+          ],
+          "library_size": 7,
+          "life": 19,
+          "stack_size": 1
+        },
+        "choice": {
+          "amount": 2,
+          "life_before": 19
+        },
+        "entered": {
+          "land_plays": 0,
+          "library_size": 6,
+          "life": 17,
+          "mana_choices": [
+            "Black",
+            "Blue"
+          ],
+          "mana_value": 0,
+          "name": "Watery Grave",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Swamp"
+          ],
+          "tapped": false
+        },
+        "library": [
+          "Island",
+          "Swamp",
+          "Mountain",
+          "Plains",
+          "Forest",
+          "Ponder"
+        ],
+        "mana_made": "Black",
+        "search": {
+          "candidates": [
+            "Mountain",
+            "Swamp",
+            "Watery Grave"
+          ],
+          "selected": "Watery Grave"
+        }
+      }
+    },
+    "fetch-swamp-pay-Two": {
+      "forge": {
+        "activation": {
+          "graveyard": [
+            "Bloodstained Mire"
+          ],
+          "library_size": 7,
+          "life": 19,
+          "stack_size": 1
+        },
+        "choice": {
+          "amount": 2,
+          "life_before": 19
+        },
+        "entered": {
+          "land_plays": 0,
+          "library_size": 6,
+          "life": 17,
+          "mana_choices": [
+            "Black",
+            "Blue"
+          ],
+          "mana_value": 0,
+          "name": "Watery Grave",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Swamp"
+          ],
+          "tapped": false
+        },
+        "library": [
+          "Island",
+          "Swamp",
+          "Mountain",
+          "Plains",
+          "Forest",
+          "Ponder"
+        ],
+        "mana_made": "Black",
+        "search": {
+          "candidates": [
+            "Mountain",
+            "Swamp",
+            "Watery Grave"
+          ],
+          "selected": "Watery Grave"
+        }
+      },
+      "rust": {
+        "activation": {
+          "graveyard": [
+            "Bloodstained Mire"
+          ],
+          "library_size": 7,
+          "life": 19,
+          "stack_size": 1
+        },
+        "choice": {
+          "amount": 2,
+          "life_before": 19
+        },
+        "entered": {
+          "land_plays": 0,
+          "library_size": 6,
+          "life": 17,
+          "mana_choices": [
+            "Black",
+            "Blue"
+          ],
+          "mana_value": 0,
+          "name": "Watery Grave",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Swamp"
+          ],
+          "tapped": false
+        },
+        "library": [
+          "Island",
+          "Swamp",
+          "Mountain",
+          "Plains",
+          "Forest",
+          "Ponder"
+        ],
+        "mana_made": "Black",
+        "search": {
+          "candidates": [
+            "Mountain",
+            "Swamp",
+            "Watery Grave"
+          ],
+          "selected": "Watery Grave"
+        }
+      },
+      "xmage": {
+        "activation": {
+          "graveyard": [
+            "Bloodstained Mire"
+          ],
+          "library_size": 7,
+          "life": 19,
+          "stack_size": 1
+        },
+        "choice": {
+          "amount": 2,
+          "life_before": 19
+        },
+        "entered": {
+          "land_plays": 0,
+          "library_size": 6,
+          "life": 17,
+          "mana_choices": [
+            "Black",
+            "Blue"
+          ],
+          "mana_value": 0,
+          "name": "Watery Grave",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Swamp"
+          ],
+          "tapped": false
+        },
+        "library": [
+          "Island",
+          "Swamp",
+          "Mountain",
+          "Plains",
+          "Forest",
+          "Ponder"
+        ],
+        "mana_made": "Black",
+        "search": {
+          "candidates": [
+            "Mountain",
+            "Swamp",
+            "Watery Grave"
+          ],
+          "selected": "Watery Grave"
+        }
+      }
+    },
+    "fetch-unpayable-One": {
+      "forge": {
+        "activation": {
+          "graveyard": [
+            "Scalding Tarn"
+          ],
+          "library_size": 7,
+          "life": 1,
+          "stack_size": 1
+        },
+        "choice": null,
+        "entered": {
+          "land_plays": 0,
+          "library_size": 6,
+          "life": 1,
+          "mana_choices": [],
+          "mana_value": 0,
+          "name": "Watery Grave",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Swamp"
+          ],
+          "tapped": true
+        },
+        "library": [
+          "Island",
+          "Swamp",
+          "Mountain",
+          "Plains",
+          "Forest",
+          "Ponder"
+        ],
+        "mana_made": null,
+        "search": {
+          "candidates": [
+            "Island",
+            "Mountain",
+            "Watery Grave"
+          ],
+          "selected": "Watery Grave"
+        }
+      },
+      "rust": {
+        "activation": {
+          "graveyard": [
+            "Scalding Tarn"
+          ],
+          "library_size": 7,
+          "life": 1,
+          "stack_size": 1
+        },
+        "choice": null,
+        "entered": {
+          "land_plays": 0,
+          "library_size": 6,
+          "life": 1,
+          "mana_choices": [],
+          "mana_value": 0,
+          "name": "Watery Grave",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Swamp"
+          ],
+          "tapped": true
+        },
+        "library": [
+          "Island",
+          "Swamp",
+          "Mountain",
+          "Plains",
+          "Forest",
+          "Ponder"
+        ],
+        "mana_made": null,
+        "search": {
+          "candidates": [
+            "Island",
+            "Mountain",
+            "Watery Grave"
+          ],
+          "selected": "Watery Grave"
+        }
+      },
+      "xmage": {
+        "activation": {
+          "graveyard": [
+            "Scalding Tarn"
+          ],
+          "library_size": 7,
+          "life": 1,
+          "stack_size": 1
+        },
+        "choice": null,
+        "entered": {
+          "land_plays": 0,
+          "library_size": 6,
+          "life": 1,
+          "mana_choices": [],
+          "mana_value": 0,
+          "name": "Watery Grave",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Swamp"
+          ],
+          "tapped": true
+        },
+        "library": [
+          "Island",
+          "Swamp",
+          "Mountain",
+          "Plains",
+          "Forest",
+          "Ponder"
+        ],
+        "mana_made": null,
+        "search": {
+          "candidates": [
+            "Island",
+            "Mountain",
+            "Watery Grave"
+          ],
+          "selected": "Watery Grave"
+        }
+      }
+    },
+    "fetch-unpayable-Two": {
+      "forge": {
+        "activation": {
+          "graveyard": [
+            "Scalding Tarn"
+          ],
+          "library_size": 7,
+          "life": 1,
+          "stack_size": 1
+        },
+        "choice": null,
+        "entered": {
+          "land_plays": 0,
+          "library_size": 6,
+          "life": 1,
+          "mana_choices": [],
+          "mana_value": 0,
+          "name": "Watery Grave",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Swamp"
+          ],
+          "tapped": true
+        },
+        "library": [
+          "Island",
+          "Swamp",
+          "Mountain",
+          "Plains",
+          "Forest",
+          "Ponder"
+        ],
+        "mana_made": null,
+        "search": {
+          "candidates": [
+            "Island",
+            "Mountain",
+            "Watery Grave"
+          ],
+          "selected": "Watery Grave"
+        }
+      },
+      "rust": {
+        "activation": {
+          "graveyard": [
+            "Scalding Tarn"
+          ],
+          "library_size": 7,
+          "life": 1,
+          "stack_size": 1
+        },
+        "choice": null,
+        "entered": {
+          "land_plays": 0,
+          "library_size": 6,
+          "life": 1,
+          "mana_choices": [],
+          "mana_value": 0,
+          "name": "Watery Grave",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Swamp"
+          ],
+          "tapped": true
+        },
+        "library": [
+          "Island",
+          "Swamp",
+          "Mountain",
+          "Plains",
+          "Forest",
+          "Ponder"
+        ],
+        "mana_made": null,
+        "search": {
+          "candidates": [
+            "Island",
+            "Mountain",
+            "Watery Grave"
+          ],
+          "selected": "Watery Grave"
+        }
+      },
+      "xmage": {
+        "activation": {
+          "graveyard": [
+            "Scalding Tarn"
+          ],
+          "library_size": 7,
+          "life": 1,
+          "stack_size": 1
+        },
+        "choice": null,
+        "entered": {
+          "land_plays": 0,
+          "library_size": 6,
+          "life": 1,
+          "mana_choices": [],
+          "mana_value": 0,
+          "name": "Watery Grave",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Swamp"
+          ],
+          "tapped": true
+        },
+        "library": [
+          "Island",
+          "Swamp",
+          "Mountain",
+          "Plains",
+          "Forest",
+          "Ponder"
+        ],
+        "mana_made": null,
+        "search": {
+          "candidates": [
+            "Island",
+            "Mountain",
+            "Watery Grave"
+          ],
+          "selected": "Watery Grave"
+        }
+      }
+    },
+    "play-blood-moon-One": {
+      "forge": {
+        "activation": null,
+        "choice": null,
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 20,
+          "mana_choices": [
+            "Red"
+          ],
+          "mana_value": 0,
+          "name": "Watery Grave",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Mountain"
+          ],
+          "tapped": false
+        },
+        "library": null,
+        "mana_made": "Red",
+        "search": null
+      },
+      "rust": {
+        "activation": null,
+        "choice": null,
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 20,
+          "mana_choices": [
+            "Red"
+          ],
+          "mana_value": 0,
+          "name": "Watery Grave",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Mountain"
+          ],
+          "tapped": false
+        },
+        "library": null,
+        "mana_made": "Red",
+        "search": null
+      },
+      "xmage": {
+        "activation": null,
+        "choice": {
+          "amount": 2,
+          "life_before": 20
+        },
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 20,
+          "mana_choices": [],
+          "mana_value": 0,
+          "name": "Watery Grave",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Mountain"
+          ],
+          "tapped": true
+        },
+        "library": null,
+        "mana_made": null,
+        "search": null
+      }
+    },
+    "play-blood-moon-Two": {
+      "forge": {
+        "activation": null,
+        "choice": null,
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 20,
+          "mana_choices": [
+            "Red"
+          ],
+          "mana_value": 0,
+          "name": "Watery Grave",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Mountain"
+          ],
+          "tapped": false
+        },
+        "library": null,
+        "mana_made": "Red",
+        "search": null
+      },
+      "rust": {
+        "activation": null,
+        "choice": null,
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 20,
+          "mana_choices": [
+            "Red"
+          ],
+          "mana_value": 0,
+          "name": "Watery Grave",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Mountain"
+          ],
+          "tapped": false
+        },
+        "library": null,
+        "mana_made": "Red",
+        "search": null
+      },
+      "xmage": {
+        "activation": null,
+        "choice": {
+          "amount": 2,
+          "life_before": 20
+        },
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 20,
+          "mana_choices": [],
+          "mana_value": 0,
+          "name": "Watery Grave",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Mountain"
+          ],
+          "tapped": true
+        },
+        "library": null,
+        "mana_made": null,
+        "search": null
+      }
+    },
+    "play-decline-One": {
+      "forge": {
+        "activation": null,
+        "choice": {
+          "amount": 2,
+          "life_before": 20
+        },
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 20,
+          "mana_choices": [],
+          "mana_value": 0,
+          "name": "Watery Grave",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Swamp"
+          ],
+          "tapped": true
+        },
+        "library": null,
+        "mana_made": null,
+        "search": null
+      },
+      "rust": {
+        "activation": null,
+        "choice": {
+          "amount": 2,
+          "life_before": 20
+        },
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 20,
+          "mana_choices": [],
+          "mana_value": 0,
+          "name": "Watery Grave",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Swamp"
+          ],
+          "tapped": true
+        },
+        "library": null,
+        "mana_made": null,
+        "search": null
+      },
+      "xmage": {
+        "activation": null,
+        "choice": {
+          "amount": 2,
+          "life_before": 20
+        },
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 20,
+          "mana_choices": [],
+          "mana_value": 0,
+          "name": "Watery Grave",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Swamp"
+          ],
+          "tapped": true
+        },
+        "library": null,
+        "mana_made": null,
+        "search": null
+      }
+    },
+    "play-decline-Two": {
+      "forge": {
+        "activation": null,
+        "choice": {
+          "amount": 2,
+          "life_before": 20
+        },
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 20,
+          "mana_choices": [],
+          "mana_value": 0,
+          "name": "Watery Grave",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Swamp"
+          ],
+          "tapped": true
+        },
+        "library": null,
+        "mana_made": null,
+        "search": null
+      },
+      "rust": {
+        "activation": null,
+        "choice": {
+          "amount": 2,
+          "life_before": 20
+        },
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 20,
+          "mana_choices": [],
+          "mana_value": 0,
+          "name": "Watery Grave",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Swamp"
+          ],
+          "tapped": true
+        },
+        "library": null,
+        "mana_made": null,
+        "search": null
+      },
+      "xmage": {
+        "activation": null,
+        "choice": {
+          "amount": 2,
+          "life_before": 20
+        },
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 20,
+          "mana_choices": [],
+          "mana_value": 0,
+          "name": "Watery Grave",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Swamp"
+          ],
+          "tapped": true
+        },
+        "library": null,
+        "mana_made": null,
+        "search": null
+      }
+    },
+    "play-pay-black-One": {
+      "forge": {
+        "activation": null,
+        "choice": {
+          "amount": 2,
+          "life_before": 20
+        },
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 18,
+          "mana_choices": [
+            "Black",
+            "Blue"
+          ],
+          "mana_value": 0,
+          "name": "Watery Grave",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Swamp"
+          ],
+          "tapped": false
+        },
+        "library": null,
+        "mana_made": "Black",
+        "search": null
+      },
+      "rust": {
+        "activation": null,
+        "choice": {
+          "amount": 2,
+          "life_before": 20
+        },
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 18,
+          "mana_choices": [
+            "Black",
+            "Blue"
+          ],
+          "mana_value": 0,
+          "name": "Watery Grave",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Swamp"
+          ],
+          "tapped": false
+        },
+        "library": null,
+        "mana_made": "Black",
+        "search": null
+      },
+      "xmage": {
+        "activation": null,
+        "choice": {
+          "amount": 2,
+          "life_before": 20
+        },
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 18,
+          "mana_choices": [
+            "Black",
+            "Blue"
+          ],
+          "mana_value": 0,
+          "name": "Watery Grave",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Swamp"
+          ],
+          "tapped": false
+        },
+        "library": null,
+        "mana_made": "Black",
+        "search": null
+      }
+    },
+    "play-pay-black-Two": {
+      "forge": {
+        "activation": null,
+        "choice": {
+          "amount": 2,
+          "life_before": 20
+        },
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 18,
+          "mana_choices": [
+            "Black",
+            "Blue"
+          ],
+          "mana_value": 0,
+          "name": "Watery Grave",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Swamp"
+          ],
+          "tapped": false
+        },
+        "library": null,
+        "mana_made": "Black",
+        "search": null
+      },
+      "rust": {
+        "activation": null,
+        "choice": {
+          "amount": 2,
+          "life_before": 20
+        },
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 18,
+          "mana_choices": [
+            "Black",
+            "Blue"
+          ],
+          "mana_value": 0,
+          "name": "Watery Grave",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Swamp"
+          ],
+          "tapped": false
+        },
+        "library": null,
+        "mana_made": "Black",
+        "search": null
+      },
+      "xmage": {
+        "activation": null,
+        "choice": {
+          "amount": 2,
+          "life_before": 20
+        },
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 18,
+          "mana_choices": [
+            "Black",
+            "Blue"
+          ],
+          "mana_value": 0,
+          "name": "Watery Grave",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Swamp"
+          ],
+          "tapped": false
+        },
+        "library": null,
+        "mana_made": "Black",
+        "search": null
+      }
+    },
+    "play-pay-blue-One": {
+      "forge": {
+        "activation": null,
+        "choice": {
+          "amount": 2,
+          "life_before": 20
+        },
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 18,
+          "mana_choices": [
+            "Black",
+            "Blue"
+          ],
+          "mana_value": 0,
+          "name": "Watery Grave",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Swamp"
+          ],
+          "tapped": false
+        },
+        "library": null,
+        "mana_made": "Blue",
+        "search": null
+      },
+      "rust": {
+        "activation": null,
+        "choice": {
+          "amount": 2,
+          "life_before": 20
+        },
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 18,
+          "mana_choices": [
+            "Black",
+            "Blue"
+          ],
+          "mana_value": 0,
+          "name": "Watery Grave",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Swamp"
+          ],
+          "tapped": false
+        },
+        "library": null,
+        "mana_made": "Blue",
+        "search": null
+      },
+      "xmage": {
+        "activation": null,
+        "choice": {
+          "amount": 2,
+          "life_before": 20
+        },
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 18,
+          "mana_choices": [
+            "Black",
+            "Blue"
+          ],
+          "mana_value": 0,
+          "name": "Watery Grave",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Swamp"
+          ],
+          "tapped": false
+        },
+        "library": null,
+        "mana_made": "Blue",
+        "search": null
+      }
+    },
+    "play-pay-blue-Two": {
+      "forge": {
+        "activation": null,
+        "choice": {
+          "amount": 2,
+          "life_before": 20
+        },
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 18,
+          "mana_choices": [
+            "Black",
+            "Blue"
+          ],
+          "mana_value": 0,
+          "name": "Watery Grave",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Swamp"
+          ],
+          "tapped": false
+        },
+        "library": null,
+        "mana_made": "Blue",
+        "search": null
+      },
+      "rust": {
+        "activation": null,
+        "choice": {
+          "amount": 2,
+          "life_before": 20
+        },
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 18,
+          "mana_choices": [
+            "Black",
+            "Blue"
+          ],
+          "mana_value": 0,
+          "name": "Watery Grave",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Swamp"
+          ],
+          "tapped": false
+        },
+        "library": null,
+        "mana_made": "Blue",
+        "search": null
+      },
+      "xmage": {
+        "activation": null,
+        "choice": {
+          "amount": 2,
+          "life_before": 20
+        },
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 18,
+          "mana_choices": [
+            "Black",
+            "Blue"
+          ],
+          "mana_value": 0,
+          "name": "Watery Grave",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Swamp"
+          ],
+          "tapped": false
+        },
+        "library": null,
+        "mana_made": "Blue",
+        "search": null
+      }
+    },
+    "play-unpayable-One": {
+      "forge": {
+        "activation": null,
+        "choice": null,
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 1,
+          "mana_choices": [],
+          "mana_value": 0,
+          "name": "Watery Grave",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Swamp"
+          ],
+          "tapped": true
+        },
+        "library": null,
+        "mana_made": null,
+        "search": null
+      },
+      "rust": {
+        "activation": null,
+        "choice": null,
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 1,
+          "mana_choices": [],
+          "mana_value": 0,
+          "name": "Watery Grave",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Swamp"
+          ],
+          "tapped": true
+        },
+        "library": null,
+        "mana_made": null,
+        "search": null
+      },
+      "xmage": {
+        "activation": null,
+        "choice": null,
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 1,
+          "mana_choices": [],
+          "mana_value": 0,
+          "name": "Watery Grave",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Swamp"
+          ],
+          "tapped": true
+        },
+        "library": null,
+        "mana_made": null,
+        "search": null
+      }
+    },
+    "play-unpayable-Two": {
+      "forge": {
+        "activation": null,
+        "choice": null,
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 1,
+          "mana_choices": [],
+          "mana_value": 0,
+          "name": "Watery Grave",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Swamp"
+          ],
+          "tapped": true
+        },
+        "library": null,
+        "mana_made": null,
+        "search": null
+      },
+      "rust": {
+        "activation": null,
+        "choice": null,
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 1,
+          "mana_choices": [],
+          "mana_value": 0,
+          "name": "Watery Grave",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Swamp"
+          ],
+          "tapped": true
+        },
+        "library": null,
+        "mana_made": null,
+        "search": null
+      },
+      "xmage": {
+        "activation": null,
+        "choice": null,
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 1,
+          "mana_choices": [],
+          "mana_value": 0,
+          "name": "Watery Grave",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Swamp"
+          ],
+          "tapped": true
+        },
+        "library": null,
+        "mana_made": null,
+        "search": null
+      }
+    }
+  }
+}

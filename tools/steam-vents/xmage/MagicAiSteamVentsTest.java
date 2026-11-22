@@ -47,12 +47,12 @@ import static org.junit.Assert.*;
 @RunWith(Parameterized.class)
 public class MagicAiSteamVentsTest extends CardTestPlayerBase {
     private static final Gson JSON = new Gson();
-    private static final String VENTS = "Steam Vents";
     private static final PhaseStep MAIN = PhaseStep.PRECOMBAT_MAIN;
 
     private final JsonObject window;
     private final List<String> library;
     private final int seat;
+    private final String landName;
     private final JsonObject result = new JsonObject();
     private UUID actor;
     private UUID opponent;
@@ -60,10 +60,11 @@ public class MagicAiSteamVentsTest extends CardTestPlayerBase {
     private int sourceCounter;
     private boolean shuffled;
 
-    public MagicAiSteamVentsTest(JsonObject window, List<String> library, int seat) {
+    public MagicAiSteamVentsTest(JsonObject window, List<String> library, int seat, String landName) {
         this.window = window;
         this.library = library;
         this.seat = seat;
+        this.landName = landName;
     }
 
     @Parameterized.Parameters(name = "{index}, seat={2}")
@@ -72,9 +73,10 @@ public class MagicAiSteamVentsTest extends CardTestPlayerBase {
                 Paths.get(System.getProperty("magicai.vents.input"))), StandardCharsets.UTF_8)).getAsJsonObject();
         List<String> library = new ArrayList<>();
         input.getAsJsonArray("library").forEach(card -> library.add(card.getAsString()));
+        String landName = input.has("land") ? input.get("land").getAsString() : "Steam Vents";
         List<Object[]> tests = new ArrayList<>();
         input.getAsJsonArray("windows").forEach(row -> {
-            for (int seat : new int[]{0, 1}) tests.add(new Object[]{row.getAsJsonObject(), library, seat});
+            for (int seat : new int[]{0, 1}) tests.add(new Object[]{row.getAsJsonObject(), library, seat, landName});
         });
         return tests;
     }
@@ -97,7 +99,7 @@ public class MagicAiSteamVentsTest extends CardTestPlayerBase {
         removeAllCardsFromLibrary(b);
         skipInitShuffling();
         addCard(Zone.HAND, a, "Island");
-        addCard(Zone.LIBRARY, b, VENTS);
+        addCard(Zone.LIBRARY, b, landName);
         if (window.has("blood_moon")) addCard(Zone.BATTLEFIELD, b, "Blood Moon");
         setLife(a, window.get("life").getAsInt());
         if (window.has("fetch")) {
@@ -107,9 +109,9 @@ public class MagicAiSteamVentsTest extends CardTestPlayerBase {
             addCard(Zone.BATTLEFIELD, a, window.get("fetch").getAsString());
             activateAbility(1, MAIN, a, "{T}, Pay 1 life");
         } else {
-            addCard(Zone.HAND, a, VENTS);
-            checkPlayableAbility("Steam Vents is a legal land play", 1, MAIN, a, "Play " + VENTS, true);
-            playLand(1, MAIN, a, VENTS);
+            addCard(Zone.HAND, a, landName);
+            checkPlayableAbility(landName + " is a legal land play", 1, MAIN, a, "Play " + landName, true);
+            playLand(1, MAIN, a, landName);
         }
         setStrictChooseMode(true);
         setStopAt(1, PhaseStep.BEGIN_COMBAT);
@@ -129,6 +131,7 @@ public class MagicAiSteamVentsTest extends CardTestPlayerBase {
     private static String manaName(Mana mana) {
         assertEquals(1, mana.count());
         if (mana.getBlue() == 1) return "Blue";
+        if (mana.getBlack() == 1) return "Black";
         assertEquals(1, mana.getRed());
         return "Red";
     }
@@ -151,14 +154,14 @@ public class MagicAiSteamVentsTest extends CardTestPlayerBase {
     private boolean captureEntry(Game game, Player player) {
         if (!player.getId().equals(actor) || result.has("entered")) return false;
         if (sourceId == null && !window.has("fetch")) {
-            player.getHand().getCards(game).stream().filter(c -> VENTS.equals(c.getName()))
+            player.getHand().getCards(game).stream().filter(c -> landName.equals(c.getName()))
                     .findFirst().ifPresent(card -> {
                         sourceId = card.getId();
                         sourceCounter = game.getState().getZoneChangeCounter(sourceId);
                     });
         }
         Permanent land = game.getBattlefield().getAllActivePermanents(actor).stream()
-                .filter(p -> VENTS.equals(p.getName())).findFirst().orElse(null);
+                .filter(p -> landName.equals(p.getName())).findFirst().orElse(null);
         if (land == null || !game.getStack().isEmpty()) return false;
         assertEquals(actor, land.getOwnerId());
         assertEquals(actor, land.getControllerId());
@@ -178,8 +181,9 @@ public class MagicAiSteamVentsTest extends CardTestPlayerBase {
         entered.addProperty("name", land.getName());
         entered.addProperty("tapped", land.isTapped());
         entered.addProperty("mana_value", land.getManaValue());
-        entered.add("subtypes", JSON.toJsonTree(Stream.of(SubType.ISLAND, SubType.MOUNTAIN)
-                .filter(t -> land.hasSubtype(t, game)).map(t -> t == SubType.ISLAND ? "Island" : "Mountain")
+        entered.add("subtypes", JSON.toJsonTree(Stream.of(SubType.FOREST, SubType.ISLAND, SubType.MOUNTAIN,
+                        SubType.PLAINS, SubType.SWAMP)
+                .filter(t -> land.hasSubtype(t, game)).map(SubType::getDescription)
                 .collect(Collectors.toList())));
         entered.add("mana_choices", JSON.toJsonTree(usable.stream().flatMap(a -> a.getNetMana(game).stream())
                 .map(MagicAiSteamVentsTest::manaName).distinct().sorted().collect(Collectors.toList())));
@@ -242,7 +246,7 @@ public class MagicAiSteamVentsTest extends CardTestPlayerBase {
             List<Card> candidates = target.possibleTargets(getId(), source, game, cards).stream()
                     .map(game::getCard).collect(Collectors.toList());
             assertTrue(candidates.stream().allMatch(c -> getId().equals(c.getOwnerId())));
-            Card selected = candidates.stream().filter(c -> VENTS.equals(c.getName()))
+            Card selected = candidates.stream().filter(c -> trace.landName.equals(c.getName()))
                     .findFirst().orElseThrow(AssertionError::new);
             trace.sourceId = selected.getId();
             trace.sourceCounter = game.getState().getZoneChangeCounter(trace.sourceId);
@@ -256,7 +260,7 @@ public class MagicAiSteamVentsTest extends CardTestPlayerBase {
         }
 
         @Override public boolean chooseUse(Outcome outcome, String message, Ability source, Game game) {
-            if (message != null && message.contains("otherwise " + VENTS + " becomes tapped")) {
+            if (message != null && message.contains("otherwise " + trace.landName + " becomes tapped")) {
                 assertEquals(trace.actor, getId());
                 assertTrue(message, message.startsWith("pay 2 life?"));
                 assertTrue(trace.result.get("choice").isJsonNull());
@@ -275,7 +279,7 @@ public class MagicAiSteamVentsTest extends CardTestPlayerBase {
             assertFalse(trace.shuffled);
             List<String> before = library(this, game);
             List<String> expected = new ArrayList<>(trace.library);
-            expected.remove(VENTS);
+            expected.remove(trace.landName);
             assertEquals(expected, before);
             long seed = 0;
             while (!zeroDraws(seed, before.size())) seed++;

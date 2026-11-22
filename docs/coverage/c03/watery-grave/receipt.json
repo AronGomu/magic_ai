@@ -1,0 +1,178 @@
+{
+  "artifacts_sha256": {
+    "REPORT.md": "a2624d7d91ad23b2d7bfedd791d78c39d4fb76593de95bb876ed317f9681febe",
+    "comparison.json": "c732a4575b14f55d313ddf2b9a3b3443335380250ace113983322e2ddc3f63ef",
+    "identity-a01.json": "cea0612ca5811229f8c485ad6ee44e69d540ceb2dde308ad49d2e9bd534ba0db",
+    "raw.tar.gz": "66198a7a6b7644444bc19f211d8660572eedd0d325db597af52e82cb8f0ab4d0"
+  },
+  "base_commit": "e99e46684ab76559b3cc7e0b7799681fd8ea34d9",
+  "binaries_sha256": {
+    "mtg-desktop": "93a1160a5b09dd8ca5e08064734494462a2354a200dbeb8e34379f42c57a5da0",
+    "mtg-runner": "1b9867f2eaaa3d5ebfcf474c2b66ceb2cbdcede5166fe7995bdb8caf7c469e4f"
+  },
+  "changed_source_sha256": {
+    "crates/mtg-cards/src/graveyard_lands_family.rs": "7386627ab92c6cb3796487660033d6cf744674efa79fe94b116c01fa5254f9e3",
+    "crates/mtg-cards/tests/family_registration.rs": "ac28decb1ff9a792bc9c81e2851b6dd43ac1b31b57ca2bb3a2d21c4746043921",
+    "crates/mtg-runner/src/session/steam_vents_tests.rs": "32a001aff7522031eaa46f9f7c192f4f92d7db1db791a42ee426f7a879a2c5b9",
+    "crates/mtg-runner/tests/common/historical_catalogue.rs": "62fe9fbb1111295ecfb640d7f825d31ca2ba11e3c8960feb7c38a2208060e0c8",
+    "fixtures/watery-grave/windows.json": "d05a34a7e7ba640c01192302dcfceae72f193f5351b4bac10f5d4743132a3a12",
+    "tools/steam-vents/compare.py": "27a980169a28dd5a717484988f2f4f6fce6454f5cbaeab60fd311761a64fcdd9",
+    "tools/steam-vents/forge/MagicAiSteamVentsTest.java": "7792ea07adf13b0b01d30414f4329334eff776222e1ff8f02affacda39fb7dfb",
+    "tools/steam-vents/run-native.sh": "feb94a3ef6b7aec4450b1d8d46f2046bf6e5a3fb8e7bdb7e0b3fefc427897855",
+    "tools/steam-vents/xmage/MagicAiSteamVentsTest.java": "bb180f31345069fefaa1ded4cbefb662c6d8fd44a72b899bdd3655b2b9d9bf86",
+    "tools/test_coverage_index.py": "bd0d40fe6608cf19596ec08dc29a0689e2a2d573e90114e69cd130ee0ac55041",
+    "tools/watery-grave/audit.py": "508bdde027768d7e17ac3cd7e7e487bfcc6804695a2d623b1b2230ebbf56d9a2"
+  },
+  "implementation_commit": "6ce0b3a8ef8b2a92c6798bf9d92b87a6f4d5617a",
+  "implementation_tree": "6ea350d934660000e2786a3fd2277bbc9d6d4150",
+  "native": {
+    "forge": {
+      "adapter_classes_manifest_sha256": "70cc0b396608079149bf969d4ae716db05a9133ffbfdbdb11c5067140425e433",
+      "adapter_sha256": "7792ea07adf13b0b01d30414f4329334eff776222e1ff8f02affacda39fb7dfb",
+      "authored_tests_passed": 18,
+      "exact_matches": 18,
+      "java_version": "openjdk version \"27\" 2026-09-15",
+      "junit_sha256": {
+        "TEST-TestSuite.xml": "983f452c515068f3fed308e86a1230488f0a8de0f64362ef92eb27429f9aee23"
+      },
+      "maven_version": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "original_tests_by_class": {
+        "forge.ai.AiReportScenarioTest": 1,
+        "forge.ai.FlatMonteCarloStandardScenarioTest": 2,
+        "forge.gamesimulationtests.priority.UntapStepCastTest": 3,
+        "forge.gamesimulationtests.util.PerfPatchRulesTest": 1
+      },
+      "original_tests_passed": 7,
+      "originals_inventory_sha256": "f0c9958c7769c283497f8511edc884e9f39c0cb9ded3132230616bc300ab359c",
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "source_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "source_files_manifest_sha256": "febff4930bc5ae3dc7bc034df258d9bcff33e0980db97cf2bd0714bdfbf46446"
+    },
+    "xmage": {
+      "adapter_classes_manifest_sha256": "922e4c47561ab6a7ae7d74070d83014eafe6d01036d8d16f6b83d47aa47d8338",
+      "adapter_sha256": "bb180f31345069fefaa1ded4cbefb662c6d8fd44a72b899bdd3655b2b9d9bf86",
+      "authored_tests_passed": 18,
+      "exact_matches": 16,
+      "java_version": "openjdk version \"27\" 2026-09-15",
+      "junit_sha256": {
+        "TEST-org.mage.test.cards.abilities.enters.BloodMoonTest.xml": "5f05f8a7f7dbcb802716b351a925e099975824a48bc33d2bb6433d9c27ee9c22",
+        "TEST-org.mage.test.cards.abilities.enters.ValakutTheMoltenPinnacleTest.xml": "29b46c946969f36ba5b42daae70d5e26f065ee2d5b35301dc9c1db788e13273e",
+        "TEST-org.mage.test.cards.mana.ManaFlareTest.xml": "063c0ff0e9811460c797f326539d8b74bf4a75c15ae68a37f89af4c31ea79d34",
+        "TEST-org.mage.test.magicai.MagicAiSteamVentsTest.xml": "83a4100fe6f4a3f69d973ab8326a71f9d4b364732348a8f96da3b23f37d368b1",
+        "TEST-org.mage.test.utils.ManaUtilTest.xml": "bd7f7f95aa2e05aef9b84bfc6d87c16cb98b9698783345c8c51110750ea1cbfe"
+      },
+      "maven_version": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "original_tests_by_class": {
+        "org.mage.test.cards.abilities.enters.BloodMoonTest": 3,
+        "org.mage.test.cards.abilities.enters.ValakutTheMoltenPinnacleTest": 1,
+        "org.mage.test.cards.mana.ManaFlareTest": 1,
+        "org.mage.test.utils.ManaUtilTest": 1
+      },
+      "original_tests_passed": 6,
+      "originals_inventory_sha256": "82ebaa74dd406463883d3a1a02cdef6174829f548a68a1bc2700a82125c8a55c",
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "source_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "source_files_manifest_sha256": "2c5f11bcd8344e1f54d3fab69b31d30545860b69c163dac5cc6c303a39db04f1"
+    }
+  },
+  "qualification_granted": false,
+  "remaining": [
+    "R01 disposition of the retained XMage Blood Moon differences",
+    "independent C03 whole-card review",
+    "manual live desktop acceptance and production deck admission",
+    "A01 paired full matches, sideboarding, worker parity and campaign-resume trace equivalence"
+  ],
+  "replay": {
+    "catalogue_sha256": "69b36838e991c5e0786a778e267526be4dea9abcd73133ea1e46f52afe14983b",
+    "custom_fixture_recordings_verified_in_process": 2,
+    "desktop_inspections_verified": 22,
+    "desktop_perspectives_verified": 200,
+    "engine_source_hash": "77f0ff4bf93d5860ac7d704179793d7b883769e823b268115b7c8e6fa995f15a",
+    "payment_prohibition_fixture_content_hash": "3be3b03494f6fdcdef8d119eb1236707e3740fae9b479f1891bcb4337fdf8293",
+    "private_entry_frames_verified": 16,
+    "private_search_frames_verified": 10,
+    "projections_byte_identical_on_repeat": 18,
+    "recordings_byte_identical_on_repeat": 24,
+    "runner_recordings_verified": 22,
+    "schema": 60,
+    "stock_catalogue_content_hash": "be9ee3dac3cf5d56410a51355a8294d23600c7215f67112a060b6409b8f1257d",
+    "tampered_inputs_rejected_by_both": 3
+  },
+  "rust_tools": [
+    "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+    "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "rustfmt 1.10.0"
+  ],
+  "test_isolation": {
+    "host_focus_workspace_or_input_used": false,
+    "java": "Headless JVM and disposable pinned source, Maven repository, home and temp paths.",
+    "rust": "In-process Session actions and diagnostic CLI. Private runtime and IPC paths.",
+    "serial_build_lock_journals": {
+      "forge": [
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+        "Queued:2026-11-22T13:39:42Z",
+        "Acquired:2026-11-22T13:39:42Z",
+        "Released:2026-11-22T13:40:21Z"
+      ],
+      "rust": [
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+        "Queued:2026-11-22T13:40:34Z",
+        "Acquired:2026-11-22T13:40:34Z",
+        "Released:2026-11-22T13:46:16Z"
+      ],
+      "xmage": [
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+        "Queued:2026-11-22T13:40:54Z",
+        "Acquired:2026-11-22T13:46:16Z",
+        "Released:2026-11-22T13:47:41Z"
+      ]
+    }
+  },
+  "validation": {
+    "c03_generated_files_verified": 846,
+    "formatting": "passed",
+    "frozen_pool_byte_verification": "passed",
+    "historical_a01_inputs_verified": 2,
+    "historical_p01_sources_verified": 94,
+    "historical_steam_vents_projections_matched": 18,
+    "python_tests_passed": 35,
+    "rust_tests": {
+      "cards-and-replay": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 258
+      },
+      "desktop-replay": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 11
+      },
+      "repeat/watery-grave": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 2
+      },
+      "runner-regressions": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 45
+      },
+      "shock-lands": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 4
+      },
+      "watery-grave": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 2
+      },
+      "workspace-lib": {
+        "failed": 0,
+        "ignored": 8,
+        "passed": 675
+      }
+    },
+    "workspace_clippy_all_targets_default_features_warnings_denied": "passed"
+  }
+}

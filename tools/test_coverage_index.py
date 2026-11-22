@@ -32,11 +32,11 @@ class CoverageIndexTests(unittest.TestCase):
     def test_definition_membership_review_and_qualification_are_independent(self):
         report = build()
         self.assertEqual(report, build())
-        self.assertEqual(report['counts']['turn_definitions'], 174)
+        self.assertEqual(report['counts']['turn_definitions'], 175)
         # Pin the exact live catalogue membership, independently of historical receipts.
         registered = sorted(r['name'] for r in report['cards'] if r['definition_registered'])
         self.assertEqual(hashlib.sha256(json.dumps(registered, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest(),
-                         'ac99899b561d608c1e180d256fe4af04bcf25dabb0fb8bd85403f3e6503f79b7')
+                         '21b9271d47be797ab251487eb4f9e9ee4e2d7b59911d8eb793fbb171824fb287')
         for module in ('damage_family', 'cantrip_family', 'graveyard_lands_family',
                        'spells_tokens_family', 'interaction_family', 'combat_family',
                        'delver_family', 'brazen_borrower_family', 'chandra_family', 'bilbo_family',
@@ -111,6 +111,11 @@ class CoverageIndexTests(unittest.TestCase):
         self.assertTrue(vents['definition_registered'])
         self.assertEqual(vents['oracle_id'], '17039058-822d-409f-938c-b727a366ba63')
         self.assertFalse(vents['whole_card_or_deck_certified'])
+        watery = cards['Watery Grave']
+        self.assertTrue(watery['definition_registered'])
+        self.assertEqual(watery['oracle_id'], 'fc9ec820-4245-4a96-b009-5308a818ca58')
+        self.assertEqual(watery['bulk_oracle_matches'], [watery['oracle_id']])
+        self.assertFalse(watery['whole_card_or_deck_certified'])
         forager = cards['Ethereal Forager']
         self.assertTrue(forager['definition_registered'])
         self.assertEqual(forager['oracle_id'], 'a3f3a5b5-b931-4961-828c-501a33e5a0a0')
