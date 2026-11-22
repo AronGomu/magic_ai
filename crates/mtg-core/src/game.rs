@@ -580,6 +580,12 @@ pub enum Definition {
         timing: SpellTiming,
         instructions: Vec<Instruction>,
     },
+    AlternativeSpell {
+        cost: ManaCost,
+        timing: SpellTiming,
+        instructions: Vec<Instruction>,
+        alternative: AlternativeCost,
+    },
     /// An untargeted spell with one player-chosen {X} in addition to its fixed cost.
     VariableSpell {
         cost: ManaCost,
@@ -1129,6 +1135,11 @@ pub enum Action {
         spell: ObjectId,
         payment: [u16; 6],
     },
+    /// An untargeted spell with an explicit cost choice.
+    CastSpellPaid {
+        spell: ObjectId,
+        payment: CastPayment,
+    },
     CastSpellWithX {
         spell: ObjectId,
         x: u16,
@@ -1372,6 +1383,14 @@ pub struct CostPrompt {
     pub x: Option<XCost>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub delve: Option<DelvePrompt>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub alternative: Option<AlternativeCastOption>,
+}
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct AlternativeCastOption {
+    pub choice: AlternativePrompt,
+    /// Total mana due with this alternative, including applicable modifiers.
+    pub cost: ManaCost,
 }
 pub type CreatureCastPrompt = CostPrompt;
 #[derive(Debug, thiserror::Error, PartialEq, Eq)]
@@ -1904,7 +1923,9 @@ impl<'a> Game<'a> {
                         prompt.adventure_spells.insert(*id, name.to_owned());
                     }
                 }
-                Definition::Spell { .. } | Definition::VariableSpell { .. }
+                Definition::Spell { .. }
+                | Definition::AlternativeSpell { .. }
+                | Definition::VariableSpell { .. }
                     if self
                         .spell_cast_prompt_for_payment(actor, *id, staged)
                         .is_ok() =>
@@ -2137,6 +2158,7 @@ impl<'a> Game<'a> {
             | Action::CastSplit { .. }
             | Action::CastAlternative { .. }
             | Action::CastSpell { .. }
+            | Action::CastSpellPaid { .. }
             | Action::CastSpellWithX { .. } => {
                 casting::announce(self.definitions, s, actor, action)?
             }

@@ -583,6 +583,7 @@ impl Game<'_> {
             adventure: None,
             x,
             delve,
+            alternative: None,
         })
     }
 }

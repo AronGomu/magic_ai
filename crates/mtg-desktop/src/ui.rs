@@ -1090,6 +1090,7 @@ fn action_label(action: &Action) -> &'static str {
         | Action::CastCreature { .. }
         | Action::CastCreatureWithDelve { .. }
         | Action::CastSpell { .. }
+        | Action::CastSpellPaid { .. }
         | Action::CastSpellWithX { .. }
         | Action::CastMode { .. }
         | Action::CastModeWithTargets { .. }

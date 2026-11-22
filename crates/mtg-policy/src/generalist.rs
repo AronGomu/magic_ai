@@ -225,7 +225,8 @@ impl DecisionPolicy for GeneralistPolicy {
         }
         let (Action::CastCreature { spell, .. }
         | Action::CastCreatureWithDelve { spell, .. }
-        | Action::CastSpell { spell, .. }) = cast
+        | Action::CastSpell { spell, .. }
+        | Action::CastSpellPaid { spell, .. }) = cast
         else {
             return Ok(vec![]);
         };

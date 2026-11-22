@@ -148,6 +148,7 @@ impl<'a> Game<'a> {
                         | Definition::Instant { .. }
                         | Definition::AlternativeInstant { .. }
                         | Definition::Spell { .. }
+                        | Definition::AlternativeSpell { .. }
                         | Definition::VariableSpell { .. }
                         | Definition::Creature { .. }
                 )

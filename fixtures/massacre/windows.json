@@ -1,0 +1,69 @@
+[
+  {
+    "name": "ordinary",
+    "caster_lands": ["Swamp", "Swamp", "Mountain", "Mountain"],
+    "opponent_lands": ["Mountain"],
+    "alternative": false,
+    "payment": "ordinary"
+  },
+  {
+    "name": "ordinary-with-waiver",
+    "caster_lands": ["Swamp", "Swamp", "Mountain", "Mountain"],
+    "opponent_lands": ["Plains"],
+    "alternative": true,
+    "payment": "ordinary"
+  },
+  {
+    "name": "tapped-dual-lands",
+    "caster_lands": ["Underground Sea"],
+    "opponent_lands": ["Tundra"],
+    "tapped": true,
+    "alternative": true,
+    "payment": "waived"
+  },
+  {
+    "name": "missing-swamp",
+    "caster_lands": ["Mountain"],
+    "opponent_lands": ["Plains"],
+    "alternative": false,
+    "payment": "blocked"
+  },
+  {
+    "name": "missing-plains",
+    "caster_lands": ["Swamp"],
+    "opponent_lands": ["Mountain"],
+    "alternative": false,
+    "payment": "blocked"
+  },
+  {
+    "name": "reversed-controllers",
+    "caster_lands": ["Plains"],
+    "opponent_lands": ["Swamp"],
+    "alternative": false,
+    "payment": "blocked"
+  },
+  {
+    "name": "overwritten-land-subtypes",
+    "caster_lands": ["Underground Sea"],
+    "opponent_lands": ["Tundra"],
+    "blood_moon": true,
+    "alternative": false,
+    "payment": "blocked"
+  },
+  {
+    "name": "off-turn",
+    "caster_lands": ["Swamp", "Swamp", "Mountain", "Mountain"],
+    "opponent_lands": ["Plains"],
+    "off_turn": true,
+    "alternative": false,
+    "payment": "blocked"
+  },
+  {
+    "name": "fixed-creatures-and-cleanup",
+    "caster_lands": ["Swamp", "Forest"],
+    "opponent_lands": ["Plains", "Mountain"],
+    "temporal": true,
+    "alternative": true,
+    "payment": "waived"
+  }
+]

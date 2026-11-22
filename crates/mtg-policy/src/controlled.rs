@@ -1002,6 +1002,10 @@ impl ControlledPolicy {
                                 timing: SpellTiming::Sorcery,
                                 ..
                             }
+                            | Definition::AlternativeSpell {
+                                timing: SpellTiming::Sorcery,
+                                ..
+                            }
                             | Definition::VariableSpell {
                                 timing: SpellTiming::Sorcery,
                                 ..
@@ -1160,6 +1164,7 @@ impl ControlledPolicy {
                             | Definition::Equipment { .. }
                             | Definition::Fortification { .. }
                             | Definition::Spell { .. }
+                            | Definition::AlternativeSpell { .. }
                             | Definition::VariableSpell { .. }
                             | Definition::TieredSpell { .. }
                     )
@@ -1699,6 +1704,23 @@ impl ControlledPolicy {
                             .unwrap();
                     }
                     cast
+                } else if let Some(alternative) = p.alternative.as_ref().filter(|alternative| {
+                    alternative.choice == AlternativePrompt::WithoutManaCost
+                        || p.cost.mana_payment(p.available).is_none()
+                }) {
+                    let choice = first_alternative_payment(&alternative.choice)?;
+                    let payment = if alternative.cost.is_zero() {
+                        CastPayment::Alternative(choice)
+                    } else {
+                        CastPayment::AlternativeAndMana {
+                            alternative: choice,
+                            payment: allocate(&alternative.cost, p.available, budget)?,
+                        }
+                    };
+                    Action::CastSpellPaid {
+                        spell: p.spell,
+                        payment,
+                    }
                 } else {
                     Action::CastSpell {
                         spell: p.spell,

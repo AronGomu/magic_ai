@@ -31,6 +31,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Karn, Argent Defender",
         "Into the Flood Maw",
         "Lazotep Plating",
+        "Massacre",
         "Meltdown",
         "Mockingbird",
         "Meditate",
