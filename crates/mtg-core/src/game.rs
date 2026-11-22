@@ -133,8 +133,8 @@ pub use combat::{
 };
 pub use opening::{OpeningPrompt, OpeningSetup, OpeningStage, OpeningView};
 pub use resolution::{
-    Instruction, LookChoice, ResolutionChoice, ResolutionPrompt, ResolutionView, SacrificeFilter,
-    SpellTiming,
+    Instruction, LookChoice, ModeCopyTarget, ResolutionChoice, ResolutionPrompt, ResolutionView,
+    SacrificeFilter, SpellTiming,
 };
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};

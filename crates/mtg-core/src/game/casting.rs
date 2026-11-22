@@ -443,7 +443,7 @@ impl Game<'_> {
                 });
             }
         }
-        let multiple = (modes.len() > 1 && can_choose_more).then(|| MultipleModes {
+        let multiple = (modes.len() > 1 && can_choose_more).then_some(MultipleModes {
             maximum: modes.len(),
             cost,
             available,

@@ -6394,3 +6394,191 @@ fn bitter_triumph_funds_each_additional_cost_in_both_seats() {
         }
     }
 }
+
+#[test]
+fn wail_forms_lock_modes_and_route_each_private_resolution_choice() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    for caster in [Player::One, Player::Two] {
+        let opponent = caster.opponent();
+        let mut objects: Vec<_> = [
+            ("Wail of the Forgotten", caster, Zone::Hand),
+            ("Island", caster, Zone::Battlefield),
+            ("Swamp", caster, Zone::Battlefield),
+            ("Grizzly Bears", opponent, Zone::Battlefield),
+            ("Forest", opponent, Zone::Hand),
+            ("Brainstorm", opponent, Zone::Hand),
+            ("Ponder", caster, Zone::Library),
+            ("Plains", caster, Zone::Library),
+            ("Ornithopter", caster, Zone::Library),
+        ]
+        .into_iter()
+        .map(|(card, owner, zone)| SetupObject {
+            card: card.into(),
+            owner,
+            zone,
+        })
+        .collect();
+        objects.extend((0..8).map(|_| SetupObject {
+            card: "Island".into(),
+            owner: caster,
+            zone: Zone::Graveyard,
+        }));
+        let spell = ObjectId(1);
+        let case = Case {
+            schema: 5,
+            name: "wail-forms".into(),
+            source: Source {
+                engine: "project-original".into(),
+                revision: "C03 Wail forms v1".into(),
+                file: file!().into(),
+                method: "wail_forms_lock_modes_and_route_each_private_resolution_choice".into(),
+                license: "project".into(),
+            },
+            flow: Flow::Turns,
+            setup: Some(Setup {
+                active: caster,
+                life: [20; 2],
+                objects,
+            }),
+            opening: None,
+            random_outcomes: vec![],
+            decisions: vec![
+                Decision {
+                    actor: caster,
+                    action: Action::TapLand {
+                        source: ObjectId(2),
+                        mana: Mana::Blue,
+                    },
+                },
+                Decision {
+                    actor: caster,
+                    action: Action::TapLand {
+                        source: ObjectId(3),
+                        mana: Mana::Black,
+                    },
+                },
+                Decision {
+                    actor: caster,
+                    action: Action::CastModes {
+                        spell,
+                        payment: [0, 1, 1, 0, 0, 0],
+                        modes: vec![
+                            ModeSelection {
+                                index: 0,
+                                targets: vec![Target::Object(ObjectId(4))],
+                            },
+                            ModeSelection {
+                                index: 1,
+                                targets: vec![Target::Player(opponent)],
+                            },
+                            ModeSelection {
+                                index: 2,
+                                targets: vec![],
+                            },
+                        ],
+                    },
+                },
+                Decision {
+                    actor: caster,
+                    action: Action::Pass,
+                },
+                Decision {
+                    actor: opponent,
+                    action: Action::Pass,
+                },
+                Decision {
+                    actor: opponent,
+                    action: Action::Resolve {
+                        choice: ResolutionChoice::DiscardCards {
+                            cards: vec![ObjectId(5)],
+                        },
+                    },
+                },
+                Decision {
+                    actor: caster,
+                    action: Action::Resolve {
+                        choice: ResolutionChoice::KeepOneAndGraveyard {
+                            card: ObjectId(8),
+                            graveyard: vec![ObjectId(7), ObjectId(9)],
+                        },
+                    },
+                },
+            ],
+            assertions: vec![],
+        };
+        let payment = "Continue to payment";
+        let player = if opponent == Player::One {
+            "Player 1"
+        } else {
+            "Player 2"
+        };
+        exercise_case(
+            "announce Wail",
+            &case,
+            &defs,
+            2,
+            |game, actor| Prompt::Modal(game.modal_prompt_for_payment(actor, spell, true).unwrap()),
+            |form| {
+                click(
+                    form,
+                    Role::CheckBox,
+                    "Look at your top 3 cards. Put one into your hand and the rest into your graveyard",
+                );
+                click(form, Role::CheckBox, "Target opponent discards a card");
+                click(
+                    form,
+                    Role::CheckBox,
+                    "Return target nonland permanent to its owner's hand",
+                );
+                assert!(
+                    form.get_by_role_and_label(Role::Button, payment)
+                        .accesskit_node()
+                        .is_disabled()
+                );
+                click(form, Role::CheckBox, "Grizzly Bears (#4)");
+                assert!(
+                    form.get_by_role_and_label(Role::Button, payment)
+                        .accesskit_node()
+                        .is_disabled()
+                );
+                click(form, Role::CheckBox, player);
+                click(form, Role::Button, payment);
+            },
+            true,
+        );
+        let resolution = |game: &Game<'_>, actor| {
+            Prompt::Resolution(game.resolution_prompt(actor).unwrap().unwrap())
+        };
+        exercise_case(
+            "opponent discards",
+            &case,
+            &defs,
+            5,
+            resolution,
+            |form| {
+                assert!(form.query_by_label("Ponder").is_none());
+                click(form, Role::CheckBox, "Forest");
+                click(form, Role::Button, "Confirm choice");
+            },
+            false,
+        );
+        exercise_case(
+            "caster looks",
+            &case,
+            &defs,
+            6,
+            resolution,
+            |form| {
+                assert!(form.query_by_label("Brainstorm").is_none());
+                assert!(
+                    form.get_by_role_and_label(Role::Button, "Confirm choice")
+                        .accesskit_node()
+                        .is_disabled()
+                );
+                click(form, Role::RadioButton, "Plains");
+                click(form, Role::Button, "Confirm choice");
+            },
+            false,
+        );
+    }
+}

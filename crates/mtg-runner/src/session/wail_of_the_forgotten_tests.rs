@@ -449,6 +449,11 @@ fn wail_paired_printed_windows() {
                 g.reject(other, g.0.revision, choice(kept, graveyard.clone()));
                 g.reject(actor, g.0.revision, choice(Id(2), graveyard.clone()));
                 g.reject(actor, g.0.revision, choice(kept, vec![kept; cards.len()]));
+                let mut duplicated = graveyard.clone();
+                if let Some(first) = duplicated.first_mut() {
+                    *first = kept;
+                    g.reject(actor, g.0.revision, choice(kept, duplicated));
+                }
                 g.act(choice(kept, graveyard.clone()));
                 let new_hand = card(&g, actor, keep, Hand);
                 assert_ne!(new_hand, kept);
@@ -486,5 +491,590 @@ fn wail_paired_printed_windows() {
                 ),
             );
         }
+    }
+}
+
+fn choose_discard(g: &mut Fixture<'_>, actor: Player, name: &str) {
+    let discarded = card(g, actor, name, Hand);
+    assert!(matches!(
+        g.0.observe(actor).unwrap().prompt,
+        Some(Prompt::Resolution(ResolutionPrompt::DiscardHand { actor: chooser, .. })) if chooser == actor
+    ));
+    g.act(Action::Resolve {
+        choice: ResolutionChoice::DiscardCards {
+            cards: vec![discarded],
+        },
+    });
+}
+
+fn choose_keep(g: &mut Fixture<'_>, actor: Player, name: &str) {
+    let Some(Prompt::Resolution(ResolutionPrompt::KeepOneAndGraveyard {
+        actor: chooser,
+        cards,
+    })) = g.0.observe(actor).unwrap().prompt
+    else {
+        panic!("expected library selection");
+    };
+    assert_eq!(chooser, actor);
+    let kept = cards.iter().find(|card| card.card == name).unwrap().id;
+    let graveyard = cards
+        .iter()
+        .filter(|card| card.id != kept)
+        .map(|card| card.id)
+        .collect();
+    g.act(Action::Resolve {
+        choice: ResolutionChoice::KeepOneAndGraveyard {
+            card: kept,
+            graveyard,
+        },
+    });
+}
+
+#[test]
+fn wail_checks_descend_before_staged_mana_and_counts_each_permanent_card_once() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    for actor in SEATS {
+        let other = actor.opponent();
+        for activate_first in [false, true] {
+            let mut g = fixture(
+                &defs,
+                actor,
+                if activate_first {
+                    "float-before-cast"
+                } else {
+                    "sacrifice-during-cast"
+                },
+                6,
+                [
+                    object("Dryad Arbor", actor, Graveyard),
+                    object("Lotus Petal", actor, Battlefield),
+                    object("Forest", other, Hand),
+                    object("Ponder", actor, Library),
+                ],
+            );
+            let spell = card(&g, actor, WAIL, Hand);
+            let petal = card(&g, actor, "Lotus Petal", Battlefield);
+            let multi = Action::CastModes {
+                spell,
+                modes: vec![mode(1, vec![Target::Player(other)]), mode(2, vec![])],
+                payment: UB,
+            };
+            let sources = vec![use_mana(2, Mana::Blue), use_mana(petal.0, Mana::Black)];
+            assert!(
+                g.game()
+                    .modal_prompt_for_payment(actor, spell, true)
+                    .unwrap()
+                    .multiple
+                    .is_none()
+            );
+            assert_eq!(
+                g.game().mana_payment_prompt(actor, &multi, &sources),
+                Err(Error::Mode)
+            );
+            g.reject(actor, g.0.revision, staged(multi.clone(), sources.clone()));
+
+            if activate_first {
+                g.act(Action::TapLand {
+                    source: petal,
+                    mana: Mana::Black,
+                });
+                assert_eq!(
+                    g.game()
+                        .modal_prompt_for_payment(actor, spell, true)
+                        .unwrap()
+                        .multiple
+                        .unwrap()
+                        .maximum,
+                    2
+                );
+                g.act(staged(multi, vec![sources[0]]));
+                assert!(matches!(
+                    g.view(actor).stack[0].kind,
+                    SpellKind::Modes { .. }
+                ));
+            } else {
+                g.act(staged(
+                    Action::CastMode {
+                        spell,
+                        mode: 1,
+                        target: Target::Player(other),
+                        payment: UB,
+                    },
+                    sources,
+                ));
+                assert!(matches!(
+                    g.view(actor).stack[0].kind,
+                    SpellKind::Modal { mode: 1, .. }
+                ));
+            }
+            assert_ne!(card(&g, actor, "Lotus Petal", Graveyard), petal);
+            g.pair();
+            choose_discard(&mut g, other, "Forest");
+            if activate_first {
+                choose_keep(&mut g, actor, "Ponder");
+            }
+            assert!(g.view(actor).stack.is_empty());
+            replay(&g, true, None);
+        }
+    }
+}
+
+#[test]
+fn wail_bot_uses_modes_and_private_choices_with_ordinary_funding() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    for actor in SEATS {
+        let other = actor.opponent();
+        let mut g = fixture(
+            &defs,
+            actor,
+            "bot-and-graveyard-change",
+            8,
+            [
+                object("Grizzly Bears", other, Battlefield),
+                object("Tormod's Crypt", other, Battlefield),
+                object("Forest", other, Hand),
+                object("Ponder", actor, Library),
+                object("Plains", actor, Library),
+                object("Ornithopter", actor, Library),
+            ],
+        );
+        let bear = card(&g, actor, "Grizzly Bears", Battlefield);
+        let forest = card(&g, other, "Forest", Hand);
+        let crypt = card(&g, actor, "Tormod's Crypt", Battlefield);
+        let spell = card(&g, actor, WAIL, Hand);
+        g.bot(&fund(
+            &g,
+            actor,
+            Action::CastModes {
+                spell,
+                modes: vec![
+                    mode(0, vec![Target::Object(bear)]),
+                    mode(1, vec![Target::Player(other)]),
+                    mode(2, vec![]),
+                ],
+                payment: UB,
+            },
+        ));
+        g.pass();
+        g.act(Action::ActivateArtifact {
+            source: crypt,
+            target: actor,
+        });
+        g.pair();
+        assert!(
+            g.view(actor)
+                .state
+                .public_objects
+                .iter()
+                .all(|o| o.owner != actor || o.zone != Graveyard)
+        );
+        g.pair();
+        g.bot(&Action::Resolve {
+            choice: ResolutionChoice::DiscardCards {
+                cards: vec![forest],
+            },
+        });
+        let Some(Prompt::Resolution(ResolutionPrompt::KeepOneAndGraveyard { cards, .. })) =
+            g.0.observe(actor).unwrap().prompt
+        else {
+            panic!("the announced mode must remain after losing descend");
+        };
+        let [ponder, plains, ornithopter] = cards.as_slice() else {
+            panic!("expected three library cards");
+        };
+        g.bot(&Action::Resolve {
+            choice: ResolutionChoice::KeepOneAndGraveyard {
+                card: plains.id,
+                graveyard: vec![ornithopter.id, ponder.id],
+            },
+        });
+        assert!(g.view(actor).stack.is_empty());
+        assert_ne!(card(&g, other, "Grizzly Bears", Hand), bear);
+        replay(&g, true, None);
+    }
+}
+
+#[test]
+fn wail_rechecks_player_hexproof_and_bypasses_draw_replacements() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    for actor in SEATS {
+        let other = actor.opponent();
+        let mut g = fixture(
+            &defs,
+            actor,
+            "hexproof-and-notion-thief",
+            8,
+            [
+                object("Lazotep Plating", other, Hand),
+                object("Forest", other, Hand),
+                object("Island", other, Battlefield),
+                object("Plains", other, Battlefield),
+                object("Notion Thief", other, Battlefield),
+                object("Grizzly Bears", actor, Battlefield),
+                object("Ponder", actor, Library),
+                object("Ornithopter", actor, Library),
+            ],
+        );
+        let spells = |name| card(&g, actor, name, Hand);
+        let bears = card(&g, actor, "Grizzly Bears", Battlefield);
+        let island = g
+            .view(actor)
+            .state
+            .public_objects
+            .iter()
+            .find(|o| o.owner == other && o.zone == Battlefield && o.card == "Island")
+            .unwrap()
+            .id;
+        let plains = card(&g, actor, "Plains", Battlefield);
+        g.act(fund(
+            &g,
+            actor,
+            Action::CastModes {
+                spell: spells(WAIL),
+                modes: vec![
+                    mode(0, vec![Target::Object(bears)]),
+                    mode(1, vec![Target::Player(other)]),
+                    mode(2, vec![]),
+                ],
+                payment: UB,
+            },
+        ));
+        g.pass();
+        let plating = card(&g, other, "Lazotep Plating", Hand);
+        g.act(staged(
+            Action::CastSpell {
+                spell: plating,
+                payment: [1, 1, 0, 0, 0, 0],
+            },
+            vec![
+                use_mana(island.0, Mana::Blue),
+                use_mana(plains.0, Mana::White),
+            ],
+        ));
+        g.pair();
+        if let Some(Prompt::Resolution(ResolutionPrompt::Amass { .. })) =
+            g.0.observe(other).unwrap().prompt
+        {
+            g.act(Action::Resolve {
+                choice: ResolutionChoice::Amass { army: None },
+            });
+        }
+        g.pair();
+        choose_keep(&mut g, actor, "Ponder");
+        assert_eq!(g.view(other).state.own_hand[0].card, "Forest");
+        assert_ne!(card(&g, actor, "Grizzly Bears", Hand), bears);
+        assert!(g.view(actor).stack.is_empty());
+        assert!(g.view(other).revealed_cards.is_empty());
+        replay(&g, true, None);
+    }
+}
+
+#[test]
+fn wail_batches_library_moves_and_keeps_replacement_choices_private() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    for actor in SEATS {
+        let other = actor.opponent();
+        let mut g = fixture(
+            &defs,
+            actor,
+            "library-replacements",
+            8,
+            [
+                object("Dauthi Voidwalker", other, Battlefield),
+                object("Rest in Peace", actor, Battlefield),
+                object("Forest", other, Hand),
+                object("Ponder", actor, Library),
+                object("Ornithopter", actor, Library),
+                object("Plains", actor, Library),
+            ],
+        );
+        let spell = card(&g, actor, WAIL, Hand);
+        g.act(fund(
+            &g,
+            actor,
+            Action::CastModes {
+                spell,
+                modes: vec![mode(1, vec![Target::Player(other)]), mode(2, vec![])],
+                payment: UB,
+            },
+        ));
+        let stack_id = g.top(actor);
+        g.pair();
+        choose_discard(&mut g, other, "Forest");
+        card(&g, actor, "Forest", Exile);
+        let Some(Prompt::Resolution(ResolutionPrompt::KeepOneAndGraveyard { cards, .. })) =
+            g.0.observe(actor).unwrap().prompt
+        else {
+            panic!("expected library selection");
+        };
+        let [ponder, ornithopter, plains] = cards.as_slice() else {
+            panic!("expected three cards");
+        };
+        g.act(Action::Resolve {
+            choice: ResolutionChoice::KeepOneAndGraveyard {
+                card: ponder.id,
+                graveyard: vec![ornithopter.id, plains.id],
+            },
+        });
+        for (object, source) in [
+            (ornithopter.id, "Dauthi Voidwalker"),
+            (plains.id, "Rest in Peace"),
+        ] {
+            let Some(Prompt::Replacement(prompt)) = g.0.observe(actor).unwrap().prompt else {
+                panic!("expected a choice of graveyard replacements");
+            };
+            assert!(
+                matches!(prompt.event, ReplacementEvent::Zone { object: id, from: Library, destination: Graveyard } if id == object)
+            );
+            assert!(g.view(actor).state.own_hand.is_empty());
+            assert!(
+                g.view(other)
+                    .state
+                    .public_objects
+                    .iter()
+                    .all(|o| !["Ornithopter", "Plains"].contains(&o.card.as_str()))
+            );
+            private(&g, actor, ponder.id);
+            let effect = prompt
+                .effects
+                .iter()
+                .find(|option| option.source_card == source)
+                .unwrap()
+                .id;
+            g.reject(other, g.0.revision, Action::ChooseReplacement { effect });
+            g.act(Action::ChooseReplacement { effect });
+        }
+        let Some(Prompt::Replacement(prompt)) = g.0.observe(actor).unwrap().prompt else {
+            panic!("expected a choice for the spell's own graveyard move");
+        };
+        assert!(
+            matches!(prompt.event, ReplacementEvent::Zone { object, from: Zone::Stack, destination: Graveyard } if object == stack_id)
+        );
+        let effect = prompt
+            .effects
+            .iter()
+            .find(|option| option.source_card == "Rest in Peace")
+            .unwrap()
+            .id;
+        g.act(Action::ChooseReplacement { effect });
+        let kept = card(&g, actor, "Ponder", Hand);
+        assert_no_private_id(&g.view(other), kept);
+        let view = g.view(other);
+        let shadow = view
+            .state
+            .public_objects
+            .iter()
+            .find(|o| o.card == "Ornithopter" && o.zone == Exile)
+            .unwrap();
+        assert_eq!(shadow.counters[&mtg_core::CounterKind::Void], 1);
+        card(&g, other, "Plains", Exile);
+        card(&g, other, WAIL, Exile);
+        assert!(view.stack.is_empty());
+        replay(&g, true, None);
+    }
+}
+
+#[test]
+fn wail_spell_copy_inherits_the_modes_and_can_change_each_target() {
+    let mut defs = mtg_cards::turn_scenario_definitions();
+    defs.insert(
+        "Twincast".into(),
+        Definition::Instant {
+            cost: ManaCost {
+                required: [0, 2, 0, 0, 0, 0],
+                ..Default::default()
+            },
+            effect: Effect::CopyInstantOrSorcery {
+                count: 1,
+                may_choose_new_targets: true,
+            },
+        },
+    );
+    for actor in SEATS {
+        let other = actor.opponent();
+        let mut g = fixture(
+            &defs,
+            actor,
+            "copy-modes",
+            8,
+            [
+                object("Twincast", other, Hand),
+                object("Island", other, Battlefield),
+                object("Island", other, Battlefield),
+                object("Grizzly Bears", actor, Battlefield),
+                object("Ornithopter", other, Battlefield),
+                object("Ponder", actor, Library),
+                object("Brainstorm", actor, Hand),
+            ],
+        );
+        let wail = card(&g, actor, WAIL, Hand);
+        let bears = card(&g, actor, "Grizzly Bears", Battlefield);
+        let ornithopter = card(&g, actor, "Ornithopter", Battlefield);
+        g.act(fund(
+            &g,
+            actor,
+            Action::CastModes {
+                spell: wail,
+                modes: vec![
+                    mode(0, vec![Target::Object(bears)]),
+                    mode(1, vec![Target::Player(other)]),
+                    mode(2, vec![]),
+                ],
+                payment: UB,
+            },
+        ));
+        let source = g.top(actor);
+        g.pass();
+        let islands = g
+            .view(other)
+            .state
+            .public_objects
+            .iter()
+            .filter(|o| o.owner == other && o.zone == Battlefield && o.card == "Island")
+            .map(|o| use_mana(o.id.0, Mana::Blue))
+            .collect();
+        g.act(staged(
+            Action::Cast {
+                spell: card(&g, other, "Twincast", Hand),
+                target: Target::Object(source),
+                payment: [0, 2, 0, 0, 0, 0],
+            },
+            islands,
+        ));
+        g.pair();
+        let Some(Prompt::Resolution(ResolutionPrompt::CopyModeTargets {
+            actor: chooser,
+            targets,
+            ..
+        })) = g.0.observe(other).unwrap().prompt
+        else {
+            panic!("expected copy targets");
+        };
+        assert_eq!(chooser, other);
+        assert_eq!(targets[0].original, Target::Object(bears));
+        assert_eq!(targets[1].original, Target::Player(other));
+        assert_eq!(targets[1].candidates, [Target::Player(actor)]);
+        let copy = |targets| Action::Resolve {
+            choice: ResolutionChoice::CopyModalTargets { targets },
+        };
+        g.reject(
+            other,
+            g.0.revision,
+            copy(vec![Some(Target::Object(ornithopter))]),
+        );
+        g.reject(
+            other,
+            g.0.revision,
+            copy(vec![None, Some(Target::Object(ornithopter))]),
+        );
+        g.act(copy(vec![
+            Some(Target::Object(ornithopter)),
+            Some(Target::Player(actor)),
+        ]));
+        let view = g.view(actor);
+        let [original, copy] = view.stack.as_slice() else {
+            panic!("expected original and copy");
+        };
+        assert_eq!(original.object, source);
+        assert_eq!(copy.controller, other);
+        let SpellKind::Modes { modes } = &copy.kind else {
+            panic!("copied announced modes");
+        };
+        assert_eq!(modes.iter().map(|m| m.index).collect::<Vec<_>>(), [0, 1, 2]);
+        g.pair();
+        choose_discard(&mut g, actor, "Brainstorm");
+        choose_keep(&mut g, other, "Swamp");
+        g.pair();
+        choose_discard(&mut g, other, "Ornithopter");
+        choose_keep(&mut g, actor, "Ponder");
+        let view = g.view(actor);
+        assert!(view.stack.is_empty());
+        assert_eq!(
+            view.state
+                .public_objects
+                .iter()
+                .filter(|card| card.card == WAIL)
+                .count(),
+            1
+        );
+        replay(&g, false, None);
+    }
+}
+
+#[test]
+fn wail_card_copy_can_announce_descend_modes_in_a_cast_permission_window() {
+    let mut defs = mtg_cards::turn_scenario_definitions();
+    const COPY: &str = "Wail copy fixture";
+    defs.insert(
+        COPY.into(),
+        Definition::Instant {
+            cost: ManaCost {
+                required: [0, 1, 0, 0, 0, 0],
+                ..Default::default()
+            },
+            effect: Effect::CopyCardAndMayCast {
+                zone: CardCopyZone::Graveyard,
+                without_mana_cost: true,
+            },
+        },
+    );
+    for actor in SEATS {
+        let other = actor.opponent();
+        let mut g = fixture(
+            &defs,
+            actor,
+            "cast-card-copy",
+            8,
+            [
+                object(COPY, actor, Hand),
+                object(WAIL, actor, Graveyard),
+                object("Forest", other, Hand),
+                object("Ponder", actor, Library),
+            ],
+        );
+        let original = card(&g, actor, WAIL, Graveyard);
+        g.act(staged(
+            Action::Cast {
+                spell: card(&g, actor, COPY, Hand),
+                target: Target::Object(original),
+                payment: [0, 1, 0, 0, 0, 0],
+            },
+            vec![use_mana(2, Mana::Blue)],
+        ));
+        g.pair();
+        let Some(Prompt::Resolution(ResolutionPrompt::CastCardCopy(prompt))) =
+            g.0.observe(actor).unwrap().prompt
+        else {
+            panic!("expected permission to cast the card copy");
+        };
+        assert_eq!(prompt.original, original);
+        assert!(prompt.without_mana_cost);
+        let Some(ResolutionCastOptions::MultipleModes(modal)) = &prompt.options else {
+            panic!("expected an ordinary modal choice for the copy");
+        };
+        let multiple = modal.multiple.as_ref().unwrap();
+        assert!(multiple.cost.is_zero());
+        assert_eq!(multiple.maximum, 2);
+        let choices = |spell| Action::Resolve {
+            choice: ResolutionChoice::CastCardCopy {
+                cast: Some(Box::new(Action::CastModes {
+                    spell,
+                    modes: vec![mode(1, vec![Target::Player(other)]), mode(2, vec![])],
+                    payment: [0; 6],
+                })),
+            },
+        };
+        g.reject(actor, g.0.revision, choices(original));
+        g.bot(&choices(prompt.copy));
+        assert!(matches!(
+            g.view(actor).stack[0].kind,
+            SpellKind::Modes { .. }
+        ));
+        g.pair();
+        choose_discard(&mut g, other, "Forest");
+        choose_keep(&mut g, actor, "Ponder");
+        assert_eq!(card(&g, actor, WAIL, Graveyard), original);
+        assert!(g.view(actor).stack.is_empty());
+        replay(&g, false, None);
     }
 }

@@ -30,6 +30,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
@@ -47,7 +48,7 @@ public class MagicAiWailTest extends CardTestPlayerBase {
     private final JsonObject window;
     private final boolean mirrored;
     private final List<Integer> requested = new ArrayList<>();
-    private final List<Map<String, ?>> choices = new ArrayList<>();
+    private final List<JsonObject> choices = new ArrayList<>();
     private final List<String> revealed = new ArrayList<>();
     private final JsonObject result = new JsonObject();
     private TestPlayer caster;
@@ -152,7 +153,12 @@ public class MagicAiWailTest extends CardTestPlayerBase {
                 assertEquals(1, discarded.size());
                 String chosen = discarded.getCards(game).iterator().next().getName();
                 assertEquals(window.get("discard").getAsString(), chosen);
-                choices.add(Map.of("discard", Map.of("available", available, "chosen", chosen)));
+                JsonObject discard = new JsonObject();
+                discard.add("available", JSON.toJsonTree(available));
+                discard.addProperty("chosen", chosen);
+                JsonObject choice = new JsonObject();
+                choice.add("discard", discard);
+                choices.add(choice);
             }
             return discarded;
         }
@@ -169,7 +175,12 @@ public class MagicAiWailTest extends CardTestPlayerBase {
             String name = window.has("keep") ? window.get("keep").getAsString() : looked.get(0);
             Card chosen = top.stream().filter(card -> name.equals(card.getName())).findFirst().orElseThrow(AssertionError::new);
             target.add(chosen.getId(), game);
-            choices.add(Map.of("look", Map.of("looked", looked, "kept", chosen.getName())));
+            JsonObject look = new JsonObject();
+            look.add("looked", JSON.toJsonTree(looked));
+            look.addProperty("kept", chosen.getName());
+            JsonObject choice = new JsonObject();
+            choice.add("look", look);
+            choices.add(choice);
             return true;
         }
 
@@ -196,13 +207,17 @@ public class MagicAiWailTest extends CardTestPlayerBase {
         for (int i = 0; i < 3; i++) {
             Mode option = modes.get(modes.getModeId(i + 1));
             if (possible.contains(option)) available.add(i);
-            candidates.add(option.getTargets().isEmpty() ? List.of() : option.getTargets().get(0)
+            candidates.add(option.getTargets().isEmpty() ? Collections.emptyList() : option.getTargets().get(0)
                     .possibleTargets(caster.getId(), printed, game).stream()
                     .map(id -> label(game, id)).sorted().collect(Collectors.toList()));
         }
-        result.add("initial", JSON.toJsonTree(Map.of("mana_value", hand.getManaValue(),
-                "available_modes", available, "candidates", candidates,
-                "minimum", modes.getMinModes(), "maximum", Math.min(available.size(), modes.getMaxModes(game, printed)))));
+        JsonObject initial = new JsonObject();
+        initial.addProperty("mana_value", hand.getManaValue());
+        initial.add("available_modes", JSON.toJsonTree(available));
+        initial.add("candidates", JSON.toJsonTree(candidates));
+        initial.addProperty("minimum", modes.getMinModes());
+        initial.addProperty("maximum", Math.min(available.size(), modes.getMaxModes(game, printed)));
+        result.add("initial", initial);
     }
 
     private void capture(Game game) {
@@ -226,9 +241,12 @@ public class MagicAiWailTest extends CardTestPlayerBase {
             }
         }
         assertEquals(requested, selected);
-        result.add("cast", JSON.toJsonTree(Map.of("modes", selected, "targets", targets,
-                "mana_paid", spell.getStackAbility().getManaCostsToPay().getPayment().count(),
-                "stack_size", game.getStack().size())));
+        JsonObject cast = new JsonObject();
+        cast.add("modes", JSON.toJsonTree(selected));
+        cast.add("targets", JSON.toJsonTree(targets));
+        cast.addProperty("mana_paid", spell.getStackAbility().getManaCostsToPay().getPayment().count());
+        cast.addProperty("stack_size", game.getStack().size());
+        result.add("cast", cast);
     }
 
     private JsonObject board(Game game) {
@@ -237,7 +255,7 @@ public class MagicAiWailTest extends CardTestPlayerBase {
         List<List<String>> hands = new ArrayList<>();
         List<Integer> life = new ArrayList<>();
         List<Integer> libraries = new ArrayList<>();
-        for (TestPlayer seat : List.of(caster, opponent)) {
+        for (TestPlayer seat : Arrays.asList(caster, opponent)) {
             mage.players.Player player = game.getPlayer(seat.getId());
             List<Permanent> permanents = game.getBattlefield().getAllActivePermanents().stream()
                     .filter(card -> card.getOwnerId().equals(seat.getId())).collect(Collectors.toList());
@@ -247,8 +265,14 @@ public class MagicAiWailTest extends CardTestPlayerBase {
             life.add(player.getLife());
             libraries.add(player.getLibrary().size());
         }
-        return JSON.toJsonTree(Map.of("battlefield", battlefield, "graveyard", graveyard, "hands", hands,
-                "life", life, "library_sizes", libraries, "stack_size", game.getStack().size())).getAsJsonObject();
+        JsonObject board = new JsonObject();
+        board.add("battlefield", JSON.toJsonTree(battlefield));
+        board.add("graveyard", JSON.toJsonTree(graveyard));
+        board.add("hands", JSON.toJsonTree(hands));
+        board.add("life", JSON.toJsonTree(life));
+        board.add("library_sizes", JSON.toJsonTree(libraries));
+        board.addProperty("stack_size", game.getStack().size());
+        return board;
     }
 
     @Test public void wail() throws Exception {
@@ -258,7 +282,7 @@ public class MagicAiWailTest extends CardTestPlayerBase {
         skipInitShuffling();
         removeAllCardsFromLibrary(caster);
         removeAllCardsFromLibrary(opponent);
-        var library = strings("library");
+        List<String> library = strings("library");
         Collections.reverse(library);
         for (String card : library) addCard(Zone.LIBRARY, caster, card);
         addCard(Zone.LIBRARY, opponent, "Swamp");
