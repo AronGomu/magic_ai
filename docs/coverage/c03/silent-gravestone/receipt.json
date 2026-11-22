@@ -1,0 +1,300 @@
+{
+  "artifacts_sha256": {
+    "comparison.json": "8bfb1a7db3e1fcf2eee383bbc08e2869ab4d028c293023dd170dcecf404d699c",
+    "identity-a01.json": "7a9106a9729b3f8306ce033439428c3a09f3a5664340f8985479bb7b2081efa6",
+    "raw.tar.gz": "1cf6fd20c13203aaadf2b009fa2e031cb09c9ae0d82519878d8fb6583de4c6b0"
+  },
+  "base_commit": "b754cd49893776225cc5ed0885d87b42a96ffdb0",
+  "build_lock": {
+    "forge-final": [
+      "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+      "Queued:2026-11-22T18:55:43Z",
+      "Acquired:2026-11-22T19:11:06Z",
+      "Released:2026-11-22T19:11:43Z"
+    ],
+    "rust-final": [
+      "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+      "Queued:2026-11-22T18:55:43Z",
+      "Acquired:2026-11-22T19:05:55Z",
+      "Released:2026-11-22T19:11:06Z"
+    ],
+    "rust-regression": [
+      "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+      "Queued:2026-11-22T19:12:46Z",
+      "Acquired:2026-11-22T19:13:08Z",
+      "Released:2026-11-22T19:16:26Z"
+    ],
+    "xmage-final": [
+      "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+      "Queued:2026-11-22T18:55:43Z",
+      "Acquired:2026-11-22T19:11:43Z",
+      "Released:2026-11-22T19:13:08Z"
+    ]
+  },
+  "final_source_delta": "The live family registration test count changed from 191 to 192 after the first regression run. Runtime and native adapters are identical.",
+  "final_source_revision": "abca65c6b6e324ed64f34eabff1d717f54e94a40",
+  "final_source_tree": "226db55fe23185a688a0eae8eae50e3ec428b686",
+  "focus_policy": "docs/TEST_FOCUS_POLICY.md",
+  "identity": "803815c5-12be-48b3-a101-f416c1ef9b7b",
+  "isolation": {
+    "host_endpoints": "DISPLAY, WAYLAND_DISPLAY, WAYLAND_SOCKET, XAUTHORITY, DBUS_SESSION_BUS_ADDRESS, SWAYSOCK and HYPRLAND_INSTANCE_SIGNATURE unset.",
+    "input": "Application-local AccessKit events in egui only. Rust replay readers run in CLI modes and Forge/XMage use scripted actions in headless JVMs.",
+    "runtime_directories": "Private short XDG runtime and temporary directories. The JVMs use private source, dependency, and user-home copies.",
+    "surface": "No host display or workspace. Desktop decision form uses a fresh in-memory egui context."
+  },
+  "native": {
+    "forge": {
+      "adapter_sha256": "2618459fa7820c776566b0088a0b0a5014f4ce16ae6d018aef84274437b2181b",
+      "authored_matches": 12,
+      "classes_sha256": [
+        "ea772f2ab9cdb4b27556447cee8d770583f1d852189023c992cd6a0985406723  ./MagicAiSilentGravestoneTest.class"
+      ],
+      "direct_originals_found": 0,
+      "engine_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "fixture_sha256": "baa9299d169cff6c26a89ccc95c4ab3863264702a4a89c169de182e5a7f48399",
+      "java": [
+        "openjdk version \"27\" 2026-09-15",
+        "OpenJDK Runtime Environment (build 27)",
+        "OpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)"
+      ],
+      "maven": [
+        "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+        "Maven home: /home/aron/Projects/Magic_AI/.tmp/toolchains/apache-maven-3.9.11"
+      ],
+      "pin": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "runner_sha256": "fc95017f959701e538634f4e21e93d37e07ac7497ec82581c7f083846f289e83",
+      "sources_sha256": [
+        "20339360f3a25cd6dd55b9b540bcbd8602a361b78956075aa25e4517bec2f765  forge-gui/res/cardsfolder/s/silent_gravestone.txt",
+        "ba7dd1e35cb0890915f2fd504ed88912588c9ac140daf4af5824ce5ff78fefc6  forge-game/src/main/java/forge/game/ability/effects/ChangeZoneAllEffect.java",
+        "54c3945ea483a8ebe19c338e12ac5d3c3ec5e9fc2305439c9ff7f74aaa7793d6  forge-game/src/main/java/forge/game/spellability/TargetRestrictions.java",
+        "a1cb75060dddac13b761cdfbb6348ad3f002b51a666c7d67df401e13577b14e2  forge-game/src/main/java/forge/game/staticability/StaticAbilityCantTarget.java"
+      ],
+      "unchanged_related_originals_passed": []
+    },
+    "xmage": {
+      "adapter_sha256": "9ef01a11303e0637f947cd9cc4632f294a1c0ebb902cc1476a972052563f0a22",
+      "authored_matches": 12,
+      "classes_sha256": [
+        "ef3ff38edd428038ba8619ce1648c469ba93f1cb7cc876a54124c3b1080e22ed  ./MagicAiSilentGravestoneTest$Observer.class",
+        "0136ce1ec66225a36bfe6c2b5336f35fec5199292d1dab454561eb3dba003083  ./MagicAiSilentGravestoneTest.class"
+      ],
+      "direct_originals_found": 0,
+      "engine_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "fixture_sha256": "baa9299d169cff6c26a89ccc95c4ab3863264702a4a89c169de182e5a7f48399",
+      "java": [
+        "openjdk version \"27\" 2026-09-15",
+        "OpenJDK Runtime Environment (build 27)",
+        "OpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)"
+      ],
+      "maven": [
+        "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+        "Maven home: /home/aron/Projects/Magic_AI/.tmp/toolchains/apache-maven-3.9.11"
+      ],
+      "pin": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "runner_sha256": "fc95017f959701e538634f4e21e93d37e07ac7497ec82581c7f083846f289e83",
+      "sources_sha256": [
+        "6d1c5abb0a16fb23ebe71a06dc1373343960804ccbc45724ef0f37effdcc68f7  Mage.Sets/src/mage/cards/s/SilentGravestone.java",
+        "c17a5ef3ed12d9d535a44da95ec0666e27904c9a4743304f756ef018c6bb2f9a  Mage/src/main/java/mage/abilities/effects/common/CantBeTargetedCardsGraveyardsEffect.java",
+        "8a3f35805bee6f05c458c62e4e8cfa6892cc1ef97dbe23c1ff0e33c828cc028e  Mage/src/main/java/mage/abilities/effects/common/ExileSourceEffect.java",
+        "1cb76306c21bfd1517a5ca5e612eb3455d2d26e339e25484470cb9c3d8c4ad8c  Mage/src/main/java/mage/abilities/effects/common/ExileGraveyardAllPlayersEffect.java",
+        "93640d8e32548fed66582b39c0d39722560b9084c60b158a5e31c044bfcb3a05  Mage.Tests/src/test/java/org/mage/test/cards/single/clu/AmzuSwarmsHungerTest.java",
+        "c7d03f02fec415828dda9be9aff9130b2eb23892e405bb31470f2c53c4e8c6f3  Mage.Tests/src/test/java/org/mage/test/cards/single/dft/KetramoseTheNewDawnTest.java"
+      ],
+      "unchanged_related_originals_passed": [
+        "org.mage.test.cards.single.clu.AmzuSwarmsHungerTest#test_GreatestManaValueAmongYourCardsOnly",
+        "org.mage.test.cards.single.dft.KetramoseTheNewDawnTest#testExile"
+      ]
+    }
+  },
+  "recorded_prior_attempts": {
+    "draft-rust": "Delve fixture initially omitted the sacrificed Crypt from the expected candidate count.",
+    "forge-attempt": "The adapter used a List method unavailable at the pinned Java release.",
+    "forge-second and xmage-second": "Both suites passed. Adapter JSON initially omitted null fields. Clean runs use explicit null serialization.",
+    "rust-final": "The compiled live registry count was 192 while the family registration guard still expected 191. The remaining regression run uses the corrected guard.",
+    "xmage-attempt": "The adapter used Java syntax and APIs newer than the pinned test target release."
+  },
+  "remaining_qualification": [
+    "Independent C03 mechanic and whole-card review, including native target-list discrepancies, native resolution rechecks and exile event granularity.",
+    "Live human desktop acceptance with the isolated test-focus policy.",
+    "Production admission of the three Hogaak Tempo variants and A01 paired matches, sideboarding, worker-count parity and resume equivalence."
+  ],
+  "rust": {
+    "binaries_sha256": [
+      "04d7307ed4de0843a56e367187faffdc54e7662cc272e20616d78a751d1eab9b  mtg-runner",
+      "0fbea9f2ade55bcc5ae25b1a87b6cb20813d06d159b62fb796b06f5e673719bb  mtg-desktop"
+    ],
+    "byte_identical_stock_projections": 12,
+    "byte_identical_stock_recordings": 12,
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "commands": {
+      "binaries": {
+        "command": "cargo build --offline --locked -p mtg-runner -p mtg-desktop --bins",
+        "exit": 0,
+        "log_sha256": "7538f762331d56523e7621b847686593da0ee53cd6f0d74b7db2a1a4cb3c9775",
+        "provenance": "rust-final",
+        "source_revision": "3e4c4ce5b2ffdb2f32d84185154cd06d7d1798fe"
+      },
+      "cards-policy-replay": {
+        "command": "cargo test --offline --locked -p mtg-cards -p mtg-policy -p mtg-replay --tests",
+        "exit": 0,
+        "ignored": 0,
+        "log_sha256": "369fcde72d52beb244481a304acd3d769b3b2f680159ee72645b40dedee4e72e",
+        "passed": 273,
+        "provenance": "rust-regression",
+        "source_revision": "abca65c6b6e324ed64f34eabff1d717f54e94a40"
+      },
+      "catalogue-base": {
+        "command": "catalogue /var/tmp/gravestone-rust.1sIgCm/base/target /var/tmp/gravestone-rust.1sIgCm/baseline /var/tmp/gravestone.aGe6AF/rust-final/base-catalogue.txt",
+        "exit": 0,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "provenance": "rust-final",
+        "source_revision": "3e4c4ce5b2ffdb2f32d84185154cd06d7d1798fe"
+      },
+      "catalogue-base-build": {
+        "command": "env CARGO_TARGET_DIR=/var/tmp/gravestone-rust.1sIgCm/base/target cargo build --offline --locked --manifest-path /var/tmp/gravestone-rust.1sIgCm/base/Cargo.toml -p mtg-cards",
+        "exit": 0,
+        "log_sha256": "1307f396ea92c574976c6f4848add1255dddc6400ccb051a3c6652482f451c65",
+        "provenance": "rust-final",
+        "source_revision": "3e4c4ce5b2ffdb2f32d84185154cd06d7d1798fe"
+      },
+      "catalogue-current": {
+        "command": "catalogue /home/aron/.t3/worktrees/Magic_AI/t3-8c7b064a-da53a0eb88cefae5/target /var/tmp/gravestone-rust.1sIgCm/current /var/tmp/gravestone.aGe6AF/rust-final/current-catalogue.txt",
+        "exit": 0,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "provenance": "rust-final",
+        "source_revision": "3e4c4ce5b2ffdb2f32d84185154cd06d7d1798fe"
+      },
+      "catalogue-current-build": {
+        "command": "cargo build --offline --locked -p mtg-cards",
+        "exit": 0,
+        "log_sha256": "af1d2cf35aacaf94dd1c8a40bb1eb81981171b00ae7b6668106f5acb3a38e60c",
+        "provenance": "rust-final",
+        "source_revision": "3e4c4ce5b2ffdb2f32d84185154cd06d7d1798fe"
+      },
+      "clippy": {
+        "command": "cargo clippy --offline --locked --workspace --all-targets --all-features -- -D warnings",
+        "exit": 0,
+        "log_sha256": "6aebfdf1c2131707560239c42d4d3005d026ab78b485365f7991a92da3a7019b",
+        "provenance": "rust-regression",
+        "source_revision": "abca65c6b6e324ed64f34eabff1d717f54e94a40"
+      },
+      "coverage": {
+        "command": "env PYTHONPATH=/home/aron/.t3/worktrees/Magic_AI/t3-8c7b064a-da53a0eb88cefae5/tools python3 -m unittest test_coverage_index test_coverage_reconcile test_c03_backlog test_selected_pool_freeze",
+        "exit": 0,
+        "log_sha256": "7738c1dd05383ef63a52ed83746f581f3c7ab89ada4b8341613a1711c16c307a",
+        "provenance": "rust-regression",
+        "source_revision": "abca65c6b6e324ed64f34eabff1d717f54e94a40"
+      },
+      "desktop": {
+        "command": "cargo test --offline --locked -p mtg-desktop --features gui-tests --test decision_forms --test replay",
+        "exit": 0,
+        "ignored": 0,
+        "log_sha256": "0d3e220ad20ab9bdadb0b28a61d6adba6dd5db6aeae50c06b5e0dd5f38da969c",
+        "passed": 71,
+        "provenance": "rust-final",
+        "source_revision": "3e4c4ce5b2ffdb2f32d84185154cd06d7d1798fe"
+      },
+      "focused": {
+        "command": "focused /var/tmp/gravestone.aGe6AF/rust-final",
+        "exit": 0,
+        "ignored": 0,
+        "log_sha256": "9e0ea7cdc82621ac5610a76c00f7aa5be683de8f0ba6b7c73acd4681efab694e",
+        "passed": 5,
+        "provenance": "rust-final",
+        "source_revision": "3e4c4ce5b2ffdb2f32d84185154cd06d7d1798fe"
+      },
+      "formatting": {
+        "command": "cargo fmt --all -- --check",
+        "exit": 0,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "provenance": "rust-regression",
+        "source_revision": "abca65c6b6e324ed64f34eabff1d717f54e94a40"
+      },
+      "frozen-diff": {
+        "command": "git diff --exit-code b754cd49893776225cc5ed0885d87b42a96ffdb0 -- data docs/coverage docs/baselines docs/r01 tickets/parallel-implementation/selected :\\(exclude\\)docs/coverage/c03/silent-gravestone/\\*\\*",
+        "exit": 0,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "provenance": "rust-regression",
+        "source_revision": "abca65c6b6e324ed64f34eabff1d717f54e94a40"
+      },
+      "frozen-pool": {
+        "command": "python3 tools/freeze_selected_pool.py --verify data/selected-pool/frozen",
+        "exit": 0,
+        "log_sha256": "bdc8cd9729634c8da227111217797615486d5b283bbf364115396f9b884b20d7",
+        "provenance": "rust-regression",
+        "source_revision": "abca65c6b6e324ed64f34eabff1d717f54e94a40"
+      },
+      "generated-c03": {
+        "command": "python3 tools/generate_c03_backlog.py --verify",
+        "exit": 0,
+        "log_sha256": "9a34e4f2ece79c2c6a8fe4970351347b55f08998541645baf53afee2b3753367",
+        "provenance": "rust-regression",
+        "source_revision": "abca65c6b6e324ed64f34eabff1d717f54e94a40"
+      },
+      "identity": {
+        "command": "python3 tools/silent-gravestone/audit.py identity /var/tmp/gravestone.aGe6AF/rust-final/base-catalogue.txt /var/tmp/gravestone.aGe6AF/rust-final/current-catalogue.txt /var/tmp/gravestone.aGe6AF/rust-final/identity-a01.json",
+        "exit": 0,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "provenance": "rust-final",
+        "source_revision": "3e4c4ce5b2ffdb2f32d84185154cd06d7d1798fe"
+      },
+      "libraries": {
+        "command": "cargo test --offline --locked --workspace --lib",
+        "exit": 0,
+        "ignored": 8,
+        "log_sha256": "8530c650d4f9db980fdb2ed7af925482aab5cb43ecfe763cc18cadf49ceb7272",
+        "passed": 741,
+        "provenance": "rust-final",
+        "source_revision": "3e4c4ce5b2ffdb2f32d84185154cd06d7d1798fe"
+      },
+      "older-paths": {
+        "command": "cargo test --offline --locked -p mtg-runner --test mistrise_generalist --test bowmasters --test devour --test gust --test mill_watchers --test pashalik --test radiation --test supplier",
+        "exit": 0,
+        "ignored": 0,
+        "log_sha256": "cd8bf08f6aa3863f445f60ca8d6de5e8540ddd34ac0c76a559b91058d8b0d302",
+        "passed": 31,
+        "provenance": "rust-regression",
+        "source_revision": "abca65c6b6e324ed64f34eabff1d717f54e94a40"
+      },
+      "preserved-coverage": {
+        "command": "python3 tools/verify_coverage_reconcile.py --mode historical",
+        "exit": 0,
+        "log_sha256": "6aefc63ed127804265f4444669ff14ccc35f6e932d7b0cfa1207b4414165ecdb",
+        "provenance": "rust-regression",
+        "source_revision": "abca65c6b6e324ed64f34eabff1d717f54e94a40"
+      },
+      "repeat": {
+        "command": "focused /var/tmp/gravestone.aGe6AF/rust-final/repeat",
+        "exit": 0,
+        "ignored": 0,
+        "log_sha256": "2704f9181f965cb4715b25d66a4198c0bfde79823bf59182f2b7922c51f7d604",
+        "passed": 5,
+        "provenance": "rust-final",
+        "source_revision": "3e4c4ce5b2ffdb2f32d84185154cd06d7d1798fe"
+      },
+      "replay-readers": {
+        "command": "python3 tools/silent-gravestone/verify-replays.py /var/tmp/gravestone.aGe6AF/rust-final /home/aron/.t3/worktrees/Magic_AI/t3-8c7b064a-da53a0eb88cefae5/target/debug",
+        "exit": 0,
+        "log_sha256": "3ac9ea3a37f2f5912121fbd35f214cfc855a05cc124c5fa28de607025448877f",
+        "provenance": "rust-final",
+        "source_revision": "3e4c4ce5b2ffdb2f32d84185154cd06d7d1798fe"
+      }
+    },
+    "profiles": "Debug info and incremental compilation disabled, five build jobs, locked offline dependencies.",
+    "replay": {
+      "desktop_inspections_verified": 12,
+      "desktop_perspectives_verified": 224,
+      "engine_source_hash": "812e8279b25fe0d01a92e73e85a8959c009fa3f05be1b0c2ee18c6aa885d115a",
+      "runner_checkpoints_verified": 112,
+      "runner_recordings_verified": 12,
+      "stock_definitions_content_hash": "d1885c5b773243067c8a0b7c96b4ad180756976e82ac7d254e89f282c7f9cc0a",
+      "tampered_payloads_rejected_by_both_readers": [
+        "underpaid-activation",
+        "altered-public-life"
+      ]
+    },
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)"
+  },
+  "validated_implementation": "3e4c4ce5b2ffdb2f32d84185154cd06d7d1798fe",
+  "validated_tree": "8d5eb68e85d3f19e9b77f17e21e0cc6454ed680b"
+}
