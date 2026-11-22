@@ -470,9 +470,13 @@ impl ControlledPolicy {
         effect: &Effect,
         budget: &mut WorkBudget,
     ) -> Result<Vec<Target>, String> {
+        if matches!(effect, Effect::TargetOpponentDiscard { .. }) {
+            return Ok(vec![Target::Player(view.state.actor.opponent())]);
+        }
         if matches!(
             effect,
             Effect::SurveilThenDraw { .. }
+                | Effect::LookKeepOneAndGraveyard { .. }
                 | Effect::DamageEachCreatureAndPlaneswalker { .. }
                 | Effect::DestroyArtifactsWithManaValueAtMost { .. }
                 | Effect::EachOpponentSacrifices { .. }
@@ -554,6 +558,12 @@ impl ControlledPolicy {
         match effect {
             Effect::SurveilThenDraw { draw, .. } => {
                 Ok(view.state.library_sizes[view.state.actor.index()] >= *draw)
+            }
+            Effect::LookKeepOneAndGraveyard { .. } => {
+                Ok(view.state.library_sizes[view.state.actor.index()] > 0)
+            }
+            Effect::TargetOpponentDiscard { .. } => {
+                Ok(view.state.hand_sizes[view.state.actor.opponent().index()] > 0)
             }
             Effect::DamageEachCreatureAndPlaneswalker { .. } => {
                 budget.spend(view.characteristics.len() as u64)?;
@@ -1081,7 +1091,9 @@ impl ControlledPolicy {
             modes: definitions
                 .iter()
                 .filter_map(|(n, d)| {
-                    if let Definition::ModalSpell { modes, .. } = d {
+                    if let Definition::ModalSpell { modes, .. }
+                    | Definition::ModalSpellWithCondition { modes, .. } = d
+                    {
                         Some((n.clone(), modes.clone()))
                     } else {
                         None
@@ -1157,6 +1169,10 @@ impl ControlledPolicy {
                                 ..
                             }
                             | Definition::ModalSpell {
+                                timing: SpellTiming::Sorcery,
+                                ..
+                            }
+                            | Definition::ModalSpellWithCondition {
                                 timing: SpellTiming::Sorcery,
                                 ..
                             }
@@ -1347,6 +1363,7 @@ impl ControlledPolicy {
                     ResolutionCastOptions::DividedDamage(p) => Prompt::DividedDamage(p),
                     ResolutionCastOptions::Untargeted(p) => Prompt::SpellCast(p),
                     ResolutionCastOptions::Creature(p) => Prompt::CreatureCast(p),
+                    ResolutionCastOptions::MultipleModes(p) => Prompt::Modal(p),
                     ResolutionCastOptions::Modal(modes) => {
                         for (mode, cast) in modes {
                             budget.spend(1)?;
@@ -1463,6 +1480,45 @@ impl ControlledPolicy {
                     payment,
                 }
             }
+            Prompt::Modal(p) if p.multiple.is_some() => {
+                if !cast_actor(view, p.actor) {
+                    return Err("modal prompt does not match actor observation".into());
+                }
+                let multiple = p.multiple.as_ref().unwrap();
+                let mut modes = Vec::new();
+                for mode in &p.modes {
+                    budget.spend(1)?;
+                    if !self.useful_mode(view, &mode.effect, budget)? {
+                        continue;
+                    }
+                    let choices = multiple
+                        .targets
+                        .get(&mode.index)
+                        .ok_or("missing modal targets")?;
+                    let mut targets = self.modal_targets(view, &mode.effect, budget)?;
+                    budget.spend(choices.candidates.len() as u64 * targets.len() as u64)?;
+                    targets.retain(|target| choices.candidates.contains(target));
+                    targets.truncate(choices.count.maximum);
+                    if choices.count.allows(targets.len()) {
+                        modes.push(ModeSelection {
+                            index: mode.index,
+                            targets,
+                        });
+                    }
+                    if modes.len() == multiple.maximum {
+                        break;
+                    }
+                }
+                if modes.is_empty() {
+                    Action::Pass
+                } else {
+                    Action::CastModes {
+                        spell: p.spell,
+                        modes,
+                        payment: allocate(&multiple.cost, multiple.available, budget)?,
+                    }
+                }
+            }
             Prompt::Modal(p) => {
                 if p.actor != view.state.actor || p.actor != view.state.priority {
                     return Err("modal prompt does not match actor observation".into());
@@ -1475,7 +1531,10 @@ impl ControlledPolicy {
                             spell: p.spell,
                             mode: mode.index,
                         };
-                        if matches!(mode.effect, Effect::SurveilThenDraw { .. }) {
+                        if matches!(
+                            mode.effect,
+                            Effect::SurveilThenDraw { .. } | Effect::LookKeepOneAndGraveyard { .. }
+                        ) {
                             fallback = Some(choice);
                         } else {
                             return Ok(choice);

@@ -11,6 +11,7 @@ pub enum CardCopyZone {
 pub enum ResolutionCastOptions {
     Targeted(CastPrompt),
     Modal(Vec<(ModeOption, CastPrompt)>),
+    MultipleModes(ModalPrompt),
     Tiered(TieredCastPrompt),
     Split(SplitCastPrompt),
     DividedDamage(DividedDamagePrompt),
@@ -59,6 +60,7 @@ pub(super) fn template<'a>(
                     | Definition::TargetedStormSpell { .. }
                     | Definition::ReplicateSpell { .. }
                     | Definition::ModalSpell { .. }
+                    | Definition::ModalSpellWithCondition { .. }
                     | Definition::TieredSpell { .. }
                     | Definition::SplitSpell { .. }
                     | Definition::DividedCreatureDamage { .. }
@@ -116,11 +118,14 @@ pub(super) fn options_in_window(
 ) -> Option<ResolutionCastOptions> {
     let s = &game.snapshot;
     match &game.definitions[&s.state.objects[&spell].card] {
-        Definition::ModalSpell { .. } => game
+        Definition::ModalSpell { .. } | Definition::ModalSpellWithCondition { .. } => game
             .modal_prompt_in_window(actor, spell, staged)
             .ok()
             .filter(|p| !p.modes.is_empty())
             .map(|p| {
+                if p.multiple.is_some() {
+                    return CardCopyOptions::MultipleModes(p);
+                }
                 CardCopyOptions::Modal(
                     p.modes
                         .into_iter()
@@ -173,6 +178,7 @@ pub(super) fn cast(
         | Action::CastAlternative { spell, .. }
         | Action::CastMode { spell, .. }
         | Action::CastModeWithTargets { spell, .. }
+        | Action::CastModes { spell, .. }
         | Action::CastTiered { spell, .. }
         | Action::CastSplit { spell, .. }
         | Action::CastDividedDamage { spell, .. }

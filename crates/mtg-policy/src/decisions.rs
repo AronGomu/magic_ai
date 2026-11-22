@@ -268,6 +268,12 @@ impl TurnPolicy {
                     targets: vec![None; targets.len()],
                 }
             }
+            ResolutionPrompt::CopyModeTargets { targets, .. } => {
+                budget.spend(targets.len() as u64)?;
+                ResolutionChoice::CopyModalTargets {
+                    targets: vec![None; targets.len()],
+                }
+            }
             ResolutionPrompt::CopyGraveyardTargets { original, .. } => {
                 let SpellKind::LinkedGraveyardExile { cards, .. } = &original.kind else {
                     return Err("graveyard copy prompt requires announced cards".into());
@@ -493,6 +499,14 @@ impl TurnPolicy {
                 ResolutionChoice::Keep {
                     hand: cards.iter().take(*count).map(|c| c.id).collect(),
                     bottom: cards.iter().skip(*count).map(|c| c.id).collect(),
+                }
+            }
+            ResolutionPrompt::KeepOneAndGraveyard { cards, .. } => {
+                budget.spend(cards.len() as u64)?;
+                let (card, rest) = cards.split_first().ok_or("no library cards to keep")?;
+                ResolutionChoice::KeepOneAndGraveyard {
+                    card: card.id,
+                    graveyard: rest.iter().map(|card| card.id).collect(),
                 }
             }
             ResolutionPrompt::Shuffle { .. } => ResolutionChoice::Shuffle { shuffle: false },

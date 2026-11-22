@@ -147,6 +147,22 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                 ],
             },
         );
+        defs.insert(
+            "Wail of the Forgotten".into(),
+            Definition::ModalSpellWithCondition {
+                cost: ManaCost {
+                    required: [0, 1, 1, 0, 0, 0],
+                    ..Default::default()
+                },
+                timing: SpellTiming::Sorcery,
+                condition: ModeCondition::PermanentCardsInGraveyard { minimum: 8 },
+                modes: vec![
+                    Effect::ReturnNonlandPermanent,
+                    Effect::TargetOpponentDiscard { count: 1 },
+                    Effect::LookKeepOneAndGraveyard { count: 3 },
+                ],
+            },
+        );
         for (name, required, color) in [
             ("Red Elemental Blast", [0, 0, 0, 1, 0, 0], Color::Blue),
             ("Blue Elemental Blast", [0, 1, 0, 0, 0, 0], Color::Red),

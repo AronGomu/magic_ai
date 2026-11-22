@@ -629,6 +629,19 @@ pub(super) fn move_batch(
     )
 }
 
+/// One library effect moving its chosen card to hand and the others to the graveyard.
+pub(super) fn move_to_hand_and_graveyard(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    hand: ObjectId,
+    graveyard: &[ObjectId],
+) -> Result<(), Error> {
+    let moves = std::iter::once((hand, Zone::Hand))
+        .chain(graveyard.iter().map(|&id| (id, Zone::Graveyard)));
+    plan_moves(defs, s, moves, &BTreeSet::new(), MovePurpose::Normal)?;
+    Ok(())
+}
+
 pub(super) fn exile_graveyard_cards(
     defs: &Definitions,
     s: &mut Snapshot,
@@ -807,12 +820,29 @@ fn plan_and_move(
     regenerable: &BTreeSet<ObjectId>,
     purpose: MovePurpose<'_>,
 ) -> Result<Vec<ObjectId>, Error> {
+    plan_moves(
+        defs,
+        s,
+        ids.iter().map(|&id| (id, destination)),
+        regenerable,
+        purpose,
+    )
+}
+
+fn plan_moves(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    moves: impl IntoIterator<Item = (ObjectId, Zone)>,
+    regenerable: &BTreeSet<ObjectId>,
+    purpose: MovePurpose<'_>,
+) -> Result<Vec<ObjectId>, Error> {
+    let mut moves: Vec<_> = moves.into_iter().collect();
     let mut seen = BTreeSet::new();
-    for id in ids {
-        if !seen.insert(*id) {
+    for &(id, destination) in &moves {
+        if !seen.insert(id) {
             return Err(Error::Choice);
         }
-        let object = s.state.objects.get(id).ok_or(Error::Object)?;
+        let object = s.state.objects.get(&id).ok_or(Error::Object)?;
         if (object.zone == destination && destination != Zone::Exile)
             || (object.token && object.zone != Zone::Battlefield)
             || (object.spell_copy && object.zone != Zone::Stack)
@@ -822,21 +852,21 @@ fn plan_and_move(
         }
     }
     let mut regenerated = BTreeMap::new();
-    let mut destinations = vec![destination; ids.len()];
-    if !matches!(destination, Zone::Stack | Zone::Graveyard | Zone::Hand) {
-        for (id, destination) in ids.iter().zip(&mut destinations) {
-            if s.flashback_spells.contains(id) {
-                *destination = Zone::Exile;
-            }
+    for (id, destination) in &mut moves {
+        if !matches!(*destination, Zone::Stack | Zone::Graveyard | Zone::Hand)
+            && s.flashback_spells.contains(id)
+        {
+            *destination = Zone::Exile;
         }
     }
-    let mut counters = vec![None; ids.len()];
+    let mut counters = vec![None; moves.len()];
     let mut adventured = BTreeMap::new();
-    if matches!(destination, Zone::Graveyard | Zone::Hand) {
-        let mut order: Vec<_> = (0..ids.len()).collect();
-        order.sort_by_key(|i| affected(&s.state.objects[&ids[*i]]) != s.active);
+    let to_graveyard = moves.iter().any(|(_, zone)| *zone == Zone::Graveyard);
+    if to_graveyard || moves.iter().any(|(_, zone)| *zone == Zone::Hand) {
+        let mut order: Vec<_> = (0..moves.len()).collect();
+        order.sort_by_key(|i| affected(&s.state.objects[&moves[*i].0]) != s.active);
         for index in order {
-            let id = ids[index];
+            let (id, destination) = moves[index];
             // Regeneration replaces destruction, which contains the zone move
             // (CR 616.1g). Decide it before considering graveyard replacement.
             if regenerable.contains(&id)
@@ -845,7 +875,7 @@ fn plan_and_move(
                 regenerated.insert(id, shield);
                 continue;
             }
-            let object = &s.state.objects[&ids[index]];
+            let object = &s.state.objects[&id];
             let actor = affected(object);
             let event = ReplacementEvent::Zone {
                 object: object.id,
@@ -895,13 +925,11 @@ fn plan_and_move(
                 }
             }
             // The changed destination no longer matches either supported rule.
-            destinations[index] = Zone::Exile;
+            moves[index].1 = Zone::Exile;
         }
     }
-    let movers: Vec<_> = ids
-        .iter()
-        .copied()
-        .zip(destinations)
+    let movers: Vec<_> = moves
+        .into_iter()
         .zip(counters)
         .filter(|((id, _), _)| !regenerated.contains_key(id))
         .collect();
@@ -1010,7 +1038,7 @@ fn plan_and_move(
     for trigger in graveyard_triggers {
         trigger.queue(s)?;
     }
-    if destination == Zone::Graveyard {
+    if to_graveyard {
         triggers::graveyard_arrivals(defs, s, &moved)?;
     }
     if exiled_card && purpose != MovePurpose::Entry {

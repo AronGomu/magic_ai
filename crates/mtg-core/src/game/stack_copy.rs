@@ -87,6 +87,7 @@ pub(super) fn can_retarget(kind: &SpellKind) -> bool {
     single_target(kind).is_some()
         || matches!(kind, SpellKind::DividedCreatureDamage { assignments } if !assignments.is_empty())
         || matches!(kind, SpellKind::ModalDamage { targets, .. } if !targets.is_empty())
+        || matches!(kind, SpellKind::Modes { modes } if modes.iter().any(|mode| !mode.targets.is_empty()))
         || matches!(kind, SpellKind::LinkedGraveyardExile { cards, .. } if !cards.is_empty())
 }
 
@@ -216,6 +217,26 @@ pub(super) fn place(
                 }
             }
         }
+        (SpellKind::Modes { modes }, NewTargets::Modal(replacements)) => {
+            if replacements.len() != modes.iter().map(|mode| mode.targets.len()).sum::<usize>() {
+                return Err(Error::Choice);
+            }
+            let mut replacements = replacements.iter();
+            for mode in modes {
+                let mut seen = BTreeSet::new();
+                for target in &mut mode.targets {
+                    if let Some(new) = *replacements.next().unwrap() {
+                        if !spell_target(defs, s, &source, &mode.effect, new) {
+                            return Err(Error::Target);
+                        }
+                        *target = new;
+                    }
+                    if !seen.insert(*target) {
+                        return Err(Error::Target);
+                    }
+                }
+            }
+        }
         (
             SpellKind::LinkedGraveyardExile { link, cards, .. },
             NewTargets::Graveyard(replacements),
@@ -239,6 +260,10 @@ pub(super) fn place(
             .map(|assignment| Target::Object(assignment.target))
             .collect(),
         SpellKind::ModalDamage { targets, .. } => targets.clone(),
+        SpellKind::Modes { modes } => modes
+            .iter()
+            .flat_map(|mode| mode.targets.iter().copied())
+            .collect(),
         SpellKind::LinkedGraveyardExile { cards, .. } => {
             cards.iter().map(|&id| Target::Object(id)).collect()
         }

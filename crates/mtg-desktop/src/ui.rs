@@ -1114,6 +1114,7 @@ fn action_label(action: &Action) -> &'static str {
         | Action::CastSpellWithX { .. }
         | Action::CastMode { .. }
         | Action::CastModeWithTargets { .. }
+        | Action::CastModes { .. }
         | Action::CastTiered { .. }
         | Action::CastSplit { .. }
         | Action::CastDividedDamage { .. }

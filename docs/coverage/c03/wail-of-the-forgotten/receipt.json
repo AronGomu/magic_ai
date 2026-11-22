@@ -1,0 +1,221 @@
+{
+  "archived_sha256": {
+    "REPORT.md": "8ff9367910faf5b4bba4f0ae72493f8727390ab8914b09875f338d420d2f34d8",
+    "comparison.json": "837be98012e5f862718ea338b4c3f5a795bc130c329250e67e72112fb57fb775",
+    "identity-a01.json": "452c805b754a97077789da99fd9b2a7a217b276e956fb706b8380b61699df739",
+    "raw.tar.gz": "d75c3e8f72478548f1ebb1fa9ebd39f2446b7351a9aebb3ea2d99a01a9c177c1"
+  },
+  "base_commit": "5420fe083dbde388d8b73d81cbd37cf9b4b6649f",
+  "build_lock": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+  "native": {
+    "forge": {
+      "adapter_sha256": "593618d040a2f9641405b69e267d8cb1a679ef8a88833b8913ade03665728a2b",
+      "direct_originals": 0,
+      "exact_projections": 8,
+      "fixture_sha256": "2f89448abe2cdf3fec87a228b10eaec1f4b46363b906d414fe0263b87c905538",
+      "git_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "maven_version": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "printed_card_hashes": [
+        "980f5362a612b3dee3ad0bb086cc489bcd67c3215421c85f7fa59fc67903c435  forge-gui/res/cardsfolder/w/wail_of_the_forgotten.txt",
+        "330ba48b8090d1b2312f9404d71612cd3bbf49b960974b99ebf5c0804bb4711e  forge-gui/res/cardsfolder/l/lightning_bolt.txt",
+        "31964bb8465c2e815f106b34838e8b1a8d5c567c420ad6f88ed915427fafb651  forge-gui/res/cardsfolder/g/grizzly_bears.txt"
+      ],
+      "project_source": {
+        "commit": "6bb1f6e87e8640de10ff1bae1ef7dedaf9fac8e6",
+        "tree": "3fd29fd7991b468603b0a787f57ffdd46d647e6b"
+      },
+      "reference_revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "suite": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 18
+      }
+    },
+    "xmage": {
+      "adapter_sha256": "1c3385052b0a3558ddb109887baeee5bc8ca2b6b6b528359e1fbf138da0e4b7d",
+      "direct_originals": 0,
+      "exact_projections": 18,
+      "fixture_sha256": "2f89448abe2cdf3fec87a228b10eaec1f4b46363b906d414fe0263b87c905538",
+      "git_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "maven_version": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "printed_card_hashes": [
+        "13a1982044dda93aab4cfd97e1424fc48e08d97c76daa6be890115a16cd849d8  Mage.Sets/src/mage/cards/w/WailOfTheForgotten.java",
+        "95c838633c635c52a4f2ff67e68f77e8866f0ea6ae987463d85ab81dc5e9b05a  Mage.Sets/src/mage/cards/l/LightningBolt.java",
+        "fe99fc39c9c3d74e71e7f7d34c4697f8eb68f15f1278b36597d1dafc135c9d4a  Mage.Sets/src/mage/cards/g/GrizzlyBears.java"
+      ],
+      "project_source": {
+        "commit": "1e7474898ea0566aba4bad662302786fd6083925",
+        "tree": "d41ed8db93391e21b2244951271c5d1c439c40e1"
+      },
+      "reference_revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "starving_revenant_original_suite": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 3
+      },
+      "suite": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 18
+      }
+    }
+  },
+  "qualification_granted": false,
+  "repeat_byte_identical": {
+    "projections": 18,
+    "recordings": 28
+  },
+  "replay_readers": {
+    "desktop_inspections_verified": 28,
+    "desktop_perspectives_verified": 372,
+    "engine_source_hash": "1c6475be7b86d3003ea8162c6a2533f6cac392dc70f12c59a9b7ef6b982f0995",
+    "runner_checkpoints_verified": 186,
+    "runner_recordings_verified": 28,
+    "stock_definitions_content_hash": "b5b0ee1ab3f1a25c0b7ba6b22f2e424db4c5085ce757b9af00f1ffee96b46373",
+    "tampered_payloads_rejected_by_both_readers": [
+      "duplicate-mode",
+      "invalid-library-partition",
+      "altered-second-seat-observation"
+    ]
+  },
+  "rust_commands": {
+    "binaries": {
+      "command": "cargo build --offline --locked -p mtg-runner -p mtg-desktop --bins",
+      "exit": 0,
+      "log_sha256": "af1d2cf35aacaf94dd1c8a40bb1eb81981171b00ae7b6668106f5acb3a38e60c"
+    },
+    "cards-policy-replay": {
+      "command": "cargo test --offline --locked -p mtg-cards -p mtg-policy -p mtg-replay --tests",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "9bd398bc798938e502b5d39f3688e5d95bde21ead8fbd81f2d706d83f8e9f3a3",
+      "passed": 273
+    },
+    "catalogue-base": {
+      "command": "catalogue /var/tmp/wail-rust.dmF9Fe/base/target /var/tmp/wail-rust.dmF9Fe/base-catalogue /home/aron/.t3/worktrees/Magic_AI/t3-d49442e9-265abbb14957ab4a/.tmp/wail-validation/rust-verified/base-catalogue.txt",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "catalogue-base-build": {
+      "command": "env CARGO_TARGET_DIR=/var/tmp/wail-rust.dmF9Fe/base/target cargo build --offline --locked --manifest-path /var/tmp/wail-rust.dmF9Fe/base/Cargo.toml -p mtg-cards",
+      "exit": 0,
+      "log_sha256": "80903d6cc101c42694d826d94691b84d8e3368226e9d645ab48dd774124bacba"
+    },
+    "catalogue-current": {
+      "command": "catalogue /home/aron/.t3/worktrees/Magic_AI/t3-d49442e9-265abbb14957ab4a/target /var/tmp/wail-rust.dmF9Fe/current-catalogue /home/aron/.t3/worktrees/Magic_AI/t3-d49442e9-265abbb14957ab4a/.tmp/wail-validation/rust-verified/current-catalogue.txt",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "catalogue-current-build": {
+      "command": "cargo build --offline --locked -p mtg-cards",
+      "exit": 0,
+      "log_sha256": "af1d2cf35aacaf94dd1c8a40bb1eb81981171b00ae7b6668106f5acb3a38e60c"
+    },
+    "clippy": {
+      "command": "cargo clippy --offline --locked --workspace --all-targets --all-features -- -D warnings",
+      "exit": 0,
+      "log_sha256": "8fd129e974d515769f8576955bd8a2d279f45792439d92258f64f252832daa1e"
+    },
+    "coverage": {
+      "command": "env PYTHONPATH=/home/aron/.t3/worktrees/Magic_AI/t3-d49442e9-265abbb14957ab4a/tools python3 -m unittest test_coverage_index test_coverage_reconcile test_c03_backlog test_selected_pool_freeze",
+      "exit": 0,
+      "log_sha256": "3744340d8a7dac7ed899194f05ad9c1c50ca51015302a6273f2d41772335b79b"
+    },
+    "desktop": {
+      "command": "cargo test --offline --locked -p mtg-desktop --features gui-tests --test decision_forms --test replay",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "345e4d9df9c73f4c9f5bd11bd966b4fcf011ee5d6e185fdb0b953cc5ebd1fa3d",
+      "passed": 68
+    },
+    "focused": {
+      "command": "focused /home/aron/.t3/worktrees/Magic_AI/t3-d49442e9-265abbb14957ab4a/.tmp/wail-validation/rust-verified",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "e5cf3f77b2e31e39cd615bc4594b0a880c76a005dd76523d3cc7dc6873fc8ea2",
+      "passed": 7
+    },
+    "formatting": {
+      "command": "cargo fmt --all -- --check",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "frozen-diff": {
+      "command": "git diff --exit-code 5420fe083dbde388d8b73d81cbd37cf9b4b6649f -- data docs/coverage/c03/backlog.json docs/coverage/c03/evidence.json docs/coverage/c03/definition-complete-admission.json tickets",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "frozen-pool": {
+      "command": "python3 tools/freeze_selected_pool.py --verify data/selected-pool/frozen",
+      "exit": 0,
+      "log_sha256": "bdc8cd9729634c8da227111217797615486d5b283bbf364115396f9b884b20d7"
+    },
+    "generated-c03": {
+      "command": "python3 tools/generate_c03_backlog.py --verify",
+      "exit": 0,
+      "log_sha256": "9a34e4f2ece79c2c6a8fe4970351347b55f08998541645baf53afee2b3753367"
+    },
+    "historical-replays": {
+      "command": "cargo test --offline --locked -p mtg-runner --test bowmasters --test devour --test gust --test mill_watchers --test pashalik --test radiation --test supplier",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "74d0d4ca623505fdf76a35131055b7fd842ef4d5060d62105faa4972cac228a1",
+      "passed": 27
+    },
+    "identity": {
+      "command": "python3 tools/wail-of-the-forgotten/audit.py identity /home/aron/.t3/worktrees/Magic_AI/t3-d49442e9-265abbb14957ab4a/.tmp/wail-validation/rust-verified/base-catalogue.txt /home/aron/.t3/worktrees/Magic_AI/t3-d49442e9-265abbb14957ab4a/.tmp/wail-validation/rust-verified/current-catalogue.txt /home/aron/.t3/worktrees/Magic_AI/t3-d49442e9-265abbb14957ab4a/.tmp/wail-validation/rust-verified/identity-a01.json",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "libraries": {
+      "command": "cargo test --offline --locked --workspace --lib",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 8,
+      "log_sha256": "9339a69f926ec0adf88efa427e107687ac6588d0a73d81f503daf0af5cd5719d",
+      "passed": 722
+    },
+    "preserved-coverage": {
+      "command": "python3 tools/verify_coverage_reconcile.py --mode historical",
+      "exit": 0,
+      "log_sha256": "6aefc63ed127804265f4444669ff14ccc35f6e932d7b0cfa1207b4414165ecdb"
+    },
+    "repeat": {
+      "command": "focused /home/aron/.t3/worktrees/Magic_AI/t3-d49442e9-265abbb14957ab4a/.tmp/wail-validation/rust-verified/repeat",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "144740236b89f2869599e2169df5975a9c714895bde246e71ce8ac0e948d03fe",
+      "passed": 7
+    },
+    "replay-readers": {
+      "command": "python3 tools/wail-of-the-forgotten/verify-replays.py /home/aron/.t3/worktrees/Magic_AI/t3-d49442e9-265abbb14957ab4a/.tmp/wail-validation/rust-verified /home/aron/.t3/worktrees/Magic_AI/t3-d49442e9-265abbb14957ab4a/target/debug",
+      "exit": 0,
+      "log_sha256": "76c9f05fb771ce2bef84842680353a54e285e58d1af85ddfb4a9df07880b1925"
+    }
+  },
+  "rust_project_source": {
+    "commit": "c1e178b682704ab8905d7c5e35bec7af1425d630",
+    "tree": "34e62cd7071fb1ff765f98a3d0e520e108ca3b6c"
+  },
+  "rust_toolchain": {
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)"
+  },
+  "status": "definition exercised, C03 and A01 qualification pending",
+  "test_focus": {
+    "desktop_focus": "Host display, desktop session, compositor endpoints and global input were excluded.",
+    "input": "application-local AccessKit events for the forms. Native adapters use player decision callbacks.",
+    "live_desktop_acceptance": "pending",
+    "policy": "docs/TEST_FOCUS_POLICY.md",
+    "runtime": "Private XDG runtime paths. Native JVM home and temporary directory are inside disposable pinned source runs.",
+    "surface": "headless CLI and JVM. Desktop forms use fresh in-memory egui contexts."
+  }
+}

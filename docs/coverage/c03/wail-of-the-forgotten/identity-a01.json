@@ -1,0 +1,383 @@
+{
+  "affected_variants": {
+    "028959c6859c687edfc4711a6808238a4ba472277b1909bdfc6872f8ead39a81": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "missing_after": 0,
+      "missing_before": 1
+    },
+    "161a1cdaf48779a19f98869a34f7bb07984bc683dba6c80193a597bd4ac14082": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "missing_after": 0,
+      "missing_before": 1
+    },
+    "3ae7291c8a1d3ddfafcf8f5d59d80a7a0bc8798d5175c1103c330cec48b3cfeb": {
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "missing_after": 1,
+      "missing_before": 2
+    },
+    "3cbecc146fe79ce791f208017f65dce881fb38ffe2868d00d66fe88de6adfc71": {
+      "copies": {
+        "main": 2,
+        "sideboard": 1
+      },
+      "missing_after": 1,
+      "missing_before": 2
+    },
+    "4387140ccb98453f8f39ad7012fda6a4edf5a905996be5f8b2a4f7bd8fcb01dc": {
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "missing_after": 1,
+      "missing_before": 2
+    },
+    "58031e1c0e9146b44cb627b168f8b27d3cc8e793a74df3a125ee5a2621dd3198": {
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "missing_after": 1,
+      "missing_before": 2
+    },
+    "5aa38e07acd9afd941c9252b32250a2def7864b367d35c4fdcb97267a8b8f539": {
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "missing_after": 1,
+      "missing_before": 2
+    },
+    "6538014b61d78a551c244c563316703638285b5e5e2a0df5f705b048d1a6dc6b": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "missing_after": 0,
+      "missing_before": 1
+    },
+    "6810a89ec0737792b93af7e32ac6f4d8c35b581e058c191eb60ab232bb2ba70a": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "missing_after": 0,
+      "missing_before": 1
+    },
+    "7b72b3034e33f577c5087d50812f90310a274f0164935104719c780c7833f6bb": {
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "missing_after": 1,
+      "missing_before": 2
+    },
+    "7c6b7533b4bd6b753d151d50e101acf4647fa84cf3ccf076a2fd6bfaf50e74fd": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "missing_after": 1,
+      "missing_before": 2
+    },
+    "9a9abe794c0f7ccce768f5fc72d19d723eefc4826112646dad6fad1c8692e242": {
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "missing_after": 0,
+      "missing_before": 1
+    },
+    "c58ce84d4ebf1fa79d6580e500c95f692405ea4d780d3157aa8ac8b30ad39209": {
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "missing_after": 1,
+      "missing_before": 2
+    },
+    "c7e3dec61f4c3e38ff9714b84873307255d70e3046535c76de00d13a003fef51": {
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "missing_after": 1,
+      "missing_before": 2
+    },
+    "dad1ab76d5bb52da6de636e93affdf541c599cb701ab004ff214a0cf6591c74c": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "missing_after": 1,
+      "missing_before": 2
+    },
+    "f86971c9bd5b5b40708d56d67569952ed4208113da91f3461d3773cda78a1f6f": {
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "missing_after": 1,
+      "missing_before": 2
+    }
+  },
+  "base_commit": "5420fe083dbde388d8b73d81cbd37cf9b4b6649f",
+  "clauses": [
+    {
+      "ability_kind": "keyword_ability_expansion_bound_to_rules",
+      "exception_review": null,
+      "face": 0,
+      "oracle_text": "Descend 8 — Choose one. If there are eight or more permanent cards in your graveyard as you cast this spell, choose one or more instead.",
+      "paragraph_id": "83a1e22f3cbd2b443ba5147906c4c1bbf6f5e7cd919a85998521b1c322d07385",
+      "quoted_nested_effects": [],
+      "review_status": "reviewed_inventory_not_qualification",
+      "reviewed_families": [
+        "continuous-replacement-and-prohibition",
+        "costs-permissions-and-mana",
+        "definitions-and-characteristics",
+        "zones-library-and-decisions"
+      ]
+    },
+    {
+      "ability_kind": "spell_resolution_instruction",
+      "exception_review": null,
+      "face": 0,
+      "oracle_text": "• Look at the top three cards of your library. Put one of them into your hand and the rest into your graveyard.",
+      "paragraph_id": "9573f8570996af6f191817492c4ce6e4b3f98aa21c904f219ba1275955f02ab5",
+      "quoted_nested_effects": [],
+      "review_status": "reviewed_inventory_not_qualification",
+      "reviewed_families": [
+        "definitions-and-characteristics",
+        "zones-library-and-decisions"
+      ]
+    },
+    {
+      "ability_kind": "spell_resolution_instruction",
+      "exception_review": null,
+      "face": 0,
+      "oracle_text": "• Return target nonland permanent to its owner's hand.",
+      "paragraph_id": "3a5b8977a7c0f2d5e7e3f6855706e85258673f83c37c3fc21c012494434733b8",
+      "quoted_nested_effects": [],
+      "review_status": "reviewed_inventory_not_qualification",
+      "reviewed_families": [
+        "definitions-and-characteristics",
+        "zones-library-and-decisions"
+      ]
+    },
+    {
+      "ability_kind": "spell_resolution_instruction",
+      "exception_review": null,
+      "face": 0,
+      "oracle_text": "• Target opponent discards a card.",
+      "paragraph_id": "347c6d1c6d701823667644bfad0f721b4f130eedd8c2d30bb89e6655133da80d",
+      "quoted_nested_effects": [],
+      "review_status": "reviewed_inventory_not_qualification",
+      "reviewed_families": [
+        "definitions-and-characteristics",
+        "zones-library-and-decisions"
+      ]
+    }
+  ],
+  "compiled_catalogues_sha256": {
+    "base": "218eed08a6b2ee6d1d99f56d3aa7ffd49bf6834b1c37f3e7b5fc14b18e978501",
+    "current": "335529a07e0a450cb5f0602d5b72bad7d81b2ac1e5c97f5c0a8c1a100269188f"
+  },
+  "compiled_counts": {
+    "base": 187,
+    "current": 188
+  },
+  "copies_by_zone": {
+    "main": 26,
+    "sideboard": 1
+  },
+  "definition_complete_variants": {
+    "base": 277,
+    "current": 282
+  },
+  "face": {
+    "cmc": 2.0,
+    "color_identity": [
+      "B",
+      "U"
+    ],
+    "colors": [
+      "B",
+      "U"
+    ],
+    "keywords": [
+      "Descend"
+    ],
+    "layout": "normal",
+    "mana_cost": "{U}{B}",
+    "name": "Wail of the Forgotten",
+    "oracle_text": "Descend 8 — Choose one. If there are eight or more permanent cards in your graveyard as you cast this spell, choose one or more instead.\n• Return target nonland permanent to its owner's hand.\n• Target opponent discards a card.\n• Look at the top three cards of your library. Put one of them into your hand and the rest into your graveyard.",
+    "type_line": "Sorcery"
+  },
+  "frozen_variants": 1595,
+  "identity": "030b5408-f216-43e4-8593-f78d22821876",
+  "inputs_sha256": {
+    "crates/mtg-cards/src/bilbo_family.rs": "7d7f3f30abb6edc44efdebce33d626626b2943ab75765d513ce6a6d8598d7ce9",
+    "crates/mtg-cards/src/brazen_borrower_family.rs": "43502a6311afa6cdbb8bb1dc50b4e0bd104453485db420648552d0eaac6bf6e5",
+    "crates/mtg-cards/src/cantrip_family.rs": "f25a5a151c79bf512a1265dc7bdfd0c3e8b313b1ca33d86fa9efe0bd5fad1f4c",
+    "crates/mtg-cards/src/chandra_family.rs": "b3443bcf3847a30a28252fed800d22bce3b5aba2d9edb4628168702758f89fe8",
+    "crates/mtg-cards/src/combat_family.rs": "ce105966a7c111df507fbe416a5ddb4ba3b5b2ad87a79ee853795d905648faca",
+    "crates/mtg-cards/src/damage_family.rs": "a01c25997d0f7f33f91046591e08186aada58810607b53b315d1301fc8592c3a",
+    "crates/mtg-cards/src/dauthi.rs": "f65ae55e9daf737bc9b8b5422df87297c35f495af72933a854ec20d5f9d7fa6e",
+    "crates/mtg-cards/src/delver_family.rs": "f3284d147209af50523dd0211c5748fcac5fb77b4b9a99b73081b453b3217361",
+    "crates/mtg-cards/src/devour.rs": "79b52b5f709445c95c58cb6c8cfb59616138cebfd04f0dc8ba092e1c806b60a8",
+    "crates/mtg-cards/src/engineered_explosives_family.rs": "40271b8d7936f2eb90a7a1cba3063a159b73463bdaf6f26f3877c3b90eb0972e",
+    "crates/mtg-cards/src/ethereal_forager_family.rs": "255c29c22bcbbbdb2a1699be332f6d32752a2d3a7d055e857daff025ec01dcdd",
+    "crates/mtg-cards/src/graveyard_lands_family.rs": "91cfaecf21c6ac41769648e845e8c8a82dd3ed774210902de0a870d1fdfd6ee0",
+    "crates/mtg-cards/src/gust.rs": "8ec7e44eac501d221a84987b14dec38b70d1ee3a762fe957f088c7d0e28bd0ec",
+    "crates/mtg-cards/src/interaction_family.rs": "263922529af240dd554f51331acb67f40145b91c35052d77cef0f58489bacff4",
+    "crates/mtg-cards/src/kaito_family.rs": "4be6a3c550d286514373d63fc6f4f3f6eec3beee3fc628ecb4cb33ca5955490e",
+    "crates/mtg-cards/src/lib.rs": "e81dab7a6ffb2235644c04d2e2c8554ba31f1a0350992f2556c8d2939fbae5bd",
+    "crates/mtg-cards/src/mill_watchers.rs": "2bcbfa262120df542f3147bc20aad476419648140f3b1f9ce04238363b72a234",
+    "crates/mtg-cards/src/soul_guide_lantern_family.rs": "2b2d73985025feb001a50443ba8d3af14506cf87cee5538f80c5a1e1769a2c48",
+    "crates/mtg-cards/src/spells_tokens_family.rs": "8ffeb49d0be7ec58a71f4d1503ee3eb3ea1f86143b3fe49de7c9f24ebb341662",
+    "crates/mtg-cards/src/tamiyo_family.rs": "861a1b02c07519be75ac56164799cd565d9a94e134e5d9717285abbb6a254e5f",
+    "data/card-matrix.json": "931ac221c271346c716d2b3dca30941e58a0cc63d3e9ce372561c89615997d78",
+    "data/card-mechanic-reviews.json": "665ce1729a11533be5894afc52684442cd2d971958bb0dbebd150cb659168c23",
+    "data/oracle/bulk-catalog.json": "786ae95c0491fc5f7ca4fbe1bef71e4c94419bdd0c1504e70d5c1344dc6bef32",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "data/selected-pool/frozen/admission.json": "056efdecf57ca03e52dfefb4100c77df070197c1ffe5d8540df2a7646c74b19b",
+    "data/selected-pool/frozen/pool.json": "1518509729c55dcf65edba97e3452e55fbb26f9305b3bf1642ac38888907bf13",
+    "data/selected-pool/frozen/reviewed-oracle-paragraphs.json": "75a40e51df319cd4cc2fb7499eb7da407b46a570b2522afd64a3b5d0a095cc9a",
+    "docs/GRILL_2026_11_14_rust_mtg/legacy-scope/provisional-card-names.txt": "4598b6dddaaef569171064c81b7fb5174bd98d89e04d25bb0871a5d881d5b138",
+    "docs/coverage/c03/backlog.json": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b",
+    "fixtures/wail-of-the-forgotten/windows.json": "2f89448abe2cdf3fec87a228b10eaec1f4b46363b906d414fe0263b87c905538",
+    "tickets/parallel-implementation/selected/card-030b5408-f216-43e4-8593-f78d22821876.md": "b14dfe67e45f061ecd3660c9968f80c111ef9a58d6c58e890b3683291b02d28e"
+  },
+  "live_source_catalogue_sha256": "320e76a4a92545c772fddc6e05c934f844ee6fdac8f4368c7c3419a104c8ce8d",
+  "missing_definition_histograms": {
+    "base": {
+      "0": 277,
+      "1": 47,
+      "2": 32,
+      "3": 9,
+      "4": 1,
+      "5": 1,
+      "6": 4,
+      "7": 15,
+      "8": 57,
+      "9": 76,
+      "10": 110,
+      "11": 96,
+      "12": 93,
+      "13": 79,
+      "14": 57,
+      "15": 58,
+      "16": 50,
+      "17": 45,
+      "18": 35,
+      "19": 29,
+      "20": 38,
+      "21": 33,
+      "22": 75,
+      "23": 98,
+      "24": 83,
+      "25": 63,
+      "26": 21,
+      "27": 11,
+      "30": 1,
+      "56": 1
+    },
+    "current": {
+      "0": 282,
+      "1": 53,
+      "2": 21,
+      "3": 9,
+      "4": 1,
+      "5": 1,
+      "6": 4,
+      "7": 15,
+      "8": 57,
+      "9": 76,
+      "10": 110,
+      "11": 96,
+      "12": 93,
+      "13": 79,
+      "14": 57,
+      "15": 58,
+      "16": 50,
+      "17": 45,
+      "18": 35,
+      "19": 29,
+      "20": 38,
+      "21": 33,
+      "22": 75,
+      "23": 98,
+      "24": 83,
+      "25": 63,
+      "26": 21,
+      "27": 11,
+      "30": 1,
+      "56": 1
+    }
+  },
+  "new_definition_complete_variants": {
+    "028959c6859c687edfc4711a6808238a4ba472277b1909bdfc6872f8ead39a81": [
+      "Hogaak Tempo"
+    ],
+    "161a1cdaf48779a19f98869a34f7bb07984bc683dba6c80193a597bd4ac14082": [
+      "Hogaak Tempo"
+    ],
+    "6538014b61d78a551c244c563316703638285b5e5e2a0df5f705b048d1a6dc6b": [
+      "Hogaak Tempo"
+    ],
+    "6810a89ec0737792b93af7e32ac6f4d8c35b581e058c191eb60ab232bb2ba70a": [
+      "Hogaak Tempo"
+    ],
+    "9a9abe794c0f7ccce768f5fc72d19d723eefc4826112646dad6fad1c8692e242": [
+      "Hogaak Tempo"
+    ]
+  },
+  "oracle_source_binding": {
+    "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "object_sha256": "9c683f829f36f21f48991c2e5fb4eae0e79c6aa09b4acbe2e5bc62602682e6c3",
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "uri": "https://api.scryfall.com/cards/67108256-b7da-44bd-9639-4264931d348f"
+  },
+  "owner_ticket": "tickets/parallel-implementation/selected/card-030b5408-f216-43e4-8593-f78d22821876.md",
+  "qualification_granted": false,
+  "rules_paragraphs_sha256": {
+    "101.3": "1fbfe9f57a6a47cd5ca44cebeaeb93ed2c472cf59c14dc718913a3efbefc3f5f",
+    "110.4a": "a78666924b06ef97f359ff81342eddf1d59dd4c488b9b687c1a9690d99358c1c",
+    "115.8": "8ce4a101cc9fac50a3e93956dceb7a7a4118704acf69eb49b1ff1367865a3000",
+    "117.1a": "b73e2f586678e67a16702af4db195e7ad1dd4360a0f5663a660cbd6ac1ddc1c4",
+    "121.5": "7fbe26ff88c0eef7fb56b1ed8c4213318e68050f310222e61c7956d0790b4447",
+    "400.3": "16c56515612de5e8c2dec35fe556c3c60296c21cabdefaf8f0dc3a2f02a4da1b",
+    "400.7": "cecd4e29bd49598e6b268456385ca119beff77fc43dac8121de5fcdeb5024e98",
+    "404.3": "126dfbfc08c9ed4763681d1aa5167ae514328c5a797c6d1dd841ea5bc5efa8cc",
+    "601.2b": "b29d06932bab059464552b9ff28166320206bd0def60de3639b155e1798308b2",
+    "601.2c": "2e68e453a443fd2bc4ac361f48a844d572a04ff0f7113b5c11220293e848bec4",
+    "601.2g": "2e1360bd5e7e13b76ca1eb35e53e1958252a84074b0d270c0d7c697834e5c24e",
+    "608.2b": "86d54f6f6f03d52decaea9892ce74f682fcfa43a93e612930b3a2564a3c4c542",
+    "608.2c": "44f2057e47f7054f6c4561dbee417fc1df2b984260409fc6564c9dd073551678",
+    "608.2d": "1d394b507870c30a05e10ce269fa35e735f9b14797fb97cdb6db3d8b185dc504",
+    "700.11": "f35fc028058cc7935e269b0e61493a38c262c528bbdfeffa0dd7cfee3aa2e7f9",
+    "700.2a": "049e3399de4078090f40e014d2c47ecbe0c7a173516552a5f163caa464b9690b",
+    "700.2d": "2856a8691e0e834170a9ebce51bd8b0089c39d87a49ba4d0736c59249e825cff",
+    "700.2g": "52194368ac9fa44cd9ca36e473448670d14c8e48b1bcaa648360493e11ed347d",
+    "701.17a": "5ebf61fa3fb77ea38c285c347dd89c17bf4e6dca3bd937911463a44a8825c19c",
+    "701.9a": "153d9397b0a136ac57f61150856cc33570d2e57942b73b847583946900671f8c",
+    "701.9b": "4d06dc715167a31791e0b9e9c7d71aa552b1158b7fb44ebdc2dbcd301af1759e",
+    "707.10": "960c6d6e54af22cf24c8b9d5bb0f00811c76589d3a6ef828d015fe31ccc42c14",
+    "707.10c": "c3a057dc786440a23cb99d0517de92c1f5e44ae220bfd66f51f4574557b28ca1"
+  },
+  "selected_definitions": {
+    "base": 141,
+    "current": 142
+  },
+  "selected_identities": 745
+}

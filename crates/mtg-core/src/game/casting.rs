@@ -456,32 +456,43 @@ impl Game<'_> {
         spell: ObjectId,
         staged: bool,
     ) -> Result<ModalPrompt, Error> {
-        let (cost, modes) = modal_definition(self.definitions, &self.snapshot, actor, spell)?;
+        let (cost, effects, condition) =
+            modal_definition(self.definitions, &self.snapshot, actor, spell)?;
         let cost = permissions::spell_cost(self.definitions, &self.snapshot, actor, spell, cost)?;
         let available = mana_payment::Scope::NoncreatureSpell.available(&self.snapshot, actor);
         if !staged && !can_pay(&cost, &available) {
             return Err(Error::Payment);
         }
         let source = targeting::Source::spell(self.definitions, &self.snapshot, actor, spell);
-        let modes = modes
-            .iter()
-            .enumerate()
-            .filter(|(_, effect)| {
-                let count = modal_target_count(effect);
-                count.minimum == 0
-                    || (count.minimum <= count.maximum
-                        && legal_targets(self.definitions, &self.snapshot, &source, effect).len()
-                            >= count.minimum)
-            })
-            .map(|(index, effect)| ModeOption {
-                index,
-                effect: effect.clone(),
-            })
-            .collect();
+        let can_choose_more = condition
+            .is_some_and(|condition| condition.met(self.definitions, &self.snapshot, actor));
+        let mut targets = BTreeMap::new();
+        let mut modes = Vec::new();
+        for (index, effect) in effects.iter().enumerate() {
+            let options = mode_targets(self.definitions, &self.snapshot, &source, effect);
+            if options.count.minimum <= options.count.maximum
+                && options.candidates.len() >= options.count.minimum
+            {
+                if can_choose_more {
+                    targets.insert(index, options);
+                }
+                modes.push(ModeOption {
+                    index,
+                    effect: effect.clone(),
+                });
+            }
+        }
+        let multiple = (modes.len() > 1 && can_choose_more).then_some(MultipleModes {
+            maximum: modes.len(),
+            cost,
+            available,
+            targets,
+        });
         Ok(ModalPrompt {
             actor,
             spell,
             modes,
+            multiple,
         })
     }
     pub fn mode_cast_prompt(
@@ -511,7 +522,7 @@ impl Game<'_> {
         mode: usize,
         staged: bool,
     ) -> Result<CastPrompt, Error> {
-        let (cost, modes) = modal_definition(self.definitions, &self.snapshot, actor, spell)?;
+        let (cost, modes, _) = modal_definition(self.definitions, &self.snapshot, actor, spell)?;
         let effect = modes.get(mode).ok_or(Error::Mode)?;
         let available = mana_payment::Scope::NoncreatureSpell.available(&self.snapshot, actor);
         let cost = permissions::spell_cost(self.definitions, &self.snapshot, actor, spell, cost)?;
@@ -519,17 +530,9 @@ impl Game<'_> {
         if !staged && !mana_payable {
             return Err(Error::Payment);
         }
-        let target_count = modal_target_count(effect);
-        let targets = if target_count.maximum == 0 {
-            vec![]
-        } else {
-            legal_targets(
-                self.definitions,
-                &self.snapshot,
-                &targeting::Source::spell(self.definitions, &self.snapshot, actor, spell),
-                effect,
-            )
-        };
+        let source = targeting::Source::spell(self.definitions, &self.snapshot, actor, spell);
+        let ModeTargets { candidates, count } =
+            mode_targets(self.definitions, &self.snapshot, &source, effect);
         Ok(CastPrompt {
             gift: None,
             kicker: None,
@@ -544,8 +547,8 @@ impl Game<'_> {
             available,
             mana_payable,
             alternative: None,
-            targets,
-            target_count,
+            targets: candidates,
+            target_count: count,
         })
     }
     pub fn cast_prompt(&self, actor: Player, spell: ObjectId) -> Result<CastPrompt, Error> {
@@ -706,26 +709,66 @@ fn modal_definition<'a>(
     s: &Snapshot,
     actor: Player,
     spell: ObjectId,
-) -> Result<(&'a ManaCost, &'a [Effect]), Error> {
-    let object = s.state.objects.get(&spell).ok_or(Error::Object)?;
+) -> Result<(&'a ManaCost, &'a [Effect], Option<ModeCondition>), Error> {
+    let object = s.state.objects.get(&spell).ok_or(Error::IllegalObject)?;
     permissions::require_cast_origin(defs, s, actor, spell)?;
-    let Definition::ModalSpell {
-        cost,
-        timing,
-        modes,
-    } = &defs[&object.card]
-    else {
-        return Err(Error::IllegalObject);
+    let (cost, timing, modes, condition) = match &defs[&object.card] {
+        Definition::ModalSpell {
+            cost,
+            timing,
+            modes,
+        } => (cost, timing, modes, None),
+        Definition::ModalSpellWithCondition {
+            cost,
+            timing,
+            modes,
+            condition,
+        } => (cost, timing, modes, Some(*condition)),
+        _ => return Err(Error::IllegalObject),
     };
     if *timing == SpellTiming::Sorcery && !permissions::sorcery_timing(s, actor, spell) {
         return Err(Error::Timing);
     }
-    Ok((cost, modes))
+    Ok((cost, modes, condition))
+}
+
+impl ModeCondition {
+    fn met(self, defs: &Definitions, s: &Snapshot, actor: Player) -> bool {
+        match self {
+            Self::PermanentCardsInGraveyard { minimum } => {
+                characteristics::graveyard_cards(&s.state, Some(actor))
+                    .filter(|card| {
+                        continuous::types(defs, &s.state, card.id)
+                            .into_iter()
+                            .any(CardType::is_permanent)
+                    })
+                    .take(minimum)
+                    .count()
+                    == minimum
+            }
+        }
+    }
+}
+
+fn mode_targets(
+    defs: &Definitions,
+    s: &Snapshot,
+    source: &targeting::Source,
+    effect: &Effect,
+) -> ModeTargets {
+    let count = modal_target_count(effect);
+    let candidates = if count.maximum == 0 {
+        vec![]
+    } else {
+        legal_targets(defs, s, source, effect)
+    };
+    ModeTargets { candidates, count }
 }
 
 fn modal_target_count(effect: &Effect) -> TargetCount {
     match effect {
         Effect::SurveilThenDraw { .. }
+        | Effect::LookKeepOneAndGraveyard { .. }
         | Effect::DamageEachCreatureAndPlaneswalker { .. }
         | Effect::DestroyArtifactsWithManaValueAtMost { .. }
         | Effect::EachOpponentSacrifices { .. } => TargetCount {
@@ -742,63 +785,80 @@ fn modal_target_count(effect: &Effect) -> TargetCount {
     }
 }
 
-pub(super) fn cast_mode(
+fn cast_modes<'a>(
     defs: &Definitions,
     s: &mut Snapshot,
     actor: Player,
     spell: ObjectId,
-    mode: usize,
-    targets: &[Target],
+    selections: impl IntoIterator<Item = (usize, &'a [Target])>,
     payment: &[u16; 6],
 ) -> Result<(), Error> {
-    let (cost, modes) = modal_definition(defs, s, actor, spell)?;
-    let effect = modes.get(mode).ok_or(Error::Mode)?;
-    let source = targeting::Source::spell(defs, s, actor, spell);
-    let mut seen = BTreeSet::new();
-    if !modal_target_count(effect).allows(targets.len())
-        || targets
-            .iter()
-            .any(|&target| !seen.insert(target) || !spell_target(defs, s, &source, effect, target))
+    let (cost, effects, condition) = modal_definition(defs, s, actor, spell)?;
+    let mut selections: Vec<_> = selections.into_iter().collect();
+    selections.sort_unstable_by_key(|(index, _)| *index);
+    // Mode choices (including the threshold) are locked before staged mana abilities.
+    if selections.is_empty()
+        || selections.windows(2).any(|pair| pair[0].0 == pair[1].0)
+        || (selections.len() > 1
+            && !condition.is_some_and(|condition| condition.met(defs, s, actor)))
     {
-        return Err(Error::Target);
+        return Err(Error::Mode);
     }
-    let kind = match effect {
-        Effect::SurveilThenDraw { surveil, draw } => SpellKind::ModalInstructions {
-            mode,
-            instructions: vec![
-                Instruction::Look {
-                    count: *surveil,
-                    choice: LookChoice::Surveil,
-                },
-                Instruction::Draw { count: *draw },
-            ],
-        },
-        Effect::DamageEachCreatureAndPlaneswalker { amount } => SpellKind::ModalInstructions {
-            mode,
-            instructions: vec![Instruction::DamageEachCreatureAndPlaneswalker { amount: *amount }],
-        },
-        Effect::DestroyArtifactsWithManaValueAtMost { maximum } => SpellKind::ModalInstructions {
-            mode,
-            instructions: vec![Instruction::DestroyArtifactsWithManaValueAtMost {
-                maximum: *maximum,
-            }],
-        },
-        Effect::EachOpponentSacrifices { filter } => SpellKind::ModalInstructions {
-            mode,
-            instructions: vec![Instruction::EachOpponentSacrifices { filter: *filter }],
-        },
-        Effect::DamageEachTarget { amount, .. } => SpellKind::ModalDamage {
-            mode,
-            targets: targets.to_vec(),
-            amount: *amount,
-        },
-        _ => SpellKind::Modal {
-            mode,
-            target: targets[0],
+    let source = targeting::Source::spell(defs, s, actor, spell);
+    let mut modes = Vec::with_capacity(selections.len());
+    for (index, targets) in selections {
+        let effect = effects.get(index).ok_or(Error::Mode)?;
+        let mut seen = BTreeSet::new();
+        if !modal_target_count(effect).allows(targets.len())
+            || targets.iter().any(|&target| {
+                !seen.insert(target) || !spell_target(defs, s, &source, effect, target)
+            })
+        {
+            return Err(Error::Target);
+        }
+        modes.push(AnnouncedMode {
+            index,
             effect: effect.clone(),
-        },
+            targets: targets.to_vec(),
+        });
+    }
+    let wards = targeting::wards(
+        defs,
+        s,
+        actor,
+        modes.iter().flat_map(|mode| mode.targets.iter().copied()),
+    );
+    let kind = if modes.len() == 1 {
+        let AnnouncedMode {
+            index: mode,
+            effect,
+            targets,
+        } = modes.pop().unwrap();
+        match effect {
+            Effect::DamageEachTarget { amount, .. } => SpellKind::ModalDamage {
+                mode,
+                targets,
+                amount,
+            },
+            _ if targets.is_empty() => SpellKind::ModalInstructions {
+                mode,
+                instructions: mode_instructions(&effect, &targets).ok_or(Error::Mode)?,
+            },
+            _ => SpellKind::Modal {
+                mode,
+                target: targets[0],
+                effect,
+            },
+        }
+    } else {
+        if modes
+            .iter()
+            .any(|mode| mode_instructions(&mode.effect, &mode.targets).is_none())
+        {
+            return Err(Error::Mode);
+        }
+        SpellKind::Modes { modes }
     };
-    let wards = targeting::wards(defs, s, actor, targets.iter().copied());
     let cost_choice = pay_cost(
         defs,
         s,
@@ -821,6 +881,41 @@ pub(super) fn cast_mode(
     )?;
     triggers::spell_cast(defs, s, actor, object)?;
     casting::finish_cast(defs, s)
+}
+
+pub(super) fn mode_instructions(effect: &Effect, targets: &[Target]) -> Option<Vec<Instruction>> {
+    Some(match (effect, targets) {
+        (Effect::ReturnNonlandPermanent, [Target::Object(target)]) => {
+            vec![Instruction::ReturnPermanentToHand { target: *target }]
+        }
+        (Effect::TargetOpponentDiscard { count }, [Target::Player(player)]) => {
+            vec![Instruction::DiscardHand {
+                player: *player,
+                count: *count,
+            }]
+        }
+        (Effect::LookKeepOneAndGraveyard { count }, []) => vec![Instruction::Look {
+            count: *count,
+            choice: LookChoice::KeepOneAndGraveyard,
+        }],
+        (Effect::SurveilThenDraw { surveil, draw }, []) => vec![
+            Instruction::Look {
+                count: *surveil,
+                choice: LookChoice::Surveil,
+            },
+            Instruction::Draw { count: *draw },
+        ],
+        (Effect::DamageEachCreatureAndPlaneswalker { amount }, []) => {
+            vec![Instruction::DamageEachCreatureAndPlaneswalker { amount: *amount }]
+        }
+        (Effect::DestroyArtifactsWithManaValueAtMost { maximum }, []) => {
+            vec![Instruction::DestroyArtifactsWithManaValueAtMost { maximum: *maximum }]
+        }
+        (Effect::EachOpponentSacrifices { filter }, []) => {
+            vec![Instruction::EachOpponentSacrifices { filter: *filter }]
+        }
+        _ => return None,
+    })
 }
 pub(super) fn cast(
     defs: &Definitions,
@@ -1286,13 +1381,12 @@ pub(super) fn announce(
             mode,
             target,
             payment,
-        } => cast_mode(
+        } => cast_modes(
             defs,
             s,
             actor,
             *spell,
-            *mode,
-            std::slice::from_ref(target),
+            [(*mode, std::slice::from_ref(target))],
             payment,
         ),
         Action::CastModeWithTargets {
@@ -1300,7 +1394,28 @@ pub(super) fn announce(
             mode,
             targets,
             payment,
-        } => cast_mode(defs, s, actor, *spell, *mode, targets, payment),
+        } => cast_modes(
+            defs,
+            s,
+            actor,
+            *spell,
+            [(*mode, targets.as_slice())],
+            payment,
+        ),
+        Action::CastModes {
+            spell,
+            modes,
+            payment,
+        } => cast_modes(
+            defs,
+            s,
+            actor,
+            *spell,
+            modes
+                .iter()
+                .map(|mode| (mode.index, mode.targets.as_slice())),
+            payment,
+        ),
         Action::CastTiered {
             spell,
             mode,

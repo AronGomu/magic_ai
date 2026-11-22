@@ -351,6 +351,7 @@ pub enum LookChoice {
     Keep {
         count: usize,
     },
+    KeepOneAndGraveyard,
     /// Optionally reveal one qualifying card and bottom the others at random.
     RevealAndKeepOne {
         excluded_types: BTreeSet<CardType>,
@@ -368,6 +369,11 @@ pub enum ResolutionChoice {
     },
     RevealAndKeep {
         card: Option<ObjectId>,
+    },
+    KeepOneAndGraveyard {
+        card: ObjectId,
+        /// Remaining cards in the order they are put into the graveyard.
+        graveyard: Vec<ObjectId>,
     },
     DiscardCards {
         cards: Vec<ObjectId>,
@@ -593,6 +599,12 @@ pub enum ResolutionPrompt {
         remaining: u32,
         candidates: Vec<Target>,
     },
+    CopyModeTargets {
+        actor: Player,
+        original: Box<Spell>,
+        remaining: u32,
+        targets: Vec<ModeCopyTarget>,
+    },
     CopyGraveyardTargets {
         actor: Player,
         original: Box<Spell>,
@@ -633,6 +645,10 @@ pub enum ResolutionPrompt {
         cards: Vec<PublicObject>,
         #[serde(default, skip_serializing_if = "Vec::is_empty")]
         recoverable: Vec<ObjectId>,
+    },
+    KeepOneAndGraveyard {
+        actor: Player,
+        cards: Vec<PublicObject>,
     },
     Scry {
         actor: Player,
@@ -720,6 +736,7 @@ impl ResolutionPrompt {
             Self::CopyTarget { actor, .. }
             | Self::CopyDividedTargets { actor, .. }
             | Self::CopyModalTargets { actor, .. }
+            | Self::CopyModeTargets { actor, .. }
             | Self::CopyGraveyardTargets { actor, .. }
             | Self::Attach { actor, .. }
             | Self::AttachCreatedToken { actor, .. } => *actor,
@@ -728,6 +745,7 @@ impl ResolutionPrompt {
             | Self::RevealTop { actor, .. }
             | Self::MayRevealTopToCounterSpell { actor, .. }
             | Self::Surveil { actor, .. }
+            | Self::KeepOneAndGraveyard { actor, .. }
             | Self::Scry { actor, .. }
             | Self::PayMana { actor, .. }
             | Self::PayLife { actor, .. }
@@ -925,6 +943,39 @@ impl Resolution {
             decision_actor: self.actor(),
         }
     }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ModeCopyTarget {
+    pub original: Target,
+    pub candidates: Vec<Target>,
+}
+
+pub(super) fn legal_mode_instructions(
+    defs: &Definitions,
+    s: &Snapshot,
+    source: &targeting::Source,
+    modes: &[AnnouncedMode],
+) -> Result<Option<Vec<Instruction>>, Error> {
+    let mut targeted = false;
+    let mut legal_target = false;
+    let mut instructions = Vec::new();
+    // Check all selected modes against the same state before performing any effect.
+    for mode in modes {
+        targeted |= !mode.targets.is_empty();
+        let targets: Vec<_> = mode
+            .targets
+            .iter()
+            .copied()
+            .filter(|&target| spell_target(defs, s, source, &mode.effect, target))
+            .collect();
+        legal_target |= !targets.is_empty();
+        if mode.targets.is_empty() || !targets.is_empty() {
+            instructions
+                .extend(casting::mode_instructions(&mode.effect, &targets).ok_or(Error::Mode)?);
+        }
+    }
+    Ok((!targeted || legal_target).then_some(instructions))
 }
 
 pub(super) fn copy_cast_permission(s: &Snapshot, actor: Player, copy: ObjectId) -> Option<bool> {
@@ -1361,6 +1412,13 @@ impl<'a> Game<'a> {
             },
             Pending::Look {
                 cards,
+                choice: LookChoice::KeepOneAndGraveyard,
+            } => ResolutionPrompt::KeepOneAndGraveyard {
+                actor,
+                cards: cards.iter().map(public).collect(),
+            },
+            Pending::Look {
+                cards,
                 choice: LookChoice::RevealAndKeepOne { excluded_types },
             } => ResolutionPrompt::RevealAndKeep {
                 actor,
@@ -1426,6 +1484,27 @@ impl<'a> Game<'a> {
                             &source,
                             &Effect::Damage { amount },
                         ),
+                    }
+                } else if let SpellKind::Modes { modes } = &original.kind {
+                    ResolutionPrompt::CopyModeTargets {
+                        actor,
+                        original: original.clone(),
+                        remaining: *remaining,
+                        targets: modes
+                            .iter()
+                            .flat_map(|mode| {
+                                let candidates = casting::legal_targets(
+                                    self.definitions,
+                                    &self.snapshot,
+                                    &source,
+                                    &mode.effect,
+                                );
+                                mode.targets.iter().map(move |&original| ModeCopyTarget {
+                                    original,
+                                    candidates: candidates.clone(),
+                                })
+                            })
+                            .collect(),
                     }
                 } else if let SpellKind::LinkedGraveyardExile { link, cards, .. } = &original.kind {
                     ResolutionPrompt::CopyGraveyardTargets {
@@ -3119,6 +3198,22 @@ pub(super) fn choose(
             }
             shuffle_cards(s.game_random.as_mut(), &mut bottom)?;
             s.turn.as_mut().unwrap().libraries[actor.index()].extend(bottom);
+        }
+        (
+            Pending::Look {
+                cards,
+                choice: LookChoice::KeepOneAndGraveyard,
+            },
+            ResolutionChoice::KeepOneAndGraveyard { card, graveyard },
+        ) => {
+            let all: BTreeSet<_> = std::iter::once(*card)
+                .chain(graveyard.iter().copied())
+                .collect();
+            if graveyard.len() + 1 != cards.len() || all != unique(cards) {
+                return Err(Error::Choice);
+            }
+            s.turn.as_mut().ok_or(Error::Timing)?.libraries[actor.index()].drain(..cards.len());
+            zones::move_to_hand_and_graveyard(defs, s, *card, graveyard)?;
         }
         (
             Pending::Look {

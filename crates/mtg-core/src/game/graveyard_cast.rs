@@ -117,6 +117,7 @@ pub(super) fn cast(
         | Action::CastAlternative { spell, .. }
         | Action::CastMode { spell, .. }
         | Action::CastModeWithTargets { spell, .. }
+        | Action::CastModes { spell, .. }
         | Action::CastTiered { spell, .. }
         | Action::CastSplit { spell, .. }
         | Action::CastDividedDamage { spell, .. }

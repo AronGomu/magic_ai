@@ -146,6 +146,8 @@ mod unlicensed_hearse;
 mod urzas_bauble;
 #[path = "volatile_stormdrake_tests.rs"]
 mod volatile_stormdrake;
+#[path = "wail_of_the_forgotten_tests.rs"]
+mod wail_of_the_forgotten;
 
 const DAZE: &str = "Daze";
 const NEGATION: &str = "Force of Negation";
