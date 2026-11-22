@@ -69,6 +69,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Rough",
         "Sheoldred's Edict",
         "Shoot the Sheriff",
+        "Silent Gravestone",
         "Snow-Covered Island",
         "Snow-Covered Mountain",
         "Snow-Covered Swamp",

@@ -272,6 +272,28 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                 ability: Some(ArtifactAbility::ExileLinkedGraveyardCards { maximum: 2 }),
             },
         );
+        defs.insert(
+            "Silent Gravestone".into(),
+            Definition::Artifact {
+                cost: ManaCost {
+                    generic: 1,
+                    ..Default::default()
+                },
+                mana_ability: None,
+                enter_triggers: vec![],
+                static_abilities: [StaticAbility::CardsInGraveyardsCantBeTargeted].into(),
+                ability: Some(ArtifactAbility::Tap(TapAbility {
+                    cost: ManaCost {
+                        generic: 4,
+                        ..Default::default()
+                    },
+                    instructions: vec![
+                        Instruction::ExileSourceAndAllGraveyards,
+                        Instruction::Draw { count: 1 },
+                    ],
+                })),
+            },
+        );
         // Graveyard replacement sources; complete card qualification remains separate.
         for (name, cost, player, include_tokens, enter_triggers) in [
             (

@@ -2025,12 +2025,16 @@ impl<'a> Game<'a> {
             if self.mana_prompt(actor, *id).is_ok() {
                 prompt.mana_sources.push(*id);
             }
-            if matches!(
-                self.definitions[&object.card],
-                Definition::UtilityLand { .. }
-            ) && self
-                .tap_ability_prompt_for_payment(actor, *id, staged)
-                .is_ok()
+            if self
+                .snapshot
+                .state
+                .faces(object)
+                .definition(self.definitions)
+                .tap_ability()
+                .is_some()
+                && self
+                    .tap_ability_prompt_for_payment(actor, *id, staged)
+                    .is_ok()
             {
                 prompt.tap_ability_sources.push(*id);
             }

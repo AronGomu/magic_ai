@@ -1,0 +1,339 @@
+{
+  "forge": {
+    "authored_windows": 12,
+    "differences": {},
+    "exact_matches": [
+      "bounced-One",
+      "bounced-Two",
+      "countered-One",
+      "countered-Two",
+      "destroyed-One",
+      "destroyed-Two",
+      "draw-redirected-One",
+      "draw-redirected-Two",
+      "empty-One",
+      "empty-Two",
+      "sweep-after-bolt-One",
+      "sweep-after-bolt-Two"
+    ],
+    "pin": "75a77f431f84c32dda05c43a44980acbaef872f0",
+    "unchanged_originals_passed": []
+  },
+  "xmage": {
+    "authored_windows": 12,
+    "differences": {},
+    "exact_matches": [
+      "bounced-One",
+      "bounced-Two",
+      "countered-One",
+      "countered-Two",
+      "destroyed-One",
+      "destroyed-Two",
+      "draw-redirected-One",
+      "draw-redirected-Two",
+      "empty-One",
+      "empty-Two",
+      "sweep-after-bolt-One",
+      "sweep-after-bolt-Two"
+    ],
+    "pin": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+    "unchanged_originals_passed": [
+      "org.mage.test.cards.single.clu.AmzuSwarmsHungerTest#test_GreatestManaValueAmongYourCardsOnly",
+      "org.mage.test.cards.single.dft.KetramoseTheNewDawnTest#testExile"
+    ],
+    "unfiltered_candidate_differences": {
+      "bounced-One": {
+        "entered_targets.ability": {
+          "native": [
+            "Mountain",
+            "Ponder"
+          ],
+          "rust": []
+        },
+        "entered_targets.spell": {
+          "native": [
+            "Ponder"
+          ],
+          "rust": []
+        },
+        "opponent_targets.ability": {
+          "native": [
+            "Mountain",
+            "Ponder"
+          ],
+          "rust": []
+        },
+        "opponent_targets.spell": {
+          "native": [
+            "Ponder"
+          ],
+          "rust": []
+        }
+      },
+      "bounced-Two": {
+        "entered_targets.ability": {
+          "native": [
+            "Mountain",
+            "Ponder"
+          ],
+          "rust": []
+        },
+        "entered_targets.spell": {
+          "native": [
+            "Ponder"
+          ],
+          "rust": []
+        },
+        "opponent_targets.ability": {
+          "native": [
+            "Mountain",
+            "Ponder"
+          ],
+          "rust": []
+        },
+        "opponent_targets.spell": {
+          "native": [
+            "Ponder"
+          ],
+          "rust": []
+        }
+      },
+      "countered-One": {
+        "entered_targets.ability": {
+          "native": [
+            "Mountain",
+            "Ponder"
+          ],
+          "rust": []
+        },
+        "entered_targets.spell": {
+          "native": [
+            "Ponder"
+          ],
+          "rust": []
+        },
+        "opponent_targets.ability": {
+          "native": [
+            "Mountain",
+            "Ponder"
+          ],
+          "rust": []
+        },
+        "opponent_targets.spell": {
+          "native": [
+            "Ponder"
+          ],
+          "rust": []
+        }
+      },
+      "countered-Two": {
+        "entered_targets.ability": {
+          "native": [
+            "Mountain",
+            "Ponder"
+          ],
+          "rust": []
+        },
+        "entered_targets.spell": {
+          "native": [
+            "Ponder"
+          ],
+          "rust": []
+        },
+        "opponent_targets.ability": {
+          "native": [
+            "Mountain",
+            "Ponder"
+          ],
+          "rust": []
+        },
+        "opponent_targets.spell": {
+          "native": [
+            "Ponder"
+          ],
+          "rust": []
+        }
+      },
+      "destroyed-One": {
+        "entered_targets.ability": {
+          "native": [
+            "Mountain",
+            "Ponder"
+          ],
+          "rust": []
+        },
+        "entered_targets.spell": {
+          "native": [
+            "Ponder"
+          ],
+          "rust": []
+        },
+        "opponent_targets.ability": {
+          "native": [
+            "Mountain",
+            "Ponder"
+          ],
+          "rust": []
+        },
+        "opponent_targets.spell": {
+          "native": [
+            "Ponder"
+          ],
+          "rust": []
+        }
+      },
+      "destroyed-Two": {
+        "entered_targets.ability": {
+          "native": [
+            "Mountain",
+            "Ponder"
+          ],
+          "rust": []
+        },
+        "entered_targets.spell": {
+          "native": [
+            "Ponder"
+          ],
+          "rust": []
+        },
+        "opponent_targets.ability": {
+          "native": [
+            "Mountain",
+            "Ponder"
+          ],
+          "rust": []
+        },
+        "opponent_targets.spell": {
+          "native": [
+            "Ponder"
+          ],
+          "rust": []
+        }
+      },
+      "draw-redirected-One": {
+        "entered_targets.ability": {
+          "native": [
+            "Mountain",
+            "Ponder"
+          ],
+          "rust": []
+        },
+        "entered_targets.spell": {
+          "native": [
+            "Ponder"
+          ],
+          "rust": []
+        },
+        "opponent_targets.ability": {
+          "native": [
+            "Mountain",
+            "Ponder"
+          ],
+          "rust": []
+        },
+        "opponent_targets.spell": {
+          "native": [
+            "Ponder"
+          ],
+          "rust": []
+        }
+      },
+      "draw-redirected-Two": {
+        "entered_targets.ability": {
+          "native": [
+            "Mountain",
+            "Ponder"
+          ],
+          "rust": []
+        },
+        "entered_targets.spell": {
+          "native": [
+            "Ponder"
+          ],
+          "rust": []
+        },
+        "opponent_targets.ability": {
+          "native": [
+            "Mountain",
+            "Ponder"
+          ],
+          "rust": []
+        },
+        "opponent_targets.spell": {
+          "native": [
+            "Ponder"
+          ],
+          "rust": []
+        }
+      },
+      "sweep-after-bolt-One": {
+        "entered_targets.ability": {
+          "native": [
+            "Grizzly Bears",
+            "Island",
+            "Mountain",
+            "Ponder"
+          ],
+          "rust": []
+        },
+        "entered_targets.spell": {
+          "native": [
+            "Grizzly Bears",
+            "Ponder"
+          ],
+          "rust": []
+        },
+        "opponent_targets.ability": {
+          "native": [
+            "Grizzly Bears",
+            "Island",
+            "Mountain",
+            "Ponder"
+          ],
+          "rust": []
+        },
+        "opponent_targets.spell": {
+          "native": [
+            "Grizzly Bears",
+            "Ponder"
+          ],
+          "rust": []
+        }
+      },
+      "sweep-after-bolt-Two": {
+        "entered_targets.ability": {
+          "native": [
+            "Grizzly Bears",
+            "Island",
+            "Mountain",
+            "Ponder"
+          ],
+          "rust": []
+        },
+        "entered_targets.spell": {
+          "native": [
+            "Grizzly Bears",
+            "Ponder"
+          ],
+          "rust": []
+        },
+        "opponent_targets.ability": {
+          "native": [
+            "Grizzly Bears",
+            "Island",
+            "Mountain",
+            "Ponder"
+          ],
+          "rust": []
+        },
+        "opponent_targets.spell": {
+          "native": [
+            "Grizzly Bears",
+            "Ponder"
+          ],
+          "rust": []
+        }
+      }
+    }
+  }
+}

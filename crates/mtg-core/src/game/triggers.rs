@@ -253,6 +253,7 @@ pub enum StaticAbility {
     },
     CreatureCardsCantEnterFromGraveyardsOrLibraries,
     CantCastFromGraveyardsOrLibraries,
+    CardsInGraveyardsCantBeTargeted,
     CantActivateArtifactAbilities,
     CantActivateCreatureAbilities,
     SuppressCreatureEntryTriggers,

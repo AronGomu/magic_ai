@@ -1,0 +1,534 @@
+{
+  "affected_variants": {
+    "167a031cbeb52b038708143164109851bb44de4d5e857fdb8d7a9236cf4930ac": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "play_accepted": false,
+      "remaining_after": [
+        "d92714c0-4e22-47f9-a4d4-405894e734d0"
+      ],
+      "remaining_before": [
+        "803815c5-12be-48b3-a101-f416c1ef9b7b",
+        "d92714c0-4e22-47f9-a4d4-405894e734d0"
+      ]
+    },
+    "18f6ac957f0d5a49b3700a0a9e9d05d6b61d2f3dbb00c439ebe37bfda5ee8026": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "play_accepted": false,
+      "remaining_after": [
+        "26d3a818-7faf-443a-a6bd-9773edaedf17",
+        "2cb98ca9-d7bb-416b-a17e-ee5f8e4d78f2",
+        "2ffc6372-f63b-4f32-8dd0-2d7938aeb412",
+        "31b4e85d-89fc-4712-8f05-7ec097b1d3b6",
+        "44e02e70-07ab-4795-8037-55185bd11d54",
+        "730e39e6-c61d-48b5-8827-bfd952bf1be7",
+        "abbcb153-0763-44c6-964f-b4ff0eb64257",
+        "b83a3ba0-249e-4c39-bbf0-cb005413f7d2",
+        "c7d8beb6-472c-4758-9876-e8cbf98f4f72",
+        "f161111d-9747-47b3-bb10-3c8bded32e21"
+      ],
+      "remaining_before": [
+        "26d3a818-7faf-443a-a6bd-9773edaedf17",
+        "2cb98ca9-d7bb-416b-a17e-ee5f8e4d78f2",
+        "2ffc6372-f63b-4f32-8dd0-2d7938aeb412",
+        "31b4e85d-89fc-4712-8f05-7ec097b1d3b6",
+        "44e02e70-07ab-4795-8037-55185bd11d54",
+        "730e39e6-c61d-48b5-8827-bfd952bf1be7",
+        "803815c5-12be-48b3-a101-f416c1ef9b7b",
+        "abbcb153-0763-44c6-964f-b4ff0eb64257",
+        "b83a3ba0-249e-4c39-bbf0-cb005413f7d2",
+        "c7d8beb6-472c-4758-9876-e8cbf98f4f72",
+        "f161111d-9747-47b3-bb10-3c8bded32e21"
+      ]
+    },
+    "4ad1c5b731d49ab9924ce250ef1573a1c16b25baa583a7c03856d995ee438af3": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "play_accepted": false,
+      "remaining_after": [
+        "33fa949c-f29e-4a98-9381-ecfa9e5c3f6d",
+        "6800d01c-345d-4932-a2a4-8df0fb1902f2",
+        "730e39e6-c61d-48b5-8827-bfd952bf1be7",
+        "82563a5f-cae4-4ece-876c-0df245d2dc58",
+        "900ca697-ad38-4b2b-bc74-2ff7eb6ea951",
+        "abbcb153-0763-44c6-964f-b4ff0eb64257",
+        "b83a3ba0-249e-4c39-bbf0-cb005413f7d2",
+        "e7aee670-e6ac-4b3a-b3d1-7b7013db8f3d",
+        "ec3d4466-547c-4e02-b1b5-a156ec4637e9",
+        "f161111d-9747-47b3-bb10-3c8bded32e21"
+      ],
+      "remaining_before": [
+        "33fa949c-f29e-4a98-9381-ecfa9e5c3f6d",
+        "6800d01c-345d-4932-a2a4-8df0fb1902f2",
+        "730e39e6-c61d-48b5-8827-bfd952bf1be7",
+        "803815c5-12be-48b3-a101-f416c1ef9b7b",
+        "82563a5f-cae4-4ece-876c-0df245d2dc58",
+        "900ca697-ad38-4b2b-bc74-2ff7eb6ea951",
+        "abbcb153-0763-44c6-964f-b4ff0eb64257",
+        "b83a3ba0-249e-4c39-bbf0-cb005413f7d2",
+        "e7aee670-e6ac-4b3a-b3d1-7b7013db8f3d",
+        "ec3d4466-547c-4e02-b1b5-a156ec4637e9",
+        "f161111d-9747-47b3-bb10-3c8bded32e21"
+      ]
+    },
+    "5f7d1ef643a2a25534cc273ba341742075be1dba5027fe59667737f770154d08": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "play_accepted": false,
+      "remaining_after": [],
+      "remaining_before": [
+        "803815c5-12be-48b3-a101-f416c1ef9b7b"
+      ]
+    },
+    "66f9156c4715e4a77935837f6c933d0d6b3b3375db6dda431281f2096f9d8605": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "play_accepted": false,
+      "remaining_after": [
+        "26d3a818-7faf-443a-a6bd-9773edaedf17",
+        "2cb98ca9-d7bb-416b-a17e-ee5f8e4d78f2",
+        "2ffc6372-f63b-4f32-8dd0-2d7938aeb412",
+        "31b4e85d-89fc-4712-8f05-7ec097b1d3b6",
+        "33fa949c-f29e-4a98-9381-ecfa9e5c3f6d",
+        "44e02e70-07ab-4795-8037-55185bd11d54",
+        "730e39e6-c61d-48b5-8827-bfd952bf1be7",
+        "abbcb153-0763-44c6-964f-b4ff0eb64257",
+        "b83a3ba0-249e-4c39-bbf0-cb005413f7d2",
+        "c7d8beb6-472c-4758-9876-e8cbf98f4f72",
+        "cd854e00-c9da-4593-8402-4bae637f5185",
+        "f161111d-9747-47b3-bb10-3c8bded32e21"
+      ],
+      "remaining_before": [
+        "26d3a818-7faf-443a-a6bd-9773edaedf17",
+        "2cb98ca9-d7bb-416b-a17e-ee5f8e4d78f2",
+        "2ffc6372-f63b-4f32-8dd0-2d7938aeb412",
+        "31b4e85d-89fc-4712-8f05-7ec097b1d3b6",
+        "33fa949c-f29e-4a98-9381-ecfa9e5c3f6d",
+        "44e02e70-07ab-4795-8037-55185bd11d54",
+        "730e39e6-c61d-48b5-8827-bfd952bf1be7",
+        "803815c5-12be-48b3-a101-f416c1ef9b7b",
+        "abbcb153-0763-44c6-964f-b4ff0eb64257",
+        "b83a3ba0-249e-4c39-bbf0-cb005413f7d2",
+        "c7d8beb6-472c-4758-9876-e8cbf98f4f72",
+        "cd854e00-c9da-4593-8402-4bae637f5185",
+        "f161111d-9747-47b3-bb10-3c8bded32e21"
+      ]
+    },
+    "77c04e0c0e3b6adab1bd9a916f052512d7148feb7f61f45b29bc280be850da60": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "play_accepted": false,
+      "remaining_after": [
+        "1de1b591-a73f-4974-b507-8c63e07a0868",
+        "33d405ea-7a9a-4970-b70f-9c05d90dd6f0",
+        "376fa374-ead1-4728-ab8b-aca230b72031",
+        "42d86827-6459-42fc-86b6-6eb055604c36",
+        "4c9bcba6-87b5-4fb3-97ee-6fe5b739337d",
+        "53f7c868-b03e-4fc2-8dcf-a75bbfa3272b",
+        "721eb5a2-d7cf-4db0-8013-ef3f596c52a5",
+        "89ca686a-7c72-4d8f-9290-e89635624a83",
+        "90f54959-2c9b-4b8a-84c9-d6893eb43553",
+        "9d63ba8a-a5cd-4fdb-bba3-95612be0077c",
+        "b12cbda1-ac09-49eb-96b3-a4df27bc37ea",
+        "bd7867f4-4f58-49c2-9c24-a124dfdb506d",
+        "ee6099b0-fb1f-42f1-b862-7708c6e36d05"
+      ],
+      "remaining_before": [
+        "1de1b591-a73f-4974-b507-8c63e07a0868",
+        "33d405ea-7a9a-4970-b70f-9c05d90dd6f0",
+        "376fa374-ead1-4728-ab8b-aca230b72031",
+        "42d86827-6459-42fc-86b6-6eb055604c36",
+        "4c9bcba6-87b5-4fb3-97ee-6fe5b739337d",
+        "53f7c868-b03e-4fc2-8dcf-a75bbfa3272b",
+        "721eb5a2-d7cf-4db0-8013-ef3f596c52a5",
+        "803815c5-12be-48b3-a101-f416c1ef9b7b",
+        "89ca686a-7c72-4d8f-9290-e89635624a83",
+        "90f54959-2c9b-4b8a-84c9-d6893eb43553",
+        "9d63ba8a-a5cd-4fdb-bba3-95612be0077c",
+        "b12cbda1-ac09-49eb-96b3-a4df27bc37ea",
+        "bd7867f4-4f58-49c2-9c24-a124dfdb506d",
+        "ee6099b0-fb1f-42f1-b862-7708c6e36d05"
+      ]
+    },
+    "86237ec96b2327d8921ef9bf129cfa1cdaafa65a4b83716492b823d7647de252": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "play_accepted": false,
+      "remaining_after": [],
+      "remaining_before": [
+        "803815c5-12be-48b3-a101-f416c1ef9b7b"
+      ]
+    },
+    "9f0a2d03b426e5e1b9d1775c737d4a0bafa54384519fd9b0209c8c7a9ba0cb87": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "play_accepted": false,
+      "remaining_after": [
+        "21efa6f2-3e7c-4576-b5a3-0b75b2843442",
+        "2ffc6372-f63b-4f32-8dd0-2d7938aeb412",
+        "58582fac-4c42-4a1c-9ab1-4a892b500da4",
+        "5d86a59a-ba1f-45f7-b829-dca6f9f3e624",
+        "8291543f-d086-48aa-b2b7-5481ca8c9198",
+        "8a76a9b9-3127-45fe-b20f-a8f643276281",
+        "ac8cc74d-e43b-4118-bba0-dfa8b9c04d45",
+        "b49642f6-20bd-468d-9dac-e578f9ac3091"
+      ],
+      "remaining_before": [
+        "21efa6f2-3e7c-4576-b5a3-0b75b2843442",
+        "2ffc6372-f63b-4f32-8dd0-2d7938aeb412",
+        "58582fac-4c42-4a1c-9ab1-4a892b500da4",
+        "5d86a59a-ba1f-45f7-b829-dca6f9f3e624",
+        "803815c5-12be-48b3-a101-f416c1ef9b7b",
+        "8291543f-d086-48aa-b2b7-5481ca8c9198",
+        "8a76a9b9-3127-45fe-b20f-a8f643276281",
+        "ac8cc74d-e43b-4118-bba0-dfa8b9c04d45",
+        "b49642f6-20bd-468d-9dac-e578f9ac3091"
+      ]
+    },
+    "a5d19f86c0fe9c88eee79edc9d98e3eaee3efa1f6e827a487ac46970eb3a3664": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "play_accepted": false,
+      "remaining_after": [],
+      "remaining_before": [
+        "803815c5-12be-48b3-a101-f416c1ef9b7b"
+      ]
+    },
+    "a921c8425a01dc6a888349edf9af8191af410fb9b281d54de6a1a2bf6157f233": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "play_accepted": false,
+      "remaining_after": [
+        "48712d36-5c13-4ded-87a4-68106da4a5cd",
+        "730e39e6-c61d-48b5-8827-bfd952bf1be7",
+        "82563a5f-cae4-4ece-876c-0df245d2dc58",
+        "8b46b50c-f824-4c4e-86de-38065c6f9a64",
+        "900ca697-ad38-4b2b-bc74-2ff7eb6ea951",
+        "abbcb153-0763-44c6-964f-b4ff0eb64257",
+        "b83a3ba0-249e-4c39-bbf0-cb005413f7d2",
+        "c7d8beb6-472c-4758-9876-e8cbf98f4f72",
+        "e7aee670-e6ac-4b3a-b3d1-7b7013db8f3d",
+        "ec3d4466-547c-4e02-b1b5-a156ec4637e9",
+        "f161111d-9747-47b3-bb10-3c8bded32e21",
+        "fbf9f8c5-849f-45d5-8129-5fc683c21a04"
+      ],
+      "remaining_before": [
+        "48712d36-5c13-4ded-87a4-68106da4a5cd",
+        "730e39e6-c61d-48b5-8827-bfd952bf1be7",
+        "803815c5-12be-48b3-a101-f416c1ef9b7b",
+        "82563a5f-cae4-4ece-876c-0df245d2dc58",
+        "8b46b50c-f824-4c4e-86de-38065c6f9a64",
+        "900ca697-ad38-4b2b-bc74-2ff7eb6ea951",
+        "abbcb153-0763-44c6-964f-b4ff0eb64257",
+        "b83a3ba0-249e-4c39-bbf0-cb005413f7d2",
+        "c7d8beb6-472c-4758-9876-e8cbf98f4f72",
+        "e7aee670-e6ac-4b3a-b3d1-7b7013db8f3d",
+        "ec3d4466-547c-4e02-b1b5-a156ec4637e9",
+        "f161111d-9747-47b3-bb10-3c8bded32e21",
+        "fbf9f8c5-849f-45d5-8129-5fc683c21a04"
+      ]
+    },
+    "f5f476f998b885b8ce7587fb5f72146f7fb94ecfb02607da3c4ae5bd4a822d8e": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "play_accepted": false,
+      "remaining_after": [
+        "26d3a818-7faf-443a-a6bd-9773edaedf17",
+        "2cb98ca9-d7bb-416b-a17e-ee5f8e4d78f2",
+        "2ffc6372-f63b-4f32-8dd0-2d7938aeb412",
+        "31b4e85d-89fc-4712-8f05-7ec097b1d3b6",
+        "44e02e70-07ab-4795-8037-55185bd11d54",
+        "730e39e6-c61d-48b5-8827-bfd952bf1be7",
+        "abbcb153-0763-44c6-964f-b4ff0eb64257",
+        "b83a3ba0-249e-4c39-bbf0-cb005413f7d2",
+        "c7d8beb6-472c-4758-9876-e8cbf98f4f72",
+        "f161111d-9747-47b3-bb10-3c8bded32e21"
+      ],
+      "remaining_before": [
+        "26d3a818-7faf-443a-a6bd-9773edaedf17",
+        "2cb98ca9-d7bb-416b-a17e-ee5f8e4d78f2",
+        "2ffc6372-f63b-4f32-8dd0-2d7938aeb412",
+        "31b4e85d-89fc-4712-8f05-7ec097b1d3b6",
+        "44e02e70-07ab-4795-8037-55185bd11d54",
+        "730e39e6-c61d-48b5-8827-bfd952bf1be7",
+        "803815c5-12be-48b3-a101-f416c1ef9b7b",
+        "abbcb153-0763-44c6-964f-b4ff0eb64257",
+        "b83a3ba0-249e-4c39-bbf0-cb005413f7d2",
+        "c7d8beb6-472c-4758-9876-e8cbf98f4f72",
+        "f161111d-9747-47b3-bb10-3c8bded32e21"
+      ]
+    },
+    "ffe7948b099392e942eb3a0f46cd02209df972c8169237adea4404f20ac723b5": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "play_accepted": false,
+      "remaining_after": [
+        "1de1b591-a73f-4974-b507-8c63e07a0868",
+        "33d405ea-7a9a-4970-b70f-9c05d90dd6f0",
+        "376fa374-ead1-4728-ab8b-aca230b72031",
+        "42d86827-6459-42fc-86b6-6eb055604c36",
+        "4c9bcba6-87b5-4fb3-97ee-6fe5b739337d",
+        "53f7c868-b03e-4fc2-8dcf-a75bbfa3272b",
+        "721eb5a2-d7cf-4db0-8013-ef3f596c52a5",
+        "89ca686a-7c72-4d8f-9290-e89635624a83",
+        "90f54959-2c9b-4b8a-84c9-d6893eb43553",
+        "9d63ba8a-a5cd-4fdb-bba3-95612be0077c",
+        "b12cbda1-ac09-49eb-96b3-a4df27bc37ea",
+        "bd7867f4-4f58-49c2-9c24-a124dfdb506d",
+        "ee6099b0-fb1f-42f1-b862-7708c6e36d05"
+      ],
+      "remaining_before": [
+        "1de1b591-a73f-4974-b507-8c63e07a0868",
+        "33d405ea-7a9a-4970-b70f-9c05d90dd6f0",
+        "376fa374-ead1-4728-ab8b-aca230b72031",
+        "42d86827-6459-42fc-86b6-6eb055604c36",
+        "4c9bcba6-87b5-4fb3-97ee-6fe5b739337d",
+        "53f7c868-b03e-4fc2-8dcf-a75bbfa3272b",
+        "721eb5a2-d7cf-4db0-8013-ef3f596c52a5",
+        "803815c5-12be-48b3-a101-f416c1ef9b7b",
+        "89ca686a-7c72-4d8f-9290-e89635624a83",
+        "90f54959-2c9b-4b8a-84c9-d6893eb43553",
+        "9d63ba8a-a5cd-4fdb-bba3-95612be0077c",
+        "b12cbda1-ac09-49eb-96b3-a4df27bc37ea",
+        "bd7867f4-4f58-49c2-9c24-a124dfdb506d",
+        "ee6099b0-fb1f-42f1-b862-7708c6e36d05"
+      ]
+    }
+  },
+  "base_commit": "b754cd49893776225cc5ed0885d87b42a96ffdb0",
+  "clauses": [
+    {
+      "ability_kind": "static_or_continuous_effect",
+      "exception_review": null,
+      "face": 0,
+      "oracle_text": "Cards in graveyards can't be the targets of spells or abilities.",
+      "paragraph_id": "ad05cfa054dae2845754b34c1615d95632747455a61a7ac97678fc0f54b4e26e",
+      "quoted_nested_effects": [],
+      "review_status": "reviewed_inventory_not_qualification",
+      "reviewed_families": [
+        "continuous-replacement-and-prohibition",
+        "definitions-and-characteristics",
+        "zones-library-and-decisions"
+      ]
+    },
+    {
+      "ability_kind": "activated_or_loyalty",
+      "exception_review": null,
+      "face": 0,
+      "oracle_text": "{4}, {T}: Exile this artifact and all cards from all graveyards. Draw a card.",
+      "paragraph_id": "20b86df3024e904fabd1526059741ee579f1194f90f8b365aeff48875922c76c",
+      "quoted_nested_effects": [],
+      "review_status": "reviewed_inventory_not_qualification",
+      "reviewed_families": [
+        "costs-permissions-and-mana",
+        "definitions-and-characteristics",
+        "triggers-activation-and-linkage",
+        "zones-library-and-decisions"
+      ]
+    }
+  ],
+  "compiled_catalogues_sha256": {
+    "base": "5ca81347f81212a3d803aa5077f65b0d5649ce7b8d104c39dff4423ac2b3beb5",
+    "current": "d4db07fb9f7a54cf1811268ac5470ebaf0a202a1964ca71b434378ec9c2d27ba"
+  },
+  "compiled_counts": {
+    "base": 191,
+    "current": 192
+  },
+  "copies_by_zone": {
+    "main": 0,
+    "sideboard": 18
+  },
+  "definition_complete_variants": {
+    "base": 318,
+    "current": 321
+  },
+  "face": {
+    "cmc": 1.0,
+    "color_identity": [],
+    "colors": [],
+    "keywords": [],
+    "layout": "normal",
+    "mana_cost": "{1}",
+    "name": "Silent Gravestone",
+    "oracle_text": "Cards in graveyards can't be the targets of spells or abilities.\n{4}, {T}: Exile this artifact and all cards from all graveyards. Draw a card.",
+    "type_line": "Artifact"
+  },
+  "frozen_variants": 1595,
+  "identity": "803815c5-12be-48b3-a101-f416c1ef9b7b",
+  "inputs_sha256": {
+    "crates/mtg-cards/src/bilbo_family.rs": "7d7f3f30abb6edc44efdebce33d626626b2943ab75765d513ce6a6d8598d7ce9",
+    "crates/mtg-cards/src/brazen_borrower_family.rs": "43502a6311afa6cdbb8bb1dc50b4e0bd104453485db420648552d0eaac6bf6e5",
+    "crates/mtg-cards/src/cantrip_family.rs": "f25a5a151c79bf512a1265dc7bdfd0c3e8b313b1ca33d86fa9efe0bd5fad1f4c",
+    "crates/mtg-cards/src/chandra_family.rs": "b3443bcf3847a30a28252fed800d22bce3b5aba2d9edb4628168702758f89fe8",
+    "crates/mtg-cards/src/combat_family.rs": "ce105966a7c111df507fbe416a5ddb4ba3b5b2ad87a79ee853795d905648faca",
+    "crates/mtg-cards/src/damage_family.rs": "a01c25997d0f7f33f91046591e08186aada58810607b53b315d1301fc8592c3a",
+    "crates/mtg-cards/src/dauthi.rs": "f65ae55e9daf737bc9b8b5422df87297c35f495af72933a854ec20d5f9d7fa6e",
+    "crates/mtg-cards/src/delver_family.rs": "f3284d147209af50523dd0211c5748fcac5fb77b4b9a99b73081b453b3217361",
+    "crates/mtg-cards/src/devour.rs": "79b52b5f709445c95c58cb6c8cfb59616138cebfd04f0dc8ba092e1c806b60a8",
+    "crates/mtg-cards/src/engineered_explosives_family.rs": "40271b8d7936f2eb90a7a1cba3063a159b73463bdaf6f26f3877c3b90eb0972e",
+    "crates/mtg-cards/src/ethereal_forager_family.rs": "255c29c22bcbbbdb2a1699be332f6d32752a2d3a7d055e857daff025ec01dcdd",
+    "crates/mtg-cards/src/graveyard_lands_family.rs": "ba3a4ecc289ae0f970b439e56e1680033397438beb531c73c366bb914fe97e2a",
+    "crates/mtg-cards/src/gust.rs": "8ec7e44eac501d221a84987b14dec38b70d1ee3a762fe957f088c7d0e28bd0ec",
+    "crates/mtg-cards/src/interaction_family.rs": "dcc78a6fc416c06f4aa66f0c1d817c71c546a1b8cb3c8bbee31b5e4ac8f5fd03",
+    "crates/mtg-cards/src/kaito_family.rs": "4be6a3c550d286514373d63fc6f4f3f6eec3beee3fc628ecb4cb33ca5955490e",
+    "crates/mtg-cards/src/lib.rs": "919a3c7f6a9fd86b9e4fa7f7af6fefb806a65652de66a698ebf376b6f60741bb",
+    "crates/mtg-cards/src/mill_watchers.rs": "2bcbfa262120df542f3147bc20aad476419648140f3b1f9ce04238363b72a234",
+    "crates/mtg-cards/src/soul_guide_lantern_family.rs": "2b2d73985025feb001a50443ba8d3af14506cf87cee5538f80c5a1e1769a2c48",
+    "crates/mtg-cards/src/spells_tokens_family.rs": "2d56ec2e24ce4df44743f168f87995b076e1b73792aa29b240ce25c5f37f834d",
+    "crates/mtg-cards/src/tamiyo_family.rs": "861a1b02c07519be75ac56164799cd565d9a94e134e5d9717285abbb6a254e5f",
+    "data/card-matrix.json": "931ac221c271346c716d2b3dca30941e58a0cc63d3e9ce372561c89615997d78",
+    "data/card-mechanic-reviews.json": "665ce1729a11533be5894afc52684442cd2d971958bb0dbebd150cb659168c23",
+    "data/oracle/bulk-catalog.json": "786ae95c0491fc5f7ca4fbe1bef71e4c94419bdd0c1504e70d5c1344dc6bef32",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "data/selected-pool/frozen/admission.json": "056efdecf57ca03e52dfefb4100c77df070197c1ffe5d8540df2a7646c74b19b",
+    "data/selected-pool/frozen/pool.json": "1518509729c55dcf65edba97e3452e55fbb26f9305b3bf1642ac38888907bf13",
+    "data/selected-pool/frozen/reviewed-oracle-paragraphs.json": "75a40e51df319cd4cc2fb7499eb7da407b46a570b2522afd64a3b5d0a095cc9a",
+    "docs/GRILL_2026_11_14_rust_mtg/legacy-scope/provisional-card-names.txt": "4598b6dddaaef569171064c81b7fb5174bd98d89e04d25bb0871a5d881d5b138",
+    "docs/coverage/c03/backlog.json": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b",
+    "fixtures/silent-gravestone/windows.json": "baa9299d169cff6c26a89ccc95c4ab3863264702a4a89c169de182e5a7f48399",
+    "tickets/parallel-implementation/selected/card-803815c5-12be-48b3-a101-f416c1ef9b7b.md": "c359f93cc911fc61279611b840b9210a0aa445903976f548b5d3bd0ddc48fe8d"
+  },
+  "missing_definition_histograms": {
+    "base": {
+      "0": 318,
+      "1": 28,
+      "2": 15,
+      "3": 5,
+      "5": 1,
+      "6": 4,
+      "7": 15,
+      "8": 57,
+      "9": 77,
+      "10": 116,
+      "11": 97,
+      "12": 100,
+      "13": 71,
+      "14": 69,
+      "15": 48,
+      "16": 44,
+      "17": 43,
+      "18": 34,
+      "19": 31,
+      "20": 39,
+      "21": 31,
+      "22": 75,
+      "23": 100,
+      "24": 80,
+      "25": 63,
+      "26": 21,
+      "27": 11,
+      "30": 1,
+      "56": 1
+    },
+    "current": {
+      "0": 321,
+      "1": 26,
+      "2": 14,
+      "3": 5,
+      "5": 1,
+      "6": 4,
+      "7": 15,
+      "8": 58,
+      "9": 76,
+      "10": 119,
+      "11": 94,
+      "12": 102,
+      "13": 71,
+      "14": 67,
+      "15": 48,
+      "16": 44,
+      "17": 43,
+      "18": 34,
+      "19": 31,
+      "20": 39,
+      "21": 31,
+      "22": 75,
+      "23": 100,
+      "24": 80,
+      "25": 63,
+      "26": 21,
+      "27": 11,
+      "30": 1,
+      "56": 1
+    }
+  },
+  "new_definition_complete_variants": {
+    "5f7d1ef643a2a25534cc273ba341742075be1dba5027fe59667737f770154d08": [
+      "Hogaak Tempo"
+    ],
+    "86237ec96b2327d8921ef9bf129cfa1cdaafa65a4b83716492b823d7647de252": [
+      "Hogaak Tempo"
+    ],
+    "a5d19f86c0fe9c88eee79edc9d98e3eaee3efa1f6e827a487ac46970eb3a3664": [
+      "Hogaak Tempo"
+    ]
+  },
+  "oracle_source_binding": {
+    "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "object_sha256": "1ef51a5daa5ec417445d1a07d1cee464b596a53a497c147e1e7e3d8df8df93e5",
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "uri": "https://api.scryfall.com/cards/ff60f685-a17e-4be6-bbb6-d14a053533ef"
+  },
+  "owner_ticket": "tickets/parallel-implementation/selected/card-803815c5-12be-48b3-a101-f416c1ef9b7b.md",
+  "qualification_granted": false,
+  "rules_paragraphs_sha256": {
+    "101.2": "a740a6798b9adcfd6a8678c6f7b9d9c3af2024a6cf1a6cbf8f8ec9fd75ede82d",
+    "107.5": "cc60da1ffedaf1cc1f3a99daf6c65dfa2e437d7fe4a70ac22609a70c22e6edee",
+    "113.6": "49530741e8ee137490154b0167913649d6fcfc47561f2b4287f42c816de1f72f",
+    "113.7a": "6eafae30a8edc3e7edf339f3ddde24448548b1168c84306e00b01ad4028ffe3d",
+    "115.10a": "c963ef9651ebb7449bf9a5b01d73560a01eaffa65666fee6a2676bb9af6ad31d",
+    "115.1a": "df411e629794d1c56c50f0bdf2cb6838844513f818e0ea444e1122a2568c4a9a",
+    "115.1c": "02ccb779687073a9f9f2f6618e7925762eb04cefe82773dbe7c88699e4a74272",
+    "115.1d": "76e4c216e1617452123333e32560d4a51944f083b64d24e004285ad24f296c19",
+    "115.7d": "9704f20b7ad47460c52332ecf13d92fce0035f4eb7ebe7c89411f4cfb30ee129",
+    "117.1b": "9ceb5210055db9ee05a30eeabbb3cb43de07c25eed322fd0c9efe55c21af64f0",
+    "121.1": "f8a9df581b26b977082794a3c6c858893b9acd7127d18d0ea49bc3b44a07e088",
+    "400.7": "cecd4e29bd49598e6b268456385ca119beff77fc43dac8121de5fcdeb5024e98",
+    "601.2c": "2e68e453a443fd2bc4ac361f48a844d572a04ff0f7113b5c11220293e848bec4",
+    "601.2h": "2e288961acdbc8a8f9b787d9b9b45585aa0d0abec6c496033750f078cf76727f",
+    "602.2b": "d76ff3ff7e6bfa31f6866ba002f6cfaf941025f6cc260d754459ad294125b835",
+    "608.2b": "86d54f6f6f03d52decaea9892ce74f682fcfa43a93e612930b3a2564a3c4c542",
+    "608.2c": "44f2057e47f7054f6c4561dbee417fc1df2b984260409fc6564c9dd073551678",
+    "608.2f": "d8aa7cfc693d71f9642869cb55a23c9b0b9c922e93991f0001014b1c8d922c8b",
+    "609.3": "c63f2a7f102716539c3471b86fa901f32865293c140ff431a3a3828d8bd59d08",
+    "611.3b": "1607ec73232b8652647581ed3cfcb6abfbd68793d3ad2c42d4f5bb06419f335a",
+    "613.1f": "5989d9ab6130f2aaebc881d62143c33697d5475e811b27946283769b49858044",
+    "700.7": "3eb89229151c098120ebc61881b79404b68f9476d6220bb15f4319fc002de3f0",
+    "701.13a": "66f7fd89f2c2b10f3ebfc6e3f25773801a928bf25002ab5ddf939db088b7291e",
+    "702.66a": "a09fcaf833fad816082122fad748b210f08cd3696c5a69f6f1c049a5cdc55a0e",
+    "704.5b": "189a248e4c1299bc738828e7069b508793ad6501757aa1c91f004299d5fc68c9"
+  },
+  "selected_definitions": {
+    "base": 145,
+    "current": 146
+  },
+  "selected_identities": 745
+}

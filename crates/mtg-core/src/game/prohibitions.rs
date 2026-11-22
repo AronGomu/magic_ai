@@ -10,6 +10,12 @@ pub(super) fn check_cast(defs: &Definitions, s: &Snapshot, origin: Zone) -> Resu
     Ok(())
 }
 
+pub(super) fn blocks_target(defs: &Definitions, s: &Snapshot, target: &crate::Object) -> bool {
+    target.zone == Zone::Graveyard
+        && target.is_card()
+        && active(defs, s, StaticAbility::CardsInGraveyardsCantBeTargeted)
+}
+
 pub(super) fn check_activation(
     defs: &Definitions,
     s: &Snapshot,
@@ -83,8 +89,13 @@ fn restricted_origin(zone: Zone) -> bool {
 }
 
 fn active(defs: &Definitions, s: &Snapshot, prohibition: StaticAbility) -> bool {
-    continuous::battlefield_static_abilities(defs, &s.state)
-        .any(|(_, _, ability)| ability == prohibition)
+    s.state.objects.values().any(|object| {
+        object.zone == Zone::Battlefield
+            && defs[&object.card]
+                .static_abilities()
+                .is_some_and(|abilities| abilities.contains(&prohibition))
+            && continuous::printed_abilities(defs, &s.state, object.id)
+    })
 }
 
 #[cfg(test)]

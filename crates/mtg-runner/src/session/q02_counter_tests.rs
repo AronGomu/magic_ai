@@ -120,6 +120,8 @@ mod rough_tumble;
 mod sheoldreds_edict;
 #[path = "shoot_the_sheriff_tests.rs"]
 mod shoot_the_sheriff;
+#[path = "silent_gravestone_tests.rs"]
+mod silent_gravestone;
 #[path = "sink_into_stupor_tests.rs"]
 mod sink_into_stupor;
 #[path = "snuff_out_tests.rs"]

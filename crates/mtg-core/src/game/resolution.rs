@@ -155,6 +155,8 @@ pub enum Instruction {
         count: usize,
     },
     ExileAllGraveyards,
+    /// Exile the original battlefield source and the current graveyard cards in one event.
+    ExileSourceAndAllGraveyards,
     /// The affected player chooses one of their current creatures, if any,
     /// and exiles it together with the cards in their graveyard.
     ExileCreatureAndGraveyard {
@@ -2056,6 +2058,23 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
             }
             Some(Instruction::ExileAllGraveyards) => {
                 zones::exile_graveyard_cards(defs, s, None)?;
+                None
+            }
+            Some(Instruction::ExileSourceAndAllGraveyards) => {
+                let spell = &s.resolving.as_ref().unwrap().spell;
+                let source = spell.kind.source().filter(|id| {
+                    s.state
+                        .objects
+                        .get(id)
+                        .is_some_and(|o| o.zone == Zone::Battlefield)
+                });
+                let objects: Vec<_> = source
+                    .into_iter()
+                    .chain(
+                        zones::graveyard_cards(s, None).filter(|id| s.state.objects[id].is_card()),
+                    )
+                    .collect();
+                zones::move_batch(defs, s, &objects, Zone::Exile)?;
                 None
             }
             Some(Instruction::ExileCreatureAndGraveyard { player }) => {

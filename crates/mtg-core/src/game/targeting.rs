@@ -208,8 +208,13 @@ fn controller(s: &Snapshot, target: Target) -> Option<Player> {
     }
 }
 pub(super) fn permits(defs: &Definitions, s: &Snapshot, source: &Source, target: Target) -> bool {
-    let Some(controller) = controller(s, target) else {
-        return true;
+    let controller = match target {
+        Target::Player(player) => player,
+        Target::Object(id) => match s.state.objects.get(&id) {
+            Some(object) if object.zone == Zone::Battlefield => object.controller,
+            Some(object) => return !prohibitions::blocks_target(defs, s, object),
+            None => return true,
+        },
     };
     if source.controller != controller
         && let Target::Object(id) = target
