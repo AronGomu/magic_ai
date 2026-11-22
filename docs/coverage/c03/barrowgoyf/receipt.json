@@ -1,0 +1,259 @@
+{
+  "base_commit": "ce7ebc5cf60a9ad101919cf9a00b16498bf5c7a0",
+  "checks": {
+    "barrowgoyf-final": {
+      "archive_log": "logs/barrowgoyf-final.log",
+      "ignored": 0,
+      "passed": 3,
+      "sha256": "82e14b8dedd80cb91cc973d3dba46c652acfb75c29072ab914cdb7c80e313b46",
+      "status": "passed"
+    },
+    "barrowgoyf-repeat": {
+      "archive_log": "logs/barrowgoyf-repeat.log",
+      "ignored": 0,
+      "passed": 3,
+      "sha256": "99c1f0baf73e2ccd3b7f60928f674e1d87196a56997fb0bbf40e9fa0eefff227",
+      "status": "passed"
+    },
+    "cards-replay": {
+      "archive_log": "logs/cards-replay.log",
+      "ignored": 0,
+      "passed": 258,
+      "sha256": "834fd1dfbc6a51ab61f69d8c2fefe6cbb284a05682c76c4c30bcdafd923a2a08",
+      "status": "passed"
+    },
+    "cli-build": {
+      "archive_log": "logs/cli-build.log",
+      "ignored": 0,
+      "passed": 0,
+      "sha256": "e9afdeffadb4a2cd562878a65698eba933233a292725aa353f162b5138144b19",
+      "status": "passed"
+    },
+    "clippy": {
+      "archive_log": "logs/clippy.log",
+      "ignored": 0,
+      "passed": 0,
+      "sha256": "362203b2417213d23a23316cb7e9b02d1bc5b1ee38d2f0164f0d7585da62695c",
+      "status": "passed"
+    },
+    "combat-prevention": {
+      "archive_log": "logs/combat-prevention.log",
+      "ignored": 0,
+      "passed": 1,
+      "sha256": "080c5d125b04bac418349d281ca3290b942b20083c5fa77f13b2952cd292d9ea",
+      "status": "passed"
+    },
+    "combat-zones": {
+      "archive_log": "logs/combat-zones.log",
+      "ignored": 0,
+      "passed": 15,
+      "sha256": "09fa94d6f4c8195c7ef5a4950fbfb02ba6219e11c0eb1e758c5df2a8239b7be2",
+      "status": "passed"
+    },
+    "coverage-tests": {
+      "archive_log": "logs/coverage-tests.log",
+      "ignored": 0,
+      "passed": 23,
+      "sha256": "eaa077ae82509d1555f1f4cc03512e8edee55dc61a97a5134a76a9b6f2188ce7",
+      "status": "passed"
+    },
+    "desktop-forms": {
+      "archive_log": "logs/desktop-forms.log",
+      "ignored": 0,
+      "passed": 44,
+      "sha256": "75fec613da7a0c128be77dc43d65dd935eaf910c4e60c5152a37e313e54786c6",
+      "status": "passed"
+    },
+    "desktop-headless-replay": {
+      "archive_log": "logs/desktop-headless-replay.log",
+      "ignored": 0,
+      "passed": 12,
+      "sha256": "45c1574ef5406473eee73273fcd2add0ba36a44fc02badefa0fe3dbb852c24bf",
+      "status": "passed"
+    },
+    "fmt": {
+      "archive_log": "logs/fmt.log",
+      "ignored": 0,
+      "passed": 0,
+      "sha256": "9a2f415c34caf911b779f5903bede7443fb3af638eb3b01ff11f969b72b4516e",
+      "status": "passed"
+    },
+    "frozen-pool": {
+      "archive_log": "logs/frozen-pool.log",
+      "ignored": 0,
+      "passed": 0,
+      "sha256": "1f4a21d77bf42e0ea67af90b4c24a3f17d45b413e694e9f6275d1a6a6e1edfc0",
+      "status": "passed"
+    },
+    "generated-c03": {
+      "archive_log": "logs/generated-c03.log",
+      "ignored": 0,
+      "passed": 0,
+      "sha256": "a56b17d1a7f68270059b86736c9b67d8f5d7b6607e6c4a25705928b0edff2adf",
+      "status": "passed"
+    },
+    "historical-catalogue": {
+      "archive_log": "logs/historical-catalogue.log",
+      "ignored": 0,
+      "passed": 27,
+      "sha256": "0610b65631ff3e5e5539b6ec19cad68aae4accb0d8808800e13b7385062f53f1",
+      "status": "passed"
+    },
+    "historical-coverage": {
+      "archive_log": "logs/historical-coverage.log",
+      "ignored": 0,
+      "passed": 0,
+      "sha256": "c851dddfa5152f785d006bf574f5630f35dfa71ac83e74d4c675e00d8cd54baa",
+      "status": "passed"
+    },
+    "workspace-libraries": {
+      "archive_log": "logs/workspace-libraries.log",
+      "ignored": 8,
+      "passed": 630,
+      "sha256": "34b16b132a5e17dbe607ac7320b8d4b8e156ff7613fb1701c93af0ec83bff3b3",
+      "status": "passed"
+    }
+  },
+  "combined_head_expected_live_guard_counts": {
+    "compiled_turn": 171,
+    "source_scanner": 168,
+    "source_scanner_membership_sha256": "36dda188c5a1fa270dcb62b57d2cc931e3168704a4e83864a8224c628baec8fb"
+  },
+  "common_serial_build_lock": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+  "comparison_sha256": "153e2c13d15b6045dd17ab0ae5d41bbdf03563f92b812fdb3bff6aa57bae4845",
+  "disagreement_rule": "701.17b requires the full optional mill amount",
+  "frozen_generated_files_verified": 846,
+  "historical_a01_inputs_manifest_sha256": "9eca79091b0dbfbca2807f1136698345523ed0ed15cfdabfc3433ebba00e4d50",
+  "historical_inputs_manifest_sha256": "35a78e9019632f1f56f15194ae79a583c3293ff0a7cc38dea63546573b9afeda",
+  "historical_sources_verified": 94,
+  "identity_a01_sha256": "3cd6ba87ee8fdb971110784de1ae08133b4a9e1a7ae9020a61e6ba597916f46c",
+  "implementation_commit": "4ad414cdceb9c1d04568a898c4859f47598e6a27",
+  "implementation_source_manifest_sha256": "1cf82aa8b0dfc5f67c89741bf53065696ece99f18121ea01304570df20f5a311",
+  "implementation_tree": "c0b45822b3187723d0a71533c6975efb46a57f4a",
+  "main_observed_at_seal": "ce7ebc5cf60a9ad101919cf9a00b16498bf5c7a0",
+  "native": {
+    "forge": {
+      "adapter_sha256": "812a7164fe2e6d791567708d1dd64f0a7e8ea998b9a48c7647f918d52bedfa76",
+      "archive_dir": "forge-final",
+      "authored_cases_passed": 14,
+      "clean_archived_reference_build": true,
+      "compiled_adapter_manifest_sha256": "f668425074964de6e1b986eb0604bae74122c70e6467bfd250e72d9a92fdbb7f",
+      "original_cases_passed": [
+        "aBarrowgoyfThatIsStillInPlayIsCopiedWithItsPower",
+        "aSourceThatIsStillInPlayHasItsEffectAppliedOnceInTheCopy",
+        "aStaticEffectWhoseSourceIsNoLongerInAZoneDoesNotBreakTheCopy",
+        "anEffectOfAnOldCopyOfACardIsUndoneOnTheCardInTheCopy"
+      ],
+      "projection_matches": 12,
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "source_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78  -",
+      "source_manifest_sha256": "7c10d3aaf7fdb2a4404ac3725fdaa6a58802f053ee5d309384c3d24b6997a3a2"
+    },
+    "xmage": {
+      "adapter_sha256": "8bc6cf2d0e751e80004c7daaa43b2a4c2dc8b246996e6157118cf21864b99bca",
+      "archive_dir": "xmage-final",
+      "authored_cases_passed": 14,
+      "clean_archived_reference_build": true,
+      "compiled_adapter_manifest_sha256": "df3f7254cea49f6849cd734b9f62d14d501ce60ca96cb63415f9d2789313ffe7",
+      "original_cases_passed": [
+        "test_Simple",
+        "test_Simple_CantReturn",
+        "test_Simple_NoMill",
+        "test_Simple_NoReturn"
+      ],
+      "projection_matches": 12,
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "source_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d  -",
+      "source_manifest_sha256": "c0f08a78a518a509f69980d4a26ec8a36c8bf1d32ae151738fe2b9f5cfb73405"
+    }
+  },
+  "native_agreements": 24,
+  "native_comparisons": 28,
+  "qualification_granted": false,
+  "raw_archive_sha256": "52fdde2bb4d6dd119646ad88ebbc7ed57b62be7cad3c1e857d5583b5357501b8",
+  "remaining": [
+    {
+      "missing": "Independent whole-card review and exact-original dependency coverage",
+      "owner": "C03"
+    },
+    {
+      "missing": "Disposition of both pinned engines accepting an impossible optional mill",
+      "owner": "R01"
+    },
+    {
+      "missing": "Manual live desktop acceptance",
+      "owner": "A02"
+    },
+    {
+      "missing": "Combined-head validation, production admission, full paired matches and sideboarding, worker-count parity and resumed-trace equivalence",
+      "owner": "A01/B02"
+    }
+  ],
+  "replay": {
+    "binaries_sha256_manifest": "cli/binaries.sha256",
+    "desktop_frame_manifest_sha256": "86569cf020c52ed3527b5c302a847c27fabf958aa6ed22c4b3f415a7fd59fffc",
+    "desktop_perspectives_verified": 464,
+    "inspections_verified": 18,
+    "recording_sha256": {
+      "barrowgoyf-blocked-One.json": "7dd349b2cc06de11e47954d104bc6d7a5a6a61edc592ea9305869ae9d58e4e79",
+      "barrowgoyf-blocked-Two.json": "0a7d7894fd04af7e12734ce6204170f6d65d069b0f6cc37483bf2e1eeb419c38",
+      "barrowgoyf-cast-and-respond-One.json": "dcd8377926fae758b4194a1cbbbdbff154f6a454b362cbe46078319231dcc780",
+      "barrowgoyf-cast-and-respond-Two.json": "3ca9714816a3c5c0455ca8f484352a68bc257862500a5e579eb72eca0baeeda3",
+      "barrowgoyf-copy-and-order-One.json": "49e65becbb01333c3380fcbaf78460d5663f84f8bd4f25a507650f630b4c2d7f",
+      "barrowgoyf-copy-and-order-Two.json": "da44285c11312354926b8f019f39c6792ac29b7c5aed8e262727a4f828f650bd",
+      "barrowgoyf-decline-mill-One.json": "ce0d514a0b654f7270ea562efa711f19064d3ba95eb0c4f164e1a0dac611b03c",
+      "barrowgoyf-decline-mill-Two.json": "222c6fa76e26f03d63f86898528da0211e399b0285420ad1ce6f876f801cdbec",
+      "barrowgoyf-decline-recovery-One.json": "8f2665501bf43726452b4ed8f3eb462e7c7745c93da31893a0e183f97d0195fa",
+      "barrowgoyf-decline-recovery-Two.json": "b59080bcd82ba532bbf177c2609818e3eddc13bc99bb0136fd8fe6e2219dc6de",
+      "barrowgoyf-no-creature-One.json": "7abcf4badf950bfb0d027ebadbbc03d48da3c34d4b041ec008d504a00d8a9a41",
+      "barrowgoyf-no-creature-Two.json": "f16b7c4289aa7de1b14283e8980ae1fb3a187abd0f35b63276ddf224364a1140",
+      "barrowgoyf-replacement-One.json": "5291df4db98c38529de21f69d500e00abaa1917c144b69ab972ba35d53fa4435",
+      "barrowgoyf-replacement-Two.json": "5e8e8cdbc32d2c7647e8af3cd6725cb5fd8d0b8a254cc48d01800d8be28a7eb3",
+      "barrowgoyf-short-library-One.json": "5223544749f22b4476caced2ced0f6e1e8a677f08fcee230d719abfbb326e94d",
+      "barrowgoyf-short-library-Two.json": "cbcb383bcc60e0e75dac8dd15535c0db9448c8a7d64d225ddeb46d91decc483b",
+      "barrowgoyf-take-creature-One.json": "5622a96454b052455ce024506686171c29ef758ffee5b9c4d787ff97bb71bd10",
+      "barrowgoyf-take-creature-Two.json": "08180675cdd4f948a8d343473b972c706a6a916c66443df1db9ad43c876c8b5f"
+    },
+    "repeated_projections_byte_identical": true,
+    "repeated_recordings_byte_identical": true,
+    "runner_checkpoints_verified": 474,
+    "runner_recordings_verified": 18,
+    "rust_projection_sha256": {
+      "blocked-One.json": "e92cee7350d437cb4170097b1d43cbe96e7f89fd667e1ae82a5d1cadf0998935",
+      "blocked-Two.json": "e92cee7350d437cb4170097b1d43cbe96e7f89fd667e1ae82a5d1cadf0998935",
+      "decline-mill-One.json": "66b11e3c41b5d6dba6c98e953a244c1678b80d20717605b0b592313883804163",
+      "decline-mill-Two.json": "66b11e3c41b5d6dba6c98e953a244c1678b80d20717605b0b592313883804163",
+      "decline-recovery-One.json": "4df048788101f57caebca08f8574cdca6025f6a34929740dbf2739a192848f25",
+      "decline-recovery-Two.json": "4df048788101f57caebca08f8574cdca6025f6a34929740dbf2739a192848f25",
+      "no-creature-One.json": "caa4cce00959a284280268dbc382148fd02dfada783664b97b081f0e3f7eabab",
+      "no-creature-Two.json": "caa4cce00959a284280268dbc382148fd02dfada783664b97b081f0e3f7eabab",
+      "replacement-One.json": "2e0f6b690fd84b4e43c46ab423aa43ca5dcef9510aa5be27322aff720559863e",
+      "replacement-Two.json": "2e0f6b690fd84b4e43c46ab423aa43ca5dcef9510aa5be27322aff720559863e",
+      "short-library-One.json": "5879d984fe326b11222b015b91c55fcb9d29d351481decb0e68a39945cb7c485",
+      "short-library-Two.json": "5879d984fe326b11222b015b91c55fcb9d29d351481decb0e68a39945cb7c485",
+      "take-creature-One.json": "679d72e783d07cba57285abe6eb39b0c0453b870c031fd93012dc3c0a8c56106",
+      "take-creature-Two.json": "679d72e783d07cba57285abe6eb39b0c0453b870c031fd93012dc3c0a8c56106"
+    },
+    "tampered_payloads_rejected": 6
+  },
+  "retained_disagreements": [
+    "short-library-One/forge",
+    "short-library-One/xmage",
+    "short-library-Two/forge",
+    "short-library-Two/xmage"
+  ],
+  "schema": 1,
+  "test_focus": {
+    "desktop_forms": "In-memory egui harness with application-local AccessKit clicks",
+    "host_focus_workspace_or_global_input_used": false,
+    "manual_desktop_acceptance": "open",
+    "native": "Private Java home and tmp, AWT headless, host graphical endpoints and bus unset",
+    "rust_and_cli": "Private XDG runtime, config, cache, and data directories, host display and session bus unset"
+  },
+  "tools": {
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "java": "openjdk version \"27\" 2026-09-15",
+    "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)"
+  }
+}
