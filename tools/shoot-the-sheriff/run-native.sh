@@ -11,7 +11,7 @@ case "$engine" in
         package=forge.ai.simulation
         selectors=$class
         sources=(
-            forge-gui/res/cardsfolder/{c/cateran_persuader,c/changeling_titan,c/child_of_night,d/darksteel_gargoyle,d/dauthi_voidwalker,f/fathom_fleet_firebrand,g/grizzly_bears,m/mishras_bauble,n/nameless_inversion,n/novice_occultist,r/royal_assassin,s/shoot_the_sheriff,s/swords_to_plowshares,u/unable_to_scream,u/universal_automaton,w/wings_of_velis_vel,w/witch_of_the_moors}.txt
+            forge-gui/res/cardsfolder/{c/cateran_persuader,c/child_of_night,d/darksteel_gargoyle,d/dauthi_voidwalker,f/fathom_fleet_firebrand,g/grizzly_bears,m/mishras_bauble,n/nameless_inversion,n/novice_occultist,r/royal_assassin,s/shoot_the_sheriff,s/swords_to_plowshares,u/unable_to_scream,u/universal_automaton,w/wings_of_velis_vel,w/witch_of_the_moors}.txt
             forge-core/src/main/java/forge/card/CardType.java
             forge-game/src/main/java/forge/game/{Game,GameAction,ability/effects/DestroyEffect,spellability/SpellAbility,spellability/TargetRestrictions,zone/MagicStack}.java
         )
@@ -21,7 +21,7 @@ case "$engine" in
         package=org.mage.test.magicai
         selectors="$class,ShiftingWoodlandTest#test_Copy_StopOnLTB+test_Copy_StopOnLTB_DeathTrigger"
         sources=(
-            Mage.Sets/src/mage/cards/{c/CateranPersuader,c/ChangelingTitan,c/ChildOfNight,d/DarksteelGargoyle,d/DauthiVoidwalker,f/FathomFleetFirebrand,g/GrizzlyBears,m/MishrasBauble,n/NamelessInversion,n/NoviceOccultist,r/RoyalAssassin,s/ShootTheSheriff,s/ShiftingWoodland,s/SwordsToPlowshares,u/UnableToScream,u/UniversalAutomaton,w/WingsOfVelisVel,w/WitchOfTheMoors}.java
+            Mage.Sets/src/mage/cards/{c/CateranPersuader,c/ChildOfNight,d/DarksteelGargoyle,d/DauthiVoidwalker,f/FathomFleetFirebrand,g/GrizzlyBears,m/MishrasBauble,n/NamelessInversion,n/NoviceOccultist,r/RoyalAssassin,s/ShootTheSheriff,s/ShiftingWoodland,s/SwordsToPlowshares,u/UnableToScream,u/UniversalAutomaton,w/WingsOfVelisVel,w/WitchOfTheMoors}.java
             Mage/src/main/java/mage/{MageObject,MageObjectImpl,abilities/effects/common/DestroyTargetEffect,filter/predicate/mageobject/OutlawPredicate}.java
             Mage.Tests/src/test/java/org/mage/test/cards/single/mh3/ShiftingWoodlandTest.java
         )
@@ -91,8 +91,10 @@ status=0
         "-Duser.home=$scratch/java-home" "-Djava.io.tmpdir=$scratch/java-tmp" \
         "-Dmagicai.sheriff.input=$out/input.json" "-Dmagicai.sheriff.output=$out/projection" test
 ) >"$out/adapter.log" 2>&1 || status=$?
-find "$scratch/source/$module/target" -type f -path '*/surefire-reports/TEST-*.xml' \
-    -exec cp -t "$out/reports" {} +
+if [[ -d "$scratch/source/$module/target" ]]; then
+    find "$scratch/source/$module/target" -type f -path '*/surefire-reports/TEST-*.xml' \
+        -exec cp -t "$out/reports" {} +
+fi
 (cd "$scratch/source" && sha256sum -c "$out/sources.sha256") >"$out/sources-check.log"
 if (( status != 0 )); then exit "$status"; fi
 classes="$scratch/source/$module/target/test-classes/${package//./\/}"

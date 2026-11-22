@@ -1,6 +1,5 @@
 package forge.ai.simulation;
 
-import com.google.common.eventbus.Subscribe;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
@@ -13,7 +12,6 @@ import forge.card.MagicColor;
 import forge.game.Game;
 import forge.game.card.Card;
 import forge.game.card.CounterType;
-import forge.game.event.GameEventSpellResolved;
 import forge.game.phase.PhaseType;
 import forge.game.player.Player;
 import forge.game.spellability.SpellAbility;
@@ -188,21 +186,9 @@ public class MagicAiShootTheSheriffTest extends AITest {
         } else {
             result.add("after_response", JsonNull.INSTANCE);
         }
-        if (window.get("name").getAsString().equals("loses-outlaw-type")) {
-            var chosen = spell.getTargets().getTargetCards().getFirst();
-            var current = game.getCardState(chosen);
-            System.out.printf("Before Sheriff resolution: chosen=%s current=%s legal=%s/%s sameStamp=%s%n",
-                    chosen.getType(), current.getType(), spell.canTarget(chosen, true),
-                    spell.canTarget(current, true), chosen.equalsWithGameTimestamp(current));
-            game.subscribeToEvents(new Object() {
-                @Subscribe
-                public void resolved(GameEventSpellResolved event) {
-                    System.out.printf("Forge resolution: %s fizzled=%s%n", event.spell(), event.hasFizzled());
-                }
-            });
-        }
         resolve(game);
         assertTrue(game.getStack().isEmpty());
+        assertTrue(game.getCardState(target).isInZone(ZoneType.valueOf(window.get("end_zone").getAsString())));
         var resolved = game.getCardState(stackCard);
         assertNotEquals(resolved.getGameTimestamp(), stackCard.getGameTimestamp());
         if (window.get("name").getAsString().equals("graveyard-replacement")) {

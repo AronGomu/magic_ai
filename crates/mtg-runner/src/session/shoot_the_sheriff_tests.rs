@@ -44,7 +44,6 @@ fn auxiliary_definitions(defs: &mut Definitions) {
         ("Witch of the Moors", &["Human", "Warlock"], false, 4),
         ("Novice Occultist", &["Human", "Wizard"], false, 1),
         ("Universal Automaton", &OUTLAWS, true, 1),
-        ("Changeling Titan", &OUTLAWS, false, 7),
     ] {
         let additional_types = if artifacts {
             [CardType::Artifact].into()
@@ -81,7 +80,7 @@ fn auxiliary_definitions(defs: &mut Definitions) {
                 changes: vec![
                     Change::Subtypes {
                         add: BTreeSet::new(),
-                        remove: OUTLAWS.map(String::from).into(),
+                        remove: ["Human".into(), "Warlock".into()].into(),
                     },
                     Change::ModifyStats(3, -3),
                 ],

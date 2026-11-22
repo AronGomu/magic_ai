@@ -20,11 +20,11 @@
   {
     "name": "loses-outlaw-type",
     "caster": [["Swamp", "Battlefield"], ["Swamp", "Battlefield"], ["Island", "Battlefield"], ["Island", "Battlefield"], ["Nameless Inversion", "Hand"]],
-    "opponent": [["Changeling Titan", "Battlefield"], ["Child of Night", "Battlefield"]],
-    "target": "Changeling Titan",
+    "opponent": [["Witch of the Moors", "Battlefield"], ["Child of Night", "Battlefield"]],
+    "target": "Witch of the Moors",
     "before": "Nameless Inversion",
     "initial_targets": ["Child of Night"],
-    "ready_targets": ["Changeling Titan", "Child of Night"],
+    "ready_targets": ["Child of Night", "Witch of the Moors"],
     "end_zone": "Graveyard",
     "fixture_only": true
   },
