@@ -1,9 +1,10 @@
 //! Native replay-board spike. Rules execution stays behind the verified model.
+use crate::decisions::activation_effect_label;
 use crate::replay::{Content, GameFrame, GamePrompt, Inspection, Position, Replay};
 use eframe::egui::{self, Color32, RichText, Ui};
 use mtg_core::{
     ObjectId, Player, PublicObject, Zone,
-    game::{Action, Effect, Progress, SpellKind, Step, View},
+    game::{Action, Effect, Progress, SpellKind, Step, Target, View},
 };
 use mtg_policy::match_play;
 use mtg_runner::matches::Phase;
@@ -862,10 +863,19 @@ pub(crate) fn details(
                         format!("{source_card} — triggered ability")
                     }
                     SpellKind::TargetedAbility { source_card, .. }
-                    | SpellKind::LinkedGraveyardExile { source_card, .. }
-                    | SpellKind::Ability { source_card, .. } => {
+                    | SpellKind::LinkedGraveyardExile { source_card, .. } => {
                         format!("{source_card} — activated ability")
                     }
+                    SpellKind::Ability {
+                        source_card,
+                        instructions,
+                        ..
+                    } => format!(
+                        "{source_card} — {}",
+                        activation_effect_label(instructions)
+                            .as_deref()
+                            .unwrap_or("activated ability")
+                    ),
                     _ => card.map(str::to_string).unwrap_or_else(|| "Ability".into()),
                 };
                 egui::Frame::new()
@@ -880,6 +890,22 @@ pub(crate) fn details(
                                 player(spell.controller),
                                 spell.object.0
                             ));
+                            if let SpellKind::TargetedTrigger {
+                                effect: Effect::ExileGraveyardCard,
+                                target: Some(Target::Object(id)),
+                                ..
+                            } = &spell.kind
+                            {
+                                let target = view.state.public_objects.iter().find(|o| o.id == *id);
+                                ui.label(match target {
+                                    Some(card) => format!(
+                                        "Exile {} from {}'s graveyard",
+                                        card.card,
+                                        player(card.owner)
+                                    ),
+                                    None => format!("Exile graveyard card #{}", id.0),
+                                });
+                            }
                         } else {
                             ui.label(player(spell.controller));
                             if let Some(x) = spell.announced_x() {
@@ -1041,6 +1067,7 @@ fn action_label(action: &Action) -> &'static str {
         Action::KeepLegend { .. } => "kept a legendary permanent",
         Action::OrderTriggers { .. } => "ordered triggers",
         Action::ChooseTriggerTarget { .. } => "chose a trigger target",
+        Action::ActivateSacrificeOption { .. } => "activated a sacrifice ability",
         Action::TapForMana { .. } | Action::TapLand { .. } => "added mana",
         Action::ActivateTapAbility { .. }
         | Action::ActivateArtifactExile { .. }

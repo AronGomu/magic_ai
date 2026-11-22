@@ -6,9 +6,19 @@ use super::*;
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]
 pub struct BattlefieldWatchers {
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub own_entry: Vec<EntryTrigger>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub entry: Vec<EntryWatcher>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub draw: Vec<DrawWatcher>,
+}
+
+// Keep the serialized form of definitions with a single sacrifice ability.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(untagged)]
+enum SacrificeAbilities {
+    Single(SacrificeAbility),
+    Multiple(Vec<SacrificeAbility>),
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]
@@ -32,7 +42,7 @@ pub struct Definitions {
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     phase_watchers: BTreeMap<String, Vec<PhaseWatcher>>,
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
-    sacrifice_abilities: BTreeMap<String, SacrificeAbility>,
+    sacrifice_abilities: BTreeMap<String, SacrificeAbilities>,
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     channel_abilities: BTreeMap<String, ChannelAbility>,
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
@@ -493,6 +503,33 @@ impl Definitions {
         name: &str,
         ability: SacrificeAbility,
     ) -> Result<(), Error> {
+        self.validate_sacrifice_ability(name, &ability)?;
+        self.sacrifice_abilities
+            .insert(name.into(), SacrificeAbilities::Single(ability));
+        Ok(())
+    }
+
+    pub fn set_sacrifice_abilities(
+        &mut self,
+        name: &str,
+        abilities: Vec<SacrificeAbility>,
+    ) -> Result<(), Error> {
+        if abilities.len() < 2 {
+            return Err(Error::Choice);
+        }
+        for ability in &abilities {
+            self.validate_sacrifice_ability(name, ability)?;
+        }
+        self.sacrifice_abilities
+            .insert(name.into(), SacrificeAbilities::Multiple(abilities));
+        Ok(())
+    }
+
+    fn validate_sacrifice_ability(
+        &self,
+        name: &str,
+        ability: &SacrificeAbility,
+    ) -> Result<(), Error> {
         let definition = self.cards.get(name).ok_or(Error::Object)?;
         if !definition.card_types().iter().any(|t| {
             matches!(
@@ -528,11 +565,22 @@ impl Definitions {
                 "counter-based destruction requires self-sacrifice".into(),
             ));
         }
-        self.sacrifice_abilities.insert(name.into(), ability);
         Ok(())
     }
+
     pub fn sacrifice_ability(&self, name: &str) -> Option<&SacrificeAbility> {
-        self.sacrifice_abilities.get(name)
+        match self.sacrifice_abilities.get(name)? {
+            SacrificeAbilities::Single(ability) => Some(ability),
+            SacrificeAbilities::Multiple(_) => None,
+        }
+    }
+
+    pub fn sacrifice_abilities(&self, name: &str) -> &[SacrificeAbility] {
+        match self.sacrifice_abilities.get(name) {
+            Some(SacrificeAbilities::Single(ability)) => std::slice::from_ref(ability),
+            Some(SacrificeAbilities::Multiple(abilities)) => abilities,
+            None => &[],
+        }
     }
     pub fn set_channel_ability(
         &mut self,
@@ -640,12 +688,18 @@ impl Definitions {
                 "battlefield watcher requires a permanent source".into(),
             ));
         }
-        if watchers.entry.is_empty() && watchers.draw.is_empty() {
+        if watchers == BattlefieldWatchers::default() {
             self.battlefield_watchers.remove(name);
         } else {
             self.battlefield_watchers.insert(name.into(), watchers);
         }
         Ok(())
+    }
+
+    pub(super) fn own_entry_triggers(&self, name: &str) -> &[EntryTrigger] {
+        self.battlefield_watchers
+            .get(name)
+            .map_or(&[], |watchers| &watchers.own_entry)
     }
 
     pub(super) fn entry_watchers(&self, name: &str) -> impl Iterator<Item = &EntryWatcher> {

@@ -1768,6 +1768,155 @@ fn limited_fetch_form_exposes_only_the_engine_search_window() {
 }
 
 #[test]
+fn lantern_form_distinguishes_graveyards_and_sacrifice_abilities_in_both_seats() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    let blue = [0, 1, 0, 0, 0, 0];
+    for actor in [Player::One, Player::Two] {
+        let other = actor.opponent();
+        let mut case = Case {
+            schema: 5,
+            flow: Flow::Turns,
+            name: "Soul-Guide Lantern decision forms".into(),
+            source: Source {
+                engine: "project-original".into(),
+                revision: "Soul-Guide Lantern forms v1".into(),
+                file: file!().into(),
+                method:
+                    "lantern_form_distinguishes_graveyards_and_sacrifice_abilities_in_both_seats"
+                        .into(),
+                license: "project".into(),
+            },
+            setup: Some(Setup {
+                active: actor,
+                life: [20; 2],
+                objects: [
+                    ("Soul-Guide Lantern", actor, Zone::Hand),
+                    ("Island", actor, Zone::Battlefield),
+                    ("Island", actor, Zone::Battlefield),
+                    ("Ponder", actor, Zone::Graveyard),
+                    ("Ponder", other, Zone::Graveyard),
+                    ("Lightning Bolt", other, Zone::Hand),
+                ]
+                .into_iter()
+                .map(|(card, owner, zone)| SetupObject {
+                    card: card.into(),
+                    owner,
+                    zone,
+                })
+                .collect(),
+            }),
+            opening: None,
+            random_outcomes: vec![],
+            decisions: vec![],
+            assertions: vec![],
+        };
+        let cast = Decision {
+            actor,
+            action: Action::PayWithManaAbilities {
+                action: Box::new(Action::CastSpell {
+                    spell: ObjectId(1),
+                    payment: blue,
+                }),
+                abilities: vec![ManaUse {
+                    source: ObjectId(2),
+                    mana: Mana::Blue,
+                }],
+            },
+        };
+        let pass = |actor| Decision {
+            actor,
+            action: Action::Pass,
+        };
+        case.decisions.extend([cast, pass(actor), pass(other)]);
+        let mut game = Game::with_turns(&defs, case.setup.as_ref().unwrap()).unwrap();
+        for d in &case.decisions {
+            game.act(d.actor, &d.action).unwrap();
+        }
+        let trigger = game.trigger_target_prompt(actor).unwrap().unwrap();
+        case.decisions.push(Decision {
+            actor,
+            action: Action::ChooseTriggerTarget {
+                ability: trigger.ability.object,
+                target: Some(Target::Object(ObjectId(5))),
+            },
+        });
+        exercise_case(
+            &case.name,
+            &case,
+            &defs,
+            3,
+            |game, actor| {
+                Prompt::TriggerTarget(game.trigger_target_prompt(actor).unwrap().unwrap())
+            },
+            |h| {
+                let number = actor.index() + 1;
+                let other_number = other.index() + 1;
+                h.get_by_role_and_label(
+                    Role::RadioButton,
+                    &format!("Ponder (#4) — Player {number}'s graveyard"),
+                );
+                assert!(h.query_by_label("Lightning Bolt").is_none());
+                click(
+                    h,
+                    Role::RadioButton,
+                    &format!("Ponder (#5) — Player {other_number}'s graveyard"),
+                );
+                click(h, Role::Button, "Confirm trigger target");
+            },
+            true,
+        );
+        case.decisions.extend([pass(actor), pass(other)]);
+        let SpellKind::PendingTargetedTrigger { source, .. } = trigger.ability.kind else {
+            panic!("expected a targeted entry trigger");
+        };
+        for (ability, label, button) in [
+            (0, "Exile each opponent's graveyard", "Tap and sacrifice"),
+            (1, "Draw a card", "Pay, tap and sacrifice"),
+        ] {
+            let mut path = case.clone();
+            if ability == 1 {
+                path.decisions.push(Decision {
+                    actor,
+                    action: Action::TapLand {
+                        source: ObjectId(3),
+                        mana: Mana::Blue,
+                    },
+                });
+            }
+            let choice = path.decisions.len();
+            path.decisions.push(Decision {
+                actor,
+                action: Action::ActivateSacrificeOption {
+                    source,
+                    ability,
+                    sacrifice: source,
+                    payment: if ability == 1 { blue } else { [0; 6] },
+                },
+            });
+            exercise_case(
+                &path.name,
+                &path,
+                &defs,
+                choice,
+                |game, actor| {
+                    Prompt::SacrificeActivation(
+                        game.sacrifice_activation_prompt_for_payment(actor, source, true)
+                            .unwrap(),
+                    )
+                },
+                |h| {
+                    assert!(h.query_by_label("Choose a target").is_none());
+                    assert!(h.query_by_label("Lightning Bolt").is_none());
+                    click(h, Role::RadioButton, label);
+                    click(h, Role::Button, button);
+                },
+                true,
+            );
+        }
+    }
+}
+
+#[test]
 fn artifact_form_submits_a_player_target_for_tormods_crypt() {
     let defs = mtg_cards::turn_scenario_definitions();
     let source = ObjectId(1);

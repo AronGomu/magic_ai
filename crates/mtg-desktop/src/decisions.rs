@@ -196,6 +196,15 @@ fn names(frame: &Frame, prompt: &Prompt) -> BTreeMap<ObjectId, String> {
     }
     result
 }
+pub(crate) fn activation_effect_label(instructions: &[Instruction]) -> Option<String> {
+    Some(match instructions {
+        [Instruction::ExileOpponentsGraveyards] => "Exile each opponent's graveyard".into(),
+        [Instruction::Draw { count: 1 }] => "Draw a card".into(),
+        [Instruction::Draw { count }] => format!("Draw {count} cards"),
+        _ => return None,
+    })
+}
+
 fn spell_name(s: &Spell) -> String {
     match &s.kind {
         SpellKind::PlayerTrigger { ability } => format!("{} — triggered ability", ability.name()),
@@ -214,7 +223,17 @@ fn spell_name(s: &Spell) -> String {
         } if instructions.as_slice() == [Instruction::Crew] => {
             format!("{source_card} — Crew")
         }
-        SpellKind::TargetedAbility { source_card, .. } | SpellKind::Ability { source_card, .. } => {
+        SpellKind::Ability {
+            source_card,
+            instructions,
+            ..
+        } => format!(
+            "{source_card} — {}",
+            activation_effect_label(instructions)
+                .as_deref()
+                .unwrap_or("activated ability")
+        ),
+        SpellKind::TargetedAbility { source_card, .. } => {
             format!("{source_card} — activated ability")
         }
         _ => "Stack object".into(),
@@ -601,7 +620,8 @@ impl Form {
             Action::GainClassLevel { source, .. } => {
                 format!("Fund the next level of {}", name(&names, *source))
             }
-            Action::ActivateSacrifice { sacrifice, .. } => {
+            Action::ActivateSacrifice { sacrifice, .. }
+            | Action::ActivateSacrificeOption { sacrifice, .. } => {
                 format!("Fund the ability sacrificing {}", name(&names, *sacrifice))
             }
             Action::ActivateTapAbility { source, .. }
@@ -1341,12 +1361,25 @@ impl Form {
                 )
             }
             Prompt::SacrificeActivation(p) => {
-                let sacrifice = if p.candidates == [p.source] {
+                let option = if p.options.is_empty() {
+                    None
+                } else {
+                    ui.heading(format!("Activate {}", name(&names, p.source)));
+                    for option in &p.options {
+                        let label = activation_effect_label(&option.instructions)
+                            .unwrap_or_else(|| format!("Ability {}", option.index + 1));
+                        ui.radio_value(&mut self.mode, Some(option.index), label);
+                    }
+                    Some(p.options.iter().find(|o| Some(o.index) == self.mode)?)
+                };
+                let (candidates, cost) =
+                    option.map_or((&p.candidates, &p.cost), |o| (&o.candidates, &o.cost));
+                let sacrifice = if candidates.as_slice() == [p.source] {
                     ui.heading(format!("Sacrifice {}", name(&names, p.source)));
                     Some(p.source)
                 } else {
                     ui.heading("Choose a permanent to sacrifice");
-                    for &id in &p.candidates {
+                    for &id in candidates {
                         ui.push_id(id.0, |ui| {
                             ui.radio_value(
                                 &mut self.target,
@@ -1356,16 +1389,37 @@ impl Form {
                         });
                     }
                     match self.target {
-                        Some(Target::Object(id)) if p.candidates.contains(&id) => Some(id),
+                        Some(Target::Object(id)) if candidates.contains(&id) => Some(id),
                         _ => None,
                     }
                 };
-                let action = sacrifice.map(|sacrifice| Action::ActivateSacrifice {
-                    source: p.source,
-                    sacrifice,
-                    payment: [0; 6],
+                let action = sacrifice.map(|sacrifice| match option {
+                    Some(o) => Action::ActivateSacrificeOption {
+                        source: p.source,
+                        ability: o.index,
+                        sacrifice,
+                        payment: [0; 6],
+                    },
+                    None => Action::ActivateSacrifice {
+                        source: p.source,
+                        sacrifice,
+                        payment: [0; 6],
+                    },
                 });
-                announce_payment(ui, "Pay and sacrifice", &p.cost, action)
+                let label = if let Some(option) = option {
+                    if !cost.is_zero() {
+                        show_mana_cost(ui, cost);
+                    }
+                    match (option.tap, cost.is_zero()) {
+                        (true, true) => "Tap and sacrifice",
+                        (true, false) => "Pay, tap and sacrifice",
+                        (false, true) => "Sacrifice",
+                        (false, false) => "Pay and sacrifice",
+                    }
+                } else {
+                    "Pay and sacrifice"
+                };
+                announce_payment(ui, label, cost, action)
             }
             Prompt::ArtifactActivation(p) => {
                 if let Some(groups) = &p.same_graveyard {
@@ -1822,7 +1876,26 @@ impl Form {
             }
             Prompt::TriggerTarget(p) => {
                 ui.heading("Triggered ability target");
-                target(ui, &mut self.target, &p.targets, &names);
+                if matches!(
+                    p.ability.kind,
+                    SpellKind::PendingTargetedTrigger {
+                        effect: Effect::ExileGraveyardCard,
+                        ..
+                    }
+                ) {
+                    for object in frame.game.iter().flat_map(|g| &g.state.public_objects) {
+                        let choice = Target::Object(object.id);
+                        if p.targets.contains(&choice) {
+                            ui.radio_value(
+                                &mut self.target,
+                                Some(choice),
+                                graveyard_label(&names, object.id, object.owner),
+                            );
+                        }
+                    }
+                } else {
+                    target(ui, &mut self.target, &p.targets, &names);
+                }
                 if p.minimum == 0 {
                     ui.radio_value(&mut self.target, None, "Choose no target");
                 }

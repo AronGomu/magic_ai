@@ -507,6 +507,7 @@ fn detect_batch(defs: &Definitions, s: &mut Snapshot, entered: &[ObjectId]) -> R
         }
         for trigger in own
             .into_iter()
+            .chain(defs.own_entry_triggers(&object.card).iter().cloned())
             .filter(|_| continuous::printed_abilities(defs, &s.state, *id))
         {
             detected.extend(std::iter::repeat_n(

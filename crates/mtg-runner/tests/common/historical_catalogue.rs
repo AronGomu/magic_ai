@@ -49,6 +49,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Rough",
         "Snow-Covered Island",
         "Snow-Covered Mountain",
+        "Soul-Guide Lantern",
         "Spell Pierce",
         "Spirit of the Labyrinth",
         "Steam Vents",

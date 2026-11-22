@@ -32,19 +32,23 @@ class CoverageIndexTests(unittest.TestCase):
     def test_definition_membership_review_and_qualification_are_independent(self):
         report = build()
         self.assertEqual(report, build())
-        self.assertEqual(report['counts']['turn_definitions'], 160)
+        self.assertEqual(report['counts']['turn_definitions'], 161)
         # Pin the exact live catalogue membership, independently of historical receipts.
         registered = sorted(r['name'] for r in report['cards'] if r['definition_registered'])
         self.assertEqual(hashlib.sha256(json.dumps(registered, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest(),
-                         '5d5d3d7d5a37a28137c1b6a31f756b35aa8fbf883cb96bc24d84a4703280ccc5')
+                         'c6bdcfe6d213b911e4104938385e947946eed4625f89578a18dfe948ad8f12c7')
         for module in ('damage_family', 'cantrip_family', 'graveyard_lands_family',
                        'spells_tokens_family', 'interaction_family', 'combat_family',
                        'delver_family', 'brazen_borrower_family', 'chandra_family', 'bilbo_family',
-                       'engineered_explosives_family', 'ethereal_forager_family'):
+                       'engineered_explosives_family', 'ethereal_forager_family', 'soul_guide_lantern_family'):
             self.assertIn(f'crates/mtg-cards/src/{module}.rs', report['inputs'])
 
         self.assertEqual(report['counts']['reviews'], 68)
         cards = {r['name']: r for r in report['cards']}
+        lantern = cards['Soul-Guide Lantern']
+        self.assertTrue(lantern['definition_registered'])
+        self.assertEqual(lantern['oracle_id'], '1b5e6560-ff2e-4475-96cb-63f64c8a86db')
+        self.assertFalse(lantern['whole_card_or_deck_certified'])
         explosives = cards['Engineered Explosives']
         self.assertTrue(explosives['definition_registered'])
         self.assertEqual(explosives['oracle_id'], '95fd897e-9086-42c4-8e0d-61bb02333c5f')

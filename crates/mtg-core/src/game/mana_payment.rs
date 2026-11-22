@@ -175,6 +175,7 @@ impl Action {
             | Self::Fortify { payment, .. }
             | Self::GainClassLevel { payment, .. }
             | Self::ActivateSacrifice { payment, .. }
+            | Self::ActivateSacrificeOption { payment, .. }
             | Self::ActivateArtifactReturn { payment, .. }
             | Self::ActivateChannel { payment, .. }
             | Self::ActivateTapAbility { payment, .. }
@@ -307,6 +308,7 @@ fn check_window(game: &Game<'_>, actor: Player, action: &Action) -> Result<(), E
         | Action::Fortify { .. }
         | Action::GainClassLevel { .. }
         | Action::ActivateSacrifice { .. }
+        | Action::ActivateSacrificeOption { .. }
         | Action::ActivateArtifactReturn { .. }
         | Action::ActivateChannel { .. }
         | Action::ActivateTapAbility { .. } => game.require_priority(actor),

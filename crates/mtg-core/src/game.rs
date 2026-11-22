@@ -14,7 +14,7 @@ pub use artifacts::{
 mod channel;
 pub use channel::{ChannelAbility, ChannelActivationPrompt, ChannelEffect};
 mod sacrifice;
-pub use sacrifice::{SacrificeAbility, SacrificeActivationPrompt};
+pub use sacrifice::{SacrificeAbility, SacrificeActivationOption, SacrificeActivationPrompt};
 mod casting;
 mod countering;
 mod damageable;
@@ -211,6 +211,7 @@ pub enum Effect {
         draw: usize,
     },
     ExileTargetGraveyard,
+    ExileGraveyardCard,
     ExileLinkedGraveyardCard {
         link: ExileLink,
     },
@@ -1085,6 +1086,12 @@ pub enum Action {
     },
     ActivateSacrifice {
         source: ObjectId,
+        sacrifice: ObjectId,
+        payment: [u16; 6],
+    },
+    ActivateSacrificeOption {
+        source: ObjectId,
+        ability: usize,
         sacrifice: ObjectId,
         payment: [u16; 6],
     },
@@ -2068,7 +2075,29 @@ impl<'a> Game<'a> {
                 source,
                 sacrifice,
                 payment,
-            } => sacrifice::activate(self.definitions, s, actor, *source, *sacrifice, payment)?,
+            } => sacrifice::activate(
+                self.definitions,
+                s,
+                actor,
+                *source,
+                None,
+                *sacrifice,
+                payment,
+            )?,
+            Action::ActivateSacrificeOption {
+                source,
+                ability,
+                sacrifice,
+                payment,
+            } => sacrifice::activate(
+                self.definitions,
+                s,
+                actor,
+                *source,
+                Some(*ability),
+                *sacrifice,
+                payment,
+            )?,
             Action::ActivateChannel {
                 source,
                 target,
@@ -2416,6 +2445,12 @@ impl<'a> Game<'a> {
                                             s,
                                             Some(player),
                                         )?;
+                                    }
+                                    Effect::ExileGraveyardCard => {
+                                        let Target::Object(card) = target else {
+                                            unreachable!()
+                                        };
+                                        zones::move_object(self.definitions, s, card, Zone::Exile)?;
                                     }
                                     Effect::ExileLinkedGraveyardCard { link } => {
                                         let Target::Object(card) = target else {
@@ -3052,8 +3087,10 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
             if damageable::is_type(definitions, &s.state, id, CardType::Artifact)
                 || damageable::is_type(definitions, &s.state, id, CardType::Creature)),
         Effect::SearchGraveyardCardName => named_search::legal_target(definitions, s, target),
-        Effect::ExileLinkedGraveyardCard { .. } => matches!(target, Target::Object(id)
-            if s.state.objects.get(&id).is_some_and(|o| o.zone == Zone::Graveyard && o.is_card())),
+        Effect::ExileGraveyardCard | Effect::ExileLinkedGraveyardCard { .. } => {
+            matches!(target, Target::Object(id)
+            if s.state.objects.get(&id).is_some_and(|o| o.zone == Zone::Graveyard && o.is_card()))
+        }
         Effect::TargetPlayerDiscard { .. }
         | Effect::LookAndDelayedDraw { .. }
         | Effect::LookAtRandomHandCardAndDelayedDraw { .. }
