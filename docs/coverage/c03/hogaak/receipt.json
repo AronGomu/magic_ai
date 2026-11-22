@@ -1,0 +1,247 @@
+{
+  "draft_dispositions": {
+    "coverage-draft.log": "Live count and digest required updating for the new registration",
+    "focused-draft.log": "Rust test closure needed an explicit type and Memnite was absent from the stock catalogue. Final windows use stock Ornithopter in both engines",
+    "forge-draft": "The harness restricted the origin query to alternative costs and left the primer activator unset",
+    "forge-draft2": "Eight earlier windows passed with Memnite and a Lotus Petal primer",
+    "rust-guard-draft": "The compiled catalogue count guard required 185 after registration",
+    "xmage-draft": "Adapter used Java features outside XMage test source compatibility",
+    "xmage-draft2": "Six windows and both originals passed. Lotus Petal in the taxed fixture triggered an unrelated native mana-color choice before the scripted delve choices"
+  },
+  "evidence": [
+    {
+      "path": "docs/coverage/c03/hogaak/identity-a01.json",
+      "sha256": "7fa6bd25228c1df743941acc2a86b4baba5121193d4324e2a3e8d5180bd2ee45"
+    },
+    {
+      "path": "docs/coverage/c03/hogaak/comparison.json",
+      "sha256": "caec6ec80117a8df28d583f35d703179a5ebb19048038d63b4ec6e091fb63fc6"
+    },
+    {
+      "path": "docs/coverage/c03/hogaak/raw.tar.gz",
+      "sha256": "f13950c9e0a57337447e64c6dbf15938deebfab05cf706e7ed4e4094793c1f1d"
+    }
+  ],
+  "isolation": {
+    "desktop": "In-memory egui and application-local AccessKit events, plus the headless diagnostic binary",
+    "live_desktop_acceptance": "pending",
+    "native": "Disposable pinned source archives, private Maven caches, headless JVMs",
+    "workspaces": "Headless processes with private runtime paths and no host display or session socket"
+  },
+  "native": {
+    "forge": {
+      "adapter_sha256": "78a8cc1f25ac359ab99365a4d9beb7e5a12ead0653ae3cadb4da381bc7afb231",
+      "archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78  -",
+      "exact_projection_matches": 8,
+      "input_sha256": "bd9c48d3715981d60682be0aee05ad6a323a65524f44dc2193fa84f72b3b15b1",
+      "lock": [
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+        "Queued:2026-11-22T16:43:51Z",
+        "Acquired:2026-11-22T16:55:09Z",
+        "Released:2026-11-22T16:55:46Z"
+      ],
+      "pin": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "project": {
+        "commit": "b57ac3e92c05a4edb5f5b40b5dd7f324c3d4124d",
+        "tree": "2c724675a6584b00725746444a1646a4fc27f346"
+      },
+      "test_cases": {
+        "forge.ai.simulation.MagicAiHogaakTest": [
+          "hogaak[{\"name\":\"hand-mixed\",\"origin\":\"Hand\",\"convoke\":[\"Stitcher's Supplier\",\"Grizzly Bears\",\"Ornithopter\"],\"graveyard\":[\"Ponder\",\"Island\",\"Mountain\",\"Swamp\",\"Brainstorm\"],\"delve\":[\"Ponder\",\"Island\",\"Mountain\",\"Swamp\"],\"taxed\":false}, 0](1)",
+          "hogaak[{\"name\":\"hand-mixed\",\"origin\":\"Hand\",\"convoke\":[\"Stitcher's Supplier\",\"Grizzly Bears\",\"Ornithopter\"],\"graveyard\":[\"Ponder\",\"Island\",\"Mountain\",\"Swamp\",\"Brainstorm\"],\"delve\":[\"Ponder\",\"Island\",\"Mountain\",\"Swamp\"],\"taxed\":false}, 1](2)",
+          "hogaak[{\"name\":\"graveyard-all-delve\",\"origin\":\"Graveyard\",\"convoke\":[\"Grizzly Bears\",\"Grizzly Bears\"],\"graveyard\":[\"Ponder\",\"Island\",\"Mountain\",\"Swamp\",\"Brainstorm\"],\"delve\":[\"Ponder\",\"Island\",\"Mountain\",\"Swamp\",\"Brainstorm\"],\"taxed\":false}, 0](3)",
+          "hogaak[{\"name\":\"graveyard-all-delve\",\"origin\":\"Graveyard\",\"convoke\":[\"Grizzly Bears\",\"Grizzly Bears\"],\"graveyard\":[\"Ponder\",\"Island\",\"Mountain\",\"Swamp\",\"Brainstorm\"],\"delve\":[\"Ponder\",\"Island\",\"Mountain\",\"Swamp\",\"Brainstorm\"],\"taxed\":false}, 1](4)",
+          "hogaak[{\"name\":\"graveyard-all-convoke\",\"origin\":\"Graveyard\",\"convoke\":[\"Grizzly Bears\",\"Grizzly Bears\",\"Ornithopter\",\"Ornithopter\",\"Ornithopter\",\"Ornithopter\",\"Ornithopter\"],\"graveyard\":[],\"delve\":[],\"taxed\":false}, 0](5)",
+          "hogaak[{\"name\":\"graveyard-all-convoke\",\"origin\":\"Graveyard\",\"convoke\":[\"Grizzly Bears\",\"Grizzly Bears\",\"Ornithopter\",\"Ornithopter\",\"Ornithopter\",\"Ornithopter\",\"Ornithopter\"],\"graveyard\":[],\"delve\":[],\"taxed\":false}, 1](6)",
+          "hogaak[{\"name\":\"graveyard-taxed\",\"origin\":\"Graveyard\",\"convoke\":[\"Stitcher's Supplier\",\"Grizzly Bears\",\"Ornithopter\"],\"graveyard\":[\"Ponder\",\"Island\",\"Mountain\",\"Swamp\",\"Brainstorm\"],\"delve\":[\"Ponder\",\"Island\",\"Mountain\",\"Swamp\",\"Brainstorm\"],\"taxed\":true}, 0](7)",
+          "hogaak[{\"name\":\"graveyard-taxed\",\"origin\":\"Graveyard\",\"convoke\":[\"Stitcher's Supplier\",\"Grizzly Bears\",\"Ornithopter\"],\"graveyard\":[\"Ponder\",\"Island\",\"Mountain\",\"Swamp\",\"Brainstorm\"],\"delve\":[\"Ponder\",\"Island\",\"Mountain\",\"Swamp\",\"Brainstorm\"],\"taxed\":true}, 1](8)"
+        ]
+      }
+    },
+    "xmage": {
+      "adapter_sha256": "d33053834a124ebad6b6fbb0d5b999d1e7326d25470d3152f1ec50f0e1afa409",
+      "archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d  -",
+      "exact_projection_matches": 8,
+      "input_sha256": "bd9c48d3715981d60682be0aee05ad6a323a65524f44dc2193fa84f72b3b15b1",
+      "lock": [
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+        "Queued:2026-11-22T16:43:51Z",
+        "Acquired:2026-11-22T16:55:46Z",
+        "Released:2026-11-22T16:57:10Z"
+      ],
+      "pin": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "project": {
+        "commit": "b57ac3e92c05a4edb5f5b40b5dd7f324c3d4124d",
+        "tree": "2c724675a6584b00725746444a1646a4fc27f346"
+      },
+      "test_cases": {
+        "org.mage.test.cards.abilities.keywords.ConvokeTest": [
+          "test_Other_CastFromGraveayrd_Convoke",
+          "test_Other_CastFromGraveayrd_ConvokeAndDelve"
+        ],
+        "org.mage.test.magicai.MagicAiHogaakTest": [
+          "hogaak[0, seat=0]",
+          "hogaak[1, seat=1]",
+          "hogaak[2, seat=0]",
+          "hogaak[3, seat=1]",
+          "hogaak[4, seat=0]",
+          "hogaak[5, seat=1]",
+          "hogaak[6, seat=0]",
+          "hogaak[7, seat=1]"
+        ]
+      }
+    }
+  },
+  "qualification_granted": false,
+  "repeat": "Rust recordings and comparison projections were identical byte for byte",
+  "rust_binary_sha256": [
+    "b93a264e8b58b5c9662f4403565c393333906dc8c4d53e07031be603b20e828f  mtg-runner",
+    "de6726699e16424b79e69d378bad6da06c53482803e1da0b68d1a07022031622  mtg-desktop"
+  ],
+  "rust_build_lock": [
+    "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+    "Queued:2026-11-22T16:55:29Z",
+    "Acquired:2026-11-22T16:57:52Z",
+    "Released:2026-11-22T17:03:28Z"
+  ],
+  "rust_captures": {
+    "binaries": {
+      "command": "cargo build --offline --locked -p mtg-runner -p mtg-desktop --bins",
+      "exit": 0,
+      "log_sha256": "a11a1de8037a032bda7e33f88e31dc898d0129cfe94956add639cd289d2ce985"
+    },
+    "cards-policy-replay": {
+      "command": "cargo test --offline --locked -p mtg-cards -p mtg-policy -p mtg-replay --tests",
+      "exit": 0,
+      "log_sha256": "c19eb87eb810afb49f1a65a31a0e43cf94daeeb98e4d9c2a4c0e85ac4a29ac48"
+    },
+    "catalogue-base": {
+      "command": "catalogue /var/tmp/hogaak-validation.VNrRcM/hogaak-base.T7tc35/target /var/tmp/hogaak-validation.VNrRcM/hogaak-base.T7tc35/base-catalogue /var/tmp/hogaak-validation.VNrRcM/rust/base-catalogue.txt",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "catalogue-base-build": {
+      "command": "env CARGO_TARGET_DIR=/var/tmp/hogaak-validation.VNrRcM/hogaak-base.T7tc35/target cargo build --offline --locked --manifest-path /var/tmp/hogaak-validation.VNrRcM/hogaak-base.T7tc35/Cargo.toml -p mtg-cards",
+      "exit": 0,
+      "log_sha256": "0434bc507b9fe3c4c4f41d79197ec25993ca56a84f640ec26795d81cd81a2173"
+    },
+    "catalogue-current": {
+      "command": "catalogue /var/tmp/hogaak-validation.VNrRcM/target /var/tmp/hogaak-validation.VNrRcM/hogaak-base.T7tc35/current-catalogue /var/tmp/hogaak-validation.VNrRcM/rust/current-catalogue.txt",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "catalogue-current-build": {
+      "command": "cargo build --offline --locked -p mtg-cards",
+      "exit": 0,
+      "log_sha256": "af1d2cf35aacaf94dd1c8a40bb1eb81981171b00ae7b6668106f5acb3a38e60c"
+    },
+    "clippy": {
+      "command": "cargo clippy --offline --locked --workspace --all-targets --all-features -- -D warnings",
+      "exit": 0,
+      "log_sha256": "627761ac657c7e045d4bb8964e27d870462cc5727b295e989fc51acb85f3c1d0"
+    },
+    "coverage": {
+      "command": "env PYTHONPATH=/home/aron/.t3/worktrees/Magic_AI/t3-e1c5455b-b4346a1faaa8530d/tools python3 -m unittest test_coverage_index test_coverage_reconcile test_c03_backlog test_selected_pool_freeze",
+      "exit": 0,
+      "log_sha256": "f2197c1f3397790e858efbf02416ecc20e50d0afe0e4b405ad9500e1b9495b44"
+    },
+    "desktop": {
+      "command": "cargo test --offline --locked -p mtg-desktop --features gui-tests --test decision_forms --test replay",
+      "exit": 0,
+      "log_sha256": "b190c274d9f68ea4cb27ced88a2f7438ff14553da6a9be91a6acc1417b96fa18"
+    },
+    "focused": {
+      "command": "focused /var/tmp/hogaak-validation.VNrRcM/rust",
+      "exit": 0,
+      "log_sha256": "32cd8e152263191ce833f46cd47f11075be953ca24c4e07a450f1d4a2a83853f"
+    },
+    "formatting": {
+      "command": "cargo fmt --all -- --check",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "frozen-pool": {
+      "command": "python3 tools/freeze_selected_pool.py --verify data/selected-pool/frozen",
+      "exit": 0,
+      "log_sha256": "bdc8cd9729634c8da227111217797615486d5b283bbf364115396f9b884b20d7"
+    },
+    "generated-c03": {
+      "command": "python3 tools/generate_c03_backlog.py --verify",
+      "exit": 0,
+      "log_sha256": "9a34e4f2ece79c2c6a8fe4970351347b55f08998541645baf53afee2b3753367"
+    },
+    "historical-replays": {
+      "command": "cargo test --offline --locked -p mtg-runner --test bowmasters --test devour --test gust --test mill_watchers --test pashalik --test radiation --test supplier",
+      "exit": 0,
+      "log_sha256": "dace896db1dfb755acb107d6fd82d8373c8561c6251ea7a342619617581dfcc9"
+    },
+    "identity": {
+      "command": "python3 tools/hogaak/audit.py identity /var/tmp/hogaak-validation.VNrRcM/rust/base-catalogue.txt /var/tmp/hogaak-validation.VNrRcM/rust/current-catalogue.txt /var/tmp/hogaak-validation.VNrRcM/rust/identity-a01.json",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "libraries": {
+      "command": "cargo test --offline --locked --workspace --lib",
+      "exit": 0,
+      "log_sha256": "d43c7ed2256da34f949a3f2ac1fe5da83a19a9b4af796e47dcd1bf538a5ac4c0"
+    },
+    "preserved-coverage": {
+      "command": "python3 tools/verify_coverage_reconcile.py --mode historical",
+      "exit": 0,
+      "log_sha256": "6aefc63ed127804265f4444669ff14ccc35f6e932d7b0cfa1207b4414165ecdb"
+    },
+    "repeat": {
+      "command": "focused /var/tmp/hogaak-validation.VNrRcM/rust/repeat",
+      "exit": 0,
+      "log_sha256": "32cd8e152263191ce833f46cd47f11075be953ca24c4e07a450f1d4a2a83853f"
+    },
+    "replay-readers": {
+      "command": "python3 tools/hogaak/verify-replays.py /var/tmp/hogaak-validation.VNrRcM/rust /var/tmp/hogaak-validation.VNrRcM/target/debug",
+      "exit": 0,
+      "log_sha256": "acf3568047f8b16840337fce56cde0fd2903140839b7f44880f444b6a33a2d32"
+    }
+  },
+  "rust_project": {
+    "commit": "d46d1acfebcbd4f7fe248c2c31bfecf223f47384",
+    "tree": "9117229fcde394f9d936a6af624943b54912ca71"
+  },
+  "rust_suites": {
+    "cards-policy-replay": {
+      "ignored": 0,
+      "passed": 273
+    },
+    "desktop": {
+      "ignored": 0,
+      "passed": 67
+    },
+    "focused": {
+      "ignored": 0,
+      "passed": 5
+    },
+    "historical-replays": {
+      "ignored": 0,
+      "passed": 27
+    },
+    "libraries": {
+      "ignored": 8,
+      "passed": 707
+    }
+  },
+  "strict_replay": {
+    "desktop_inspections_verified": 14,
+    "desktop_perspectives_verified": 240,
+    "engine_source_hash": "8bc982954e63a0366473c67dbe88555f7c9a7a10b398a0aa4311b0ea17058d91",
+    "runner_checkpoints_verified": 120,
+    "runner_recordings_verified": 14,
+    "stock_definitions_content_hash": "64cf7ed0a7565532d4edac779048e5f2362af293e439cec69a5a37277be0e914",
+    "tampered_payloads_rejected_by_both_readers": [
+      "duplicate-convoker",
+      "wrong-second-seat-observation"
+    ]
+  },
+  "task_base": "dcc083ca2eb9b8a0380c389406aab8886632aa10",
+  "toolchains": {
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)"
+  }
+}
