@@ -239,7 +239,6 @@ public class MagicAiDryadArborTest extends CardTestPlayerBase {
             row.addProperty("activation_stack", game.getStack().size());
         });
         addTarget(a, name);
-        addTarget(a, TestPlayer.TARGET_SKIP);
         waitStackResolved(1, MAIN, a);
         runCode("Arbor entered through native search", 1, MAIN, a, (info, player, game) -> {
             Permanent arbor = permanent(player, name, game);
