@@ -9,9 +9,6 @@ fixture=fixtures/hogaak
 base=dcc083ca2eb9b8a0380c389406aab8886632aa10
 lock="$(git rev-parse --path-format=absolute --git-common-dir)/magic-ai-serial-build.lock"
 mkdir "$out" "$out/repeat"
-git rev-parse HEAD 'HEAD^{tree}' >"$out/project.revision"
-git status --porcelain --untracked-files=all -- crates data "$fixture" "$scope" \
-    Cargo.toml Cargo.lock tools/test_coverage_index.py >"$out/project-source.status"
 rustc --version >"$out/rustc.version"
 cargo --version >"$out/cargo.version"
 
@@ -30,6 +27,11 @@ cleanup() {
     date -u +Released:%FT%TZ >>"$out/build-lock.log"
 }
 trap cleanup EXIT
+
+git rev-parse HEAD 'HEAD^{tree}' >"$out/project.revision"
+git status --porcelain --untracked-files=all -- crates data "$fixture" "$scope" \
+    Cargo.toml Cargo.lock tools/test_coverage_index.py >"$out/project-source.status"
+test ! -s "$out/project-source.status"
 
 unset DISPLAY WAYLAND_DISPLAY WAYLAND_SOCKET XAUTHORITY DBUS_SESSION_BUS_ADDRESS
 unset SWAYSOCK HYPRLAND_INSTANCE_SIGNATURE
@@ -102,3 +104,6 @@ capture coverage env PYTHONPATH="$root/tools" python3 -m unittest \
 capture frozen-pool python3 tools/freeze_selected_pool.py --verify data/selected-pool/frozen
 capture generated-c03 python3 tools/generate_c03_backlog.py --verify
 capture preserved-coverage python3 tools/verify_coverage_reconcile.py --mode historical
+git rev-parse HEAD 'HEAD^{tree}' | cmp - "$out/project.revision"
+git status --porcelain --untracked-files=all -- crates data "$fixture" "$scope" \
+    Cargo.toml Cargo.lock tools/test_coverage_index.py | cmp - "$out/project-source.status"
