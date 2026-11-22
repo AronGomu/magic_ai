@@ -61,6 +61,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Soporific Springs",
         "Preordain",
         "Petty Theft",
+        "Powder Keg",
         "Prismari Charm",
         "Pyroclasm",
         "Red Elemental Blast",

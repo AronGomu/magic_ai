@@ -183,10 +183,28 @@ pub(super) fn of_type(
     Ok(())
 }
 
-pub(super) fn nonlands_with_mana_value(
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum CounterSweepFilter {
+    Nonland,
+    ArtifactOrCreature,
+}
+
+impl CounterSweepFilter {
+    pub fn matches(self, types: &BTreeSet<CardType>) -> bool {
+        match self {
+            Self::Nonland => !types.contains(&CardType::Land),
+            Self::ArtifactOrCreature => {
+                types.contains(&CardType::Artifact) || types.contains(&CardType::Creature)
+            }
+        }
+    }
+}
+
+pub(super) fn matching_mana_value(
     defs: &Definitions,
     s: &mut Snapshot,
     value: u32,
+    filter: CounterSweepFilter,
 ) -> Result<(), Error> {
     let ids: Vec<_> = s
         .state
@@ -195,7 +213,7 @@ pub(super) fn nonlands_with_mana_value(
         .filter(|o| {
             o.zone == Zone::Battlefield
                 && s.mana_value(defs, o) == value
-                && !continuous::types(defs, &s.state, o.id).contains(&CardType::Land)
+                && filter.matches(&continuous::types(defs, &s.state, o.id))
         })
         .map(|o| o.id)
         .collect();

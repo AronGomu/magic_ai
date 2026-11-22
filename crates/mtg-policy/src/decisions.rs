@@ -192,6 +192,9 @@ impl TurnPolicy {
             ResolutionPrompt::MayPutGraveyardCardOnLibraryTop { .. } => {
                 ResolutionChoice::PutGraveyardCardOnLibraryTop { put_card: true }
             }
+            ResolutionPrompt::MayPutCountersOnSource { .. } => {
+                ResolutionChoice::PutCountersOnSource { put: true }
+            }
             ResolutionPrompt::MayMill { .. } => ResolutionChoice::MayMill { mill: true },
             ResolutionPrompt::PutMilledCardInHand { cards, .. } => {
                 budget.spend(cards.len() as u64)?;

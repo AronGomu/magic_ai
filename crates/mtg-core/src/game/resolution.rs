@@ -150,6 +150,12 @@ pub enum Instruction {
         #[serde(default, skip_serializing_if = "Option::is_none")]
         last_known: Option<u16>,
     },
+    /// Bound to the source's counter total when it is sacrificed as a cost.
+    DestroyArtifactsAndCreaturesWithManaValueEqualToSourceCounters {
+        counter: crate::CounterKind,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        last_known: Option<u16>,
+    },
     /// Mill as many as possible; an empty library does not cause a failed draw.
     Mill {
         count: usize,
@@ -274,6 +280,10 @@ pub enum Instruction {
         kind: crate::CounterKind,
         amount: u16,
     },
+    MayPutCountersOnSource {
+        kind: crate::CounterKind,
+        amount: u16,
+    },
     CreateToken {
         token: String,
         may_attach_source: bool,
@@ -365,6 +375,21 @@ pub enum LookChoice {
     },
     Scry,
 }
+impl Instruction {
+    pub fn source_counter_sweep(&self) -> Option<(crate::CounterKind, CounterSweepFilter)> {
+        match self {
+            Self::DestroyNonlandsWithManaValueEqualToSourceCounters { counter, .. } => {
+                Some((*counter, CounterSweepFilter::Nonland))
+            }
+            Self::DestroyArtifactsAndCreaturesWithManaValueEqualToSourceCounters {
+                counter,
+                ..
+            } => Some((*counter, CounterSweepFilter::ArtifactOrCreature)),
+            _ => None,
+        }
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum ResolutionChoice {
     ChooseManaColor {
@@ -401,6 +426,9 @@ pub enum ResolutionChoice {
     },
     PutGraveyardCardOnLibraryTop {
         put_card: bool,
+    },
+    PutCountersOnSource {
+        put: bool,
     },
     MayMill {
         mill: bool,
@@ -533,6 +561,12 @@ pub enum ResolutionPrompt {
     MayPutGraveyardCardOnLibraryTop {
         actor: Player,
         target: ObjectId,
+    },
+    MayPutCountersOnSource {
+        actor: Player,
+        source: ObjectId,
+        kind: crate::CounterKind,
+        amount: u16,
     },
     MayMill {
         actor: Player,
@@ -730,6 +764,7 @@ impl ResolutionPrompt {
             Self::ReturnSourceToHand { actor, .. }
             | Self::ReturnLinkedCardToHand { actor, .. }
             | Self::MayPutGraveyardCardOnLibraryTop { actor, .. }
+            | Self::MayPutCountersOnSource { actor, .. }
             | Self::MayMill { actor, .. }
             | Self::PutMilledCardInHand { actor, .. } => *actor,
             Self::ExilePlayPermission { actor, .. } => *actor,
@@ -791,6 +826,11 @@ enum Pending {
     },
     MayPutGraveyardCardOnLibraryTop {
         target: ObjectId,
+    },
+    MayPutCountersOnSource {
+        source: ObjectId,
+        kind: crate::CounterKind,
+        amount: u16,
     },
     MayMillThenPutCardInHand {
         count: usize,
@@ -1198,6 +1238,16 @@ impl<'a> Game<'a> {
                     target: *target,
                 }
             }
+            Pending::MayPutCountersOnSource {
+                source,
+                kind,
+                amount,
+            } => ResolutionPrompt::MayPutCountersOnSource {
+                actor,
+                source: *source,
+                kind: *kind,
+                amount: *amount,
+            },
             Pending::MayMillThenPutCardInHand { count, .. } => ResolutionPrompt::MayMill {
                 actor,
                 count: *count,
@@ -2280,6 +2330,24 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                 }
                 None
             }
+            Some(Instruction::MayPutCountersOnSource { kind, amount }) => s
+                .resolving
+                .as_ref()
+                .unwrap()
+                .spell
+                .kind
+                .source()
+                .filter(|source| {
+                    s.state
+                        .objects
+                        .get(source)
+                        .is_some_and(|object| object.zone == Zone::Battlefield)
+                })
+                .map(|source| Pending::MayPutCountersOnSource {
+                    source,
+                    kind,
+                    amount,
+                }),
             Some(Instruction::CreateToken {
                 token,
                 may_attach_source,
@@ -2526,7 +2594,20 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                 ..
             }) => {
                 let value = u32::from(last_known.ok_or(Error::Choice)?);
-                destruction::nonlands_with_mana_value(defs, s, value)?;
+                destruction::matching_mana_value(defs, s, value, CounterSweepFilter::Nonland)?;
+                None
+            }
+            Some(Instruction::DestroyArtifactsAndCreaturesWithManaValueEqualToSourceCounters {
+                last_known,
+                ..
+            }) => {
+                let value = u32::from(last_known.ok_or(Error::Choice)?);
+                destruction::matching_mana_value(
+                    defs,
+                    s,
+                    value,
+                    CounterSweepFilter::ArtifactOrCreature,
+                )?;
                 None
             }
             Some(Instruction::Draw { count }) => {
@@ -2766,6 +2847,20 @@ pub(super) fn choose(
         ) => {
             if *put_card {
                 zones::move_to_library_top(defs, s, *target)?;
+            }
+        }
+        (
+            Pending::MayPutCountersOnSource {
+                source,
+                kind,
+                amount,
+            },
+            ResolutionChoice::PutCountersOnSource { put },
+        ) => {
+            if *put {
+                s.state
+                    .add_permanent_counters(*source, *kind, *amount)
+                    .map_err(|_| Error::Capacity)?;
             }
         }
         (

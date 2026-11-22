@@ -32,11 +32,11 @@ class CoverageIndexTests(unittest.TestCase):
     def test_definition_membership_review_and_qualification_are_independent(self):
         report = build()
         self.assertEqual(report, build())
-        self.assertEqual(report['counts']['turn_definitions'], 188)
+        self.assertEqual(report['counts']['turn_definitions'], 189)
         # Pin the exact live catalogue membership, independently of historical receipts.
         registered = sorted(r['name'] for r in report['cards'] if r['definition_registered'])
         self.assertEqual(hashlib.sha256(json.dumps(registered, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest(),
-                         '80ae63ea1d963149d12950a3c698846fc188f0554158b4516fd27dda3143d1e9')
+                         '5ba8999691a66cc900a289489f7fd86824cbca18de5a98ec20a24472d12f48b0')
         for module in ('damage_family', 'cantrip_family', 'graveyard_lands_family',
                        'spells_tokens_family', 'interaction_family', 'combat_family',
                        'delver_family', 'brazen_borrower_family', 'chandra_family', 'bilbo_family',
@@ -148,6 +148,10 @@ class CoverageIndexTests(unittest.TestCase):
         self.assertTrue(silence['definition_registered'])
         self.assertEqual(silence['bulk_oracle_matches'], ['e670d1c9-5e28-4df8-aad9-d08d19dc74e9'])
         self.assertFalse(silence['whole_card_or_deck_certified'])
+        keg = cards['Powder Keg']
+        self.assertTrue(keg['definition_registered'])
+        self.assertEqual(keg['bulk_oracle_matches'], ['ca1144c2-49a3-49b4-9085-3094141769ea'])
+        self.assertFalse(keg['whole_card_or_deck_certified'])
         lantern = cards['Soul-Guide Lantern']
         self.assertTrue(lantern['definition_registered'])
         self.assertEqual(lantern['oracle_id'], '1b5e6560-ff2e-4475-96cb-63f64c8a86db')

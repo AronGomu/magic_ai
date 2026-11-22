@@ -583,12 +583,10 @@ impl Definitions {
             ));
         }
         if !ability.sacrifice_source
-            && ability.instructions.iter().any(|instruction| {
-                matches!(
-                    instruction,
-                    Instruction::DestroyNonlandsWithManaValueEqualToSourceCounters { .. }
-                )
-            })
+            && ability
+                .instructions
+                .iter()
+                .any(|instruction| instruction.source_counter_sweep().is_some())
         {
             return Err(Error::Unsupported(
                 "counter-based destruction requires self-sacrifice".into(),

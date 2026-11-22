@@ -1,0 +1,72 @@
+[
+  {
+    "name": "zero-fuses",
+    "own": ["Mishra's Bauble"],
+    "opponent": ["Dryad Arbor", "Engineered Explosives", "Grizzly Bears", "Ornithopter"],
+    "own_graveyard": ["Mishra's Bauble", "Powder Keg"],
+    "opponent_graveyard": ["Dryad Arbor", "Engineered Explosives", "Ornithopter"]
+  },
+  {
+    "name": "one-fuse",
+    "upkeep": ["put"],
+    "opponent": ["Grafdigger's Cage", "Tamiyo, Inquisitive Student", "Up the Beanstalk"],
+    "own_graveyard": ["Powder Keg"],
+    "opponent_graveyard": ["Grafdigger's Cage", "Tamiyo, Inquisitive Student"]
+  },
+  {
+    "name": "decline-second-fuse",
+    "upkeep": ["put", "decline"],
+    "own": ["Grafdigger's Cage"],
+    "opponent": ["Grizzly Bears", "Tamiyo, Inquisitive Student"],
+    "own_graveyard": ["Grafdigger's Cage", "Powder Keg"],
+    "opponent_graveyard": ["Tamiyo, Inquisitive Student"]
+  },
+  {
+    "name": "two-fuses-with-replacement",
+    "upkeep": ["put", "put"],
+    "own": ["Torpor Orb"],
+    "opponent": ["Dauthi Voidwalker", "Grizzly Bears", "Up the Beanstalk"],
+    "own_exile": ["Powder Keg", "Torpor Orb"],
+    "opponent_graveyard": ["Dauthi Voidwalker", "Grizzly Bears"]
+  },
+  {
+    "name": "stifled-upkeep",
+    "upkeep": ["counter"],
+    "opponent": ["Grafdigger's Cage", "Ornithopter"],
+    "own_graveyard": ["Powder Keg"],
+    "opponent_graveyard": ["Ornithopter", "Stifle"]
+  },
+  {
+    "name": "sacrifice-before-fuse",
+    "upkeep": ["activate"],
+    "opponent": ["Grafdigger's Cage", "Ornithopter"],
+    "own_graveyard": ["Powder Keg"],
+    "opponent_graveyard": ["Ornithopter"]
+  },
+  {
+    "name": "stifled-activation",
+    "upkeep": ["put"],
+    "activation": "countered",
+    "opponent": ["Grafdigger's Cage", "Ornithopter"],
+    "own_graveyard": ["Powder Keg"],
+    "opponent_graveyard": ["Stifle"]
+  },
+  {
+    "name": "opposing-upkeep",
+    "activation": "opposing",
+    "opponent": ["Dryad Arbor", "Ornithopter"],
+    "own_graveyard": ["Powder Keg"],
+    "opponent_graveyard": ["Dryad Arbor", "Ornithopter"]
+  },
+  {
+    "name": "null-rod",
+    "upkeep": ["put"],
+    "activation": "blocked",
+    "opponent": ["Grafdigger's Cage", "Null Rod"]
+  },
+  {
+    "name": "empty-sweep",
+    "opponent": ["Grizzly Bears", "Up the Beanstalk"],
+    "own_graveyard": ["Powder Keg"]
+  }
+]

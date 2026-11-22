@@ -47,6 +47,7 @@ pub enum CounterKind {
     Stun,
     Charge,
     MinusOneMinusOne,
+    Fuse,
 }
 impl CounterKind {
     pub fn label(self) -> &'static str {
@@ -59,6 +60,7 @@ impl CounterKind {
             Self::Stun => "Stun",
             Self::Charge => "Charge",
             Self::MinusOneMinusOne => "-1/-1",
+            Self::Fuse => "Fuse",
         }
     }
 }

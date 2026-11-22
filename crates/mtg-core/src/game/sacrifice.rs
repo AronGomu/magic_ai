@@ -18,6 +18,8 @@ pub struct SacrificeActivationPrompt {
     pub actor: Player,
     pub source: ObjectId,
     /// For multiple abilities, the first available option supplies these fields.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub tap: bool,
     pub candidates: Vec<ObjectId>,
     pub cost: ManaCost,
     pub available: [u16; 6],
@@ -123,6 +125,7 @@ impl Game<'_> {
             return Ok(SacrificeActivationPrompt {
                 actor,
                 source,
+                tap: ability.tap,
                 candidates: legal_candidates(ability)?,
                 cost: ability.cost.clone(),
                 available,
@@ -147,6 +150,7 @@ impl Game<'_> {
         Ok(SacrificeActivationPrompt {
             actor,
             source,
+            tap: first.tap,
             candidates: first.candidates.clone(),
             cost: first.cost.clone(),
             available,
@@ -203,17 +207,15 @@ pub(super) fn activate(
         if let Instruction::DestroyNonlandsWithManaValueEqualToSourceCounters {
             counter,
             last_known,
+        }
+        | Instruction::DestroyArtifactsAndCreaturesWithManaValueEqualToSourceCounters {
+            counter,
+            last_known,
         } = instruction
         {
             // CR 608.2h: the sacrifice removes this exact identity. Copying
             // the ability preserves the pre-departure count even if the card returns.
-            *last_known = Some(
-                s.state.objects[&source]
-                    .counters
-                    .get(counter)
-                    .copied()
-                    .unwrap_or(0),
-            );
+            *last_known = Some(s.state.objects[&source].counter_count(*counter));
         }
     }
     s.stack.push(Spell {

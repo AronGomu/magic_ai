@@ -34,7 +34,7 @@ pub use split::{SplitCastOption, SplitCastPrompt};
 mod definitions;
 mod destruction;
 mod prevention;
-pub use destruction::RegenerationShield;
+pub use destruction::{CounterSweepFilter, RegenerationShield};
 pub use prevention::{DamagePrevention, DamageReplacement, DamageReplacementKind};
 mod life;
 mod permissions;

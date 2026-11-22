@@ -498,6 +498,46 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         );
         defs.insert(
+            "Powder Keg".into(),
+            Definition::Artifact {
+                cost: ManaCost {
+                    generic: 2,
+                    ..Default::default()
+                },
+                mana_ability: None,
+                enter_triggers: vec![],
+                static_abilities: Default::default(),
+                ability: None,
+            },
+        );
+        defs.set_phase_watchers(
+            "Powder Keg",
+            vec![PhaseWatcher {
+                event: PhaseEvent::Upkeep,
+                ability: PhaseAbility::Instructions(vec![Instruction::MayPutCountersOnSource {
+                    kind: mtg_core::CounterKind::Fuse,
+                    amount: 1,
+                }]),
+            }],
+        )
+        .expect("valid upkeep trigger");
+        defs.set_sacrifice_ability(
+            "Powder Keg",
+            SacrificeAbility {
+                tap: true,
+                sacrifice_source: true,
+                cost: ManaCost::default(),
+                subtype: String::new(),
+                instructions: vec![
+                    Instruction::DestroyArtifactsAndCreaturesWithManaValueEqualToSourceCounters {
+                        counter: mtg_core::CounterKind::Fuse,
+                        last_known: None,
+                    },
+                ],
+            },
+        )
+        .expect("valid tap and self-sacrifice ability");
+        defs.insert(
             "Invoke the Winds".into(),
             Definition::TargetedSpell {
                 cost: ManaCost {

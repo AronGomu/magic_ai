@@ -1881,6 +1881,10 @@ impl Form {
                         (false, true) => "Sacrifice",
                         (false, false) => "Pay and sacrifice",
                     }
+                } else if p.tap && cost.is_zero() {
+                    "Tap and sacrifice"
+                } else if p.tap {
+                    "Pay, tap and sacrifice"
                 } else {
                     "Pay and sacrifice"
                 };
@@ -2782,6 +2786,30 @@ impl Form {
                     }),
                 );
                 return put.or(leave);
+            }
+            ResolutionPrompt::MayPutCountersOnSource {
+                source,
+                kind,
+                amount,
+                ..
+            } => {
+                ui.heading(format!("Add counters to {}?", name(names, *source)));
+                ui.label(format!("{amount} × {}", kind.label()));
+                let put = submit(
+                    ui,
+                    "Add counters",
+                    Some(Action::Resolve {
+                        choice: ResolutionChoice::PutCountersOnSource { put: true },
+                    }),
+                );
+                let decline = submit(
+                    ui,
+                    "Decline counters",
+                    Some(Action::Resolve {
+                        choice: ResolutionChoice::PutCountersOnSource { put: false },
+                    }),
+                );
+                return put.or(decline);
             }
             ResolutionPrompt::ExilePlayPermission { cards, .. } => {
                 ui.heading("Choose an exiled card");
