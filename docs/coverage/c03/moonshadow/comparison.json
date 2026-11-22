@@ -1,0 +1,1092 @@
+{
+  "agreement_count": 12,
+  "fixture_sha256": "913fb526077cc151dec204c1331846f7b9ae73ccaad90e5524f922ede20dd66b",
+  "qualification_granted": false,
+  "unresolved": [],
+  "windows": {
+    "graveyard-origins-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "0500f11a8e665b491efc6ac81c5bfefa08b72a2f63f9fec9d613d79bcc9d1a76",
+        "rust": "81bc96ae468734b5f86a9e86f43f8b48b3c9d902bdc12af70a6e624141513d78",
+        "xmage": "038882f6bbcb60b505860973830bb6ced10540339bf821b352ae09a474f1e442"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "black_paid": 1,
+          "colors": [
+            "Black"
+          ],
+          "mana_value": 1,
+          "stats": [
+            7,
+            7
+          ],
+          "subtypes": [
+            "Elemental"
+          ],
+          "targets": 0,
+          "types": [
+            "Creature"
+          ]
+        },
+        "entered": {
+          "counters": 6,
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [],
+            []
+          ],
+          "library_sizes": [
+            5,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "menace": true,
+          "stats": [
+            1,
+            1
+          ]
+        },
+        "events": {
+          "battlefield": {
+            "settled": {
+              "counters": 5,
+              "exile": [
+                [],
+                []
+              ],
+              "graveyards": [
+                [
+                  "Grizzly Bears",
+                  "Lightning Bolt"
+                ],
+                []
+              ],
+              "library_sizes": [
+                5,
+                1
+              ],
+              "life": [
+                20,
+                20
+              ],
+              "menace": true,
+              "stats": [
+                2,
+                2
+              ]
+            },
+            "waves": [
+              {
+                "counters": 6,
+                "sources": [
+                  "Moonshadow"
+                ]
+              }
+            ]
+          },
+          "hand": {
+            "settled": {
+              "counters": 3,
+              "exile": [
+                [],
+                []
+              ],
+              "graveyards": [
+                [
+                  "Delver of Secrets",
+                  "Forest",
+                  "Grizzly Bears",
+                  "Island",
+                  "Lightning Bolt",
+                  "Ponder",
+                  "Thoughtseize"
+                ],
+                []
+              ],
+              "library_sizes": [
+                2,
+                1
+              ],
+              "life": [
+                18,
+                20
+              ],
+              "menace": true,
+              "stats": [
+                4,
+                4
+              ]
+            },
+            "waves": [
+              {
+                "counters": 4,
+                "sources": [
+                  "Moonshadow"
+                ]
+              }
+            ]
+          },
+          "library": {
+            "settled": {
+              "counters": 4,
+              "exile": [
+                [],
+                []
+              ],
+              "graveyards": [
+                [
+                  "Forest",
+                  "Grizzly Bears",
+                  "Island",
+                  "Lightning Bolt",
+                  "Ponder"
+                ],
+                []
+              ],
+              "library_sizes": [
+                2,
+                1
+              ],
+              "life": [
+                20,
+                20
+              ],
+              "menace": true,
+              "stats": [
+                3,
+                3
+              ]
+            },
+            "waves": [
+              {
+                "counters": 5,
+                "sources": [
+                  "Stitcher's Supplier"
+                ]
+              },
+              {
+                "counters": 5,
+                "sources": [
+                  "Moonshadow"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "graveyard-origins-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "0500f11a8e665b491efc6ac81c5bfefa08b72a2f63f9fec9d613d79bcc9d1a76",
+        "rust": "81bc96ae468734b5f86a9e86f43f8b48b3c9d902bdc12af70a6e624141513d78",
+        "xmage": "038882f6bbcb60b505860973830bb6ced10540339bf821b352ae09a474f1e442"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "black_paid": 1,
+          "colors": [
+            "Black"
+          ],
+          "mana_value": 1,
+          "stats": [
+            7,
+            7
+          ],
+          "subtypes": [
+            "Elemental"
+          ],
+          "targets": 0,
+          "types": [
+            "Creature"
+          ]
+        },
+        "entered": {
+          "counters": 6,
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [],
+            []
+          ],
+          "library_sizes": [
+            5,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "menace": true,
+          "stats": [
+            1,
+            1
+          ]
+        },
+        "events": {
+          "battlefield": {
+            "settled": {
+              "counters": 5,
+              "exile": [
+                [],
+                []
+              ],
+              "graveyards": [
+                [
+                  "Grizzly Bears",
+                  "Lightning Bolt"
+                ],
+                []
+              ],
+              "library_sizes": [
+                5,
+                1
+              ],
+              "life": [
+                20,
+                20
+              ],
+              "menace": true,
+              "stats": [
+                2,
+                2
+              ]
+            },
+            "waves": [
+              {
+                "counters": 6,
+                "sources": [
+                  "Moonshadow"
+                ]
+              }
+            ]
+          },
+          "hand": {
+            "settled": {
+              "counters": 3,
+              "exile": [
+                [],
+                []
+              ],
+              "graveyards": [
+                [
+                  "Delver of Secrets",
+                  "Forest",
+                  "Grizzly Bears",
+                  "Island",
+                  "Lightning Bolt",
+                  "Ponder",
+                  "Thoughtseize"
+                ],
+                []
+              ],
+              "library_sizes": [
+                2,
+                1
+              ],
+              "life": [
+                18,
+                20
+              ],
+              "menace": true,
+              "stats": [
+                4,
+                4
+              ]
+            },
+            "waves": [
+              {
+                "counters": 4,
+                "sources": [
+                  "Moonshadow"
+                ]
+              }
+            ]
+          },
+          "library": {
+            "settled": {
+              "counters": 4,
+              "exile": [
+                [],
+                []
+              ],
+              "graveyards": [
+                [
+                  "Forest",
+                  "Grizzly Bears",
+                  "Island",
+                  "Lightning Bolt",
+                  "Ponder"
+                ],
+                []
+              ],
+              "library_sizes": [
+                2,
+                1
+              ],
+              "life": [
+                20,
+                20
+              ],
+              "menace": true,
+              "stats": [
+                3,
+                3
+              ]
+            },
+            "waves": [
+              {
+                "counters": 5,
+                "sources": [
+                  "Stitcher's Supplier"
+                ]
+              },
+              {
+                "counters": 5,
+                "sources": [
+                  "Moonshadow"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "replacement-mill-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "a69aa5130902f2ee9eca68f6ae26f8bc525b4f21d09e7659db2f25ea29e35bfb",
+        "rust": "0dc2686f1eebdac6ad19307be1ef114648a6f94562cdff0ea24dcb7680839b96",
+        "xmage": "5c068a69fff5cbcb10ac66f3c099bfaffe29a25f0dce602b5f77b1c58b3f2b28"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "black_paid": 1,
+          "colors": [
+            "Black"
+          ],
+          "mana_value": 1,
+          "stats": [
+            7,
+            7
+          ],
+          "subtypes": [
+            "Elemental"
+          ],
+          "targets": 0,
+          "types": [
+            "Creature"
+          ]
+        },
+        "entered": {
+          "counters": 6,
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [],
+            []
+          ],
+          "library_sizes": [
+            8,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "menace": true,
+          "stats": [
+            1,
+            1
+          ]
+        },
+        "events": {
+          "exile_instead": {
+            "settled": {
+              "counters": 6,
+              "exile": [
+                [
+                  "Forest",
+                  "Island",
+                  "Ponder"
+                ],
+                []
+              ],
+              "graveyards": [
+                [],
+                []
+              ],
+              "library_sizes": [
+                5,
+                1
+              ],
+              "life": [
+                20,
+                20
+              ],
+              "menace": true,
+              "stats": [
+                1,
+                1
+              ]
+            },
+            "waves": [
+              {
+                "counters": 6,
+                "sources": [
+                  "Stitcher's Supplier"
+                ]
+              }
+            ]
+          },
+          "graveyard_restored": {
+            "settled": {
+              "counters": 5,
+              "exile": [
+                [
+                  "Forest",
+                  "Island",
+                  "Lightning Bolt",
+                  "Ponder"
+                ],
+                []
+              ],
+              "graveyards": [
+                [
+                  "Island",
+                  "Mountain",
+                  "Ponder"
+                ],
+                [
+                  "Dauthi Voidwalker"
+                ]
+              ],
+              "library_sizes": [
+                2,
+                1
+              ],
+              "life": [
+                20,
+                20
+              ],
+              "menace": true,
+              "stats": [
+                2,
+                2
+              ]
+            },
+            "waves": [
+              {
+                "counters": 6,
+                "sources": [
+                  "Stitcher's Supplier"
+                ]
+              },
+              {
+                "counters": 6,
+                "sources": [
+                  "Moonshadow"
+                ]
+              }
+            ]
+          },
+          "opponents_graveyard": {
+            "settled": {
+              "counters": 6,
+              "exile": [
+                [
+                  "Forest",
+                  "Island",
+                  "Lightning Bolt",
+                  "Ponder"
+                ],
+                []
+              ],
+              "graveyards": [
+                [],
+                [
+                  "Dauthi Voidwalker"
+                ]
+              ],
+              "library_sizes": [
+                5,
+                1
+              ],
+              "life": [
+                20,
+                20
+              ],
+              "menace": true,
+              "stats": [
+                1,
+                1
+              ]
+            },
+            "waves": []
+          }
+        }
+      }
+    },
+    "replacement-mill-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "a69aa5130902f2ee9eca68f6ae26f8bc525b4f21d09e7659db2f25ea29e35bfb",
+        "rust": "0dc2686f1eebdac6ad19307be1ef114648a6f94562cdff0ea24dcb7680839b96",
+        "xmage": "5c068a69fff5cbcb10ac66f3c099bfaffe29a25f0dce602b5f77b1c58b3f2b28"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "black_paid": 1,
+          "colors": [
+            "Black"
+          ],
+          "mana_value": 1,
+          "stats": [
+            7,
+            7
+          ],
+          "subtypes": [
+            "Elemental"
+          ],
+          "targets": 0,
+          "types": [
+            "Creature"
+          ]
+        },
+        "entered": {
+          "counters": 6,
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [],
+            []
+          ],
+          "library_sizes": [
+            8,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "menace": true,
+          "stats": [
+            1,
+            1
+          ]
+        },
+        "events": {
+          "exile_instead": {
+            "settled": {
+              "counters": 6,
+              "exile": [
+                [
+                  "Forest",
+                  "Island",
+                  "Ponder"
+                ],
+                []
+              ],
+              "graveyards": [
+                [],
+                []
+              ],
+              "library_sizes": [
+                5,
+                1
+              ],
+              "life": [
+                20,
+                20
+              ],
+              "menace": true,
+              "stats": [
+                1,
+                1
+              ]
+            },
+            "waves": [
+              {
+                "counters": 6,
+                "sources": [
+                  "Stitcher's Supplier"
+                ]
+              }
+            ]
+          },
+          "graveyard_restored": {
+            "settled": {
+              "counters": 5,
+              "exile": [
+                [
+                  "Forest",
+                  "Island",
+                  "Lightning Bolt",
+                  "Ponder"
+                ],
+                []
+              ],
+              "graveyards": [
+                [
+                  "Island",
+                  "Mountain",
+                  "Ponder"
+                ],
+                [
+                  "Dauthi Voidwalker"
+                ]
+              ],
+              "library_sizes": [
+                2,
+                1
+              ],
+              "life": [
+                20,
+                20
+              ],
+              "menace": true,
+              "stats": [
+                2,
+                2
+              ]
+            },
+            "waves": [
+              {
+                "counters": 6,
+                "sources": [
+                  "Stitcher's Supplier"
+                ]
+              },
+              {
+                "counters": 6,
+                "sources": [
+                  "Moonshadow"
+                ]
+              }
+            ]
+          },
+          "opponents_graveyard": {
+            "settled": {
+              "counters": 6,
+              "exile": [
+                [
+                  "Forest",
+                  "Island",
+                  "Lightning Bolt",
+                  "Ponder"
+                ],
+                []
+              ],
+              "graveyards": [
+                [],
+                [
+                  "Dauthi Voidwalker"
+                ]
+              ],
+              "library_sizes": [
+                5,
+                1
+              ],
+              "life": [
+                20,
+                20
+              ],
+              "menace": true,
+              "stats": [
+                1,
+                1
+              ]
+            },
+            "waves": []
+          }
+        }
+      }
+    },
+    "simultaneous-under-orb-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "85f85bc18f36ac16a57086e283609331eba36b320ead0e77300d1ef024f42bfa",
+        "rust": "559fca132b4772b13721d73fbef5bce0b5eedc9266b5b936ee9fe3cc4d60a1ed",
+        "xmage": "545dab76c50462e8f704027f18e9c0a820bedde06a416f7b524964ae0353a62b"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "black_paid": 1,
+          "colors": [
+            "Black"
+          ],
+          "mana_value": 1,
+          "stats": [
+            7,
+            7
+          ],
+          "subtypes": [
+            "Elemental"
+          ],
+          "targets": 0,
+          "types": [
+            "Creature"
+          ]
+        },
+        "entered": {
+          "counters": 6,
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [],
+            []
+          ],
+          "library_sizes": [
+            2,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "menace": true,
+          "stats": [
+            1,
+            1
+          ]
+        },
+        "events": {
+          "both_graveyards": {
+            "settled": {
+              "counters": 3,
+              "exile": [
+                [],
+                []
+              ],
+              "graveyards": [
+                [
+                  "Anaba Bodyguard",
+                  "Child of Night",
+                  "Grizzly Bears",
+                  "Grizzly Bears",
+                  "Lightning Bolt",
+                  "Lightning Bolt",
+                  "Pyroclasm"
+                ],
+                [
+                  "Grizzly Bears"
+                ]
+              ],
+              "library_sizes": [
+                2,
+                1
+              ],
+              "life": [
+                20,
+                20
+              ],
+              "menace": true,
+              "stats": [
+                4,
+                4
+              ]
+            },
+            "waves": [
+              {
+                "counters": 4,
+                "sources": [
+                  "Moonshadow"
+                ]
+              }
+            ]
+          },
+          "first_death": {
+            "settled": {
+              "counters": 5,
+              "exile": [
+                [],
+                []
+              ],
+              "graveyards": [
+                [
+                  "Child of Night",
+                  "Lightning Bolt"
+                ],
+                []
+              ],
+              "library_sizes": [
+                2,
+                1
+              ],
+              "life": [
+                20,
+                20
+              ],
+              "menace": true,
+              "stats": [
+                2,
+                2
+              ]
+            },
+            "waves": [
+              {
+                "counters": 6,
+                "sources": [
+                  "Moonshadow"
+                ]
+              }
+            ]
+          },
+          "second_death": {
+            "settled": {
+              "counters": 4,
+              "exile": [
+                [],
+                []
+              ],
+              "graveyards": [
+                [
+                  "Anaba Bodyguard",
+                  "Child of Night",
+                  "Lightning Bolt",
+                  "Lightning Bolt"
+                ],
+                []
+              ],
+              "library_sizes": [
+                2,
+                1
+              ],
+              "life": [
+                20,
+                20
+              ],
+              "menace": true,
+              "stats": [
+                3,
+                3
+              ]
+            },
+            "waves": [
+              {
+                "counters": 5,
+                "sources": [
+                  "Moonshadow"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "simultaneous-under-orb-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "85f85bc18f36ac16a57086e283609331eba36b320ead0e77300d1ef024f42bfa",
+        "rust": "559fca132b4772b13721d73fbef5bce0b5eedc9266b5b936ee9fe3cc4d60a1ed",
+        "xmage": "545dab76c50462e8f704027f18e9c0a820bedde06a416f7b524964ae0353a62b"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "black_paid": 1,
+          "colors": [
+            "Black"
+          ],
+          "mana_value": 1,
+          "stats": [
+            7,
+            7
+          ],
+          "subtypes": [
+            "Elemental"
+          ],
+          "targets": 0,
+          "types": [
+            "Creature"
+          ]
+        },
+        "entered": {
+          "counters": 6,
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [],
+            []
+          ],
+          "library_sizes": [
+            2,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "menace": true,
+          "stats": [
+            1,
+            1
+          ]
+        },
+        "events": {
+          "both_graveyards": {
+            "settled": {
+              "counters": 3,
+              "exile": [
+                [],
+                []
+              ],
+              "graveyards": [
+                [
+                  "Anaba Bodyguard",
+                  "Child of Night",
+                  "Grizzly Bears",
+                  "Grizzly Bears",
+                  "Lightning Bolt",
+                  "Lightning Bolt",
+                  "Pyroclasm"
+                ],
+                [
+                  "Grizzly Bears"
+                ]
+              ],
+              "library_sizes": [
+                2,
+                1
+              ],
+              "life": [
+                20,
+                20
+              ],
+              "menace": true,
+              "stats": [
+                4,
+                4
+              ]
+            },
+            "waves": [
+              {
+                "counters": 4,
+                "sources": [
+                  "Moonshadow"
+                ]
+              }
+            ]
+          },
+          "first_death": {
+            "settled": {
+              "counters": 5,
+              "exile": [
+                [],
+                []
+              ],
+              "graveyards": [
+                [
+                  "Child of Night",
+                  "Lightning Bolt"
+                ],
+                []
+              ],
+              "library_sizes": [
+                2,
+                1
+              ],
+              "life": [
+                20,
+                20
+              ],
+              "menace": true,
+              "stats": [
+                2,
+                2
+              ]
+            },
+            "waves": [
+              {
+                "counters": 6,
+                "sources": [
+                  "Moonshadow"
+                ]
+              }
+            ]
+          },
+          "second_death": {
+            "settled": {
+              "counters": 4,
+              "exile": [
+                [],
+                []
+              ],
+              "graveyards": [
+                [
+                  "Anaba Bodyguard",
+                  "Child of Night",
+                  "Lightning Bolt",
+                  "Lightning Bolt"
+                ],
+                []
+              ],
+              "library_sizes": [
+                2,
+                1
+              ],
+              "life": [
+                20,
+                20
+              ],
+              "menace": true,
+              "stats": [
+                3,
+                3
+              ]
+            },
+            "waves": [
+              {
+                "counters": 5,
+                "sources": [
+                  "Moonshadow"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}
