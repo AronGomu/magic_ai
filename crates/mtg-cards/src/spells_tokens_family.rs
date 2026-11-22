@@ -43,6 +43,25 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             );
         }
         defs.insert(
+            "Sheoldred's Edict".into(),
+            Definition::ModalSpell {
+                cost: ManaCost {
+                    required: [0, 0, 1, 0, 0, 0],
+                    generic: 1,
+                    ..Default::default()
+                },
+                timing: SpellTiming::Instant,
+                modes: [
+                    SacrificeFilter::NontokenCreature,
+                    SacrificeFilter::CreatureToken,
+                    SacrificeFilter::Planeswalker,
+                ]
+                .into_iter()
+                .map(|filter| Effect::EachOpponentSacrifices { filter })
+                .collect(),
+            },
+        );
+        defs.insert(
             "Prismari Charm".into(),
             Definition::ModalSpell {
                 cost: ManaCost {

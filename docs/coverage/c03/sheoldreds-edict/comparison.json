@@ -1,0 +1,1417 @@
+{
+  "comparisons": {
+    "empty-mode-One": {
+      "checkpoints": {
+        "cast": {
+          "mana_value": 2,
+          "mode": 1,
+          "public": {
+            "battlefield": [
+              [
+                "Fish Token",
+                "Island",
+                "Swamp"
+              ],
+              [
+                "Chandra, Chill of Compliance",
+                "Delver of Secrets"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "stack_size": 1
+          },
+          "tapped": [
+            "Island",
+            "Swamp"
+          ],
+          "targets": []
+        },
+        "decision": null,
+        "final": {
+          "battlefield": [
+            [
+              "Fish Token",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Chandra, Chill of Compliance",
+              "Delver of Secrets"
+            ]
+          ],
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Sheoldred's Edict"
+            ],
+            []
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "mana_value": 2,
+          "modes": [
+            0,
+            1,
+            2
+          ],
+          "public": {
+            "battlefield": [
+              [
+                "Fish Token",
+                "Island",
+                "Swamp"
+              ],
+              [
+                "Chandra, Chill of Compliance",
+                "Delver of Secrets"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "stack_size": 0
+          },
+          "target_counts": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "raw_sha256": {
+        "forge": "5c9b4d98f134d784ce7a4ccc9079a059e54bbca346449b2ee91f451f6cd98015",
+        "rust": "177d0a707d87380f1ae0ad632e9f0568b2eb04b95cef6ba2a09daa6d08a7ad05",
+        "xmage": "5fa0abd21de92f81a7f76b136676706a23966a14475b7c9051f0b8a76c4662eb"
+      }
+    },
+    "empty-mode-Two": {
+      "checkpoints": {
+        "cast": {
+          "mana_value": 2,
+          "mode": 1,
+          "public": {
+            "battlefield": [
+              [
+                "Fish Token",
+                "Island",
+                "Swamp"
+              ],
+              [
+                "Chandra, Chill of Compliance",
+                "Delver of Secrets"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "stack_size": 1
+          },
+          "tapped": [
+            "Island",
+            "Swamp"
+          ],
+          "targets": []
+        },
+        "decision": null,
+        "final": {
+          "battlefield": [
+            [
+              "Fish Token",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Chandra, Chill of Compliance",
+              "Delver of Secrets"
+            ]
+          ],
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Sheoldred's Edict"
+            ],
+            []
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "mana_value": 2,
+          "modes": [
+            0,
+            1,
+            2
+          ],
+          "public": {
+            "battlefield": [
+              [
+                "Fish Token",
+                "Island",
+                "Swamp"
+              ],
+              [
+                "Chandra, Chill of Compliance",
+                "Delver of Secrets"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "stack_size": 0
+          },
+          "target_counts": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "raw_sha256": {
+        "forge": "5c9b4d98f134d784ce7a4ccc9079a059e54bbca346449b2ee91f451f6cd98015",
+        "rust": "177d0a707d87380f1ae0ad632e9f0568b2eb04b95cef6ba2a09daa6d08a7ad05",
+        "xmage": "5fa0abd21de92f81a7f76b136676706a23966a14475b7c9051f0b8a76c4662eb"
+      }
+    },
+    "graveyard-replacement-One": {
+      "checkpoints": {
+        "cast": {
+          "mana_value": 2,
+          "mode": 0,
+          "public": {
+            "battlefield": [
+              [
+                "Island",
+                "Leyline of the Void",
+                "Swamp"
+              ],
+              [
+                "Delver of Secrets",
+                "Murktide Regent"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "stack_size": 1
+          },
+          "tapped": [
+            "Island",
+            "Swamp"
+          ],
+          "targets": []
+        },
+        "decision": {
+          "candidates": [
+            "Delver of Secrets",
+            "Murktide Regent"
+          ],
+          "chooser": "opponent",
+          "selected": "Delver of Secrets"
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Island",
+              "Leyline of the Void",
+              "Swamp"
+            ],
+            [
+              "Murktide Regent"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Delver of Secrets"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Sheoldred's Edict"
+            ],
+            []
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "mana_value": 2,
+          "modes": [
+            0,
+            1,
+            2
+          ],
+          "public": {
+            "battlefield": [
+              [
+                "Island",
+                "Leyline of the Void",
+                "Swamp"
+              ],
+              [
+                "Delver of Secrets",
+                "Murktide Regent"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "stack_size": 0
+          },
+          "target_counts": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "raw_sha256": {
+        "forge": "9a2077896c68cc45ae99b5cb5624708b3ffeb9293591d9a3f786700d8f21e6bc",
+        "rust": "5b6ed77364a5a00d0ac8102dd6a3e3b9cf97ed7feb46f3cc73f89ba2d0be8126",
+        "xmage": "4251e71f3de3c37f61879f140527939ee0bb19fe9af0e7d9828326720fb7ee27"
+      }
+    },
+    "graveyard-replacement-Two": {
+      "checkpoints": {
+        "cast": {
+          "mana_value": 2,
+          "mode": 0,
+          "public": {
+            "battlefield": [
+              [
+                "Island",
+                "Leyline of the Void",
+                "Swamp"
+              ],
+              [
+                "Delver of Secrets",
+                "Murktide Regent"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "stack_size": 1
+          },
+          "tapped": [
+            "Island",
+            "Swamp"
+          ],
+          "targets": []
+        },
+        "decision": {
+          "candidates": [
+            "Delver of Secrets",
+            "Murktide Regent"
+          ],
+          "chooser": "opponent",
+          "selected": "Delver of Secrets"
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Island",
+              "Leyline of the Void",
+              "Swamp"
+            ],
+            [
+              "Murktide Regent"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Delver of Secrets"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Sheoldred's Edict"
+            ],
+            []
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "mana_value": 2,
+          "modes": [
+            0,
+            1,
+            2
+          ],
+          "public": {
+            "battlefield": [
+              [
+                "Island",
+                "Leyline of the Void",
+                "Swamp"
+              ],
+              [
+                "Delver of Secrets",
+                "Murktide Regent"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "stack_size": 0
+          },
+          "target_counts": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "raw_sha256": {
+        "forge": "9a2077896c68cc45ae99b5cb5624708b3ffeb9293591d9a3f786700d8f21e6bc",
+        "rust": "5b6ed77364a5a00d0ac8102dd6a3e3b9cf97ed7feb46f3cc73f89ba2d0be8126",
+        "xmage": "4251e71f3de3c37f61879f140527939ee0bb19fe9af0e7d9828326720fb7ee27"
+      }
+    },
+    "nontoken-choice-One": {
+      "checkpoints": {
+        "cast": {
+          "mana_value": 2,
+          "mode": 0,
+          "public": {
+            "battlefield": [
+              [
+                "Island",
+                "Murktide Regent",
+                "Swamp"
+              ],
+              [
+                "Chandra, Chill of Compliance",
+                "Darksteel Gargoyle",
+                "Delver of Secrets",
+                "Fish Token"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "stack_size": 1
+          },
+          "tapped": [
+            "Island",
+            "Swamp"
+          ],
+          "targets": []
+        },
+        "decision": {
+          "candidates": [
+            "Darksteel Gargoyle",
+            "Delver of Secrets"
+          ],
+          "chooser": "opponent",
+          "selected": "Darksteel Gargoyle"
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Island",
+              "Murktide Regent",
+              "Swamp"
+            ],
+            [
+              "Chandra, Chill of Compliance",
+              "Delver of Secrets",
+              "Fish Token"
+            ]
+          ],
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Sheoldred's Edict"
+            ],
+            [
+              "Darksteel Gargoyle"
+            ]
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "mana_value": 2,
+          "modes": [
+            0,
+            1,
+            2
+          ],
+          "public": {
+            "battlefield": [
+              [
+                "Island",
+                "Murktide Regent",
+                "Swamp"
+              ],
+              [
+                "Chandra, Chill of Compliance",
+                "Darksteel Gargoyle",
+                "Delver of Secrets",
+                "Fish Token"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "stack_size": 0
+          },
+          "target_counts": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "raw_sha256": {
+        "forge": "3e5b5ed34d355b575398d4771a2aa32651c185adf3120bb720727051bb5d4614",
+        "rust": "cb19d08ca5cbe917548e2e76f6101a23873955998a0af9ebe51ac4b81e8ecb40",
+        "xmage": "fe901678e0801a76ed630e03c3f9ae4a210970143a9d3675a1e303c013056e97"
+      }
+    },
+    "nontoken-choice-Two": {
+      "checkpoints": {
+        "cast": {
+          "mana_value": 2,
+          "mode": 0,
+          "public": {
+            "battlefield": [
+              [
+                "Island",
+                "Murktide Regent",
+                "Swamp"
+              ],
+              [
+                "Chandra, Chill of Compliance",
+                "Darksteel Gargoyle",
+                "Delver of Secrets",
+                "Fish Token"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "stack_size": 1
+          },
+          "tapped": [
+            "Island",
+            "Swamp"
+          ],
+          "targets": []
+        },
+        "decision": {
+          "candidates": [
+            "Darksteel Gargoyle",
+            "Delver of Secrets"
+          ],
+          "chooser": "opponent",
+          "selected": "Darksteel Gargoyle"
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Island",
+              "Murktide Regent",
+              "Swamp"
+            ],
+            [
+              "Chandra, Chill of Compliance",
+              "Delver of Secrets",
+              "Fish Token"
+            ]
+          ],
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Sheoldred's Edict"
+            ],
+            [
+              "Darksteel Gargoyle"
+            ]
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "mana_value": 2,
+          "modes": [
+            0,
+            1,
+            2
+          ],
+          "public": {
+            "battlefield": [
+              [
+                "Island",
+                "Murktide Regent",
+                "Swamp"
+              ],
+              [
+                "Chandra, Chill of Compliance",
+                "Darksteel Gargoyle",
+                "Delver of Secrets",
+                "Fish Token"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "stack_size": 0
+          },
+          "target_counts": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "raw_sha256": {
+        "forge": "3e5b5ed34d355b575398d4771a2aa32651c185adf3120bb720727051bb5d4614",
+        "rust": "cb19d08ca5cbe917548e2e76f6101a23873955998a0af9ebe51ac4b81e8ecb40",
+        "xmage": "fe901678e0801a76ed630e03c3f9ae4a210970143a9d3675a1e303c013056e97"
+      }
+    },
+    "off-turn-kaito-One": {
+      "checkpoints": {
+        "cast": {
+          "mana_value": 2,
+          "mode": 0,
+          "public": {
+            "battlefield": [
+              [
+                "Island",
+                "Swamp"
+              ],
+              [
+                "Chandra, Chill of Compliance",
+                "Kaito, Bane of Nightmares"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "stack_size": 1
+          },
+          "tapped": [
+            "Island",
+            "Swamp"
+          ],
+          "targets": []
+        },
+        "decision": {
+          "candidates": [
+            "Kaito, Bane of Nightmares"
+          ],
+          "chooser": "opponent",
+          "selected": "Kaito, Bane of Nightmares"
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Chandra, Chill of Compliance"
+            ]
+          ],
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Sheoldred's Edict"
+            ],
+            [
+              "Kaito, Bane of Nightmares"
+            ]
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "mana_value": 2,
+          "modes": [
+            0,
+            1,
+            2
+          ],
+          "public": {
+            "battlefield": [
+              [
+                "Island",
+                "Swamp"
+              ],
+              [
+                "Chandra, Chill of Compliance",
+                "Kaito, Bane of Nightmares"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "stack_size": 0
+          },
+          "target_counts": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "raw_sha256": {
+        "forge": "4a9b8708269ca31b495c851e9a3aae21bd36af6be8440e24067baff96937c254",
+        "rust": "6d25ad1058885b32c3f6f00b12d8692009f2c4a7e24518a25306ed80851b1d67",
+        "xmage": "276acd1f3ed33ab3bc113bc0f6ac117ee9a8290ba58361e3585aaf7d9b62d83e"
+      }
+    },
+    "off-turn-kaito-Two": {
+      "checkpoints": {
+        "cast": {
+          "mana_value": 2,
+          "mode": 0,
+          "public": {
+            "battlefield": [
+              [
+                "Island",
+                "Swamp"
+              ],
+              [
+                "Chandra, Chill of Compliance",
+                "Kaito, Bane of Nightmares"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "stack_size": 1
+          },
+          "tapped": [
+            "Island",
+            "Swamp"
+          ],
+          "targets": []
+        },
+        "decision": {
+          "candidates": [
+            "Kaito, Bane of Nightmares"
+          ],
+          "chooser": "opponent",
+          "selected": "Kaito, Bane of Nightmares"
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Chandra, Chill of Compliance"
+            ]
+          ],
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Sheoldred's Edict"
+            ],
+            [
+              "Kaito, Bane of Nightmares"
+            ]
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "mana_value": 2,
+          "modes": [
+            0,
+            1,
+            2
+          ],
+          "public": {
+            "battlefield": [
+              [
+                "Island",
+                "Swamp"
+              ],
+              [
+                "Chandra, Chill of Compliance",
+                "Kaito, Bane of Nightmares"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "stack_size": 0
+          },
+          "target_counts": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "raw_sha256": {
+        "forge": "4a9b8708269ca31b495c851e9a3aae21bd36af6be8440e24067baff96937c254",
+        "rust": "6d25ad1058885b32c3f6f00b12d8692009f2c4a7e24518a25306ed80851b1d67",
+        "xmage": "276acd1f3ed33ab3bc113bc0f6ac117ee9a8290ba58361e3585aaf7d9b62d83e"
+      }
+    },
+    "planeswalker-choice-One": {
+      "checkpoints": {
+        "cast": {
+          "mana_value": 2,
+          "mode": 2,
+          "public": {
+            "battlefield": [
+              [
+                "Island",
+                "Kaito, Bane of Nightmares",
+                "Swamp"
+              ],
+              [
+                "Chandra, Chill of Compliance",
+                "Delver of Secrets",
+                "Fish Token",
+                "Kaito, Bane of Nightmares"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "stack_size": 1
+          },
+          "tapped": [
+            "Island",
+            "Swamp"
+          ],
+          "targets": []
+        },
+        "decision": {
+          "candidates": [
+            "Chandra, Chill of Compliance",
+            "Kaito, Bane of Nightmares"
+          ],
+          "chooser": "opponent",
+          "selected": "Kaito, Bane of Nightmares"
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Island",
+              "Kaito, Bane of Nightmares",
+              "Swamp"
+            ],
+            [
+              "Chandra, Chill of Compliance",
+              "Delver of Secrets",
+              "Fish Token"
+            ]
+          ],
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Sheoldred's Edict"
+            ],
+            [
+              "Kaito, Bane of Nightmares"
+            ]
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "mana_value": 2,
+          "modes": [
+            0,
+            1,
+            2
+          ],
+          "public": {
+            "battlefield": [
+              [
+                "Island",
+                "Kaito, Bane of Nightmares",
+                "Swamp"
+              ],
+              [
+                "Chandra, Chill of Compliance",
+                "Delver of Secrets",
+                "Fish Token",
+                "Kaito, Bane of Nightmares"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "stack_size": 0
+          },
+          "target_counts": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "raw_sha256": {
+        "forge": "4a3b4ebe340e237f3249f1e686a711e9730a5178fdbcc113b443e1d28b26b3c5",
+        "rust": "0bc70e391b3fd891919f26de46a666e632b91679c30042c49dbbc9612ac276c4",
+        "xmage": "4ce5a824ceb066a9701f3ee026daa09b1ebe576bf1f08f4450606262c99ce4ac"
+      }
+    },
+    "planeswalker-choice-Two": {
+      "checkpoints": {
+        "cast": {
+          "mana_value": 2,
+          "mode": 2,
+          "public": {
+            "battlefield": [
+              [
+                "Island",
+                "Kaito, Bane of Nightmares",
+                "Swamp"
+              ],
+              [
+                "Chandra, Chill of Compliance",
+                "Delver of Secrets",
+                "Fish Token",
+                "Kaito, Bane of Nightmares"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "stack_size": 1
+          },
+          "tapped": [
+            "Island",
+            "Swamp"
+          ],
+          "targets": []
+        },
+        "decision": {
+          "candidates": [
+            "Chandra, Chill of Compliance",
+            "Kaito, Bane of Nightmares"
+          ],
+          "chooser": "opponent",
+          "selected": "Kaito, Bane of Nightmares"
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Island",
+              "Kaito, Bane of Nightmares",
+              "Swamp"
+            ],
+            [
+              "Chandra, Chill of Compliance",
+              "Delver of Secrets",
+              "Fish Token"
+            ]
+          ],
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Sheoldred's Edict"
+            ],
+            [
+              "Kaito, Bane of Nightmares"
+            ]
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "mana_value": 2,
+          "modes": [
+            0,
+            1,
+            2
+          ],
+          "public": {
+            "battlefield": [
+              [
+                "Island",
+                "Kaito, Bane of Nightmares",
+                "Swamp"
+              ],
+              [
+                "Chandra, Chill of Compliance",
+                "Delver of Secrets",
+                "Fish Token",
+                "Kaito, Bane of Nightmares"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "stack_size": 0
+          },
+          "target_counts": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "raw_sha256": {
+        "forge": "4a3b4ebe340e237f3249f1e686a711e9730a5178fdbcc113b443e1d28b26b3c5",
+        "rust": "0bc70e391b3fd891919f26de46a666e632b91679c30042c49dbbc9612ac276c4",
+        "xmage": "4ce5a824ceb066a9701f3ee026daa09b1ebe576bf1f08f4450606262c99ce4ac"
+      }
+    },
+    "token-choice-One": {
+      "checkpoints": {
+        "cast": {
+          "mana_value": 2,
+          "mode": 1,
+          "public": {
+            "battlefield": [
+              [
+                "Fish Token",
+                "Island",
+                "Swamp"
+              ],
+              [
+                "Delver of Secrets",
+                "Fish Token",
+                "Soldier Token"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "stack_size": 1
+          },
+          "tapped": [
+            "Island",
+            "Swamp"
+          ],
+          "targets": []
+        },
+        "decision": {
+          "candidates": [
+            "Fish Token",
+            "Soldier Token"
+          ],
+          "chooser": "opponent",
+          "selected": "Soldier Token"
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Fish Token",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Delver of Secrets",
+              "Fish Token"
+            ]
+          ],
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Sheoldred's Edict"
+            ],
+            []
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "mana_value": 2,
+          "modes": [
+            0,
+            1,
+            2
+          ],
+          "public": {
+            "battlefield": [
+              [
+                "Fish Token",
+                "Island",
+                "Swamp"
+              ],
+              [
+                "Delver of Secrets",
+                "Fish Token",
+                "Soldier Token"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "stack_size": 0
+          },
+          "target_counts": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "raw_sha256": {
+        "forge": "920f2637d0f44fda265d99f3da77becf8a37854f715414fa5b013faf7e55c025",
+        "rust": "aff7cb5d12838d2bbb09f91c3de0b3f35b1c7e3b8727bd4e93977a1be0085329",
+        "xmage": "a399b972667f09b6216f34a029b0a5f1c683a8543e8e4f2a7f0fc911a6da47d9"
+      }
+    },
+    "token-choice-Two": {
+      "checkpoints": {
+        "cast": {
+          "mana_value": 2,
+          "mode": 1,
+          "public": {
+            "battlefield": [
+              [
+                "Fish Token",
+                "Island",
+                "Swamp"
+              ],
+              [
+                "Delver of Secrets",
+                "Fish Token",
+                "Soldier Token"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "stack_size": 1
+          },
+          "tapped": [
+            "Island",
+            "Swamp"
+          ],
+          "targets": []
+        },
+        "decision": {
+          "candidates": [
+            "Fish Token",
+            "Soldier Token"
+          ],
+          "chooser": "opponent",
+          "selected": "Soldier Token"
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Fish Token",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Delver of Secrets",
+              "Fish Token"
+            ]
+          ],
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Sheoldred's Edict"
+            ],
+            []
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "mana_value": 2,
+          "modes": [
+            0,
+            1,
+            2
+          ],
+          "public": {
+            "battlefield": [
+              [
+                "Fish Token",
+                "Island",
+                "Swamp"
+              ],
+              [
+                "Delver of Secrets",
+                "Fish Token",
+                "Soldier Token"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "stack_size": 0
+          },
+          "target_counts": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "raw_sha256": {
+        "forge": "920f2637d0f44fda265d99f3da77becf8a37854f715414fa5b013faf7e55c025",
+        "rust": "aff7cb5d12838d2bbb09f91c3de0b3f35b1c7e3b8727bd4e93977a1be0085329",
+        "xmage": "a399b972667f09b6216f34a029b0a5f1c683a8543e8e4f2a7f0fc911a6da47d9"
+      }
+    }
+  },
+  "fixture_sha256": "ffb0edc3574211cbac7ed10b33169c947cf8c3646178ab337ba86729e0d52f4c",
+  "native_comparisons_matched": 24,
+  "reference_revisions": {
+    "forge": "75a77f431f84c32dda05c43a44980acbaef872f0",
+    "xmage": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8"
+  },
+  "windows_with_seats": 12
+}

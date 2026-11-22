@@ -1,0 +1,52 @@
+[
+  {
+    "name": "nontoken-choice",
+    "mode": 0,
+    "caster_battlefield": ["Murktide Regent"],
+    "opponent_battlefield": ["Delver of Secrets", "Darksteel Gargoyle", "Fish Token", "Chandra, Chill of Compliance"],
+    "candidates": ["Darksteel Gargoyle", "Delver of Secrets"],
+    "sacrifice": "Darksteel Gargoyle"
+  },
+  {
+    "name": "token-choice",
+    "mode": 1,
+    "caster_battlefield": ["Fish Token"],
+    "opponent_battlefield": ["Fish Token", "Soldier Token", "Delver of Secrets"],
+    "candidates": ["Fish Token", "Soldier Token"],
+    "sacrifice": "Soldier Token"
+  },
+  {
+    "name": "planeswalker-choice",
+    "mode": 2,
+    "caster_battlefield": ["Kaito, Bane of Nightmares"],
+    "opponent_battlefield": ["Kaito, Bane of Nightmares", "Chandra, Chill of Compliance", "Delver of Secrets", "Fish Token"],
+    "candidates": ["Chandra, Chill of Compliance", "Kaito, Bane of Nightmares"],
+    "sacrifice": "Kaito, Bane of Nightmares"
+  },
+  {
+    "name": "empty-mode",
+    "mode": 1,
+    "caster_battlefield": ["Fish Token"],
+    "opponent_battlefield": ["Delver of Secrets", "Chandra, Chill of Compliance"],
+    "candidates": [],
+    "sacrifice": null
+  },
+  {
+    "name": "graveyard-replacement",
+    "mode": 0,
+    "caster_battlefield": ["Leyline of the Void"],
+    "opponent_battlefield": ["Delver of Secrets", "Murktide Regent"],
+    "candidates": ["Delver of Secrets", "Murktide Regent"],
+    "sacrifice": "Delver of Secrets",
+    "exile": true
+  },
+  {
+    "name": "off-turn-kaito",
+    "mode": 0,
+    "caster_battlefield": [],
+    "opponent_battlefield": ["Kaito, Bane of Nightmares", "Chandra, Chill of Compliance"],
+    "candidates": ["Kaito, Bane of Nightmares"],
+    "sacrifice": "Kaito, Bane of Nightmares",
+    "off_turn": true
+  }
+]

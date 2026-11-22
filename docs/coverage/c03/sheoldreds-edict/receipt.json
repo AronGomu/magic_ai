@@ -1,0 +1,167 @@
+{
+  "artifacts_sha256": {
+    "REPORT.md": "38fb08facd7a80c2031e7dc5b1f809ac4a49d18c326668d3bfa93538c8fbd67f",
+    "comparison.json": "f6c510afc4ba8de3c33f4a21c2a6e43d253bfbc408205b684cf5a417c90d82a5",
+    "identity-a01.json": "8a7e0789682fef09db9fb57ea0623fad143b337859595df61dd955fcb9ab3c26",
+    "raw.tar.gz": "8679632712834f6980d9ded049b345b316e6a9a04583c5d1d7eb8adea68729d9"
+  },
+  "base_commit": "b99c940bd7ec4a40dd11e32ad00b0b9ed7e115f4",
+  "binaries_sha256": {
+    "mtg-desktop": "b8ecfaa4e46548d7175576e95f1ec69eaa3b72dc60a38499e6ebd6f28ab895c4",
+    "mtg-runner": "b3e4b84de7db06264af76cb8b0a5091cf0e4830c3eb7b8a231fe5bacb72d3646"
+  },
+  "changed_source_sha256": {
+    "crates/mtg-cards/src/spells_tokens_family.rs": "c053cbb82fc04e666490e9197064480a683ffc7ee56a905cb7cf99b1273b4a74",
+    "crates/mtg-cards/tests/family_registration.rs": "e08095e3eee6637ecc3dbda7fcc9269680537b030f25c1318db3baf087334e87",
+    "crates/mtg-core/src/game.rs": "f5adf19f85c75b2ec76a310c3b08d9caf2cdbcf2371a06f6cec758bc0cfbd12a",
+    "crates/mtg-core/src/game/casting.rs": "ebc552fd155cf7f13fc205dfc2313e7e1208445bb0bc5cef63ac7d23156278c8",
+    "crates/mtg-core/src/game/resolution.rs": "f12a64e57a25a559857b050a76913b4a136ded4d6e833e526e92b18b22dd1b9e",
+    "crates/mtg-desktop/src/decisions.rs": "90f0867a884b9d71580720ca97b04d64d6ea07a655778a4300049580ea255b11",
+    "crates/mtg-desktop/tests/decision_forms.rs": "12dd5622a99e6d2a82d2f25c38bab6bd9d99e8ebd55f8c57b383324a4c4b3992",
+    "crates/mtg-policy/src/controlled.rs": "29775b79d3ac327cc970424c2a2875341c7d180121954809cfd296392ccedd45",
+    "crates/mtg-policy/src/decisions.rs": "612bdbf6aa93e234443580492a99bd2902b0d2f904af29e7bf4fc8b486032265",
+    "crates/mtg-runner/src/session/q02_counter_tests.rs": "b645d91d2056210f3d78da9ed9d8b28a8cf39d5b2019f671f7217ad53edc812f",
+    "crates/mtg-runner/src/session/sheoldreds_edict_tests.rs": "b08cf22d922d7171221a840cfa6db4860e3ae0bdb0e6fac54bb53fbe6cc16bfc",
+    "crates/mtg-runner/tests/common/historical_catalogue.rs": "5eed44c56288994bc585482c9cd1481f558bff69f3689b1a2451bcbaeb9c7d50",
+    "fixtures/sheoldreds-edict/windows.json": "ffb0edc3574211cbac7ed10b33169c947cf8c3646178ab337ba86729e0d52f4c",
+    "tools/sheoldreds-edict/audit.py": "e1ac52c9af56878f20a603843c9a554596017bf1e2801e5d07470ae566737634",
+    "tools/sheoldreds-edict/forge/MagicAiSheoldredsEdictTest.java": "145f16f3ac48054a699f70c578930d30761305a7fd45e5a916e5f7c3e6c00c18",
+    "tools/sheoldreds-edict/run-native.sh": "c5bbb86c53385b9b2a1c1cb25278a0390f797ea9bba49ef652c6351fd3d254f3",
+    "tools/sheoldreds-edict/xmage/MagicAiSheoldredsEdictTest.java": "6e073aa661b7ba69a06b4eac4c1e3432c8c71da93c4704ad446e5d26c43fffc8",
+    "tools/test_coverage_index.py": "2aaad230fea24a8c1767e55bd6c4b2525014048d3832e0b74c59d1d8cc8fcf00"
+  },
+  "deluge_integration_preview": {
+    "combined_runtime_tests_run": false,
+    "deluge_source": "fefd9fd811f3b0eed48b32a7a6441c5ce16e8504",
+    "edict_source": "c9214eb40b5dab48cd3b11a461134b7a2e0d5c4b",
+    "projected_compiled_definitions": 177,
+    "projected_definition_complete_variants": 182,
+    "projected_scanner_definitions": 174,
+    "projected_scanner_membership_sha256": "ac99899b561d608c1e180d256fe4af04bcf25dabb0fb8bd85403f3e6503f79b7",
+    "projected_scanner_selected_definitions": 130,
+    "text_conflicts": [
+      "tools/test_coverage_index.py"
+    ]
+  },
+  "implementation_commit": "c9214eb40b5dab48cd3b11a461134b7a2e0d5c4b",
+  "implementation_tree": "41c9a929371f4b861945c4df9bf0cb132a48cc79",
+  "lint_fix": {
+    "commit": "63447af4e1b08e2df1fc4eeaa71f4919ac6babd8",
+    "focused_replay_bytes_unchanged": true,
+    "path": "crates/mtg-runner/src/session/sheoldreds_edict_tests.rs",
+    "sha256": "a6369a33df16e5e28d1965709f18a2fec3e32455c99b871dc98f0db364fbbd72",
+    "tree": "b66db2ea70f0f138300a3adf2ef8cdc9436e7425"
+  },
+  "native": {
+    "comparisons_matched": 24,
+    "references": {
+      "forge": {
+        "adapter_sha256": "145f16f3ac48054a699f70c578930d30761305a7fd45e5a916e5f7c3e6c00c18",
+        "compiled_adapter_manifest_sha256": "82bf43b96c24c063e637101fdb3c49d6f25e1f44c15c3c4b0919b9faa0286899",
+        "java_version": "openjdk version \"27\" 2026-09-15",
+        "maven_version": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+        "native_sources_manifest_sha256": "10523fac94efbf3924882d01645cfc71000ec4fac8ceddc6646d61ce28512d24",
+        "original_name_census_matches": 0,
+        "pin": "75a77f431f84c32dda05c43a44980acbaef872f0",
+        "source_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78  -",
+        "tests_passed": 12
+      },
+      "xmage": {
+        "adapter_sha256": "6e073aa661b7ba69a06b4eac4c1e3432c8c71da93c4704ad446e5d26c43fffc8",
+        "compiled_adapter_manifest_sha256": "17b96a7994e5aef572568c7a0dfa12db1726c20d4837943085de748b3a866701",
+        "java_version": "openjdk version \"27\" 2026-09-15",
+        "maven_version": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+        "native_sources_manifest_sha256": "a86ade786aceb1b216d9e2ce04b443cf68e981b8d3767dd1d66ce20e7e99eb31",
+        "original_name_census_matches": 0,
+        "pin": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+        "source_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d  -",
+        "tests_passed": 12
+      }
+    }
+  },
+  "qualification_granted": false,
+  "remaining": [
+    "independent whole-card review",
+    "manual live desktop acceptance",
+    "frozen deck production admission",
+    "A01 full-roster campaign validation"
+  ],
+  "replay": {
+    "compiled_catalogue_sha256": "731d5be54e59bdc7528a78e53c834fe49c21cbced4df002236c2ad1971239d10",
+    "definitions_content_hash": "6270f3ec0de891abd9d9bc61eea45bcdb620d05849eab63f3a2a62f2abefc1db",
+    "desktop_perspectives_verified": 84,
+    "engine_source_hash": "27931599ea4c268358665030271e8f49d4b23c8af07e3bcfb24ef1d9fde14fa7",
+    "fixture_only_content_hash": "3205a708a3a831daa968e38dc451ae1bdc447888943a00a5bba4e0c464760b7e",
+    "fixture_only_strict_checkpoints": 24,
+    "fixture_only_strict_recordings": 2,
+    "projections_byte_identical_on_repeat": 12,
+    "recordings_byte_identical_on_repeat": 24,
+    "sacrifice_decision_frames": 20,
+    "strict_runner_checkpoints": 136,
+    "strict_runner_recordings": 22,
+    "tampered_payloads_rejected_by_both_readers": 4
+  },
+  "rust_tools": {
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)"
+  },
+  "test_isolation": {
+    "input": "In-memory egui forms with application-local AccessKit events.",
+    "java": "Headless JVM, private source archive, Maven repository, home and runtime paths.",
+    "runtime": "Display and compositor variables removed. Private XDG runtime and config paths.",
+    "serial_build_lock": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock"
+  },
+  "validation": {
+    "broad_integration_sweep": "Stopped the optional full integration sweep during the M02 live regression to release the shared build lock. Completed tests are retained in workspace-integration-sweep.log.",
+    "c03_generated_files_byte_verified": 846,
+    "formatting": "passed",
+    "frozen_pool_byte_verification": "passed",
+    "historical_a01_inputs_byte_verified": 2,
+    "historical_coverage_inputs_byte_verified": 277,
+    "historical_p01_sources_byte_verified": 94,
+    "python_tests_passed": 35,
+    "rust_tests": {
+      "cards-replay": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 258
+      },
+      "desktop-forms": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 50
+      },
+      "desktop-replay": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 11
+      },
+      "lint-fix-replay": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 5
+      },
+      "repeat": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 5
+      },
+      "replay": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 5
+      },
+      "shared-sessions": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 18
+      },
+      "workspace-libraries": {
+        "failed": 0,
+        "ignored": 8,
+        "passed": 664
+      }
+    },
+    "workspace_clippy_all_targets_all_features": "passed"
+  }
+}

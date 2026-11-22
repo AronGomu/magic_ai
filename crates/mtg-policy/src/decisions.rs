@@ -161,6 +161,15 @@ impl TurnPolicy {
                 // explicit legal decline; humans can select any legal subset.
                 ResolutionChoice::Devour { creatures: vec![] }
             }
+            ResolutionPrompt::SacrificePermanent { candidates, .. } => {
+                budget.spend(candidates.len() as u64)?;
+                let permanent = candidates
+                    .iter()
+                    .copied()
+                    .min_by_key(|id| (view.mana_values.get(id).copied().unwrap_or(0), *id))
+                    .ok_or("no eligible permanent to sacrifice")?;
+                ResolutionChoice::SacrificePermanent { permanent }
+            }
             ResolutionPrompt::ReturnSourceToHand { .. } => {
                 ResolutionChoice::ReturnSourceToHand { return_card: true }
             }

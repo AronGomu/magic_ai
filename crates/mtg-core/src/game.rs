@@ -129,7 +129,8 @@ pub use combat::{
 };
 pub use opening::{OpeningPrompt, OpeningSetup, OpeningStage, OpeningView};
 pub use resolution::{
-    Instruction, LookChoice, ResolutionChoice, ResolutionPrompt, ResolutionView, SpellTiming,
+    Instruction, LookChoice, ResolutionChoice, ResolutionPrompt, ResolutionView, SacrificeFilter,
+    SpellTiming,
 };
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
@@ -281,6 +282,9 @@ pub enum Effect {
     },
     DestroyArtifactsWithManaValueAtMost {
         maximum: u32,
+    },
+    EachOpponentSacrifices {
+        filter: SacrificeFilter,
     },
     /// Damage to a creature or planeswalker; players and battles are excluded.
     DamageToCreatureOrPlaneswalker {
@@ -2709,7 +2713,8 @@ impl<'a> Game<'a> {
                                     }
                                     Effect::SurveilThenDraw { .. }
                                     | Effect::DamageEachCreatureAndPlaneswalker { .. }
-                                    | Effect::DestroyArtifactsWithManaValueAtMost { .. } => {
+                                    | Effect::DestroyArtifactsWithManaValueAtMost { .. }
+                                    | Effect::EachOpponentSacrifices { .. } => {
                                         unreachable!("untargeted mode")
                                     }
                                     Effect::DestroyOpponentPermanentThenMaySearchLand => {
@@ -3166,7 +3171,8 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
         | Effect::ReturnOpponentSpellOrNonlandPermanent
         | Effect::SurveilThenDraw { .. }
         | Effect::DamageEachCreatureAndPlaneswalker { .. }
-        | Effect::DestroyArtifactsWithManaValueAtMost { .. } => false,
+        | Effect::DestroyArtifactsWithManaValueAtMost { .. }
+        | Effect::EachOpponentSacrifices { .. } => false,
         Effect::Fortify => matches!(target, Target::Object(id)
             if attachments::Kind::Fortification.recipient(definitions, s, id)),
         Effect::ChangeCharacteristics { target_type, .. } => {

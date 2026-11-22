@@ -563,7 +563,8 @@ fn modal_target_count(effect: &Effect) -> TargetCount {
     match effect {
         Effect::SurveilThenDraw { .. }
         | Effect::DamageEachCreatureAndPlaneswalker { .. }
-        | Effect::DestroyArtifactsWithManaValueAtMost { .. } => TargetCount {
+        | Effect::DestroyArtifactsWithManaValueAtMost { .. }
+        | Effect::EachOpponentSacrifices { .. } => TargetCount {
             minimum: 0,
             maximum: 0,
         },
@@ -617,6 +618,10 @@ pub(super) fn cast_mode(
             instructions: vec![Instruction::DestroyArtifactsWithManaValueAtMost {
                 maximum: *maximum,
             }],
+        },
+        Effect::EachOpponentSacrifices { filter } => SpellKind::ModalInstructions {
+            mode,
+            instructions: vec![Instruction::EachOpponentSacrifices { filter: *filter }],
         },
         Effect::DamageEachTarget { amount, .. } => SpellKind::ModalDamage {
             mode,

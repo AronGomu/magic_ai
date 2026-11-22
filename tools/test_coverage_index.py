@@ -32,11 +32,11 @@ class CoverageIndexTests(unittest.TestCase):
     def test_definition_membership_review_and_qualification_are_independent(self):
         report = build()
         self.assertEqual(report, build())
-        self.assertEqual(report['counts']['turn_definitions'], 173)
+        self.assertEqual(report['counts']['turn_definitions'], 174)
         # Pin the exact live catalogue membership, independently of historical receipts.
         registered = sorted(r['name'] for r in report['cards'] if r['definition_registered'])
         self.assertEqual(hashlib.sha256(json.dumps(registered, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest(),
-                         'de619ca5fcc8876d6f7106cfc370c579cb8d290ad19481b64bfa8372cb76f8f5')
+                         'ac99899b561d608c1e180d256fe4af04bcf25dabb0fb8bd85403f3e6503f79b7')
         for module in ('damage_family', 'cantrip_family', 'graveyard_lands_family',
                        'spells_tokens_family', 'interaction_family', 'combat_family',
                        'delver_family', 'brazen_borrower_family', 'chandra_family', 'bilbo_family',
@@ -82,6 +82,11 @@ class CoverageIndexTests(unittest.TestCase):
         self.assertTrue(spellbomb['definition_registered'])
         self.assertEqual(spellbomb['oracle_id'], 'b713e49f-1b13-42d1-91f2-cc7a579e7614')
         self.assertFalse(spellbomb['whole_card_or_deck_certified'])
+        edict = cards["Sheoldred's Edict"]
+        self.assertTrue(edict['definition_registered'])
+        self.assertEqual(edict['oracle_id'], '217062f5-96f1-454c-9507-17f34ef37070')
+        self.assertEqual(edict['bulk_oracle_matches'], [edict['oracle_id']])
+        self.assertFalse(edict['whole_card_or_deck_certified'])
         karn = cards['Karn, Argent Defender']
         self.assertTrue(karn['definition_registered'])
         self.assertEqual(karn['oracle_id'], 'aecc621f-67da-41a7-9d47-05ded302ae35')

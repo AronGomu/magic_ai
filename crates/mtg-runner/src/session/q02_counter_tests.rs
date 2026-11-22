@@ -96,6 +96,8 @@ mod red_elemental_blast;
 mod replicate_divided;
 #[path = "rough_tumble_tests.rs"]
 mod rough_tumble;
+#[path = "sheoldreds_edict_tests.rs"]
+mod sheoldreds_edict;
 #[path = "shoot_the_sheriff_tests.rs"]
 mod shoot_the_sheriff;
 #[path = "sink_into_stupor_tests.rs"]
