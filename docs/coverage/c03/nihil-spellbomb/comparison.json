@@ -1,0 +1,1103 @@
+{
+  "comparisons": {
+    "activate-decline-self-One": {
+      "checkpoints": {
+        "after_payment": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Brainstorm",
+              "Nihil Spellbomb"
+            ],
+            [
+              "Grizzly Bears",
+              "Ponder"
+            ]
+          ],
+          "hand_sizes": [
+            1,
+            1
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "stack_top_first": [
+            "ExileSelf"
+          ],
+          "swamp_tapped": false
+        },
+        "before": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Brainstorm"
+            ],
+            [
+              "Grizzly Bears",
+              "Ponder"
+            ]
+          ],
+          "hand_sizes": [
+            1,
+            1
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "stack_top_first": [],
+          "swamp_tapped": false
+        },
+        "final": {
+          "exile": [
+            [
+              "Brainstorm",
+              "Nihil Spellbomb"
+            ],
+            []
+          ],
+          "graveyards": [
+            [],
+            [
+              "Grizzly Bears",
+              "Ponder"
+            ]
+          ],
+          "hand_sizes": [
+            1,
+            1
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "stack_top_first": [],
+          "swamp_tapped": false
+        },
+        "queued": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Brainstorm",
+              "Nihil Spellbomb"
+            ],
+            [
+              "Grizzly Bears",
+              "Ponder"
+            ]
+          ],
+          "hand_sizes": [
+            1,
+            1
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "stack_top_first": [
+            "Draw",
+            "ExileSelf"
+          ],
+          "swamp_tapped": false
+        }
+      },
+      "raw_sha256": {
+        "forge": "38406572b5e3cdbc5ba94920ff75049d1ebec444aa2285283938aaa936a430f2",
+        "rust": "abe087eae6d48ec860fc6e6dd1765a92829433b52da23998ad833bfbf69d4697",
+        "xmage": "38406572b5e3cdbc5ba94920ff75049d1ebec444aa2285283938aaa936a430f2"
+      }
+    },
+    "activate-decline-self-Two": {
+      "checkpoints": {
+        "after_payment": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Brainstorm",
+              "Nihil Spellbomb"
+            ],
+            [
+              "Grizzly Bears",
+              "Ponder"
+            ]
+          ],
+          "hand_sizes": [
+            1,
+            1
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "stack_top_first": [
+            "ExileSelf"
+          ],
+          "swamp_tapped": false
+        },
+        "before": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Brainstorm"
+            ],
+            [
+              "Grizzly Bears",
+              "Ponder"
+            ]
+          ],
+          "hand_sizes": [
+            1,
+            1
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "stack_top_first": [],
+          "swamp_tapped": false
+        },
+        "final": {
+          "exile": [
+            [
+              "Brainstorm",
+              "Nihil Spellbomb"
+            ],
+            []
+          ],
+          "graveyards": [
+            [],
+            [
+              "Grizzly Bears",
+              "Ponder"
+            ]
+          ],
+          "hand_sizes": [
+            1,
+            1
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "stack_top_first": [],
+          "swamp_tapped": false
+        },
+        "queued": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Brainstorm",
+              "Nihil Spellbomb"
+            ],
+            [
+              "Grizzly Bears",
+              "Ponder"
+            ]
+          ],
+          "hand_sizes": [
+            1,
+            1
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "stack_top_first": [
+            "Draw",
+            "ExileSelf"
+          ],
+          "swamp_tapped": false
+        }
+      },
+      "raw_sha256": {
+        "forge": "38406572b5e3cdbc5ba94920ff75049d1ebec444aa2285283938aaa936a430f2",
+        "rust": "abe087eae6d48ec860fc6e6dd1765a92829433b52da23998ad833bfbf69d4697",
+        "xmage": "38406572b5e3cdbc5ba94920ff75049d1ebec444aa2285283938aaa936a430f2"
+      }
+    },
+    "activate-empty-no-black-One": {
+      "checkpoints": {
+        "after_payment": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Brainstorm",
+              "Nihil Spellbomb"
+            ],
+            []
+          ],
+          "hand_sizes": [
+            1,
+            1
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "stack_top_first": [
+            "ExileOpponent"
+          ],
+          "swamp_tapped": false
+        },
+        "before": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Brainstorm"
+            ],
+            []
+          ],
+          "hand_sizes": [
+            1,
+            1
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "stack_top_first": [],
+          "swamp_tapped": false
+        },
+        "final": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Brainstorm",
+              "Nihil Spellbomb"
+            ],
+            []
+          ],
+          "hand_sizes": [
+            1,
+            1
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "stack_top_first": [],
+          "swamp_tapped": false
+        },
+        "queued": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Brainstorm",
+              "Nihil Spellbomb"
+            ],
+            []
+          ],
+          "hand_sizes": [
+            1,
+            1
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "stack_top_first": [
+            "Draw",
+            "ExileOpponent"
+          ],
+          "swamp_tapped": false
+        }
+      },
+      "raw_sha256": {
+        "forge": "ba9bbdb47559aca6d3d669f58586686cfbea8405bf89f8f141419e8fbe59ff56",
+        "rust": "a39bb507cf6894effc6ffb4f802eee598f358a05b63ad808056737acd698e1d0",
+        "xmage": "ba9bbdb47559aca6d3d669f58586686cfbea8405bf89f8f141419e8fbe59ff56"
+      }
+    },
+    "activate-empty-no-black-Two": {
+      "checkpoints": {
+        "after_payment": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Brainstorm",
+              "Nihil Spellbomb"
+            ],
+            []
+          ],
+          "hand_sizes": [
+            1,
+            1
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "stack_top_first": [
+            "ExileOpponent"
+          ],
+          "swamp_tapped": false
+        },
+        "before": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Brainstorm"
+            ],
+            []
+          ],
+          "hand_sizes": [
+            1,
+            1
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "stack_top_first": [],
+          "swamp_tapped": false
+        },
+        "final": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Brainstorm",
+              "Nihil Spellbomb"
+            ],
+            []
+          ],
+          "hand_sizes": [
+            1,
+            1
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "stack_top_first": [],
+          "swamp_tapped": false
+        },
+        "queued": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Brainstorm",
+              "Nihil Spellbomb"
+            ],
+            []
+          ],
+          "hand_sizes": [
+            1,
+            1
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "stack_top_first": [
+            "Draw",
+            "ExileOpponent"
+          ],
+          "swamp_tapped": false
+        }
+      },
+      "raw_sha256": {
+        "forge": "ba9bbdb47559aca6d3d669f58586686cfbea8405bf89f8f141419e8fbe59ff56",
+        "rust": "a39bb507cf6894effc6ffb4f802eee598f358a05b63ad808056737acd698e1d0",
+        "xmage": "ba9bbdb47559aca6d3d669f58586686cfbea8405bf89f8f141419e8fbe59ff56"
+      }
+    },
+    "activate-pay-One": {
+      "checkpoints": {
+        "after_payment": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Brainstorm",
+              "Nihil Spellbomb"
+            ],
+            [
+              "Grizzly Bears",
+              "Ponder"
+            ]
+          ],
+          "hand_sizes": [
+            2,
+            1
+          ],
+          "library_sizes": [
+            0,
+            1
+          ],
+          "stack_top_first": [
+            "ExileOpponent"
+          ],
+          "swamp_tapped": true
+        },
+        "before": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Brainstorm"
+            ],
+            [
+              "Grizzly Bears",
+              "Ponder"
+            ]
+          ],
+          "hand_sizes": [
+            1,
+            1
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "stack_top_first": [],
+          "swamp_tapped": false
+        },
+        "final": {
+          "exile": [
+            [],
+            [
+              "Grizzly Bears",
+              "Ponder"
+            ]
+          ],
+          "graveyards": [
+            [
+              "Brainstorm",
+              "Nihil Spellbomb"
+            ],
+            []
+          ],
+          "hand_sizes": [
+            2,
+            1
+          ],
+          "library_sizes": [
+            0,
+            1
+          ],
+          "stack_top_first": [],
+          "swamp_tapped": true
+        },
+        "queued": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Brainstorm",
+              "Nihil Spellbomb"
+            ],
+            [
+              "Grizzly Bears",
+              "Ponder"
+            ]
+          ],
+          "hand_sizes": [
+            1,
+            1
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "stack_top_first": [
+            "Draw",
+            "ExileOpponent"
+          ],
+          "swamp_tapped": false
+        }
+      },
+      "raw_sha256": {
+        "forge": "7eeba8eded918397b2f91cb1fa59cadb132dd8567db8ccc852de123722e08a9d",
+        "rust": "04b702105786e4590b54c84aa490412e7d2abcd405f096975c31d861f61fb28a",
+        "xmage": "7eeba8eded918397b2f91cb1fa59cadb132dd8567db8ccc852de123722e08a9d"
+      }
+    },
+    "activate-pay-Two": {
+      "checkpoints": {
+        "after_payment": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Brainstorm",
+              "Nihil Spellbomb"
+            ],
+            [
+              "Grizzly Bears",
+              "Ponder"
+            ]
+          ],
+          "hand_sizes": [
+            2,
+            1
+          ],
+          "library_sizes": [
+            0,
+            1
+          ],
+          "stack_top_first": [
+            "ExileOpponent"
+          ],
+          "swamp_tapped": true
+        },
+        "before": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Brainstorm"
+            ],
+            [
+              "Grizzly Bears",
+              "Ponder"
+            ]
+          ],
+          "hand_sizes": [
+            1,
+            1
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "stack_top_first": [],
+          "swamp_tapped": false
+        },
+        "final": {
+          "exile": [
+            [],
+            [
+              "Grizzly Bears",
+              "Ponder"
+            ]
+          ],
+          "graveyards": [
+            [
+              "Brainstorm",
+              "Nihil Spellbomb"
+            ],
+            []
+          ],
+          "hand_sizes": [
+            2,
+            1
+          ],
+          "library_sizes": [
+            0,
+            1
+          ],
+          "stack_top_first": [],
+          "swamp_tapped": true
+        },
+        "queued": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Brainstorm",
+              "Nihil Spellbomb"
+            ],
+            [
+              "Grizzly Bears",
+              "Ponder"
+            ]
+          ],
+          "hand_sizes": [
+            1,
+            1
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "stack_top_first": [
+            "Draw",
+            "ExileOpponent"
+          ],
+          "swamp_tapped": false
+        }
+      },
+      "raw_sha256": {
+        "forge": "7eeba8eded918397b2f91cb1fa59cadb132dd8567db8ccc852de123722e08a9d",
+        "rust": "04b702105786e4590b54c84aa490412e7d2abcd405f096975c31d861f61fb28a",
+        "xmage": "7eeba8eded918397b2f91cb1fa59cadb132dd8567db8ccc852de123722e08a9d"
+      }
+    },
+    "activate-replaced-One": {
+      "checkpoints": {
+        "before": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Brainstorm"
+            ],
+            [
+              "Grizzly Bears",
+              "Ponder"
+            ]
+          ],
+          "hand_sizes": [
+            1,
+            1
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "stack_top_first": [],
+          "swamp_tapped": false
+        },
+        "final": {
+          "exile": [
+            [
+              "Nihil Spellbomb"
+            ],
+            [
+              "Grizzly Bears",
+              "Ponder"
+            ]
+          ],
+          "graveyards": [
+            [
+              "Brainstorm"
+            ],
+            []
+          ],
+          "hand_sizes": [
+            1,
+            1
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "stack_top_first": [],
+          "swamp_tapped": false
+        },
+        "queued": {
+          "exile": [
+            [
+              "Nihil Spellbomb"
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Brainstorm"
+            ],
+            [
+              "Grizzly Bears",
+              "Ponder"
+            ]
+          ],
+          "hand_sizes": [
+            1,
+            1
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "stack_top_first": [
+            "ExileOpponent"
+          ],
+          "swamp_tapped": false
+        }
+      },
+      "raw_sha256": {
+        "forge": "68653011b9eb607f7fbb3ddf8e0124758bd7e56e7f0bd8d44574cb2ed8450191",
+        "rust": "d1e81103331b2aede4bf9d8a997c0fbd4b331f9f5936a28038a0b3180f3867d6",
+        "xmage": "68653011b9eb607f7fbb3ddf8e0124758bd7e56e7f0bd8d44574cb2ed8450191"
+      }
+    },
+    "activate-replaced-Two": {
+      "checkpoints": {
+        "before": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Brainstorm"
+            ],
+            [
+              "Grizzly Bears",
+              "Ponder"
+            ]
+          ],
+          "hand_sizes": [
+            1,
+            1
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "stack_top_first": [],
+          "swamp_tapped": false
+        },
+        "final": {
+          "exile": [
+            [
+              "Nihil Spellbomb"
+            ],
+            [
+              "Grizzly Bears",
+              "Ponder"
+            ]
+          ],
+          "graveyards": [
+            [
+              "Brainstorm"
+            ],
+            []
+          ],
+          "hand_sizes": [
+            1,
+            1
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "stack_top_first": [],
+          "swamp_tapped": false
+        },
+        "queued": {
+          "exile": [
+            [
+              "Nihil Spellbomb"
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Brainstorm"
+            ],
+            [
+              "Grizzly Bears",
+              "Ponder"
+            ]
+          ],
+          "hand_sizes": [
+            1,
+            1
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "stack_top_first": [
+            "ExileOpponent"
+          ],
+          "swamp_tapped": false
+        }
+      },
+      "raw_sha256": {
+        "forge": "68653011b9eb607f7fbb3ddf8e0124758bd7e56e7f0bd8d44574cb2ed8450191",
+        "rust": "d1e81103331b2aede4bf9d8a997c0fbd4b331f9f5936a28038a0b3180f3867d6",
+        "xmage": "68653011b9eb607f7fbb3ddf8e0124758bd7e56e7f0bd8d44574cb2ed8450191"
+      }
+    },
+    "destroy-pay-One": {
+      "checkpoints": {
+        "after_payment": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Brainstorm",
+              "Nihil Spellbomb"
+            ],
+            [
+              "Disenchant",
+              "Grizzly Bears",
+              "Ponder"
+            ]
+          ],
+          "hand_sizes": [
+            2,
+            1
+          ],
+          "library_sizes": [
+            0,
+            1
+          ],
+          "stack_top_first": [],
+          "swamp_tapped": true
+        },
+        "before": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Brainstorm"
+            ],
+            [
+              "Grizzly Bears",
+              "Ponder"
+            ]
+          ],
+          "hand_sizes": [
+            1,
+            2
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "stack_top_first": [],
+          "swamp_tapped": false
+        },
+        "final": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Brainstorm",
+              "Nihil Spellbomb"
+            ],
+            [
+              "Disenchant",
+              "Grizzly Bears",
+              "Ponder"
+            ]
+          ],
+          "hand_sizes": [
+            2,
+            1
+          ],
+          "library_sizes": [
+            0,
+            1
+          ],
+          "stack_top_first": [],
+          "swamp_tapped": true
+        },
+        "queued": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Brainstorm",
+              "Nihil Spellbomb"
+            ],
+            [
+              "Disenchant",
+              "Grizzly Bears",
+              "Ponder"
+            ]
+          ],
+          "hand_sizes": [
+            1,
+            1
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "stack_top_first": [
+            "Draw"
+          ],
+          "swamp_tapped": false
+        }
+      },
+      "raw_sha256": {
+        "forge": "0fabffdc96547d1bb0728da6dbaccc8305eab6a19990c3afea8fe9e5b8a1e526",
+        "rust": "3a9cf0001cd4cf7a049a2393d55fbe428fd09db3b32b4e6664c87a465b2dde7b",
+        "xmage": "0fabffdc96547d1bb0728da6dbaccc8305eab6a19990c3afea8fe9e5b8a1e526"
+      }
+    },
+    "destroy-pay-Two": {
+      "checkpoints": {
+        "after_payment": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Brainstorm",
+              "Nihil Spellbomb"
+            ],
+            [
+              "Disenchant",
+              "Grizzly Bears",
+              "Ponder"
+            ]
+          ],
+          "hand_sizes": [
+            2,
+            1
+          ],
+          "library_sizes": [
+            0,
+            1
+          ],
+          "stack_top_first": [],
+          "swamp_tapped": true
+        },
+        "before": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Brainstorm"
+            ],
+            [
+              "Grizzly Bears",
+              "Ponder"
+            ]
+          ],
+          "hand_sizes": [
+            1,
+            2
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "stack_top_first": [],
+          "swamp_tapped": false
+        },
+        "final": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Brainstorm",
+              "Nihil Spellbomb"
+            ],
+            [
+              "Disenchant",
+              "Grizzly Bears",
+              "Ponder"
+            ]
+          ],
+          "hand_sizes": [
+            2,
+            1
+          ],
+          "library_sizes": [
+            0,
+            1
+          ],
+          "stack_top_first": [],
+          "swamp_tapped": true
+        },
+        "queued": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Brainstorm",
+              "Nihil Spellbomb"
+            ],
+            [
+              "Disenchant",
+              "Grizzly Bears",
+              "Ponder"
+            ]
+          ],
+          "hand_sizes": [
+            1,
+            1
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "stack_top_first": [
+            "Draw"
+          ],
+          "swamp_tapped": false
+        }
+      },
+      "raw_sha256": {
+        "forge": "0fabffdc96547d1bb0728da6dbaccc8305eab6a19990c3afea8fe9e5b8a1e526",
+        "rust": "3a9cf0001cd4cf7a049a2393d55fbe428fd09db3b32b4e6664c87a465b2dde7b",
+        "xmage": "0fabffdc96547d1bb0728da6dbaccc8305eab6a19990c3afea8fe9e5b8a1e526"
+      }
+    }
+  },
+  "fixture_sha256": "cd6e59c21e6926ce55d0a98237b6d16024251b9ef77b5f49783154081633459e",
+  "native_comparisons_matched": 20,
+  "paired_windows": 10,
+  "reference_revisions": {
+    "forge": "75a77f431f84c32dda05c43a44980acbaef872f0",
+    "xmage": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8"
+  }
+}

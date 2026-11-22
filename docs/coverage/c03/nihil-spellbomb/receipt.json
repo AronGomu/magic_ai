@@ -1,0 +1,154 @@
+{
+  "artifacts_sha256": {
+    "REPORT.md": "cf665a2b18420c76a5d3a967f9c45ca04227578c29fef7601d5081e768c6a4f7",
+    "comparison.json": "b072af37bc4a66151ce5a6b7737e344422bb68d54f37a99c5e73c26a54ca369d",
+    "identity-a01.json": "5368fa4cf5cde9dc6764b4d406379769f2bc253943521732e3ca442819dd0fe9",
+    "raw.tar.gz": "ac362437a1e7f3a73561002f3d5e2d2370a8d7692f7dbf416c2588bd6a446043"
+  },
+  "base": "fdd69a93741854bf850453588209ac54ac260af3",
+  "binaries_sha256": {
+    "mtg-desktop": "0a45c90d4dcf3e119a6bbbea096466f879f94a16c6c5790a255b5f52a79cef87",
+    "mtg-runner": "12e1d475de8290677b0d16ad254c9f134fcb335add9b76b549becb4be328de73"
+  },
+  "changed_source_sha256": {
+    "crates/mtg-cards/src/graveyard_lands_family.rs": "dd840f168a7aabd585569568b636446538159e6a3c8574ea7237a549d28665c2",
+    "crates/mtg-cards/tests/family_registration.rs": "c988c8136b853d7b2302820e0c18cbe47e7c68007afdfe7df0423bf4d7ae3f83",
+    "crates/mtg-core/src/game/deaths.rs": "0416e12949bb9c67094984d4db94515e49a5402296ccb53dd6d50da55f27e9ee",
+    "crates/mtg-core/src/game/resolution.rs": "723480e384c9b2757595043d975df345e1ab5acc764f05a2ba75eb91898f6b8d",
+    "crates/mtg-desktop/src/decisions.rs": "2c4e9b76f5b41332bddbcf78103bd21efe20cbd181274c0b3e60768b3b6f1d45",
+    "crates/mtg-desktop/tests/decision_forms.rs": "afebca54d7752c2324574e9084583f80b527eb58eb34ff497ee25ed34ebd4153",
+    "crates/mtg-replay/tests/m04_targeting.rs": "55d8d67ddf62a50579659aa5e64efff3a3b55b188cc1602e6dafa67f904f1573",
+    "crates/mtg-runner/src/session/flusterstorm_tests.rs": "d69b8493f58b046e4c9bcf18c126385d93be393e9967ae1f3a3233629e425c07",
+    "crates/mtg-runner/src/session/nihil_spellbomb_tests.rs": "b11ead13998e6d39dbee50d163a57a6765db75bbae7b7d73055cd4e580f1c67f",
+    "crates/mtg-runner/src/session/q02_counter_tests.rs": "2a39b4657f85c07cd774f454f3e3d8060ad48682c0898883ad9a6686586829c3",
+    "crates/mtg-runner/src/session/spell_pierce_tests.rs": "d8afd74a0ced078777a3f5287f3cc217cd053b56627af3b26157297b9a52e084",
+    "crates/mtg-runner/tests/common/historical_catalogue.rs": "bbb1f1bbd849733d7cde6223362b540518a8f15ef14ee8722a0a472b740e0b97",
+    "crates/mtg-runner/tests/m04_session.rs": "91442a0de5c6f0fa44b7deb142eee6c5710cfb7cd74e63d565a8a4784cc0c783",
+    "fixtures/nihil-spellbomb/windows.json": "cd6e59c21e6926ce55d0a98237b6d16024251b9ef77b5f49783154081633459e",
+    "tools/nihil-spellbomb/audit.py": "4a7adbb3a8a35742753ac5c2e97fc705674c5df0cef6bf51a985d030bee7cbce",
+    "tools/nihil-spellbomb/forge/MagicAiNihilSpellbombTest.java": "5ea923129481aa01ecb56b1f2c422fe81baf409216f257af55e90b60eeb43425",
+    "tools/nihil-spellbomb/run-native.sh": "d6e5191cb1f56e576ba7eac4ea6a8d24f1c347e14d667863d83585492005a788",
+    "tools/nihil-spellbomb/xmage/MagicAiNihilSpellbombTest.java": "5120184d17e4aee7fcf787475e8a2a5a63b91996a632313e08ad541eb7d63a01",
+    "tools/test_coverage_index.py": "dc76df016e16c476dcaad62bdd3124dfce04fa6afd793944a1e67305c8c659ce"
+  },
+  "implementation_commit": "141a97586dd86ebed9f941bae782dc099fe379cb",
+  "implementation_tree": "3cbc58de4c26600575e180a404ac016d67cd3837",
+  "joint_integration_preview": {
+    "conflicts": [
+      "tools/test_coverage_index.py"
+    ],
+    "joint_build_validated": false,
+    "projected_live_guards": {
+      "projected_source_scanner_count": 172,
+      "projected_source_scanner_name_hash": "0af70d2f36de23ed94a6bcd9c6c9a06fa2f954fcb0a74d2a6145c5d6a3996f36",
+      "projected_turn_catalogue_count": 175
+    },
+    "snuff_out_commit": "7912965b271aac0b8ef46d102d5cdc49d4f25bc0"
+  },
+  "native": {
+    "comparisons_matched": 20,
+    "references": {
+      "forge": {
+        "adapter_sha256": "5ea923129481aa01ecb56b1f2c422fe81baf409216f257af55e90b60eeb43425",
+        "compiled_adapter_manifest_sha256": "744491a17d6a2221eedcef651d3599343aa6b1f14a3a076703120dd801a2c792",
+        "java_version": "openjdk version \"27\" 2026-09-15",
+        "maven_version": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+        "native_sources_manifest_sha256": "aafd2816897209941ddc117167bc04729d57cd2896c483bf72f6d1272a648bf6",
+        "original_census_matches": 4,
+        "pin": "75a77f431f84c32dda05c43a44980acbaef872f0",
+        "source_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+        "test_log_sha256": "b0357c5430e6fe26293e907a2c529645bc71e229c2c66cef8ce26e733a25854e",
+        "tests_passed": 10
+      },
+      "xmage": {
+        "adapter_sha256": "5120184d17e4aee7fcf787475e8a2a5a63b91996a632313e08ad541eb7d63a01",
+        "compiled_adapter_manifest_sha256": "cb9938227bf53aa5a2d7ed2e817df70360962d9772c37eac5db6f1ff04ca3d5f",
+        "java_version": "openjdk version \"27\" 2026-09-15",
+        "maven_version": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+        "native_sources_manifest_sha256": "97e90d300438dee1318b8648d37ee691ad04121d528e9849295c682e154ce76a",
+        "original_census_matches": 0,
+        "pin": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+        "source_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+        "test_log_sha256": "e4b5828a3d0e26ab25276e54321e17695b9160c994572c3930673cde9d0dcb23",
+        "tests_passed": 10
+      }
+    },
+    "retained_xmage_draft_failures": [
+      "Adapter used APIs newer than the pinned Java 8 target.",
+      "Adapter sampled after action submission and before the priority-boundary trigger check."
+    ]
+  },
+  "qualification_granted": false,
+  "replay": {
+    "compiled_catalogue_sha256": "220f335ebe5d417c8a69d5d323b151faee3df42c3c3df4994f118ded9231dacb",
+    "definitions_content_hash": "221a604c0240ba4efec1b9225f97be86ecea9d4f9c49d21f592b825b6e9c677e",
+    "desktop_perspectives_verified": 108,
+    "engine_source_hash": "35a5781fcb9f54a4543904309e4462a7dddfe870937cbf25cae42730f90e6211",
+    "projections_byte_identical_on_repeat": 10,
+    "recordings_byte_identical_on_repeat": 28,
+    "runner_checkpoints_verified": 294,
+    "runner_recordings_verified": 28,
+    "tampered_payloads_rejected_by_readers": 8
+  },
+  "rust_tools": {
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)"
+  },
+  "test_isolation": {
+    "java": "Headless mode, isolated build/source/config/home/runtime directories and no display or compositor connections",
+    "manual_live_desktop_acceptance": "pending",
+    "rust_and_desktop": "No display or compositor connection. Desktop forms use an in-memory egui context and application-local accesskit events.",
+    "serial_build_lock": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock"
+  },
+  "validation": {
+    "c03_generated_files_verified": 846,
+    "formatting": "passed",
+    "freeze": "byte verification passed",
+    "historical_a01_inputs_verified": 2,
+    "historical_coverage_inputs_verified": 277,
+    "python_tests_passed": 35,
+    "rust_tests": {
+      "cards-replay": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 258
+      },
+      "desktop-forms": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 47
+      },
+      "desktop-headless": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 11
+      },
+      "historical-catalogue": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 15
+      },
+      "repeat": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 7
+      },
+      "replay": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 7
+      },
+      "shared-sessions": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 16
+      },
+      "workspace": {
+        "failed": 0,
+        "ignored": 8,
+        "passed": 655
+      }
+    },
+    "workspace_clippy_all_targets_all_features": "passed"
+  }
+}
