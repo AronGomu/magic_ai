@@ -1,0 +1,191 @@
+{
+  "affected_variants": 82,
+  "base_commit": "cb4bf8ec6680550746588f4712d1b96b20e5c98c",
+  "copies_in_frozen_variants": {
+    "main": 0,
+    "sideboard": 83
+  },
+  "definition_complete_variants": [
+    126,
+    127
+  ],
+  "face": {
+    "cmc": 0.0,
+    "color_identity": [],
+    "colors": [],
+    "keywords": [
+      "Sunburst"
+    ],
+    "layout": "normal",
+    "mana_cost": "{X}",
+    "name": "Engineered Explosives",
+    "oracle_text": "Sunburst (This artifact enters with a charge counter on it for each color of mana spent to cast it.)\n{2}, Sacrifice this artifact: Destroy each nonland permanent with mana value equal to the number of charge counters on this artifact.",
+    "type_line": "Artifact"
+  },
+  "frozen_variants": 1595,
+  "inputs_sha256": {
+    "crates/mtg-cards/src/bilbo_family.rs": "7d7f3f30abb6edc44efdebce33d626626b2943ab75765d513ce6a6d8598d7ce9",
+    "crates/mtg-cards/src/brazen_borrower_family.rs": "43502a6311afa6cdbb8bb1dc50b4e0bd104453485db420648552d0eaac6bf6e5",
+    "crates/mtg-cards/src/cantrip_family.rs": "f25a5a151c79bf512a1265dc7bdfd0c3e8b313b1ca33d86fa9efe0bd5fad1f4c",
+    "crates/mtg-cards/src/chandra_family.rs": "b3443bcf3847a30a28252fed800d22bce3b5aba2d9edb4628168702758f89fe8",
+    "crates/mtg-cards/src/combat_family.rs": "f322886d5a87ffc835131ba476b6c9317127bcb3a084d8d22e59af0fcfacc50e",
+    "crates/mtg-cards/src/damage_family.rs": "c1f22731e66b8c9900cc8ed1f899e8c78ad3163970bd6c635a54c0fea21b2e4c",
+    "crates/mtg-cards/src/dauthi.rs": "f65ae55e9daf737bc9b8b5422df87297c35f495af72933a854ec20d5f9d7fa6e",
+    "crates/mtg-cards/src/delver_family.rs": "f3284d147209af50523dd0211c5748fcac5fb77b4b9a99b73081b453b3217361",
+    "crates/mtg-cards/src/devour.rs": "79b52b5f709445c95c58cb6c8cfb59616138cebfd04f0dc8ba092e1c806b60a8",
+    "crates/mtg-cards/src/engineered_explosives_family.rs": "40271b8d7936f2eb90a7a1cba3063a159b73463bdaf6f26f3877c3b90eb0972e",
+    "crates/mtg-cards/src/ethereal_forager_family.rs": "255c29c22bcbbbdb2a1699be332f6d32752a2d3a7d055e857daff025ec01dcdd",
+    "crates/mtg-cards/src/graveyard_lands_family.rs": "8431c95d85a3598e0ca449cb181e5698c87592082f0b7e2efca9e409f9928083",
+    "crates/mtg-cards/src/gust.rs": "8ec7e44eac501d221a84987b14dec38b70d1ee3a762fe957f088c7d0e28bd0ec",
+    "crates/mtg-cards/src/interaction_family.rs": "83624246383f43789fad72acdda43f3356d31e4c916f24222ef4ba8cbfd8e456",
+    "crates/mtg-cards/src/lib.rs": "39e2608cd71bf12e2803a806e0017e2c2a2e14787f31c80c9b3a23865784b0e6",
+    "crates/mtg-cards/src/mill_watchers.rs": "2bcbfa262120df542f3147bc20aad476419648140f3b1f9ce04238363b72a234",
+    "crates/mtg-cards/src/spells_tokens_family.rs": "a733ece1043960689df7036b33b3b0747e42a119631b29e5345e19a7bbe7a7ba",
+    "crates/mtg-cards/src/tamiyo_family.rs": "861a1b02c07519be75ac56164799cd565d9a94e134e5d9717285abbb6a254e5f",
+    "data/card-matrix.json": "931ac221c271346c716d2b3dca30941e58a0cc63d3e9ce372561c89615997d78",
+    "data/card-mechanic-reviews.json": "665ce1729a11533be5894afc52684442cd2d971958bb0dbebd150cb659168c23",
+    "data/oracle/bulk-catalog.json": "786ae95c0491fc5f7ca4fbe1bef71e4c94419bdd0c1504e70d5c1344dc6bef32",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "data/selected-pool/frozen/admission.json": "056efdecf57ca03e52dfefb4100c77df070197c1ffe5d8540df2a7646c74b19b",
+    "data/selected-pool/frozen/pool.json": "1518509729c55dcf65edba97e3452e55fbb26f9305b3bf1642ac38888907bf13",
+    "docs/GRILL_2026_11_14_rust_mtg/legacy-scope/provisional-card-names.txt": "4598b6dddaaef569171064c81b7fb5174bd98d89e04d25bb0871a5d881d5b138",
+    "docs/coverage/c03/backlog.json": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b",
+    "tickets/parallel-implementation/a01-qualify-full-roster-deterministic-matches-and-resumable-campaigns.md": "f1ed01a251402210d68a10b3185b87441b500fc56df05f80faaddfd29e58adf3",
+    "tickets/parallel-implementation/selected/card-95fd897e-9086-42c4-8e0d-61bb02333c5f.md": "6ec7def404a4b24f9b86bf7404057e15e0d257d471839cca2f103bb0dece508d"
+  },
+  "name": "Engineered Explosives",
+  "oracle_id": "95fd897e-9086-42c4-8e0d-61bb02333c5f",
+  "oracle_source_binding": {
+    "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "object_sha256": "e9d0913e5b7244f230c15996b27b1d3857f5df110d0d1e9042c88c246ff1b11a",
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "uri": "https://api.scryfall.com/cards/ef2d8db7-3f86-4d87-97ca-368444dc7f16"
+  },
+  "paragraphs": [
+    {
+      "face": 0,
+      "oracle_text": "Sunburst (This artifact enters with a charge counter on it for each color of mana spent to cast it.)",
+      "paragraph_id": "2c0bac50d385d6bf1cfb401147f461ecb9e170cb2ef69764979bb1010927bcc2"
+    },
+    {
+      "face": 0,
+      "oracle_text": "{2}, Sacrifice this artifact: Destroy each nonland permanent with mana value equal to the number of charge counters on this artifact.",
+      "paragraph_id": "b5cc2428ed50a8ea22187bf7bca9dd4538e2bbe7464dfcc38bb5555611057692"
+    }
+  ],
+  "qualification_granted": false,
+  "rules_paragraphs_sha256": {
+    "107.3b": "6ac73489006ac350e1eb41bf8003e372407d202f1979ba80f9f63e3bc5d335fc",
+    "113.7a": "6eafae30a8edc3e7edf339f3ddde24448548b1168c84306e00b01ad4028ffe3d",
+    "121.1": "f8a9df581b26b977082794a3c6c858893b9acd7127d18d0ea49bc3b44a07e088",
+    "122.2": "b2bdfbc945b315dba2da24762d18176b6003b5979f00f647c1108b3f47e6f577",
+    "202.3e": "20a5360757711758fc4ee25a6b41bfb03ead2b8f979b69bb1550571356d5a9b5",
+    "400.7": "cecd4e29bd49598e6b268456385ca119beff77fc43dac8121de5fcdeb5024e98",
+    "400.7d": "5fe3196636bbe2d65b1cbe3633a229dedf6e5859da7e0b7ab5610711c1225c30",
+    "601.2b": "b29d06932bab059464552b9ff28166320206bd0def60de3639b155e1798308b2",
+    "601.2f": "0e5bab9baa20723de7bca986f8aad67092fb5cb90121850d21971bc7c6ec7df8",
+    "601.2g": "2e1360bd5e7e13b76ca1eb35e53e1958252a84074b0d270c0d7c697834e5c24e",
+    "601.2h": "2e288961acdbc8a8f9b787d9b9b45585aa0d0abec6c496033750f078cf76727f",
+    "602.2b": "d76ff3ff7e6bfa31f6866ba002f6cfaf941025f6cc260d754459ad294125b835",
+    "608.2h": "4020079ffa4c17c408cd844d206d0c21192cd2e7f207e9c6cfbf887f015d343c",
+    "614.12": "cc739285bc1258828527fe3c9a2a621e24cb216fdc8e5d86f7aee934a907bbdb",
+    "701.17a": "5ebf61fa3fb77ea38c285c347dd89c17bf4e6dca3bd937911463a44a8825c19c",
+    "701.8a": "8b1e29d305c15856a6bacedfe2ea33dcaa949fddad656aee3ab38a16131d7b0f",
+    "702.44a": "11d6a8af5e9c5d05670f11735f4c893fb2819c49f74afded21f342e1ce11d4a9",
+    "702.44b": "77266385936be22f0828c910fe5a7d9af23677b057e074f6d65d9cb89191b388"
+  },
+  "selected_definitions": [
+    115,
+    116
+  ],
+  "selected_identities": 745,
+  "stages": [
+    "base",
+    "with_explosives"
+  ],
+  "variant_counts_by_missing_identities": [
+    {
+      "0": 126,
+      "1": 1,
+      "2": 2,
+      "4": 3,
+      "5": 9,
+      "6": 64,
+      "7": 93,
+      "8": 96,
+      "9": 69,
+      "10": 86,
+      "11": 112,
+      "12": 96,
+      "13": 96,
+      "14": 74,
+      "15": 66,
+      "16": 57,
+      "17": 41,
+      "18": 34,
+      "19": 36,
+      "20": 29,
+      "21": 29,
+      "22": 50,
+      "23": 77,
+      "24": 101,
+      "25": 79,
+      "26": 38,
+      "27": 22,
+      "28": 7,
+      "31": 1,
+      "56": 1
+    },
+    {
+      "0": 127,
+      "2": 2,
+      "4": 3,
+      "5": 13,
+      "6": 75,
+      "7": 90,
+      "8": 92,
+      "9": 68,
+      "10": 85,
+      "11": 110,
+      "12": 94,
+      "13": 95,
+      "14": 74,
+      "15": 65,
+      "16": 57,
+      "17": 41,
+      "18": 35,
+      "19": 35,
+      "20": 33,
+      "21": 28,
+      "22": 52,
+      "23": 74,
+      "24": 99,
+      "25": 80,
+      "26": 40,
+      "27": 21,
+      "28": 5,
+      "31": 1,
+      "56": 1
+    }
+  ],
+  "variants_completed_by_this_registration": {
+    "e99b622644eec82d25f80eb683e91820da30b206e557ec240d8f2440b4face55": {
+      "archetypes": [
+        "Izzet Delver"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": {
+        "base": [
+          "Engineered Explosives"
+        ],
+        "with_explosives": []
+      },
+      "play_accepted": false
+    }
+  }
+}

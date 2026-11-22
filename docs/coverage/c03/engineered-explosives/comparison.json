@@ -1,0 +1,107 @@
+{
+  "agreements": {
+    "forge": 12,
+    "xmage": 12
+  },
+  "comparisons_per_engine": 12,
+  "qualification_granted": false,
+  "scope": "Compare Engineered Explosives at cast, entry, activation and resolution.",
+  "windows": {
+    "colorless-One": {
+      "differences": {},
+      "trace_sha256": {
+        "forge": "3dff4dfa1b71a985211f490f6432ff4b2ebfc65ef157ab50b1e5113d21945361",
+        "rust": "81321bf14ace678b1fd5e148708cdbcfe0ee1c66031816c8109879b814c3ba2d",
+        "xmage": "3dff4dfa1b71a985211f490f6432ff4b2ebfc65ef157ab50b1e5113d21945361"
+      }
+    },
+    "colorless-Two": {
+      "differences": {},
+      "trace_sha256": {
+        "forge": "3dff4dfa1b71a985211f490f6432ff4b2ebfc65ef157ab50b1e5113d21945361",
+        "rust": "81321bf14ace678b1fd5e148708cdbcfe0ee1c66031816c8109879b814c3ba2d",
+        "xmage": "3dff4dfa1b71a985211f490f6432ff4b2ebfc65ef157ab50b1e5113d21945361"
+      }
+    },
+    "mixed-One": {
+      "differences": {},
+      "trace_sha256": {
+        "forge": "0153312069f63858a32eaa3015184fd3572481b9b2da28cd47ba69135105d19c",
+        "rust": "499fca755fdaf7fbe78d2d0f0d09f695b0457583f1a168624accbbef134849f9",
+        "xmage": "0153312069f63858a32eaa3015184fd3572481b9b2da28cd47ba69135105d19c"
+      }
+    },
+    "mixed-Two": {
+      "differences": {},
+      "trace_sha256": {
+        "forge": "0153312069f63858a32eaa3015184fd3572481b9b2da28cd47ba69135105d19c",
+        "rust": "499fca755fdaf7fbe78d2d0f0d09f695b0457583f1a168624accbbef134849f9",
+        "xmage": "0153312069f63858a32eaa3015184fd3572481b9b2da28cd47ba69135105d19c"
+      }
+    },
+    "repeat-One": {
+      "differences": {},
+      "trace_sha256": {
+        "forge": "110893bc512f380554bb6623296411c4666a6a4431598bafb8d4099f059b71ed",
+        "rust": "77301523bc83544c24584f5d783a0fc93720253000c585093e87aecffe2e8614",
+        "xmage": "110893bc512f380554bb6623296411c4666a6a4431598bafb8d4099f059b71ed"
+      }
+    },
+    "repeat-Two": {
+      "differences": {},
+      "trace_sha256": {
+        "forge": "110893bc512f380554bb6623296411c4666a6a4431598bafb8d4099f059b71ed",
+        "rust": "77301523bc83544c24584f5d783a0fc93720253000c585093e87aecffe2e8614",
+        "xmage": "110893bc512f380554bb6623296411c4666a6a4431598bafb8d4099f059b71ed"
+      }
+    },
+    "sacrifice-replaced-One": {
+      "differences": {},
+      "trace_sha256": {
+        "forge": "94c298255773564aff8d063a8b6f14095bf7231c8b2120b1b1ec436640b5ea77",
+        "rust": "54c690c01046ce4a94a3971f79ddda3ea5cf322e002c29c375f3befec27b0223",
+        "xmage": "94c298255773564aff8d063a8b6f14095bf7231c8b2120b1b1ec436640b5ea77"
+      }
+    },
+    "sacrifice-replaced-Two": {
+      "differences": {},
+      "trace_sha256": {
+        "forge": "94c298255773564aff8d063a8b6f14095bf7231c8b2120b1b1ec436640b5ea77",
+        "rust": "54c690c01046ce4a94a3971f79ddda3ea5cf322e002c29c375f3befec27b0223",
+        "xmage": "94c298255773564aff8d063a8b6f14095bf7231c8b2120b1b1ec436640b5ea77"
+      }
+    },
+    "taxed-zero-One": {
+      "differences": {},
+      "trace_sha256": {
+        "forge": "714ff988698898b9ab480ce0bc61d5e36160198e82a585baf6f9b764208dc61e",
+        "rust": "3f3dea52572db51def0e2ee24dc2e14d32f90bd0fe271f6374cf85ed7654fa57",
+        "xmage": "714ff988698898b9ab480ce0bc61d5e36160198e82a585baf6f9b764208dc61e"
+      }
+    },
+    "taxed-zero-Two": {
+      "differences": {},
+      "trace_sha256": {
+        "forge": "714ff988698898b9ab480ce0bc61d5e36160198e82a585baf6f9b764208dc61e",
+        "rust": "3f3dea52572db51def0e2ee24dc2e14d32f90bd0fe271f6374cf85ed7654fa57",
+        "xmage": "714ff988698898b9ab480ce0bc61d5e36160198e82a585baf6f9b764208dc61e"
+      }
+    },
+    "zero-One": {
+      "differences": {},
+      "trace_sha256": {
+        "forge": "279f0fa4d229fae100e4e37b472228b92d2ed86bfe58686e96b74cb1d32823f7",
+        "rust": "96073bed0cb1f56179adf07bbcdab16e7ad0fff5313698bcc512f9c36c16c56c",
+        "xmage": "279f0fa4d229fae100e4e37b472228b92d2ed86bfe58686e96b74cb1d32823f7"
+      }
+    },
+    "zero-Two": {
+      "differences": {},
+      "trace_sha256": {
+        "forge": "279f0fa4d229fae100e4e37b472228b92d2ed86bfe58686e96b74cb1d32823f7",
+        "rust": "96073bed0cb1f56179adf07bbcdab16e7ad0fff5313698bcc512f9c36c16c56c",
+        "xmage": "279f0fa4d229fae100e4e37b472228b92d2ed86bfe58686e96b74cb1d32823f7"
+      }
+    }
+  }
+}

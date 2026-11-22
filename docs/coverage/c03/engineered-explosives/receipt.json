@@ -1,0 +1,121 @@
+{
+  "base_commit": "cb4bf8ec6680550746588f4712d1b96b20e5c98c",
+  "files_sha256": {
+    "comparison.json": "744cc5d5ea9394a2c01680cdec15817c552f4fd9771dbf3ac90dc483f1be2f78",
+    "identity-a01.json": "9f681f34cadea7b35a8d6ae3943f71395618956c9cee5a5e792cabfb82ab8400",
+    "raw.tar.gz": "5e2927e0153b762408cfa9e1b750cf6db51fefffe306dfd7c35142539f315b91"
+  },
+  "focus_isolation": {
+    "build_lock": "Exclusive flock through the Git-common magic-ai-serial-build.lock",
+    "desktop": "In-memory egui with application-local AccessKit events; headless CLIs and worker with display and session variables cleared",
+    "native": "Headless JVMs and isolated Maven, reference source, XDG and Java user-home directories"
+  },
+  "implementation_commit": "2da5357f36c3975e9c590bb1f0be572329e4988e",
+  "native": {
+    "forge": {
+      "raw_directory": "native/forge-final",
+      "selectors": "MagicAiEngineeredExplosivesTest",
+      "source_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "source_revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "suites": [
+        {
+          "name": "forge.ai.simulation.MagicAiEngineeredExplosivesTest",
+          "report_sha256": "cef39b72d38ec3fa968c32dcf7f43d498d950c6e67d8d82050ea13d0569d8f3c",
+          "tests": 12
+        }
+      ],
+      "tested_project_commit": "2da5357f36c3975e9c590bb1f0be572329e4988e",
+      "tested_project_tree": "ba2e6f5b4af088be3f066631e752b52aba68b6de"
+    },
+    "xmage": {
+      "raw_directory": "native/xmage-final",
+      "selectors": "MagicAiEngineeredExplosivesTest,NightSideCMCTest#insectileAbberationEngeeredExplosivesSunburstIs1Test",
+      "source_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "source_revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "suites": [
+        {
+          "name": "org.mage.test.cards.single.soi.NightSideCMCTest",
+          "report_sha256": "09da07e595e5fe22765f0e47c25ae9d4cfa8b650d094d9a891b8bf4e17386940",
+          "tests": 1
+        },
+        {
+          "name": "org.mage.test.magicai.MagicAiEngineeredExplosivesTest",
+          "report_sha256": "30e5c0165eaed9a97460ea30a9c095e7548430a2b0eddb18a2f3cfcbcf7298d8",
+          "tests": 12
+        }
+      ],
+      "tested_project_commit": "2da5357f36c3975e9c590bb1f0be572329e4988e",
+      "tested_project_tree": "ba2e6f5b4af088be3f066631e752b52aba68b6de"
+    }
+  },
+  "native_exact_comparisons": {
+    "forge": 12,
+    "xmage": 12
+  },
+  "qualification_granted": false,
+  "remaining_acceptance": [
+    "Independent C03 whole-card adjudication and live desktop acceptance",
+    "Production play admission and A01 full-roster matches, sideboarding, worker-count parity and campaign resume"
+  ],
+  "replay": {
+    "desktop_perspectives_verified": 172,
+    "frozen_decks_checked_in_development_worker": 2,
+    "inspections_verified": 22,
+    "recording_sha256": {
+      "bot-false-One.json": "11ed6592ae29ce684847fc1f56f70ff9fba5d96046658f9509d4e96561c34d3a",
+      "bot-false-Two.json": "ad06765c393954a396057f7a39cc71a2df8bcec83d54712ac177b6c236653551",
+      "bot-true-One.json": "32b92c92361f53749ed9f23c7dddcd5bc721ec0138df723bb980b1b0b1e54d31",
+      "bot-true-Two.json": "f110e3dc975a755d53a522210c067fead1a0282edcf1043fe4330ecfbea2d8c7",
+      "colorless-One.json": "84a8546fd94abc7e942d062604ae8bfa929a5c0f682c81f30284b435add07d8f",
+      "colorless-Two.json": "e2995334bb038afb884ca4dc3d2bb3eee038ab5d5c1fa5ccb0537947784cbc7a",
+      "counterbalance-and-null-rod-One.json": "058bb700015e975b733f0a1640239684fd15221f3f59b49e2e6da98dafc8eff1",
+      "counterbalance-and-null-rod-Two.json": "901dc81255819ab1e83f4f464d36b7dedc719590b0fc67377ece741c42645e3c",
+      "mixed-One.json": "e2cbd3cebff9f4ed997467ab82b38b325b0966d74d694553851bd0b1b1423f27",
+      "mixed-Two.json": "fafd974e4f385e3d8979a36959acd44db7b008ee6ea79e6fef50d1e34b5b4a33",
+      "repeat-One.json": "86e811cff50d533315c09e8323aa1329340a25c8f19c5ec39552a457050d8f7b",
+      "repeat-Two.json": "d16e98293830866cf22da8ba959466b599069fe29a2752424b43b53fee3ed995",
+      "sacrifice-replaced-One.json": "14780e2c9445236ea234239dc14921de79e0fd6f529d719aa25e1351111878e3",
+      "sacrifice-replaced-Two.json": "99e90f623c201f634568b838f76a0e4ce97a4f938bbe6e0341cbcb4da855729e",
+      "taxed-zero-One.json": "5d15603df350ff8a195bf3aa4db429c8d0355173c524c2c7ccfde9cf82a6ecd2",
+      "taxed-zero-Two.json": "cdadba4118858727b202e918b6688972ec2cc1fb23ed1d2d06b2032ecb1d2333",
+      "transformed-delver-One.json": "65db2dcab4e2e09b364d22796fa389b1abfa065c81a4e4e6975e5aa8b692b7de",
+      "transformed-delver-Two.json": "090249e016d8d8990527fbf6999e19e5134e464a02dd08ef492f8b288d3f815c",
+      "unspent-and-stifle-One.json": "b5c0db0d92085e6cba6a7b055c432e04b33460006c70d4cd1d7f845520906d09",
+      "unspent-and-stifle-Two.json": "deeb2cb5ffe1a45d5f93d8730207e32bcab7baae55b69afd7d21862b65fffbd1",
+      "zero-One.json": "3bf69ad300f875d7decf7b8eb6ac9bb74ccfa3084692f4dbb49d5a533b8fc9ef",
+      "zero-Two.json": "248a8e9ba0d106b6f48cacd83183573600d7089a91a5b59ba38486cd914e97eb"
+    },
+    "repeated_bytes_identical": true,
+    "repeated_rust_projections": 12,
+    "rules_verified": 22,
+    "tampered_payloads_rejected": 4
+  },
+  "validation": {
+    "cargo_clippy_all_targets_warnings_denied": "passed",
+    "cargo_fmt": "passed",
+    "frozen_s02_verified": true,
+    "generated_c03_files_verified": 846,
+    "headless_desktop_forms": {
+      "ignored": 0,
+      "passed": 41
+    },
+    "historical_a01_audits": [
+      "4845845bec9a74eeeaf5d5e2490a62081a020642cd39eea6290901aa981afe4c  artifacts/a01-registry-gap-0vPRbn/gaps.json",
+      "11a95fedb1ad389b17b0bd915fc210f6b7003cc1448f64ee5dcd7479c952e855  artifacts/a01-registry-current-iP65lO/gaps.json"
+    ],
+    "historical_source_bindings_verified": 94,
+    "python_coverage_controls_passed": 23,
+    "rust_historical_catalogue_tests": {
+      "ignored": 0,
+      "passed": 9
+    },
+    "rust_replay_suite_including_repeated_unit_tests": {
+      "ignored": 0,
+      "passed": 69
+    },
+    "rust_workspace_libraries": {
+      "ignored": 8,
+      "passed": 603
+    }
+  }
+}
