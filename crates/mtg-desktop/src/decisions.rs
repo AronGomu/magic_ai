@@ -2846,10 +2846,13 @@ impl Form {
             ResolutionPrompt::PayMana {
                 cost,
                 may_copy_spell,
+                may_pay_for_effect,
                 ..
             } => {
                 ui.heading(if *may_copy_spell {
                     "Pay mana for the option to copy"
+                } else if *may_pay_for_effect {
+                    "Optional mana payment"
                 } else {
                     "Pay to prevent the counter"
                 });

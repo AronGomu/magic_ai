@@ -174,6 +174,7 @@ fn verify_toll_recordings(toll: Toll) {
                 assert!(matches!(&pending.resolution_prompt,
                     Some(ResolutionPrompt::PayMana {
                         actor: payer, target, cost, available, mana_sources, may_copy_spell: false,
+                        may_pay_for_effect: false,
                     })
                         if *payer == actor && *target == ObjectId(6)
                             && cost.generic == u16::from(toll == Toll::Generic)

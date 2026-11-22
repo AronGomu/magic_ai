@@ -78,6 +78,8 @@ mod negation_pitch_color;
 mod negation_windows;
 #[path = "nethergoyf_tests.rs"]
 mod nethergoyf;
+#[path = "nihil_spellbomb_tests.rs"]
+mod nihil_spellbomb;
 #[path = "null_rod_tests.rs"]
 mod null_rod;
 #[path = "pithing_needle_tests.rs"]

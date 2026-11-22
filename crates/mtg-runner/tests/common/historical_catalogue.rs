@@ -39,6 +39,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Mockingbird",
         "Moonshadow",
         "Nethergoyf",
+        "Nihil Spellbomb",
         "Meditate",
         "Murktide Regent",
         "Mystic Sanctuary",

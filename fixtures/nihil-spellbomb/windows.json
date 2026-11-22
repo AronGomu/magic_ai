@@ -1,0 +1,7 @@
+[
+  {"name":"activate-pay","move":"Activate","target":"Opponent","payment":"Pay"},
+  {"name":"activate-decline-self","move":"Activate","target":"Activator","payment":"Decline"},
+  {"name":"activate-empty-no-black","move":"Activate","target":"Opponent","payment":"Unavailable","empty_opponent":true},
+  {"name":"activate-replaced","move":"Activate","target":"Opponent","payment":"None","leyline":true},
+  {"name":"destroy-pay","move":"Destroy","payment":"Pay"}
+]

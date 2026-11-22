@@ -219,6 +219,11 @@ pub enum Instruction {
     TargetMayPayToCopySpell {
         cost: ManaCost,
     },
+    /// The resolving controller may pay mana to execute these instructions.
+    MayPayMana {
+        cost: ManaCost,
+        if_paid: Vec<Instruction>,
+    },
     /// Count on resolution, then damage both players before any SBA/priority.
     DamageEachPlayerForNonbasicLands {
         amount_per_land: u16,
@@ -591,6 +596,9 @@ pub enum ResolutionPrompt {
         /// Whether payment opens the optional spell-copy choice.
         #[serde(default, skip_serializing_if = "std::ops::Not::not")]
         may_copy_spell: bool,
+        /// Whether payment executes an optional effect of the resolving object.
+        #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+        may_pay_for_effect: bool,
     },
     PayLife {
         actor: Player,
@@ -776,6 +784,8 @@ enum Pending {
         cost: ManaCost,
         #[serde(default, skip_serializing_if = "std::ops::Not::not")]
         may_copy_spell: bool,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        if_paid: Option<Vec<Instruction>>,
     },
     PayLife {
         actor: Player,
@@ -815,6 +825,12 @@ pub(super) struct Resolution {
     search_chooser: Option<Player>,
 }
 impl Resolution {
+    fn prepend(&mut self, instructions: Vec<Instruction>) {
+        for instruction in instructions.into_iter().rev() {
+            self.instructions.push_front(instruction);
+        }
+    }
+
     pub(super) fn actor(&self) -> Player {
         match &self.pending {
             Some(Pending::DiscardHand { player, .. }) => *player,
@@ -875,6 +891,7 @@ fn ward_payment(s: &Snapshot, target: ObjectId, actor: Player, cost: WardCost) -
                     ..Default::default()
                 },
                 may_copy_spell: false,
+                if_paid: None,
             },
             WardCost::Life(amount) => Pending::PayLife {
                 actor,
@@ -1180,6 +1197,7 @@ impl<'a> Game<'a> {
                 target,
                 cost,
                 may_copy_spell,
+                if_paid,
                 ..
             } => ResolutionPrompt::PayMana {
                 actor,
@@ -1188,6 +1206,7 @@ impl<'a> Game<'a> {
                 available: self.snapshot.mana[actor.index()],
                 mana_sources: mana_payment::sources(self.definitions, &self.snapshot, actor),
                 may_copy_spell: *may_copy_spell,
+                may_pay_for_effect: if_paid.is_some(),
             },
             Pending::PayLife { target, amount, .. } => ResolutionPrompt::PayLife {
                 actor,
@@ -2069,13 +2088,7 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                 } else {
                     otherwise
                 };
-                for instruction in branch.into_iter().rev() {
-                    s.resolving
-                        .as_mut()
-                        .unwrap()
-                        .instructions
-                        .push_front(instruction);
-                }
+                s.resolving.as_mut().unwrap().prepend(branch);
                 None
             }
             Some(Instruction::LookAtLibrary { player, count }) => {
@@ -2141,6 +2154,7 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                         ..Default::default()
                     },
                     may_copy_spell: false,
+                    if_paid: None,
                 }),
             Some(Instruction::TargetMayPayToCopySpell { cost }) => {
                 let object = s.resolving.as_ref().unwrap().spell.object;
@@ -2157,8 +2171,16 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                     target: object,
                     cost,
                     may_copy_spell: true,
+                    if_paid: None,
                 })
             }
+            Some(Instruction::MayPayMana { cost, if_paid }) => Some(Pending::PayMana {
+                actor,
+                target: s.resolving.as_ref().unwrap().spell.object,
+                cost,
+                may_copy_spell: false,
+                if_paid: Some(if_paid),
+            }),
             Some(Instruction::Ward {
                 target,
                 payer,
@@ -2722,12 +2744,14 @@ pub(super) fn choose(
                 target,
                 cost,
                 may_copy_spell,
+                if_paid,
                 ..
             },
             ResolutionChoice::PayMana { payment },
         ) => {
             if let Some(payment) = payment {
-                let (cost, target, may_copy_spell) = (cost.clone(), *target, *may_copy_spell);
+                let (cost, target, may_copy_spell, if_paid) =
+                    (cost.clone(), *target, *may_copy_spell, if_paid.clone());
                 mana_payment::spend(defs, s, actor, &cost, payment)?;
                 if may_copy_spell {
                     let (original, card) =
@@ -2738,8 +2762,10 @@ pub(super) fn choose(
                         remaining: 1,
                         optional_chooser: Some(actor),
                     });
+                } else if let Some(instructions) = if_paid {
+                    s.resolving.as_mut().unwrap().prepend(instructions);
                 }
-            } else if !may_copy_spell {
+            } else if !may_copy_spell && if_paid.is_none() {
                 counter_target(defs, s, Target::Object(*target), &Effect::Counter)?;
             }
         }
