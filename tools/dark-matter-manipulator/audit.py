@@ -77,7 +77,7 @@ def audit(before, after):
             [pool['matrix'][key]['name'], *(face['name'] for face in pool['matrix'][key]['faces'])])}
 
     matched = {stage: registered(names) for stage, names in catalogues.items()}
-    assert [len(ids) for ids in matched.values()] == [137, 138]
+    assert [len(ids) for ids in matched.values()] == [138, 139]
     assert matched['with_manipulator'] == matched['base'] | {IDENTITY} and IDENTITY not in matched['base']
     literal_ids = registered(literal)
     assert matched['with_manipulator'] - literal_ids == {pool['name_resolution']['veil of summer']}
@@ -132,7 +132,11 @@ def audit(before, after):
         'inputs_sha256': {path: sha(ROOT / path) for path in sorted(inputs)},
         'compiled_catalogues_sha256': {'base': sha(before), 'with_manipulator': sha(after)},
         'turn_definitions': {stage: len(names) for stage, names in catalogues.items()},
-        'literal_source_scanner': {'before': 181, 'after': len(literal), 'compiled_names_missed': sorted(compiled_only)},
+        'literal_source_scanner': {
+            'definitions': {'base': len(literal) - 1, 'with_manipulator': len(literal)},
+            'selected_definitions': {'base': len(literal_ids) - 1, 'with_manipulator': len(literal_ids)},
+            'compiled_names_missed': sorted(compiled_only),
+        },
         'selected_identities': len(selected),
         'selected_definitions': {stage: len(ids) for stage, ids in matched.items()},
         'frozen_variants': len(pool['variants']),
