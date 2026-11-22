@@ -1,0 +1,1708 @@
+{
+  "comparisons": {
+    "countered-One": {
+      "checkpoints": {
+        "cast": {
+          "mana_paid": 3,
+          "mana_value": 3,
+          "state": {
+            "creatures": [
+              [
+                "Craw Wurm:6/4/0:GW"
+              ],
+              [
+                "Grizzly Bears:2/2/0:GW"
+              ]
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "noncreatures": [
+              [],
+              []
+            ],
+            "stack_size": 1
+          },
+          "targets": 0
+        },
+        "initial": {
+          "black": true,
+          "mana_payable": true,
+          "mana_value": 3,
+          "sorcery": true,
+          "state": {
+            "creatures": [
+              [
+                "Craw Wurm:6/4/0:GW"
+              ],
+              [
+                "Grizzly Bears:2/2/0:GW"
+              ]
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "noncreatures": [
+              [],
+              []
+            ],
+            "stack_size": 0
+          }
+        },
+        "resolved": {
+          "creatures": [
+            [
+              "Craw Wurm:6/4/0:GW"
+            ],
+            [
+              "Grizzly Bears:2/2/0:GW"
+            ]
+          ],
+          "graveyards": [
+            [
+              "Glistening Deluge"
+            ],
+            [
+              "Counterspell"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "noncreatures": [
+            [],
+            []
+          ],
+          "stack_size": 0
+        }
+      },
+      "raw_sha256": {
+        "forge": "a537fb7f2bda2475e419c384047189cc471f2ebe03c3a1998436397acd77f34f",
+        "rust": "5725f74178d50f3aa18b5d6fc8ef7ce9e0c911e93498520ae58b9793f7e86d71",
+        "xmage": "a537fb7f2bda2475e419c384047189cc471f2ebe03c3a1998436397acd77f34f"
+      }
+    },
+    "countered-Two": {
+      "checkpoints": {
+        "cast": {
+          "mana_paid": 3,
+          "mana_value": 3,
+          "state": {
+            "creatures": [
+              [
+                "Craw Wurm:6/4/0:GW"
+              ],
+              [
+                "Grizzly Bears:2/2/0:GW"
+              ]
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "noncreatures": [
+              [],
+              []
+            ],
+            "stack_size": 1
+          },
+          "targets": 0
+        },
+        "initial": {
+          "black": true,
+          "mana_payable": true,
+          "mana_value": 3,
+          "sorcery": true,
+          "state": {
+            "creatures": [
+              [
+                "Craw Wurm:6/4/0:GW"
+              ],
+              [
+                "Grizzly Bears:2/2/0:GW"
+              ]
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "noncreatures": [
+              [],
+              []
+            ],
+            "stack_size": 0
+          }
+        },
+        "resolved": {
+          "creatures": [
+            [
+              "Craw Wurm:6/4/0:GW"
+            ],
+            [
+              "Grizzly Bears:2/2/0:GW"
+            ]
+          ],
+          "graveyards": [
+            [
+              "Glistening Deluge"
+            ],
+            [
+              "Counterspell"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "noncreatures": [
+            [],
+            []
+          ],
+          "stack_size": 0
+        }
+      },
+      "raw_sha256": {
+        "forge": "a537fb7f2bda2475e419c384047189cc471f2ebe03c3a1998436397acd77f34f",
+        "rust": "5725f74178d50f3aa18b5d6fc8ef7ce9e0c911e93498520ae58b9793f7e86d71",
+        "xmage": "a537fb7f2bda2475e419c384047189cc471f2ebe03c3a1998436397acd77f34f"
+      }
+    },
+    "empty-board-One": {
+      "checkpoints": {
+        "cast": {
+          "mana_paid": 3,
+          "mana_value": 3,
+          "state": {
+            "creatures": [
+              [],
+              []
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "noncreatures": [
+              [
+                "Mishra's Bauble"
+              ],
+              []
+            ],
+            "stack_size": 1
+          },
+          "targets": 0
+        },
+        "initial": {
+          "black": true,
+          "mana_payable": true,
+          "mana_value": 3,
+          "sorcery": true,
+          "state": {
+            "creatures": [
+              [],
+              []
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "noncreatures": [
+              [
+                "Mishra's Bauble"
+              ],
+              []
+            ],
+            "stack_size": 0
+          }
+        },
+        "resolved": {
+          "creatures": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Glistening Deluge"
+            ],
+            []
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "noncreatures": [
+            [
+              "Mishra's Bauble"
+            ],
+            []
+          ],
+          "stack_size": 0
+        }
+      },
+      "raw_sha256": {
+        "forge": "dfe51806eeff7af0ca06d8d774c649b6935eaf3cf4aa6052b7d22ea23c4e212e",
+        "rust": "9978246eca59aee5ae05d039fb52805b69779cfc3bc7f289bd7b8fe84d906090",
+        "xmage": "dfe51806eeff7af0ca06d8d774c649b6935eaf3cf4aa6052b7d22ea23c4e212e"
+      }
+    },
+    "empty-board-Two": {
+      "checkpoints": {
+        "cast": {
+          "mana_paid": 3,
+          "mana_value": 3,
+          "state": {
+            "creatures": [
+              [],
+              []
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "noncreatures": [
+              [
+                "Mishra's Bauble"
+              ],
+              []
+            ],
+            "stack_size": 1
+          },
+          "targets": 0
+        },
+        "initial": {
+          "black": true,
+          "mana_payable": true,
+          "mana_value": 3,
+          "sorcery": true,
+          "state": {
+            "creatures": [
+              [],
+              []
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "noncreatures": [
+              [
+                "Mishra's Bauble"
+              ],
+              []
+            ],
+            "stack_size": 0
+          }
+        },
+        "resolved": {
+          "creatures": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Glistening Deluge"
+            ],
+            []
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "noncreatures": [
+            [
+              "Mishra's Bauble"
+            ],
+            []
+          ],
+          "stack_size": 0
+        }
+      },
+      "raw_sha256": {
+        "forge": "dfe51806eeff7af0ca06d8d774c649b6935eaf3cf4aa6052b7d22ea23c4e212e",
+        "rust": "9978246eca59aee5ae05d039fb52805b69779cfc3bc7f289bd7b8fe84d906090",
+        "xmage": "dfe51806eeff7af0ca06d8d774c649b6935eaf3cf4aa6052b7d22ea23c4e212e"
+      }
+    },
+    "mixed-colors-One": {
+      "checkpoints": {
+        "cast": {
+          "mana_paid": 3,
+          "mana_value": 3,
+          "state": {
+            "creatures": [
+              [
+                "Darksteel Gargoyle:3/3/0:other",
+                "Fusion Elemental:8/8/0:GW",
+                "Grizzly Bears:2/2/0:GW"
+              ],
+              [
+                "Craw Wurm:6/4/0:GW",
+                "Siege Mastodon:3/5/0:GW"
+              ]
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "noncreatures": [
+              [],
+              [
+                "Mishra's Bauble"
+              ]
+            ],
+            "stack_size": 1
+          },
+          "targets": 0
+        },
+        "initial": {
+          "black": true,
+          "mana_payable": true,
+          "mana_value": 3,
+          "sorcery": true,
+          "state": {
+            "creatures": [
+              [
+                "Darksteel Gargoyle:3/3/0:other",
+                "Fusion Elemental:8/8/0:GW",
+                "Grizzly Bears:2/2/0:GW"
+              ],
+              [
+                "Craw Wurm:6/4/0:GW",
+                "Siege Mastodon:3/5/0:GW"
+              ]
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "noncreatures": [
+              [],
+              [
+                "Mishra's Bauble"
+              ]
+            ],
+            "stack_size": 0
+          }
+        },
+        "resolved": {
+          "creatures": [
+            [
+              "Darksteel Gargoyle:2/2/0:other",
+              "Fusion Elemental:5/5/0:GW"
+            ],
+            [
+              "Craw Wurm:3/1/0:GW",
+              "Siege Mastodon:0/2/0:GW"
+            ]
+          ],
+          "graveyards": [
+            [
+              "Glistening Deluge",
+              "Grizzly Bears"
+            ],
+            []
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "noncreatures": [
+            [],
+            [
+              "Mishra's Bauble"
+            ]
+          ],
+          "stack_size": 0
+        }
+      },
+      "raw_sha256": {
+        "forge": "a7a227a2bd7dbf2f54ecbe11b7c57f24bd485d09c7d9c6c5f60fe4ace6a6adf0",
+        "rust": "ec1c0a294339dafe64446a49293e2a81ce79af060f02294e05988cd70bc98f19",
+        "xmage": "a7a227a2bd7dbf2f54ecbe11b7c57f24bd485d09c7d9c6c5f60fe4ace6a6adf0"
+      }
+    },
+    "mixed-colors-Two": {
+      "checkpoints": {
+        "cast": {
+          "mana_paid": 3,
+          "mana_value": 3,
+          "state": {
+            "creatures": [
+              [
+                "Darksteel Gargoyle:3/3/0:other",
+                "Fusion Elemental:8/8/0:GW",
+                "Grizzly Bears:2/2/0:GW"
+              ],
+              [
+                "Craw Wurm:6/4/0:GW",
+                "Siege Mastodon:3/5/0:GW"
+              ]
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "noncreatures": [
+              [],
+              [
+                "Mishra's Bauble"
+              ]
+            ],
+            "stack_size": 1
+          },
+          "targets": 0
+        },
+        "initial": {
+          "black": true,
+          "mana_payable": true,
+          "mana_value": 3,
+          "sorcery": true,
+          "state": {
+            "creatures": [
+              [
+                "Darksteel Gargoyle:3/3/0:other",
+                "Fusion Elemental:8/8/0:GW",
+                "Grizzly Bears:2/2/0:GW"
+              ],
+              [
+                "Craw Wurm:6/4/0:GW",
+                "Siege Mastodon:3/5/0:GW"
+              ]
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "noncreatures": [
+              [],
+              [
+                "Mishra's Bauble"
+              ]
+            ],
+            "stack_size": 0
+          }
+        },
+        "resolved": {
+          "creatures": [
+            [
+              "Darksteel Gargoyle:2/2/0:other",
+              "Fusion Elemental:5/5/0:GW"
+            ],
+            [
+              "Craw Wurm:3/1/0:GW",
+              "Siege Mastodon:0/2/0:GW"
+            ]
+          ],
+          "graveyards": [
+            [
+              "Glistening Deluge",
+              "Grizzly Bears"
+            ],
+            []
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "noncreatures": [
+            [],
+            [
+              "Mishra's Bauble"
+            ]
+          ],
+          "stack_size": 0
+        }
+      },
+      "raw_sha256": {
+        "forge": "a7a227a2bd7dbf2f54ecbe11b7c57f24bd485d09c7d9c6c5f60fe4ace6a6adf0",
+        "rust": "ec1c0a294339dafe64446a49293e2a81ce79af060f02294e05988cd70bc98f19",
+        "xmage": "a7a227a2bd7dbf2f54ecbe11b7c57f24bd485d09c7d9c6c5f60fe4ace6a6adf0"
+      }
+    },
+    "off-turn-One": {
+      "checkpoints": {
+        "initial": {
+          "black": true,
+          "mana_payable": false,
+          "mana_value": 3,
+          "sorcery": true,
+          "state": {
+            "creatures": [
+              [],
+              [
+                "Grizzly Bears:2/2/0:GW"
+              ]
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "noncreatures": [
+              [],
+              []
+            ],
+            "stack_size": 0
+          }
+        },
+        "resolved": {
+          "creatures": [
+            [],
+            [
+              "Grizzly Bears:2/2/0:GW"
+            ]
+          ],
+          "graveyards": [
+            [],
+            []
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "noncreatures": [
+            [],
+            []
+          ],
+          "stack_size": 0
+        }
+      },
+      "raw_sha256": {
+        "forge": "f32187b7fae2e35d0c25ab70d1330720a3eb51a5eedc3170e828e4aa27a51644",
+        "rust": "8532374f61cd4beb33ec349d3406df627fe80f897f0f4699dddcffa66c205f56",
+        "xmage": "f32187b7fae2e35d0c25ab70d1330720a3eb51a5eedc3170e828e4aa27a51644"
+      }
+    },
+    "off-turn-Two": {
+      "checkpoints": {
+        "initial": {
+          "black": true,
+          "mana_payable": false,
+          "mana_value": 3,
+          "sorcery": true,
+          "state": {
+            "creatures": [
+              [],
+              [
+                "Grizzly Bears:2/2/0:GW"
+              ]
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "noncreatures": [
+              [],
+              []
+            ],
+            "stack_size": 0
+          }
+        },
+        "resolved": {
+          "creatures": [
+            [],
+            [
+              "Grizzly Bears:2/2/0:GW"
+            ]
+          ],
+          "graveyards": [
+            [],
+            []
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "noncreatures": [
+            [],
+            []
+          ],
+          "stack_size": 0
+        }
+      },
+      "raw_sha256": {
+        "forge": "f32187b7fae2e35d0c25ab70d1330720a3eb51a5eedc3170e828e4aa27a51644",
+        "rust": "8532374f61cd4beb33ec349d3406df627fe80f897f0f4699dddcffa66c205f56",
+        "xmage": "f32187b7fae2e35d0c25ab70d1330720a3eb51a5eedc3170e828e4aa27a51644"
+      }
+    },
+    "painted-One": {
+      "checkpoints": {
+        "before_resolution": {
+          "creatures": [
+            [
+              "Myr Enforcer:4/4/0:GW",
+              "Painter's Servant:1/3/2:GW"
+            ],
+            [
+              "Darksteel Gargoyle:3/3/0:GW"
+            ]
+          ],
+          "graveyards": [
+            [],
+            [
+              "Unholy Heat"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "noncreatures": [
+            [],
+            []
+          ],
+          "stack_size": 1
+        },
+        "cast": {
+          "mana_paid": 3,
+          "mana_value": 3,
+          "state": {
+            "creatures": [
+              [
+                "Myr Enforcer:4/4/0:GW",
+                "Painter's Servant:1/3/0:GW"
+              ],
+              [
+                "Darksteel Gargoyle:3/3/0:GW"
+              ]
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "noncreatures": [
+              [],
+              []
+            ],
+            "stack_size": 1
+          },
+          "targets": 0
+        },
+        "initial": {
+          "black": true,
+          "mana_payable": true,
+          "mana_value": 3,
+          "sorcery": true,
+          "state": {
+            "creatures": [
+              [
+                "Myr Enforcer:4/4/0:GW",
+                "Painter's Servant:1/3/0:GW"
+              ],
+              [
+                "Darksteel Gargoyle:3/3/0:GW"
+              ]
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "noncreatures": [
+              [],
+              []
+            ],
+            "stack_size": 0
+          }
+        },
+        "resolved": {
+          "creatures": [
+            [
+              "Myr Enforcer:1/1/0:other"
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Glistening Deluge",
+              "Painter's Servant"
+            ],
+            [
+              "Darksteel Gargoyle",
+              "Unholy Heat"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "noncreatures": [
+            [],
+            []
+          ],
+          "stack_size": 0
+        }
+      },
+      "raw_sha256": {
+        "forge": "a0086fa99695f96ec62f92246a45dc3e6686b91d081a1a2dd97b2238869fe721",
+        "rust": "90303b7f17155ec6a5881d8e3d3970ae62be59be36977e232102e6d29611d5af",
+        "xmage": "a0086fa99695f96ec62f92246a45dc3e6686b91d081a1a2dd97b2238869fe721"
+      }
+    },
+    "painted-Two": {
+      "checkpoints": {
+        "before_resolution": {
+          "creatures": [
+            [
+              "Myr Enforcer:4/4/0:GW",
+              "Painter's Servant:1/3/2:GW"
+            ],
+            [
+              "Darksteel Gargoyle:3/3/0:GW"
+            ]
+          ],
+          "graveyards": [
+            [],
+            [
+              "Unholy Heat"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "noncreatures": [
+            [],
+            []
+          ],
+          "stack_size": 1
+        },
+        "cast": {
+          "mana_paid": 3,
+          "mana_value": 3,
+          "state": {
+            "creatures": [
+              [
+                "Myr Enforcer:4/4/0:GW",
+                "Painter's Servant:1/3/0:GW"
+              ],
+              [
+                "Darksteel Gargoyle:3/3/0:GW"
+              ]
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "noncreatures": [
+              [],
+              []
+            ],
+            "stack_size": 1
+          },
+          "targets": 0
+        },
+        "initial": {
+          "black": true,
+          "mana_payable": true,
+          "mana_value": 3,
+          "sorcery": true,
+          "state": {
+            "creatures": [
+              [
+                "Myr Enforcer:4/4/0:GW",
+                "Painter's Servant:1/3/0:GW"
+              ],
+              [
+                "Darksteel Gargoyle:3/3/0:GW"
+              ]
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "noncreatures": [
+              [],
+              []
+            ],
+            "stack_size": 0
+          }
+        },
+        "resolved": {
+          "creatures": [
+            [
+              "Myr Enforcer:1/1/0:other"
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Glistening Deluge",
+              "Painter's Servant"
+            ],
+            [
+              "Darksteel Gargoyle",
+              "Unholy Heat"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "noncreatures": [
+            [],
+            []
+          ],
+          "stack_size": 0
+        }
+      },
+      "raw_sha256": {
+        "forge": "a0086fa99695f96ec62f92246a45dc3e6686b91d081a1a2dd97b2238869fe721",
+        "rust": "90303b7f17155ec6a5881d8e3d3970ae62be59be36977e232102e6d29611d5af",
+        "xmage": "a0086fa99695f96ec62f92246a45dc3e6686b91d081a1a2dd97b2238869fe721"
+      }
+    },
+    "temporal-One": {
+      "checkpoints": {
+        "before_resolution": {
+          "creatures": [
+            [
+              "Craw Wurm:6/4/0:GW"
+            ],
+            [
+              "Grizzly Bears:2/2/0:GW",
+              "Soldier:1/1/0:GW",
+              "Soldier:1/1/0:GW",
+              "Zulaport Cutthroat:1/1/0:other"
+            ]
+          ],
+          "graveyards": [
+            [],
+            [
+              "Raise the Alarm"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "noncreatures": [
+            [],
+            []
+          ],
+          "stack_size": 1
+        },
+        "cast": {
+          "mana_paid": 3,
+          "mana_value": 3,
+          "state": {
+            "creatures": [
+              [
+                "Craw Wurm:6/4/0:GW"
+              ],
+              [
+                "Grizzly Bears:2/2/0:GW",
+                "Zulaport Cutthroat:1/1/0:other"
+              ]
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "noncreatures": [
+              [],
+              []
+            ],
+            "stack_size": 1
+          },
+          "targets": 0
+        },
+        "cleanup": {
+          "creatures": [
+            [
+              "Craw Wurm:6/4/0:GW",
+              "Ornithopter:0/2/0:other"
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Glistening Deluge"
+            ],
+            [
+              "Grizzly Bears",
+              "Raise the Alarm",
+              "Zulaport Cutthroat"
+            ]
+          ],
+          "life": [
+            16,
+            24
+          ],
+          "noncreatures": [
+            [],
+            []
+          ],
+          "stack_size": 0
+        },
+        "death_triggers": {
+          "creatures": [
+            [
+              "Craw Wurm:3/1/0:GW"
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Glistening Deluge"
+            ],
+            [
+              "Grizzly Bears",
+              "Raise the Alarm",
+              "Zulaport Cutthroat"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "noncreatures": [
+            [],
+            []
+          ],
+          "stack_size": 4
+        },
+        "initial": {
+          "black": true,
+          "mana_payable": true,
+          "mana_value": 3,
+          "sorcery": true,
+          "state": {
+            "creatures": [
+              [
+                "Craw Wurm:6/4/0:GW"
+              ],
+              [
+                "Grizzly Bears:2/2/0:GW",
+                "Zulaport Cutthroat:1/1/0:other"
+              ]
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "noncreatures": [
+              [],
+              []
+            ],
+            "stack_size": 0
+          }
+        },
+        "later": {
+          "creatures": [
+            [
+              "Craw Wurm:3/1/0:GW",
+              "Ornithopter:0/2/0:other"
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Glistening Deluge"
+            ],
+            [
+              "Grizzly Bears",
+              "Raise the Alarm",
+              "Zulaport Cutthroat"
+            ]
+          ],
+          "life": [
+            16,
+            24
+          ],
+          "noncreatures": [
+            [],
+            []
+          ],
+          "stack_size": 0
+        },
+        "resolved": {
+          "creatures": [
+            [
+              "Craw Wurm:3/1/0:GW"
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Glistening Deluge"
+            ],
+            [
+              "Grizzly Bears",
+              "Raise the Alarm",
+              "Zulaport Cutthroat"
+            ]
+          ],
+          "life": [
+            16,
+            24
+          ],
+          "noncreatures": [
+            [],
+            []
+          ],
+          "stack_size": 0
+        }
+      },
+      "raw_sha256": {
+        "forge": "246193c83e12f089efc7bd71f96214b5796d48e9855183cc86e9a5d7d9db578a",
+        "rust": "38035e389e1aa7bd5af53e10c4778a26f3c6c16ba1664655bc653fdbb0d8702f",
+        "xmage": "246193c83e12f089efc7bd71f96214b5796d48e9855183cc86e9a5d7d9db578a"
+      }
+    },
+    "temporal-Two": {
+      "checkpoints": {
+        "before_resolution": {
+          "creatures": [
+            [
+              "Craw Wurm:6/4/0:GW"
+            ],
+            [
+              "Grizzly Bears:2/2/0:GW",
+              "Soldier:1/1/0:GW",
+              "Soldier:1/1/0:GW",
+              "Zulaport Cutthroat:1/1/0:other"
+            ]
+          ],
+          "graveyards": [
+            [],
+            [
+              "Raise the Alarm"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "noncreatures": [
+            [],
+            []
+          ],
+          "stack_size": 1
+        },
+        "cast": {
+          "mana_paid": 3,
+          "mana_value": 3,
+          "state": {
+            "creatures": [
+              [
+                "Craw Wurm:6/4/0:GW"
+              ],
+              [
+                "Grizzly Bears:2/2/0:GW",
+                "Zulaport Cutthroat:1/1/0:other"
+              ]
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "noncreatures": [
+              [],
+              []
+            ],
+            "stack_size": 1
+          },
+          "targets": 0
+        },
+        "cleanup": {
+          "creatures": [
+            [
+              "Craw Wurm:6/4/0:GW",
+              "Ornithopter:0/2/0:other"
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Glistening Deluge"
+            ],
+            [
+              "Grizzly Bears",
+              "Raise the Alarm",
+              "Zulaport Cutthroat"
+            ]
+          ],
+          "life": [
+            16,
+            24
+          ],
+          "noncreatures": [
+            [],
+            []
+          ],
+          "stack_size": 0
+        },
+        "death_triggers": {
+          "creatures": [
+            [
+              "Craw Wurm:3/1/0:GW"
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Glistening Deluge"
+            ],
+            [
+              "Grizzly Bears",
+              "Raise the Alarm",
+              "Zulaport Cutthroat"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "noncreatures": [
+            [],
+            []
+          ],
+          "stack_size": 4
+        },
+        "initial": {
+          "black": true,
+          "mana_payable": true,
+          "mana_value": 3,
+          "sorcery": true,
+          "state": {
+            "creatures": [
+              [
+                "Craw Wurm:6/4/0:GW"
+              ],
+              [
+                "Grizzly Bears:2/2/0:GW",
+                "Zulaport Cutthroat:1/1/0:other"
+              ]
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "noncreatures": [
+              [],
+              []
+            ],
+            "stack_size": 0
+          }
+        },
+        "later": {
+          "creatures": [
+            [
+              "Craw Wurm:3/1/0:GW",
+              "Ornithopter:0/2/0:other"
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Glistening Deluge"
+            ],
+            [
+              "Grizzly Bears",
+              "Raise the Alarm",
+              "Zulaport Cutthroat"
+            ]
+          ],
+          "life": [
+            16,
+            24
+          ],
+          "noncreatures": [
+            [],
+            []
+          ],
+          "stack_size": 0
+        },
+        "resolved": {
+          "creatures": [
+            [
+              "Craw Wurm:3/1/0:GW"
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Glistening Deluge"
+            ],
+            [
+              "Grizzly Bears",
+              "Raise the Alarm",
+              "Zulaport Cutthroat"
+            ]
+          ],
+          "life": [
+            16,
+            24
+          ],
+          "noncreatures": [
+            [],
+            []
+          ],
+          "stack_size": 0
+        }
+      },
+      "raw_sha256": {
+        "forge": "246193c83e12f089efc7bd71f96214b5796d48e9855183cc86e9a5d7d9db578a",
+        "rust": "38035e389e1aa7bd5af53e10c4778a26f3c6c16ba1664655bc653fdbb0d8702f",
+        "xmage": "246193c83e12f089efc7bd71f96214b5796d48e9855183cc86e9a5d7d9db578a"
+      }
+    },
+    "unpainted-One": {
+      "checkpoints": {
+        "before_resolution": {
+          "creatures": [
+            [
+              "Myr Enforcer:4/4/0:other"
+            ],
+            [
+              "Darksteel Gargoyle:3/3/0:other"
+            ]
+          ],
+          "graveyards": [
+            [
+              "Painter's Servant"
+            ],
+            [
+              "Disenchant"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "noncreatures": [
+            [],
+            []
+          ],
+          "stack_size": 1
+        },
+        "cast": {
+          "mana_paid": 3,
+          "mana_value": 3,
+          "state": {
+            "creatures": [
+              [
+                "Myr Enforcer:4/4/0:GW",
+                "Painter's Servant:1/3/0:GW"
+              ],
+              [
+                "Darksteel Gargoyle:3/3/0:GW"
+              ]
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "noncreatures": [
+              [],
+              []
+            ],
+            "stack_size": 1
+          },
+          "targets": 0
+        },
+        "initial": {
+          "black": true,
+          "mana_payable": true,
+          "mana_value": 3,
+          "sorcery": true,
+          "state": {
+            "creatures": [
+              [
+                "Myr Enforcer:4/4/0:GW",
+                "Painter's Servant:1/3/0:GW"
+              ],
+              [
+                "Darksteel Gargoyle:3/3/0:GW"
+              ]
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "noncreatures": [
+              [],
+              []
+            ],
+            "stack_size": 0
+          }
+        },
+        "resolved": {
+          "creatures": [
+            [
+              "Myr Enforcer:3/3/0:other"
+            ],
+            [
+              "Darksteel Gargoyle:2/2/0:other"
+            ]
+          ],
+          "graveyards": [
+            [
+              "Glistening Deluge",
+              "Painter's Servant"
+            ],
+            [
+              "Disenchant"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "noncreatures": [
+            [],
+            []
+          ],
+          "stack_size": 0
+        }
+      },
+      "raw_sha256": {
+        "forge": "4f010f65708bf3ca5f1ef2030a72466bc37a37c43778abf354bde42fd38beef5",
+        "rust": "b771382088854ff9ec5996d4f07d37cfba047709d0555a085319372a9cd6595f",
+        "xmage": "4f010f65708bf3ca5f1ef2030a72466bc37a37c43778abf354bde42fd38beef5"
+      }
+    },
+    "unpainted-Two": {
+      "checkpoints": {
+        "before_resolution": {
+          "creatures": [
+            [
+              "Myr Enforcer:4/4/0:other"
+            ],
+            [
+              "Darksteel Gargoyle:3/3/0:other"
+            ]
+          ],
+          "graveyards": [
+            [
+              "Painter's Servant"
+            ],
+            [
+              "Disenchant"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "noncreatures": [
+            [],
+            []
+          ],
+          "stack_size": 1
+        },
+        "cast": {
+          "mana_paid": 3,
+          "mana_value": 3,
+          "state": {
+            "creatures": [
+              [
+                "Myr Enforcer:4/4/0:GW",
+                "Painter's Servant:1/3/0:GW"
+              ],
+              [
+                "Darksteel Gargoyle:3/3/0:GW"
+              ]
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "noncreatures": [
+              [],
+              []
+            ],
+            "stack_size": 1
+          },
+          "targets": 0
+        },
+        "initial": {
+          "black": true,
+          "mana_payable": true,
+          "mana_value": 3,
+          "sorcery": true,
+          "state": {
+            "creatures": [
+              [
+                "Myr Enforcer:4/4/0:GW",
+                "Painter's Servant:1/3/0:GW"
+              ],
+              [
+                "Darksteel Gargoyle:3/3/0:GW"
+              ]
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "noncreatures": [
+              [],
+              []
+            ],
+            "stack_size": 0
+          }
+        },
+        "resolved": {
+          "creatures": [
+            [
+              "Myr Enforcer:3/3/0:other"
+            ],
+            [
+              "Darksteel Gargoyle:2/2/0:other"
+            ]
+          ],
+          "graveyards": [
+            [
+              "Glistening Deluge",
+              "Painter's Servant"
+            ],
+            [
+              "Disenchant"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "noncreatures": [
+            [],
+            []
+          ],
+          "stack_size": 0
+        }
+      },
+      "raw_sha256": {
+        "forge": "4f010f65708bf3ca5f1ef2030a72466bc37a37c43778abf354bde42fd38beef5",
+        "rust": "b771382088854ff9ec5996d4f07d37cfba047709d0555a085319372a9cd6595f",
+        "xmage": "4f010f65708bf3ca5f1ef2030a72466bc37a37c43778abf354bde42fd38beef5"
+      }
+    },
+    "wrong-colors-One": {
+      "checkpoints": {
+        "initial": {
+          "black": true,
+          "mana_payable": false,
+          "mana_value": 3,
+          "sorcery": true,
+          "state": {
+            "creatures": [
+              [
+                "Grizzly Bears:2/2/0:GW"
+              ],
+              []
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "noncreatures": [
+              [],
+              []
+            ],
+            "stack_size": 0
+          }
+        },
+        "resolved": {
+          "creatures": [
+            [
+              "Grizzly Bears:2/2/0:GW"
+            ],
+            []
+          ],
+          "graveyards": [
+            [],
+            []
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "noncreatures": [
+            [],
+            []
+          ],
+          "stack_size": 0
+        }
+      },
+      "raw_sha256": {
+        "forge": "0e33dfe78538c1e7663a98aff7a1ae4f9ecacdd420294b239433d3a81d2d8801",
+        "rust": "9a9fc8515714a26c5d4f8c176cf0a6f14114c86ab12c2224e10044986eea7d24",
+        "xmage": "0e33dfe78538c1e7663a98aff7a1ae4f9ecacdd420294b239433d3a81d2d8801"
+      }
+    },
+    "wrong-colors-Two": {
+      "checkpoints": {
+        "initial": {
+          "black": true,
+          "mana_payable": false,
+          "mana_value": 3,
+          "sorcery": true,
+          "state": {
+            "creatures": [
+              [
+                "Grizzly Bears:2/2/0:GW"
+              ],
+              []
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "noncreatures": [
+              [],
+              []
+            ],
+            "stack_size": 0
+          }
+        },
+        "resolved": {
+          "creatures": [
+            [
+              "Grizzly Bears:2/2/0:GW"
+            ],
+            []
+          ],
+          "graveyards": [
+            [],
+            []
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "noncreatures": [
+            [],
+            []
+          ],
+          "stack_size": 0
+        }
+      },
+      "raw_sha256": {
+        "forge": "0e33dfe78538c1e7663a98aff7a1ae4f9ecacdd420294b239433d3a81d2d8801",
+        "rust": "9a9fc8515714a26c5d4f8c176cf0a6f14114c86ab12c2224e10044986eea7d24",
+        "xmage": "0e33dfe78538c1e7663a98aff7a1ae4f9ecacdd420294b239433d3a81d2d8801"
+      }
+    }
+  },
+  "fixture_sha256": "c41cc741af3ac8b08aefc3496ab5aa3aca41f986e3ec235781f166dd02e30960",
+  "native_comparisons_matched": 32,
+  "native_differences": [],
+  "reference_revisions": {
+    "forge": "75a77f431f84c32dda05c43a44980acbaef872f0",
+    "xmage": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8"
+  },
+  "windows_with_seats": 16
+}
