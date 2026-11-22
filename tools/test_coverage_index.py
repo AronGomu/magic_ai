@@ -32,11 +32,11 @@ class CoverageIndexTests(unittest.TestCase):
     def test_definition_membership_review_and_qualification_are_independent(self):
         report = build()
         self.assertEqual(report, build())
-        self.assertEqual(report['counts']['turn_definitions'], 166)
+        self.assertEqual(report['counts']['turn_definitions'], 167)
         # Pin the exact live catalogue membership, independently of historical receipts.
         registered = sorted(r['name'] for r in report['cards'] if r['definition_registered'])
         self.assertEqual(hashlib.sha256(json.dumps(registered, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest(),
-                         'e0c6d61991c316cd7a900142fa53e627bce4e9b96bdf1dcd801c35b44b82f516')
+                         '5ffc2930c54469bd87782c3acf06cafee404540b70e8a75c3722eeb8d23425a1')
         for module in ('damage_family', 'cantrip_family', 'graveyard_lands_family',
                        'spells_tokens_family', 'interaction_family', 'combat_family',
                        'delver_family', 'brazen_borrower_family', 'chandra_family', 'bilbo_family',
@@ -53,6 +53,10 @@ class CoverageIndexTests(unittest.TestCase):
         self.assertTrue(moonshadow['definition_registered'])
         self.assertEqual(moonshadow['oracle_id'], 'a3635b3f-839c-4fe5-83a5-7c70e8630184')
         self.assertFalse(moonshadow['whole_card_or_deck_certified'])
+        sheriff = cards['Shoot the Sheriff']
+        self.assertTrue(sheriff['definition_registered'])
+        self.assertEqual(sheriff['oracle_id'], '2038138e-2e52-41e4-90fc-443fa054c5c0')
+        self.assertFalse(sheriff['whole_card_or_deck_certified'])
         karn = cards['Karn, Argent Defender']
         self.assertTrue(karn['definition_registered'])
         self.assertEqual(karn['oracle_id'], 'aecc621f-67da-41a7-9d47-05ded302ae35')
