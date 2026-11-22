@@ -3652,6 +3652,74 @@ fn massacre_form_offers_printed_and_alternative_payment_without_a_target() {
 }
 
 #[test]
+fn silent_gravestone_form_announces_untargeted_payment_in_both_seats() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    let source = ObjectId(1);
+    for actor in [Player::One, Player::Two] {
+        let case = Case {
+            schema: 5,
+            flow: Flow::Turns,
+            name: format!("silent-gravestone-form-{actor:?}"),
+            source: Source {
+                engine: "project-original".into(),
+                revision: "Silent Gravestone form v1".into(),
+                file: file!().into(),
+                method: "silent_gravestone_form_announces_untargeted_payment_in_both_seats".into(),
+                license: "project".into(),
+            },
+            setup: Some(Setup {
+                active: actor,
+                life: [20; 2],
+                objects: ["Silent Gravestone", "Island", "Island", "Island", "Island"]
+                    .into_iter()
+                    .map(|card| SetupObject {
+                        card: card.into(),
+                        owner: actor,
+                        zone: Zone::Battlefield,
+                    })
+                    .collect(),
+            }),
+            opening: None,
+            random_outcomes: vec![],
+            decisions: (2..=5)
+                .map(|id| Decision {
+                    actor,
+                    action: Action::TapLand {
+                        source: ObjectId(id),
+                        mana: Mana::Blue,
+                    },
+                })
+                .chain([Decision {
+                    actor,
+                    action: Action::ActivateTapAbility {
+                        source,
+                        payment: [0, 4, 0, 0, 0, 0],
+                    },
+                }])
+                .collect(),
+            assertions: vec![],
+        };
+        exercise_case(
+            &case.name,
+            &case,
+            &defs,
+            4,
+            |g, p| {
+                assert_eq!(g.priority_prompt(p).unwrap().tap_ability_sources, [source]);
+                Prompt::TapActivation(g.tap_ability_prompt_for_payment(p, source, true).unwrap())
+            },
+            |h| {
+                h.get_by_label(
+                    "Exile this permanent and all cards from all graveyards, then draw a card",
+                );
+                click(h, Role::Button, "Pay and tap");
+            },
+            true,
+        );
+    }
+}
+
+#[test]
 fn reverent_silence_form_offers_opponent_life_in_both_seats() {
     let defs = mtg_cards::turn_scenario_definitions();
     let spell = ObjectId(1);

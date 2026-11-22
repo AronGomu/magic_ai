@@ -1,0 +1,8 @@
+[
+  {"name":"sweep-after-bolt","own":["Ponder","Island"],"opponent":["Mountain","Grizzly Bears"],"response":"Lightning Bolt"},
+  {"name":"empty","own":[],"opponent":[]},
+  {"name":"countered","own":["Ponder"],"opponent":["Mountain"],"response":"Stifle"},
+  {"name":"destroyed","own":["Ponder"],"opponent":["Mountain"],"response":"Disenchant"},
+  {"name":"bounced","own":["Ponder"],"opponent":["Mountain"],"response":"Sink into Stupor"},
+  {"name":"draw-redirected","own":["Ponder"],"opponent":["Mountain"],"notion_thief":true}
+]

@@ -26,6 +26,7 @@ pub enum Prompt<'a> {
     Fortify(&'a FortifyPrompt),
     ArtifactActivation(&'a ArtifactActivationPrompt),
     ArtifactReturn(&'a ArtifactReturnPrompt),
+    TapActivation(&'a TapAbilityPrompt),
     Crew(&'a CrewPrompt),
     SacrificeActivation(&'a SacrificeActivationPrompt),
     ChannelActivation(&'a ChannelActivationPrompt),
@@ -55,6 +56,7 @@ pub enum Choice {
     FortifySource(ObjectId),
     ArtifactSource(ObjectId),
     ArtifactReturnSource(ObjectId),
+    TapAbilitySource(ObjectId),
     CrewSource(ObjectId),
     SacrificeSource(ObjectId),
     ChannelSource(ObjectId),
@@ -350,6 +352,7 @@ pub struct ControlledPolicy {
     conditional_removal: std::collections::BTreeMap<String, (u32, u32)>,
     mana_abilities: std::collections::BTreeMap<String, ManaAbility>,
     land_effects: std::collections::BTreeMap<String, Effect>,
+    graveyard_sweep_taps: std::collections::BTreeSet<String>,
     legendary: std::collections::BTreeSet<String>,
     nonbasic_damage: std::collections::BTreeMap<String, u16>,
     artifact_sweeps: std::collections::BTreeSet<String>,
@@ -1012,6 +1015,21 @@ impl ControlledPolicy {
                     )
                     .then_some(name.clone())
                 })
+                .collect(),
+            graveyard_sweep_taps: definitions
+                .iter()
+                .filter(|(_, definition)| {
+                    definition.tap_ability().is_some_and(|ability| {
+                        matches!(
+                            ability.instructions.as_slice(),
+                            [
+                                Instruction::ExileSourceAndAllGraveyards,
+                                Instruction::Draw { count: 1 }
+                            ]
+                        )
+                    })
+                })
+                .map(|(name, _)| name.clone())
                 .collect(),
             conditional_removal: definitions
                 .iter()
@@ -2265,6 +2283,16 @@ impl ControlledPolicy {
                     None => Action::Pass,
                 }
             }
+            Prompt::TapActivation(p) => {
+                budget.spend(1)?;
+                if p.actor != view.state.actor || p.actor != view.state.priority {
+                    return Err("activation prompt does not match actor observation".into());
+                }
+                Action::ActivateTapAbility {
+                    source: p.source,
+                    payment: allocate(&p.cost, p.available, budget)?,
+                }
+            }
             Prompt::Mana(p) => {
                 budget.spend(1)?;
                 if p.actor != view.state.actor
@@ -2471,6 +2499,26 @@ impl ControlledPolicy {
                     && !view.stack.last().is_some_and(|s| s.controller == p.actor)
                 {
                     return Ok(Choice::ChannelSource(*source));
+                }
+                if !p.tap_ability_sources.is_empty()
+                    && !self.graveyard_sweep_taps.is_empty()
+                    && view.state.library_sizes[p.actor.index()] > 0
+                {
+                    let public = &view.state.public_objects;
+                    budget.spend(public.len() as u64 * (1 + p.tap_ability_sources.len() as u64))?;
+                    if public.iter().any(|o| {
+                        o.zone == mtg_core::Zone::Graveyard
+                            && o.owner != p.actor
+                            && !o.token
+                            && !o.spell_copy
+                            && !o.card_copy
+                    }) && let Some(source) = p.tap_ability_sources.iter().find(|&&id| {
+                        public
+                            .iter()
+                            .any(|o| o.id == id && self.graveyard_sweep_taps.contains(&o.card))
+                    }) {
+                        return Ok(Choice::TapAbilitySource(*source));
+                    }
                 }
                 for source in &p.sacrifice_ability_sources {
                     let card = view

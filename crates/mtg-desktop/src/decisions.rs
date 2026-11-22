@@ -1772,6 +1772,9 @@ impl Form {
             }
             Prompt::TapActivation(p) => {
                 ui.heading(format!("Activate {}", name(&names, p.source)));
+                if let Some(label) = activation_effect_label(&p.instructions) {
+                    ui.label(label);
+                }
                 announce_payment(
                     ui,
                     "Pay and tap",

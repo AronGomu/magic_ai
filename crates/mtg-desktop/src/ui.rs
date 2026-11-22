@@ -25,6 +25,10 @@ const ACCENT: Color32 = Color32::from_rgb(231, 190, 112);
 pub(crate) fn activation_effect_label(instructions: &[Instruction]) -> Option<String> {
     Some(match instructions {
         [Instruction::ExileOpponentsGraveyards] => "Exile each opponent's graveyard".into(),
+        [
+            Instruction::ExileSourceAndAllGraveyards,
+            Instruction::Draw { count: 1 },
+        ] => "Exile this permanent and all cards from all graveyards, then draw a card".into(),
         [Instruction::Draw { count: 1 }] => "Draw a card".into(),
         [Instruction::Draw { count }] => format!("Draw {count} cards"),
         [Instruction::Ninjutsu { .. }] => "Ninjutsu".into(),

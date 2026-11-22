@@ -282,6 +282,7 @@ fn contracted_turn_composition_excludes_damage_fixtures_and_preserves_naming() {
         "Prismari Charm",
         "Red Elemental Blast",
         "Reverent Silence",
+        "Silent Gravestone",
         "Soul-Guide Lantern",
         "Spell Pierce",
         "Spirit of the Labyrinth",

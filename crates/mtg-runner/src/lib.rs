@@ -194,6 +194,14 @@ fn finish_choice(
             ),
             budget,
         )?,
+        Choice::TapAbilitySource(id) => choose(
+            Prompt::TapActivation(
+                &game
+                    .tap_ability_prompt_for_payment(actor, id, announce)
+                    .map_err(|e| e.to_string())?,
+            ),
+            budget,
+        )?,
         Choice::CrewSource(id) => choose(
             Prompt::Crew(&game.crew_prompt(actor, id).map_err(|e| e.to_string())?),
             budget,

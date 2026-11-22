@@ -180,6 +180,7 @@ fn priority_plan(
             Choice::FortifySource(id) => (id, Some(&mut staged.fortify_sources)),
             Choice::ClassSource(id) => (id, Some(&mut staged.class_sources)),
             Choice::SacrificeSource(id) => (id, Some(&mut staged.sacrifice_ability_sources)),
+            Choice::TapAbilitySource(id) => (id, Some(&mut staged.tap_ability_sources)),
             Choice::ChannelSource(id) => (id, Some(&mut staged.channel_sources)),
             Choice::NinjutsuSource(id) => (id, Some(&mut staged.ninjutsu_sources)),
             _ => break,

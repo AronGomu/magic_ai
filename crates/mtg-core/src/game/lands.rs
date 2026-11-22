@@ -92,12 +92,28 @@ pub struct TapAbility {
     pub instructions: Vec<Instruction>,
 }
 
+impl Definition {
+    /// A printed untargeted nonmana ability with a tap cost.
+    pub fn tap_ability(&self) -> Option<&TapAbility> {
+        match self {
+            Self::UtilityLand { tap_ability, .. }
+            | Self::Artifact {
+                ability: Some(ArtifactAbility::Tap(tap_ability)),
+                ..
+            } => Some(tap_ability),
+            _ => None,
+        }
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct TapAbilityPrompt {
     pub actor: Player,
     pub source: ObjectId,
     pub cost: ManaCost,
     pub available: [u16; 6],
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub instructions: Vec<Instruction>,
 }
 
 impl Game<'_> {
@@ -153,6 +169,7 @@ impl Game<'_> {
             source,
             cost: ability.cost.clone(),
             available,
+            instructions: ability.instructions.clone(),
         })
     }
 }
@@ -184,11 +201,14 @@ fn tap_ability<'a>(
         return Err(Error::Timing);
     }
     tap_source(defs, s, actor, source)?;
-    let Definition::UtilityLand { tap_ability, .. } = &defs[&s.state.objects[&source].card] else {
-        return Err(Error::IllegalObject);
-    };
+    let ability = s
+        .state
+        .faces(&s.state.objects[&source])
+        .definition(defs)
+        .tap_ability()
+        .ok_or(Error::IllegalObject)?;
     prohibitions::check_nonmana_activation(defs, s, source)?;
-    Ok(tap_ability)
+    Ok(ability)
 }
 
 pub(super) fn activate_tap_ability(
