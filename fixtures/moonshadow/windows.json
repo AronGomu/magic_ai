@@ -1,0 +1,35 @@
+[
+  {
+    "name": "graveyard-origins",
+    "caster_battlefield": ["Swamp", "Swamp", "Swamp", "Mountain", "Grizzly Bears"],
+    "opponent_battlefield": [],
+    "library": ["Forest", "Ponder", "Island", "Mountain"],
+    "events": [
+      {"name": "battlefield", "spell": "Lightning Bolt", "lands": ["Mountain"], "target": "Grizzly Bears", "waves": [["Moonshadow"]], "remaining": 5},
+      {"name": "library", "spell": "Stitcher's Supplier", "lands": ["Swamp"], "waves": [["Stitcher's Supplier"], ["Moonshadow"]], "remaining": 4},
+      {"name": "hand", "spell": "Thoughtseize", "lands": ["Swamp"], "target_self": true, "discard": "Delver of Secrets", "waves": [["Moonshadow"]], "remaining": 3}
+    ]
+  },
+  {
+    "name": "simultaneous-under-orb",
+    "caster_battlefield": ["Swamp", "Mountain", "Mountain", "Mountain", "Mountain", "Child of Night", "Anaba Bodyguard", "Grizzly Bears", "Grizzly Bears"],
+    "opponent_battlefield": ["Torpor Orb", "Grizzly Bears"],
+    "library": ["Forest"],
+    "events": [
+      {"name": "first_death", "spell": "Lightning Bolt", "lands": ["Mountain"], "target": "Child of Night", "waves": [["Moonshadow"]], "remaining": 5},
+      {"name": "second_death", "spell": "Lightning Bolt", "lands": ["Mountain"], "target": "Anaba Bodyguard", "waves": [["Moonshadow"]], "remaining": 4},
+      {"name": "both_graveyards", "spell": "Pyroclasm", "lands": ["Mountain", "Mountain"], "waves": [["Moonshadow"]], "remaining": 3}
+    ]
+  },
+  {
+    "name": "replacement-mill",
+    "caster_battlefield": ["Swamp", "Swamp", "Swamp", "Mountain"],
+    "opponent_battlefield": ["Dauthi Voidwalker"],
+    "library": ["Forest", "Ponder", "Island", "Mountain", "Ponder", "Island", "Forest"],
+    "events": [
+      {"name": "exile_instead", "spell": "Stitcher's Supplier", "lands": ["Swamp"], "waves": [["Stitcher's Supplier"]], "remaining": 6},
+      {"name": "opponents_graveyard", "spell": "Lightning Bolt", "lands": ["Mountain"], "target": "Dauthi Voidwalker", "target_opponent": true, "waves": [], "remaining": 6},
+      {"name": "graveyard_restored", "spell": "Stitcher's Supplier", "lands": ["Swamp"], "waves": [["Stitcher's Supplier"], ["Moonshadow"]], "remaining": 5}
+    ]
+  }
+]

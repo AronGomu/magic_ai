@@ -32,11 +32,11 @@ class CoverageIndexTests(unittest.TestCase):
     def test_definition_membership_review_and_qualification_are_independent(self):
         report = build()
         self.assertEqual(report, build())
-        self.assertEqual(report['counts']['turn_definitions'], 165)
+        self.assertEqual(report['counts']['turn_definitions'], 166)
         # Pin the exact live catalogue membership, independently of historical receipts.
         registered = sorted(r['name'] for r in report['cards'] if r['definition_registered'])
         self.assertEqual(hashlib.sha256(json.dumps(registered, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest(),
-                         'c7265a1ecd7659ad8989ba76bc922e3e16d87798323c152dcda425159c2d68ac')
+                         'e0c6d61991c316cd7a900142fa53e627bce4e9b96bdf1dcd801c35b44b82f516')
         for module in ('damage_family', 'cantrip_family', 'graveyard_lands_family',
                        'spells_tokens_family', 'interaction_family', 'combat_family',
                        'delver_family', 'brazen_borrower_family', 'chandra_family', 'bilbo_family',
@@ -49,6 +49,10 @@ class CoverageIndexTests(unittest.TestCase):
         self.assertTrue(massacre['definition_registered'])
         self.assertEqual(massacre['oracle_id'], 'ce1866e9-28de-4bcc-9999-11958e6c13a6')
         self.assertFalse(massacre['whole_card_or_deck_certified'])
+        moonshadow = cards['Moonshadow']
+        self.assertTrue(moonshadow['definition_registered'])
+        self.assertEqual(moonshadow['oracle_id'], 'a3635b3f-839c-4fe5-83a5-7c70e8630184')
+        self.assertFalse(moonshadow['whole_card_or_deck_certified'])
         karn = cards['Karn, Argent Defender']
         self.assertTrue(karn['definition_registered'])
         self.assertEqual(karn['oracle_id'], 'aecc621f-67da-41a7-9d47-05ded302ae35')

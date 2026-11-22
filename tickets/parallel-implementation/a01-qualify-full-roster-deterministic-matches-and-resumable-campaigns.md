@@ -172,6 +172,12 @@ The roster has 127 of 1,595 variants with every definition present, and
 one of the affected variants is now one definition away.
 [Cursed Totem validation receipt](../../docs/coverage/c03/cursed-totem/REPORT.md)
 
+Moonshadow adds the 121st of 745 selected definitions at `7616e125`. Its
+807 copies are in 202 frozen main decks. The roster remains at 129 of 1,595
+definition-complete variants. The closest three affected variants each lack
+three definitions. Production admission and campaign qualification remain open.
+[Moonshadow validation receipt](../../docs/coverage/c03/moonshadow/REPORT.md)
+
 ## Registry coverage checkpoint
 
 A source audit at `c85608c2` found definitions for 75 of the 745 frozen

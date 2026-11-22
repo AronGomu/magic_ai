@@ -743,15 +743,7 @@ fn modification_labels(object: &PublicObject) -> Vec<String> {
     let mut labels: Vec<_> = object
         .counters
         .iter()
-        .map(|(kind, count)| match kind {
-            mtg_core::CounterKind::Void => format!("Void counters: {count}"),
-            mtg_core::CounterKind::PlusOnePlusOne => format!("+1/+1 counters: {count}"),
-            mtg_core::CounterKind::Loyalty => format!("Loyalty counters: {count}"),
-            mtg_core::CounterKind::Defense => format!("Defense counters: {count}"),
-            mtg_core::CounterKind::Flying => format!("Flying counters: {count}"),
-            mtg_core::CounterKind::Stun => format!("Stun counters: {count}"),
-            mtg_core::CounterKind::Charge => format!("Charge counters: {count}"),
-        })
+        .map(|(kind, count)| format!("{} counters: {count}", kind.label()))
         .collect();
     if !object.added_subtypes.is_empty() {
         labels.push(format!(

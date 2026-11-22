@@ -191,6 +191,39 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
         );
         defs.insert("Plains".into(), Definition::BasicLand { mana: Mana::White });
         defs.insert("Swamp".into(), Definition::BasicLand { mana: Mana::Black });
+        let minus_counter = mtg_core::CounterKind::MinusOneMinusOne;
+        defs.insert(
+            "Moonshadow".into(),
+            Definition::Creature {
+                additional_types: Default::default(),
+                abilities: CreatureAbilities {
+                    static_abilities: [StaticAbility::EnterWithCounters {
+                        kind: minus_counter,
+                        count: 6,
+                    }]
+                    .into(),
+                    your_graveyard_permanent_batch: Some(PermanentGraveyardTrigger {
+                        while_has_counter: minus_counter,
+                        instructions: vec![Instruction::RemoveCountersFromSource {
+                            kind: minus_counter,
+                            count: 1,
+                        }],
+                    }),
+                    ..Default::default()
+                },
+                cost: ManaCost {
+                    required: [0, 0, 1, 0, 0, 0],
+                    ..Default::default()
+                },
+                stats: Stats::Fixed {
+                    power: 7,
+                    toughness: 7,
+                },
+                keywords: [Keyword::Menace].into(),
+            },
+        );
+        defs.set_creature_subtypes("Moonshadow", ["Elemental".into()])
+            .unwrap();
         defs.insert(
             "Mockingbird".into(),
             Definition::Creature {

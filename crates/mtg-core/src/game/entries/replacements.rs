@@ -303,6 +303,7 @@ fn options(
                     | StaticAbility::MayEnterAsCopy { .. }
                     | StaticAbility::MayEnterAsCopyWithinManaSpent { .. }
                     | StaticAbility::EnterWithCountersForDelvedSpells
+                    | StaticAbility::EnterWithCounters { .. }
                     | StaticAbility::Sunburst
             )
         })
@@ -528,6 +529,10 @@ fn options(
                     },
                 )
             }
+            StaticAbility::EnterWithCounters { kind, count } if count > 0 => (
+                format!("Enter with {count} {} counters", kind.label()),
+                Change::Counters { kind, count },
+            ),
             StaticAbility::Sunburst => {
                 // CR 702.44: read the cost of the resolving spell and ignore
                 // type-changing effects when selecting the kind of counter.

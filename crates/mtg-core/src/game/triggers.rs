@@ -3,6 +3,10 @@
 use super::*;
 
 #[cfg(test)]
+#[path = "triggers/graveyard_arrival_tests.rs"]
+mod graveyard_arrival_tests;
+
+#[cfg(test)]
 mod suppression_tests {
     use super::*;
     use Player::{One as A, Two as B};
@@ -295,6 +299,10 @@ pub enum StaticAbility {
         additions: PermanentCopyAdditions,
     },
     Sunburst,
+    EnterWithCounters {
+        kind: crate::CounterKind,
+        count: u16,
+    },
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum EntryTrigger {
@@ -304,6 +312,14 @@ pub enum EntryTrigger {
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct TriggeredAbility {
+    pub instructions: Vec<Instruction>,
+}
+
+/// One trigger per event that puts any permanent card into your graveyard.
+/// The source's counter is checked when the event happens.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct PermanentGraveyardTrigger {
+    pub while_has_counter: crate::CounterKind,
     pub instructions: Vec<Instruction>,
 }
 
@@ -612,6 +628,56 @@ pub(super) fn graveyard_departures<'a>(
             })
         })
         .collect()
+}
+
+/// An arrival "from anywhere" uses the actual destination, card face and
+/// battlefield sources after the whole zone event (CR 603.6c, 603.10).
+pub(super) fn graveyard_arrivals(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    moved: &[ObjectId],
+) -> Result<(), Error> {
+    let mut arrivals = [vec![], vec![]];
+    for &id in moved {
+        let card = &s.state.objects[&id];
+        if card.zone == Zone::Graveyard && card.is_card() {
+            arrivals[card.owner.index()].push(id);
+        }
+    }
+    if arrivals.iter().all(Vec::is_empty) {
+        return Ok(());
+    }
+    let mut permanent_arrivals = [None; 2];
+    let triggers: Vec<_> = s
+        .state
+        .objects
+        .values()
+        .filter(|source| {
+            source.zone == Zone::Battlefield && !arrivals[source.controller.index()].is_empty()
+        })
+        .filter_map(|source| {
+            let (Definition::Creature { abilities, .. }
+            | Definition::TokenCreature { abilities, .. }) = s.state.faces(source).definition(defs)
+            else {
+                return None;
+            };
+            let ability = abilities.your_graveyard_permanent_batch.as_ref()?;
+            (source.counter_count(ability.while_has_counter) > 0
+                && *permanent_arrivals[source.controller.index()].get_or_insert_with(|| {
+                    arrivals[source.controller.index()].iter().any(|&id| {
+                        continuous::types(defs, &s.state, id)
+                            .into_iter()
+                            .any(CardType::is_permanent)
+                    })
+                })
+                && continuous::printed_abilities(defs, &s.state, source.id))
+            .then_some((source.id, source.card.clone(), source.controller, ability))
+        })
+        .collect();
+    for (source, name, controller, ability) in triggers {
+        queue(s, source, name, controller, ability.instructions.clone())?;
+    }
+    Ok(())
 }
 
 /// Once each turn, a post-event battlefield ability can watch a batch that

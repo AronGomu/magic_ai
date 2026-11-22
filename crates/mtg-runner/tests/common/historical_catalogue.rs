@@ -35,6 +35,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Massacre",
         "Meltdown",
         "Mockingbird",
+        "Moonshadow",
         "Meditate",
         "Murktide Regent",
         "Mystic Sanctuary",

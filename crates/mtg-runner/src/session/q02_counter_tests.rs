@@ -54,6 +54,8 @@ mod meltdown;
 mod mistrise_originals;
 #[path = "mockingbird_tests.rs"]
 mod mockingbird;
+#[path = "moonshadow_tests.rs"]
+mod moonshadow;
 #[path = "murktide_regent_tests.rs"]
 mod murktide_regent;
 #[path = "mystic_sanctuary_tests.rs"]

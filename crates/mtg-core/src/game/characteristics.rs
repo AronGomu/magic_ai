@@ -396,6 +396,8 @@ pub struct CreatureAbilities {
     pub your_turn_exile_trigger: Option<TriggeredAbility>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub your_graveyard_spell_departure: Option<TriggeredAbility>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub your_graveyard_permanent_batch: Option<PermanentGraveyardTrigger>,
 }
 
 pub(super) fn card_types(def: &Definition) -> BTreeSet<CardType> {
@@ -535,15 +537,9 @@ pub(super) fn creature_stats(
     }
     power += i32::from(object.temporary_stats[0]);
     toughness += i32::from(object.temporary_stats[1]);
-    let growth = i32::from(
-        object
-            .counters
-            .get(&crate::CounterKind::PlusOnePlusOne)
-            .copied()
-            .unwrap_or(0),
-    );
-    power += growth;
-    toughness += growth;
+    let counter_modifier = object.stat_counter_modifier();
+    power += counter_modifier;
+    toughness += counter_modifier;
     for equipment in state
         .objects
         .values()

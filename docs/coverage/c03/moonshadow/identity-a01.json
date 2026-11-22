@@ -1,0 +1,2416 @@
+{
+  "affected_variants": {
+    "002451d10e4a8ece7bc482164e5f5790fa5c622a06e739cc550f45d9031ea287": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "0223d1d1e9cfa7010120ae22b9c5ee64fb24ccbf0ed8baa56308441b8f3e9d94": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "028959c6859c687edfc4711a6808238a4ba472277b1909bdfc6872f8ead39a81": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false
+    },
+    "03cff6005dd008dd0bb699d947067133c6eb84751d13372736e6e61d15ce9b1e": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false
+    },
+    "045bd9bfc9ddd093384b98b8fc811bb20898fbb7863530615857a5b34c7d2b3b": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "04ecad83fe6a26dd9d674427290f76712219a6b8ecbb108f9747874387d8a08d": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false
+    },
+    "055aff193f28e226fa9454e77cbf4ccefdd9a4c59cdc55e159410cd3de066da5": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "083c407c82f4d30423a2fa410af80be3ef0c169fc836119fa3e8d770f27c6c61": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false
+    },
+    "08ea9d3093a0c4708f6d432afbffc9fdfde4a899810e30e2f7de822b2b6c65e1": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "09a4ea1f99c56676b287d48943512b84350edc2e7c40312c5a6faebefc0345bf": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false
+    },
+    "0a44bcba8aaf5630fc171155b47b20d1eb9fa66cf9b7bd751dcdf9eeeba9d21c": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "0d53c0c58445fc355f0d59209f3cf5523bf826236622a668717247125f341021": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false
+    },
+    "0fde0a5b2d7b4fbc9d4c941543aabbf209fef0eebbd9da994f3ea09e0e20e707": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "1108a8e7ecf4ed6e0f84413fa126455e36aa5edc5868bc239bec813a10e489fb": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "1160c3debce5fecf2d494de578ffb24e09c4810bc3fdc8f01f5dbe82379a0b74": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "128e512685848ca1a9b2cf636fcdd554a1b78a1e234bf7249e6b57f73dbddf25": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "12d0f319dc67839d739c4b925c0acabd2806eefc3d3bd970ee351f2b7490268e": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "13f0310f07446a1f3c091788622708786a57d4ee3daa48b7b98b16e5ef21d01d": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "14613de09a0f07a5c1e2888d21244115c06104f7b04d568d332b1dd2bd21b47d": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "161a1cdaf48779a19f98869a34f7bb07984bc683dba6c80193a597bd4ac14082": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false
+    },
+    "167a031cbeb52b038708143164109851bb44de4d5e857fdb8d7a9236cf4930ac": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        9,
+        8
+      ],
+      "play_accepted": false
+    },
+    "1ba0894ff9c55001da1dbd6931c3a783cb850cc2e0f878ef3ee55f98518882f5": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        5,
+        4
+      ],
+      "play_accepted": false
+    },
+    "1bf128b625bee91cb87c258eac271bfa463e40999982789d42106e7a32ed006e": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "1ca60252216d1c3d7468bfcc0d38d3db1ccfcd4f295de57c72c86d5466d2299e": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "1e07e9475b17aa2e2313071572e05f2192a251a0fd93d99651ec326d37046f8a": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "1e09fa20e7b859d0584499187b2ed9ec43b451af1dfedf54912554af4ed2ad01": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "1f973dd0f6673edf3386e313152850c3b3466f76f9f63954cab7ab0cb900bf4a": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "21dcee856067c5dcc00580c925e7ff8942d4cb1a245adfbe867ccf380a4e4671": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "2734658b233bc69a82a651a749a7612c6da4f75115881ef855bad2e805ea6e88": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        10,
+        9
+      ],
+      "play_accepted": false
+    },
+    "27736bd805c27c753b2db9b23d17f74be63101db983b64ab2792f436c7033ad1": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "286585315ae1edb0d7ef70ba9a6eabace0f92d6b6e723bfaac6b7a419cbb6b22": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "29d870f0cd4f08ca444eb257a9aa1e092cf31a9fcd51d1f539cf43a8aef63d8e": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "29f5e5b0a66f65b5d2f6b4b2c04fb193db366c5f5e073b98b7c27041b01f74a7": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "2bd250b134a532b0d6bf099dd21470afc54686e7919cd36772d885d148f5692f": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "2c156ebffdc9180b2be541b7a813363983e2f961492824af33220cd56b329331": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "2c9ef2f6fbdae87fc496c087116a46120a8da7db67b18109c5010428d241ca47": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "2d2c33eb974c62c3c607974ac000fb327d428d45e3efad36d476b57262716f87": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "3023c5c9bb59b984ca2a52984b5e97f6bb043fceab57e67fe1ba60e3cce1fea0": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        9,
+        8
+      ],
+      "play_accepted": false
+    },
+    "307cf2e8045a9289415a5ba0c594d4e35a7712a28602988539f55c2668f347fb": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "311ff846aaee306ccb372e0acfa635d1afe2899ab4cb35c8251673e0bc50a558": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "343aea509b3cb3fa4fe5171a6c2c0425ee35f6753ba28ab52a6bbc93e31de48c": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false
+    },
+    "34a26c1bbd2bc9b42a2ba818e4ecf90084468dd2dae3b105c0aa02825ac7f55b": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false
+    },
+    "353f828acc47144a1804366a504452140b3c78ca767768b11791f63a33fee7c2": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "388b2fcf3738057b326dfc12343f879b5a4a9e9b8febf14d0210f5914f4a4d1f": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        9,
+        8
+      ],
+      "play_accepted": false
+    },
+    "3adf213f47cf3ff451f1611dc2374bd434d3ce8900baa4f745c0d8d0109b9321": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "3ae7291c8a1d3ddfafcf8f5d59d80a7a0bc8798d5175c1103c330cec48b3cfeb": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false
+    },
+    "3c25790d441bee22863936d0de170755aa77ce4f18848f6746062f87b1fc7218": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "3cb638c5ed22f8bbe4f45a656bc018e7fc382acf08d1bc069c32f22aaaee753c": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "3cbecc146fe79ce791f208017f65dce881fb38ffe2868d00d66fe88de6adfc71": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false
+    },
+    "3cc531df683de4f3df2ebf2eaee522c89e051f1271fb93f1788db2b142df64fa": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "3f4e43a4d2065939f3c77e99359c225928b85f378db7cc53d231a157a2a3c48e": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "40300151fc71ae73a0cace9888dc7bc68e98521a052b189849181c8a48487a80": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "40f91c31d3627e465db322ca7b60ef0c7c2ca73bc4b517f249e3fde1b622ffb5": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "40faeeffbeb9f697b889f0910d3c1ce20ea9509eab6585091d40d989ffc06ce7": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        9,
+        8
+      ],
+      "play_accepted": false
+    },
+    "4387140ccb98453f8f39ad7012fda6a4edf5a905996be5f8b2a4f7bd8fcb01dc": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false
+    },
+    "4392f5a74bf51b6d0ac1cd29fd318abe1801c5c1cd92cda28d6c1df3e9ea52ee": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "465485f2987aa6319711ef8f92d9c0cd717d05302bcb305e00a8b878db8c1383": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false
+    },
+    "46711c904870e6a9a23823d4cce91523887621263a35e7be9a3013ae908ce69d": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "46d0003482605e79ea515702fdb8708e23d5895525f6fb4ea337f3fddb4ecadd": {
+      "copies": {
+        "main": 3,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false
+    },
+    "486bcccdc2a38c58394b7680972b7c5412c476338f3a607a86584d77088dc365": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "4c5e3848f1e5653abe6eca6fece4c684d33ade6e6069e56e9cb99d7a380d3a42": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "4cbfd5b6b792897569c8b9bfd447b0301786e85c09360de3849d028546b0243c": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "4e30f4bc1ee2b51e21e772d60717c2d5103c9cbba32a7691b48f3ad58cc2684c": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "4e663303fc79a395585940ded940c532ed2d8edf3fa8384f408b67de0752c9b4": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "4f393a3efd6e1e5ee70618bce009a95cd80a52776d6bd46982392fcc8c1ecb93": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "4f8e8baa703d8b0b23c24bc7e1ae4015d2cb0dc6ceb3dfaf28b02d03d6e297b0": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "515f4a956abc26255df5a61e0cdcdf17d0d6d95ee7072fe2b95e4a009bb4d6fa": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        9,
+        8
+      ],
+      "play_accepted": false
+    },
+    "5284a65cc6dc5a40c910723658f350227cd03bf1ce1b39dfb9ba16c50128e0dc": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false
+    },
+    "53d5ac5d0fde7608e2d962506ed8431e7bb458231e8b0fccb9f4aada74bc5004": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        9,
+        8
+      ],
+      "play_accepted": false
+    },
+    "56142e110fca785b43d5a37acf18b0db0be8ff54f36b571c9178c8d2c00d7fa9": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "57661339da6904156d46da0d202fc08c14c11e50e42f5d0d6527a4396bfe1eea": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "57d121e2ac4e3f11e08404e3dd1d987b979f08ae6175c98e8a14e020055ed7b6": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "58031e1c0e9146b44cb627b168f8b27d3cc8e793a74df3a125ee5a2621dd3198": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false
+    },
+    "59885b770a35e2d4a7194b6857cf877123b9b9369e3fc173d622ce0d8e5fa140": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        9,
+        8
+      ],
+      "play_accepted": false
+    },
+    "5a8ea44207cefa1ea78ed137e10f72adc42ddc39930d979c5539afaefd26ad6b": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "5aa38e07acd9afd941c9252b32250a2def7864b367d35c4fdcb97267a8b8f539": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        9,
+        8
+      ],
+      "play_accepted": false
+    },
+    "5cae7e21e2c506227ac3dd9ca0ca7978e3c2883932b2e6558adc00901cb8bbef": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "5d506f7f20810339184a05b8528d4d299357c17dd1947d97105e4d9d1f901e83": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "5e06f900c7407fa3c92ac7235854bccd7025eff3e4faa318d3b597a135f84b60": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "5ed9296258521789d0641a25ec31f0bd5e02116a8395510ab58250d32b8b3cfa": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        9,
+        8
+      ],
+      "play_accepted": false
+    },
+    "5f7d1ef643a2a25534cc273ba341742075be1dba5027fe59667737f770154d08": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "602873608cbd54ebe84532d1d177f4a17b6e441331a2825711f76ca205e6e168": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "628d4ecf8a7a0ede3e860c78f50151ceb3781f2808d28385f4fc882413433496": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "6413a026f5a91120a13012a242a0fa8dad01d081294442d5cdbd4092f30ff4f2": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        4,
+        3
+      ],
+      "play_accepted": false
+    },
+    "6538014b61d78a551c244c563316703638285b5e5e2a0df5f705b048d1a6dc6b": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false
+    },
+    "665949c3c0eb36e9e74b6acc0ddb08c02ec0abff50b132e40520ca259791c332": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "6810a89ec0737792b93af7e32ac6f4d8c35b581e058c191eb60ab232bb2ba70a": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "6aae94c3bab39eb1409cd7d35f7bcf022d6f54e62b1f234fc9e6b1dc72a67ed7": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "6be7eecb03fec656af3b46a4fdeeb86ac0820dcf47d876a99d718210cee9f8e3": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        10,
+        9
+      ],
+      "play_accepted": false
+    },
+    "6c5ca99959dd6221a77e3a375ccf3c63bc9031ff4771623f1b6165838970b168": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false
+    },
+    "6df81a515fd93d75eb19316bbdd5aaf540c0ad3f71824413234bf5021a9d5f54": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false
+    },
+    "6ea243490c4219ab001bf679b65343f3701d239b92002e37846b1777018a547e": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "702adab79701868a1b9a646eb248d248124b7707fe4389e2941658315d1a4522": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "704a5dfcb7348edbbcae36010da52ef26ac2cd664d6cf45c3e3637805cf74454": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false
+    },
+    "7234b0748d196747918b1a3915220329184191389fe4c0896e32a669c76b184f": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "74644dc1567aae70b69e591e28355a8ce9c181d6c74b061e2307d464ed487238": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "75ab899359726f86493199418112605da99f7237ba334ca9aa1a8b229d7e31b5": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        5,
+        4
+      ],
+      "play_accepted": false
+    },
+    "7659bd3f40116e8e6180af0086b7084ca63a30c4394228f9faf95820791fdd13": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "768ce12ab5b814d72cd60b55576018c6456c9fb77b0507a4ddb8a548003ccbd7": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "7a51f96948fb0068a5a270603487f35af827f7e58cf87469468dd84797f4be17": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "7b72b3034e33f577c5087d50812f90310a274f0164935104719c780c7833f6bb": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false
+    },
+    "7c6b7533b4bd6b753d151d50e101acf4647fa84cf3ccf076a2fd6bfaf50e74fd": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false
+    },
+    "7d06bdd216b72aa12606e4e299dec5156453ae8761f74e979e1e2432f48247a0": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "7e2cdaee448a1df442f485214a78c3b38059668e196f86a7d89590fe777e76ba": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        4,
+        3
+      ],
+      "play_accepted": false
+    },
+    "7eb78a028374a5afe1d7fb185a02456f3d8b68aaeb3de4b178e91d4faf7ba0b7": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "86237ec96b2327d8921ef9bf129cfa1cdaafa65a4b83716492b823d7647de252": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        10,
+        9
+      ],
+      "play_accepted": false
+    },
+    "874c3b38ed3e531d80cee1173c118a8f7c9e17ba13e5895601d3e67ee45e8760": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "886f042b5fbcf27c254b96cad8845dfcc2fc16509fc9527b12513a2d528088f8": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "8cfa0e0b5ad25b25e946cf4a8d7563c1f7525ad285a7fc7129fa91a03d480130": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "8e674b38897010369d9a3a6e7b059ed7ac74989f2a46dee4cc130fe0361c0186": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "8eceef73f675e7fca3b0a6f961646a01521cda985b5f68d89034ceeef846299f": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "90713bed4dc8274eace1ba4d4ead55b4f01269bf71874d0d544ab2e37232153e": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false
+    },
+    "9193a141b8f251ad57ea4f30800d0d5f87cc5a05e24a52ab96661b10650bedbb": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "92aeede4d0a4f458f8d2244485ecf4141fa9dc7ed87f03fe4ed3da08022b992d": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "944986ce913f5da4bf2877557a471e198d9afe6ed14592eea06f3149a6c54d2c": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false
+    },
+    "944eef7c979587f8ffc6443056f30cd32f93bdfe887b92813571a5b6d7a3bc2c": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "94cc92e0df6a0ff453af5e4acd0b12e14976de9799912a158f089b676ca81994": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false
+    },
+    "981558d373f640a060819bebf7049c9e3cd89cd04a4ff3d0ae5d15b8ffc6ec19": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "992b734f029c6b01204b9ae1364c7f9a632ae2b5ba5be2f57074312b9e796cf4": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false
+    },
+    "9a9abe794c0f7ccce768f5fc72d19d723eefc4826112646dad6fad1c8692e242": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "9b458bd8cc2abc379e55b8851e2d33a26481e9d564279fbc139bf041161fc589": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "9be8c788733f84c5a3db60e69e83674431b05f5c630a92d8f386dfd0e8aac3c7": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "9c74ea5c02ae79ed644b5121d159623110104e65f4ab2b6303ce46af6c147e4e": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "9d99994e115415a3fcb44db7a80dcce22fdde0404827e55f7f39dee124f16be7": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false
+    },
+    "9dc482725e04a12c412f90f31434c4a73989932eafbdda5bad874cf396c2bcd4": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "9e134e0b405cc7f1200ea9e50cbc23ec56c2bed23e7001d96c84ebb2555087e9": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "9e5a848d62ff0669796d2d78979425063026fe250e019c58496401316e372753": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "a0bc75c1074c6fa4629e459686f8602c9ca0934a912871563aaff0d584e75920": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        5,
+        4
+      ],
+      "play_accepted": false
+    },
+    "a4bff264a45f6d4620c96a50c3567e0021215d1b20c6672e9a36fbfb5c31d94e": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false
+    },
+    "a5d19f86c0fe9c88eee79edc9d98e3eaee3efa1f6e827a487ac46970eb3a3664": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "a7cb2f8ce72cf7dfcdf22643a5aa642d666daa9b2623f3ff973577a1eeeb603a": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "a85c6c45d7e4df482d98e33a8c1b233499ccbb273f51daf1c08e6406fc006f97": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "ab723524dbe72a177aec1617f423592cd0f353519d208cfabadedfd7258c454e": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "b0ea8d935b2de70268a73731ec414c8d560eb7b648151845fbfb17720e9dff7f": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "b106d550608c9bf9724323a45eccda49af30e82a8fb93fd37a14a3873a25ca7a": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "b323e451266680e5c4a73bde4ae07122df59ad4ee288ad4d31fa7c4bae1931f5": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "b5a29588e68c94fc5d65dd2d1e56a1eae2f679a78d8c24e2ba8f1dace3e8dde0": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "b7ebbfac4a3cbfb4bafb462e0fc0fb11d7550b941bbce70157f4ad3da696ebb6": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "b88510e52efc663a6d24f8d6d3997d14c03bdc4814bd85af115dbb8c612ed29d": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        11,
+        10
+      ],
+      "play_accepted": false
+    },
+    "ba25c8636f6ed257e9eb3f6b89718fbc1ee130188113fc06ca8c5c927b7856b2": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "ba3d9608415d42c8470718201faa2e225275a07ebc70f8fe2881c378c2a92c44": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "ba8a3a24abc7fc5a396ebd8e602274cdf35da8ccff4f897a5ab56e11c34a032b": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        5,
+        4
+      ],
+      "play_accepted": false
+    },
+    "bb46d7e64a86dae33aec38bee7b0919447251fc517e5c7708d3c2c41c779d000": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        4,
+        3
+      ],
+      "play_accepted": false
+    },
+    "bd7599fb4ad880ac0db15cc6125eed715e3eff6879eb6eace706cd4ff82bd8c4": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "be4c6a08adfefdbe6955cba4ffd4a51cc36eee2e87ddc5db9e3c3e8945bdfd25": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        10,
+        9
+      ],
+      "play_accepted": false
+    },
+    "be5459861f14b5dd1266c97a473bded71964bf92ca29f8abbc34aa372297bd3e": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "bf39a466d81c35413857af9f4febff7142dbfb8cf90045448a08c36ad4eaf870": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "c0c300bf3014c31bee67007881d689911e97b42fa835becdb9c65cd717bdc1fb": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        10,
+        9
+      ],
+      "play_accepted": false
+    },
+    "c0e449bd80e2f4bb80929048e569986fdac310d3d90e0365d17f65cdb9cb2e37": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false
+    },
+    "c15822a65b76e744b322daaab9d9cada5a817bdba14c2531dac2e359676875aa": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "c1b24ae84a6167bee17fd8182591484dcd26403f2b0926cd81ac9474dc71cc84": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "c20ba7378d9904879c7c54fc7fcf64911582a23dab9460b7aa27039e9b9144c0": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "c25ba0890b01435d834e4f46f5fe6dbd071e30b8ce744e89566e51856f77912c": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "c27ab44d45145dbf46b4806f56b44dfc39e05bd248d795fb5a461165ae469c7a": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        9,
+        8
+      ],
+      "play_accepted": false
+    },
+    "c48ba9e9ca2c78b7cc565697c293446b8135ddaddcf903dc348a80cee6a84234": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "c58ce84d4ebf1fa79d6580e500c95f692405ea4d780d3157aa8ac8b30ad39209": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        9,
+        8
+      ],
+      "play_accepted": false
+    },
+    "c65dbd92337a80cd0aee3055172fbc91fedbf2171f26f7411be038f0b2fe8730": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false
+    },
+    "c7e3dec61f4c3e38ff9714b84873307255d70e3046535c76de00d13a003fef51": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "ca04f35a084126360142454837cd2fd457673381119414ea9a83c35ff5317e49": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false
+    },
+    "cb51dcdd0785d6da5f34d7182d9288b2023d53859488bbf061ae358c2c335bfc": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "ce28d19f8c6f630584e6e8f91b2d958445598da90f3533f650155abf2fce30bb": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "cf1bd2eb7dcf88c7f5478eadef130d0fd4e9f6871a9480587a5f60aebdb32413": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        5,
+        4
+      ],
+      "play_accepted": false
+    },
+    "cf708a14e3c8bf75ff3f1e2387629fcb262a230d01fd1424d2f5e70ceeee79ba": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "cfa45f8605e860bca8578a352ec928f7074ee04998b7817679030b35f84c9c42": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "d15920b8e7d5e7259cad5cc807771e61d3802d428cdddf87dc7f16ce0a0eac5a": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "d4d439ac68086c49087047046bad466541712bd0138576172e418cd83cae8641": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        9,
+        8
+      ],
+      "play_accepted": false
+    },
+    "d4dc22d657f910fde1f67aa75d9087bce0c70da8e055053ce2c2834badb2e0a7": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false
+    },
+    "d5676dc2aa8f86ff5e9aff2e4507c7c3ef4798eb513957626d5e7b7ae7e5034e": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false
+    },
+    "d7001cf84350c2b8016d1dc5b8ef9956fe8ca94dd51eab44a3f954ad10a8d653": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        9,
+        8
+      ],
+      "play_accepted": false
+    },
+    "d7325bceb0b7c12d01efcd6e303cb6eedee2f5612dcf4ac923635544ea23b360": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "d83431019c883382a736c5915dc3f7c2ae482cc72c738e431583e9ee9e0c3b47": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        9,
+        8
+      ],
+      "play_accepted": false
+    },
+    "da1e6dbb3d564ed9fc2b93804c353aef8202ca7707d1206b45dce6f94f0301be": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "da66a35c6593fc1c0a3a2bf2b10d2bfbd9022aae3077afc92a15eef97ae2b7e5": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "dad1ab76d5bb52da6de636e93affdf541c599cb701ab004ff214a0cf6591c74c": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false
+    },
+    "de8bfe0c704e3031a9460c491e2e45897d9c56eb2c13e2cff82ed922deaef44b": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "df44acffa05a428d6fef95f0a4b5da4f9f0aefe791be54a5d1641cbd7cb2b440": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "df95783debfb5ad168de91787bdc3eee198ac0475573daeff24ab2c535ed05a6": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "df9a9eac88769f5214626eb8792784f899b41ae404d3bf0e84c17f5ec7f35bc1": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false
+    },
+    "dfa419becf25d7b1cf07d16536978bd4e7271d67bf4fa8c294cbd640e5efa9d8": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "e163cf04df83543639c130e299f2d8e6edab1b6ae0c09be0d984bd73ac6ee71d": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false
+    },
+    "e2b66c357a2071d21c8e2ab6d689437ac2c3e04e74575860db8ec2b49861bc84": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false
+    },
+    "e3de11528c59b1c3a7e0c211713764faba20df337530fe454886b580aa51849c": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "e5fca7bd730a2d5e2ec3fc76b18a9e80cb7f2b44f7f6d761f50aa8e280b6909c": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "e6e4be88626184c9ff2664d603af49d13544208b562ab072ace04659620ed7fb": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false
+    },
+    "ece67d961500e0fed2494e44cba77fbc4ce29056af922ec04977e5987a26b49e": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false
+    },
+    "ed09e4b867f7cfe460a6dc55e06a6aebcc40a1ddaf763b959c4d7b84dd6a7d8e": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        5,
+        4
+      ],
+      "play_accepted": false
+    },
+    "f0b4c8fa3100ccdb6bcfc9b8a5cc41ee30d974a48ba488bf081d4bb48f9023f0": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        9,
+        8
+      ],
+      "play_accepted": false
+    },
+    "f13279a8cf4d93068ed9c5fc56d0f6f3c0d4b8143823af5b83aa66d4923cdbf1": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "f16a625a5b65ed0b6922cee4a7a27fe171bf8505fb6ac52046e133b68d9fa299": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "f3693c9a2f7b208e84474ad828a58cff226a6accb0735a67f6acd839f7f5cc8f": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "f4b15ab0cd1f2eee07c7c34129db6a633ef7e48ca2104cb2956865004f7a8f4f": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "f7500b41917657463168d354e318e61d3c5478ca20d48a40db78bc6cbc7c1b50": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "f7f1dbd0118f7b0eac8decccba8d12080aec168ffd307e3c1adca6a9fdf2dfea": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        9,
+        8
+      ],
+      "play_accepted": false
+    },
+    "f86971c9bd5b5b40708d56d67569952ed4208113da91f3461d3773cda78a1f6f": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "f8a3ae813819b5d62d6bbb2ac4bd90b6d6ccd0b07ddd2feb889db7bad69367e1": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "f98a6b5eefc1d6fa9aea7645f1f5888d8bae73238cafe985e55b6b733ceed7b3": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "fa43dc388b2d430dc8c4657cf134d4518f2b192d02c330be4b24a0cc5728e5d3": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "fb656c2e2d0447dec22ad6f06012e329923b41b9a7c9d466e8b6079218addbe0": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false
+    },
+    "fc2476c957f5d089af755a0e49eb9d57e8ba0f7a42a0b9f2cd115468f0ec480d": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "fc391d635e3dfd2eb09fc620f21255d5d5294474147392682d2825eec8c5a3e7": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "fd0e093020a5a57bea667383fe9688bf7570cc085d0066b39f335b672a449dc2": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    },
+    "ff46767e9d88060c03118a654ddc038e8cddfc0c748edbf3d3dbd9e086b5ca32": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false
+    }
+  },
+  "base_commit": "7616e125bfe6d4c2f6a6d1d02c0f027f9338dc17",
+  "clauses": [
+    {
+      "face": 0,
+      "oracle_text": "Menace",
+      "paragraph_id": "ec6cf5ad71d5e4275d8c1382f472389e719500dc8cf695d499326db100051b07"
+    },
+    {
+      "face": 0,
+      "oracle_text": "This creature enters with six -1/-1 counters on it.",
+      "paragraph_id": "eebd0c5b3dedb45ea233bcf88df4865503bc29a6e2fc02c0d96fefd2a1faadfd"
+    },
+    {
+      "face": 0,
+      "oracle_text": "Whenever one or more permanent cards are put into your graveyard from anywhere while this creature has a -1/-1 counter on it, remove a -1/-1 counter from this creature.",
+      "paragraph_id": "f914784b4b9807459e6ebdc3d9984f360cc47e6d797dde6be668224bb45aaf76"
+    }
+  ],
+  "definition_complete_variants": [
+    129,
+    129
+  ],
+  "face": {
+    "cmc": 1.0,
+    "color_identity": [
+      "B"
+    ],
+    "colors": [
+      "B"
+    ],
+    "keywords": [
+      "Menace"
+    ],
+    "layout": "normal",
+    "mana_cost": "{B}",
+    "name": "Moonshadow",
+    "oracle_text": "Menace\nThis creature enters with six -1/-1 counters on it.\nWhenever one or more permanent cards are put into your graveyard from anywhere while this creature has a -1/-1 counter on it, remove a -1/-1 counter from this creature.",
+    "power": "7",
+    "toughness": "7",
+    "type_line": "Creature — Elemental"
+  },
+  "frozen_variants": 1595,
+  "inputs_sha256": {
+    "crates/mtg-cards/src/bilbo_family.rs": "7d7f3f30abb6edc44efdebce33d626626b2943ab75765d513ce6a6d8598d7ce9",
+    "crates/mtg-cards/src/brazen_borrower_family.rs": "43502a6311afa6cdbb8bb1dc50b4e0bd104453485db420648552d0eaac6bf6e5",
+    "crates/mtg-cards/src/cantrip_family.rs": "f25a5a151c79bf512a1265dc7bdfd0c3e8b313b1ca33d86fa9efe0bd5fad1f4c",
+    "crates/mtg-cards/src/chandra_family.rs": "b3443bcf3847a30a28252fed800d22bce3b5aba2d9edb4628168702758f89fe8",
+    "crates/mtg-cards/src/combat_family.rs": "0675dd3a72895463307a53d61e3728473740669b545bb63c931605bc6762ef26",
+    "crates/mtg-cards/src/damage_family.rs": "c1f22731e66b8c9900cc8ed1f899e8c78ad3163970bd6c635a54c0fea21b2e4c",
+    "crates/mtg-cards/src/dauthi.rs": "f65ae55e9daf737bc9b8b5422df87297c35f495af72933a854ec20d5f9d7fa6e",
+    "crates/mtg-cards/src/delver_family.rs": "f3284d147209af50523dd0211c5748fcac5fb77b4b9a99b73081b453b3217361",
+    "crates/mtg-cards/src/devour.rs": "79b52b5f709445c95c58cb6c8cfb59616138cebfd04f0dc8ba092e1c806b60a8",
+    "crates/mtg-cards/src/engineered_explosives_family.rs": "40271b8d7936f2eb90a7a1cba3063a159b73463bdaf6f26f3877c3b90eb0972e",
+    "crates/mtg-cards/src/ethereal_forager_family.rs": "255c29c22bcbbbdb2a1699be332f6d32752a2d3a7d055e857daff025ec01dcdd",
+    "crates/mtg-cards/src/graveyard_lands_family.rs": "8431c95d85a3598e0ca449cb181e5698c87592082f0b7e2efca9e409f9928083",
+    "crates/mtg-cards/src/gust.rs": "8ec7e44eac501d221a84987b14dec38b70d1ee3a762fe957f088c7d0e28bd0ec",
+    "crates/mtg-cards/src/interaction_family.rs": "0f377f18b0eccdd7f9709c56345a21b1d01c32237b6128f5cd3396d5f5ea76f2",
+    "crates/mtg-cards/src/lib.rs": "045abeb6532032b14f92652f7a55a636083d09876866d249a2d82a4694ab8a4c",
+    "crates/mtg-cards/src/mill_watchers.rs": "2bcbfa262120df542f3147bc20aad476419648140f3b1f9ce04238363b72a234",
+    "crates/mtg-cards/src/soul_guide_lantern_family.rs": "2b2d73985025feb001a50443ba8d3af14506cf87cee5538f80c5a1e1769a2c48",
+    "crates/mtg-cards/src/spells_tokens_family.rs": "a733ece1043960689df7036b33b3b0747e42a119631b29e5345e19a7bbe7a7ba",
+    "crates/mtg-cards/src/tamiyo_family.rs": "861a1b02c07519be75ac56164799cd565d9a94e134e5d9717285abbb6a254e5f",
+    "data/card-matrix.json": "931ac221c271346c716d2b3dca30941e58a0cc63d3e9ce372561c89615997d78",
+    "data/card-mechanic-reviews.json": "665ce1729a11533be5894afc52684442cd2d971958bb0dbebd150cb659168c23",
+    "data/oracle/bulk-catalog.json": "786ae95c0491fc5f7ca4fbe1bef71e4c94419bdd0c1504e70d5c1344dc6bef32",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "data/selected-pool/frozen/admission.json": "056efdecf57ca03e52dfefb4100c77df070197c1ffe5d8540df2a7646c74b19b",
+    "data/selected-pool/frozen/pool.json": "1518509729c55dcf65edba97e3452e55fbb26f9305b3bf1642ac38888907bf13",
+    "docs/GRILL_2026_11_14_rust_mtg/legacy-scope/provisional-card-names.txt": "4598b6dddaaef569171064c81b7fb5174bd98d89e04d25bb0871a5d881d5b138",
+    "docs/coverage/c03/backlog.json": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b",
+    "tickets/parallel-implementation/selected/card-a3635b3f-839c-4fe5-83a5-7c70e8630184.md": "12193f62db9f0ab13e674c423db9eb6063d03b2d3718871aa404ee9b98830f88"
+  },
+  "keyword_rule_bindings": {
+    "Menace": {
+      "fallback": "Exact Oracle text and reviewed family primitives; source ability-word labels do not define separate rules",
+      "headings": []
+    }
+  },
+  "name": "Moonshadow",
+  "oracle_id": "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+  "oracle_source_binding": {
+    "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "object_sha256": "1e6e04cdaff9398c1629f301fd71c44007abc7f24a30d4237ce27ad53d63c8f4",
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "uri": "https://api.scryfall.com/cards/2573e694-eaa0-42ca-b470-2ab507cbcec1"
+  },
+  "qualification_granted": false,
+  "rules_paragraphs_sha256": {
+    "110.4a": "a78666924b06ef97f359ff81342eddf1d59dd4c488b9b687c1a9690d99358c1c",
+    "113.7a": "6eafae30a8edc3e7edf339f3ddde24448548b1168c84306e00b01ad4028ffe3d",
+    "122.1a": "24ae7f0d8d3e58153bd4312fdb4e4510c802865b44d4b12d1a8dd2fee81232a0",
+    "122.2": "b2bdfbc945b315dba2da24762d18176b6003b5979f00f647c1108b3f47e6f577",
+    "122.3": "9e8bcb230b00ad482f307ee9f1fd39623977c3450d7e2a4e8ab01f8303b66e8d",
+    "300.2": "501b08435a617eee1c0e43049d799925930dfa399dca27f4bbeb379c25cfe206",
+    "400.3": "16c56515612de5e8c2dec35fe556c3c60296c21cabdefaf8f0dc3a2f02a4da1b",
+    "400.7": "cecd4e29bd49598e6b268456385ca119beff77fc43dac8121de5fcdeb5024e98",
+    "601.2": "c8f97ba9a314210b7c1467e284c495099dde0afa7f207b530893c96f8f8ab46a",
+    "603.10": "4d2cc336df16463473a7d3c9f15554520a65307d3bbeba097f6685742f2bedd4",
+    "603.2c": "cf882b4aaa79d66a9dbb9b6a9d39ce0f42c41205ef135ffd146a8cf1d632f5e2",
+    "603.3a": "999ec08e8cd927aff2cda5d7b8d8a54b65d59d9975b670459dd6926b82a60eb9",
+    "603.3b": "81584e76d6cb11e4f87018ba5c6fc6b48a2351e003eae16d74a39745c909b22c",
+    "603.4": "399be751c183ff9030e00229ee657a83a85a227da67e8c65178137ab5d1bed97",
+    "603.6c": "30c133611949b7b48ebad2d3453ff38c709b99235abb171c9f033f91c6d85ffe",
+    "613.4c": "69a916fddbf924278f8e8b9b542b09786e037633ea5a8f3d64ac25c0974a77e3",
+    "614.12": "cc739285bc1258828527fe3c9a2a621e24cb216fdc8e5d86f7aee934a907bbdb",
+    "614.1c": "e0973850575b6f0cf67e23c4c665fceffc50dc847de16f5406702359f7c6b7df",
+    "616.1c": "ee997c79f4a1dce2ac069f5aaebe3b618030d1ca8c3c959522b89f83061402d7",
+    "700.1": "89569f845cb7440fda7243dcb34618a29736332cc6f6fff6cee4865637c2f030",
+    "702.111a": "a2a90d3c11d36bc6f6688b3797fca8abb01316d8750652ff69d975a50bf348a1",
+    "702.111b": "c137b2a5cac48783d033f0d20b85328c816b15936349cdb2fe7d94fbb0322ad6",
+    "704.3": "af9d4c6d9584be2f1672b07a71c2e76d8acde30a005567a7b74c2f21295fc1ae",
+    "704.5f": "452a1331ed845686e664d5dc0b2263998a302a931e4a954698c661fafc7d8bee",
+    "704.5q": "118213382f8b321c8fd772da0d7ff046214a9819e1c9d130af3d5b7d8598f4af",
+    "704.8": "142e806f9d5f07943ec4ecdeccc45de8825b90ed36768fad89e54f2fc520d6b2",
+    "707.2": "c987f80ee4a530ad8d26a002f7ad3b50991761d44af4839b71339569d8211f24"
+  },
+  "selected_definitions": [
+    120,
+    121
+  ],
+  "selected_identities": 745,
+  "stages": [
+    "base",
+    "with_moonshadow"
+  ],
+  "variant_counts_by_missing_identities": [
+    {
+      "0": 129,
+      "4": 3,
+      "5": 13,
+      "6": 75,
+      "7": 91,
+      "8": 93,
+      "9": 67,
+      "10": 93,
+      "11": 102,
+      "12": 97,
+      "13": 92,
+      "14": 75,
+      "15": 65,
+      "16": 58,
+      "17": 40,
+      "18": 36,
+      "19": 35,
+      "20": 33,
+      "21": 29,
+      "22": 62,
+      "23": 87,
+      "24": 88,
+      "25": 81,
+      "26": 34,
+      "27": 14,
+      "28": 1,
+      "31": 1,
+      "56": 1
+    },
+    {
+      "0": 129,
+      "3": 3,
+      "4": 6,
+      "5": 74,
+      "6": 73,
+      "7": 65,
+      "8": 70,
+      "9": 56,
+      "10": 89,
+      "11": 101,
+      "12": 97,
+      "13": 92,
+      "14": 75,
+      "15": 65,
+      "16": 58,
+      "17": 40,
+      "18": 36,
+      "19": 35,
+      "20": 33,
+      "21": 29,
+      "22": 62,
+      "23": 87,
+      "24": 88,
+      "25": 81,
+      "26": 34,
+      "27": 14,
+      "28": 1,
+      "31": 1,
+      "56": 1
+    }
+  ]
+}
