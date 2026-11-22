@@ -1,0 +1,306 @@
+{
+  "base_commit": "dcc083ca2eb9b8a0380c389406aab8886632aa10",
+  "base_tree": "b28c3fadc9fce44cb68495e47b15ec95719ade59",
+  "draft_dispositions": [
+    "Initial Forge test compile flagged the WrappedAbility package and List.getFirst; the adapter uses the native package and get(0).",
+    "Initial XMage Crypt windows activated Crypt with the mill still pending. The final adapter waits through mill resolution before activation.",
+    "An initial Rust draft ran four focused tests. The final Rust run includes the added native control comparison and stronger copy threshold checks.",
+    "A queued Rust run was restarted before any build to pin the exact headless binaries through later feature builds."
+  ],
+  "evidence_sha256": {
+    "comparison.json": "729cbbfd0899894bcf6bbb574483fd05ef9d308e8d81944f2c75153b755a8323",
+    "identity-a01.json": "582c52052f5aa9d3f366460cc547107ddfaf7aab46a4b6df70e4ada72bb1a4dd",
+    "raw.tar.gz": "0bd9ad49bb07e746dfdaf435fe0edac9089e93eb6d99d01733ae81755d108d44"
+  },
+  "focus_isolation": {
+    "display": "Host display, compositor, and D-Bus endpoints removed from test environments.",
+    "input": "Session actions and in-memory egui AccessKit events.",
+    "manual_live_desktop_acceptance": "pending",
+    "workspace": "Disposable private state and runtime directories and explicit headless JVMs."
+  },
+  "preservation": {
+    "frozen_pool_verification": "Verified reviewed selected-pool freeze; parent acceptance pending",
+    "generated_c03_verification": {
+      "cards": 745,
+      "deck_gates": 20,
+      "generated_files": 846,
+      "mechanics": 8,
+      "new_cards": 712,
+      "objects": 67,
+      "qualification_granted": false,
+      "reused_card_owners": 33,
+      "variants": 1595
+    },
+    "historical_coverage_verification": {
+      "candidate_identities": 1309,
+      "changed_card": "7fd61a18-6e4f-40c5-aa00-3d101ec1ec82",
+      "completed_original_translations": 7,
+      "exact_in_both": 314,
+      "full_goal_complete": false,
+      "historical_sources_verified": 94,
+      "metadata_only_references": 119,
+      "native_scenarios": 329,
+      "other_candidate_rows_preserved": 1308,
+      "retained_discrepancies": 15,
+      "reviewed_cards": 68,
+      "runtime_unchanged": null,
+      "verification_mode": "historical",
+      "whole_card_or_deck_certified": false
+    },
+    "protected_paths_changed": []
+  },
+  "qualification_granted": false,
+  "reference_runs": {
+    "forge": {
+      "adapter_build_classes_sha256": {
+        "./MagicAiDarkMatterManipulatorTest.class": "f4c11377e0303854c1592c6ae90d791585effed837081fff119556fc2834e8fb"
+      },
+      "adapter_cases_passed": 14,
+      "build_command": "/home/aron/Projects/Magic_AI/.tmp/toolchains/apache-maven-3.9.11/bin/mvn -B -ntp -o -Dmaven.repo.local=/var/tmp/dark-matter-manipulator.Uo0Hm9/manipulator-forge.2FFXym/m2 -pl forge-gui-desktop -am -Dtest=MagicAiDarkMatterManipulatorTest\\,PerfPatchRulesTest#restInPeace_exilesInsteadOfGraveyard_andStopsWhenGone -Dsurefire.failIfNoSpecifiedTests=false -Djava.awt.headless=true -Duser.home=/var/tmp/dark-matter-manipulator.Uo0Hm9/manipulator-forge.2FFXym/java-home -Djava.io.tmpdir=/var/tmp/dark-matter-manipulator.Uo0Hm9/manipulator-forge.2FFXym/tmp -Dmagicai.manipulator.input=/var/tmp/dark-matter-manipulator.Uo0Hm9/forge/input.json -Dmagicai.manipulator.output=/var/tmp/dark-matter-manipulator.Uo0Hm9/forge/projection test",
+      "build_lock_log": [
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+        "Queued:2026-11-22T16:29:07Z",
+        "Acquired:2026-11-22T16:32:16Z",
+        "Released:2026-11-22T16:32:53Z"
+      ],
+      "compared_checkpoints": 48,
+      "direct_original_matches": 0,
+      "java": [
+        "openjdk version \"27\" 2026-09-15",
+        "OpenJDK Runtime Environment (build 27)",
+        "OpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)"
+      ],
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "native_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "native_matches_rust": 14,
+      "pinned_revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "project_commit_at_run": "b0ffc8986fe2ae93463a62dc080e7c93232af58a",
+      "project_tree_at_run": "a783e0e3b8faeb0a51eeb7fead87c1bdb4ad1ed7",
+      "reference_source": "https://github.com/Card-Forge/forge",
+      "related_originals_passed": [
+        "forge.gamesimulationtests.util.PerfPatchRulesTest.restInPeace_exilesInsteadOfGraveyard_andStopsWhenGone"
+      ],
+      "source_files_sha256": {
+        "forge-game/src/main/java/forge/game/ability/effects/MillEffect.java": "545fea580c15ef1e3208d9100ee68a5ca8ec29d935e9df8c076c6b132c764a8d",
+        "forge-game/src/main/java/forge/game/staticability/StaticAbilityContinuous.java": "b7fb7dba8c134c83b9ebce02a6ea682fe342bb163a85bf89716d2a8cff65d074",
+        "forge-gui-desktop/src/test/java/forge/gamesimulationtests/util/PerfPatchRulesTest.java": "d69be2fc69c1af82e2d2938f640fb09ce2a63635a6f409a35ceba1fb22711877",
+        "forge-gui/res/cardsfolder/d/dark_matter_manipulator.txt": "0164ebedb1bc58dea56afd227d60af43a4a288e687412bde7c62fbc2f1231e40",
+        "forge-gui/res/cardsfolder/d/dauthi_voidwalker.txt": "3a279d9b39763b07548769d42b7edc0352a386c95ef06524fc50ad20298043d5",
+        "forge-gui/res/cardsfolder/i/invoke_the_winds.txt": "6a09fba57ae612f3fb337466898c13477b85a5d4911d0710bafc359f4f657418",
+        "forge-gui/res/cardsfolder/t/tormods_crypt.txt": "c3aace5bb9f743e347e79c557d947cf13c56bcdf72fe63420f6eef714d5542c0"
+      }
+    },
+    "xmage": {
+      "adapter_build_classes_sha256": {
+        "./MagicAiDarkMatterManipulatorTest.class": "b7f0dbc9207cd7a20c45d4988b616b803afc417b24564b6278b3be6bab727d5e"
+      },
+      "adapter_cases_passed": 14,
+      "build_command": "/home/aron/Projects/Magic_AI/.tmp/toolchains/apache-maven-3.9.11/bin/mvn -B -ntp -o -Dmaven.repo.local=/var/tmp/dark-matter-manipulator.Uo0Hm9/manipulator-xmage.v2u6ZO/m2 -pl Mage.Tests -am -Dtest=MagicAiDarkMatterManipulatorTest\\,DauthiVoidwalkerTest -Dsurefire.failIfNoSpecifiedTests=false -Djava.awt.headless=true -Duser.home=/var/tmp/dark-matter-manipulator.Uo0Hm9/manipulator-xmage.v2u6ZO/java-home -Djava.io.tmpdir=/var/tmp/dark-matter-manipulator.Uo0Hm9/manipulator-xmage.v2u6ZO/tmp -Dmagicai.manipulator.input=/var/tmp/dark-matter-manipulator.Uo0Hm9/xmage/input.json -Dmagicai.manipulator.output=/var/tmp/dark-matter-manipulator.Uo0Hm9/xmage/projection test",
+      "build_lock_log": [
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+        "Queued:2026-11-22T16:30:57Z",
+        "Acquired:2026-11-22T16:41:08Z",
+        "Released:2026-11-22T16:42:33Z"
+      ],
+      "compared_checkpoints": 48,
+      "direct_original_matches": 0,
+      "java": [
+        "openjdk version \"27\" 2026-09-15",
+        "OpenJDK Runtime Environment (build 27)",
+        "OpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)"
+      ],
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "native_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "native_matches_rust": 14,
+      "pinned_revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "project_commit_at_run": "dff39849089e4f609a7966d369bf604fa9eaf9ea",
+      "project_tree_at_run": "f293670e1e0902f0f04ab3ef4951ec56b5595c8f",
+      "reference_source": "https://github.com/magefree/mage",
+      "related_originals_passed": [
+        "org.mage.test.cards.single.mh2.DauthiVoidwalkerTest.test_FromStack",
+        "org.mage.test.cards.single.mh2.DauthiVoidwalkerTest.test_FromBattlefield",
+        "org.mage.test.cards.single.mh2.DauthiVoidwalkerTest.test_MakeSureNoTriggerInWrongZones"
+      ],
+      "source_files_sha256": {
+        "Mage.Sets/src/mage/cards/d/DarkMatterManipulator.java": "5bdca80aed69905852ba4036d1615827eb5954e19f8117d3178ca5a35afc3503",
+        "Mage.Sets/src/mage/cards/d/DauthiVoidwalker.java": "ca45d16c88d171b70dbd710b75c3abae2d4b9dd79aa282496ae1a8e70557e295",
+        "Mage.Sets/src/mage/cards/i/InvokeTheWinds.java": "793c1648c5ce1ad73cdddbb2790ebb48689ed882814521052ba30ee822c58aa0",
+        "Mage.Sets/src/mage/cards/t/TormodsCrypt.java": "670b7edd334a74d23067afc46909222db4ed2c3b53c6ffffc5e80de94de53eaf",
+        "Mage.Tests/src/test/java/org/mage/test/cards/single/mh2/DauthiVoidwalkerTest.java": "661d3a73c2119bf4eff5da1cee96f71fef9fc5840f11496fa720d8c03d9b691c",
+        "Mage/src/main/java/mage/abilities/effects/common/MillCardsControllerEffect.java": "bdd3021a353e7fd6e0f5c2b829c2d9483ee6b2fa684d7e74f5b18d457c9abc9c",
+        "Mage/src/main/java/mage/abilities/effects/common/continuous/BoostSourceEffect.java": "f70c5d44d10fe7ecc2e640530cdbf486b741ea8f559b5d5aad2c0324776ea950"
+      }
+    }
+  },
+  "remaining_qualification": [
+    "Independent exact-card, upstream applicability, and shared interaction review",
+    "Live desktop acceptance and production deck admission",
+    "Full paired matches with exact sideboarding, worker-count parity, and resumed-trace equivalence"
+  ],
+  "retained_native_differences": [],
+  "runtime_and_replay": {
+    "binaries_sha256": {
+      "mtg-desktop": "16479720da7a10b2a4d6e4d1b3b78ca2324d5d0c29d297770b125705baa433e0",
+      "mtg-runner": "ef32524502cbe907a352109399e2383f25b273a2361a58b64f1e16106697ee0f"
+    },
+    "build_lock_log": [
+      "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+      "Queued:2026-11-22T16:34:37Z",
+      "Acquired:2026-11-22T16:42:57Z",
+      "Released:2026-11-22T16:49:33Z"
+    ],
+    "byte_identical_projections": 14,
+    "byte_identical_recordings": 24,
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "checks": {
+      "binaries": {
+        "command": "cargo build --offline --locked -p mtg-runner -p mtg-desktop --bins",
+        "exit": 0,
+        "log": "rust/binaries.log"
+      },
+      "cards-policy-replay": {
+        "command": "cargo test --offline --locked -p mtg-cards -p mtg-policy -p mtg-replay --tests",
+        "exit": 0,
+        "ignored": 0,
+        "log": "rust/cards-policy-replay.log",
+        "passed": 273
+      },
+      "catalogue-base": {
+        "command": "catalogue /var/tmp/dark-matter-manipulator.Uo0Hm9/manipulator-base.1dlTR3/target /var/tmp/dark-matter-manipulator.Uo0Hm9/manipulator-base.1dlTR3/base-catalogue /var/tmp/dark-matter-manipulator.Uo0Hm9/rust/base-catalogue.txt",
+        "exit": 0,
+        "log": "rust/catalogue-base.log"
+      },
+      "catalogue-base-build": {
+        "command": "env CARGO_TARGET_DIR=/var/tmp/dark-matter-manipulator.Uo0Hm9/manipulator-base.1dlTR3/target cargo build --offline --locked --manifest-path /var/tmp/dark-matter-manipulator.Uo0Hm9/manipulator-base.1dlTR3/Cargo.toml -p mtg-cards",
+        "exit": 0,
+        "log": "rust/catalogue-base-build.log"
+      },
+      "catalogue-current": {
+        "command": "catalogue /home/aron/.t3/worktrees/Magic_AI/t3-fd9c004f-5ee18562a79c7e1a/target /var/tmp/dark-matter-manipulator.Uo0Hm9/manipulator-base.1dlTR3/current-catalogue /var/tmp/dark-matter-manipulator.Uo0Hm9/rust/current-catalogue.txt",
+        "exit": 0,
+        "log": "rust/catalogue-current.log"
+      },
+      "catalogue-current-build": {
+        "command": "cargo build --offline --locked -p mtg-cards",
+        "exit": 0,
+        "log": "rust/catalogue-current-build.log"
+      },
+      "clippy": {
+        "command": "cargo clippy --offline --locked --workspace --all-targets --all-features -- -D warnings",
+        "exit": 0,
+        "log": "rust/clippy.log"
+      },
+      "coverage": {
+        "command": "env PYTHONPATH=/home/aron/.t3/worktrees/Magic_AI/t3-fd9c004f-5ee18562a79c7e1a/tools python3 -m unittest test_coverage_index test_coverage_reconcile test_c03_backlog test_selected_pool_freeze",
+        "exit": 0,
+        "log": "rust/coverage.log",
+        "passed": 35
+      },
+      "desktop": {
+        "command": "cargo test --offline --locked -p mtg-desktop --features gui-tests --test decision_forms --test replay",
+        "exit": 0,
+        "ignored": 0,
+        "log": "rust/desktop.log",
+        "passed": 66
+      },
+      "focused": {
+        "command": "focused /var/tmp/dark-matter-manipulator.Uo0Hm9/rust",
+        "exit": 0,
+        "ignored": 0,
+        "log": "rust/focused.log",
+        "passed": 4
+      },
+      "formatting": {
+        "command": "cargo fmt --all -- --check",
+        "exit": 0,
+        "log": "rust/formatting.log"
+      },
+      "frozen-input-diff": {
+        "command": "git diff --exit-code dcc083ca2eb9b8a0380c389406aab8886632aa10 -- data docs/coverage/c03/backlog.json docs/coverage/c03/REPORT.md tickets/parallel-implementation/selected",
+        "exit": 0,
+        "log": "rust/frozen-input-diff.log"
+      },
+      "frozen-pool": {
+        "command": "python3 tools/freeze_selected_pool.py --verify data/selected-pool/frozen",
+        "exit": 0,
+        "log": "rust/frozen-pool.log"
+      },
+      "generated-c03": {
+        "command": "python3 tools/generate_c03_backlog.py --verify",
+        "exit": 0,
+        "log": "rust/generated-c03.log"
+      },
+      "historical-replays": {
+        "command": "cargo test --offline --locked -p mtg-runner --test bowmasters --test devour --test gust --test mill_watchers --test pashalik --test radiation --test supplier",
+        "exit": 0,
+        "ignored": 0,
+        "log": "rust/historical-replays.log",
+        "passed": 27
+      },
+      "identity": {
+        "command": "python3 tools/dark-matter-manipulator/audit.py /var/tmp/dark-matter-manipulator.Uo0Hm9/rust/base-catalogue.txt /var/tmp/dark-matter-manipulator.Uo0Hm9/rust/current-catalogue.txt /var/tmp/dark-matter-manipulator.Uo0Hm9/rust/identity-a01.json",
+        "exit": 0,
+        "log": "rust/identity.log"
+      },
+      "libraries": {
+        "command": "cargo test --offline --locked --workspace --lib",
+        "exit": 0,
+        "ignored": 8,
+        "log": "rust/libraries.log",
+        "passed": 705
+      },
+      "preserved-coverage": {
+        "command": "python3 tools/verify_coverage_reconcile.py --mode historical",
+        "exit": 0,
+        "log": "rust/preserved-coverage.log"
+      },
+      "repeat": {
+        "command": "focused /var/tmp/dark-matter-manipulator.Uo0Hm9/rust/repeat",
+        "exit": 0,
+        "ignored": 0,
+        "log": "rust/repeat.log",
+        "passed": 4
+      },
+      "replay-readers": {
+        "command": "python3 tools/dark-matter-manipulator/verify-replays.py /var/tmp/dark-matter-manipulator.Uo0Hm9/rust /var/tmp/dark-matter-manipulator.Uo0Hm9/manipulator-runtime.37PKg4/replay-binaries",
+        "exit": 0,
+        "log": "rust/replay-readers.log"
+      }
+    },
+    "desktop_inspections_verified": 24,
+    "desktop_perspectives_verified": 456,
+    "engine_source_hash": "e2f48fd8b1b0442bc112f9a2d38f7a07297c632144ad738da65c812f27350be9",
+    "runner_checkpoints_verified": 228,
+    "runner_recordings_verified": 24,
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+    "stock_definitions_content_hash": "5e1bf463460c0556beb7750ff9d9f1716491b6c13985be62e9233a34accf78bb",
+    "tampered_payloads_rejected_by_both_readers": [
+      "wrong-payment",
+      "wrong-second-seat-power"
+    ]
+  },
+  "source_files_sha256": {
+    "AGENTS.md": "4ede388d7f9e4f1454fbfdd351ecb94495abdf971eb2eb890db5e18f9f09244e",
+    "Cargo.lock": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+    "Cargo.toml": "df706dadda9738d0d886d6a3e609bd9ffd8223a53f879a7be615f014a7c79dc2",
+    "crates/mtg-cards/src/graveyard_lands_family.rs": "1791a820c08faf7690e0725e1d14a45aea903f5bc10a9c3b1d7717bb80ee5f99",
+    "crates/mtg-cards/tests/family_registration.rs": "165137297f96ced8889c786cb6e7da048843e199841382ecdb161445ccec6f33",
+    "crates/mtg-core/src/game/continuous.rs": "46a12508e94d3d0999141877659cf2cf47de803394847442ebd5dcd5c70abe87",
+    "crates/mtg-core/src/game/layers.rs": "9603f508fc48ec1d5c19f987be26ac7929ee22c995688922a2bd2ee46e276efc",
+    "crates/mtg-runner/src/session/dark_matter_manipulator_tests.rs": "d9afccf1d2f13b1eba49bae3d355411534f6b55cab41e8b202172bb6b6f7de76",
+    "crates/mtg-runner/src/session/q02_counter_tests.rs": "ef343084d8e91e314d230b1b4ecaf79b360523b2bac20cf3937475d5915bd8dc",
+    "crates/mtg-runner/tests/common/historical_catalogue.rs": "2db68b29714e3e3df8f616df57aef5a8ce735be9b2f981bed3254372f47fe0eb",
+    "docs/TEST_FOCUS_POLICY.md": "6cf3d0780991f04245a79d79ffa92f09088e029f62f7121d95fa2ada1cd68d15",
+    "fixtures/dark-matter-manipulator/windows.json": "0959ace5e205618b5f708a07d86465415096e43ef78a16fe808a63d82da7b9a9",
+    "tools/dark-matter-manipulator/audit.py": "5c52f135d8cbf3e095ed59abdd5cdf4e874d9a3af92b4d64cb900410d3e56497",
+    "tools/dark-matter-manipulator/forge/MagicAiDarkMatterManipulatorTest.java": "831030f51260fba0f1ea1175fda42926b2ea364ac6c897430d760da55be987e8",
+    "tools/dark-matter-manipulator/run-native.sh": "675377cd03d6715691a8742d92352a06676229602da7b1097a6e336c06664c0a",
+    "tools/dark-matter-manipulator/run-rust.sh": "439e8582290c62b3fa649c9be7fa7b78dcc44b942b7f94b85ce3d140ffa36823",
+    "tools/dark-matter-manipulator/verify-replays.py": "5fd31d902ef79dc92c45fff7be60e93e9d473eab1ed664589b1c2ffa56eb63da",
+    "tools/dark-matter-manipulator/xmage/MagicAiDarkMatterManipulatorTest.java": "4c2569d93cc102a4f4f5eaedbda02ddacf207f1f4fc7eec05dec416d06eeea30",
+    "tools/delver/compare.py": "8165c62df11c20a3866636d29453981bb0c6538f87f5a4039dacc743fce5bb6a",
+    "tools/test_coverage_index.py": "0b5b9f48870117bd40b861b3f123aa33e2727ae08c0eadd817f6a1981ac07a67"
+  },
+  "validated_source_commit": "f9342494cf5f4874e5f7aff30f28822984a383ee",
+  "validated_source_tree": "0a9e721985c7392a2d6a2aee370dd493d7fa881d"
+}

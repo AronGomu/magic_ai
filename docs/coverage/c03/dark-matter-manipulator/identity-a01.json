@@ -1,0 +1,1869 @@
+{
+  "affected_variants": {
+    "002451d10e4a8ece7bc482164e5f5790fa5c622a06e739cc550f45d9031ea287": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "0223d1d1e9cfa7010120ae22b9c5ee64fb24ccbf0ed8baa56308441b8f3e9d94": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "028959c6859c687edfc4711a6808238a4ba472277b1909bdfc6872f8ead39a81": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_manipulator": 3
+      },
+      "play_accepted": false
+    },
+    "045bd9bfc9ddd093384b98b8fc811bb20898fbb7863530615857a5b34c7d2b3b": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "055aff193f28e226fa9454e77cbf4ccefdd9a4c59cdc55e159410cd3de066da5": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "083c407c82f4d30423a2fa410af80be3ef0c169fc836119fa3e8d770f27c6c61": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "08ea9d3093a0c4708f6d432afbffc9fdfde4a899810e30e2f7de822b2b6c65e1": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_manipulator": 3
+      },
+      "play_accepted": false
+    },
+    "09a4ea1f99c56676b287d48943512b84350edc2e7c40312c5a6faebefc0345bf": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "0d53c0c58445fc355f0d59209f3cf5523bf826236622a668717247125f341021": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_manipulator": 3
+      },
+      "play_accepted": false
+    },
+    "1160c3debce5fecf2d494de578ffb24e09c4810bc3fdc8f01f5dbe82379a0b74": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_manipulator": 3
+      },
+      "play_accepted": false
+    },
+    "13f0310f07446a1f3c091788622708786a57d4ee3daa48b7b98b16e5ef21d01d": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "161a1cdaf48779a19f98869a34f7bb07984bc683dba6c80193a597bd4ac14082": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_manipulator": 3
+      },
+      "play_accepted": false
+    },
+    "167a031cbeb52b038708143164109851bb44de4d5e857fdb8d7a9236cf4930ac": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_manipulator": 3
+      },
+      "play_accepted": false
+    },
+    "1ba0894ff9c55001da1dbd6931c3a783cb850cc2e0f878ef3ee55f98518882f5": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "1bf128b625bee91cb87c258eac271bfa463e40999982789d42106e7a32ed006e": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "1ca60252216d1c3d7468bfcc0d38d3db1ccfcd4f295de57c72c86d5466d2299e": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "1e09fa20e7b859d0584499187b2ed9ec43b451af1dfedf54912554af4ed2ad01": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "21dcee856067c5dcc00580c925e7ff8942d4cb1a245adfbe867ccf380a4e4671": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "2734658b233bc69a82a651a749a7612c6da4f75115881ef855bad2e805ea6e88": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_manipulator": 4
+      },
+      "play_accepted": false
+    },
+    "27736bd805c27c753b2db9b23d17f74be63101db983b64ab2792f436c7033ad1": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "286585315ae1edb0d7ef70ba9a6eabace0f92d6b6e723bfaac6b7a419cbb6b22": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "29f5e5b0a66f65b5d2f6b4b2c04fb193db366c5f5e073b98b7c27041b01f74a7": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_manipulator": 3
+      },
+      "play_accepted": false
+    },
+    "2c156ebffdc9180b2be541b7a813363983e2f961492824af33220cd56b329331": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_manipulator": 3
+      },
+      "play_accepted": false
+    },
+    "3023c5c9bb59b984ca2a52984b5e97f6bb043fceab57e67fe1ba60e3cce1fea0": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_manipulator": 3
+      },
+      "play_accepted": false
+    },
+    "311ff846aaee306ccb372e0acfa635d1afe2899ab4cb35c8251673e0bc50a558": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "343aea509b3cb3fa4fe5171a6c2c0425ee35f6753ba28ab52a6bbc93e31de48c": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_manipulator": 3
+      },
+      "play_accepted": false
+    },
+    "3adf213f47cf3ff451f1611dc2374bd434d3ce8900baa4f745c0d8d0109b9321": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "3ae7291c8a1d3ddfafcf8f5d59d80a7a0bc8798d5175c1103c330cec48b3cfeb": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_manipulator": 4
+      },
+      "play_accepted": false
+    },
+    "3c25790d441bee22863936d0de170755aa77ce4f18848f6746062f87b1fc7218": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "3cb638c5ed22f8bbe4f45a656bc018e7fc382acf08d1bc069c32f22aaaee753c": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "3cbecc146fe79ce791f208017f65dce881fb38ffe2868d00d66fe88de6adfc71": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_manipulator": 4
+      },
+      "play_accepted": false
+    },
+    "3cc531df683de4f3df2ebf2eaee522c89e051f1271fb93f1788db2b142df64fa": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "3f4e43a4d2065939f3c77e99359c225928b85f378db7cc53d231a157a2a3c48e": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_manipulator": 3
+      },
+      "play_accepted": false
+    },
+    "40300151fc71ae73a0cace9888dc7bc68e98521a052b189849181c8a48487a80": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "40f91c31d3627e465db322ca7b60ef0c7c2ca73bc4b517f249e3fde1b622ffb5": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "4387140ccb98453f8f39ad7012fda6a4edf5a905996be5f8b2a4f7bd8fcb01dc": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_manipulator": 4
+      },
+      "play_accepted": false
+    },
+    "4392f5a74bf51b6d0ac1cd29fd318abe1801c5c1cd92cda28d6c1df3e9ea52ee": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "465485f2987aa6319711ef8f92d9c0cd717d05302bcb305e00a8b878db8c1383": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_manipulator": 4
+      },
+      "play_accepted": false
+    },
+    "46711c904870e6a9a23823d4cce91523887621263a35e7be9a3013ae908ce69d": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "46d0003482605e79ea515702fdb8708e23d5895525f6fb4ea337f3fddb4ecadd": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_manipulator": 3
+      },
+      "play_accepted": false
+    },
+    "4cbfd5b6b792897569c8b9bfd447b0301786e85c09360de3849d028546b0243c": {
+      "copies": {
+        "main": 3,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "4e30f4bc1ee2b51e21e772d60717c2d5103c9cbba32a7691b48f3ad58cc2684c": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "4f8e8baa703d8b0b23c24bc7e1ae4015d2cb0dc6ceb3dfaf28b02d03d6e297b0": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "515f4a956abc26255df5a61e0cdcdf17d0d6d95ee7072fe2b95e4a009bb4d6fa": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_manipulator": 3
+      },
+      "play_accepted": false
+    },
+    "53d5ac5d0fde7608e2d962506ed8431e7bb458231e8b0fccb9f4aada74bc5004": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_manipulator": 4
+      },
+      "play_accepted": false
+    },
+    "57661339da6904156d46da0d202fc08c14c11e50e42f5d0d6527a4396bfe1eea": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "57d121e2ac4e3f11e08404e3dd1d987b979f08ae6175c98e8a14e020055ed7b6": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_manipulator": 3
+      },
+      "play_accepted": false
+    },
+    "58031e1c0e9146b44cb627b168f8b27d3cc8e793a74df3a125ee5a2621dd3198": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_manipulator": 4
+      },
+      "play_accepted": false
+    },
+    "59885b770a35e2d4a7194b6857cf877123b9b9369e3fc173d622ce0d8e5fa140": {
+      "copies": {
+        "main": 1,
+        "sideboard": 1
+      },
+      "missing_definition_counts": {
+        "base": 1,
+        "with_manipulator": 0
+      },
+      "play_accepted": false
+    },
+    "5aa38e07acd9afd941c9252b32250a2def7864b367d35c4fdcb97267a8b8f539": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_manipulator": 4
+      },
+      "play_accepted": false
+    },
+    "5cae7e21e2c506227ac3dd9ca0ca7978e3c2883932b2e6558adc00901cb8bbef": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "5d506f7f20810339184a05b8528d4d299357c17dd1947d97105e4d9d1f901e83": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "5e06f900c7407fa3c92ac7235854bccd7025eff3e4faa318d3b597a135f84b60": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "5ed9296258521789d0641a25ec31f0bd5e02116a8395510ab58250d32b8b3cfa": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_manipulator": 4
+      },
+      "play_accepted": false
+    },
+    "5f7d1ef643a2a25534cc273ba341742075be1dba5027fe59667737f770154d08": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_manipulator": 3
+      },
+      "play_accepted": false
+    },
+    "628d4ecf8a7a0ede3e860c78f50151ceb3781f2808d28385f4fc882413433496": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "6538014b61d78a551c244c563316703638285b5e5e2a0df5f705b048d1a6dc6b": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_manipulator": 3
+      },
+      "play_accepted": false
+    },
+    "665949c3c0eb36e9e74b6acc0ddb08c02ec0abff50b132e40520ca259791c332": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "6810a89ec0737792b93af7e32ac6f4d8c35b581e058c191eb60ab232bb2ba70a": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_manipulator": 3
+      },
+      "play_accepted": false
+    },
+    "69ef08845ff11898720c37bdf3885e4c036bd22ededf1f6a6fd63e023c86c696": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_manipulator": 4
+      },
+      "play_accepted": false
+    },
+    "6be7eecb03fec656af3b46a4fdeeb86ac0820dcf47d876a99d718210cee9f8e3": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 6,
+        "with_manipulator": 5
+      },
+      "play_accepted": false
+    },
+    "6ea243490c4219ab001bf679b65343f3701d239b92002e37846b1777018a547e": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "704a5dfcb7348edbbcae36010da52ef26ac2cd664d6cf45c3e3637805cf74454": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_manipulator": 3
+      },
+      "play_accepted": false
+    },
+    "74644dc1567aae70b69e591e28355a8ce9c181d6c74b061e2307d464ed487238": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_manipulator": 3
+      },
+      "play_accepted": false
+    },
+    "75ab899359726f86493199418112605da99f7237ba334ca9aa1a8b229d7e31b5": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "7659bd3f40116e8e6180af0086b7084ca63a30c4394228f9faf95820791fdd13": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_manipulator": 3
+      },
+      "play_accepted": false
+    },
+    "768ce12ab5b814d72cd60b55576018c6456c9fb77b0507a4ddb8a548003ccbd7": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "7b72b3034e33f577c5087d50812f90310a274f0164935104719c780c7833f6bb": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_manipulator": 4
+      },
+      "play_accepted": false
+    },
+    "7c6b7533b4bd6b753d151d50e101acf4647fa84cf3ccf076a2fd6bfaf50e74fd": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_manipulator": 4
+      },
+      "play_accepted": false
+    },
+    "7d06bdd216b72aa12606e4e299dec5156453ae8761f74e979e1e2432f48247a0": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "7eb78a028374a5afe1d7fb185a02456f3d8b68aaeb3de4b178e91d4faf7ba0b7": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "86237ec96b2327d8921ef9bf129cfa1cdaafa65a4b83716492b823d7647de252": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_manipulator": 3
+      },
+      "play_accepted": false
+    },
+    "886f042b5fbcf27c254b96cad8845dfcc2fc16509fc9527b12513a2d528088f8": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_manipulator": 3
+      },
+      "play_accepted": false
+    },
+    "8eceef73f675e7fca3b0a6f961646a01521cda985b5f68d89034ceeef846299f": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "92aeede4d0a4f458f8d2244485ecf4141fa9dc7ed87f03fe4ed3da08022b992d": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "944eef7c979587f8ffc6443056f30cd32f93bdfe887b92813571a5b6d7a3bc2c": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "94cc92e0df6a0ff453af5e4acd0b12e14976de9799912a158f089b676ca81994": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_manipulator": 3
+      },
+      "play_accepted": false
+    },
+    "9a9abe794c0f7ccce768f5fc72d19d723eefc4826112646dad6fad1c8692e242": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_manipulator": 3
+      },
+      "play_accepted": false
+    },
+    "9b458bd8cc2abc379e55b8851e2d33a26481e9d564279fbc139bf041161fc589": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "9be8c788733f84c5a3db60e69e83674431b05f5c630a92d8f386dfd0e8aac3c7": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "9c74ea5c02ae79ed644b5121d159623110104e65f4ab2b6303ce46af6c147e4e": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "9dc482725e04a12c412f90f31434c4a73989932eafbdda5bad874cf396c2bcd4": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "9e134e0b405cc7f1200ea9e50cbc23ec56c2bed23e7001d96c84ebb2555087e9": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_manipulator": 3
+      },
+      "play_accepted": false
+    },
+    "9e5a848d62ff0669796d2d78979425063026fe250e019c58496401316e372753": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "a0bc75c1074c6fa4629e459686f8602c9ca0934a912871563aaff0d584e75920": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "a5d19f86c0fe9c88eee79edc9d98e3eaee3efa1f6e827a487ac46970eb3a3664": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_manipulator": 3
+      },
+      "play_accepted": false
+    },
+    "a7cb2f8ce72cf7dfcdf22643a5aa642d666daa9b2623f3ff973577a1eeeb603a": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "ab723524dbe72a177aec1617f423592cd0f353519d208cfabadedfd7258c454e": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "b106d550608c9bf9724323a45eccda49af30e82a8fb93fd37a14a3873a25ca7a": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "b323e451266680e5c4a73bde4ae07122df59ad4ee288ad4d31fa7c4bae1931f5": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "b5a29588e68c94fc5d65dd2d1e56a1eae2f679a78d8c24e2ba8f1dace3e8dde0": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "b7ebbfac4a3cbfb4bafb462e0fc0fb11d7550b941bbce70157f4ad3da696ebb6": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "b88510e52efc663a6d24f8d6d3997d14c03bdc4814bd85af115dbb8c612ed29d": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 7,
+        "with_manipulator": 6
+      },
+      "play_accepted": false
+    },
+    "ba25c8636f6ed257e9eb3f6b89718fbc1ee130188113fc06ca8c5c927b7856b2": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "ba8a3a24abc7fc5a396ebd8e602274cdf35da8ccff4f897a5ab56e11c34a032b": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "bb46d7e64a86dae33aec38bee7b0919447251fc517e5c7708d3c2c41c779d000": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "bd7599fb4ad880ac0db15cc6125eed715e3eff6879eb6eace706cd4ff82bd8c4": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "be4c6a08adfefdbe6955cba4ffd4a51cc36eee2e87ddc5db9e3c3e8945bdfd25": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 6,
+        "with_manipulator": 5
+      },
+      "play_accepted": false
+    },
+    "be5459861f14b5dd1266c97a473bded71964bf92ca29f8abbc34aa372297bd3e": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "bf39a466d81c35413857af9f4febff7142dbfb8cf90045448a08c36ad4eaf870": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "c0e449bd80e2f4bb80929048e569986fdac310d3d90e0365d17f65cdb9cb2e37": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_manipulator": 3
+      },
+      "play_accepted": false
+    },
+    "c1b24ae84a6167bee17fd8182591484dcd26403f2b0926cd81ac9474dc71cc84": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_manipulator": 3
+      },
+      "play_accepted": false
+    },
+    "c27ab44d45145dbf46b4806f56b44dfc39e05bd248d795fb5a461165ae469c7a": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_manipulator": 4
+      },
+      "play_accepted": false
+    },
+    "c48ba9e9ca2c78b7cc565697c293446b8135ddaddcf903dc348a80cee6a84234": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "c58ce84d4ebf1fa79d6580e500c95f692405ea4d780d3157aa8ac8b30ad39209": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_manipulator": 4
+      },
+      "play_accepted": false
+    },
+    "c7e3dec61f4c3e38ff9714b84873307255d70e3046535c76de00d13a003fef51": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_manipulator": 4
+      },
+      "play_accepted": false
+    },
+    "ca04f35a084126360142454837cd2fd457673381119414ea9a83c35ff5317e49": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_manipulator": 3
+      },
+      "play_accepted": false
+    },
+    "cb51dcdd0785d6da5f34d7182d9288b2023d53859488bbf061ae358c2c335bfc": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "ce28d19f8c6f630584e6e8f91b2d958445598da90f3533f650155abf2fce30bb": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "cf1bd2eb7dcf88c7f5478eadef130d0fd4e9f6871a9480587a5f60aebdb32413": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "cf708a14e3c8bf75ff3f1e2387629fcb262a230d01fd1424d2f5e70ceeee79ba": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "cfa45f8605e860bca8578a352ec928f7074ee04998b7817679030b35f84c9c42": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "d15920b8e7d5e7259cad5cc807771e61d3802d428cdddf87dc7f16ce0a0eac5a": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "d4d439ac68086c49087047046bad466541712bd0138576172e418cd83cae8641": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 6,
+        "with_manipulator": 5
+      },
+      "play_accepted": false
+    },
+    "d5676dc2aa8f86ff5e9aff2e4507c7c3ef4798eb513957626d5e7b7ae7e5034e": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_manipulator": 4
+      },
+      "play_accepted": false
+    },
+    "d7001cf84350c2b8016d1dc5b8ef9956fe8ca94dd51eab44a3f954ad10a8d653": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_manipulator": 4
+      },
+      "play_accepted": false
+    },
+    "da1e6dbb3d564ed9fc2b93804c353aef8202ca7707d1206b45dce6f94f0301be": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_manipulator": 3
+      },
+      "play_accepted": false
+    },
+    "da66a35c6593fc1c0a3a2bf2b10d2bfbd9022aae3077afc92a15eef97ae2b7e5": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_manipulator": 3
+      },
+      "play_accepted": false
+    },
+    "dad1ab76d5bb52da6de636e93affdf541c599cb701ab004ff214a0cf6591c74c": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_manipulator": 4
+      },
+      "play_accepted": false
+    },
+    "de8bfe0c704e3031a9460c491e2e45897d9c56eb2c13e2cff82ed922deaef44b": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_manipulator": 3
+      },
+      "play_accepted": false
+    },
+    "df44acffa05a428d6fef95f0a4b5da4f9f0aefe791be54a5d1641cbd7cb2b440": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_manipulator": 3
+      },
+      "play_accepted": false
+    },
+    "df95783debfb5ad168de91787bdc3eee198ac0475573daeff24ab2c535ed05a6": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "df9a9eac88769f5214626eb8792784f899b41ae404d3bf0e84c17f5ec7f35bc1": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_manipulator": 3
+      },
+      "play_accepted": false
+    },
+    "dfa419becf25d7b1cf07d16536978bd4e7271d67bf4fa8c294cbd640e5efa9d8": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "e3de11528c59b1c3a7e0c211713764faba20df337530fe454886b580aa51849c": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "e5fca7bd730a2d5e2ec3fc76b18a9e80cb7f2b44f7f6d761f50aa8e280b6909c": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "e6e4be88626184c9ff2664d603af49d13544208b562ab072ace04659620ed7fb": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "ece67d961500e0fed2494e44cba77fbc4ce29056af922ec04977e5987a26b49e": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_manipulator": 3
+      },
+      "play_accepted": false
+    },
+    "f0b4c8fa3100ccdb6bcfc9b8a5cc41ee30d974a48ba488bf081d4bb48f9023f0": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_manipulator": 4
+      },
+      "play_accepted": false
+    },
+    "f13279a8cf4d93068ed9c5fc56d0f6f3c0d4b8143823af5b83aa66d4923cdbf1": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_manipulator": 3
+      },
+      "play_accepted": false
+    },
+    "f3693c9a2f7b208e84474ad828a58cff226a6accb0735a67f6acd839f7f5cc8f": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_manipulator": 3
+      },
+      "play_accepted": false
+    },
+    "f4b15ab0cd1f2eee07c7c34129db6a633ef7e48ca2104cb2956865004f7a8f4f": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "f7500b41917657463168d354e318e61d3c5478ca20d48a40db78bc6cbc7c1b50": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_manipulator": 3
+      },
+      "play_accepted": false
+    },
+    "f7f1dbd0118f7b0eac8decccba8d12080aec168ffd307e3c1adca6a9fdf2dfea": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 6,
+        "with_manipulator": 5
+      },
+      "play_accepted": false
+    },
+    "f86971c9bd5b5b40708d56d67569952ed4208113da91f3461d3773cda78a1f6f": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_manipulator": 4
+      },
+      "play_accepted": false
+    },
+    "f8a3ae813819b5d62d6bbb2ac4bd90b6d6ccd0b07ddd2feb889db7bad69367e1": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "f98a6b5eefc1d6fa9aea7645f1f5888d8bae73238cafe985e55b6b733ceed7b3": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "fa43dc388b2d430dc8c4657cf134d4518f2b192d02c330be4b24a0cc5728e5d3": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_manipulator": 3
+      },
+      "play_accepted": false
+    },
+    "fb656c2e2d0447dec22ad6f06012e329923b41b9a7c9d466e8b6079218addbe0": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "fc391d635e3dfd2eb09fc620f21255d5d5294474147392682d2825eec8c5a3e7": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    },
+    "ff46767e9d88060c03118a654ddc038e8cddfc0c748edbf3d3dbd9e086b5ca32": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_manipulator": 2
+      },
+      "play_accepted": false
+    }
+  },
+  "base_commit": "dcc083ca2eb9b8a0380c389406aab8886632aa10",
+  "clauses": [
+    {
+      "ability_kind": "static_or_continuous_effect",
+      "exception_review": null,
+      "face": 0,
+      "oracle_text": "This creature gets +2/+0 for every seven cards in your graveyard.",
+      "paragraph_id": "4209c252f15e912405a539929a885025ce43594f13a0c8f0c1d1b2a39663ca34",
+      "quoted_nested_effects": [],
+      "review_status": "reviewed_inventory_not_qualification",
+      "reviewed_families": [
+        "continuous-replacement-and-prohibition",
+        "definitions-and-characteristics",
+        "zones-library-and-decisions"
+      ]
+    },
+    {
+      "ability_kind": "triggered",
+      "exception_review": null,
+      "face": 0,
+      "oracle_text": "When this creature enters, mill three cards.",
+      "paragraph_id": "508640cb4aa9f286ae8a03aff458b123c7480ccaa4c8d7fe5f47b32b70a4c5ec",
+      "quoted_nested_effects": [],
+      "review_status": "reviewed_inventory_not_qualification",
+      "reviewed_families": [
+        "definitions-and-characteristics",
+        "triggers-activation-and-linkage",
+        "zones-library-and-decisions"
+      ]
+    }
+  ],
+  "compiled_catalogues_sha256": {
+    "base": "e1f8f3b6d2567eb7e4b7015fae7d1b04e17bd50764b3e1af17781c013342040a",
+    "with_manipulator": "57e7043aa0434a861e7236a7eec1a6adf60b6f4c868d3a5561e8efcc3e868b26"
+  },
+  "copies_by_zone": {
+    "main": 560,
+    "sideboard": 1
+  },
+  "definition_complete_variants": {
+    "base": 205,
+    "with_manipulator": 206
+  },
+  "face": {
+    "cmc": 1.0,
+    "color_identity": [
+      "B"
+    ],
+    "colors": [
+      "B"
+    ],
+    "keywords": [
+      "Mill"
+    ],
+    "layout": "normal",
+    "mana_cost": "{B}",
+    "name": "Dark Matter Manipulator",
+    "oracle_text": "When this creature enters, mill three cards.\nThis creature gets +2/+0 for every seven cards in your graveyard.",
+    "power": "1",
+    "toughness": "2",
+    "type_line": "Creature \u2014 Human Warlock"
+  },
+  "frozen_variants": 1595,
+  "inputs_sha256": {
+    "crates/mtg-cards/src/bilbo_family.rs": "7d7f3f30abb6edc44efdebce33d626626b2943ab75765d513ce6a6d8598d7ce9",
+    "crates/mtg-cards/src/brazen_borrower_family.rs": "43502a6311afa6cdbb8bb1dc50b4e0bd104453485db420648552d0eaac6bf6e5",
+    "crates/mtg-cards/src/cantrip_family.rs": "f25a5a151c79bf512a1265dc7bdfd0c3e8b313b1ca33d86fa9efe0bd5fad1f4c",
+    "crates/mtg-cards/src/chandra_family.rs": "b3443bcf3847a30a28252fed800d22bce3b5aba2d9edb4628168702758f89fe8",
+    "crates/mtg-cards/src/combat_family.rs": "ce105966a7c111df507fbe416a5ddb4ba3b5b2ad87a79ee853795d905648faca",
+    "crates/mtg-cards/src/damage_family.rs": "a01c25997d0f7f33f91046591e08186aada58810607b53b315d1301fc8592c3a",
+    "crates/mtg-cards/src/dauthi.rs": "f65ae55e9daf737bc9b8b5422df87297c35f495af72933a854ec20d5f9d7fa6e",
+    "crates/mtg-cards/src/delver_family.rs": "f3284d147209af50523dd0211c5748fcac5fb77b4b9a99b73081b453b3217361",
+    "crates/mtg-cards/src/devour.rs": "79b52b5f709445c95c58cb6c8cfb59616138cebfd04f0dc8ba092e1c806b60a8",
+    "crates/mtg-cards/src/engineered_explosives_family.rs": "40271b8d7936f2eb90a7a1cba3063a159b73463bdaf6f26f3877c3b90eb0972e",
+    "crates/mtg-cards/src/ethereal_forager_family.rs": "255c29c22bcbbbdb2a1699be332f6d32752a2d3a7d055e857daff025ec01dcdd",
+    "crates/mtg-cards/src/graveyard_lands_family.rs": "1791a820c08faf7690e0725e1d14a45aea903f5bc10a9c3b1d7717bb80ee5f99",
+    "crates/mtg-cards/src/gust.rs": "8ec7e44eac501d221a84987b14dec38b70d1ee3a762fe957f088c7d0e28bd0ec",
+    "crates/mtg-cards/src/interaction_family.rs": "ad1df16d027da8d2a044fd0e1da68ced8ec40f0cf2d9a3264a86c780cef1fad1",
+    "crates/mtg-cards/src/kaito_family.rs": "4be6a3c550d286514373d63fc6f4f3f6eec3beee3fc628ecb4cb33ca5955490e",
+    "crates/mtg-cards/src/lib.rs": "e81dab7a6ffb2235644c04d2e2c8554ba31f1a0350992f2556c8d2939fbae5bd",
+    "crates/mtg-cards/src/mill_watchers.rs": "2bcbfa262120df542f3147bc20aad476419648140f3b1f9ce04238363b72a234",
+    "crates/mtg-cards/src/soul_guide_lantern_family.rs": "2b2d73985025feb001a50443ba8d3af14506cf87cee5538f80c5a1e1769a2c48",
+    "crates/mtg-cards/src/spells_tokens_family.rs": "3b6cbc6d1bc0a70ff76e85ca46f6edd77ec89ad6587ed3e11911db5399c29b5e",
+    "crates/mtg-cards/src/tamiyo_family.rs": "861a1b02c07519be75ac56164799cd565d9a94e134e5d9717285abbb6a254e5f",
+    "data/card-matrix.json": "931ac221c271346c716d2b3dca30941e58a0cc63d3e9ce372561c89615997d78",
+    "data/card-mechanic-reviews.json": "665ce1729a11533be5894afc52684442cd2d971958bb0dbebd150cb659168c23",
+    "data/oracle/bulk-catalog.json": "786ae95c0491fc5f7ca4fbe1bef71e4c94419bdd0c1504e70d5c1344dc6bef32",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "data/selected-pool/frozen/admission.json": "056efdecf57ca03e52dfefb4100c77df070197c1ffe5d8540df2a7646c74b19b",
+    "data/selected-pool/frozen/pool.json": "1518509729c55dcf65edba97e3452e55fbb26f9305b3bf1642ac38888907bf13",
+    "docs/GRILL_2026_11_14_rust_mtg/legacy-scope/provisional-card-names.txt": "4598b6dddaaef569171064c81b7fb5174bd98d89e04d25bb0871a5d881d5b138",
+    "docs/coverage/c03/backlog.json": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b",
+    "fixtures/dark-matter-manipulator/windows.json": "0959ace5e205618b5f708a07d86465415096e43ef78a16fe808a63d82da7b9a9",
+    "tickets/parallel-implementation/selected/card-6a3862f0-8dfc-4ac9-8eb9-faefcad685d4.md": "4fa866dfd324460b72ab15eaed0359af6fe22be7eb413829bacd43699b6113f7"
+  },
+  "literal_source_scanner": {
+    "compiled_names_missed": [
+      "Rough",
+      "Tumble",
+      "Veil of Summer"
+    ],
+    "definitions": {
+      "base": 181,
+      "with_manipulator": 182
+    },
+    "selected_definitions": {
+      "base": 137,
+      "with_manipulator": 138
+    }
+  },
+  "newly_definition_complete_variants": {
+    "59885b770a35e2d4a7194b6857cf877123b9b9369e3fc173d622ce0d8e5fa140": {
+      "archetype": "Dimir Tempo",
+      "copies": {
+        "main": 1,
+        "sideboard": 1
+      },
+      "missing_definition_counts": {
+        "base": 1,
+        "with_manipulator": 0
+      },
+      "play_accepted": false
+    }
+  },
+  "oracle_id": "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+  "oracle_source_binding": {
+    "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "object_sha256": "02e713ade49e0383fa64b5cbddb1bfafa9201a0c8cc2700f5e2ad34ba8dd253d",
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "uri": "https://api.scryfall.com/cards/4ec912d5-cbe7-4d07-9ece-b03ac02d3055"
+  },
+  "owner_ticket": "tickets/parallel-implementation/selected/card-6a3862f0-8dfc-4ac9-8eb9-faefcad685d4.md",
+  "qualification_granted": false,
+  "remaining_hogaak_tempo_cohort": {
+    "missing_definitions": {
+      "Dryad Arbor": "e996cd67-739c-40f4-b276-0042acf26c71",
+      "Hogaak, Arisen Necropolis": "97acd977-164d-49d5-b3a1-72e0d75c9016"
+    },
+    "variants": [
+      "002451d10e4a8ece7bc482164e5f5790fa5c622a06e739cc550f45d9031ea287",
+      "0223d1d1e9cfa7010120ae22b9c5ee64fb24ccbf0ed8baa56308441b8f3e9d94",
+      "045bd9bfc9ddd093384b98b8fc811bb20898fbb7863530615857a5b34c7d2b3b",
+      "055aff193f28e226fa9454e77cbf4ccefdd9a4c59cdc55e159410cd3de066da5",
+      "083c407c82f4d30423a2fa410af80be3ef0c169fc836119fa3e8d770f27c6c61",
+      "09a4ea1f99c56676b287d48943512b84350edc2e7c40312c5a6faebefc0345bf",
+      "13f0310f07446a1f3c091788622708786a57d4ee3daa48b7b98b16e5ef21d01d",
+      "1ba0894ff9c55001da1dbd6931c3a783cb850cc2e0f878ef3ee55f98518882f5",
+      "1bf128b625bee91cb87c258eac271bfa463e40999982789d42106e7a32ed006e",
+      "1ca60252216d1c3d7468bfcc0d38d3db1ccfcd4f295de57c72c86d5466d2299e",
+      "1e09fa20e7b859d0584499187b2ed9ec43b451af1dfedf54912554af4ed2ad01",
+      "21dcee856067c5dcc00580c925e7ff8942d4cb1a245adfbe867ccf380a4e4671",
+      "27736bd805c27c753b2db9b23d17f74be63101db983b64ab2792f436c7033ad1",
+      "286585315ae1edb0d7ef70ba9a6eabace0f92d6b6e723bfaac6b7a419cbb6b22",
+      "311ff846aaee306ccb372e0acfa635d1afe2899ab4cb35c8251673e0bc50a558",
+      "3adf213f47cf3ff451f1611dc2374bd434d3ce8900baa4f745c0d8d0109b9321",
+      "3c25790d441bee22863936d0de170755aa77ce4f18848f6746062f87b1fc7218",
+      "3cb638c5ed22f8bbe4f45a656bc018e7fc382acf08d1bc069c32f22aaaee753c",
+      "3cc531df683de4f3df2ebf2eaee522c89e051f1271fb93f1788db2b142df64fa",
+      "40300151fc71ae73a0cace9888dc7bc68e98521a052b189849181c8a48487a80",
+      "40f91c31d3627e465db322ca7b60ef0c7c2ca73bc4b517f249e3fde1b622ffb5",
+      "4392f5a74bf51b6d0ac1cd29fd318abe1801c5c1cd92cda28d6c1df3e9ea52ee",
+      "46711c904870e6a9a23823d4cce91523887621263a35e7be9a3013ae908ce69d",
+      "4e30f4bc1ee2b51e21e772d60717c2d5103c9cbba32a7691b48f3ad58cc2684c",
+      "4f8e8baa703d8b0b23c24bc7e1ae4015d2cb0dc6ceb3dfaf28b02d03d6e297b0",
+      "57661339da6904156d46da0d202fc08c14c11e50e42f5d0d6527a4396bfe1eea",
+      "5cae7e21e2c506227ac3dd9ca0ca7978e3c2883932b2e6558adc00901cb8bbef",
+      "5d506f7f20810339184a05b8528d4d299357c17dd1947d97105e4d9d1f901e83",
+      "5e06f900c7407fa3c92ac7235854bccd7025eff3e4faa318d3b597a135f84b60",
+      "628d4ecf8a7a0ede3e860c78f50151ceb3781f2808d28385f4fc882413433496",
+      "75ab899359726f86493199418112605da99f7237ba334ca9aa1a8b229d7e31b5",
+      "768ce12ab5b814d72cd60b55576018c6456c9fb77b0507a4ddb8a548003ccbd7",
+      "7d06bdd216b72aa12606e4e299dec5156453ae8761f74e979e1e2432f48247a0",
+      "7eb78a028374a5afe1d7fb185a02456f3d8b68aaeb3de4b178e91d4faf7ba0b7",
+      "8eceef73f675e7fca3b0a6f961646a01521cda985b5f68d89034ceeef846299f",
+      "92aeede4d0a4f458f8d2244485ecf4141fa9dc7ed87f03fe4ed3da08022b992d",
+      "944eef7c979587f8ffc6443056f30cd32f93bdfe887b92813571a5b6d7a3bc2c",
+      "9b458bd8cc2abc379e55b8851e2d33a26481e9d564279fbc139bf041161fc589",
+      "9c74ea5c02ae79ed644b5121d159623110104e65f4ab2b6303ce46af6c147e4e",
+      "9dc482725e04a12c412f90f31434c4a73989932eafbdda5bad874cf396c2bcd4",
+      "9e5a848d62ff0669796d2d78979425063026fe250e019c58496401316e372753",
+      "a0bc75c1074c6fa4629e459686f8602c9ca0934a912871563aaff0d584e75920",
+      "a7cb2f8ce72cf7dfcdf22643a5aa642d666daa9b2623f3ff973577a1eeeb603a",
+      "ab723524dbe72a177aec1617f423592cd0f353519d208cfabadedfd7258c454e",
+      "b106d550608c9bf9724323a45eccda49af30e82a8fb93fd37a14a3873a25ca7a",
+      "b323e451266680e5c4a73bde4ae07122df59ad4ee288ad4d31fa7c4bae1931f5",
+      "b5a29588e68c94fc5d65dd2d1e56a1eae2f679a78d8c24e2ba8f1dace3e8dde0",
+      "b7ebbfac4a3cbfb4bafb462e0fc0fb11d7550b941bbce70157f4ad3da696ebb6",
+      "ba25c8636f6ed257e9eb3f6b89718fbc1ee130188113fc06ca8c5c927b7856b2",
+      "ba8a3a24abc7fc5a396ebd8e602274cdf35da8ccff4f897a5ab56e11c34a032b",
+      "bb46d7e64a86dae33aec38bee7b0919447251fc517e5c7708d3c2c41c779d000",
+      "bd7599fb4ad880ac0db15cc6125eed715e3eff6879eb6eace706cd4ff82bd8c4",
+      "be5459861f14b5dd1266c97a473bded71964bf92ca29f8abbc34aa372297bd3e",
+      "bf39a466d81c35413857af9f4febff7142dbfb8cf90045448a08c36ad4eaf870",
+      "c48ba9e9ca2c78b7cc565697c293446b8135ddaddcf903dc348a80cee6a84234",
+      "cb51dcdd0785d6da5f34d7182d9288b2023d53859488bbf061ae358c2c335bfc",
+      "ce28d19f8c6f630584e6e8f91b2d958445598da90f3533f650155abf2fce30bb",
+      "cf1bd2eb7dcf88c7f5478eadef130d0fd4e9f6871a9480587a5f60aebdb32413",
+      "cf708a14e3c8bf75ff3f1e2387629fcb262a230d01fd1424d2f5e70ceeee79ba",
+      "cfa45f8605e860bca8578a352ec928f7074ee04998b7817679030b35f84c9c42",
+      "d15920b8e7d5e7259cad5cc807771e61d3802d428cdddf87dc7f16ce0a0eac5a",
+      "df95783debfb5ad168de91787bdc3eee198ac0475573daeff24ab2c535ed05a6",
+      "dfa419becf25d7b1cf07d16536978bd4e7271d67bf4fa8c294cbd640e5efa9d8",
+      "e3de11528c59b1c3a7e0c211713764faba20df337530fe454886b580aa51849c",
+      "e5fca7bd730a2d5e2ec3fc76b18a9e80cb7f2b44f7f6d761f50aa8e280b6909c",
+      "e6e4be88626184c9ff2664d603af49d13544208b562ab072ace04659620ed7fb",
+      "f4b15ab0cd1f2eee07c7c34129db6a633ef7e48ca2104cb2956865004f7a8f4f",
+      "f8a3ae813819b5d62d6bbb2ac4bd90b6d6ccd0b07ddd2feb889db7bad69367e1",
+      "f98a6b5eefc1d6fa9aea7645f1f5888d8bae73238cafe985e55b6b733ceed7b3",
+      "fb656c2e2d0447dec22ad6f06012e329923b41b9a7c9d466e8b6079218addbe0",
+      "fc391d635e3dfd2eb09fc620f21255d5d5294474147392682d2825eec8c5a3e7"
+    ]
+  },
+  "rules_paragraphs_sha256": {
+    "104.3c": "f06daff47cdcb918d9f91f5fb7d30d911ff5e3b19f9461a57c1c56081455f5bd",
+    "109.5": "dd0562cfb8a971a40de86bf6d8d1a093f156d02a65b95fce995c4166e5ae3c8f",
+    "113.6": "49530741e8ee137490154b0167913649d6fcfc47561f2b4287f42c816de1f72f",
+    "113.7a": "6eafae30a8edc3e7edf339f3ddde24448548b1168c84306e00b01ad4028ffe3d",
+    "202.2": "ef2f47cef8e31df05da1cb5300a92de79ae74fc00b625a771b04c301f3647856",
+    "202.3": "022c6c08fa56cc251e7993edbccd91343ae1db9f446e375fac785f3e201947c3",
+    "302.1": "8f1cb7e141db38134f5a18f36a56b9d70404b08087dece3d218d53f3f052d5e5",
+    "400.7": "cecd4e29bd49598e6b268456385ca119beff77fc43dac8121de5fcdeb5024e98",
+    "601.2f": "0e5bab9baa20723de7bca986f8aad67092fb5cb90121850d21971bc7c6ec7df8",
+    "601.2g": "2e1360bd5e7e13b76ca1eb35e53e1958252a84074b0d270c0d7c697834e5c24e",
+    "601.2h": "2e288961acdbc8a8f9b787d9b9b45585aa0d0abec6c496033750f078cf76727f",
+    "603.3a": "999ec08e8cd927aff2cda5d7b8d8a54b65d59d9975b670459dd6926b82a60eb9",
+    "603.6a": "626467d194403c4b8a3d8f675df767b73e4fce76275ba4ae15f4ea3a3e2c0942",
+    "604.2": "b3a8b1f572fdab69174cb7484f73761d9f497af0f96271a41b45702352847dd4",
+    "611.3a": "987b63118f7f6cd61d8ab0284eb115ec3345449ca5409e561b3467ab50a0df14",
+    "611.3b": "1607ec73232b8652647581ed3cfcb6abfbd68793d3ad2c42d4f5bb06419f335a",
+    "613.1f": "5989d9ab6130f2aaebc881d62143c33697d5475e811b27946283769b49858044",
+    "613.4c": "69a916fddbf924278f8e8b9b542b09786e037633ea5a8f3d64ac25c0974a77e3",
+    "614.1a": "ca07410f64122ff201f66199c6564534ebce6d09ed63d6a0e73c78995ce96fc4",
+    "701.17a": "5ebf61fa3fb77ea38c285c347dd89c17bf4e6dca3bd937911463a44a8825c19c",
+    "701.17b": "4a50226ec91b2f100da7db063622640a50640381e9d934458e809469eac81d33",
+    "701.17c": "4ca3204a469c8184ea1fde38078aa751a8570fde633b4ad6b2285b6e111f1fd7"
+  },
+  "selected_definitions": {
+    "base": 138,
+    "with_manipulator": 139
+  },
+  "selected_identities": 745,
+  "source_commit": "f9342494cf5f4874e5f7aff30f28822984a383ee",
+  "turn_definitions": {
+    "base": 184,
+    "with_manipulator": 185
+  },
+  "variant_counts_by_missing_identities": {
+    "base": {
+      "0": 205,
+      "1": 9,
+      "2": 7,
+      "3": 81,
+      "4": 39,
+      "5": 21,
+      "6": 8,
+      "7": 16,
+      "8": 57,
+      "9": 76,
+      "10": 110,
+      "11": 96,
+      "12": 93,
+      "13": 79,
+      "14": 57,
+      "15": 58,
+      "16": 50,
+      "17": 45,
+      "18": 35,
+      "19": 27,
+      "20": 38,
+      "21": 24,
+      "22": 66,
+      "23": 97,
+      "24": 90,
+      "25": 70,
+      "26": 27,
+      "27": 12,
+      "31": 1,
+      "56": 1
+    },
+    "with_manipulator": {
+      "0": 206,
+      "1": 8,
+      "2": 83,
+      "3": 44,
+      "4": 20,
+      "5": 5,
+      "6": 5,
+      "7": 15,
+      "8": 57,
+      "9": 76,
+      "10": 110,
+      "11": 96,
+      "12": 93,
+      "13": 79,
+      "14": 57,
+      "15": 58,
+      "16": 50,
+      "17": 45,
+      "18": 35,
+      "19": 27,
+      "20": 38,
+      "21": 24,
+      "22": 66,
+      "23": 97,
+      "24": 90,
+      "25": 70,
+      "26": 27,
+      "27": 12,
+      "31": 1,
+      "56": 1
+    }
+  }
+}

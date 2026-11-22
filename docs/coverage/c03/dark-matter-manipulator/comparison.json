@@ -1,0 +1,2074 @@
+{
+  "agreement_count": 28,
+  "fixture_sha256": "0959ace5e205618b5f708a07d86465415096e43ef78a16fe808a63d82da7b9a9",
+  "qualification_granted": false,
+  "unresolved": [],
+  "windows": {
+    "change-controller-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "5366a705ca5a7e1d5468d5c34e4a9c6421f4c020489945e40f9ba95da6018ccb",
+        "rust": "6e07003431c5a418af3861def7fa75c3afbe2fade6f26ceb04e48aab9346bfb0",
+        "xmage": "5366a705ca5a7e1d5468d5c34e4a9c6421f4c020489945e40f9ba95da6018ccb"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "controller": "caster",
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest"
+            ],
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest"
+            ]
+          ],
+          "library_sizes": [
+            4,
+            1
+          ],
+          "stack_size": 1,
+          "stats": [
+            1,
+            2
+          ]
+        },
+        "control_resolved": {
+          "controller": "opponent",
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Island",
+              "Mountain",
+              "Ponder"
+            ],
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Invoke the Winds"
+            ]
+          ],
+          "library_sizes": [
+            1,
+            0
+          ],
+          "stack_size": 0,
+          "stats": [
+            5,
+            2
+          ]
+        },
+        "entry": {
+          "controller": "caster",
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest"
+            ],
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest"
+            ]
+          ],
+          "library_sizes": [
+            4,
+            1
+          ],
+          "stack_size": 1,
+          "stats": [
+            1,
+            2
+          ]
+        },
+        "mill": {
+          "controller": "caster",
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Island",
+              "Mountain",
+              "Ponder"
+            ],
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest"
+            ]
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "stack_size": 0,
+          "stats": [
+            3,
+            2
+          ]
+        }
+      }
+    },
+    "change-controller-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "5366a705ca5a7e1d5468d5c34e4a9c6421f4c020489945e40f9ba95da6018ccb",
+        "rust": "6e07003431c5a418af3861def7fa75c3afbe2fade6f26ceb04e48aab9346bfb0",
+        "xmage": "5366a705ca5a7e1d5468d5c34e4a9c6421f4c020489945e40f9ba95da6018ccb"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "controller": "caster",
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest"
+            ],
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest"
+            ]
+          ],
+          "library_sizes": [
+            4,
+            1
+          ],
+          "stack_size": 1,
+          "stats": [
+            1,
+            2
+          ]
+        },
+        "control_resolved": {
+          "controller": "opponent",
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Island",
+              "Mountain",
+              "Ponder"
+            ],
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Invoke the Winds"
+            ]
+          ],
+          "library_sizes": [
+            1,
+            0
+          ],
+          "stack_size": 0,
+          "stats": [
+            5,
+            2
+          ]
+        },
+        "entry": {
+          "controller": "caster",
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest"
+            ],
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest"
+            ]
+          ],
+          "library_sizes": [
+            4,
+            1
+          ],
+          "stack_size": 1,
+          "stats": [
+            1,
+            2
+          ]
+        },
+        "mill": {
+          "controller": "caster",
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Island",
+              "Mountain",
+              "Ponder"
+            ],
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest"
+            ]
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "stack_size": 0,
+          "stats": [
+            3,
+            2
+          ]
+        }
+      }
+    },
+    "cross-fourteen-short-library-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "e575c46519f7c535b97d30d7b78a93b1d34281bb794a8e187b93a8c790de429f",
+        "rust": "95d7c4c89958df5be256458fb2752c7a16a5e48d176d7c5dc84418527c8ae567",
+        "xmage": "e575c46519f7c535b97d30d7b78a93b1d34281bb794a8e187b93a8c790de429f"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "controller": "caster",
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest"
+            ],
+            []
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "stack_size": 1,
+          "stats": [
+            1,
+            2
+          ]
+        },
+        "entry": {
+          "controller": "caster",
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest"
+            ],
+            []
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "stack_size": 1,
+          "stats": [
+            3,
+            2
+          ]
+        },
+        "mill": {
+          "controller": "caster",
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Ponder"
+            ],
+            []
+          ],
+          "library_sizes": [
+            0,
+            1
+          ],
+          "stack_size": 0,
+          "stats": [
+            5,
+            2
+          ]
+        }
+      }
+    },
+    "cross-fourteen-short-library-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "e575c46519f7c535b97d30d7b78a93b1d34281bb794a8e187b93a8c790de429f",
+        "rust": "95d7c4c89958df5be256458fb2752c7a16a5e48d176d7c5dc84418527c8ae567",
+        "xmage": "e575c46519f7c535b97d30d7b78a93b1d34281bb794a8e187b93a8c790de429f"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "controller": "caster",
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest"
+            ],
+            []
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "stack_size": 1,
+          "stats": [
+            1,
+            2
+          ]
+        },
+        "entry": {
+          "controller": "caster",
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest"
+            ],
+            []
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "stack_size": 1,
+          "stats": [
+            3,
+            2
+          ]
+        },
+        "mill": {
+          "controller": "caster",
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Ponder"
+            ],
+            []
+          ],
+          "library_sizes": [
+            0,
+            1
+          ],
+          "stack_size": 0,
+          "stats": [
+            5,
+            2
+          ]
+        }
+      }
+    },
+    "cross-seven-and-exile-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "e069db50fb900fd3f9ff41924c35a05e10a7ee7d6e54de8c4be3c7e373e5e23b",
+        "rust": "35f1aec555a36bc2c1c1eb6f0cacab6dc30d26d3e5a41804e10bef8282bb1afe",
+        "xmage": "e069db50fb900fd3f9ff41924c35a05e10a7ee7d6e54de8c4be3c7e373e5e23b"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "controller": "caster",
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest"
+            ],
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest"
+            ]
+          ],
+          "library_sizes": [
+            4,
+            1
+          ],
+          "stack_size": 1,
+          "stats": [
+            1,
+            2
+          ]
+        },
+        "crypt_pending": {
+          "controller": "caster",
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Island",
+              "Mountain",
+              "Ponder"
+            ],
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Tormod's Crypt"
+            ]
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "stack_size": 1,
+          "stats": [
+            3,
+            2
+          ]
+        },
+        "crypt_resolved": {
+          "controller": "caster",
+          "exile": [
+            [
+              [
+                "Forest",
+                0
+              ],
+              [
+                "Forest",
+                0
+              ],
+              [
+                "Forest",
+                0
+              ],
+              [
+                "Forest",
+                0
+              ],
+              [
+                "Island",
+                0
+              ],
+              [
+                "Mountain",
+                0
+              ],
+              [
+                "Ponder",
+                0
+              ]
+            ],
+            []
+          ],
+          "graveyards": [
+            [],
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Tormod's Crypt"
+            ]
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "stack_size": 0,
+          "stats": [
+            1,
+            2
+          ]
+        },
+        "entry": {
+          "controller": "caster",
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest"
+            ],
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest"
+            ]
+          ],
+          "library_sizes": [
+            4,
+            1
+          ],
+          "stack_size": 1,
+          "stats": [
+            1,
+            2
+          ]
+        },
+        "mill": {
+          "controller": "caster",
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Island",
+              "Mountain",
+              "Ponder"
+            ],
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest"
+            ]
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "stack_size": 0,
+          "stats": [
+            3,
+            2
+          ]
+        }
+      }
+    },
+    "cross-seven-and-exile-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "e069db50fb900fd3f9ff41924c35a05e10a7ee7d6e54de8c4be3c7e373e5e23b",
+        "rust": "35f1aec555a36bc2c1c1eb6f0cacab6dc30d26d3e5a41804e10bef8282bb1afe",
+        "xmage": "e069db50fb900fd3f9ff41924c35a05e10a7ee7d6e54de8c4be3c7e373e5e23b"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "controller": "caster",
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest"
+            ],
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest"
+            ]
+          ],
+          "library_sizes": [
+            4,
+            1
+          ],
+          "stack_size": 1,
+          "stats": [
+            1,
+            2
+          ]
+        },
+        "crypt_pending": {
+          "controller": "caster",
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Island",
+              "Mountain",
+              "Ponder"
+            ],
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Tormod's Crypt"
+            ]
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "stack_size": 1,
+          "stats": [
+            3,
+            2
+          ]
+        },
+        "crypt_resolved": {
+          "controller": "caster",
+          "exile": [
+            [
+              [
+                "Forest",
+                0
+              ],
+              [
+                "Forest",
+                0
+              ],
+              [
+                "Forest",
+                0
+              ],
+              [
+                "Forest",
+                0
+              ],
+              [
+                "Island",
+                0
+              ],
+              [
+                "Mountain",
+                0
+              ],
+              [
+                "Ponder",
+                0
+              ]
+            ],
+            []
+          ],
+          "graveyards": [
+            [],
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Tormod's Crypt"
+            ]
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "stack_size": 0,
+          "stats": [
+            1,
+            2
+          ]
+        },
+        "entry": {
+          "controller": "caster",
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest"
+            ],
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest"
+            ]
+          ],
+          "library_sizes": [
+            4,
+            1
+          ],
+          "stack_size": 1,
+          "stats": [
+            1,
+            2
+          ]
+        },
+        "mill": {
+          "controller": "caster",
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Island",
+              "Mountain",
+              "Ponder"
+            ],
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest"
+            ]
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "stack_size": 0,
+          "stats": [
+            3,
+            2
+          ]
+        }
+      }
+    },
+    "empty-library-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "9fe56bbac22f49ac89a9414904360db84548c80d7dff09be2030ddb465e5ffc1",
+        "rust": "d429cae7de116e88dce15915547c819ff1c5e75e4f4271f5950c698185b41436",
+        "xmage": "9fe56bbac22f49ac89a9414904360db84548c80d7dff09be2030ddb465e5ffc1"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "controller": "caster",
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest"
+            ],
+            []
+          ],
+          "library_sizes": [
+            0,
+            1
+          ],
+          "stack_size": 1,
+          "stats": [
+            1,
+            2
+          ]
+        },
+        "entry": {
+          "controller": "caster",
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest"
+            ],
+            []
+          ],
+          "library_sizes": [
+            0,
+            1
+          ],
+          "stack_size": 1,
+          "stats": [
+            3,
+            2
+          ]
+        },
+        "mill": {
+          "controller": "caster",
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest"
+            ],
+            []
+          ],
+          "library_sizes": [
+            0,
+            1
+          ],
+          "stack_size": 0,
+          "stats": [
+            3,
+            2
+          ]
+        }
+      }
+    },
+    "empty-library-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "9fe56bbac22f49ac89a9414904360db84548c80d7dff09be2030ddb465e5ffc1",
+        "rust": "d429cae7de116e88dce15915547c819ff1c5e75e4f4271f5950c698185b41436",
+        "xmage": "9fe56bbac22f49ac89a9414904360db84548c80d7dff09be2030ddb465e5ffc1"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "controller": "caster",
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest"
+            ],
+            []
+          ],
+          "library_sizes": [
+            0,
+            1
+          ],
+          "stack_size": 1,
+          "stats": [
+            1,
+            2
+          ]
+        },
+        "entry": {
+          "controller": "caster",
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest"
+            ],
+            []
+          ],
+          "library_sizes": [
+            0,
+            1
+          ],
+          "stack_size": 1,
+          "stats": [
+            3,
+            2
+          ]
+        },
+        "mill": {
+          "controller": "caster",
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest"
+            ],
+            []
+          ],
+          "library_sizes": [
+            0,
+            1
+          ],
+          "stack_size": 0,
+          "stats": [
+            3,
+            2
+          ]
+        }
+      }
+    },
+    "under-fourteen-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "988bcf230280531a1962615ad4c6cb8aa59995f0282b0b5447451a48ae79887c",
+        "rust": "0ecde86d6a9dcfb899e0341c1f1d3bd1d6d20352ac56035aa17f00f53a515e99",
+        "xmage": "988bcf230280531a1962615ad4c6cb8aa59995f0282b0b5447451a48ae79887c"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "controller": "caster",
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest"
+            ],
+            []
+          ],
+          "library_sizes": [
+            4,
+            1
+          ],
+          "stack_size": 1,
+          "stats": [
+            1,
+            2
+          ]
+        },
+        "entry": {
+          "controller": "caster",
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest"
+            ],
+            []
+          ],
+          "library_sizes": [
+            4,
+            1
+          ],
+          "stack_size": 1,
+          "stats": [
+            3,
+            2
+          ]
+        },
+        "mill": {
+          "controller": "caster",
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Island",
+              "Mountain",
+              "Ponder"
+            ],
+            []
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "stack_size": 0,
+          "stats": [
+            3,
+            2
+          ]
+        }
+      }
+    },
+    "under-fourteen-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "988bcf230280531a1962615ad4c6cb8aa59995f0282b0b5447451a48ae79887c",
+        "rust": "0ecde86d6a9dcfb899e0341c1f1d3bd1d6d20352ac56035aa17f00f53a515e99",
+        "xmage": "988bcf230280531a1962615ad4c6cb8aa59995f0282b0b5447451a48ae79887c"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "controller": "caster",
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest"
+            ],
+            []
+          ],
+          "library_sizes": [
+            4,
+            1
+          ],
+          "stack_size": 1,
+          "stats": [
+            1,
+            2
+          ]
+        },
+        "entry": {
+          "controller": "caster",
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest"
+            ],
+            []
+          ],
+          "library_sizes": [
+            4,
+            1
+          ],
+          "stack_size": 1,
+          "stats": [
+            3,
+            2
+          ]
+        },
+        "mill": {
+          "controller": "caster",
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Island",
+              "Mountain",
+              "Ponder"
+            ],
+            []
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "stack_size": 0,
+          "stats": [
+            3,
+            2
+          ]
+        }
+      }
+    },
+    "under-seven-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "869e9cb1a6c0c882299662c0cb8cab8c8da25adc9dc0cfb25b1d5d25b5948af9",
+        "rust": "1e1b5ff19ef1de09303cabcbca224343e26232cefdebe6879fb9716db585248b",
+        "xmage": "869e9cb1a6c0c882299662c0cb8cab8c8da25adc9dc0cfb25b1d5d25b5948af9"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "controller": "caster",
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Forest",
+              "Forest",
+              "Forest"
+            ],
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest"
+            ]
+          ],
+          "library_sizes": [
+            4,
+            1
+          ],
+          "stack_size": 1,
+          "stats": [
+            1,
+            2
+          ]
+        },
+        "entry": {
+          "controller": "caster",
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Forest",
+              "Forest",
+              "Forest"
+            ],
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest"
+            ]
+          ],
+          "library_sizes": [
+            4,
+            1
+          ],
+          "stack_size": 1,
+          "stats": [
+            1,
+            2
+          ]
+        },
+        "mill": {
+          "controller": "caster",
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Island",
+              "Mountain",
+              "Ponder"
+            ],
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest"
+            ]
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "stack_size": 0,
+          "stats": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    "under-seven-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "869e9cb1a6c0c882299662c0cb8cab8c8da25adc9dc0cfb25b1d5d25b5948af9",
+        "rust": "1e1b5ff19ef1de09303cabcbca224343e26232cefdebe6879fb9716db585248b",
+        "xmage": "869e9cb1a6c0c882299662c0cb8cab8c8da25adc9dc0cfb25b1d5d25b5948af9"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "controller": "caster",
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Forest",
+              "Forest",
+              "Forest"
+            ],
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest"
+            ]
+          ],
+          "library_sizes": [
+            4,
+            1
+          ],
+          "stack_size": 1,
+          "stats": [
+            1,
+            2
+          ]
+        },
+        "entry": {
+          "controller": "caster",
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Forest",
+              "Forest",
+              "Forest"
+            ],
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest"
+            ]
+          ],
+          "library_sizes": [
+            4,
+            1
+          ],
+          "stack_size": 1,
+          "stats": [
+            1,
+            2
+          ]
+        },
+        "mill": {
+          "controller": "caster",
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Island",
+              "Mountain",
+              "Ponder"
+            ],
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest"
+            ]
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "stack_size": 0,
+          "stats": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    "voidwalker-replacement-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "f13d45adb5a4b07fee64d0a7df9fa9a8bfef6f09d8aa64142bff8d8683dd07bd",
+        "rust": "1e6bb34382d98db25ec8c9fdd35b60b0a886ab82af7c8b6526fcec38befa1940",
+        "xmage": "f13d45adb5a4b07fee64d0a7df9fa9a8bfef6f09d8aa64142bff8d8683dd07bd"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "controller": "caster",
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest"
+            ],
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest"
+            ]
+          ],
+          "library_sizes": [
+            4,
+            1
+          ],
+          "stack_size": 1,
+          "stats": [
+            1,
+            2
+          ]
+        },
+        "entry": {
+          "controller": "caster",
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest"
+            ],
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest"
+            ]
+          ],
+          "library_sizes": [
+            4,
+            1
+          ],
+          "stack_size": 1,
+          "stats": [
+            1,
+            2
+          ]
+        },
+        "mill": {
+          "controller": "caster",
+          "exile": [
+            [
+              [
+                "Island",
+                1
+              ],
+              [
+                "Mountain",
+                1
+              ],
+              [
+                "Ponder",
+                1
+              ]
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest"
+            ],
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest"
+            ]
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "stack_size": 0,
+          "stats": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    "voidwalker-replacement-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "f13d45adb5a4b07fee64d0a7df9fa9a8bfef6f09d8aa64142bff8d8683dd07bd",
+        "rust": "1e6bb34382d98db25ec8c9fdd35b60b0a886ab82af7c8b6526fcec38befa1940",
+        "xmage": "f13d45adb5a4b07fee64d0a7df9fa9a8bfef6f09d8aa64142bff8d8683dd07bd"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "controller": "caster",
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest"
+            ],
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest"
+            ]
+          ],
+          "library_sizes": [
+            4,
+            1
+          ],
+          "stack_size": 1,
+          "stats": [
+            1,
+            2
+          ]
+        },
+        "entry": {
+          "controller": "caster",
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest"
+            ],
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest"
+            ]
+          ],
+          "library_sizes": [
+            4,
+            1
+          ],
+          "stack_size": 1,
+          "stats": [
+            1,
+            2
+          ]
+        },
+        "mill": {
+          "controller": "caster",
+          "exile": [
+            [
+              [
+                "Island",
+                1
+              ],
+              [
+                "Mountain",
+                1
+              ],
+              [
+                "Ponder",
+                1
+              ]
+            ],
+            []
+          ],
+          "graveyards": [
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest"
+            ],
+            [
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest",
+              "Forest"
+            ]
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "stack_size": 0,
+          "stats": [
+            1,
+            2
+          ]
+        }
+      }
+    }
+  }
+}

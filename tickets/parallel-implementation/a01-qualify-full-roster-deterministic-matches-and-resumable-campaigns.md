@@ -311,6 +311,14 @@ selected card identities and all cards in 114 of 1,595 frozen variants
 have definitions. Production admission and qualification remain open.
 [Damping Sphere validation](../../docs/coverage/c03/damping-sphere/REPORT.md)
 
+On local base `dcc083ca`, Dark Matter Manipulator supplies the last registry
+definition for one Dimir Tempo variant. The compiled registry covers 139 of
+745 selected identities and all cards in 206 of 1,595 frozen variants.
+Seventy-one Hogaak Tempo variants still need both Dryad Arbor and Hogaak,
+Arisen Necropolis. Card qualification, production admission, and campaign
+validation remain open.
+[Dark Matter Manipulator validation](../../docs/coverage/c03/dark-matter-manipulator/REPORT.md)
+
 <!-- C03 generated dependencies: begin -->
 ## C03 discovered release prerequisites
 
