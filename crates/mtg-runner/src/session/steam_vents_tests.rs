@@ -1,9 +1,5 @@
 //! Ordinary Session decisions and replay for Steam Vents in both seats.
 use super::*;
-use mtg_core::game::{
-    continuous::{Selection, StaticEffect},
-    layers::Change,
-};
 use serde_json::{Value, json};
 use std::path::PathBuf;
 
@@ -27,30 +23,6 @@ struct Window {
     fetch: Option<String>,
     #[serde(default)]
     blood_moon: bool,
-}
-
-fn add_blood_moon(defs: &mut Definitions) {
-    defs.insert(
-        MOON.into(),
-        Definition::Enchantment {
-            cost: ManaCost {
-                generic: 2,
-                required: RED,
-                ..Default::default()
-            },
-            static_abilities: Default::default(),
-            enter_triggers: vec![],
-            cast_triggers: vec![],
-        },
-    );
-    defs.set_continuous_effects(
-        MOON,
-        vec![StaticEffect {
-            selection: Selection::NonbasicLands,
-            changes: vec![Change::SetBasicLandTypes([BasicLandType::Mountain].into())],
-        }],
-    )
-    .unwrap();
 }
 
 fn add_payment_prohibition(defs: &mut Definitions) {
@@ -495,13 +467,10 @@ fn input() -> Input {
 #[test]
 fn printed_play_fetch_and_mana_windows_replay_in_both_seats() {
     let defs = mtg_cards::turn_scenario_definitions();
-    let mut moon_defs = defs.clone();
-    add_blood_moon(&mut moon_defs);
     let input = input();
     for w in &input.windows {
-        let definitions = if w.blood_moon { &moon_defs } else { &defs };
         for actor in [Player::One, Player::Two] {
-            let mut g = make_game(definitions, &input.library, w, actor, false);
+            let mut g = make_game(&defs, &input.library, w, actor, false);
             let projection = play_and_check(&mut g, w, actor, &input.library);
             record(&g, Some(projection));
         }

@@ -1,9 +1,5 @@
 //! Pithing Needle through Session decisions, funding and replay in both seats.
 use super::*;
-use mtg_core::game::{
-    continuous::{Selection, StaticEffect},
-    layers::Change,
-};
 use serde_json::{Value, json};
 
 const NEEDLE: &str = "Pithing Needle";
@@ -34,33 +30,6 @@ struct Window {
     chosen: String,
     actor: Vec<Entry>,
     opponent: Vec<Entry>,
-}
-
-fn definitions() -> Definitions {
-    let mut defs = mtg_cards::turn_scenario_definitions();
-    // A prepared companion for the pinned Blood Moon original test interaction.
-    defs.insert(
-        MOON.into(),
-        Definition::Enchantment {
-            cost: ManaCost {
-                generic: 2,
-                required: RED,
-                ..Default::default()
-            },
-            static_abilities: Default::default(),
-            cast_triggers: vec![],
-            enter_triggers: vec![],
-        },
-    );
-    defs.set_continuous_effects(
-        MOON,
-        vec![StaticEffect {
-            selection: Selection::NonbasicLands,
-            changes: vec![Change::SetBasicLandTypes([BasicLandType::Mountain].into())],
-        }],
-    )
-    .unwrap();
-    defs
 }
 
 fn fixture<'a>(defs: &'a Definitions, actor: Player, w: &Window) -> Fixture<'a> {
@@ -636,7 +605,7 @@ fn recasting_requires_a_new_name_and_card_catalogue_is_independent_of_play() {
 
 #[test]
 fn native_windows_through_both_seats() {
-    let defs = definitions();
+    let defs = mtg_cards::turn_scenario_definitions();
     let windows: Vec<Window> = serde_json::from_str(include_str!(
         "../../../../fixtures/pithing-needle/windows.json"
     ))

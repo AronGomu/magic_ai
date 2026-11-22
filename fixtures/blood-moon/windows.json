@@ -1,0 +1,36 @@
+[
+  {
+    "name": "steam-vents",
+    "hand": "Steam Vents",
+    "land": "Steam Vents",
+    "entry_life": 2,
+    "islands": 0,
+    "subtypes": ["Island", "Mountain"],
+    "mana": ["Blue", "Red"]
+  },
+  {
+    "name": "soporific-springs",
+    "hand": "Sink into Stupor",
+    "land": "Soporific Springs",
+    "entry_life": 3,
+    "islands": 0,
+    "subtypes": [],
+    "mana": ["Blue"]
+  },
+  {
+    "name": "sanctuary-below-threshold",
+    "hand": "Mystic Sanctuary",
+    "land": "Mystic Sanctuary",
+    "islands": 0,
+    "subtypes": ["Island"],
+    "mana": ["Blue"]
+  },
+  {
+    "name": "sanctuary-three-islands",
+    "hand": "Mystic Sanctuary",
+    "land": "Mystic Sanctuary",
+    "islands": 3,
+    "subtypes": ["Island"],
+    "mana": ["Blue"]
+  }
+]
