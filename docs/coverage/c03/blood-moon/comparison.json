@@ -1,0 +1,180 @@
+{
+  "cases": {
+    "sanctuary-below-threshold-One": {
+      "differences": {
+        "forge": {},
+        "xmage": {
+          "entry.mana_choices": {
+            "native": [],
+            "rust": [
+              "Red"
+            ]
+          },
+          "entry.tapped": {
+            "native": true,
+            "rust": false
+          }
+        }
+      },
+      "projection_sha256": {
+        "forge": "48eeee013a3ebda1ef794cc9ba38be0c5bf25db57f91ec7bf27e51819bab55a6",
+        "rust": "a66d4447d75129004574cabd1565247d85bc1c189ef3e1ab24a6a609604e94c7",
+        "xmage": "347870871335315b9031e1f59ce958ab1cf8a3247c5c3c1195b4740676b3dc7e"
+      }
+    },
+    "sanctuary-below-threshold-Two": {
+      "differences": {
+        "forge": {},
+        "xmage": {
+          "entry.mana_choices": {
+            "native": [],
+            "rust": [
+              "Red"
+            ]
+          },
+          "entry.tapped": {
+            "native": true,
+            "rust": false
+          }
+        }
+      },
+      "projection_sha256": {
+        "forge": "48eeee013a3ebda1ef794cc9ba38be0c5bf25db57f91ec7bf27e51819bab55a6",
+        "rust": "a66d4447d75129004574cabd1565247d85bc1c189ef3e1ab24a6a609604e94c7",
+        "xmage": "347870871335315b9031e1f59ce958ab1cf8a3247c5c3c1195b4740676b3dc7e"
+      }
+    },
+    "sanctuary-three-islands-One": {
+      "differences": {
+        "forge": {},
+        "xmage": {}
+      },
+      "projection_sha256": {
+        "forge": "cf0fa68d1c14f67400cb9308b8d7ebd4cc4df48ab4f59920caf12974d6f9d8ec",
+        "rust": "8c1b83119aaf981f04cd8ddf79fb292e9cfc379020d5bc1d0fec4cc6441c057b",
+        "xmage": "400ea670238ac24390f8411934b0532b4eca51fadc28ab46c889105393311a56"
+      }
+    },
+    "sanctuary-three-islands-Two": {
+      "differences": {
+        "forge": {},
+        "xmage": {}
+      },
+      "projection_sha256": {
+        "forge": "cf0fa68d1c14f67400cb9308b8d7ebd4cc4df48ab4f59920caf12974d6f9d8ec",
+        "rust": "8c1b83119aaf981f04cd8ddf79fb292e9cfc379020d5bc1d0fec4cc6441c057b",
+        "xmage": "400ea670238ac24390f8411934b0532b4eca51fadc28ab46c889105393311a56"
+      }
+    },
+    "soporific-springs-One": {
+      "differences": {
+        "forge": {},
+        "xmage": {
+          "entry.life_payment": {
+            "native": 3,
+            "rust": null
+          },
+          "entry.mana_choices": {
+            "native": [],
+            "rust": [
+              "Red"
+            ]
+          },
+          "entry.tapped": {
+            "native": true,
+            "rust": false
+          }
+        }
+      },
+      "projection_sha256": {
+        "forge": "c9895249387ab39047c7972d68db7a1baa24e22831e470f6736d61a450129be9",
+        "rust": "cbd2ed71584125d069c94483b585400b31b3e2d2d2bca341c4e19465a2e6e083",
+        "xmage": "e771c72c92268002cb69326454f946c9a056bbb1e2285896522fd708912d6aea"
+      }
+    },
+    "soporific-springs-Two": {
+      "differences": {
+        "forge": {},
+        "xmage": {
+          "entry.life_payment": {
+            "native": 3,
+            "rust": null
+          },
+          "entry.mana_choices": {
+            "native": [],
+            "rust": [
+              "Red"
+            ]
+          },
+          "entry.tapped": {
+            "native": true,
+            "rust": false
+          }
+        }
+      },
+      "projection_sha256": {
+        "forge": "c9895249387ab39047c7972d68db7a1baa24e22831e470f6736d61a450129be9",
+        "rust": "cbd2ed71584125d069c94483b585400b31b3e2d2d2bca341c4e19465a2e6e083",
+        "xmage": "e771c72c92268002cb69326454f946c9a056bbb1e2285896522fd708912d6aea"
+      }
+    },
+    "steam-vents-One": {
+      "differences": {
+        "forge": {},
+        "xmage": {
+          "entry.life_payment": {
+            "native": 2,
+            "rust": null
+          },
+          "entry.mana_choices": {
+            "native": [],
+            "rust": [
+              "Red"
+            ]
+          },
+          "entry.tapped": {
+            "native": true,
+            "rust": false
+          }
+        }
+      },
+      "projection_sha256": {
+        "forge": "c6add1b18485a66b67a2831dd5ce8d3f24ee90b4818ea96d532a97a9775b0cb5",
+        "rust": "1466b7d0ebc5d23bb3207c564ee38a37307ef093c8b7ba4e0ec541e98e95659b",
+        "xmage": "14358bc6a0552dbd8eebf96233123f51ec2738a1d180ec5326df5f808bf9c86c"
+      }
+    },
+    "steam-vents-Two": {
+      "differences": {
+        "forge": {},
+        "xmage": {
+          "entry.life_payment": {
+            "native": 2,
+            "rust": null
+          },
+          "entry.mana_choices": {
+            "native": [],
+            "rust": [
+              "Red"
+            ]
+          },
+          "entry.tapped": {
+            "native": true,
+            "rust": false
+          }
+        }
+      },
+      "projection_sha256": {
+        "forge": "c6add1b18485a66b67a2831dd5ce8d3f24ee90b4818ea96d532a97a9775b0cb5",
+        "rust": "1466b7d0ebc5d23bb3207c564ee38a37307ef093c8b7ba4e0ec541e98e95659b",
+        "xmage": "14358bc6a0552dbd8eebf96233123f51ec2738a1d180ec5326df5f808bf9c86c"
+      }
+    }
+  },
+  "exact_matches": {
+    "forge": 8,
+    "xmage": 2
+  },
+  "fixture_sha256": "9ee70f82af7ef7a86f30f6e9e932ba6c930147aa6f7f409cb54152bb824e836a",
+  "windows": 8
+}

@@ -1,0 +1,149 @@
+{
+  "base_commit": "13046579c7a3213311100575ce4ec1398b4f001b",
+  "files_sha256": {
+    "comparison.json": "3d5b169af6fa2e453371d430641cfcf56617236aeb57f017143554b67a94034a",
+    "identity-a01.json": "e6640ef994c5cd54605786c2c8ab76dde69846c7c95fdccfd1a5fad74a52a37a",
+    "raw.tar.gz": "e1c847c43ed2adbe87b3ef86b6bbc0dbce334d09a257547c34fe83c87d35ce15"
+  },
+  "implementation_commit": "fe7ffe86c250ed4c65436c3ab0433126eabff581",
+  "implementation_sources_sha256": {
+    "crates/mtg-cards/src/interaction_family.rs": "42605eb8b193871d8efcc83d6498222d46facb966aa81df3bbf27f8237228456",
+    "crates/mtg-cards/tests/family_registration.rs": "af383d36b366d8e7c64277f3be819fa968e74066074365aedaa0722d97d75a5b",
+    "crates/mtg-runner/src/session/blood_moon_tests.rs": "6c24f2c189cfd33864dbab77e77e548a0a876f13d7911eb4d2a3b7f24b060387",
+    "crates/mtg-runner/src/session/pithing_needle_tests.rs": "bcdbb075c71c20c6668a1a2042cb5aeca071b602798b0b64f87a8e7f7b5373f2",
+    "crates/mtg-runner/src/session/q02_counter_tests.rs": "bc28c951f9124ba9bada63504696c786e9db1690c2cc68ef564729f723b5290c",
+    "crates/mtg-runner/src/session/sink_into_stupor_tests.rs": "fd94bcc0b3d602a6678dbad0377a449d56a9b544107afe6bf77d7168762dd33b",
+    "crates/mtg-runner/src/session/steam_vents_tests.rs": "bb929a0abcf3f1746f67575d66c21b59013c0de61f6ef71a41d3db006312a9d0",
+    "crates/mtg-runner/tests/common/historical_catalogue.rs": "151d577f224a6b76269b41d80e0ac10a504e01415e056bcd992e3055d1c334c4",
+    "fixtures/blood-moon/windows.json": "9ee70f82af7ef7a86f30f6e9e932ba6c930147aa6f7f409cb54152bb824e836a",
+    "tools/blood-moon/audit.py": "139a97401805a465e748875e006bc5abbe5e8cd470e7a4aa8de5db9a48dc4c1c",
+    "tools/blood-moon/compare.py": "b73b0e6d5efbf45e0dd30e473beacac780ed10f64935ab3adcc092806015afa6",
+    "tools/blood-moon/forge/MagicAiBloodMoonTest.java": "06deacbb66637b57b6d9cf662a96609a6896b1af0d13f2e43df725e4f92b3d51",
+    "tools/blood-moon/run-native.sh": "cfba2a5b3f14862dd93b15f2635ff713a16a326f603201887058a072ebbbad62",
+    "tools/blood-moon/xmage/MagicAiBloodMoonTest.java": "ca8c89ab7ef3c8352d51cbb4542e2cac5dbd08eb211d87c77a4c251957bd0568",
+    "tools/test_coverage_index.py": "b0f14217e75972369cc9c0ab14b19bf06b1fc9f4a3d7e750f5709c13b968ba51"
+  },
+  "implementation_tree": "6ea418749ada85b54dc41fa654454adb5041c223",
+  "native": {
+    "forge": {
+      "authored": {
+        "passed": 8
+      },
+      "original": {
+        "passed": 2
+      },
+      "original_methods": {
+        "bloodMoon_landTypeChangeRemovesIntrinsicAbilitiesAndRestores": "passed",
+        "urborg_addsSwampToAllLands_andBloodMoonTimestampInteraction": "passed"
+      },
+      "pin": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "raw_directory": "forge-third",
+      "reports_sha256": {
+        "TEST-TestSuite.xml": "f2b3f76a7e8131bca8a35bc6126105ad417b686c229b4ba349a472b37d407c97"
+      },
+      "source_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78"
+    },
+    "xmage": {
+      "authored": {
+        "passed": 8
+      },
+      "original": {
+        "passed": 9,
+        "skipped": 1
+      },
+      "original_methods": {
+        "testBloodMoonAfterPithingNeedle": "passed",
+        "testBloodMoonAfterSpreadingSea": "passed",
+        "testBloodMoonBeforePithingNeedle": "passed",
+        "testBloodMoonBeforeSpreadingSea": "passed",
+        "testBloodMoonDoesNotPreventETBReplacementButPreventsTriggeredEffects": "passed",
+        "testBloodMoonDoesNotPreventETBReplacementEffects": "passed",
+        "testBloodMoonFlagstonesOfTrokair": "passed",
+        "testBloodMoonMadblindMountain": "skipped",
+        "testBloodMoonMutavault": "passed",
+        "testBloodMoonMutavaultEnd": "passed"
+      },
+      "pin": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "raw_directory": "xmage-third",
+      "reports_sha256": {
+        "TEST-org.mage.test.cards.abilities.enters.BloodMoonTest.xml": "2be3fdd74312c563ce307964641e952f310a74b80bbfc03812f31d942b1c6ee5",
+        "TEST-org.mage.test.magicai.MagicAiBloodMoonTest.xml": "b29d526a243f0d8b1e7184b07b69edf429fd1d8b41174584ff1d85e58fdc6d3c"
+      },
+      "source_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d"
+    }
+  },
+  "native_exact_matches": {
+    "forge": 8,
+    "xmage": 2
+  },
+  "open_xmage_windows": [
+    "sanctuary-below-threshold-One",
+    "sanctuary-below-threshold-Two",
+    "soporific-springs-One",
+    "soporific-springs-Two",
+    "steam-vents-One",
+    "steam-vents-Two"
+  ],
+  "qualification_granted": false,
+  "replay": {
+    "binaries_sha256": {
+      "target/debug/mtg-desktop": "1b382d759282ff696e8d3d1a2ea0ab817b534fe1619e1f511820f934b483e192",
+      "target/debug/mtg-runner": "0221cd6250ba970511b876c3c3290702ec32505716c00610b76e863585490e05"
+    },
+    "desktop_perspectives_verified": 132,
+    "inspections_verified": 8,
+    "recording_sha256": {
+      "sanctuary-below-threshold-One.json": "006174a32b4d5acf2273bbc6542fa654177b6de3b667d4cdb8b2be57f7b11628",
+      "sanctuary-below-threshold-Two.json": "19101ea51bf14aa991ed1258fd7b50f335e788774f31ffa725c750d5cddb1209",
+      "sanctuary-three-islands-One.json": "0fece1500162b5cd390fbdb14722b68608707cda14df12510e7a1e492776cc23",
+      "sanctuary-three-islands-Two.json": "d1640213c0030634f8f4f5e4512da9b45b6c9a6e4c4749b5b8823209f479f284",
+      "soporific-springs-One.json": "b787696f87b2a3e987168099944b408674effa3678b368df84064aad8284a061",
+      "soporific-springs-Two.json": "e25427a7269119a8366333a6fdadd19081b0ab3d25e50f63979554aed745a54c",
+      "steam-vents-One.json": "9bf79c1663fcb9d3b70c014e81885d4ba7e9499401fcc992e664e80a805942d9",
+      "steam-vents-Two.json": "9ef4df8fb8e0aaf67652e193e86db2c6d106672d121b0f24e7081b501e2d3381"
+    },
+    "repeat_bytes_identical": true,
+    "repeated_projections": 8,
+    "repeated_recordings": 8,
+    "rules_verified": 8,
+    "tampered_payloads_rejected": 4
+  },
+  "test_focus": {
+    "build_lock": "Exclusive flock on Git-common magic-ai-serial-build.lock",
+    "display": "Host display, session bus and compositor endpoints cleared. Isolated XDG directories.",
+    "input": "In-process Session decisions and headless test scripts",
+    "policy": "docs/TEST_FOCUS_POLICY.md",
+    "reference_build": "Disposable pinned source copies, offline Maven copies, headless JVMs and private Java user homes"
+  },
+  "validation": {
+    "cards_and_replay": {
+      "ignored": 0,
+      "log_sha256": "c31538abfabf9c02826e714765bb9997035d32f773102f38ee15fbb21d57ce02",
+      "passed": 258
+    },
+    "frozen_s02_verified": true,
+    "generated_c03_files_verified": 846,
+    "historical_a01_audits": [
+      "artifacts/a01-registry-gap-0vPRbn/gaps.json: OK",
+      "artifacts/a01-registry-current-iP65lO/gaps.json: OK"
+    ],
+    "historical_catalogue_runner": {
+      "ignored": 0,
+      "log_sha256": "800d9e5eec6ac89f4c15b7ddadca3e9c63fe1a8f9e1ee8a343391675767fcf7f",
+      "passed": 27
+    },
+    "historical_sources_verified": 94,
+    "python_tests": 23,
+    "rustfmt": "passed",
+    "sealed_reference_trees": [
+      "forge 75a77f431f84c32dda05c43a44980acbaef872f0 tracked files match pin",
+      "xmage 688ee53a9a2dc4646bf0588cd900f2ab91ca45e8 tracked files match pin"
+    ],
+    "workspace_clippy_all_targets_warnings_denied": "passed",
+    "workspace_libraries": {
+      "ignored": 8,
+      "log_sha256": "23d4c819388b94d842338055106fb8edb61690654818c4c02ca1fbe17b4d06de",
+      "passed": 604
+    }
+  }
+}
