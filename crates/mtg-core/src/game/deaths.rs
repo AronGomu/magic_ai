@@ -7,10 +7,12 @@ pub enum DeathSubject {
     This,
     Another,
     Any,
+    /// This permanent goes to a graveyard, regardless of its last known type.
+    ThisPermanent,
 }
 
-/// One trigger per matching creature death. No intervening-if, optional,
-/// "one or more", graveyard-active or delayed death watchers are implied.
+/// One trigger per matching battlefield-to-graveyard move. The creature-death
+/// subjects require the moved object to have been a creature on the battlefield.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct DeathWatcher {
     pub subject: DeathSubject,
@@ -47,44 +49,50 @@ pub(super) fn collect(
     ids: &[ObjectId],
     destinations: &[Zone],
 ) -> Vec<Detected> {
-    let dying: Vec<_> = ids
+    let departures: Vec<_> = ids
         .iter()
         .zip(destinations)
         .filter_map(|(id, zone)| {
             let object = &s.state.objects[id];
-            (*zone == Zone::Graveyard
-                && object.zone == Zone::Battlefield
-                && creature_stats(defs, &s.state, *id).is_some())
-            .then_some(object)
+            if *zone != Zone::Graveyard || object.zone != Zone::Battlefield {
+                return None;
+            }
+            Some((object, creature_stats(defs, &s.state, *id).is_some()))
         })
         .collect();
     let mut result = vec![];
-    if dying.is_empty() {
+    if departures.is_empty() {
         return result;
     }
-    for source in s.state.objects.values().filter(|o| {
-        o.zone == Zone::Battlefield && continuous::printed_abilities(defs, &s.state, o.id)
-    }) {
-        for watcher in defs.death_watchers(&source.card) {
-            for object in &dying {
+    for source in s
+        .state
+        .objects
+        .values()
+        .filter(|o| o.zone == Zone::Battlefield)
+    {
+        let watchers = defs.death_watchers(&source.card);
+        if watchers.is_empty() || !continuous::printed_abilities(defs, &s.state, source.id) {
+            continue;
+        }
+        for watcher in watchers {
+            for &(object, is_creature) in &departures {
                 let matches_subject = match watcher.subject {
-                    DeathSubject::This => object.id == source.id,
-                    DeathSubject::Another => object.id != source.id,
-                    DeathSubject::Any => true,
+                    DeathSubject::This => is_creature && object.id == source.id,
+                    DeathSubject::Another => is_creature && object.id != source.id,
+                    DeathSubject::Any => is_creature,
+                    DeathSubject::ThisPermanent => object.id == source.id,
                 };
                 let matches_controller = match watcher.controller {
                     EntryController::Any => true,
                     EntryController::You => object.controller == source.controller,
                     EntryController::Opponent => object.controller != source.controller,
                 };
-                let matches_subtypes = watcher.subtypes.is_subset(
-                    &characteristics::creature_subtypes(defs, &s.state, object.id)
-                        .unwrap_or_default(),
-                );
                 if matches_subject
                     && matches_controller
-                    && matches_subtypes
                     && !(watcher.nontoken && object.token)
+                    && (watcher.subtypes.is_empty()
+                        || characteristics::creature_subtypes(defs, &s.state, object.id)
+                            .is_some_and(|subtypes| watcher.subtypes.is_subset(&subtypes)))
                 {
                     result.push(Detected {
                         source: source.id,

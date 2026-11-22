@@ -32,11 +32,11 @@ class CoverageIndexTests(unittest.TestCase):
     def test_definition_membership_review_and_qualification_are_independent(self):
         report = build()
         self.assertEqual(report, build())
-        self.assertEqual(report['counts']['turn_definitions'], 171)
+        self.assertEqual(report['counts']['turn_definitions'], 172)
         # Pin the exact live catalogue membership, independently of historical receipts.
         registered = sorted(r['name'] for r in report['cards'] if r['definition_registered'])
         self.assertEqual(hashlib.sha256(json.dumps(registered, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest(),
-                         'c3eb421426dcbbd0a79f8d9cf0b21c2b35f99386e0a739d5dc1ef4a46a0880e9')
+                         '0af70d2f36de23ed94a6bcd9c6c9a06fa2f954fcb0a74d2a6145c5d6a3996f36')
         for module in ('damage_family', 'cantrip_family', 'graveyard_lands_family',
                        'spells_tokens_family', 'interaction_family', 'combat_family',
                        'delver_family', 'brazen_borrower_family', 'chandra_family', 'bilbo_family',
@@ -74,6 +74,10 @@ class CoverageIndexTests(unittest.TestCase):
         self.assertTrue(nethergoyf['definition_registered'])
         self.assertEqual(nethergoyf['oracle_id'], '040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9')
         self.assertFalse(nethergoyf['whole_card_or_deck_certified'])
+        spellbomb = cards['Nihil Spellbomb']
+        self.assertTrue(spellbomb['definition_registered'])
+        self.assertEqual(spellbomb['oracle_id'], 'b713e49f-1b13-42d1-91f2-cc7a579e7614')
+        self.assertFalse(spellbomb['whole_card_or_deck_certified'])
         karn = cards['Karn, Argent Defender']
         self.assertTrue(karn['definition_registered'])
         self.assertEqual(karn['oracle_id'], 'aecc621f-67da-41a7-9d47-05ded302ae35')

@@ -185,6 +185,7 @@ fn tax(g: &mut Fixture<'_>, caster: Player, pay: bool) -> Value {
         available,
         mana_sources,
         may_copy_spell,
+        may_pay_for_effect: false,
     })) = frame.prompt
     else {
         panic!("expected Flusterstorm's payer-side tax");

@@ -168,6 +168,37 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                 ability: Some(ArtifactAbility::ExileTargetGraveyard),
             },
         );
+        let spellbomb = "Nihil Spellbomb";
+        defs.insert(
+            spellbomb.into(),
+            Definition::Artifact {
+                mana_ability: None,
+                enter_triggers: vec![],
+                static_abilities: Default::default(),
+                cost: ManaCost {
+                    generic: 1,
+                    ..Default::default()
+                },
+                ability: Some(ArtifactAbility::ExileTargetGraveyard),
+            },
+        );
+        defs.set_death_watchers(
+            spellbomb,
+            vec![DeathWatcher {
+                subject: DeathSubject::ThisPermanent,
+                controller: EntryController::Any,
+                nontoken: false,
+                subtypes: Default::default(),
+                ability: EntryTrigger::Instructions(vec![Instruction::MayPayMana {
+                    cost: ManaCost {
+                        required: [0, 0, 1, 0, 0, 0],
+                        ..Default::default()
+                    },
+                    if_paid: vec![Instruction::Draw { count: 1 }],
+                }]),
+            }],
+        )
+        .expect("valid Spellbomb graveyard trigger");
         defs.insert(
             "Ghost Vacuum".into(),
             Definition::Artifact {

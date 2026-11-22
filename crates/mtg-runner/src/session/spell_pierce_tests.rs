@@ -236,6 +236,7 @@ fn run_window(defs: &Definitions, caster: Player, w: &Window) {
         available,
         mana_sources,
         may_copy_spell,
+        may_pay_for_effect: false,
     })) = frame.prompt
     else {
         panic!("expected the target's controller to receive the tax");

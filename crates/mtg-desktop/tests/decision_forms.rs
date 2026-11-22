@@ -1978,6 +1978,96 @@ fn artifact_form_submits_a_player_target_for_tormods_crypt() {
 }
 
 #[test]
+fn spellbomb_form_offers_optional_black_payment_in_both_seats() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    let source = ObjectId(1);
+    let swamp = ObjectId(2);
+    for actor in [Player::One, Player::Two] {
+        let other = actor.opponent();
+        for pay in [true, false] {
+            let case = Case {
+                schema: 5,
+                flow: Flow::Turns,
+                name: "Nihil Spellbomb payment form".into(),
+                source: Source {
+                    engine: "project-original".into(),
+                    revision: "Nihil Spellbomb form v1".into(),
+                    file: file!().into(),
+                    method: "spellbomb_form_offers_optional_black_payment_in_both_seats".into(),
+                    license: "project".into(),
+                },
+                setup: Some(Setup {
+                    active: actor,
+                    life: [20; 2],
+                    objects: [
+                        ("Nihil Spellbomb", Zone::Battlefield),
+                        ("Swamp", Zone::Battlefield),
+                        ("Forest", Zone::Library),
+                    ]
+                    .map(|(card, zone)| SetupObject {
+                        card: card.into(),
+                        owner: actor,
+                        zone,
+                    })
+                    .into(),
+                }),
+                opening: None,
+                random_outcomes: vec![],
+                decisions: vec![
+                    Decision {
+                        actor,
+                        action: Action::TapLand {
+                            source: swamp,
+                            mana: Mana::Black,
+                        },
+                    },
+                    Decision {
+                        actor,
+                        action: Action::ActivateArtifact {
+                            source,
+                            target: other,
+                        },
+                    },
+                    Decision {
+                        actor,
+                        action: Action::Pass,
+                    },
+                    Decision {
+                        actor: other,
+                        action: Action::Pass,
+                    },
+                    Decision {
+                        actor,
+                        action: Action::Resolve {
+                            choice: ResolutionChoice::PayMana {
+                                payment: pay.then_some([0, 0, 1, 0, 0, 0]),
+                            },
+                        },
+                    },
+                ],
+                assertions: vec![],
+            };
+            exercise_case(
+                &case.name,
+                &case,
+                &defs,
+                4,
+                |game, actor| Prompt::Resolution(game.resolution_prompt(actor).unwrap().unwrap()),
+                |h| {
+                    h.get_by_label("Optional mana payment");
+                    click(
+                        h,
+                        Role::Button,
+                        if pay { "Pay mana" } else { "Decline payment" },
+                    );
+                },
+                true,
+            );
+        }
+    }
+}
+
+#[test]
 fn ghost_vacuum_forms_distinguish_graveyards_and_announce_the_sacrifice_cost() {
     let defs = mtg_cards::turn_scenario_definitions();
     let source = ObjectId(1);
