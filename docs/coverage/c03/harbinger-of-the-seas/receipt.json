@@ -1,0 +1,271 @@
+{
+  "base_commit": "89295ce5e610114a5f743d8bf9ead7d293bf9f66",
+  "base_tree": "d316d73a2f71440b9cbd5c12d34a2ebb558c9ff1",
+  "draft_dispositions": {
+    "first": "Corrected a CostPrompt field and borrowed the turn view rather than moving it.",
+    "forge-draft": "Fixed the adapter setup call and used Java APIs supported by the pinned project.",
+    "forge-draft2": "Verified the hand-to-stack transition using zone membership and kept the battlefield timestamp check.",
+    "rust": "The broad Rust tests passed. Strict Clippy flagged two redundant copies in the new test. The final run removes them.",
+    "second": "Focused Rust windows passed before the pending-stack timing assertion was added.",
+    "xmage-draft": "Initial headless comparison confirmed the entry disagreement, then ran again on the committed source."
+  },
+  "evidence_sha256": {
+    "REPORT.md": "892747c2b57cf35df9b7a64a6de3d74d16879e07fe53b9df33118a204c349b39",
+    "comparison.json": "028d525cea2dcbb8282b63a012347538bbd90c81c00a28a87c50d14b1f5aca2f",
+    "identity-a01.json": "604003ee73547ddcc0619a1ea718b74d3780e900c94ff5def0aa06cf9f9f1136",
+    "raw.tar.gz": "c04eff61f2a8983181629fdfd09869b09b834e6e51e6f2cde451033116e67954"
+  },
+  "focus_isolation": {
+    "build_lock": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+    "display": "Host display, compositor, and session bus variables cleared. JVMs run headless.",
+    "input": "In-process engine actions and egui application-local AccessKit events.",
+    "manual_live_desktop_acceptance": "pending",
+    "workspace": "Disposable source, Maven cache, and runtime directories. No host workspace used."
+  },
+  "native_exact_matches": {
+    "forge": 6,
+    "xmage": 0
+  },
+  "preservation": {
+    "frozen_pool_verification": "Verified reviewed selected-pool freeze; parent acceptance pending",
+    "generated_c03_verification": "{\n  \"cards\": 745,\n  \"deck_gates\": 20,\n  \"generated_files\": 846,\n  \"mechanics\": 8,\n  \"new_cards\": 712,\n  \"objects\": 67,\n  \"qualification_granted\": false,\n  \"reused_card_owners\": 33,\n  \"variants\": 1595\n}",
+    "historical_coverage_verification": {
+      "candidate_identities": 1309,
+      "changed_card": "7fd61a18-6e4f-40c5-aa00-3d101ec1ec82",
+      "completed_original_translations": 7,
+      "exact_in_both": 314,
+      "full_goal_complete": false,
+      "historical_sources_verified": 94,
+      "metadata_only_references": 119,
+      "native_scenarios": 329,
+      "other_candidate_rows_preserved": 1308,
+      "retained_discrepancies": 15,
+      "reviewed_cards": 68,
+      "runtime_unchanged": null,
+      "verification_mode": "historical",
+      "whole_card_or_deck_certified": false
+    },
+    "protected_paths_changed": []
+  },
+  "qualification": {
+    "a01_campaign_qualification": "pending",
+    "pinned_xmage_entry_disposition": "pending",
+    "production_play_admissions_granted": 0,
+    "variants_gaining_a_definition_complete_roster": [
+      "aa3ba238bf4af3f452ea3cd311f8b8f245c46451f83f769501fc9b735c17cee0",
+      "e2c1951d45566e6a0be7350bd73f166a80bc5f1e083abaf2224866e45adce15b"
+    ],
+    "whole_card_review": "pending"
+  },
+  "reference_runs": {
+    "forge": {
+      "authored_passed": 6,
+      "build_lock_log": [
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+        "Queued:2026-11-22T15:48:35Z",
+        "Acquired:2026-11-22T15:48:35Z",
+        "Released:2026-11-22T15:49:12Z"
+      ],
+      "direct_harbinger_test_matches": 0,
+      "jvm": "openjdk version \"27\" 2026-09-15",
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "originals_passed": [
+        "bloodMoon_landTypeChangeRemovesIntrinsicAbilitiesAndRestores",
+        "urborg_addsSwampToAllLands_andBloodMoonTimestampInteraction"
+      ],
+      "originals_skipped": [],
+      "project_source_commit": "c663e77ca4bf7cb0147f190de1cce5133608a143",
+      "project_source_tree": "1b9ff402333686bff23b49f8c1238826c0d8c888",
+      "raw_directory": "forge",
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "selectors": "MagicAiHarbingerOfTheSeasTest,PerfPatchRulesTest#bloodMoon_landTypeChangeRemovesIntrinsicAbilitiesAndRestores+urborg_addsSwampToAllLands_andBloodMoonTimestampInteraction",
+      "source_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78"
+    },
+    "xmage": {
+      "authored_passed": 6,
+      "build_lock_log": [
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+        "Queued:2026-11-22T15:49:23Z",
+        "Acquired:2026-11-22T15:56:48Z",
+        "Released:2026-11-22T15:58:13Z"
+      ],
+      "direct_harbinger_test_matches": 0,
+      "jvm": "openjdk version \"27\" 2026-09-15",
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "originals_passed": [
+        "testBloodMoonAfterPithingNeedle",
+        "testBloodMoonAfterSpreadingSea",
+        "testBloodMoonBeforePithingNeedle",
+        "testBloodMoonBeforeSpreadingSea",
+        "testBloodMoonDoesNotPreventETBReplacementButPreventsTriggeredEffects",
+        "testBloodMoonDoesNotPreventETBReplacementEffects",
+        "testBloodMoonFlagstonesOfTrokair",
+        "testBloodMoonMutavault",
+        "testBloodMoonMutavaultEnd"
+      ],
+      "originals_skipped": [
+        "testBloodMoonMadblindMountain"
+      ],
+      "project_source_commit": "c663e77ca4bf7cb0147f190de1cce5133608a143",
+      "project_source_tree": "1b9ff402333686bff23b49f8c1238826c0d8c888",
+      "raw_directory": "xmage",
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "selectors": "MagicAiHarbingerOfTheSeasTest,BloodMoonTest",
+      "source_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d"
+    }
+  },
+  "retained_r01_delta": "Pinned XMage offers Steam Vents its 2-life payment under either land subtype setter. Declining leaves it tapped through removal.",
+  "runtime_and_replay": {
+    "binaries_sha256": {
+      "mtg-desktop": "606f512530091a5b8c894f33b37873ab34f420eea1499d9c21cf8b7ba099fefd",
+      "mtg-runner": "0f01f8d3d090d4aff2bd3d42a883c110d4df07eb1d1c69b742abb475f1e5fa8f"
+    },
+    "build_lock_log": [
+      "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+      "Queued:2026-11-22T15:57:40Z",
+      "Acquired:2026-11-22T15:58:13Z",
+      "Released:2026-11-22T16:04:45Z"
+    ],
+    "byte_identical_projections": 6,
+    "byte_identical_recordings": 8,
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "checks": {
+      "binaries": {
+        "command": "cargo build --offline --locked -p mtg-runner -p mtg-desktop --bins",
+        "exit": 0,
+        "log": "rust-final/binaries.log"
+      },
+      "cards-policy-replay": {
+        "command": "cargo test --offline --locked -p mtg-cards -p mtg-policy -p mtg-replay --tests",
+        "exit": 0,
+        "ignored": 0,
+        "log": "rust-final/cards-policy-replay.log",
+        "passed": 273
+      },
+      "catalogue-base": {
+        "command": "catalogue /var/tmp/harbinger-validation.MMa5nB/harbinger-base.6TQkWV/target /var/tmp/harbinger-validation.MMa5nB/harbinger-base.6TQkWV/base-catalogue /var/tmp/harbinger-validation.MMa5nB/rust-final/base-catalogue.txt",
+        "exit": 0,
+        "log": "rust-final/catalogue-base.log"
+      },
+      "catalogue-base-build": {
+        "command": "env CARGO_TARGET_DIR=/var/tmp/harbinger-validation.MMa5nB/harbinger-base.6TQkWV/target cargo build --offline --locked --manifest-path /var/tmp/harbinger-validation.MMa5nB/harbinger-base.6TQkWV/Cargo.toml -p mtg-cards",
+        "exit": 0,
+        "log": "rust-final/catalogue-base-build.log"
+      },
+      "catalogue-current": {
+        "command": "catalogue /var/tmp/harbinger-validation.MMa5nB/target /var/tmp/harbinger-validation.MMa5nB/harbinger-base.6TQkWV/current-catalogue /var/tmp/harbinger-validation.MMa5nB/rust-final/current-catalogue.txt",
+        "exit": 0,
+        "log": "rust-final/catalogue-current.log"
+      },
+      "catalogue-current-build": {
+        "command": "cargo build --offline --locked -p mtg-cards",
+        "exit": 0,
+        "log": "rust-final/catalogue-current-build.log"
+      },
+      "clippy": {
+        "command": "cargo clippy --offline --locked --workspace --all-targets --all-features -- -D warnings",
+        "exit": 0,
+        "log": "rust-final/clippy.log"
+      },
+      "coverage": {
+        "command": "env PYTHONPATH=/home/aron/.t3/worktrees/Magic_AI/t3-9007acca-0466052cc1f01f18/tools python3 -m unittest test_coverage_index test_coverage_reconcile test_c03_backlog test_selected_pool_freeze",
+        "exit": 0,
+        "log": "rust-final/coverage.log",
+        "passed": 35
+      },
+      "desktop": {
+        "command": "cargo test --offline --locked -p mtg-desktop --features gui-tests --test decision_forms --test replay",
+        "exit": 0,
+        "ignored": 0,
+        "log": "rust-final/desktop.log",
+        "passed": 65
+      },
+      "focused": {
+        "command": "focused /var/tmp/harbinger-validation.MMa5nB/rust-final",
+        "exit": 0,
+        "ignored": 0,
+        "log": "rust-final/focused.log",
+        "passed": 2
+      },
+      "formatting": {
+        "command": "cargo fmt --all -- --check",
+        "exit": 0,
+        "log": "rust-final/formatting.log"
+      },
+      "frozen-pool": {
+        "command": "python3 tools/freeze_selected_pool.py --verify data/selected-pool/frozen",
+        "exit": 0,
+        "log": "rust-final/frozen-pool.log"
+      },
+      "generated-c03": {
+        "command": "python3 tools/generate_c03_backlog.py --verify",
+        "exit": 0,
+        "log": "rust-final/generated-c03.log"
+      },
+      "historical-replays": {
+        "command": "cargo test --offline --locked -p mtg-runner --test bowmasters --test devour --test gust --test mill_watchers --test pashalik --test radiation --test supplier",
+        "exit": 0,
+        "ignored": 0,
+        "log": "rust-final/historical-replays.log",
+        "passed": 27
+      },
+      "identity": {
+        "command": "python3 tools/harbinger-of-the-seas/audit.py identity /var/tmp/harbinger-validation.MMa5nB/rust-final/base-catalogue.txt /var/tmp/harbinger-validation.MMa5nB/rust-final/current-catalogue.txt /var/tmp/harbinger-validation.MMa5nB/rust-final/identity-a01.json",
+        "exit": 0,
+        "log": "rust-final/identity.log"
+      },
+      "libraries": {
+        "command": "cargo test --offline --locked --workspace --lib",
+        "exit": 0,
+        "ignored": 8,
+        "log": "rust-final/libraries.log",
+        "passed": 696
+      },
+      "preserved-coverage": {
+        "command": "python3 tools/verify_coverage_reconcile.py --mode historical",
+        "exit": 0,
+        "log": "rust-final/preserved-coverage.log"
+      },
+      "repeat": {
+        "command": "focused /var/tmp/harbinger-validation.MMa5nB/rust-final/repeat",
+        "exit": 0,
+        "ignored": 0,
+        "log": "rust-final/repeat.log",
+        "passed": 2
+      },
+      "replay-readers": {
+        "command": "python3 tools/harbinger-of-the-seas/verify-replays.py /var/tmp/harbinger-validation.MMa5nB/rust-final /var/tmp/harbinger-validation.MMa5nB/target/debug",
+        "exit": 0,
+        "log": "rust-final/replay-readers.log"
+      }
+    },
+    "desktop_inspections_verified": 8,
+    "desktop_perspectives_verified": 388,
+    "engine_source_hash": "05e7191faec02445b908612819efe9bf58c56564999a2168cff212d1e24c87be",
+    "runner_checkpoints_verified": 194,
+    "runner_recordings_verified": 8,
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+    "stock_definitions_content_hash": "c65256e6c73465bc162aae9ad4987e3ffb8181bc559e7214a96b39bdecc86fa4",
+    "tampered_payloads_rejected_by_both_readers": [
+      "wrong-payment",
+      "wrong-second-seat-observation"
+    ]
+  },
+  "source_files_sha256": {
+    "crates/mtg-cards/src/interaction_family.rs": "ad1df16d027da8d2a044fd0e1da68ced8ec40f0cf2d9a3264a86c780cef1fad1",
+    "crates/mtg-cards/tests/family_registration.rs": "6e8195b1c8efc7eee1f04a7e2af44c804bf0d356f86679d4969ac254fd41ca54",
+    "crates/mtg-runner/src/session/harbinger_of_the_seas_tests.rs": "06a00edd2ec6b39c25bf31a1a810cb1fe86e17d4b51a006ed51f72f7190eef64",
+    "crates/mtg-runner/src/session/q02_counter_tests.rs": "beb3916ebebe533c340a95befcc1761eac3543dd0ef58a3192b6506afb6e9857",
+    "crates/mtg-runner/tests/common/historical_catalogue.rs": "4ecf5f66e2a81dec1b70b3e29fb6923d718a4aeba23e44a92bd0bf6a7d2b11df",
+    "fixtures/harbinger-of-the-seas/windows.json": "8ad75b83f731ca0ad7a940d4bc3838aaa8725e5a9f12cab3cde2961d1c7f1ddc",
+    "tools/harbinger-of-the-seas/audit.py": "00ed297da639e6a795231886d215639917c60d698f5beae94aa80051df090c6e",
+    "tools/harbinger-of-the-seas/forge/MagicAiHarbingerOfTheSeasTest.java": "5ae0fc02de76f8a03fce50c9dbcd46a6b7b8c8761c31ae74871398cf8ac40ede",
+    "tools/harbinger-of-the-seas/run-native.sh": "2d18d5984497e3e2b1ca86f42bf34a8050bc77ee80d8e004b2079d67332ac630",
+    "tools/harbinger-of-the-seas/run-rust.sh": "16a6e644dbaa83339848e3af1bc5114a61d247a45f681b87ec412c3ae580fcaa",
+    "tools/harbinger-of-the-seas/verify-replays.py": "753502be82b15988b1a829737840daf1263122a06dd99b40e12d0f4750c55d8f",
+    "tools/harbinger-of-the-seas/xmage/MagicAiHarbingerOfTheSeasTest.java": "b870622666e683ce6bf055f246e1b37201e3c593a232b70590d66087ea78380b",
+    "tools/test_coverage_index.py": "46292f12c0b7719baed40a7dae74b9261123eed9787fa9ba016fdbf2c78382d7"
+  },
+  "validated_source_commit": "0122b2e914304ee9fc57812bb83be2508b11527b",
+  "validated_source_tree": "190f7e712d15f72940de115c0a45009725e05aa8"
+}
