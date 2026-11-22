@@ -287,6 +287,24 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         );
         defs.insert(
+            "Reverent Silence".into(),
+            Definition::AlternativeSpell {
+                cost: ManaCost {
+                    required: [0, 0, 0, 0, 1, 0],
+                    generic: 3,
+                    ..Default::default()
+                },
+                timing: SpellTiming::Sorcery,
+                instructions: vec![Instruction::DestroyPermanentsOfType {
+                    card_type: CardType::Enchantment,
+                }],
+                alternative: AlternativeCost::OpponentGainsLifeIfLandType {
+                    life: 6,
+                    land_type: BasicLandType::Forest,
+                },
+            },
+        );
+        defs.insert(
             "Glistening Deluge".into(),
             Definition::Spell {
                 cost: ManaCost {

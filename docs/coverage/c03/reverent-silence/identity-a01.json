@@ -1,0 +1,455 @@
+{
+  "affected_variants": {
+    "0d53c0c58445fc355f0d59209f3cf5523bf826236622a668717247125f341021": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "play_accepted": false,
+      "remaining_after": [],
+      "remaining_before": [
+        "e670d1c9-5e28-4df8-aad9-d08d19dc74e9"
+      ]
+    },
+    "3ae7291c8a1d3ddfafcf8f5d59d80a7a0bc8798d5175c1103c330cec48b3cfeb": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "play_accepted": false,
+      "remaining_after": [],
+      "remaining_before": [
+        "e670d1c9-5e28-4df8-aad9-d08d19dc74e9"
+      ]
+    },
+    "4387140ccb98453f8f39ad7012fda6a4edf5a905996be5f8b2a4f7bd8fcb01dc": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "play_accepted": false,
+      "remaining_after": [],
+      "remaining_before": [
+        "e670d1c9-5e28-4df8-aad9-d08d19dc74e9"
+      ]
+    },
+    "465485f2987aa6319711ef8f92d9c0cd717d05302bcb305e00a8b878db8c1383": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "play_accepted": false,
+      "remaining_after": [],
+      "remaining_before": [
+        "e670d1c9-5e28-4df8-aad9-d08d19dc74e9"
+      ]
+    },
+    "53d5ac5d0fde7608e2d962506ed8431e7bb458231e8b0fccb9f4aada74bc5004": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "play_accepted": false,
+      "remaining_after": [
+        "c14bcef2-6d49-4430-86d0-e5a87ba442d9"
+      ],
+      "remaining_before": [
+        "c14bcef2-6d49-4430-86d0-e5a87ba442d9",
+        "e670d1c9-5e28-4df8-aad9-d08d19dc74e9"
+      ]
+    },
+    "5eaaff3f962864136c1b9f8936b6df9c8257d7d5d6f7c9755947fb0bf7a45a4a": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "play_accepted": false,
+      "remaining_after": [
+        "13a884b5-8970-4d71-9082-a8b6c8db9a01",
+        "21fa2442-6eac-4dce-a9cc-76f0053fdb8f",
+        "23d3e5fe-3f82-44cf-91a1-6646a12a0255",
+        "3a59c882-8bb8-49ba-862f-125020dd5bec",
+        "4c6a0c30-b547-4eff-8ff4-0ca25803c076",
+        "53f7c868-b03e-4fc2-8dcf-a75bbfa3272b",
+        "6130f22d-7901-4f9f-b777-27bb0dacc063",
+        "749d2994-44e7-40d3-8630-7bebed239e9e",
+        "75b73eb2-dafd-43db-9e96-7e1995d9849f",
+        "78db3190-59bc-4033-95bc-32d8ed872b6a",
+        "7d937265-02f5-4f2c-9fef-c5930e13b3be",
+        "80433c2c-5196-42e0-b9fa-d7b12783f5fd",
+        "87efff06-b6cb-4a8f-937b-e50e367fd896",
+        "a3f2c946-409f-4093-b4db-c954d3480a72",
+        "a54f0869-94c8-42af-9080-166efb9486a4",
+        "cbbe535b-12d6-4e6c-8b26-9220f06a1604",
+        "d403d1f3-5a92-4f4c-aff2-cff6a0b3b1ec",
+        "de2440de-e948-4811-903c-0bbe376ff64d",
+        "ec3d4466-547c-4e02-b1b5-a156ec4637e9",
+        "ee6099b0-fb1f-42f1-b862-7708c6e36d05"
+      ],
+      "remaining_before": [
+        "13a884b5-8970-4d71-9082-a8b6c8db9a01",
+        "21fa2442-6eac-4dce-a9cc-76f0053fdb8f",
+        "23d3e5fe-3f82-44cf-91a1-6646a12a0255",
+        "3a59c882-8bb8-49ba-862f-125020dd5bec",
+        "4c6a0c30-b547-4eff-8ff4-0ca25803c076",
+        "53f7c868-b03e-4fc2-8dcf-a75bbfa3272b",
+        "6130f22d-7901-4f9f-b777-27bb0dacc063",
+        "749d2994-44e7-40d3-8630-7bebed239e9e",
+        "75b73eb2-dafd-43db-9e96-7e1995d9849f",
+        "78db3190-59bc-4033-95bc-32d8ed872b6a",
+        "7d937265-02f5-4f2c-9fef-c5930e13b3be",
+        "80433c2c-5196-42e0-b9fa-d7b12783f5fd",
+        "87efff06-b6cb-4a8f-937b-e50e367fd896",
+        "a3f2c946-409f-4093-b4db-c954d3480a72",
+        "a54f0869-94c8-42af-9080-166efb9486a4",
+        "cbbe535b-12d6-4e6c-8b26-9220f06a1604",
+        "d403d1f3-5a92-4f4c-aff2-cff6a0b3b1ec",
+        "de2440de-e948-4811-903c-0bbe376ff64d",
+        "e670d1c9-5e28-4df8-aad9-d08d19dc74e9",
+        "ec3d4466-547c-4e02-b1b5-a156ec4637e9",
+        "ee6099b0-fb1f-42f1-b862-7708c6e36d05"
+      ]
+    },
+    "69ef08845ff11898720c37bdf3885e4c036bd22ededf1f6a6fd63e023c86c696": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "play_accepted": false,
+      "remaining_after": [],
+      "remaining_before": [
+        "e670d1c9-5e28-4df8-aad9-d08d19dc74e9"
+      ]
+    },
+    "7b72b3034e33f577c5087d50812f90310a274f0164935104719c780c7833f6bb": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "play_accepted": false,
+      "remaining_after": [],
+      "remaining_before": [
+        "e670d1c9-5e28-4df8-aad9-d08d19dc74e9"
+      ]
+    },
+    "7c6b7533b4bd6b753d151d50e101acf4647fa84cf3ccf076a2fd6bfaf50e74fd": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "play_accepted": false,
+      "remaining_after": [],
+      "remaining_before": [
+        "e670d1c9-5e28-4df8-aad9-d08d19dc74e9"
+      ]
+    },
+    "b88510e52efc663a6d24f8d6d3997d14c03bdc4814bd85af115dbb8c612ed29d": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "play_accepted": false,
+      "remaining_after": [
+        "d00ade82-caab-43c6-9756-6e9e6edfc519",
+        "df130616-8efe-42ed-a7f0-b58bef3f11c4"
+      ],
+      "remaining_before": [
+        "d00ade82-caab-43c6-9756-6e9e6edfc519",
+        "df130616-8efe-42ed-a7f0-b58bef3f11c4",
+        "e670d1c9-5e28-4df8-aad9-d08d19dc74e9"
+      ]
+    },
+    "be4c6a08adfefdbe6955cba4ffd4a51cc36eee2e87ddc5db9e3c3e8945bdfd25": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "play_accepted": false,
+      "remaining_after": [
+        "d00ade82-caab-43c6-9756-6e9e6edfc519"
+      ],
+      "remaining_before": [
+        "d00ade82-caab-43c6-9756-6e9e6edfc519",
+        "e670d1c9-5e28-4df8-aad9-d08d19dc74e9"
+      ]
+    },
+    "c27ab44d45145dbf46b4806f56b44dfc39e05bd248d795fb5a461165ae469c7a": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "play_accepted": false,
+      "remaining_after": [],
+      "remaining_before": [
+        "e670d1c9-5e28-4df8-aad9-d08d19dc74e9"
+      ]
+    },
+    "c7e3dec61f4c3e38ff9714b84873307255d70e3046535c76de00d13a003fef51": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "play_accepted": false,
+      "remaining_after": [],
+      "remaining_before": [
+        "e670d1c9-5e28-4df8-aad9-d08d19dc74e9"
+      ]
+    },
+    "d5676dc2aa8f86ff5e9aff2e4507c7c3ef4798eb513957626d5e7b7ae7e5034e": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "play_accepted": false,
+      "remaining_after": [],
+      "remaining_before": [
+        "e670d1c9-5e28-4df8-aad9-d08d19dc74e9"
+      ]
+    },
+    "f86971c9bd5b5b40708d56d67569952ed4208113da91f3461d3773cda78a1f6f": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "play_accepted": false,
+      "remaining_after": [],
+      "remaining_before": [
+        "e670d1c9-5e28-4df8-aad9-d08d19dc74e9"
+      ]
+    }
+  },
+  "base_commit": "9ffe615f6b810ba2275311f10cb1a8df84f1550a",
+  "clauses": [
+    {
+      "ability_kind": "spell_resolution_instruction",
+      "exception_review": null,
+      "face": 0,
+      "oracle_text": "Destroy all enchantments.",
+      "paragraph_id": "5a435bceca180db029117ea8bfc53e8acdfd411ff5905e0668b2ab1942bf1f29",
+      "quoted_nested_effects": [],
+      "review_status": "reviewed_inventory_not_qualification",
+      "reviewed_families": [
+        "definitions-and-characteristics"
+      ]
+    },
+    {
+      "ability_kind": "additional_or_alternative_cost_permission",
+      "exception_review": null,
+      "face": 0,
+      "oracle_text": "If you control a Forest, rather than pay this spell's mana cost, you may have each other player gain 6 life.",
+      "paragraph_id": "a60ccba8131e4fb86ca4181289f1a5b5c63a755aaed0553fad0f472f9918dbbf",
+      "quoted_nested_effects": [],
+      "review_status": "reviewed_inventory_not_qualification",
+      "reviewed_families": [
+        "combat-life-damage-and-counters",
+        "continuous-replacement-and-prohibition",
+        "costs-permissions-and-mana",
+        "definitions-and-characteristics"
+      ]
+    }
+  ],
+  "compiled_catalogues_sha256": {
+    "base": "f82d02745e791fea53efc84cf79eda14984a59283d166cead6e20be5b311173d",
+    "current": "5ca81347f81212a3d803aa5077f65b0d5649ce7b8d104c39dff4423ac2b3beb5"
+  },
+  "compiled_counts": {
+    "base": 190,
+    "current": 191
+  },
+  "copies_by_zone": {
+    "main": 0,
+    "sideboard": 29
+  },
+  "definition_complete_variants": {
+    "base": 307,
+    "current": 318
+  },
+  "face": {
+    "cmc": 4.0,
+    "color_identity": [
+      "G"
+    ],
+    "colors": [
+      "G"
+    ],
+    "keywords": [],
+    "layout": "normal",
+    "mana_cost": "{3}{G}",
+    "name": "Reverent Silence",
+    "oracle_text": "If you control a Forest, rather than pay this spell's mana cost, you may have each other player gain 6 life.\nDestroy all enchantments.",
+    "type_line": "Sorcery"
+  },
+  "frozen_variants": 1595,
+  "identity": "e670d1c9-5e28-4df8-aad9-d08d19dc74e9",
+  "inputs_sha256": {
+    "crates/mtg-cards/src/bilbo_family.rs": "7d7f3f30abb6edc44efdebce33d626626b2943ab75765d513ce6a6d8598d7ce9",
+    "crates/mtg-cards/src/brazen_borrower_family.rs": "43502a6311afa6cdbb8bb1dc50b4e0bd104453485db420648552d0eaac6bf6e5",
+    "crates/mtg-cards/src/cantrip_family.rs": "f25a5a151c79bf512a1265dc7bdfd0c3e8b313b1ca33d86fa9efe0bd5fad1f4c",
+    "crates/mtg-cards/src/chandra_family.rs": "b3443bcf3847a30a28252fed800d22bce3b5aba2d9edb4628168702758f89fe8",
+    "crates/mtg-cards/src/combat_family.rs": "ce105966a7c111df507fbe416a5ddb4ba3b5b2ad87a79ee853795d905648faca",
+    "crates/mtg-cards/src/damage_family.rs": "a01c25997d0f7f33f91046591e08186aada58810607b53b315d1301fc8592c3a",
+    "crates/mtg-cards/src/dauthi.rs": "f65ae55e9daf737bc9b8b5422df87297c35f495af72933a854ec20d5f9d7fa6e",
+    "crates/mtg-cards/src/delver_family.rs": "f3284d147209af50523dd0211c5748fcac5fb77b4b9a99b73081b453b3217361",
+    "crates/mtg-cards/src/devour.rs": "79b52b5f709445c95c58cb6c8cfb59616138cebfd04f0dc8ba092e1c806b60a8",
+    "crates/mtg-cards/src/engineered_explosives_family.rs": "40271b8d7936f2eb90a7a1cba3063a159b73463bdaf6f26f3877c3b90eb0972e",
+    "crates/mtg-cards/src/ethereal_forager_family.rs": "255c29c22bcbbbdb2a1699be332f6d32752a2d3a7d055e857daff025ec01dcdd",
+    "crates/mtg-cards/src/graveyard_lands_family.rs": "91cfaecf21c6ac41769648e845e8c8a82dd3ed774210902de0a870d1fdfd6ee0",
+    "crates/mtg-cards/src/gust.rs": "8ec7e44eac501d221a84987b14dec38b70d1ee3a762fe957f088c7d0e28bd0ec",
+    "crates/mtg-cards/src/interaction_family.rs": "dcc78a6fc416c06f4aa66f0c1d817c71c546a1b8cb3c8bbee31b5e4ac8f5fd03",
+    "crates/mtg-cards/src/kaito_family.rs": "4be6a3c550d286514373d63fc6f4f3f6eec3beee3fc628ecb4cb33ca5955490e",
+    "crates/mtg-cards/src/lib.rs": "919a3c7f6a9fd86b9e4fa7f7af6fefb806a65652de66a698ebf376b6f60741bb",
+    "crates/mtg-cards/src/mill_watchers.rs": "2bcbfa262120df542f3147bc20aad476419648140f3b1f9ce04238363b72a234",
+    "crates/mtg-cards/src/soul_guide_lantern_family.rs": "2b2d73985025feb001a50443ba8d3af14506cf87cee5538f80c5a1e1769a2c48",
+    "crates/mtg-cards/src/spells_tokens_family.rs": "2d56ec2e24ce4df44743f168f87995b076e1b73792aa29b240ce25c5f37f834d",
+    "crates/mtg-cards/src/tamiyo_family.rs": "861a1b02c07519be75ac56164799cd565d9a94e134e5d9717285abbb6a254e5f",
+    "data/card-matrix.json": "931ac221c271346c716d2b3dca30941e58a0cc63d3e9ce372561c89615997d78",
+    "data/card-mechanic-reviews.json": "665ce1729a11533be5894afc52684442cd2d971958bb0dbebd150cb659168c23",
+    "data/oracle/bulk-catalog.json": "786ae95c0491fc5f7ca4fbe1bef71e4c94419bdd0c1504e70d5c1344dc6bef32",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "data/selected-pool/frozen/admission.json": "056efdecf57ca03e52dfefb4100c77df070197c1ffe5d8540df2a7646c74b19b",
+    "data/selected-pool/frozen/pool.json": "1518509729c55dcf65edba97e3452e55fbb26f9305b3bf1642ac38888907bf13",
+    "data/selected-pool/frozen/reviewed-oracle-paragraphs.json": "75a40e51df319cd4cc2fb7499eb7da407b46a570b2522afd64a3b5d0a095cc9a",
+    "docs/GRILL_2026_11_14_rust_mtg/legacy-scope/provisional-card-names.txt": "4598b6dddaaef569171064c81b7fb5174bd98d89e04d25bb0871a5d881d5b138",
+    "docs/coverage/c03/backlog.json": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b",
+    "fixtures/reverent-silence/windows.json": "a4ea9792cca246e4706bfd5f500ce76cdce4fd6d3bef9b22c013bdfb0b4aa05f",
+    "tickets/parallel-implementation/selected/card-e670d1c9-5e28-4df8-aad9-d08d19dc74e9.md": "1e3f2ba3868cd9240d675540318d13e972c21cf24272e9c14bde11a2355f1d82"
+  },
+  "missing_definition_histograms": {
+    "base": {
+      "0": 307,
+      "1": 37,
+      "2": 16,
+      "3": 6,
+      "5": 1,
+      "6": 4,
+      "7": 15,
+      "8": 57,
+      "9": 77,
+      "10": 116,
+      "11": 97,
+      "12": 100,
+      "13": 71,
+      "14": 69,
+      "15": 48,
+      "16": 44,
+      "17": 43,
+      "18": 34,
+      "19": 31,
+      "20": 38,
+      "21": 32,
+      "22": 75,
+      "23": 100,
+      "24": 80,
+      "25": 63,
+      "26": 21,
+      "27": 11,
+      "30": 1,
+      "56": 1
+    },
+    "current": {
+      "0": 318,
+      "1": 28,
+      "2": 15,
+      "3": 5,
+      "5": 1,
+      "6": 4,
+      "7": 15,
+      "8": 57,
+      "9": 77,
+      "10": 116,
+      "11": 97,
+      "12": 100,
+      "13": 71,
+      "14": 69,
+      "15": 48,
+      "16": 44,
+      "17": 43,
+      "18": 34,
+      "19": 31,
+      "20": 39,
+      "21": 31,
+      "22": 75,
+      "23": 100,
+      "24": 80,
+      "25": 63,
+      "26": 21,
+      "27": 11,
+      "30": 1,
+      "56": 1
+    }
+  },
+  "new_definition_complete_variants": {
+    "0d53c0c58445fc355f0d59209f3cf5523bf826236622a668717247125f341021": [
+      "Hogaak Tempo"
+    ],
+    "3ae7291c8a1d3ddfafcf8f5d59d80a7a0bc8798d5175c1103c330cec48b3cfeb": [
+      "Hogaak Tempo"
+    ],
+    "4387140ccb98453f8f39ad7012fda6a4edf5a905996be5f8b2a4f7bd8fcb01dc": [
+      "Hogaak Tempo"
+    ],
+    "465485f2987aa6319711ef8f92d9c0cd717d05302bcb305e00a8b878db8c1383": [
+      "Hogaak Tempo"
+    ],
+    "69ef08845ff11898720c37bdf3885e4c036bd22ededf1f6a6fd63e023c86c696": [
+      "Hogaak Tempo"
+    ],
+    "7b72b3034e33f577c5087d50812f90310a274f0164935104719c780c7833f6bb": [
+      "Hogaak Tempo"
+    ],
+    "7c6b7533b4bd6b753d151d50e101acf4647fa84cf3ccf076a2fd6bfaf50e74fd": [
+      "Hogaak Tempo"
+    ],
+    "c27ab44d45145dbf46b4806f56b44dfc39e05bd248d795fb5a461165ae469c7a": [
+      "Hogaak Tempo"
+    ],
+    "c7e3dec61f4c3e38ff9714b84873307255d70e3046535c76de00d13a003fef51": [
+      "Hogaak Tempo"
+    ],
+    "d5676dc2aa8f86ff5e9aff2e4507c7c3ef4798eb513957626d5e7b7ae7e5034e": [
+      "Hogaak Tempo"
+    ],
+    "f86971c9bd5b5b40708d56d67569952ed4208113da91f3461d3773cda78a1f6f": [
+      "Hogaak Tempo"
+    ]
+  },
+  "oracle_source_binding": {
+    "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "object_sha256": "88ed05ce0a86d865ffb6c5ae1e3ee4092325eeccbd5c4230a2c8768a827ed9a2",
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "uri": "https://api.scryfall.com/cards/b82d3432-2167-4a65-8221-cb7b338e60d0"
+  },
+  "owner_ticket": "tickets/parallel-implementation/selected/card-e670d1c9-5e28-4df8-aad9-d08d19dc74e9.md",
+  "qualification_granted": false,
+  "rules_paragraphs_sha256": {
+    "115.10": "3df74ae81adc6bda8f6c76425b784c25f38b092571b375c4a77e0f615b1daf4e",
+    "118.11": "ad24a420df20d92ca5fbd42e90f505b4ea1d8126231c8e2a16fc847d6c84f4d9",
+    "118.9a": "7d180f17f3a2e0aefa7f632b68c648a2a736670e8d1b3f57cbdaefbff78b37e7",
+    "118.9c": "3f41795d46456dfcc03accd263447db298db7afec3487601dd32d4914445a044",
+    "118.9d": "cbd13ff75327a7c370c093c9852532b3c93e22626ffa9b1a07fc1701b8d12647",
+    "119.7": "cab45117bad2a07f783f33d86c707d73641ca4511b0b619fcb52a9bae19b2d94",
+    "205.3i": "4466319b890f79855f4bf43526da38123b1810526e9e41d043529cdf8a058158",
+    "305.7": "3732d69b3e76433c44012b7115887183536ee53426116aebc2ce50145425db52",
+    "307.1": "d476073b3ea516d800daaad6729a146d2eb2d4a01dd767bfc7e2c370dfe2d725",
+    "400.3": "16c56515612de5e8c2dec35fe556c3c60296c21cabdefaf8f0dc3a2f02a4da1b",
+    "400.7": "cecd4e29bd49598e6b268456385ca119beff77fc43dac8121de5fcdeb5024e98",
+    "601.2b": "b29d06932bab059464552b9ff28166320206bd0def60de3639b155e1798308b2",
+    "601.2e": "5018bdf165a44b908061d10b22018f6e9d5772fa60fbcd97dbc22f428cceec1e",
+    "601.2f": "0e5bab9baa20723de7bca986f8aad67092fb5cb90121850d21971bc7c6ec7df8",
+    "601.2g": "2e1360bd5e7e13b76ca1eb35e53e1958252a84074b0d270c0d7c697834e5c24e",
+    "601.2h": "2e288961acdbc8a8f9b787d9b9b45585aa0d0abec6c496033750f078cf76727f",
+    "608.2c": "44f2057e47f7054f6c4561dbee417fc1df2b984260409fc6564c9dd073551678",
+    "613.1d": "a35adc2c8389013ba540687337d2dacf287d5328957c3951a39964c09cb7bf03",
+    "614.17b": "2f2f2a3e935a472cc49cdd390a496f691fae872f9fa69e4e91bcf489d69fb568",
+    "701.8a": "8b1e29d305c15856a6bacedfe2ea33dcaa949fddad656aee3ab38a16131d7b0f",
+    "701.8c": "55e13d2c518ef47679dfc17c55bffaca3aed23e718b2bdcf42d936f5d1f3a7f1",
+    "702.12b": "3c72b30ca93aaaeda1592032e9e16fdae6d266f09237da5c8d9593311e48243c"
+  },
+  "selected_definitions": {
+    "base": 144,
+    "current": 145
+  },
+  "selected_identities": 745
+}

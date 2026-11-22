@@ -112,6 +112,8 @@ mod pyroclasm;
 mod red_elemental_blast;
 #[path = "q02_replicate_divided_tests.rs"]
 mod replicate_divided;
+#[path = "reverent_silence_tests.rs"]
+mod reverent_silence;
 #[path = "rough_tumble_tests.rs"]
 mod rough_tumble;
 #[path = "sheoldreds_edict_tests.rs"]
