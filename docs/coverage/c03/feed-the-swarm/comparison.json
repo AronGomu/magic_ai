@@ -1,0 +1,210 @@
+{
+  "matches_by_engine": {
+    "forge": 16,
+    "xmage": 16
+  },
+  "native_pins": {
+    "forge": "75a77f431f84c32dda05c43a44980acbaef872f0",
+    "xmage": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8"
+  },
+  "project_commits": {
+    "forge": "cea417c4c0516614d57273dd550bf1a1eda7e86d",
+    "rust": "cea417c4c0516614d57273dd550bf1a1eda7e86d",
+    "xmage": "cea417c4c0516614d57273dd550bf1a1eda7e86d"
+  },
+  "windows": [
+    {
+      "differences": {
+        "forge": {},
+        "xmage": {}
+      },
+      "sha256": {
+        "forge": "5a0d291df0fdad8316f7df39529e96c42f77e08b11d9ee34e78159341d64fa1f",
+        "rust": "90d18645bbe9cd969f8e55e0e00385974e328a105e2e032251c3300165c6dd95",
+        "xmage": "5a0d291df0fdad8316f7df39529e96c42f77e08b11d9ee34e78159341d64fa1f"
+      },
+      "window": "creature-land-One"
+    },
+    {
+      "differences": {
+        "forge": {},
+        "xmage": {}
+      },
+      "sha256": {
+        "forge": "5a0d291df0fdad8316f7df39529e96c42f77e08b11d9ee34e78159341d64fa1f",
+        "rust": "90d18645bbe9cd969f8e55e0e00385974e328a105e2e032251c3300165c6dd95",
+        "xmage": "5a0d291df0fdad8316f7df39529e96c42f77e08b11d9ee34e78159341d64fa1f"
+      },
+      "window": "creature-land-Two"
+    },
+    {
+      "differences": {
+        "forge": {},
+        "xmage": {}
+      },
+      "sha256": {
+        "forge": "4beec0226316dca27b854361c2fc7c771e242070642884cd391aa377e63c260b",
+        "rust": "f51a7bcd7c3fc7426f4cb7136952bf7486e28d0bc3de65cf8466b7df9147d561",
+        "xmage": "4beec0226316dca27b854361c2fc7c771e242070642884cd391aa377e63c260b"
+      },
+      "window": "enchantment-One"
+    },
+    {
+      "differences": {
+        "forge": {},
+        "xmage": {}
+      },
+      "sha256": {
+        "forge": "4beec0226316dca27b854361c2fc7c771e242070642884cd391aa377e63c260b",
+        "rust": "f51a7bcd7c3fc7426f4cb7136952bf7486e28d0bc3de65cf8466b7df9147d561",
+        "xmage": "4beec0226316dca27b854361c2fc7c771e242070642884cd391aa377e63c260b"
+      },
+      "window": "enchantment-Two"
+    },
+    {
+      "differences": {
+        "forge": {},
+        "xmage": {}
+      },
+      "sha256": {
+        "forge": "bee29e0492e232b4739cdcaa3d29b8396fb89fe6889c9e54f46329bc27f946bc",
+        "rust": "b20142ccc011d89dfc04a99d54a2415bc3f3bbd2055638b2387ab36206c1ca59",
+        "xmage": "bee29e0492e232b4739cdcaa3d29b8396fb89fe6889c9e54f46329bc27f946bc"
+      },
+      "window": "gained-hexproof-One"
+    },
+    {
+      "differences": {
+        "forge": {},
+        "xmage": {}
+      },
+      "sha256": {
+        "forge": "bee29e0492e232b4739cdcaa3d29b8396fb89fe6889c9e54f46329bc27f946bc",
+        "rust": "b20142ccc011d89dfc04a99d54a2415bc3f3bbd2055638b2387ab36206c1ca59",
+        "xmage": "bee29e0492e232b4739cdcaa3d29b8396fb89fe6889c9e54f46329bc27f946bc"
+      },
+      "window": "gained-hexproof-Two"
+    },
+    {
+      "differences": {
+        "forge": {},
+        "xmage": {}
+      },
+      "sha256": {
+        "forge": "18bd02c99cfec859d609e00df499adedeb46994fe164a8fe5aea19ffba51a589",
+        "rust": "55a900723c3546fafd5aaa8a496252158bc706de4d710506ad1ee588327adaa2",
+        "xmage": "18bd02c99cfec859d609e00df499adedeb46994fe164a8fe5aea19ffba51a589"
+      },
+      "window": "graveyard-replacement-One"
+    },
+    {
+      "differences": {
+        "forge": {},
+        "xmage": {}
+      },
+      "sha256": {
+        "forge": "18bd02c99cfec859d609e00df499adedeb46994fe164a8fe5aea19ffba51a589",
+        "rust": "55a900723c3546fafd5aaa8a496252158bc706de4d710506ad1ee588327adaa2",
+        "xmage": "18bd02c99cfec859d609e00df499adedeb46994fe164a8fe5aea19ffba51a589"
+      },
+      "window": "graveyard-replacement-Two"
+    },
+    {
+      "differences": {
+        "forge": {},
+        "xmage": {}
+      },
+      "sha256": {
+        "forge": "f1f20bff26a2e72868dd74da3cc8a11347bfc1a91cfcaaf32acc6eba1ee8037f",
+        "rust": "14ae9864772825555a73a40227fae48dcbb3c42362597f7d38e2d189fe44dd9a",
+        "xmage": "f1f20bff26a2e72868dd74da3cc8a11347bfc1a91cfcaaf32acc6eba1ee8037f"
+      },
+      "window": "indestructible-One"
+    },
+    {
+      "differences": {
+        "forge": {},
+        "xmage": {}
+      },
+      "sha256": {
+        "forge": "f1f20bff26a2e72868dd74da3cc8a11347bfc1a91cfcaaf32acc6eba1ee8037f",
+        "rust": "14ae9864772825555a73a40227fae48dcbb3c42362597f7d38e2d189fe44dd9a",
+        "xmage": "f1f20bff26a2e72868dd74da3cc8a11347bfc1a91cfcaaf32acc6eba1ee8037f"
+      },
+      "window": "indestructible-Two"
+    },
+    {
+      "differences": {
+        "forge": {},
+        "xmage": {}
+      },
+      "sha256": {
+        "forge": "c236a7c7fd768448044f3e62acecbd326660a9a92f5c4d27604e1d4d2273df78",
+        "rust": "3c8f8a5bbb659102fd0692446eb62df45566feb60e5580928a6adf7fd02ac0ee",
+        "xmage": "c236a7c7fd768448044f3e62acecbd326660a9a92f5c4d27604e1d4d2273df78"
+      },
+      "window": "opposing-types-One"
+    },
+    {
+      "differences": {
+        "forge": {},
+        "xmage": {}
+      },
+      "sha256": {
+        "forge": "c236a7c7fd768448044f3e62acecbd326660a9a92f5c4d27604e1d4d2273df78",
+        "rust": "3c8f8a5bbb659102fd0692446eb62df45566feb60e5580928a6adf7fd02ac0ee",
+        "xmage": "c236a7c7fd768448044f3e62acecbd326660a9a92f5c4d27604e1d4d2273df78"
+      },
+      "window": "opposing-types-Two"
+    },
+    {
+      "differences": {
+        "forge": {},
+        "xmage": {}
+      },
+      "sha256": {
+        "forge": "3a860eb3d141de6ddd30ca076398b72830fcafc3a1ff3a5fbb6484a2e9fe9538",
+        "rust": "e2aecb885b3c81fc1fa7166db2325208e000b08f2559625dc33c4eb05fbad1c4",
+        "xmage": "3a860eb3d141de6ddd30ca076398b72830fcafc3a1ff3a5fbb6484a2e9fe9538"
+      },
+      "window": "regeneration-One"
+    },
+    {
+      "differences": {
+        "forge": {},
+        "xmage": {}
+      },
+      "sha256": {
+        "forge": "3a860eb3d141de6ddd30ca076398b72830fcafc3a1ff3a5fbb6484a2e9fe9538",
+        "rust": "e2aecb885b3c81fc1fa7166db2325208e000b08f2559625dc33c4eb05fbad1c4",
+        "xmage": "3a860eb3d141de6ddd30ca076398b72830fcafc3a1ff3a5fbb6484a2e9fe9538"
+      },
+      "window": "regeneration-Two"
+    },
+    {
+      "differences": {
+        "forge": {},
+        "xmage": {}
+      },
+      "sha256": {
+        "forge": "c96018117b5e0100612396eeb7ca73b3a10bd131072554691402a4ded8f308b5",
+        "rust": "98e2f9d33cf72cd8c170201483721478709c714d6611f3f266d9ec1f08667235",
+        "xmage": "c96018117b5e0100612396eeb7ca73b3a10bd131072554691402a4ded8f308b5"
+      },
+      "window": "target-left-One"
+    },
+    {
+      "differences": {
+        "forge": {},
+        "xmage": {}
+      },
+      "sha256": {
+        "forge": "c96018117b5e0100612396eeb7ca73b3a10bd131072554691402a4ded8f308b5",
+        "rust": "98e2f9d33cf72cd8c170201483721478709c714d6611f3f266d9ec1f08667235",
+        "xmage": "c96018117b5e0100612396eeb7ca73b3a10bd131072554691402a4ded8f308b5"
+      },
+      "window": "target-left-Two"
+    }
+  ],
+  "windows_sha256": "e13efe9200ee42eb49c03c4259c2466d3422bc6019317ed7426cf50c16c013f0"
+}

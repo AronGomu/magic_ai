@@ -253,6 +253,10 @@ pub enum Effect {
         types: BTreeSet<CardType>,
         maximum_mana_value: Option<u32>,
     },
+    /// Destroy an opposing permanent of any listed type, then lose life equal to its mana value.
+    DestroyOpponentPermanentAndLoseLife {
+        types: BTreeSet<CardType>,
+    },
     DestroyNonOutlawCreature,
     RevealHandDiscardNonland {
         life_loss: u16,
@@ -2784,6 +2788,25 @@ impl<'a> Game<'a> {
                                             ],
                                         );
                                     }
+                                    Effect::DestroyOpponentPermanentAndLoseLife { .. } => {
+                                        let Target::Object(id) = target else {
+                                            unreachable!()
+                                        };
+                                        // CR 608.2h: use current information if it stayed on the
+                                        // battlefield, or its last battlefield mana value if it left.
+                                        let last_mana_value =
+                                            s.mana_value(self.definitions, &s.state.objects[&id]);
+                                        destruction::destroy(self.definitions, s, &[id])?;
+                                        let amount = s
+                                            .state
+                                            .objects
+                                            .get(&id)
+                                            .filter(|object| object.zone == Zone::Battlefield)
+                                            .map_or(last_mana_value, |object| {
+                                                s.mana_value(self.definitions, object)
+                                            });
+                                        life::lose(s, spell.controller, amount)?;
+                                    }
                                     Effect::DestroyArtifact
                                     | Effect::DestroyArtifactOrEnchantment
                                     | Effect::DestroyPermanentOfColor { .. }
@@ -3155,6 +3178,13 @@ fn spell_target(
                             || continuous::nonbasic(definitions, &s.state, id))
                 })
             }
+            (Effect::DestroyOpponentPermanentAndLoseLife { types }, Target::Object(id)) => {
+                s.state.objects.get(&id).is_some_and(|o| {
+                    o.zone == Zone::Battlefield
+                        && o.controller != source.controller
+                        && !types.is_disjoint(&continuous::types(definitions, &s.state, id))
+                })
+            }
             (Effect::ExchangeControlForEnergy { .. }, Target::Object(id)) => {
                 damageable::is_type(definitions, &s.state, id, CardType::Creature)
                     && s.state.objects[&id].controller != source.controller
@@ -3217,6 +3247,7 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
         }
         Effect::Enchant
         | Effect::DestroyOpponentPermanentThenMaySearchLand
+        | Effect::DestroyOpponentPermanentAndLoseLife { .. }
         | Effect::ExchangeControlForEnergy { .. }
         | Effect::ReturnOpponentNonlandPermanent
         | Effect::ReturnOpponentNonlandPermanentWithGift { .. }

@@ -42,6 +42,8 @@ mod engineered_explosives;
 mod ethereal_forager;
 #[path = "q02_falls_tests.rs"]
 mod falls;
+#[path = "feed_the_swarm_tests.rs"]
+mod feed_the_swarm;
 #[path = "fire_magic_tests.rs"]
 mod fire_magic;
 #[path = "flusterstorm_tests.rs"]

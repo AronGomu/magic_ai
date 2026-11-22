@@ -82,6 +82,20 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         );
         defs.insert(
+            "Feed the Swarm".into(),
+            Definition::TargetedSpell {
+                cost: ManaCost {
+                    required: [0, 0, 1, 0, 0, 0],
+                    generic: 1,
+                    ..Default::default()
+                },
+                timing: SpellTiming::Sorcery,
+                effect: Effect::DestroyOpponentPermanentAndLoseLife {
+                    types: [CardType::Creature, CardType::Enchantment].into(),
+                },
+            },
+        );
+        defs.insert(
             "Strategic Betrayal".into(),
             Definition::TargetedSpell {
                 cost: ManaCost {

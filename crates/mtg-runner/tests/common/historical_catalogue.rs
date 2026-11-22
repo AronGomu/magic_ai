@@ -29,6 +29,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Eon Hub",
         "Engineered Explosives",
         "Ethereal Forager",
+        "Feed the Swarm",
         "Fire Magic",
         "Fish Token",
         "Grafdigger's Cage",

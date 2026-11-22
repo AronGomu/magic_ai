@@ -1,0 +1,255 @@
+{
+  "aligned_projection_count_per_engine": {
+    "forge": 16,
+    "xmage": 16
+  },
+  "base_commit": "5420fe083dbde388d8b73d81cbd37cf9b4b6649f",
+  "binaries_sha256": [
+    "09dfddb3157d4cc3d0d8da1e9b7970d632961d13a348f928889b86cec8dd43c3  mtg-runner",
+    "56c0939d4848458035f545d627dc1d455fa2bed07f55ef44cdae0419b5de07d2  mtg-desktop"
+  ],
+  "coverage": {
+    "frozen_pool": "Verified reviewed selected-pool freeze; parent acceptance pending",
+    "generated_c03": "{\n  \"cards\": 745,\n  \"deck_gates\": 20,\n  \"generated_files\": 846,\n  \"mechanics\": 8,\n  \"new_cards\": 712,\n  \"objects\": 67,\n  \"qualification_granted\": false,\n  \"reused_card_owners\": 33,\n  \"variants\": 1595\n}",
+    "python_tests": 35,
+    "verified_historical_sources": 94
+  },
+  "headless_readers": {
+    "desktop_inspections_verified": 20,
+    "desktop_perspectives_verified": 188,
+    "engine_source_hash": "08e2593f68d0ea15e2fe4c90b4c58b40e75e7b68d97b2910e4cb2d7a671d92c2",
+    "runner_checkpoints_verified": 94,
+    "runner_recordings_verified": 20,
+    "stock_definitions_content_hash": "da4aa5d21b618de961d2e23a754e89fcca422c0032b5828d7e636b2209c0c3bc",
+    "tampered_payloads_rejected_by_both_readers": [
+      "illegal-player-target",
+      "wrong-second-seat-observation"
+    ]
+  },
+  "isolation": {
+    "desktop_input": "application-local AccessKit in the in-memory egui harness",
+    "host_workspace_focus_or_input_used": false,
+    "native_surface": "headless JVMs with disposable reference source trees and private runtime paths",
+    "rust_build_lock": [
+      "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+      "Queued:2026-11-22T17:21:11Z",
+      "Acquired:2026-11-22T17:22:34Z",
+      "Released:2026-11-22T17:29:52Z"
+    ]
+  },
+  "native": {
+    "forge": {
+      "adapter_input_sha256": "660a87a48973158ddb0d017ff748aad56100366f814a6b3061013fb09a9ba703",
+      "build_lock": [
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+        "Queued:2026-11-22T17:21:43Z",
+        "Acquired:2026-11-22T17:32:31Z",
+        "Released:2026-11-22T17:33:07Z"
+      ],
+      "direct_originals": [],
+      "junit_reports_sha256": {
+        "TEST-forge.ai.simulation.MagicAiFeedTheSwarmTest.xml": "0ed4084be6d15a9821ad0379c1d9a0c94fc16e83de0527078f14daf03661aaa4"
+      },
+      "native_source_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78  -",
+      "native_sources_sha256": [
+        "d7cf785e9a29d304618abd3af8378f74e83bcf9179763cb5e40c299f20c7079f  forge-gui/res/cardsfolder/f/feed_the_swarm.txt",
+        "b41e0311f70db6b84c2c637ef180d359dcf3c3d35f050a824e8417ecf882cda5  forge-gui/res/cardsfolder/m/mending_touch.txt",
+        "084155d6bd4e8cc59314f6405de9e6da95cd5cd04a28d59c9fdfa3269c5da27f  forge-gui/res/cardsfolder/l/lazotep_plating.txt",
+        "48c92ec84b43bd661a38f4ae6f1aff87d90f9c85df7dfefa16ae7983778f0bbe  forge-game/src/main/java/forge/game/GameAction.java",
+        "390ac7f3848ce155f54427cb1b453aa04a699c73bdde1f74e919ec40f117f1e0  forge-game/src/main/java/forge/game/ability/effects/DestroyEffect.java",
+        "ae0001f5a8a5f927a593e9d7d4b5b904bc773c89a0c35c4f480cafbf0d27e3d6  forge-game/src/main/java/forge/game/ability/effects/LifeLoseEffect.java"
+      ],
+      "pin": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "selector": "MagicAiFeedTheSwarmTest",
+      "tests": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 16
+      }
+    },
+    "xmage": {
+      "adapter_input_sha256": "09e9bb5f88dfbb42320871043f5d77739e0777e166574e5363672c36c7eb793c",
+      "build_lock": [
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+        "Queued:2026-11-22T17:21:15Z",
+        "Acquired:2026-11-22T17:31:06Z",
+        "Released:2026-11-22T17:32:31Z"
+      ],
+      "direct_originals": [
+        "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8:Mage.Tests/src/test/java/org/mage/test/cards/copy/CopySpellTest.java:1089:        addCard(Zone.HAND, playerB, \"Feed the Swarm\"); // {1}{B}",
+        "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8:Mage.Tests/src/test/java/org/mage/test/cards/copy/CopySpellTest.java:1095:        castSpell(2, PhaseStep.PRECOMBAT_MAIN, playerB, \"Feed the Swarm\", \"Ink-Treader Nephilim\");"
+      ],
+      "junit_reports_sha256": {
+        "TEST-org.mage.test.cards.copy.CopySpellTest.xml": "ff60b7dd9851d73f923bf8d57a2a0f805a52f1159b488517509088a5b52b73f5",
+        "TEST-org.mage.test.magicai.MagicAiFeedTheSwarmTest.xml": "aa249fc1d8e85de7b2d96422cc13a7ef372b410b890dc050b4120b192e5be349"
+      },
+      "native_source_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d  -",
+      "native_sources_sha256": [
+        "68cb74526dc8bde86b4c3852d4ba4bef894362888a85872fc085c644b0ca9b8a  Mage.Sets/src/mage/cards/f/FeedTheSwarm.java",
+        "44194d830233b66bde15886299d849aaff3fb0b7c33700a801cef4dce4198d78  Mage.Sets/src/mage/cards/m/MendingTouch.java",
+        "5064925c16c4beea099fbb92cd857ffab42fea4eb7e77b6e7e78790cc46d70a8  Mage.Sets/src/mage/cards/l/LazotepPlating.java",
+        "96c8a5a1faa60e274501281b393d613a6bea4ee9170dccf36c1378f61ce8640b  Mage.Tests/src/test/java/org/mage/test/cards/copy/CopySpellTest.java"
+      ],
+      "pin": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "selector": "MagicAiFeedTheSwarmTest,CopySpellTest#test_CopyForEachItCouldTarget_LegalForOriginalSpellController",
+      "tests": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 1,
+        "tests": 17
+      }
+    }
+  },
+  "raw_evidence_sha256": "1d48e8e36652c47a3ea74c2803a8764ae32cf395b93140bc90dd16ebcdb88110",
+  "recordings": {
+    "byte_identical_second_run": true,
+    "stock_catalogue": 20,
+    "strict_checkpoints": 154,
+    "test_fixture_catalogue": 6
+  },
+  "retained_limitations": [
+    "The direct XMage Ink-Treader Nephilim original is upstream @Ignore and was skipped.",
+    "The pinned XMage implementation orders life loss before destruction. The authored projections compare checkpoints around resolution.",
+    "The Rust regeneration window uses a test-only Mending Touch definition. The control and type change responses also use test-only definitions.",
+    "Independent whole-card review and a live human desktop acceptance session remain open.",
+    "Production admission and A01 paired full matches, exact sideboarding, worker-count parity, and resumed traces remain open."
+  ],
+  "rust_commands": {
+    "binaries": {
+      "command": "cargo build --offline --locked -p mtg-runner -p mtg-desktop --bins",
+      "exit": 0,
+      "log_sha256": "bcc2161d9300cfd7ba322ed81e59faedaab9bf2df9f0029069785a1100f6536c"
+    },
+    "cards-policy-replay": {
+      "command": "cargo test --offline --locked -p mtg-cards -p mtg-policy -p mtg-replay --tests",
+      "exit": 0,
+      "log_sha256": "cbe542a300dd55e75ebe8692f5906bb8b3823d4cd0392a852039ed01235f0f6c"
+    },
+    "catalogue-base": {
+      "command": "catalogue /var/tmp/feed-the-swarm-validation.GbyYP0/feed-the-swarm-base.G5xB7I/target /var/tmp/feed-the-swarm-validation.GbyYP0/feed-the-swarm-base.G5xB7I/base-catalogue /var/tmp/feed-the-swarm-validation.GbyYP0/rust/base-catalogue.txt",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "catalogue-base-build": {
+      "command": "env CARGO_TARGET_DIR=/var/tmp/feed-the-swarm-validation.GbyYP0/feed-the-swarm-base.G5xB7I/target cargo build --offline --locked --manifest-path /var/tmp/feed-the-swarm-validation.GbyYP0/feed-the-swarm-base.G5xB7I/Cargo.toml -p mtg-cards",
+      "exit": 0,
+      "log_sha256": "a38299ec3c6aaa23f28e8b158db96a97f490cbd3cd43385280286f73280fa48a"
+    },
+    "catalogue-current": {
+      "command": "catalogue /var/tmp/feed-the-swarm-validation.GbyYP0/target /var/tmp/feed-the-swarm-validation.GbyYP0/feed-the-swarm-base.G5xB7I/current-catalogue /var/tmp/feed-the-swarm-validation.GbyYP0/rust/current-catalogue.txt",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "catalogue-current-build": {
+      "command": "cargo build --offline --locked -p mtg-cards",
+      "exit": 0,
+      "log_sha256": "af1d2cf35aacaf94dd1c8a40bb1eb81981171b00ae7b6668106f5acb3a38e60c"
+    },
+    "clippy": {
+      "command": "cargo clippy --offline --locked --workspace --all-targets --all-features -- -D warnings",
+      "exit": 0,
+      "log_sha256": "bb50e8778f226860e46dba1a2112e38e0971d721c1b11e9192f2fe6a45a5e779"
+    },
+    "coverage": {
+      "command": "env PYTHONPATH=/home/aron/.t3/worktrees/Magic_AI/t3-3df36582-4476ffe62b8c9f37/tools python3 -m unittest test_coverage_index test_coverage_reconcile test_c03_backlog test_selected_pool_freeze",
+      "exit": 0,
+      "log_sha256": "eb4cc961d6c38be768bff573adb8547b4926ec26f51a24cd70dfd1d2e5638dd1"
+    },
+    "desktop": {
+      "command": "cargo test --offline --locked -p mtg-desktop --features gui-tests --test decision_forms --test replay",
+      "exit": 0,
+      "log_sha256": "b3b008596fd9d4baaa56f113c2d1e1e59855a76feaf0ac787b279cd75f4e5fd9"
+    },
+    "focused": {
+      "command": "focused /var/tmp/feed-the-swarm-validation.GbyYP0/rust",
+      "exit": 0,
+      "log_sha256": "8f430fb7c428f0e47ab83c2fa826ecbef69f3e8574ae267f1bc8534bab6b1f3e"
+    },
+    "formatting": {
+      "command": "cargo fmt --all -- --check",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "frozen-pool": {
+      "command": "python3 tools/freeze_selected_pool.py --verify data/selected-pool/frozen",
+      "exit": 0,
+      "log_sha256": "bdc8cd9729634c8da227111217797615486d5b283bbf364115396f9b884b20d7"
+    },
+    "generated-c03": {
+      "command": "python3 tools/generate_c03_backlog.py --verify",
+      "exit": 0,
+      "log_sha256": "9a34e4f2ece79c2c6a8fe4970351347b55f08998541645baf53afee2b3753367"
+    },
+    "historical-replays": {
+      "command": "cargo test --offline --locked -p mtg-runner --test bowmasters --test devour --test gust --test mill_watchers --test pashalik --test radiation --test supplier",
+      "exit": 0,
+      "log_sha256": "54d69a85e2e9143c9cfbdc32caeb4cf57b66c9e8818d31e4d1eb23417c51d9f3"
+    },
+    "identity": {
+      "command": "python3 tools/feed-the-swarm/audit.py identity /var/tmp/feed-the-swarm-validation.GbyYP0/rust/base-catalogue.txt /var/tmp/feed-the-swarm-validation.GbyYP0/rust/current-catalogue.txt /var/tmp/feed-the-swarm-validation.GbyYP0/rust/identity-a01.json",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "libraries": {
+      "command": "cargo test --offline --locked --workspace --lib",
+      "exit": 0,
+      "log_sha256": "1c03e7572ce5b59e085169c05871e67dd1e577e1f421438122966f2b7f76a3c1"
+    },
+    "preserved-coverage": {
+      "command": "python3 tools/verify_coverage_reconcile.py --mode historical",
+      "exit": 0,
+      "log_sha256": "6aefc63ed127804265f4444669ff14ccc35f6e932d7b0cfa1207b4414165ecdb"
+    },
+    "repeat": {
+      "command": "focused /var/tmp/feed-the-swarm-validation.GbyYP0/rust/repeat",
+      "exit": 0,
+      "log_sha256": "11a87b8ddc202bca5572ed286426d5776cc929b2290d7c29ab9c6f6f4c3f3cb0"
+    },
+    "replay-readers": {
+      "command": "python3 tools/feed-the-swarm/verify-replays.py /var/tmp/feed-the-swarm-validation.GbyYP0/rust /var/tmp/feed-the-swarm-validation.GbyYP0/target/debug",
+      "exit": 0,
+      "log_sha256": "42756328695d4561c3c5cbb0f1da0a831203687df6ce45ee7cab7a0cd4cca87f"
+    },
+    "resolution-copy": {
+      "command": "cargo test --offline --locked -p mtg-core --lib destruction_life_loss_uses",
+      "exit": 0,
+      "log_sha256": "1746fe43eb90e1d2306925861989fa62d05167db93cf6c51b8e7ab769f33e48d"
+    }
+  },
+  "rust_tests": {
+    "cards-policy-replay": {
+      "failed": 0,
+      "ignored": 0,
+      "passed": 273
+    },
+    "desktop": {
+      "failed": 0,
+      "ignored": 0,
+      "passed": 67
+    },
+    "focused": {
+      "failed": 0,
+      "ignored": 0,
+      "passed": 5
+    },
+    "historical-replays": {
+      "failed": 0,
+      "ignored": 0,
+      "passed": 27
+    },
+    "libraries": {
+      "failed": 0,
+      "ignored": 8,
+      "passed": 721
+    },
+    "resolution-copy": {
+      "failed": 0,
+      "ignored": 0,
+      "passed": 1
+    }
+  },
+  "schema": 1,
+  "source_commit": "cea417c4c0516614d57273dd550bf1a1eda7e86d",
+  "source_tree": "334081cb972ba5758006957d0de8150ef99c22d2"
+}

@@ -1,0 +1,85 @@
+[
+  {
+    "name": "opposing-types",
+    "caster": ["Ornithopter", "Counterbalance"],
+    "opponent": ["Blood Moon", "Dryad Arbor", "Grizzly Bears", "Lotus Petal"],
+    "targets": ["Blood Moon", "Dryad Arbor", "Grizzly Bears"],
+    "target": "Grizzly Bears",
+    "mana_value": 2,
+    "destination": "Graveyard",
+    "life_loss": 2
+  },
+  {
+    "name": "enchantment",
+    "caster": [],
+    "opponent": ["Blood Moon"],
+    "targets": ["Blood Moon"],
+    "target": "Blood Moon",
+    "mana_value": 3,
+    "destination": "Graveyard",
+    "life_loss": 3
+  },
+  {
+    "name": "creature-land",
+    "caster": [],
+    "opponent": ["Dryad Arbor", "Forest"],
+    "targets": ["Dryad Arbor"],
+    "target": "Dryad Arbor",
+    "mana_value": 0,
+    "destination": "Graveyard",
+    "life_loss": 0
+  },
+  {
+    "name": "indestructible",
+    "caster": [],
+    "opponent": ["Darksteel Gargoyle"],
+    "targets": ["Darksteel Gargoyle"],
+    "target": "Darksteel Gargoyle",
+    "mana_value": 7,
+    "destination": "Battlefield",
+    "life_loss": 7
+  },
+  {
+    "name": "regeneration",
+    "caster": [],
+    "opponent": ["Grizzly Bears"],
+    "targets": ["Grizzly Bears"],
+    "target": "Grizzly Bears",
+    "mana_value": 2,
+    "destination": "Battlefield",
+    "life_loss": 2,
+    "response": {"card": "Mending Touch", "lands": ["Forest"], "targets_permanent": true}
+  },
+  {
+    "name": "graveyard-replacement",
+    "caster": ["Leyline of the Void"],
+    "opponent": ["Grizzly Bears"],
+    "targets": ["Grizzly Bears"],
+    "target": "Grizzly Bears",
+    "mana_value": 2,
+    "destination": "Exile",
+    "life_loss": 2
+  },
+  {
+    "name": "target-left",
+    "caster": [],
+    "opponent": ["Grizzly Bears"],
+    "targets": ["Grizzly Bears"],
+    "target": "Grizzly Bears",
+    "mana_value": 2,
+    "destination": "Graveyard",
+    "life_loss": 0,
+    "response": {"card": "Lightning Bolt", "lands": ["Mountain"], "targets_permanent": true}
+  },
+  {
+    "name": "gained-hexproof",
+    "caster": [],
+    "opponent": ["Grizzly Bears"],
+    "targets": ["Grizzly Bears"],
+    "target": "Grizzly Bears",
+    "mana_value": 2,
+    "destination": "Battlefield",
+    "life_loss": 0,
+    "response": {"card": "Lazotep Plating", "lands": ["Island", "Plains"], "targets_permanent": false}
+  }
+]
