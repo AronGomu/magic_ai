@@ -2350,13 +2350,18 @@ impl Form {
                     creatures: self.selected.clone(),
                 })
             }
-            ResolutionPrompt::SacrificePermanent {
-                filter, candidates, ..
-            } => {
-                ui.heading(format!(
-                    "Choose a {} to sacrifice",
-                    sacrifice_label(*filter)
-                ));
+            ResolutionPrompt::SacrificePermanent { candidates, .. }
+            | ResolutionPrompt::ExileCreature { candidates, .. } => {
+                let (heading, button) =
+                    if let ResolutionPrompt::SacrificePermanent { filter, .. } = p {
+                        (
+                            format!("Choose a {} to sacrifice", sacrifice_label(*filter)),
+                            "Sacrifice",
+                        )
+                    } else {
+                        ("Choose a creature to exile".into(), "Exile")
+                    };
+                ui.heading(heading);
                 for id in candidates {
                     ui.push_id(id.0, |ui| {
                         ui.radio_value(
@@ -2368,13 +2373,19 @@ impl Form {
                 }
                 let action = match self.selected.as_slice() {
                     [permanent] if candidates.contains(permanent) => Some(Action::Resolve {
-                        choice: ResolutionChoice::SacrificePermanent {
-                            permanent: *permanent,
+                        choice: if matches!(p, ResolutionPrompt::ExileCreature { .. }) {
+                            ResolutionChoice::ExileCreature {
+                                creature: *permanent,
+                            }
+                        } else {
+                            ResolutionChoice::SacrificePermanent {
+                                permanent: *permanent,
+                            }
                         },
                     }),
                     _ => None,
                 };
-                return submit(ui, "Sacrifice", action);
+                return submit(ui, button, action);
             }
             ResolutionPrompt::ReturnSourceToHand { source, .. } => {
                 ui.heading("Return a card to your hand?");

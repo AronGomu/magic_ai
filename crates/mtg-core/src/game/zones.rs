@@ -630,15 +630,22 @@ pub(super) fn exile_graveyard_cards(
     s: &mut Snapshot,
     owner: Option<Player>,
 ) -> Result<(), Error> {
-    let ids: Vec<_> = s
-        .state
-        .objects
-        .values()
-        .filter(|o| o.zone == Zone::Graveyard && !o.card_copy && owner.is_none_or(|p| p == o.owner))
-        .map(|o| o.id)
-        .collect();
+    let ids: Vec<_> = graveyard_cards(s, owner).collect();
     move_batch(defs, s, &ids, Zone::Exile)?;
     Ok(())
+}
+
+pub(super) fn graveyard_cards(
+    s: &Snapshot,
+    owner: Option<Player>,
+) -> impl Iterator<Item = ObjectId> {
+    s.state
+        .objects
+        .values()
+        .filter(move |o| {
+            o.zone == Zone::Graveyard && !o.card_copy && owner.is_none_or(|p| p == o.owner)
+        })
+        .map(|o| o.id)
 }
 
 pub(super) fn move_to_linked_exile(
