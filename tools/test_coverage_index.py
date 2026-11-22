@@ -32,11 +32,11 @@ class CoverageIndexTests(unittest.TestCase):
     def test_definition_membership_review_and_qualification_are_independent(self):
         report = build()
         self.assertEqual(report, build())
-        self.assertEqual(report['counts']['turn_definitions'], 163)
+        self.assertEqual(report['counts']['turn_definitions'], 164)
         # Pin the exact live catalogue membership, independently of historical receipts.
         registered = sorted(r['name'] for r in report['cards'] if r['definition_registered'])
         self.assertEqual(hashlib.sha256(json.dumps(registered, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest(),
-                         '62ab993da295714ab9aaf8348e3c437cd9c413c29f5e6c1edcb3e59c0c6284bc')
+                         '70a3db93963348af75e4106281901cce64e7a8b5e84a0a7c962e7bf39c380702')
         for module in ('damage_family', 'cantrip_family', 'graveyard_lands_family',
                        'spells_tokens_family', 'interaction_family', 'combat_family',
                        'delver_family', 'brazen_borrower_family', 'chandra_family', 'bilbo_family',
@@ -49,6 +49,10 @@ class CoverageIndexTests(unittest.TestCase):
         self.assertTrue(karn['definition_registered'])
         self.assertEqual(karn['oracle_id'], 'aecc621f-67da-41a7-9d47-05ded302ae35')
         self.assertFalse(karn['whole_card_or_deck_certified'])
+        totem = cards['Cursed Totem']
+        self.assertTrue(totem['definition_registered'])
+        self.assertEqual(totem['oracle_id'], '6225a704-430a-4f56-ad87-0e8d87f285f5')
+        self.assertFalse(totem['whole_card_or_deck_certified'])
         moon = cards['Blood Moon']
         self.assertTrue(moon['definition_registered'])
         self.assertEqual(moon['oracle_id'], '94fac5fe-97d5-4c12-a80c-8efff9d853ae')

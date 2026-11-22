@@ -1,0 +1,43 @@
+[
+  {
+    "name": "cast-and-departure",
+    "actor": [
+      {"card": "Cursed Totem", "zone": "Hand"},
+      {"card": "Stitcher's Supplier", "zone": "Hand"},
+      {"card": "Dryad Arbor", "zone": "Battlefield"},
+      {"card": "Island", "zone": "Battlefield"},
+      {"card": "Forest", "zone": "Battlefield", "count": 2},
+      {"card": "Mountain", "zone": "Battlefield", "count": 4},
+      {"card": "Lotus Petal", "zone": "Battlefield"},
+      {"card": "Pashalik Mons", "zone": "Battlefield"},
+      {"card": "Ponder", "zone": "Library", "count": 3}
+    ],
+    "opponent": [
+      {"card": "Disenchant", "zone": "Hand"},
+      {"card": "Dryad Arbor", "zone": "Battlefield"},
+      {"card": "Island", "zone": "Battlefield"},
+      {"card": "Lotus Petal", "zone": "Battlefield"},
+      {"card": "Pashalik Mons", "zone": "Battlefield"},
+      {"card": "Mountain", "zone": "Battlefield", "count": 4},
+      {"card": "Plains", "zone": "Battlefield", "count": 2}
+    ]
+  },
+  {
+    "name": "current-creature-type",
+    "actor": [
+      {"card": "Cursed Totem", "zone": "Battlefield"},
+      {"card": "Unlicensed Hearse", "zone": "Battlefield"},
+      {"card": "Grizzly Bears", "zone": "Battlefield"},
+      {"card": "Pashalik Mons", "zone": "Battlefield"},
+      {"card": "Force of Negation", "zone": "Hand"},
+      {"card": "Counterspell", "zone": "Library", "count": 2}
+    ],
+    "opponent": [
+      {"card": "Force of Negation", "zone": "Hand"},
+      {"card": "Counterspell", "zone": "Library", "count": 2},
+      {"card": "Ornithopter", "zone": "Graveyard"},
+      {"card": "Ponder", "zone": "Graveyard"},
+      {"card": "Preordain", "zone": "Graveyard"}
+    ]
+  }
+]

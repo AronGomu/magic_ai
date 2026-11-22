@@ -166,6 +166,12 @@ Delver variant with one main-deck copy and two sideboard copies. From
 1,595 variants have complete main-deck and sideboard definitions.
 [Mockingbird validation receipt](../../docs/coverage/c03/mockingbird/REPORT.md)
 
+Cursed Totem raises registry coverage from 117 to 118 of 745 selected
+identities at the `cd185eb2` checkpoint. It appears in 24 frozen sideboards.
+The roster has 127 of 1,595 variants with every definition present, and
+one of the affected variants is now one definition away.
+[Cursed Totem validation receipt](../../docs/coverage/c03/cursed-totem/REPORT.md)
+
 ## Registry coverage checkpoint
 
 A source audit at `c85608c2` found definitions for 75 of the 745 frozen

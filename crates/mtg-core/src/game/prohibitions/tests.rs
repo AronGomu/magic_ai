@@ -392,3 +392,172 @@ fn artifact_activation_uses_current_types_and_each_rod_stops_with_its_ability() 
     assert!(g.artifact_activation_prompt(a, spare).is_ok());
     assert!(g.mana_prompt(a, spare).is_ok());
 }
+
+#[test]
+fn current_creature_and_artifact_types_are_checked_independently() {
+    let mut defs = definitions();
+    defs.insert(
+        "Totem".into(),
+        artifact([StaticAbility::CantActivateCreatureAbilities]),
+    );
+    defs.insert(
+        "Rod".into(),
+        artifact([StaticAbility::CantActivateArtifactAbilities]),
+    );
+    defs.insert(
+        "Relic".into(),
+        Definition::Artifact {
+            cost: ManaCost::default(),
+            mana_ability: Some(ManaAbility {
+                amount: 1,
+                choices: vec![Mana::Colorless],
+                cost: ManaActivationCost::Tap,
+                damage_controller: 0,
+            }),
+            enter_triggers: vec![],
+            static_abilities: Default::default(),
+            ability: Some(ArtifactAbility::ExileLinkedGraveyardCards { maximum: 1 }),
+        },
+    );
+    let a = Player::One;
+    let b = a.opponent();
+    let mut g = game(
+        &defs,
+        a,
+        &[
+            ("Totem", b, Zone::Battlefield),
+            ("Rod", a, Zone::Battlefield),
+            ("Relic", a, Zone::Battlefield),
+            (ARTIFACT, a, Zone::Battlefield),
+            (CREATURE, b, Zone::Graveyard),
+            ("Totem", a, Zone::Battlefield),
+        ],
+    );
+    let [totem, rod, relic, suppressor, target, second_totem] = [1, 2, 3, 4, 5, 6].map(ObjectId);
+    g.snapshot.state.objects.get_mut(&totem).unwrap().tapped = true;
+    let assert_activations = |g: &Game<'_>, allowed| {
+        assert_eq!(g.mana_prompt(a, relic).is_ok(), allowed);
+        assert_eq!(g.artifact_activation_prompt(a, relic).is_ok(), allowed);
+    };
+
+    assert_activations(&g, false); // Relic is an artifact under Rod.
+    continuous::install(
+        &defs,
+        &mut g.snapshot,
+        suppressor,
+        a,
+        continuous::Selection::Object(relic),
+        vec![
+            layers::Change::Types {
+                add: [CardType::Creature].into(),
+                remove: Default::default(),
+            },
+            layers::Change::BaseStats(2, 2),
+        ],
+        continuous::Duration::Indefinite,
+    )
+    .unwrap();
+    zones::move_object(&defs, &mut g.snapshot, rod, Zone::Graveyard).unwrap();
+    assert_activations(&g, false); // Relic is now an artifact creature under Totem.
+
+    continuous::install(
+        &defs,
+        &mut g.snapshot,
+        suppressor,
+        a,
+        continuous::Selection::Object(totem),
+        vec![layers::Change::RemoveAbilities],
+        continuous::Duration::UntilSourceLeaves,
+    )
+    .unwrap();
+    assert_activations(&g, false);
+    zones::move_object(&defs, &mut g.snapshot, second_totem, Zone::Graveyard).unwrap();
+    assert_activations(&g, true);
+    g.act(
+        a,
+        &Action::ActivateArtifactExileCards {
+            source: relic,
+            cards: vec![target],
+        },
+    )
+    .unwrap();
+
+    // Regaining the last Totem's ability blocks activation but the stack item
+    // created in the intervening window still resolves (CR 113.7a).
+    zones::move_object(&defs, &mut g.snapshot, suppressor, Zone::Graveyard).unwrap();
+    assert_eq!(
+        check_nonmana_activation(&defs, &g.snapshot, relic),
+        Err(Error::IllegalObject)
+    );
+    g.act(a, &Action::Pass).unwrap();
+    g.act(b, &Action::Pass).unwrap();
+    assert!(g.snapshot.stack.is_empty());
+    assert!(
+        g.snapshot
+            .state
+            .objects
+            .values()
+            .any(|o| o.card == CREATURE && o.zone == Zone::Exile)
+    );
+
+    continuous::install(
+        &defs,
+        &mut g.snapshot,
+        totem,
+        b,
+        continuous::Selection::Object(relic),
+        vec![layers::Change::Types {
+            add: Default::default(),
+            remove: [CardType::Creature].into(),
+        }],
+        continuous::Duration::UntilCleanup,
+    )
+    .unwrap();
+    assert!(check_nonmana_activation(&defs, &g.snapshot, relic).is_ok());
+}
+
+#[test]
+fn a_creature_cards_hand_activation_is_outside_totems_scope() {
+    let mut defs = definitions();
+    defs.insert(
+        "Totem".into(),
+        artifact([StaticAbility::CantActivateCreatureAbilities]),
+    );
+    defs.set_channel_ability(
+        CREATURE,
+        ChannelAbility {
+            cost: ManaCost::default(),
+            legendary_creature_discount: false,
+            effect: ChannelEffect::Untargeted(vec![Instruction::GainLife { amount: 1 }]),
+        },
+    )
+    .unwrap();
+    let a = Player::One;
+    let b = a.opponent();
+    let mut g = game(
+        &defs,
+        a,
+        &[("Totem", b, Zone::Battlefield), (CREATURE, a, Zone::Hand)],
+    );
+    let source = ObjectId(2);
+    assert!(g.channel_prompt_for_payment(a, source, true).is_ok());
+    g.act(
+        a,
+        &Action::ActivateChannel {
+            source,
+            target: None,
+            payment: [0; 6],
+        },
+    )
+    .unwrap();
+    g.act(a, &Action::Pass).unwrap();
+    g.act(b, &Action::Pass).unwrap();
+    assert_eq!(g.snapshot.state.life[a.index()], 21);
+    assert!(
+        g.snapshot
+            .state
+            .objects
+            .values()
+            .any(|o| o.card == CREATURE && o.zone == Zone::Graveyard)
+    );
+}
