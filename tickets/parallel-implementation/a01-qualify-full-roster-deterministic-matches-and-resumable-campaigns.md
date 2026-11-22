@@ -23,6 +23,12 @@ Execution lane: Integration. Status: proposed; implementation and qualification 
 
 ## Validation receipts
 
+Cabal Therapy supplies the last definition for 14 frozen Hogaak Tempo variants
+on base `5420fe08`. The registry covers 142 of 745 selected identities, with
+every main-deck and sideboard definition present for 291 of 1,595 variants.
+Production admission and campaign qualification remain open.
+[Cabal Therapy validation](../../docs/coverage/c03/cabal-therapy/REPORT.md)
+
 The [CARD11 Adventure comparison](../../docs/coverage/q02/card11-adventure/REPORT.md)
 adds evidence for one upstream interaction in both Session seat orders.
 Roster and campaign acceptance remain open.
