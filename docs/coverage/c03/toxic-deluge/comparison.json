@@ -1,0 +1,971 @@
+{
+  "comparisons": {
+    "countered-One": {
+      "checkpoints": {
+        "cast": {
+          "mana_paid": 3,
+          "mana_value": 3,
+          "state": {
+            "bauble": 1,
+            "creatures": [
+              [
+                "Craw Wurm:6/4/0",
+                "Grizzly Bears:2/2/0"
+              ],
+              [
+                "Craw Wurm:6/4/0",
+                "Grizzly Bears:2/2/0"
+              ]
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "life": [
+              4,
+              20
+            ],
+            "stack_size": 1
+          },
+          "targets": 0,
+          "x": 2
+        },
+        "initial": {
+          "black": true,
+          "mana_payable": true,
+          "mana_value": 3,
+          "sorcery": true,
+          "state": {
+            "bauble": 1,
+            "creatures": [
+              [
+                "Craw Wurm:6/4/0",
+                "Grizzly Bears:2/2/0"
+              ],
+              [
+                "Craw Wurm:6/4/0",
+                "Grizzly Bears:2/2/0"
+              ]
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "life": [
+              6,
+              20
+            ],
+            "stack_size": 0
+          },
+          "x_maximum": 6
+        },
+        "resolved": {
+          "bauble": 1,
+          "creatures": [
+            [
+              "Craw Wurm:6/4/0",
+              "Grizzly Bears:2/2/0"
+            ],
+            [
+              "Craw Wurm:6/4/0",
+              "Grizzly Bears:2/2/0"
+            ]
+          ],
+          "graveyards": [
+            [
+              "Toxic Deluge"
+            ],
+            [
+              "Counterspell"
+            ]
+          ],
+          "life": [
+            4,
+            20
+          ],
+          "stack_size": 0
+        }
+      },
+      "raw_sha256": {
+        "forge": "20025f3e62211d959ea31c86d044741fd47211d259af0c253795d11137c80f91",
+        "rust": "88eb0936033a9613734f19076c7a4fb1099ca2ae7c7ffd0163e0aabc491a87d9",
+        "xmage": "20025f3e62211d959ea31c86d044741fd47211d259af0c253795d11137c80f91"
+      }
+    },
+    "countered-Two": {
+      "checkpoints": {
+        "cast": {
+          "mana_paid": 3,
+          "mana_value": 3,
+          "state": {
+            "bauble": 1,
+            "creatures": [
+              [
+                "Craw Wurm:6/4/0",
+                "Grizzly Bears:2/2/0"
+              ],
+              [
+                "Craw Wurm:6/4/0",
+                "Grizzly Bears:2/2/0"
+              ]
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "life": [
+              4,
+              20
+            ],
+            "stack_size": 1
+          },
+          "targets": 0,
+          "x": 2
+        },
+        "initial": {
+          "black": true,
+          "mana_payable": true,
+          "mana_value": 3,
+          "sorcery": true,
+          "state": {
+            "bauble": 1,
+            "creatures": [
+              [
+                "Craw Wurm:6/4/0",
+                "Grizzly Bears:2/2/0"
+              ],
+              [
+                "Craw Wurm:6/4/0",
+                "Grizzly Bears:2/2/0"
+              ]
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "life": [
+              6,
+              20
+            ],
+            "stack_size": 0
+          },
+          "x_maximum": 6
+        },
+        "resolved": {
+          "bauble": 1,
+          "creatures": [
+            [
+              "Craw Wurm:6/4/0",
+              "Grizzly Bears:2/2/0"
+            ],
+            [
+              "Craw Wurm:6/4/0",
+              "Grizzly Bears:2/2/0"
+            ]
+          ],
+          "graveyards": [
+            [
+              "Toxic Deluge"
+            ],
+            [
+              "Counterspell"
+            ]
+          ],
+          "life": [
+            4,
+            20
+          ],
+          "stack_size": 0
+        }
+      },
+      "raw_sha256": {
+        "forge": "20025f3e62211d959ea31c86d044741fd47211d259af0c253795d11137c80f91",
+        "rust": "88eb0936033a9613734f19076c7a4fb1099ca2ae7c7ffd0163e0aabc491a87d9",
+        "xmage": "20025f3e62211d959ea31c86d044741fd47211d259af0c253795d11137c80f91"
+      }
+    },
+    "off-turn-One": {
+      "checkpoints": {
+        "initial": {
+          "black": true,
+          "mana_payable": false,
+          "mana_value": 3,
+          "sorcery": true,
+          "state": {
+            "bauble": 1,
+            "creatures": [
+              [
+                "Craw Wurm:6/4/0",
+                "Grizzly Bears:2/2/0"
+              ],
+              [
+                "Craw Wurm:6/4/0",
+                "Grizzly Bears:2/2/0"
+              ]
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "life": [
+              6,
+              20
+            ],
+            "stack_size": 0
+          },
+          "x_maximum": null
+        },
+        "resolved": {
+          "bauble": 1,
+          "creatures": [
+            [
+              "Craw Wurm:6/4/0",
+              "Grizzly Bears:2/2/0"
+            ],
+            [
+              "Craw Wurm:6/4/0",
+              "Grizzly Bears:2/2/0"
+            ]
+          ],
+          "graveyards": [
+            [],
+            []
+          ],
+          "life": [
+            6,
+            20
+          ],
+          "stack_size": 0
+        }
+      },
+      "raw_sha256": {
+        "forge": "6bc306bbb0b96c760989babc13c5bdffe8a03ef0ef66f7cd167982643a0045b8",
+        "rust": "c315f8a216a4b43c837b59c32e4be0b162b30c1a240747be397d27b5b5e43483",
+        "xmage": "6bc306bbb0b96c760989babc13c5bdffe8a03ef0ef66f7cd167982643a0045b8"
+      }
+    },
+    "off-turn-Two": {
+      "checkpoints": {
+        "initial": {
+          "black": true,
+          "mana_payable": false,
+          "mana_value": 3,
+          "sorcery": true,
+          "state": {
+            "bauble": 1,
+            "creatures": [
+              [
+                "Craw Wurm:6/4/0",
+                "Grizzly Bears:2/2/0"
+              ],
+              [
+                "Craw Wurm:6/4/0",
+                "Grizzly Bears:2/2/0"
+              ]
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "life": [
+              6,
+              20
+            ],
+            "stack_size": 0
+          },
+          "x_maximum": null
+        },
+        "resolved": {
+          "bauble": 1,
+          "creatures": [
+            [
+              "Craw Wurm:6/4/0",
+              "Grizzly Bears:2/2/0"
+            ],
+            [
+              "Craw Wurm:6/4/0",
+              "Grizzly Bears:2/2/0"
+            ]
+          ],
+          "graveyards": [
+            [],
+            []
+          ],
+          "life": [
+            6,
+            20
+          ],
+          "stack_size": 0
+        }
+      },
+      "raw_sha256": {
+        "forge": "6bc306bbb0b96c760989babc13c5bdffe8a03ef0ef66f7cd167982643a0045b8",
+        "rust": "c315f8a216a4b43c837b59c32e4be0b162b30c1a240747be397d27b5b5e43483",
+        "xmage": "6bc306bbb0b96c760989babc13c5bdffe8a03ef0ef66f7cd167982643a0045b8"
+      }
+    },
+    "short-mana-One": {
+      "checkpoints": {
+        "initial": {
+          "black": true,
+          "mana_payable": false,
+          "mana_value": 3,
+          "sorcery": true,
+          "state": {
+            "bauble": 1,
+            "creatures": [
+              [
+                "Craw Wurm:6/4/0",
+                "Grizzly Bears:2/2/0"
+              ],
+              [
+                "Craw Wurm:6/4/0",
+                "Grizzly Bears:2/2/0"
+              ]
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "life": [
+              6,
+              20
+            ],
+            "stack_size": 0
+          },
+          "x_maximum": 6
+        },
+        "resolved": {
+          "bauble": 1,
+          "creatures": [
+            [
+              "Craw Wurm:6/4/0",
+              "Grizzly Bears:2/2/0"
+            ],
+            [
+              "Craw Wurm:6/4/0",
+              "Grizzly Bears:2/2/0"
+            ]
+          ],
+          "graveyards": [
+            [],
+            []
+          ],
+          "life": [
+            6,
+            20
+          ],
+          "stack_size": 0
+        }
+      },
+      "raw_sha256": {
+        "forge": "2a672be3376f564e84b48d0b155acffb47a1204ac874949d41d2293a23268c10",
+        "rust": "20a4f713b92364c8d348a6839df81693449db9c7378e983ba8765ec5eab3aac3",
+        "xmage": "2a672be3376f564e84b48d0b155acffb47a1204ac874949d41d2293a23268c10"
+      }
+    },
+    "short-mana-Two": {
+      "checkpoints": {
+        "initial": {
+          "black": true,
+          "mana_payable": false,
+          "mana_value": 3,
+          "sorcery": true,
+          "state": {
+            "bauble": 1,
+            "creatures": [
+              [
+                "Craw Wurm:6/4/0",
+                "Grizzly Bears:2/2/0"
+              ],
+              [
+                "Craw Wurm:6/4/0",
+                "Grizzly Bears:2/2/0"
+              ]
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "life": [
+              6,
+              20
+            ],
+            "stack_size": 0
+          },
+          "x_maximum": 6
+        },
+        "resolved": {
+          "bauble": 1,
+          "creatures": [
+            [
+              "Craw Wurm:6/4/0",
+              "Grizzly Bears:2/2/0"
+            ],
+            [
+              "Craw Wurm:6/4/0",
+              "Grizzly Bears:2/2/0"
+            ]
+          ],
+          "graveyards": [
+            [],
+            []
+          ],
+          "life": [
+            6,
+            20
+          ],
+          "stack_size": 0
+        }
+      },
+      "raw_sha256": {
+        "forge": "2a672be3376f564e84b48d0b155acffb47a1204ac874949d41d2293a23268c10",
+        "rust": "20a4f713b92364c8d348a6839df81693449db9c7378e983ba8765ec5eab3aac3",
+        "xmage": "2a672be3376f564e84b48d0b155acffb47a1204ac874949d41d2293a23268c10"
+      }
+    },
+    "temporal-One": {
+      "checkpoints": {
+        "before_resolution": {
+          "bauble": 1,
+          "creatures": [
+            [
+              "Craw Wurm:6/4/0",
+              "Grizzly Bears:2/2/0"
+            ],
+            [
+              "Craw Wurm:6/4/0",
+              "Darksteel Gargoyle:3/3/0",
+              "Grizzly Bears:2/2/0",
+              "Soldier token:1/1/0",
+              "Soldier token:1/1/0"
+            ]
+          ],
+          "graveyards": [
+            [],
+            [
+              "Raise the Alarm"
+            ]
+          ],
+          "life": [
+            3,
+            20
+          ],
+          "stack_size": 1
+        },
+        "cast": {
+          "mana_paid": 3,
+          "mana_value": 3,
+          "state": {
+            "bauble": 1,
+            "creatures": [
+              [
+                "Craw Wurm:6/4/0",
+                "Grizzly Bears:2/2/0"
+              ],
+              [
+                "Craw Wurm:6/4/0",
+                "Darksteel Gargoyle:3/3/0",
+                "Grizzly Bears:2/2/0"
+              ]
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "life": [
+              3,
+              20
+            ],
+            "stack_size": 1
+          },
+          "targets": 0,
+          "x": 3
+        },
+        "cleanup": {
+          "bauble": 1,
+          "creatures": [
+            [
+              "Craw Wurm:6/4/0",
+              "Ornithopter:0/2/0"
+            ],
+            [
+              "Craw Wurm:6/4/0"
+            ]
+          ],
+          "graveyards": [
+            [
+              "Grizzly Bears",
+              "Toxic Deluge"
+            ],
+            [
+              "Darksteel Gargoyle",
+              "Grizzly Bears",
+              "Raise the Alarm"
+            ]
+          ],
+          "life": [
+            3,
+            20
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "black": true,
+          "mana_payable": true,
+          "mana_value": 3,
+          "sorcery": true,
+          "state": {
+            "bauble": 1,
+            "creatures": [
+              [
+                "Craw Wurm:6/4/0",
+                "Grizzly Bears:2/2/0"
+              ],
+              [
+                "Craw Wurm:6/4/0",
+                "Darksteel Gargoyle:3/3/0",
+                "Grizzly Bears:2/2/0"
+              ]
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "life": [
+              6,
+              20
+            ],
+            "stack_size": 0
+          },
+          "x_maximum": 6
+        },
+        "later": {
+          "bauble": 1,
+          "creatures": [
+            [
+              "Craw Wurm:3/1/0",
+              "Ornithopter:0/2/0"
+            ],
+            [
+              "Craw Wurm:3/1/0"
+            ]
+          ],
+          "graveyards": [
+            [
+              "Grizzly Bears",
+              "Toxic Deluge"
+            ],
+            [
+              "Darksteel Gargoyle",
+              "Grizzly Bears",
+              "Raise the Alarm"
+            ]
+          ],
+          "life": [
+            3,
+            20
+          ],
+          "stack_size": 0
+        },
+        "resolved": {
+          "bauble": 1,
+          "creatures": [
+            [
+              "Craw Wurm:3/1/0"
+            ],
+            [
+              "Craw Wurm:3/1/0"
+            ]
+          ],
+          "graveyards": [
+            [
+              "Grizzly Bears",
+              "Toxic Deluge"
+            ],
+            [
+              "Darksteel Gargoyle",
+              "Grizzly Bears",
+              "Raise the Alarm"
+            ]
+          ],
+          "life": [
+            3,
+            20
+          ],
+          "stack_size": 0
+        }
+      },
+      "raw_sha256": {
+        "forge": "9348ee3e61cfd634371a3b129dd9c99903331b4a6021b81d18cf47dfb2dd6987",
+        "rust": "f86980d2916a10edcbadfe4e93763069d1b85aba7ef52d6dff5974c48ab58a45",
+        "xmage": "9348ee3e61cfd634371a3b129dd9c99903331b4a6021b81d18cf47dfb2dd6987"
+      }
+    },
+    "temporal-Two": {
+      "checkpoints": {
+        "before_resolution": {
+          "bauble": 1,
+          "creatures": [
+            [
+              "Craw Wurm:6/4/0",
+              "Grizzly Bears:2/2/0"
+            ],
+            [
+              "Craw Wurm:6/4/0",
+              "Darksteel Gargoyle:3/3/0",
+              "Grizzly Bears:2/2/0",
+              "Soldier token:1/1/0",
+              "Soldier token:1/1/0"
+            ]
+          ],
+          "graveyards": [
+            [],
+            [
+              "Raise the Alarm"
+            ]
+          ],
+          "life": [
+            3,
+            20
+          ],
+          "stack_size": 1
+        },
+        "cast": {
+          "mana_paid": 3,
+          "mana_value": 3,
+          "state": {
+            "bauble": 1,
+            "creatures": [
+              [
+                "Craw Wurm:6/4/0",
+                "Grizzly Bears:2/2/0"
+              ],
+              [
+                "Craw Wurm:6/4/0",
+                "Darksteel Gargoyle:3/3/0",
+                "Grizzly Bears:2/2/0"
+              ]
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "life": [
+              3,
+              20
+            ],
+            "stack_size": 1
+          },
+          "targets": 0,
+          "x": 3
+        },
+        "cleanup": {
+          "bauble": 1,
+          "creatures": [
+            [
+              "Craw Wurm:6/4/0",
+              "Ornithopter:0/2/0"
+            ],
+            [
+              "Craw Wurm:6/4/0"
+            ]
+          ],
+          "graveyards": [
+            [
+              "Grizzly Bears",
+              "Toxic Deluge"
+            ],
+            [
+              "Darksteel Gargoyle",
+              "Grizzly Bears",
+              "Raise the Alarm"
+            ]
+          ],
+          "life": [
+            3,
+            20
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "black": true,
+          "mana_payable": true,
+          "mana_value": 3,
+          "sorcery": true,
+          "state": {
+            "bauble": 1,
+            "creatures": [
+              [
+                "Craw Wurm:6/4/0",
+                "Grizzly Bears:2/2/0"
+              ],
+              [
+                "Craw Wurm:6/4/0",
+                "Darksteel Gargoyle:3/3/0",
+                "Grizzly Bears:2/2/0"
+              ]
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "life": [
+              6,
+              20
+            ],
+            "stack_size": 0
+          },
+          "x_maximum": 6
+        },
+        "later": {
+          "bauble": 1,
+          "creatures": [
+            [
+              "Craw Wurm:3/1/0",
+              "Ornithopter:0/2/0"
+            ],
+            [
+              "Craw Wurm:3/1/0"
+            ]
+          ],
+          "graveyards": [
+            [
+              "Grizzly Bears",
+              "Toxic Deluge"
+            ],
+            [
+              "Darksteel Gargoyle",
+              "Grizzly Bears",
+              "Raise the Alarm"
+            ]
+          ],
+          "life": [
+            3,
+            20
+          ],
+          "stack_size": 0
+        },
+        "resolved": {
+          "bauble": 1,
+          "creatures": [
+            [
+              "Craw Wurm:3/1/0"
+            ],
+            [
+              "Craw Wurm:3/1/0"
+            ]
+          ],
+          "graveyards": [
+            [
+              "Grizzly Bears",
+              "Toxic Deluge"
+            ],
+            [
+              "Darksteel Gargoyle",
+              "Grizzly Bears",
+              "Raise the Alarm"
+            ]
+          ],
+          "life": [
+            3,
+            20
+          ],
+          "stack_size": 0
+        }
+      },
+      "raw_sha256": {
+        "forge": "9348ee3e61cfd634371a3b129dd9c99903331b4a6021b81d18cf47dfb2dd6987",
+        "rust": "f86980d2916a10edcbadfe4e93763069d1b85aba7ef52d6dff5974c48ab58a45",
+        "xmage": "9348ee3e61cfd634371a3b129dd9c99903331b4a6021b81d18cf47dfb2dd6987"
+      }
+    },
+    "zero-One": {
+      "checkpoints": {
+        "cast": {
+          "mana_paid": 3,
+          "mana_value": 3,
+          "state": {
+            "bauble": 1,
+            "creatures": [
+              [
+                "Craw Wurm:6/4/0",
+                "Grizzly Bears:2/2/0"
+              ],
+              [
+                "Craw Wurm:6/4/0",
+                "Grizzly Bears:2/2/0"
+              ]
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "life": [
+              6,
+              20
+            ],
+            "stack_size": 1
+          },
+          "targets": 0,
+          "x": 0
+        },
+        "initial": {
+          "black": true,
+          "mana_payable": true,
+          "mana_value": 3,
+          "sorcery": true,
+          "state": {
+            "bauble": 1,
+            "creatures": [
+              [
+                "Craw Wurm:6/4/0",
+                "Grizzly Bears:2/2/0"
+              ],
+              [
+                "Craw Wurm:6/4/0",
+                "Grizzly Bears:2/2/0"
+              ]
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "life": [
+              6,
+              20
+            ],
+            "stack_size": 0
+          },
+          "x_maximum": 6
+        },
+        "resolved": {
+          "bauble": 1,
+          "creatures": [
+            [
+              "Craw Wurm:6/4/0",
+              "Grizzly Bears:2/2/0"
+            ],
+            [
+              "Craw Wurm:6/4/0",
+              "Grizzly Bears:2/2/0"
+            ]
+          ],
+          "graveyards": [
+            [
+              "Toxic Deluge"
+            ],
+            []
+          ],
+          "life": [
+            6,
+            20
+          ],
+          "stack_size": 0
+        }
+      },
+      "raw_sha256": {
+        "forge": "70829f22ed7b02ee7ed863a60a92b49269bf0280755317e1da300fce41c88471",
+        "rust": "e7c896cb01e17c855f7608db4dc629fe3d56e5582bec422868878b03a261f2fd",
+        "xmage": "70829f22ed7b02ee7ed863a60a92b49269bf0280755317e1da300fce41c88471"
+      }
+    },
+    "zero-Two": {
+      "checkpoints": {
+        "cast": {
+          "mana_paid": 3,
+          "mana_value": 3,
+          "state": {
+            "bauble": 1,
+            "creatures": [
+              [
+                "Craw Wurm:6/4/0",
+                "Grizzly Bears:2/2/0"
+              ],
+              [
+                "Craw Wurm:6/4/0",
+                "Grizzly Bears:2/2/0"
+              ]
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "life": [
+              6,
+              20
+            ],
+            "stack_size": 1
+          },
+          "targets": 0,
+          "x": 0
+        },
+        "initial": {
+          "black": true,
+          "mana_payable": true,
+          "mana_value": 3,
+          "sorcery": true,
+          "state": {
+            "bauble": 1,
+            "creatures": [
+              [
+                "Craw Wurm:6/4/0",
+                "Grizzly Bears:2/2/0"
+              ],
+              [
+                "Craw Wurm:6/4/0",
+                "Grizzly Bears:2/2/0"
+              ]
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "life": [
+              6,
+              20
+            ],
+            "stack_size": 0
+          },
+          "x_maximum": 6
+        },
+        "resolved": {
+          "bauble": 1,
+          "creatures": [
+            [
+              "Craw Wurm:6/4/0",
+              "Grizzly Bears:2/2/0"
+            ],
+            [
+              "Craw Wurm:6/4/0",
+              "Grizzly Bears:2/2/0"
+            ]
+          ],
+          "graveyards": [
+            [
+              "Toxic Deluge"
+            ],
+            []
+          ],
+          "life": [
+            6,
+            20
+          ],
+          "stack_size": 0
+        }
+      },
+      "raw_sha256": {
+        "forge": "70829f22ed7b02ee7ed863a60a92b49269bf0280755317e1da300fce41c88471",
+        "rust": "e7c896cb01e17c855f7608db4dc629fe3d56e5582bec422868878b03a261f2fd",
+        "xmage": "70829f22ed7b02ee7ed863a60a92b49269bf0280755317e1da300fce41c88471"
+      }
+    }
+  },
+  "fixture_sha256": "d3e6de42702837a677727d48802eb40a6d5bfe70a6d6e3c3b7a7b2e51c8a290b",
+  "native_comparisons_matched": 20,
+  "reference_revisions": {
+    "forge": "75a77f431f84c32dda05c43a44980acbaef872f0",
+    "xmage": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8"
+  },
+  "seat_windows": 10
+}

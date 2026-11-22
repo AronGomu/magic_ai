@@ -1,0 +1,258 @@
+{
+  "added_definition_complete_variants": 8,
+  "base_commit": "b99c940bd7ec4a40dd11e32ad00b0b9ed7e115f4",
+  "cargo_lock_sha256": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+  "cli_binaries": [
+    "0f611227899914208351715d8f4499014191b5aaa6f223356156a74301b76d04  /home/aron/.t3/worktrees/Magic_AI/t3-b3759138-2d6a39a85cfe789d/artifacts/toxic-deluge.vAm4OW/target/debug/mtg-runner",
+    "45f7333eeb088c7184502e182f30d52cbf0626b789deb8512a80a19f22f24f3c  /home/aron/.t3/worktrees/Magic_AI/t3-b3759138-2d6a39a85cfe789d/artifacts/toxic-deluge.vAm4OW/target/debug/mtg-desktop"
+  ],
+  "clippy_all_targets_all_features_warnings_denied": true,
+  "definition_complete_variants": {
+    "base": 162,
+    "with_deluge": 170
+  },
+  "evidence_sha256": {
+    "REPORT.md": "dc7060ac79a139a84faeda2ed4bcf2b4621f7814bbc45dd1ec18c01b3dfb9b6c",
+    "comparison.json": "d2865b5cdc9da066edfb590209ba1b95c47d49e99c1315b8e51676cd296eb200",
+    "identity-a01.json": "0e36b2d87b806e0fa9f0f541db840781a4d2a2e0aa2c5cfb0e567c1ec61e0f1b",
+    "raw.tar.gz": "bc40a97a7307a3a79c898c40fda0b00d943a45f4f9af64fe3a4c49eac32f792c"
+  },
+  "format_checked": true,
+  "implementation_commit": "fefd9fd811f3b0eed48b32a7a6441c5ce16e8504",
+  "implementation_tree": "0f42d179dc9bc1fb07ed77a1c1d74cf1443a7873",
+  "isolation": {
+    "host_endpoints_unset": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XAUTHORITY",
+      "DBUS_SESSION_BUS_ADDRESS",
+      "SWAYSOCK",
+      "HYPRLAND_INSTANCE_SIGNATURE"
+    ],
+    "host_focus_workspace_or_input_used": false,
+    "maven": "Offline headless JVM in disposable pinned source and cache directories with private Java and XDG paths.",
+    "rust": "Headless Session, CLI and worker tests. In-memory egui and application-local AccessKit for forms.",
+    "rust_lock_journal": [
+      "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+      "Queued:2026-11-22T13:06:50Z",
+      "Acquired:2026-11-22T13:09:16Z",
+      "Released:2026-11-22T13:13:43Z"
+    ]
+  },
+  "native": {
+    "forge": {
+      "adapter_classes": [
+        "cec97038cc790c5c66be190be8bea03ef13ec7889b07951abae39bed4e382105  ./MagicAiToxicDelugeTest.class"
+      ],
+      "adapter_sha256": "608fe1a27ee540b59125b75c0e348b08fc97187bc169a322181dff921c677413",
+      "exit_code": 0,
+      "java": [
+        "openjdk version \"27\" 2026-09-15",
+        "OpenJDK Runtime Environment (build 27)",
+        "OpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)"
+      ],
+      "lock_journal": [
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+        "Queued:2026-11-22T13:04:55Z",
+        "Acquired:2026-11-22T13:06:06Z",
+        "Released:2026-11-22T13:06:46Z"
+      ],
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "paired_windows": 10,
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "source_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78  -",
+      "source_census": "forge-final/originals.log",
+      "sources": [
+        "bad3021bf2b7e848343ff0c303b5433389ad817ecfd41d125ec7c9d262139315  forge-gui/res/cardsfolder/t/toxic_deluge.txt",
+        "ec853d8748612986cbfd3b158c70241b2b1f01712cbca54906b9c4f92a78ded7  forge-game/src/main/java/forge/game/cost/CostPayLife.java",
+        "3f697a745b744b4f924186aeb9aea943820b3ecd84a05b19c42a70864fb41fec  forge-game/src/main/java/forge/game/ability/effects/PumpAllEffect.java",
+        "c17290fa5e970b07774f2f7d60f09790ee8627190d1df8fa002fac1d90a66e38  forge-game/src/main/java/forge/game/phase/PhaseHandler.java"
+      ],
+      "upstream_cases": []
+    },
+    "xmage": {
+      "adapter_classes": [
+        "de129256a87ea5575cd0a7078f5f61b1fdc54d054bdcf4cd8e680375caf73744  ./MagicAiToxicDelugeTest$Observer.class",
+        "631a3b0c94d64b004910b037e812c0f40bc5f1ff3a7e264c48a1ccac5bac7803  ./MagicAiToxicDelugeTest.class"
+      ],
+      "adapter_sha256": "ed11810fb2e295eb02eeca23c8ef35f086fb1829f63874514bc319f093d85151",
+      "exit_code": 0,
+      "java": [
+        "openjdk version \"27\" 2026-09-15",
+        "OpenJDK Runtime Environment (build 27)",
+        "OpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)"
+      ],
+      "lock_journal": [
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+        "Queued:2026-11-22T13:06:46Z",
+        "Acquired:2026-11-22T13:07:45Z",
+        "Released:2026-11-22T13:09:16Z"
+      ],
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "paired_windows": 10,
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "source_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d  -",
+      "source_census": "xmage-final/originals.log",
+      "sources": [
+        "b989386a5891699d0757d80d57538151eb03f174cb6af54dd95e188773b983ff  Mage.Sets/src/mage/cards/t/ToxicDeluge.java",
+        "9157d107040778f741337b1cf1b1fa2336d3a603a09e75f7b15308816304fd70  Mage/src/main/java/mage/abilities/costs/common/PayVariableLifeCost.java",
+        "207759bf847022c212e713d520d0899243c37ef89c90c19473082c0ddd03099e  Mage/src/main/java/mage/abilities/effects/common/continuous/BoostAllEffect.java",
+        "78dfdda1adea63fc71573c291709a2bec64e431b566ff7e8c91a0345f70a2e6c  Mage.Tests/src/test/java/org/mage/test/cards/continuous/InfestTest.java",
+        "c89267d35399bd3b817f743a713e622d3ffcb835e71aca7e3aa760be6c63fe3d  Mage.Tests/src/test/java/org/mage/test/cards/cost/additional/PayXLifeTest.java",
+        "4c8cea2e9331b993e890d2cbe1adca59eee9363eaaccfa0fc113ed2d982e9f6c  Mage.Tests/src/test/java/org/mage/test/cards/single/soi/TheGitrogMonsterTest.java"
+      ],
+      "upstream_cases": [
+        "org.mage.test.cards.continuous.InfestTest#testMassBoostEffectLocked",
+        "org.mage.test.cards.cost.additional.PayXLifeTest#testToxicDeluge",
+        "org.mage.test.cards.single.soi.TheGitrogMonsterTest#controlChange"
+      ]
+    }
+  },
+  "native_comparisons_matched": 20,
+  "preservation": {
+    "a01_archived_audits_verified": 2,
+    "accepted_p02b_catalogue_verified": true,
+    "c03_generated_files_verified": 846,
+    "historical_source_bindings_verified": 94,
+    "python_tests_passed": 29,
+    "s02_frozen_pool_verified": true
+  },
+  "reference_manifest_sha256": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+  "remaining_gates": [
+    "Independent C03 owner review and broader upstream applicability",
+    "Live graphical acceptance and production card/deck admission",
+    "R01 adjudication as applicable and A01 full-roster paired matches, sideboarding, worker-count parity and campaign resume"
+  ],
+  "replay": {
+    "headless_cli": {
+      "desktop_perspectives_verified": 196,
+      "inspections_verified": 16,
+      "runner_recordings_verified": 16,
+      "tampered_payloads_rejected": 4
+    },
+    "recordings": {
+      "fixture-recordings": {
+        "checkpoints": 88,
+        "count": 12,
+        "files_sha256": {
+          "current-types-One.json": "f88567a9c306a581692900de39febd0ef0bc1462990db1fcdb107f7877855534",
+          "current-types-Two.json": "ad1d0ddbed7b91a31c28cf4e391708656aac9b88a4689d1a81857a2dde5a65cf",
+          "free-copy-cast-One.json": "d74ae087cc301a27e4f423aa4864788d0094ba94a5d04cceb041737ea12b6aa1",
+          "free-copy-cast-Two.json": "43798749c2d4a782c8e409df60a5e9376d150e3858cd30e0494c96e932746038",
+          "life-prohibited-One.json": "aef414fae944bbd17bde07ac699c5883423e0d206fa6d04badd581f0d8ac0706",
+          "life-prohibited-Two.json": "b9258b9144b1ae8cb7c360bf7ac23bcacef083b5f57c5cae8d6383aed167e14f",
+          "stack-copy-One.json": "b36e6984b54fa8c686e9bb8e6fdbdf9659767efb6dcf182c9c0ab33686106ebb",
+          "stack-copy-Two.json": "f0d715781b44dcbb825468641c2568d36bae8da760c515e77c81a7b5282665b7",
+          "taxed-funding-One.json": "789b8e5454f2bc07c78038781d280da611679e1cc45cac7ab71723234f482878",
+          "taxed-funding-Two.json": "d0e78b99c85712d1a85308edc692c68b1da4602529284b425dbf0db5157d3698",
+          "wide-x-One.json": "d28bf4f9bcc0b5e5d9cce6044f3efa7751bbf2784aa3cbd5ca2c9b1e033d2527",
+          "wide-x-Two.json": "2d4841231de323c2e55dfc9ac94aed0bf33bfccb977b83571b47ec539b5537da"
+        }
+      },
+      "recordings": {
+        "checkpoints": 98,
+        "count": 16,
+        "files_sha256": {
+          "after-funding-One.json": "d7820adaa0070138739a646c19a17862a526649fb6ed38e50f92ed11d8fa317d",
+          "after-funding-Two.json": "7e5e39b824814ca754d982b64370b081dd1672391042599603d16ce147cf31fb",
+          "bot-One.json": "3bb965d400de247924bb944f64dc35ce4f77b1e41499ed18ea0be7960745715c",
+          "bot-Two.json": "9302616575c41afd92ad428b4b01aeaa8abce3e13c1537eebf6c78df53cc2f17",
+          "countered-One.json": "ff4fd59981fb9e1292a04b35f269002e3f686113b16d69a7e8923be384a9cf22",
+          "countered-Two.json": "9761e52904142a0be6d72fac501d3366af5d092d150071ad1680513e740a39aa",
+          "exact-life-One.json": "4067c209a1509413e4fb7ef34caa851c983f7ca226a1a42a61ab1dee2a2d14d1",
+          "exact-life-Two.json": "e8f59c9ee32d0cb293951546733bdc8331b77c838f2d7035aba142f1b8b1b98a",
+          "off-turn-One.json": "2d03d58d099f51aabed00825307fbecbecd82b367b7d184b72078eaa14b7f5f3",
+          "off-turn-Two.json": "1ec8c3d806c2a370cc07225ca2f2d4f102a3d94998948149f5fbb3486aec00e4",
+          "short-mana-One.json": "84ce0f2d8a80daf15dd4ef2ceb1924200343537a7a040fe39d9bd758b2b78577",
+          "short-mana-Two.json": "636a00abd3ad1e37a2962cf8c5c0fac08d776bb08b764a2e0d1318ff1250052b",
+          "temporal-One.json": "453fc1c67ff1b576f4423be466cec9d52e7c5785a09750a8f87da31905582805",
+          "temporal-Two.json": "f03c1aaf3f010168536c85be9e70365f4aa1b19a9f636bf18f6866a8b959705d",
+          "zero-One.json": "62bc68f7f7ec3708dada3350eaa0e9e456dec86048976ffd203fc1cbb93bee46",
+          "zero-Two.json": "c6eb10238e36da74d043d707bad55ee3dc1d3f4c5ba92b2bb783e3aff29c0650"
+        }
+      }
+    },
+    "repeated_byte_check": [
+      "recordings byte comparison passed for 16 files",
+      "fixture-recordings byte comparison passed for 12 files",
+      "projections byte comparison passed for 10 files"
+    ],
+    "second_run_targeted_tests": "verified/repeat/targeted.log"
+  },
+  "retained_trials": [
+    "The first Forge adapter used an incompatible hand-to-stack timestamp assertion.",
+    "The first taxed Rust fixture used the stock catalogue before switching to the opt-in Thalia companion.",
+    "The first workspace library pass used a private temporary directory whose path exceeded the Unix socket limit.",
+    "Initial historical checks needed the archived A01 audits and other ignored read-only inputs from the main checkout.",
+    "The preliminary roster count was corrected to distinguish the source scanner from the compiled catalogue.",
+    "The first CLI verifier treated the JSON string for Pass as a map while preparing a tampered input."
+  ],
+  "rules_sha256": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+  "rust_toolchain": [
+    "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+    "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "rustfmt 1.10.0"
+  ],
+  "source_sha256": {
+    "crates/mtg-cards/src/spells_tokens_family.rs": "a9469c012d136fedb37ae4557b86e1947efc40c3a260bfa47ec28579eab8aa84",
+    "crates/mtg-cards/tests/family_registration.rs": "dab0fee53bd432e292feb746a9d77667ed4ee47fe874f0a0176c69e77af9bbc7",
+    "crates/mtg-core/src/game.rs": "f047d4c7f044b05300645eff688a969d47fa4c24056faf0e742262db1e5d6df5",
+    "crates/mtg-core/src/game/card_copy.rs": "e0e0345cfa77b46f4b038d1eea0576a95c3aae8837ef5f50a9cf86b5aad765a4",
+    "crates/mtg-core/src/game/characteristics.rs": "215823685de75db928cfeb98848a89dd7b06b65d175660d155bff697c1875f63",
+    "crates/mtg-core/src/game/mana_payment.rs": "2c2478b5e10a1154a5a906c0a5c121bf0bafd4e1ea2453ea3b17506b8e1d3abc",
+    "crates/mtg-core/src/game/opening.rs": "1700b07cedd7671aec86f21b1ce0e0da33436cd88f2bccbc59307765eabeafce",
+    "crates/mtg-core/src/game/resolution.rs": "220c0df5a2a79909482f887a8d9901ec19720834fc171c28a26a1dbcb44d42cd",
+    "crates/mtg-core/src/game/spell_costs.rs": "ceb0fbd5ef9397f1f99b821a0ad22ab23626b5091722ce1037c4d974dfc00236",
+    "crates/mtg-desktop/src/decisions.rs": "028bf83a9bfb9f2e7b0034852ba216230f75ab62b3b9dceec1876b602335cf3c",
+    "crates/mtg-desktop/tests/decision_forms.rs": "60f0d40b36fc97e818c7a3ba03270b09bc1e977f2a1881b58284247615cdb213",
+    "crates/mtg-policy/src/controlled.rs": "15fdd7e65e2470e94fecabc78fdcb16c68b8d46c905796289919c34a86177523",
+    "crates/mtg-runner/src/session/q02_counter_tests.rs": "3ab4aff8415fe9223db8d1f34289f0589b5fceba56c2bb35a9e07b14f704867d",
+    "crates/mtg-runner/src/session/toxic_deluge_tests.rs": "9b73292ca3c24e5df21482100c62e6789f674815baaa9b3c70e8c98e5cd6cf0f",
+    "crates/mtg-runner/tests/common/historical_catalogue.rs": "6181dd5547fbf5cfca6e3977c32efd0a6ad926c2078b2290d7178112510b6320",
+    "fixtures/toxic-deluge/windows.json": "d3e6de42702837a677727d48802eb40a6d5bfe70a6d6e3c3b7a7b2e51c8a290b",
+    "tools/test_coverage_index.py": "2e048ca9d22597354014484e667eb8124fdb390b427322637d557918b8ad574a",
+    "tools/toxic-deluge/audit.py": "03b35fdbfb5105311f41ae0a113b4ed3e608bdd425e598c428babd178ec42c59",
+    "tools/toxic-deluge/forge/MagicAiToxicDelugeTest.java": "608fe1a27ee540b59125b75c0e348b08fc97187bc169a322181dff921c677413",
+    "tools/toxic-deluge/run-native.sh": "14563515466167bf8d98b3855750b6bedff71d41ab51a3ab87da18e07a07de73",
+    "tools/toxic-deluge/verify-replays.py": "291a19b9a739cf8e77ee29b8d1ec8f73c9eeee81f92e1357657020daa102d7a2",
+    "tools/toxic-deluge/xmage/MagicAiToxicDelugeTest.java": "ed11810fb2e295eb02eeca23c8ef35f086fb1829f63874514bc319f093d85151"
+  },
+  "test_runs": {
+    "cards-and-replay": {
+      "ignored": 0,
+      "log": "verified/cards-and-replay.log",
+      "passed": 258
+    },
+    "desktop-forms": {
+      "ignored": 0,
+      "log": "verified/desktop-forms.log",
+      "passed": 49
+    },
+    "desktop-replay": {
+      "ignored": 0,
+      "log": "verified/desktop-replay.log",
+      "passed": 11
+    },
+    "runner-regressions": {
+      "ignored": 0,
+      "log": "verified/runner-regressions.log",
+      "passed": 19
+    },
+    "targeted": {
+      "ignored": 0,
+      "log": "verified/targeted.log",
+      "passed": 9
+    },
+    "workspace-lib": {
+      "ignored": 8,
+      "log": "verified/workspace-lib.log",
+      "passed": 668
+    }
+  },
+  "tested_replay_verifier": {
+    "path": "tools/toxic-deluge/verify-replays.py",
+    "sha256": "8019c37166eeccea1a0b05a5bdb76d1f48ff3d2bc4c53cfd9e89ddb5547bdc41"
+  },
+  "whole_card_or_deck_qualified": false
+}

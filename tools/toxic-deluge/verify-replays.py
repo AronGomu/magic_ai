@@ -55,7 +55,8 @@ def verify(run):
     wrong_x = json.loads((run / 'recordings' / 'temporal-One.json').read_bytes())
     cast, = (row['action']['PayWithManaAbilities']['action']['CastSpellWithX']
              for row in wrong_x['case']['decisions']
-             if 'CastSpellWithX' in row['action'].get('PayWithManaAbilities', {}).get('action', {}))
+             if isinstance(row['action'], dict)
+             and 'CastSpellWithX' in row['action'].get('PayWithManaAbilities', {}).get('action', {}))
     cast['x'] += 1
     wrong_view = json.loads((run / 'recordings' / 'temporal-One.json').read_bytes())
     wrong_view['checkpoints'][-1]['observations'][1]['state']['life'][0] += 1
