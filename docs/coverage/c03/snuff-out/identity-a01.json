@@ -1,0 +1,2933 @@
+{
+  "base_commit": "fdd69a93741854bf850453588209ac54ac260af3",
+  "catalogue_sha256": "4332e202b2276a94534ff00d869cea825b9507e85bd8561a6099f3e6de0b2483",
+  "clauses": [
+    {
+      "ability_kind": "spell_resolution_instruction",
+      "exception_review": null,
+      "face": 0,
+      "oracle_text": "Destroy target nonblack creature. It can't be regenerated.",
+      "paragraph_id": "80172255f25eef58f0d7bc04c5322679084a674fea5786f8055e3e8e3e30d9b6",
+      "quoted_nested_effects": [],
+      "review_status": "reviewed_inventory_not_qualification",
+      "reviewed_families": [
+        "continuous-replacement-and-prohibition",
+        "definitions-and-characteristics",
+        "zones-library-and-decisions"
+      ]
+    },
+    {
+      "ability_kind": "additional_or_alternative_cost_permission",
+      "exception_review": null,
+      "face": 0,
+      "oracle_text": "If you control a Swamp, you may pay 4 life rather than pay this spell's mana cost.",
+      "paragraph_id": "931bef6b1bcc8c01417bf0df71d69f10ad8e1e5e2ca699d25fdddca3787b5686",
+      "quoted_nested_effects": [],
+      "review_status": "reviewed_inventory_not_qualification",
+      "reviewed_families": [
+        "combat-life-damage-and-counters",
+        "costs-permissions-and-mana",
+        "definitions-and-characteristics"
+      ]
+    }
+  ],
+  "compiled_names_missing_from_source_scanner": [
+    "Rough",
+    "Tumble",
+    "Veil of Summer"
+  ],
+  "compiled_turn_definitions": {
+    "base": 173,
+    "with_snuff_out": 174
+  },
+  "definition_basis": "Compiled turn catalogue matched to frozen canonical and front-face names",
+  "definition_complete_variants": {
+    "base": 131,
+    "with_both": 162,
+    "with_snuff_out": 134
+  },
+  "face": {
+    "cmc": 4.0,
+    "color_identity": [
+      "B"
+    ],
+    "colors": [
+      "B"
+    ],
+    "keywords": [],
+    "layout": "normal",
+    "mana_cost": "{3}{B}",
+    "name": "Snuff Out",
+    "oracle_text": "If you control a Swamp, you may pay 4 life rather than pay this spell's mana cost.\nDestroy target nonblack creature. It can't be regenerated.",
+    "type_line": "Instant"
+  },
+  "frozen_variants": 1595,
+  "inputs_sha256": {
+    "crates/mtg-cards/src/bilbo_family.rs": "7d7f3f30abb6edc44efdebce33d626626b2943ab75765d513ce6a6d8598d7ce9",
+    "crates/mtg-cards/src/brazen_borrower_family.rs": "43502a6311afa6cdbb8bb1dc50b4e0bd104453485db420648552d0eaac6bf6e5",
+    "crates/mtg-cards/src/cantrip_family.rs": "f25a5a151c79bf512a1265dc7bdfd0c3e8b313b1ca33d86fa9efe0bd5fad1f4c",
+    "crates/mtg-cards/src/chandra_family.rs": "b3443bcf3847a30a28252fed800d22bce3b5aba2d9edb4628168702758f89fe8",
+    "crates/mtg-cards/src/combat_family.rs": "ce105966a7c111df507fbe416a5ddb4ba3b5b2ad87a79ee853795d905648faca",
+    "crates/mtg-cards/src/damage_family.rs": "a01c25997d0f7f33f91046591e08186aada58810607b53b315d1301fc8592c3a",
+    "crates/mtg-cards/src/dauthi.rs": "f65ae55e9daf737bc9b8b5422df87297c35f495af72933a854ec20d5f9d7fa6e",
+    "crates/mtg-cards/src/delver_family.rs": "f3284d147209af50523dd0211c5748fcac5fb77b4b9a99b73081b453b3217361",
+    "crates/mtg-cards/src/devour.rs": "79b52b5f709445c95c58cb6c8cfb59616138cebfd04f0dc8ba092e1c806b60a8",
+    "crates/mtg-cards/src/engineered_explosives_family.rs": "40271b8d7936f2eb90a7a1cba3063a159b73463bdaf6f26f3877c3b90eb0972e",
+    "crates/mtg-cards/src/ethereal_forager_family.rs": "255c29c22bcbbbdb2a1699be332f6d32752a2d3a7d055e857daff025ec01dcdd",
+    "crates/mtg-cards/src/graveyard_lands_family.rs": "8431c95d85a3598e0ca449cb181e5698c87592082f0b7e2efca9e409f9928083",
+    "crates/mtg-cards/src/gust.rs": "8ec7e44eac501d221a84987b14dec38b70d1ee3a762fe957f088c7d0e28bd0ec",
+    "crates/mtg-cards/src/interaction_family.rs": "175909c54cf0dabf1f9892d934857f607baea85401bd39312d00e716ef6af09f",
+    "crates/mtg-cards/src/kaito_family.rs": "4be6a3c550d286514373d63fc6f4f3f6eec3beee3fc628ecb4cb33ca5955490e",
+    "crates/mtg-cards/src/lib.rs": "e81dab7a6ffb2235644c04d2e2c8554ba31f1a0350992f2556c8d2939fbae5bd",
+    "crates/mtg-cards/src/mill_watchers.rs": "2bcbfa262120df542f3147bc20aad476419648140f3b1f9ce04238363b72a234",
+    "crates/mtg-cards/src/soul_guide_lantern_family.rs": "2b2d73985025feb001a50443ba8d3af14506cf87cee5538f80c5a1e1769a2c48",
+    "crates/mtg-cards/src/spells_tokens_family.rs": "777fff232e9da10e00127460b482810bdc3e85011f77852b0cb7e04a95680ad2",
+    "crates/mtg-cards/src/tamiyo_family.rs": "861a1b02c07519be75ac56164799cd565d9a94e134e5d9717285abbb6a254e5f",
+    "data/card-matrix.json": "931ac221c271346c716d2b3dca30941e58a0cc63d3e9ce372561c89615997d78",
+    "data/card-mechanic-reviews.json": "665ce1729a11533be5894afc52684442cd2d971958bb0dbebd150cb659168c23",
+    "data/oracle/bulk-catalog.json": "786ae95c0491fc5f7ca4fbe1bef71e4c94419bdd0c1504e70d5c1344dc6bef32",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "data/selected-pool/frozen/admission.json": "056efdecf57ca03e52dfefb4100c77df070197c1ffe5d8540df2a7646c74b19b",
+    "data/selected-pool/frozen/pool.json": "1518509729c55dcf65edba97e3452e55fbb26f9305b3bf1642ac38888907bf13",
+    "docs/GRILL_2026_11_14_rust_mtg/legacy-scope/provisional-card-names.txt": "4598b6dddaaef569171064c81b7fb5174bd98d89e04d25bb0871a5d881d5b138",
+    "docs/coverage/c03/backlog.json": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b",
+    "tickets/parallel-implementation/selected/card-324824cb-f938-401c-b9b5-d8908b431ef0.md": "f6f72b37ae26ea406693da6a40c73aa3b7b146b156d49c81df95a4dcff9605d9"
+  },
+  "name": "Snuff Out",
+  "newly_definition_complete": [
+    "4af824b3202c361d7cfbf0882e8ea9a000a5f996d427e4acff434266228716eb",
+    "6f100a7b0bc04b16231ee6fc210935e620183da4e53a485215882927c6cbccd5",
+    "b11a293f4a7871afb0a60433becb4539e4951aaa5e466692897dac910903ebb5"
+  ],
+  "oracle_id": "324824cb-f938-401c-b9b5-d8908b431ef0",
+  "oracle_source_binding": {
+    "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "object_sha256": "0f0f57b857d1d0a65cc6521be46b54233ccffb2142094f7ca63d38af4feb3ac0",
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "uri": "https://api.scryfall.com/cards/75bbe89f-09af-494e-b58e-271f64bde4b5"
+  },
+  "qualification_granted": false,
+  "rules_paragraphs_sha256": {
+    "115.1a": "df411e629794d1c56c50f0bdf2cb6838844513f818e0ea444e1122a2568c4a9a",
+    "117.1a": "b73e2f586678e67a16702af4db195e7ad1dd4360a0f5663a660cbd6ac1ddc1c4",
+    "118.3b": "feebbe29b4fbb1b62e5189d5485c878fb03122c2732e48c769b93e4d48a19f3a",
+    "118.4": "cec37bb71b1716d6a92999e4ab149384bf402a0b4210939e307d1625d6e60979",
+    "118.9a": "7d180f17f3a2e0aefa7f632b68c648a2a736670e8d1b3f57cbdaefbff78b37e7",
+    "118.9c": "3f41795d46456dfcc03accd263447db298db7afec3487601dd32d4914445a044",
+    "118.9d": "cbd13ff75327a7c370c093c9852532b3c93e22626ffa9b1a07fc1701b8d12647",
+    "202.2": "ef2f47cef8e31df05da1cb5300a92de79ae74fc00b625a771b04c301f3647856",
+    "202.2b": "c4661796ae2e8a9fa9204cab1774e3386d4142f956531a114962a4a9781189c4",
+    "202.2c": "1f4d8ba2bc445a20b5c619bd620828292b6e0b6160bef15f506d5b6ffd196b55",
+    "202.3": "022c6c08fa56cc251e7993edbccd91343ae1db9f446e375fac785f3e201947c3",
+    "205.3i": "4466319b890f79855f4bf43526da38123b1810526e9e41d043529cdf8a058158",
+    "305.6": "d090745c828f704a26a01190b840f6b25df153980a3793825886d59cf399a0e9",
+    "305.7": "3732d69b3e76433c44012b7115887183536ee53426116aebc2ce50145425db52",
+    "400.7": "cecd4e29bd49598e6b268456385ca119beff77fc43dac8121de5fcdeb5024e98",
+    "601.2b": "b29d06932bab059464552b9ff28166320206bd0def60de3639b155e1798308b2",
+    "601.2c": "2e68e453a443fd2bc4ac361f48a844d572a04ff0f7113b5c11220293e848bec4",
+    "601.2f": "0e5bab9baa20723de7bca986f8aad67092fb5cb90121850d21971bc7c6ec7df8",
+    "601.2g": "2e1360bd5e7e13b76ca1eb35e53e1958252a84074b0d270c0d7c697834e5c24e",
+    "601.2h": "2e288961acdbc8a8f9b787d9b9b45585aa0d0abec6c496033750f078cf76727f",
+    "608.2b": "86d54f6f6f03d52decaea9892ce74f682fcfa43a93e612930b3a2564a3c4c542",
+    "613.1d": "a35adc2c8389013ba540687337d2dacf287d5328957c3951a39964c09cb7bf03",
+    "613.1e": "1f57be86d442cc1838fce55d194425aca55e0862ff5d259791ec233315bef316",
+    "614.6": "75c176bf99c671a8a80bea37c2515e057ac786c7fa0dc72781cda5b908922149",
+    "701.19c": "9d430aefd402a4e41043a71f63e19c7d5e16236f96fc0a288a99001e22f13d07",
+    "701.8a": "8b1e29d305c15856a6bacedfe2ea33dcaa949fddad656aee3ab38a16131d7b0f",
+    "702.12b": "3c72b30ca93aaaeda1592032e9e16fdae6d266f09237da5c8d9593311e48243c",
+    "704.5a": "c7194366d1f4f3ea1c396cd4d1699458364938d44a56dcee8600fa009fde87cf"
+  },
+  "selected_definitions": {
+    "base": 127,
+    "with_both": 129,
+    "with_snuff_out": 128
+  },
+  "selected_identities": 745,
+  "snuff_out_variants": {
+    "03cff6005dd008dd0bb699d947067133c6eb84751d13372736e6e61d15ce9b1e": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Nihil Spellbomb",
+        "Sheoldred's Edict"
+      ]
+    },
+    "04ecad83fe6a26dd9d674427290f76712219a6b8ecbb108f9747874387d8a08d": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Nihil Spellbomb",
+        "Sheoldred's Edict"
+      ]
+    },
+    "076ba6f3fa5d0edd9f8b9e4464d84ed2414eff9b5cee4de4084cdbb8afea3034": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Sheoldred's Edict",
+        "Snapcaster Mage"
+      ]
+    },
+    "08ea9d3093a0c4708f6d432afbffc9fdfde4a899810e30e2f7de822b2b6c65e1": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Dark Matter Manipulator",
+        "Feed the Swarm",
+        "Hogaak, Arisen Necropolis",
+        "Once Upon a Time"
+      ]
+    },
+    "09a4ea1f99c56676b287d48943512b84350edc2e7c40312c5a6faebefc0345bf": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Dark Matter Manipulator",
+        "Dryad Arbor",
+        "Hogaak, Arisen Necropolis",
+        "Watery Grave"
+      ]
+    },
+    "0a44bcba8aaf5630fc171155b47b20d1eb9fa66cf9b7bd751dcdf9eeeba9d21c": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Bloodchief's Thirst",
+        "Glistening Deluge"
+      ]
+    },
+    "0a8b0f7a91ea6b22bb599b5f6545e77a2253afb9ccdb6aa171dc8550d053daee": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Nihil Spellbomb",
+        "Sheoldred's Edict"
+      ]
+    },
+    "0b000f6bc330f2417bf4ff334c40f6c667035788cfee24f12126fdb87ec34a36": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Baleful Strix",
+        "Hurkyl's Recall",
+        "Toxic Deluge"
+      ]
+    },
+    "0df1712a7f64391b9c14196b59befc200d70f540fc959c89c92311a51cfd6eb1": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Allosaurus Shepherd",
+        "Alpha Deathclaw",
+        "Atraxa, Grand Unifier",
+        "Badgermole Cub",
+        "Choke",
+        "Collector Ouphe",
+        "Craterhoof Behemoth",
+        "Dryad Arbor",
+        "Eladamri, Korvecdal",
+        "Elvish Mystic",
+        "Elvish Visionary",
+        "Endurance",
+        "Force of Vigor",
+        "Formidable Speaker",
+        "Fyndhorn Elves",
+        "Gaea's Cradle",
+        "Green Sun's Zenith",
+        "Llanowar Elves",
+        "Natural Order",
+        "Once Upon a Time",
+        "Quirion Ranger",
+        "Reclamation Sage",
+        "Temur Sabertooth",
+        "Wirewood Symbiote"
+      ]
+    },
+    "0f240211e7f694c2076c361ba46d08bcd96c2d8f23eaef949deb5455ddd0c18c": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Allosaurus Shepherd",
+        "Assassin's Trophy",
+        "Atraxa, Grand Unifier",
+        "Badgermole Cub",
+        "Collector Ouphe",
+        "Craterhoof Behemoth",
+        "Dryad Arbor",
+        "Elvish Mystic",
+        "Elvish Visionary",
+        "Endurance",
+        "Force of Vigor",
+        "Formidable Speaker",
+        "Fyndhorn Elves",
+        "Gaea's Cradle",
+        "Green Sun's Zenith",
+        "Grist, the Hunger Tide",
+        "Llanowar Elves",
+        "Natural Order",
+        "Once Upon a Time",
+        "Quirion Ranger",
+        "Temur Sabertooth",
+        "Vibrance",
+        "Wirewood Symbiote"
+      ]
+    },
+    "0fde0a5b2d7b4fbc9d4c941543aabbf209fef0eebbd9da994f3ea09e0e20e707": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Nihil Spellbomb",
+        "Toxic Deluge"
+      ]
+    },
+    "1108a8e7ecf4ed6e0f84413fa126455e36aa5edc5868bc239bec813a10e489fb": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Nihil Spellbomb"
+      ]
+    },
+    "128e512685848ca1a9b2cf636fcdd554a1b78a1e234bf7249e6b57f73dbddf25": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Nihil Spellbomb",
+        "Sheoldred's Edict"
+      ]
+    },
+    "12d0f319dc67839d739c4b925c0acabd2806eefc3d3bd970ee351f2b7490268e": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Toxic Deluge"
+      ]
+    },
+    "13a0d9a7a06874138bcdb0db3a8becb4764c24c70ab6b4036ef783de72ea6de6": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Nihil Spellbomb",
+        "Sheoldred's Edict",
+        "Strategic Betrayal"
+      ]
+    },
+    "14613de09a0f07a5c1e2888d21244115c06104f7b04d568d332b1dd2bd21b47d": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Nihil Spellbomb"
+      ]
+    },
+    "198899d1799559b0ef6f88206616931138fb688a3c10ae2692068bfc7cadc82c": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Allosaurus Shepherd",
+        "Alpha Deathclaw",
+        "Atraxa, Grand Unifier",
+        "Badgermole Cub",
+        "Choke",
+        "Collector Ouphe",
+        "Craterhoof Behemoth",
+        "Dryad Arbor",
+        "Elvish Mystic",
+        "Endurance",
+        "Force of Vigor",
+        "Formidable Speaker",
+        "Fyndhorn Elves",
+        "Gaea's Cradle",
+        "Green Sun's Zenith",
+        "Llanowar Elves",
+        "Natural Order",
+        "Once Upon a Time",
+        "Progenitus",
+        "Quirion Ranger",
+        "Temur Sabertooth",
+        "Vibrance",
+        "Wirewood Symbiote"
+      ]
+    },
+    "1990557d350d16af3dbbbf3b14234478b29f2d80b056f39926f1d0c58fdebb73": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Allosaurus Shepherd",
+        "Atraxa, Grand Unifier",
+        "Badgermole Cub",
+        "Choke",
+        "Collector Ouphe",
+        "Craterhoof Behemoth",
+        "Dryad Arbor",
+        "Eladamri, Korvecdal",
+        "Elvish Visionary",
+        "Endurance",
+        "Force of Vigor",
+        "Formidable Speaker",
+        "Fyndhorn Elves",
+        "Gaea's Cradle",
+        "Green Sun's Zenith",
+        "Hogaak, Arisen Necropolis",
+        "Llanowar Elves",
+        "Natural Order",
+        "Once Upon a Time",
+        "Quirion Ranger",
+        "Temur Sabertooth",
+        "Vibrance",
+        "Wirewood Symbiote"
+      ]
+    },
+    "1c756e535e2ec923b3e40ec53b3bd70ed282a9a38d0cb0d10acbe8dd65fe68e4": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Allosaurus Shepherd",
+        "Atraxa, Grand Unifier",
+        "Badgermole Cub",
+        "Choke",
+        "Collector Ouphe",
+        "Craterhoof Behemoth",
+        "Dryad Arbor",
+        "Elvish Mystic",
+        "Elvish Visionary",
+        "Endurance",
+        "Force of Vigor",
+        "Formidable Speaker",
+        "Fyndhorn Elves",
+        "Gaea's Cradle",
+        "Green Sun's Zenith",
+        "Grist, the Hunger Tide",
+        "Llanowar Elves",
+        "Natural Order",
+        "Once Upon a Time",
+        "Quirion Ranger",
+        "Temur Sabertooth",
+        "Terastodon",
+        "Vibrance",
+        "Wirewood Symbiote"
+      ]
+    },
+    "1e07e9475b17aa2e2313071572e05f2192a251a0fd93d99651ec326d37046f8a": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Nihil Spellbomb"
+      ]
+    },
+    "1e9821b4160b340c9aeb778da437d75f589fb8fc6b25d9df78a19aa65255752a": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Allosaurus Shepherd",
+        "Alpha Deathclaw",
+        "Atraxa, Grand Unifier",
+        "Badgermole Cub",
+        "Collector Ouphe",
+        "Craterhoof Behemoth",
+        "Dryad Arbor",
+        "Elvish Mystic",
+        "Force of Vigor",
+        "Formidable Speaker",
+        "Fyndhorn Elves",
+        "Gaddock Teeg",
+        "Gaea's Cradle",
+        "Green Sun's Zenith",
+        "Hogaak, Arisen Necropolis",
+        "Llanowar Elves",
+        "Natural Order",
+        "Once Upon a Time",
+        "Quirion Ranger",
+        "Temur Sabertooth",
+        "Vibrance",
+        "Wirewood Symbiote"
+      ]
+    },
+    "1f973dd0f6673edf3386e313152850c3b3466f76f9f63954cab7ab0cb900bf4a": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Nihil Spellbomb"
+      ]
+    },
+    "2257b88990bd87c6abaea64aa2cdaa6174c8f4afede07a27c74608e7d456219d": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Abrupt Decay",
+        "Allosaurus Shepherd",
+        "Assassin's Trophy",
+        "Birchlore Rangers",
+        "Collector Ouphe",
+        "Craterhoof Behemoth",
+        "Dismember",
+        "Dryad Arbor",
+        "Elvish Visionary",
+        "Endurance",
+        "Gaea's Cradle",
+        "Glimpse of Nature",
+        "Green Sun's Zenith",
+        "Heritage Druid",
+        "Leaf-Crowned Visionary",
+        "Natural Order",
+        "Nettle Sentinel",
+        "Once Upon a Time",
+        "Quirion Ranger",
+        "Wirewood Symbiote"
+      ]
+    },
+    "24bacb9eaea757f70dacc9e17d0f120012345e51b1f458cb0bff8547082b4230": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Allosaurus Shepherd",
+        "Atraxa, Grand Unifier",
+        "Badgermole Cub",
+        "Choke",
+        "Collector Ouphe",
+        "Craterhoof Behemoth",
+        "Dryad Arbor",
+        "Elvish Mystic",
+        "Elvish Visionary",
+        "Endurance",
+        "Force of Vigor",
+        "Formidable Speaker",
+        "Fyndhorn Elves",
+        "Gaea's Cradle",
+        "Green Sun's Zenith",
+        "Grist, the Hunger Tide",
+        "Llanowar Elves",
+        "Natural Order",
+        "Once Upon a Time",
+        "Quirion Ranger",
+        "Temur Sabertooth",
+        "Vibrance",
+        "Wirewood Symbiote"
+      ]
+    },
+    "25c3256d6674c9ed2a8395bb42f266a451e44ac263be5293ed705f126edefb0f": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Sheoldred's Edict"
+      ]
+    },
+    "2734658b233bc69a82a651a749a7612c6da4f75115881ef855bad2e805ea6e88": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Dark Matter Manipulator",
+        "Dryad Arbor",
+        "Feed the Swarm",
+        "Hogaak, Arisen Necropolis",
+        "Mindbreak Trap"
+      ]
+    },
+    "27ae54021db2f84d8e4c0e1fd8a89724f08264fbc765df200bb50733d7955a00": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Allosaurus Shepherd",
+        "Atraxa, Grand Unifier",
+        "Badgermole Cub",
+        "Choke",
+        "Collector Ouphe",
+        "Craterhoof Behemoth",
+        "Dryad Arbor",
+        "Elvish Mystic",
+        "Elvish Visionary",
+        "Endurance",
+        "Force of Vigor",
+        "Formidable Speaker",
+        "Fyndhorn Elves",
+        "Gaea's Cradle",
+        "Green Sun's Zenith",
+        "Grist, the Hunger Tide",
+        "Llanowar Elves",
+        "Natural Order",
+        "Once Upon a Time",
+        "Quirion Ranger",
+        "Temur Sabertooth",
+        "Vibrance",
+        "Void Mirror",
+        "Wirewood Symbiote"
+      ]
+    },
+    "29d870f0cd4f08ca444eb257a9aa1e092cf31a9fcd51d1f539cf43a8aef63d8e": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Nihil Spellbomb"
+      ]
+    },
+    "29f5e5b0a66f65b5d2f6b4b2c04fb193db366c5f5e073b98b7c27041b01f74a7": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Dark Matter Manipulator",
+        "End of the Hunt",
+        "Hogaak, Arisen Necropolis",
+        "Shredder's Technique"
+      ]
+    },
+    "2bd250b134a532b0d6bf099dd21470afc54686e7919cd36772d885d148f5692f": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Nihil Spellbomb"
+      ]
+    },
+    "2d2c33eb974c62c3c607974ac000fb327d428d45e3efad36d476b57262716f87": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Glistening Deluge",
+        "Nihil Spellbomb",
+        "Toxic Deluge"
+      ]
+    },
+    "307cf2e8045a9289415a5ba0c594d4e35a7712a28602988539f55c2668f347fb": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Bloodchief's Thirst",
+        "Nihil Spellbomb"
+      ]
+    },
+    "34a26c1bbd2bc9b42a2ba818e4ecf90084468dd2dae3b105c0aa02825ac7f55b": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Nihil Spellbomb",
+        "Watery Grave"
+      ]
+    },
+    "353f828acc47144a1804366a504452140b3c78ca767768b11791f63a33fee7c2": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Nihil Spellbomb",
+        "Toxic Deluge"
+      ]
+    },
+    "3586bab581f14992d957327c63114e8e646e3ad811dc99bff8d74f41f01c6aa8": {
+      "copies": {
+        "main": 0,
+        "sideboard": 4
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Allosaurus Shepherd",
+        "Atraxa, Grand Unifier",
+        "Badgermole Cub",
+        "Choke",
+        "Collector Ouphe",
+        "Craterhoof Behemoth",
+        "Dryad Arbor",
+        "Eladamri, Korvecdal",
+        "Elvish Mystic",
+        "Force of Vigor",
+        "Formidable Speaker",
+        "Fyndhorn Elves",
+        "Gaea's Cradle",
+        "Green Sun's Zenith",
+        "Llanowar Elves",
+        "Natural Order",
+        "Once Upon a Time",
+        "Progenitus",
+        "Quirion Ranger",
+        "Reclamation Sage",
+        "Temur Sabertooth",
+        "Vibrance",
+        "Wirewood Symbiote"
+      ]
+    },
+    "388b2fcf3738057b326dfc12343f879b5a4a9e9b8febf14d0210f5914f4a4d1f": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Bloodchief's Thirst",
+        "Nihil Spellbomb",
+        "Toxic Deluge"
+      ]
+    },
+    "38d3c81607f3e43163f430254aedf97fad55a6776725b8499870e81145ad7945": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Abrupt Decay",
+        "Allosaurus Shepherd",
+        "Atraxa, Grand Unifier",
+        "Badgermole Cub",
+        "Birds of Paradise",
+        "Collector Ouphe",
+        "Craterhoof Behemoth",
+        "Dismember",
+        "Dryad Arbor",
+        "Eladamri, Korvecdal",
+        "Elvish Mystic",
+        "Elvish Visionary",
+        "Endurance",
+        "Force of Vigor",
+        "Formidable Speaker",
+        "Gaea's Cradle",
+        "Green Sun's Zenith",
+        "Grist, the Hunger Tide",
+        "Llanowar Elves",
+        "Natural Order",
+        "Once Upon a Time",
+        "Quirion Ranger",
+        "Temur Sabertooth",
+        "Wirewood Symbiote"
+      ]
+    },
+    "39638f15e844a87fe243392b1a89b7233519c3a634a6ba0e4fdfa0149155cd3b": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Liliana's Defeat",
+        "Mystical Dispute",
+        "Watery Grave"
+      ]
+    },
+    "39690b813e8f7b8cb4b4904f100eceef72b4d17c43ceed14aecc7a83d9620f3e": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Allosaurus Shepherd",
+        "Atraxa, Grand Unifier",
+        "Badgermole Cub",
+        "Choke",
+        "Collector Ouphe",
+        "Craterhoof Behemoth",
+        "Dryad Arbor",
+        "Eladamri, Korvecdal",
+        "Elvish Visionary",
+        "Endurance",
+        "Force of Vigor",
+        "Formidable Speaker",
+        "Fyndhorn Elves",
+        "Gaea's Cradle",
+        "Green Sun's Zenith",
+        "Hogaak, Arisen Necropolis",
+        "Llanowar Elves",
+        "Natural Order",
+        "Once Upon a Time",
+        "Quirion Ranger",
+        "Temur Sabertooth",
+        "Vibrance",
+        "Wirewood Symbiote"
+      ]
+    },
+    "40faeeffbeb9f697b889f0910d3c1ce20ea9509eab6585091d40d989ffc06ce7": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Ashes to Ashes",
+        "Bloodchief's Thirst",
+        "Requiting Hex",
+        "Watery Grave"
+      ]
+    },
+    "42da653cc3470d21e759e5d922c5844bcd2c9943233f1f5fd02894649658cd16": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Allosaurus Shepherd",
+        "Atraxa, Grand Unifier",
+        "Badgermole Cub",
+        "Choke",
+        "Craterhoof Behemoth",
+        "Dryad Arbor",
+        "Eladamri, Korvecdal",
+        "Elvish Mystic",
+        "Elvish Visionary",
+        "Endurance",
+        "Force of Vigor",
+        "Formidable Speaker",
+        "Fyndhorn Elves",
+        "Gaea's Cradle",
+        "Green Sun's Zenith",
+        "Grist, the Hunger Tide",
+        "Llanowar Elves",
+        "Natural Order",
+        "Once Upon a Time",
+        "Quirion Ranger",
+        "Temur Sabertooth",
+        "Vibrance",
+        "Wirewood Symbiote"
+      ]
+    },
+    "43d1efc29d46f44578eaa1e95c17d7669f6dbbbab43e342739a7b2390fd76954": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Allosaurus Shepherd",
+        "Atraxa, Grand Unifier",
+        "Badgermole Cub",
+        "Chomping Changeling",
+        "Collector Ouphe",
+        "Craterhoof Behemoth",
+        "Dryad Arbor",
+        "Eladamri, Korvecdal",
+        "Elvish Visionary",
+        "Force of Vigor",
+        "Formidable Speaker",
+        "Fyndhorn Elves",
+        "Gaea's Cradle",
+        "Green Sun's Zenith",
+        "Grist, the Hunger Tide",
+        "Hogaak, Arisen Necropolis",
+        "Llanowar Elves",
+        "Marwyn, the Preserver",
+        "Natural Order",
+        "Once Upon a Time",
+        "Quirion Ranger",
+        "Temur Sabertooth",
+        "Vibrance",
+        "Wirewood Symbiote"
+      ]
+    },
+    "442b6a1585305db583cd187320b09751477dadd2c9ef013e1949a3e721dd8f75": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Allosaurus Shepherd",
+        "Alpha Deathclaw",
+        "Atraxa, Grand Unifier",
+        "Badgermole Cub",
+        "Choke",
+        "Collector Ouphe",
+        "Craterhoof Behemoth",
+        "Dryad Arbor",
+        "Eladamri, Korvecdal",
+        "Elvish Mystic",
+        "Elvish Visionary",
+        "Endurance",
+        "Force of Vigor",
+        "Formidable Speaker",
+        "Fyndhorn Elves",
+        "Gaea's Cradle",
+        "Green Sun's Zenith",
+        "Llanowar Elves",
+        "Natural Order",
+        "Once Upon a Time",
+        "Quirion Ranger",
+        "Reclamation Sage",
+        "Temur Sabertooth",
+        "Wirewood Symbiote"
+      ]
+    },
+    "483f751ab1d95516a9a8e91f4e115221bd31d7efba74722a1c99e12462390743": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Abrupt Decay",
+        "Allosaurus Shepherd",
+        "Assassin's Trophy",
+        "Atraxa, Grand Unifier",
+        "Badgermole Cub",
+        "Bane of Progress",
+        "Collector Ouphe",
+        "Craterhoof Behemoth",
+        "Dryad Arbor",
+        "Eladamri, Korvecdal",
+        "Elvish Visionary",
+        "Endurance",
+        "Force of Vigor",
+        "Formidable Speaker",
+        "Fyndhorn Elves",
+        "Gaea's Cradle",
+        "Green Sun's Zenith",
+        "Grist, the Hunger Tide",
+        "Keen-Eyed Curator",
+        "Llanowar Elves",
+        "Natural Order",
+        "Once Upon a Time",
+        "Quirion Ranger",
+        "Wirewood Symbiote"
+      ]
+    },
+    "486bcccdc2a38c58394b7680972b7c5412c476338f3a607a86584d77088dc365": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Watery Grave"
+      ]
+    },
+    "4af824b3202c361d7cfbf0882e8ea9a000a5f996d427e4acff434266228716eb": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": []
+    },
+    "4afde5ea87b51164b7dd77fcd31b80cf384e28b3ea93d6df86caaa2420b02e27": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Allosaurus Shepherd",
+        "Assassin's Trophy",
+        "Atraxa, Grand Unifier",
+        "Badgermole Cub",
+        "Choke",
+        "Chomping Changeling",
+        "Collector Ouphe",
+        "Craterhoof Behemoth",
+        "Dryad Arbor",
+        "Eladamri, Korvecdal",
+        "Elvish Visionary",
+        "Force of Vigor",
+        "Formidable Speaker",
+        "Fyndhorn Elves",
+        "Gaea's Cradle",
+        "Green Sun's Zenith",
+        "Grist, the Hunger Tide",
+        "Llanowar Elves",
+        "Natural Order",
+        "Once Upon a Time",
+        "Quirion Ranger",
+        "Temur Sabertooth",
+        "Vibrance",
+        "Wirewood Symbiote"
+      ]
+    },
+    "4c5e3848f1e5653abe6eca6fece4c684d33ade6e6069e56e9cb99d7a380d3a42": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Nihil Spellbomb"
+      ]
+    },
+    "4df0486c751d0aa0dbb965d767617eda512d322fdbeb40f4a75eed2ca0ea7e88": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Sheoldred's Edict"
+      ]
+    },
+    "4e663303fc79a395585940ded940c532ed2d8edf3fa8384f408b67de0752c9b4": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Nihil Spellbomb",
+        "Toxic Deluge"
+      ]
+    },
+    "4f393a3efd6e1e5ee70618bce009a95cd80a52776d6bd46982392fcc8c1ecb93": {
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Bloodchief's Thirst",
+        "Nihil Spellbomb"
+      ]
+    },
+    "50f1299d6f58f3146e5b500f09fa098b8acfb8403d7c9bd5fe7f9821c386e7c5": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Nihil Spellbomb",
+        "Strategic Betrayal"
+      ]
+    },
+    "515f4a956abc26255df5a61e0cdcdf17d0d6d95ee7072fe2b95e4a009bb4d6fa": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Cabal Therapy",
+        "Dark Matter Manipulator",
+        "Dryad Arbor",
+        "Hogaak, Arisen Necropolis"
+      ]
+    },
+    "5284a65cc6dc5a40c910723658f350227cd03bf1ce1b39dfb9ba16c50128e0dc": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Nihil Spellbomb",
+        "Toxic Deluge"
+      ]
+    },
+    "558e9cee4d911e28f44517bd3a08e4237257853fc9d5962d01420b68c30700b3": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Abrupt Decay",
+        "Allosaurus Shepherd",
+        "Atraxa, Grand Unifier",
+        "Birchlore Rangers",
+        "Choke",
+        "Collector Ouphe",
+        "Craterhoof Behemoth",
+        "Dryad Arbor",
+        "Eladamri, Korvecdal",
+        "Elvish Visionary",
+        "Endurance",
+        "Force of Vigor",
+        "Gaea's Cradle",
+        "Glimpse of Nature",
+        "Green Sun's Zenith",
+        "Heritage Druid",
+        "Natural Order",
+        "Nettle Sentinel",
+        "Quirion Ranger",
+        "Wirewood Symbiote"
+      ]
+    },
+    "56142e110fca785b43d5a37acf18b0db0be8ff54f36b571c9178c8d2c00d7fa9": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Nihil Spellbomb"
+      ]
+    },
+    "57e635332bc6dc9ccb5501574b881989c39c798c1c6de67302b9250cbeb14466": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Allosaurus Shepherd",
+        "Atraxa, Grand Unifier",
+        "Badgermole Cub",
+        "Choke",
+        "Collector Ouphe",
+        "Craterhoof Behemoth",
+        "Dryad Arbor",
+        "Elvish Visionary",
+        "Endurance",
+        "Force of Vigor",
+        "Formidable Speaker",
+        "Fyndhorn Elves",
+        "Gaea's Cradle",
+        "Green Sun's Zenith",
+        "Grist, the Hunger Tide",
+        "Hogaak, Arisen Necropolis",
+        "Llanowar Elves",
+        "Natural Order",
+        "Once Upon a Time",
+        "Quirion Ranger",
+        "Temur Sabertooth",
+        "Vibrance",
+        "Wirewood Symbiote"
+      ]
+    },
+    "582eeb498f84e244be9d9bf77578e91def2d11f299d75f3085f41e496a609868": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Allosaurus Shepherd",
+        "Assassin's Trophy",
+        "Atraxa, Grand Unifier",
+        "Badgermole Cub",
+        "Choke",
+        "Collector Ouphe",
+        "Craterhoof Behemoth",
+        "Dryad Arbor",
+        "Eladamri, Korvecdal",
+        "Elvish Mystic",
+        "Force of Vigor",
+        "Formidable Speaker",
+        "Fyndhorn Elves",
+        "Gaea's Cradle",
+        "Green Sun's Zenith",
+        "Llanowar Elves",
+        "Marwyn, the Preserver",
+        "Natural Order",
+        "Once Upon a Time",
+        "Progenitus",
+        "Quirion Ranger",
+        "Reclamation Sage",
+        "Temur Sabertooth",
+        "Vibrance",
+        "Wirewood Symbiote"
+      ]
+    },
+    "59885b770a35e2d4a7194b6857cf877123b9b9369e3fc173d622ce0d8e5fa140": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Dark Matter Manipulator",
+        "Nihil Spellbomb",
+        "Watery Grave"
+      ]
+    },
+    "5a8ea44207cefa1ea78ed137e10f72adc42ddc39930d979c5539afaefd26ad6b": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Nihil Spellbomb"
+      ]
+    },
+    "5d2840d1fa80ef1245c8700948c0c51e8e4ad42491825212620d74a2e43da026": {
+      "copies": {
+        "main": 1,
+        "sideboard": 1
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Ashes to Ashes",
+        "Nihil Spellbomb"
+      ]
+    },
+    "5d77499f5d87f7c388690ea4ad5dcfcecdcd95023572e5fcc81bb77d2c9ef569": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Allosaurus Shepherd",
+        "Atraxa, Grand Unifier",
+        "Badgermole Cub",
+        "Choke",
+        "Collector Ouphe",
+        "Craterhoof Behemoth",
+        "Dryad Arbor",
+        "Eladamri, Korvecdal",
+        "Elvish Visionary",
+        "Endurance",
+        "Force of Vigor",
+        "Formidable Speaker",
+        "Fyndhorn Elves",
+        "Gaea's Cradle",
+        "Green Sun's Zenith",
+        "Hogaak, Arisen Necropolis",
+        "Llanowar Elves",
+        "Natural Order",
+        "Once Upon a Time",
+        "Quirion Ranger",
+        "Snow-Covered Forest",
+        "Temur Sabertooth",
+        "Vibrance",
+        "Wirewood Symbiote"
+      ]
+    },
+    "5e03ce0be2a17bd5d8495cbbcc4bf41bb0e447502f44da357ab896d493a4db0b": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Allosaurus Shepherd",
+        "Assassin's Trophy",
+        "Atraxa, Grand Unifier",
+        "Badgermole Cub",
+        "Choke",
+        "Collector Ouphe",
+        "Craterhoof Behemoth",
+        "Dryad Arbor",
+        "Elvish Mystic",
+        "Endurance",
+        "Force of Vigor",
+        "Formidable Speaker",
+        "Fyndhorn Elves",
+        "Gaea's Cradle",
+        "Green Sun's Zenith",
+        "Llanowar Elves",
+        "Natural Order",
+        "Once Upon a Time",
+        "Progenitus",
+        "Quirion Ranger",
+        "Temur Sabertooth",
+        "Vibrance",
+        "Wirewood Symbiote"
+      ]
+    },
+    "602873608cbd54ebe84532d1d177f4a17b6e441331a2825711f76ca205e6e168": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Nihil Spellbomb"
+      ]
+    },
+    "63cbca9d16590fe0b40e7c1082fbe03d2c7f80a969f03b5efd9b5b1690b9f9f0": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Allosaurus Shepherd",
+        "Alpha Deathclaw",
+        "Atraxa, Grand Unifier",
+        "Badgermole Cub",
+        "Carpet of Flowers",
+        "Choke",
+        "Collector Ouphe",
+        "Craterhoof Behemoth",
+        "Dryad Arbor",
+        "Elvish Mystic",
+        "Endurance",
+        "Force of Vigor",
+        "Formidable Speaker",
+        "Fyndhorn Elves",
+        "Gaea's Cradle",
+        "Green Sun's Zenith",
+        "Llanowar Elves",
+        "Natural Order",
+        "Once Upon a Time",
+        "Progenitus",
+        "Quirion Ranger",
+        "Temur Sabertooth",
+        "Vibrance",
+        "Wirewood Symbiote"
+      ]
+    },
+    "6c5ca99959dd6221a77e3a375ccf3c63bc9031ff4771623f1b6165838970b168": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Nihil Spellbomb",
+        "Snow-Covered Swamp"
+      ]
+    },
+    "6df81a515fd93d75eb19316bbdd5aaf540c0ad3f71824413234bf5021a9d5f54": {
+      "copies": {
+        "main": 1,
+        "sideboard": 1
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Nihil Spellbomb",
+        "Toxic Deluge"
+      ]
+    },
+    "6ea243490c4219ab001bf679b65343f3701d239b92002e37846b1777018a547e": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Dark Matter Manipulator",
+        "Feed the Swarm",
+        "Hogaak, Arisen Necropolis",
+        "Nihil Spellbomb"
+      ]
+    },
+    "6f100a7b0bc04b16231ee6fc210935e620183da4e53a485215882927c6cbccd5": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": []
+    },
+    "702adab79701868a1b9a646eb248d248124b7707fe4389e2941658315d1a4522": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Nihil Spellbomb"
+      ]
+    },
+    "704a5dfcb7348edbbcae36010da52ef26ac2cd664d6cf45c3e3637805cf74454": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Cabal Therapy",
+        "Dark Matter Manipulator",
+        "Dryad Arbor",
+        "Hogaak, Arisen Necropolis"
+      ]
+    },
+    "7234b0748d196747918b1a3915220329184191389fe4c0896e32a669c76b184f": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Nihil Spellbomb"
+      ]
+    },
+    "728669166a1ddc4d1c1a0b74813e097d88a4e5bf4c8b111d37f3d464ec201915": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Allosaurus Shepherd",
+        "Assassin's Trophy",
+        "Atraxa, Grand Unifier",
+        "Badgermole Cub",
+        "Choke",
+        "Collector Ouphe",
+        "Craterhoof Behemoth",
+        "Dryad Arbor",
+        "Eladamri, Korvecdal",
+        "Elvish Mystic",
+        "Elvish Visionary",
+        "Endurance",
+        "Force of Vigor",
+        "Formidable Speaker",
+        "Fyndhorn Elves",
+        "Gaea's Cradle",
+        "Green Sun's Zenith",
+        "Grist, the Hunger Tide",
+        "Hogaak, Arisen Necropolis",
+        "Llanowar Elves",
+        "Natural Order",
+        "Once Upon a Time",
+        "Quirion Ranger",
+        "Temur Sabertooth",
+        "Vibrance",
+        "Wirewood Symbiote"
+      ]
+    },
+    "7562a52bb3460a6e3a2d82344d023c344b5d468a0dfe1276cb89649fa2b2e13f": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Allosaurus Shepherd",
+        "Assassin's Trophy",
+        "Atraxa, Grand Unifier",
+        "Badgermole Cub",
+        "Choke",
+        "Collector Ouphe",
+        "Craterhoof Behemoth",
+        "Dryad Arbor",
+        "Eladamri, Korvecdal",
+        "Endurance",
+        "Force of Vigor",
+        "Formidable Speaker",
+        "Fyndhorn Elves",
+        "Gaea's Cradle",
+        "Green Sun's Zenith",
+        "Grist, the Hunger Tide",
+        "Llanowar Elves",
+        "Natural Order",
+        "Once Upon a Time",
+        "Progenitus",
+        "Quirion Ranger",
+        "Reclamation Sage",
+        "Temur Sabertooth",
+        "Vibrance",
+        "Wirewood Symbiote"
+      ]
+    },
+    "7659bd3f40116e8e6180af0086b7084ca63a30c4394228f9faf95820791fdd13": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Dark Matter Manipulator",
+        "End of the Hunt",
+        "Hogaak, Arisen Necropolis",
+        "Shredder's Technique"
+      ]
+    },
+    "7a51f96948fb0068a5a270603487f35af827f7e58cf87469468dd84797f4be17": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Nihil Spellbomb"
+      ]
+    },
+    "7ba7c840b9354de83ef8e5dffb9c633414cc14938e2682483c0017ae5c1fbcd7": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Allosaurus Shepherd",
+        "Atraxa, Grand Unifier",
+        "Badgermole Cub",
+        "Choke",
+        "Collector Ouphe",
+        "Craterhoof Behemoth",
+        "Dryad Arbor",
+        "Elvish Mystic",
+        "Elvish Visionary",
+        "Endurance",
+        "Force of Vigor",
+        "Formidable Speaker",
+        "Fyndhorn Elves",
+        "Gaea's Cradle",
+        "Green Sun's Zenith",
+        "Grist, the Hunger Tide",
+        "Llanowar Elves",
+        "Natural Order",
+        "Once Upon a Time",
+        "Quirion Ranger",
+        "Temur Sabertooth",
+        "Vibrance",
+        "Wirewood Symbiote"
+      ]
+    },
+    "8141c6e9b460ab75919d51b2249ead6462917196ddd04c4745d9efb69dab4d1f": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Liliana's Defeat",
+        "Mystical Dispute"
+      ]
+    },
+    "86237ec96b2327d8921ef9bf129cfa1cdaafa65a4b83716492b823d7647de252": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Dark Matter Manipulator",
+        "Dryad Arbor",
+        "Hogaak, Arisen Necropolis",
+        "Silent Gravestone",
+        "Toxic Deluge"
+      ]
+    },
+    "874c3b38ed3e531d80cee1173c118a8f7c9e17ba13e5895601d3e67ee45e8760": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Watery Grave"
+      ]
+    },
+    "87b892eb9baa5fdaa18aa22431c9adb79f83a3261dd74dbf40f081c83687045c": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Abrupt Decay",
+        "Allosaurus Shepherd",
+        "Atraxa, Grand Unifier",
+        "Badgermole Cub",
+        "Choke",
+        "Collector Ouphe",
+        "Craterhoof Behemoth",
+        "Dryad Arbor",
+        "Eladamri, Korvecdal",
+        "Elvish Mystic",
+        "Elvish Visionary",
+        "Endurance",
+        "Force of Vigor",
+        "Formidable Speaker",
+        "Fyndhorn Elves",
+        "Gaea's Cradle",
+        "Green Sun's Zenith",
+        "Hogaak, Arisen Necropolis",
+        "Llanowar Elves",
+        "Natural Order",
+        "Once Upon a Time",
+        "Quirion Ranger",
+        "Reclamation Sage",
+        "Temur Sabertooth",
+        "Vibrance",
+        "Wirewood Symbiote"
+      ]
+    },
+    "8b53b5fbf74a4497cb29f2623368123abb6365c2cb1a75de0b6ad627c42468e3": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Allosaurus Shepherd",
+        "Assassin's Trophy",
+        "Atraxa, Grand Unifier",
+        "Badgermole Cub",
+        "Choke",
+        "Collector Ouphe",
+        "Craterhoof Behemoth",
+        "Dryad Arbor",
+        "Eladamri, Korvecdal",
+        "Elvish Visionary",
+        "Endurance",
+        "Force of Vigor",
+        "Formidable Speaker",
+        "Fyndhorn Elves",
+        "Gaea's Cradle",
+        "Green Sun's Zenith",
+        "Grist, the Hunger Tide",
+        "Llanowar Elves",
+        "Natural Order",
+        "Once Upon a Time",
+        "Quirion Ranger",
+        "Temur Sabertooth",
+        "Vibrance",
+        "Wirewood Symbiote"
+      ]
+    },
+    "8b678dca5bda01638fd0911fb01a1a98e2858332411a4c9dedf44cfdc9f38ddd": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Allosaurus Shepherd",
+        "Atraxa, Grand Unifier",
+        "Badgermole Cub",
+        "Choke",
+        "Collector Ouphe",
+        "Craterhoof Behemoth",
+        "Dryad Arbor",
+        "Eladamri, Korvecdal",
+        "Elvish Mystic",
+        "Elvish Visionary",
+        "Endurance",
+        "Force of Vigor",
+        "Formidable Speaker",
+        "Fyndhorn Elves",
+        "Gaea's Cradle",
+        "Green Sun's Zenith",
+        "Grist, the Hunger Tide",
+        "Llanowar Elves",
+        "Natural Order",
+        "Once Upon a Time",
+        "Quirion Ranger",
+        "Temur Sabertooth",
+        "Vibrance",
+        "Wirewood Symbiote"
+      ]
+    },
+    "8e674b38897010369d9a3a6e7b059ed7ac74989f2a46dee4cc130fe0361c0186": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Nihil Spellbomb"
+      ]
+    },
+    "8f6420bba5965ddc3014958daa9b10c0d726317d3984b202970c9c38120f18e0": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Allosaurus Shepherd",
+        "Assassin's Trophy",
+        "Atraxa, Grand Unifier",
+        "Badgermole Cub",
+        "Choke",
+        "Collector Ouphe",
+        "Craterhoof Behemoth",
+        "Dryad Arbor",
+        "Elvish Mystic",
+        "Elvish Visionary",
+        "Endurance",
+        "Force of Vigor",
+        "Formidable Speaker",
+        "Fyndhorn Elves",
+        "Gaea's Cradle",
+        "Green Sun's Zenith",
+        "Grist, the Hunger Tide",
+        "Llanowar Elves",
+        "Natural Order",
+        "Once Upon a Time",
+        "Quirion Ranger",
+        "Temur Sabertooth",
+        "Vibrance",
+        "Wirewood Symbiote"
+      ]
+    },
+    "90713bed4dc8274eace1ba4d4ead55b4f01269bf71874d0d544ab2e37232153e": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Bloodchief's Thirst",
+        "Nihil Spellbomb"
+      ]
+    },
+    "90c4e56dbb2cabe09adaccd609169621eb510cca7db50914a87ab14dd2055961": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Allosaurus Shepherd",
+        "Alpha Deathclaw",
+        "Atraxa, Grand Unifier",
+        "Badgermole Cub",
+        "Collector Ouphe",
+        "Craterhoof Behemoth",
+        "Dryad Arbor",
+        "Elvish Mystic",
+        "Force of Vigor",
+        "Formidable Speaker",
+        "Fyndhorn Elves",
+        "Gaea's Cradle",
+        "Green Sun's Zenith",
+        "Grist, the Hunger Tide",
+        "Hogaak, Arisen Necropolis",
+        "Llanowar Elves",
+        "Marwyn, the Preserver",
+        "Natural Order",
+        "Once Upon a Time",
+        "Progenitus",
+        "Quirion Ranger",
+        "Temur Sabertooth",
+        "Terastodon",
+        "Vibrance",
+        "Wirewood Symbiote"
+      ]
+    },
+    "91503bdbfa396a7ff4f996ded36b08781aa5a2bbe66884389dee7e0d78fc55a4": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Allosaurus Shepherd",
+        "Assassin's Trophy",
+        "Atraxa, Grand Unifier",
+        "Badgermole Cub",
+        "Choke",
+        "Collector Ouphe",
+        "Craterhoof Behemoth",
+        "Dryad Arbor",
+        "Endurance",
+        "Force of Vigor",
+        "Formidable Speaker",
+        "Fyndhorn Elves",
+        "Gaea's Cradle",
+        "Green Sun's Zenith",
+        "Llanowar Elves",
+        "Natural Order",
+        "Once Upon a Time",
+        "Progenitus",
+        "Quirion Ranger",
+        "Temur Sabertooth",
+        "Vibrance",
+        "Wirewood Symbiote"
+      ]
+    },
+    "9193a141b8f251ad57ea4f30800d0d5f87cc5a05e24a52ab96661b10650bedbb": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Nihil Spellbomb"
+      ]
+    },
+    "92d3f70d78a7dde6b38e023e85d0b1ed4c5a8c8ed9a2338e91cf5bb6f630c712": {
+      "copies": {
+        "main": 0,
+        "sideboard": 4
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Allosaurus Shepherd",
+        "Assassin's Trophy",
+        "Atraxa, Grand Unifier",
+        "Badgermole Cub",
+        "Choke",
+        "Collector Ouphe",
+        "Craterhoof Behemoth",
+        "Dryad Arbor",
+        "Elvish Mystic",
+        "Elvish Visionary",
+        "Endurance",
+        "Force of Vigor",
+        "Formidable Speaker",
+        "Fyndhorn Elves",
+        "Gaea's Cradle",
+        "Green Sun's Zenith",
+        "Grist, the Hunger Tide",
+        "Llanowar Elves",
+        "Natural Order",
+        "Once Upon a Time",
+        "Quirion Ranger",
+        "Reclamation Sage",
+        "Temur Sabertooth",
+        "Vibrance",
+        "Wirewood Symbiote"
+      ]
+    },
+    "944986ce913f5da4bf2877557a471e198d9afe6ed14592eea06f3149a6c54d2c": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Nihil Spellbomb",
+        "Sheoldred's Edict"
+      ]
+    },
+    "96b5fbf3991b2f1c5134d504781a5df0065d645b0ef2736621b5b1c68df98295": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Sheoldred's Edict",
+        "Toxic Deluge"
+      ]
+    },
+    "96bb75369fcb154b357b0238d09ece2e61f0dc1066e3607fccd59cfbbf207da7": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Dismember",
+        "Mystical Dispute",
+        "Plague Engineer",
+        "Sheoldred's Edict"
+      ]
+    },
+    "981558d373f640a060819bebf7049c9e3cd89cd04a4ff3d0ae5d15b8ffc6ec19": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Strategic Betrayal",
+        "Toxic Deluge",
+        "Watery Grave"
+      ]
+    },
+    "992b734f029c6b01204b9ae1364c7f9a632ae2b5ba5be2f57074312b9e796cf4": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Nihil Spellbomb",
+        "Snow-Covered Swamp"
+      ]
+    },
+    "9d99994e115415a3fcb44db7a80dcce22fdde0404827e55f7f39dee124f16be7": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Sudden Edict",
+        "Toxic Deluge"
+      ]
+    },
+    "9eb3ffeb47225ecd55e541de5dd1d29ebabb117736a7b9562570b2efe94748d1": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Allosaurus Shepherd",
+        "Alpha Deathclaw",
+        "Atraxa, Grand Unifier",
+        "Badgermole Cub",
+        "Choke",
+        "Collector Ouphe",
+        "Craterhoof Behemoth",
+        "Dryad Arbor",
+        "Elvish Mystic",
+        "Elvish Visionary",
+        "Force of Vigor",
+        "Formidable Speaker",
+        "Fyndhorn Elves",
+        "Gaea's Cradle",
+        "Green Sun's Zenith",
+        "Hogaak, Arisen Necropolis",
+        "Llanowar Elves",
+        "Natural Order",
+        "Once Upon a Time",
+        "Quirion Ranger",
+        "Temur Sabertooth",
+        "Vibrance",
+        "Wirewood Symbiote"
+      ]
+    },
+    "a4bff264a45f6d4620c96a50c3567e0021215d1b20c6672e9a36fbfb5c31d94e": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Bloodchief's Thirst",
+        "Nihil Spellbomb"
+      ]
+    },
+    "a53549620dfdf32cb34e26d1b9753fc70fb1b52b82ac114101e6eec58ed087cc": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Nihil Spellbomb",
+        "Sheoldred's Edict"
+      ]
+    },
+    "a85c6c45d7e4df482d98e33a8c1b233499ccbb273f51daf1c08e6406fc006f97": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Nihil Spellbomb"
+      ]
+    },
+    "aa3ba238bf4af3f452ea3cd311f8b8f245c46451f83f769501fc9b735c17cee0": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Harbinger of the Seas",
+        "Sheoldred's Edict"
+      ]
+    },
+    "b0ea8d935b2de70268a73731ec414c8d560eb7b648151845fbfb17720e9dff7f": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Nihil Spellbomb"
+      ]
+    },
+    "b11a293f4a7871afb0a60433becb4539e4951aaa5e466692897dac910903ebb5": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": []
+    },
+    "ba3d9608415d42c8470718201faa2e225275a07ebc70f8fe2881c378c2a92c44": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Nihil Spellbomb"
+      ]
+    },
+    "bb8ed45958a1175583d6dbafe33f9c1ebe28984a4a4e74670da94e029e936ec7": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Allosaurus Shepherd",
+        "Badgermole Cub",
+        "Choke",
+        "Collector Ouphe",
+        "Craterhoof Behemoth",
+        "Dryad Arbor",
+        "Elvish Mystic",
+        "Elvish Visionary",
+        "Force of Vigor",
+        "Formidable Speaker",
+        "Fyndhorn Elves",
+        "Gaea's Cradle",
+        "Green Sun's Zenith",
+        "Grist, the Hunger Tide",
+        "Llanowar Elves",
+        "Natural Order",
+        "Once Upon a Time",
+        "Quirion Ranger",
+        "Reclamation Sage",
+        "Temur Sabertooth",
+        "Torsten, Founder of Benalia",
+        "Vibrance",
+        "Wirewood Symbiote"
+      ]
+    },
+    "bc2bfd3a5e2b39d115d7187e4938ddca5f821749439ecee213c099c1b31cd7e9": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Allosaurus Shepherd",
+        "Assassin's Trophy",
+        "Atraxa, Grand Unifier",
+        "Badgermole Cub",
+        "Choke",
+        "Collector Ouphe",
+        "Craterhoof Behemoth",
+        "Dryad Arbor",
+        "Eladamri, Korvecdal",
+        "Elvish Mystic",
+        "Elvish Visionary",
+        "Force of Vigor",
+        "Formidable Speaker",
+        "Fyndhorn Elves",
+        "Gaea's Cradle",
+        "Green Sun's Zenith",
+        "Grist, the Hunger Tide",
+        "Llanowar Elves",
+        "Natural Order",
+        "Once Upon a Time",
+        "Quirion Ranger",
+        "Temur Sabertooth",
+        "Wirewood Symbiote"
+      ]
+    },
+    "bc929a3ca316405088f8ebe59e01cde1a37de27f541519f8ed753500a0a95c0d": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Abrupt Decay",
+        "Allosaurus Shepherd",
+        "Assassin's Trophy",
+        "Atraxa, Grand Unifier",
+        "Badgermole Cub",
+        "Collector Ouphe",
+        "Craterhoof Behemoth",
+        "Dryad Arbor",
+        "Eladamri, Korvecdal",
+        "Elvish Visionary",
+        "Force of Vigor",
+        "Formidable Speaker",
+        "Fyndhorn Elves",
+        "Gaea's Cradle",
+        "Green Sun's Zenith",
+        "Grist, the Hunger Tide",
+        "Keen-Eyed Curator",
+        "Llanowar Elves",
+        "Natural Order",
+        "Once Upon a Time",
+        "Quirion Ranger",
+        "Wirewood Symbiote"
+      ]
+    },
+    "bdd4516df4376e54ebb3d5b438a2203443772adeebe41a2fa3354b0d5117ce96": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Allosaurus Shepherd",
+        "Assassin's Trophy",
+        "Atraxa, Grand Unifier",
+        "Badgermole Cub",
+        "Choke",
+        "Collector Ouphe",
+        "Craterhoof Behemoth",
+        "Dryad Arbor",
+        "Elvish Mystic",
+        "Endurance",
+        "Force of Vigor",
+        "Formidable Speaker",
+        "Fyndhorn Elves",
+        "Gaea's Cradle",
+        "Green Sun's Zenith",
+        "Grist, the Hunger Tide",
+        "Llanowar Elves",
+        "Natural Order",
+        "Once Upon a Time",
+        "Quirion Ranger",
+        "Temur Sabertooth",
+        "Vibrance",
+        "Wirewood Symbiote"
+      ]
+    },
+    "c15822a65b76e744b322daaab9d9cada5a817bdba14c2531dac2e359676875aa": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Nihil Spellbomb"
+      ]
+    },
+    "c15cf1c124ca548379934b3fbf89627df34db2626b48f693cf22447654a3ec31": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Allosaurus Shepherd",
+        "Assassin's Trophy",
+        "Atraxa, Grand Unifier",
+        "Badgermole Cub",
+        "Choke",
+        "Collector Ouphe",
+        "Craterhoof Behemoth",
+        "Dryad Arbor",
+        "Eladamri, Korvecdal",
+        "Elvish Mystic",
+        "Force of Vigor",
+        "Formidable Speaker",
+        "Fyndhorn Elves",
+        "Gaea's Cradle",
+        "Green Sun's Zenith",
+        "Llanowar Elves",
+        "Natural Order",
+        "Once Upon a Time",
+        "Progenitus",
+        "Quirion Ranger",
+        "Reclamation Sage",
+        "Temur Sabertooth",
+        "Vibrance",
+        "Wirewood Symbiote"
+      ]
+    },
+    "c20ba7378d9904879c7c54fc7fcf64911582a23dab9460b7aa27039e9b9144c0": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Dread of Night"
+      ]
+    },
+    "c25ba0890b01435d834e4f46f5fe6dbd071e30b8ce744e89566e51856f77912c": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Nihil Spellbomb"
+      ]
+    },
+    "c65dbd92337a80cd0aee3055172fbc91fedbf2171f26f7411be038f0b2fe8730": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Bloodchief's Thirst",
+        "Feed the Swarm",
+        "Nihil Spellbomb"
+      ]
+    },
+    "c703cee20644c77343f0b08810d7f6034422bce5ca3dac06e6eea774c3e9c6f6": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Allosaurus Shepherd",
+        "Atraxa, Grand Unifier",
+        "Badgermole Cub",
+        "Cabal Therapy",
+        "Choke",
+        "Collector Ouphe",
+        "Craterhoof Behemoth",
+        "Dryad Arbor",
+        "Elvish Mystic",
+        "Elvish Visionary",
+        "Endurance",
+        "Formidable Speaker",
+        "Fyndhorn Elves",
+        "Gaea's Cradle",
+        "Green Sun's Zenith",
+        "Hogaak, Arisen Necropolis",
+        "Llanowar Elves",
+        "Natural Order",
+        "Once Upon a Time",
+        "Quirion Ranger",
+        "Temur Sabertooth",
+        "Terastodon",
+        "Wirewood Symbiote"
+      ]
+    },
+    "c99e2ef63e1ca12cb62cea6976c3b172867368969276d374daea9d3681079544": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Bitter Triumph",
+        "Duress",
+        "Harbinger of the Seas",
+        "Nihil Spellbomb",
+        "Sphere of Annihilation"
+      ]
+    },
+    "cb20d1d09ccd9b2530de37a4203fdf1646d2f8fcf34ae1281a3e0de5a0e35414": {
+      "copies": {
+        "main": 0,
+        "sideboard": 4
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Allosaurus Shepherd",
+        "Atraxa, Grand Unifier",
+        "Badgermole Cub",
+        "Choke",
+        "Collector Ouphe",
+        "Craterhoof Behemoth",
+        "Dryad Arbor",
+        "Elvish Mystic",
+        "Endurance",
+        "Force of Vigor",
+        "Formidable Speaker",
+        "Fyndhorn Elves",
+        "Gaea's Cradle",
+        "Green Sun's Zenith",
+        "Llanowar Elves",
+        "Natural Order",
+        "Once Upon a Time",
+        "Progenitus",
+        "Quirion Ranger",
+        "Reclamation Sage",
+        "Temur Sabertooth",
+        "Vibrance",
+        "Wirewood Symbiote"
+      ]
+    },
+    "cb66d221480c12374ce09de0d74071c873c3a0c7671681345cc7ff00b7c2500e": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Allosaurus Shepherd",
+        "Assassin's Trophy",
+        "Atraxa, Grand Unifier",
+        "Badgermole Cub",
+        "Choke",
+        "Collector Ouphe",
+        "Craterhoof Behemoth",
+        "Dryad Arbor",
+        "Eladamri, Korvecdal",
+        "Elvish Mystic",
+        "Force of Vigor",
+        "Formidable Speaker",
+        "Fyndhorn Elves",
+        "Gaea's Cradle",
+        "Green Sun's Zenith",
+        "Grist, the Hunger Tide",
+        "Llanowar Elves",
+        "Natural Order",
+        "Once Upon a Time",
+        "Progenitus",
+        "Quirion Ranger",
+        "Reclamation Sage",
+        "Temur Sabertooth",
+        "Vibrance",
+        "Wirewood Symbiote"
+      ]
+    },
+    "d498f84d02da1e70698fc43dbad1be0953028ff0c99ce8799d0224473206a09d": {
+      "copies": {
+        "main": 0,
+        "sideboard": 4
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Allosaurus Shepherd",
+        "Atraxa, Grand Unifier",
+        "Badgermole Cub",
+        "Choke",
+        "Collector Ouphe",
+        "Craterhoof Behemoth",
+        "Dryad Arbor",
+        "Elvish Mystic",
+        "Elvish Visionary",
+        "Endurance",
+        "Force of Vigor",
+        "Formidable Speaker",
+        "Fyndhorn Elves",
+        "Gaea's Cradle",
+        "Green Sun's Zenith",
+        "Llanowar Elves",
+        "Natural Order",
+        "Once Upon a Time",
+        "Progenitus",
+        "Quirion Ranger",
+        "Temur Sabertooth",
+        "Vibrance",
+        "Wirewood Symbiote"
+      ]
+    },
+    "d4dc22d657f910fde1f67aa75d9087bce0c70da8e055053ce2c2834badb2e0a7": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Nihil Spellbomb",
+        "Toxic Deluge"
+      ]
+    },
+    "d7325bceb0b7c12d01efcd6e303cb6eedee2f5612dcf4ac923635544ea23b360": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Nihil Spellbomb"
+      ]
+    },
+    "d83431019c883382a736c5915dc3f7c2ae482cc72c738e431583e9ee9e0c3b47": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Bloodchief's Thirst",
+        "Nihil Spellbomb",
+        "Toxic Deluge"
+      ]
+    },
+    "d9ac183dee8c63b6e3ebc8d32bbf72691709239d2d8c4a9a14e9ad4489b2ab0d": {
+      "copies": {
+        "main": 1,
+        "sideboard": 1
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Dress Down",
+        "Nihil Spellbomb",
+        "Sheoldred's Edict",
+        "Toxic Deluge"
+      ]
+    },
+    "dac151a60ecfe8c50eff52bd207bfa27c5acccadabe0afc1409364c6e69b4be4": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Bitter Triumph",
+        "Nihil Spellbomb",
+        "Toxic Deluge"
+      ]
+    },
+    "dc8d2516e92db6b32b27a7b97482cb61ce5e0cd97b0f6d4b049018ba0a5b3dcf": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Abrupt Decay",
+        "Allosaurus Shepherd",
+        "Archon of Valor's Reach",
+        "Atraxa, Grand Unifier",
+        "Badgermole Cub",
+        "Choke",
+        "Collector Ouphe",
+        "Craterhoof Behemoth",
+        "Dryad Arbor",
+        "Eladamri, Korvecdal",
+        "Elvish Mystic",
+        "Elvish Visionary",
+        "Endurance",
+        "Faerie Macabre",
+        "Force of Vigor",
+        "Formidable Speaker",
+        "Fyndhorn Elves",
+        "Gaea's Cradle",
+        "Green Sun's Zenith",
+        "Inquisition of Kozilek",
+        "Llanowar Elves",
+        "Natural Order",
+        "Once Upon a Time",
+        "Quirion Ranger",
+        "Temur Sabertooth",
+        "Vibrance",
+        "Wirewood Symbiote"
+      ]
+    },
+    "df979b6486e582847798138630a5c439e253c3548ff752d11fe30922d4027ab3": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Baleful Strix",
+        "Sheoldred's Edict",
+        "Snapcaster Mage"
+      ]
+    },
+    "e143138b9909cfe5038830957fbfa3b81553051db23e44dd8fccd4dc6aa70079": {
+      "copies": {
+        "main": 1,
+        "sideboard": 1
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Nihil Spellbomb"
+      ]
+    },
+    "e159ff3cd64b646268574e2c7fbb1255cac348f05a43e817467d3fd3a5fb03c1": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Allosaurus Shepherd",
+        "Assassin's Trophy",
+        "Atraxa, Grand Unifier",
+        "Badgermole Cub",
+        "Choke",
+        "Collector Ouphe",
+        "Craterhoof Behemoth",
+        "Dryad Arbor",
+        "Eladamri, Korvecdal",
+        "Elvish Visionary",
+        "Endurance",
+        "Force of Vigor",
+        "Formidable Speaker",
+        "Fyndhorn Elves",
+        "Gaea's Cradle",
+        "Green Sun's Zenith",
+        "Grist, the Hunger Tide",
+        "Llanowar Elves",
+        "Natural Order",
+        "Once Upon a Time",
+        "Quirion Ranger",
+        "Reclamation Sage",
+        "Temur Sabertooth",
+        "Vibrance",
+        "Wirewood Symbiote"
+      ]
+    },
+    "e163cf04df83543639c130e299f2d8e6edab1b6ae0c09be0d984bd73ac6ee71d": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Bloodchief's Thirst",
+        "Nihil Spellbomb",
+        "Watery Grave"
+      ]
+    },
+    "e28015aa91c88c9a564eddaf8e0043c3ba0bd79d49faf2973e77ddaf6c06f643": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Allosaurus Shepherd",
+        "Atraxa, Grand Unifier",
+        "Badgermole Cub",
+        "Collector Ouphe",
+        "Craterhoof Behemoth",
+        "Dryad Arbor",
+        "Elvish Mystic",
+        "Elvish Visionary",
+        "Endurance",
+        "Force of Vigor",
+        "Formidable Speaker",
+        "Fyndhorn Elves",
+        "Gaea's Cradle",
+        "Green Sun's Zenith",
+        "Grist, the Hunger Tide",
+        "Llanowar Elves",
+        "Natural Order",
+        "Once Upon a Time",
+        "Progenitus",
+        "Quirion Ranger",
+        "Reclamation Sage",
+        "Temur Sabertooth",
+        "Vibrance",
+        "Wirewood Symbiote"
+      ]
+    },
+    "e2b66c357a2071d21c8e2ab6d689437ac2c3e04e74575860db8ec2b49861bc84": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Nihil Spellbomb",
+        "Toxic Deluge"
+      ]
+    },
+    "e2c1951d45566e6a0be7350bd73f166a80bc5f1e083abaf2224866e45adce15b": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Harbinger of the Seas",
+        "Nihil Spellbomb",
+        "Sheoldred's Edict",
+        "Toxic Deluge"
+      ]
+    },
+    "e2ffe40cf691eb5c3ac6d0719415b2c5aacce990c55a12cdd46c86e7a1ba209e": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Allosaurus Shepherd",
+        "Apex Altisaur",
+        "Atraxa, Grand Unifier",
+        "Badgermole Cub",
+        "Choke",
+        "Chomping Changeling",
+        "Collector Ouphe",
+        "Craterhoof Behemoth",
+        "Dryad Arbor",
+        "Eladamri, Korvecdal",
+        "Elvish Mystic",
+        "Force of Vigor",
+        "Formidable Speaker",
+        "Fyndhorn Elves",
+        "Gaea's Cradle",
+        "Green Sun's Zenith",
+        "Grist, the Hunger Tide",
+        "Llanowar Elves",
+        "Natural Order",
+        "Once Upon a Time",
+        "Progenitus",
+        "Quirion Ranger",
+        "Temur Sabertooth",
+        "Vibrance",
+        "Wirewood Symbiote"
+      ]
+    },
+    "e70946c751c0dc061bb75911e1b14b20359e7b9dd252f50e243a8c270c5fde05": {
+      "copies": {
+        "main": 0,
+        "sideboard": 4
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Allosaurus Shepherd",
+        "Atraxa, Grand Unifier",
+        "Badgermole Cub",
+        "Choke",
+        "Collector Ouphe",
+        "Craterhoof Behemoth",
+        "Dryad Arbor",
+        "Elvish Mystic",
+        "Elvish Visionary",
+        "Endurance",
+        "Formidable Speaker",
+        "Frenzied Baloth",
+        "Gaea's Cradle",
+        "Green Sun's Zenith",
+        "Grist, the Hunger Tide",
+        "Hogaak, Arisen Necropolis",
+        "Llanowar Elves",
+        "Natural Order",
+        "Once Upon a Time",
+        "Temur Sabertooth",
+        "Terastodon",
+        "Wirewood Symbiote"
+      ]
+    },
+    "e99aa0305589513aaab3972d1d26620d311367962f10ecfbf385898bd898c4dc": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Allosaurus Shepherd",
+        "Alpha Deathclaw",
+        "Assassin's Trophy",
+        "Atraxa, Grand Unifier",
+        "Badgermole Cub",
+        "Carpet of Flowers",
+        "Collector Ouphe",
+        "Craterhoof Behemoth",
+        "Dryad Arbor",
+        "Elvish Mystic",
+        "Elvish Visionary",
+        "Force of Vigor",
+        "Formidable Speaker",
+        "Fyndhorn Elves",
+        "Gaea's Cradle",
+        "Green Sun's Zenith",
+        "Llanowar Elves",
+        "Marwyn, the Preserver",
+        "Natural Order",
+        "Once Upon a Time",
+        "Progenitus",
+        "Quirion Ranger",
+        "Temur Sabertooth",
+        "Wirewood Symbiote"
+      ]
+    },
+    "f0c536bb0b09c9cfb6a42add3c683fb8c0a8f530be07a77fa6a5f1b0d7094e73": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Sheoldred's Edict"
+      ]
+    },
+    "f109f0febc01cb92c54a312b68677f941def0089c869bc3f8e59be082ef86688": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Abhorrent Oculus",
+        "Chart a Course",
+        "Invasive Surgery",
+        "Most Decrepit Old Bird // Speak Secrets",
+        "Nihil Spellbomb",
+        "Reanimate",
+        "Sheoldred's Edict",
+        "Unearth"
+      ]
+    },
+    "f16a625a5b65ed0b6922cee4a7a27fe171bf8505fb6ac52046e133b68d9fa299": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Nihil Spellbomb"
+      ]
+    },
+    "f721356e0ba1b671c671292104a5cefb17b7966494d707f4610317c58dd7e63f": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Bloodchief's Thirst",
+        "Duress",
+        "Nihil Spellbomb",
+        "Toxic Deluge"
+      ]
+    },
+    "fb656c2e2d0447dec22ad6f06012e329923b41b9a7c9d466e8b6079218addbe0": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Dark Matter Manipulator",
+        "Dryad Arbor",
+        "Hogaak, Arisen Necropolis"
+      ]
+    },
+    "fc2476c957f5d089af755a0e49eb9d57e8ba0f7a42a0b9f2cd115468f0ec480d": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Nihil Spellbomb"
+      ]
+    },
+    "fccdd2fd4cec12e7dbfd269d34d0e299b2d417676ff5bbb0f90eb4f279412a2e": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Allosaurus Shepherd",
+        "Assassin's Trophy",
+        "Atraxa, Grand Unifier",
+        "Badgermole Cub",
+        "Choke",
+        "Collector Ouphe",
+        "Craterhoof Behemoth",
+        "Dryad Arbor",
+        "Eladamri, Korvecdal",
+        "Elvish Mystic",
+        "Elvish Visionary",
+        "Endurance",
+        "Force of Vigor",
+        "Formidable Speaker",
+        "Fyndhorn Elves",
+        "Gaea's Cradle",
+        "Green Sun's Zenith",
+        "Grist, the Hunger Tide",
+        "Llanowar Elves",
+        "Natural Order",
+        "Once Upon a Time",
+        "Quirion Ranger",
+        "Temur Sabertooth",
+        "Wirewood Symbiote"
+      ]
+    },
+    "fd0e093020a5a57bea667383fe9688bf7570cc085d0066b39f335b672a449dc2": {
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "frozen_play_accepted": false,
+      "missing_after_snuff_out": [
+        "Bloodchief's Thirst",
+        "Nihil Spellbomb",
+        "Snow-Covered Swamp"
+      ]
+    }
+  },
+  "snuff_out_variants_completed_with_spellbomb": [
+    "1108a8e7ecf4ed6e0f84413fa126455e36aa5edc5868bc239bec813a10e489fb",
+    "14613de09a0f07a5c1e2888d21244115c06104f7b04d568d332b1dd2bd21b47d",
+    "1e07e9475b17aa2e2313071572e05f2192a251a0fd93d99651ec326d37046f8a",
+    "1f973dd0f6673edf3386e313152850c3b3466f76f9f63954cab7ab0cb900bf4a",
+    "29d870f0cd4f08ca444eb257a9aa1e092cf31a9fcd51d1f539cf43a8aef63d8e",
+    "2bd250b134a532b0d6bf099dd21470afc54686e7919cd36772d885d148f5692f",
+    "4c5e3848f1e5653abe6eca6fece4c684d33ade6e6069e56e9cb99d7a380d3a42",
+    "56142e110fca785b43d5a37acf18b0db0be8ff54f36b571c9178c8d2c00d7fa9",
+    "5a8ea44207cefa1ea78ed137e10f72adc42ddc39930d979c5539afaefd26ad6b",
+    "602873608cbd54ebe84532d1d177f4a17b6e441331a2825711f76ca205e6e168",
+    "702adab79701868a1b9a646eb248d248124b7707fe4389e2941658315d1a4522",
+    "7234b0748d196747918b1a3915220329184191389fe4c0896e32a669c76b184f",
+    "7a51f96948fb0068a5a270603487f35af827f7e58cf87469468dd84797f4be17",
+    "8e674b38897010369d9a3a6e7b059ed7ac74989f2a46dee4cc130fe0361c0186",
+    "9193a141b8f251ad57ea4f30800d0d5f87cc5a05e24a52ab96661b10650bedbb",
+    "a85c6c45d7e4df482d98e33a8c1b233499ccbb273f51daf1c08e6406fc006f97",
+    "b0ea8d935b2de70268a73731ec414c8d560eb7b648151845fbfb17720e9dff7f",
+    "ba3d9608415d42c8470718201faa2e225275a07ebc70f8fe2881c378c2a92c44",
+    "c15822a65b76e744b322daaab9d9cada5a817bdba14c2531dac2e359676875aa",
+    "c25ba0890b01435d834e4f46f5fe6dbd071e30b8ce744e89566e51856f77912c",
+    "d7325bceb0b7c12d01efcd6e303cb6eedee2f5612dcf4ac923635544ea23b360",
+    "e143138b9909cfe5038830957fbfa3b81553051db23e44dd8fccd4dc6aa70079",
+    "f16a625a5b65ed0b6922cee4a7a27fe171bf8505fb6ac52046e133b68d9fa299",
+    "fc2476c957f5d089af755a0e49eb9d57e8ba0f7a42a0b9f2cd115468f0ec480d"
+  ],
+  "source_scanner_names_missing_from_compiled": [],
+  "variant_counts_by_missing_identities": {
+    "base": {
+      "0": 131,
+      "1": 7,
+      "2": 32,
+      "3": 82,
+      "4": 52,
+      "5": 38,
+      "6": 20,
+      "7": 22,
+      "8": 58,
+      "9": 71,
+      "10": 107,
+      "11": 94,
+      "12": 91,
+      "13": 78,
+      "14": 63,
+      "15": 58,
+      "16": 54,
+      "17": 48,
+      "18": 35,
+      "19": 28,
+      "20": 33,
+      "21": 28,
+      "22": 63,
+      "23": 82,
+      "24": 90,
+      "25": 80,
+      "26": 33,
+      "27": 14,
+      "28": 1,
+      "31": 1,
+      "56": 1
+    },
+    "with_both": {
+      "0": 162,
+      "1": 30,
+      "2": 18,
+      "3": 70,
+      "4": 42,
+      "5": 26,
+      "6": 15,
+      "7": 22,
+      "8": 58,
+      "9": 70,
+      "10": 107,
+      "11": 94,
+      "12": 93,
+      "13": 78,
+      "14": 63,
+      "15": 56,
+      "16": 55,
+      "17": 47,
+      "18": 35,
+      "19": 28,
+      "20": 35,
+      "21": 26,
+      "22": 67,
+      "23": 96,
+      "24": 90,
+      "25": 71,
+      "26": 26,
+      "27": 13,
+      "31": 1,
+      "56": 1
+    },
+    "with_snuff_out": {
+      "0": 134,
+      "1": 35,
+      "2": 29,
+      "3": 68,
+      "4": 50,
+      "5": 29,
+      "6": 17,
+      "7": 22,
+      "8": 59,
+      "9": 70,
+      "10": 107,
+      "11": 94,
+      "12": 91,
+      "13": 78,
+      "14": 63,
+      "15": 58,
+      "16": 54,
+      "17": 48,
+      "18": 35,
+      "19": 28,
+      "20": 35,
+      "21": 26,
+      "22": 67,
+      "23": 95,
+      "24": 90,
+      "25": 70,
+      "26": 28,
+      "27": 13,
+      "31": 1,
+      "56": 1
+    }
+  },
+  "with_both_basis": "Projected registration of Snuff Out and Nihil Spellbomb"
+}
