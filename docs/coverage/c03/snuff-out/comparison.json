@@ -1,0 +1,1378 @@
+{
+  "agreement_count": 52,
+  "fixture_sha256": "44946836c5f077027bef2db8c6bf82792dff589f3f95143d4eae05597110e3e9",
+  "qualification_granted": false,
+  "unresolved": [],
+  "windows": {
+    "becomes-black-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "8b854ee447cfa3bd96f6963f982be75b5bb0b8a93a6a28abd47e5c7a3337cad8",
+        "rust": "16cb864d9df38ae2bb3afa5bc4396d24c436e0bab1e140c63a0cf0c306a2e1c8",
+        "xmage": "8b854ee447cfa3bd96f6963f982be75b5bb0b8a93a6a28abd47e5c7a3337cad8"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_response": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [],
+            [
+              "Deathlace"
+            ]
+          ],
+          "life": [
+            16,
+            20
+          ],
+          "stack_size": 1,
+          "target_black": true,
+          "target_present": true,
+          "target_tapped": false
+        },
+        "alternative": true,
+        "cast": {
+          "black_paid": 0,
+          "life_paid": 4,
+          "mana_paid": 0,
+          "mana_value": 4,
+          "stack_size": 1,
+          "target_controller": "opponent"
+        },
+        "ready_targets": [
+          "Grizzly Bears"
+        ],
+        "settled": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Snuff Out"
+            ],
+            [
+              "Deathlace"
+            ]
+          ],
+          "life": [
+            16,
+            20
+          ],
+          "stack_size": 0,
+          "target_black": true,
+          "target_present": true,
+          "target_tapped": false
+        },
+        "targets": [
+          "Grizzly Bears"
+        ]
+      }
+    },
+    "becomes-black-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "8b854ee447cfa3bd96f6963f982be75b5bb0b8a93a6a28abd47e5c7a3337cad8",
+        "rust": "16cb864d9df38ae2bb3afa5bc4396d24c436e0bab1e140c63a0cf0c306a2e1c8",
+        "xmage": "8b854ee447cfa3bd96f6963f982be75b5bb0b8a93a6a28abd47e5c7a3337cad8"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_response": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [],
+            [
+              "Deathlace"
+            ]
+          ],
+          "life": [
+            16,
+            20
+          ],
+          "stack_size": 1,
+          "target_black": true,
+          "target_present": true,
+          "target_tapped": false
+        },
+        "alternative": true,
+        "cast": {
+          "black_paid": 0,
+          "life_paid": 4,
+          "mana_paid": 0,
+          "mana_value": 4,
+          "stack_size": 1,
+          "target_controller": "opponent"
+        },
+        "ready_targets": [
+          "Grizzly Bears"
+        ],
+        "settled": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Snuff Out"
+            ],
+            [
+              "Deathlace"
+            ]
+          ],
+          "life": [
+            16,
+            20
+          ],
+          "stack_size": 0,
+          "target_black": true,
+          "target_present": true,
+          "target_tapped": false
+        },
+        "targets": [
+          "Grizzly Bears"
+        ]
+      }
+    },
+    "becomes-colorless-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "cb9a4a87d3e8fa8754d0a368d73a61dc6effd188ce980b6587553ba59c7d4cde",
+        "rust": "bb714327b47822c22004f6b205268111da4f4569de65c5d474e3d14775173829",
+        "xmage": "cb9a4a87d3e8fa8754d0a368d73a61dc6effd188ce980b6587553ba59c7d4cde"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "alternative": true,
+        "cast": {
+          "black_paid": 0,
+          "life_paid": 4,
+          "mana_paid": 0,
+          "mana_value": 4,
+          "stack_size": 1,
+          "target_controller": "opponent"
+        },
+        "ready_targets": [
+          "Child of Night"
+        ],
+        "settled": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Moonlace",
+              "Snuff Out"
+            ],
+            [
+              "Child of Night"
+            ]
+          ],
+          "life": [
+            16,
+            20
+          ],
+          "stack_size": 0,
+          "target_black": false,
+          "target_present": false,
+          "target_tapped": false
+        },
+        "targets": []
+      }
+    },
+    "becomes-colorless-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "cb9a4a87d3e8fa8754d0a368d73a61dc6effd188ce980b6587553ba59c7d4cde",
+        "rust": "bb714327b47822c22004f6b205268111da4f4569de65c5d474e3d14775173829",
+        "xmage": "cb9a4a87d3e8fa8754d0a368d73a61dc6effd188ce980b6587553ba59c7d4cde"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "alternative": true,
+        "cast": {
+          "black_paid": 0,
+          "life_paid": 4,
+          "mana_paid": 0,
+          "mana_value": 4,
+          "stack_size": 1,
+          "target_controller": "opponent"
+        },
+        "ready_targets": [
+          "Child of Night"
+        ],
+        "settled": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Moonlace",
+              "Snuff Out"
+            ],
+            [
+              "Child of Night"
+            ]
+          ],
+          "life": [
+            16,
+            20
+          ],
+          "stack_size": 0,
+          "target_black": false,
+          "target_present": false,
+          "target_tapped": false
+        },
+        "targets": []
+      }
+    },
+    "graveyard-replacement-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "55ad60fb8eef6fb502fb8eb9dabf80e9c31f8da04c94b99723e45d11af9da6cf",
+        "rust": "a5b0394a256ee3f01d00d878030a1ec0957e67d0c7f27e27a806ec74b353a716",
+        "xmage": "55ad60fb8eef6fb502fb8eb9dabf80e9c31f8da04c94b99723e45d11af9da6cf"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "alternative": true,
+        "cast": {
+          "black_paid": 0,
+          "life_paid": 4,
+          "mana_paid": 0,
+          "mana_value": 4,
+          "stack_size": 1,
+          "target_controller": "caster"
+        },
+        "ready_targets": [
+          "Grizzly Bears"
+        ],
+        "settled": {
+          "exile": [
+            [
+              "Grizzly Bears",
+              "Snuff Out"
+            ],
+            []
+          ],
+          "graveyard": [
+            [],
+            []
+          ],
+          "life": [
+            16,
+            20
+          ],
+          "stack_size": 0,
+          "target_black": false,
+          "target_present": false,
+          "target_tapped": false
+        },
+        "targets": [
+          "Grizzly Bears"
+        ]
+      }
+    },
+    "graveyard-replacement-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "55ad60fb8eef6fb502fb8eb9dabf80e9c31f8da04c94b99723e45d11af9da6cf",
+        "rust": "a5b0394a256ee3f01d00d878030a1ec0957e67d0c7f27e27a806ec74b353a716",
+        "xmage": "55ad60fb8eef6fb502fb8eb9dabf80e9c31f8da04c94b99723e45d11af9da6cf"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "alternative": true,
+        "cast": {
+          "black_paid": 0,
+          "life_paid": 4,
+          "mana_paid": 0,
+          "mana_value": 4,
+          "stack_size": 1,
+          "target_controller": "caster"
+        },
+        "ready_targets": [
+          "Grizzly Bears"
+        ],
+        "settled": {
+          "exile": [
+            [
+              "Grizzly Bears",
+              "Snuff Out"
+            ],
+            []
+          ],
+          "graveyard": [
+            [],
+            []
+          ],
+          "life": [
+            16,
+            20
+          ],
+          "stack_size": 0,
+          "target_black": false,
+          "target_present": false,
+          "target_tapped": false
+        },
+        "targets": [
+          "Grizzly Bears"
+        ]
+      }
+    },
+    "indestructible-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "4d402950b034cd4b8cd531a111a3cfb661719b7d6fcaf0cedad65521b5c8d04f",
+        "rust": "99269494bc611d2862631b93f4b3914a7109f36565ec5030ae0e597644f4686e",
+        "xmage": "4d402950b034cd4b8cd531a111a3cfb661719b7d6fcaf0cedad65521b5c8d04f"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "alternative": true,
+        "cast": {
+          "black_paid": 0,
+          "life_paid": 4,
+          "mana_paid": 0,
+          "mana_value": 4,
+          "stack_size": 1,
+          "target_controller": "opponent"
+        },
+        "ready_targets": [
+          "Darksteel Gargoyle"
+        ],
+        "settled": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Snuff Out"
+            ],
+            []
+          ],
+          "life": [
+            16,
+            20
+          ],
+          "stack_size": 0,
+          "target_black": false,
+          "target_present": true,
+          "target_tapped": false
+        },
+        "targets": [
+          "Darksteel Gargoyle"
+        ]
+      }
+    },
+    "indestructible-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "4d402950b034cd4b8cd531a111a3cfb661719b7d6fcaf0cedad65521b5c8d04f",
+        "rust": "99269494bc611d2862631b93f4b3914a7109f36565ec5030ae0e597644f4686e",
+        "xmage": "4d402950b034cd4b8cd531a111a3cfb661719b7d6fcaf0cedad65521b5c8d04f"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "alternative": true,
+        "cast": {
+          "black_paid": 0,
+          "life_paid": 4,
+          "mana_paid": 0,
+          "mana_value": 4,
+          "stack_size": 1,
+          "target_controller": "opponent"
+        },
+        "ready_targets": [
+          "Darksteel Gargoyle"
+        ],
+        "settled": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Snuff Out"
+            ],
+            []
+          ],
+          "life": [
+            16,
+            20
+          ],
+          "stack_size": 0,
+          "target_black": false,
+          "target_present": true,
+          "target_tapped": false
+        },
+        "targets": [
+          "Darksteel Gargoyle"
+        ]
+      }
+    },
+    "life-off-turn-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "f272bee7c273fa24ab899faf296c8cdde8061a40b07bc2537da03cc6a666857b",
+        "rust": "5ca8c33b0f45ef9a701eaeaa317d4eaba20a1709bf56a70776121a571c4397dd",
+        "xmage": "f272bee7c273fa24ab899faf296c8cdde8061a40b07bc2537da03cc6a666857b"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "alternative": true,
+        "cast": {
+          "black_paid": 0,
+          "life_paid": 4,
+          "mana_paid": 0,
+          "mana_value": 4,
+          "stack_size": 1,
+          "target_controller": "opponent"
+        },
+        "ready_targets": [
+          "Grizzly Bears"
+        ],
+        "settled": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Snuff Out"
+            ],
+            [
+              "Grizzly Bears"
+            ]
+          ],
+          "life": [
+            16,
+            20
+          ],
+          "stack_size": 0,
+          "target_black": false,
+          "target_present": false,
+          "target_tapped": false
+        },
+        "targets": [
+          "Grizzly Bears"
+        ]
+      }
+    },
+    "life-off-turn-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "f272bee7c273fa24ab899faf296c8cdde8061a40b07bc2537da03cc6a666857b",
+        "rust": "5ca8c33b0f45ef9a701eaeaa317d4eaba20a1709bf56a70776121a571c4397dd",
+        "xmage": "f272bee7c273fa24ab899faf296c8cdde8061a40b07bc2537da03cc6a666857b"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "alternative": true,
+        "cast": {
+          "black_paid": 0,
+          "life_paid": 4,
+          "mana_paid": 0,
+          "mana_value": 4,
+          "stack_size": 1,
+          "target_controller": "opponent"
+        },
+        "ready_targets": [
+          "Grizzly Bears"
+        ],
+        "settled": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Snuff Out"
+            ],
+            [
+              "Grizzly Bears"
+            ]
+          ],
+          "life": [
+            16,
+            20
+          ],
+          "stack_size": 0,
+          "target_black": false,
+          "target_present": false,
+          "target_tapped": false
+        },
+        "targets": [
+          "Grizzly Bears"
+        ]
+      }
+    },
+    "life-prohibited-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "65580fc424233d1a0c40539c35dfbf6f9ecc620640ab4db9efe50351e225a69c",
+        "rust": "cce5e956f8bb115ab75797a49c18dbd15fb8a9cdd64bd120d80d7d302d545cc2",
+        "xmage": "65580fc424233d1a0c40539c35dfbf6f9ecc620640ab4db9efe50351e225a69c"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "alternative": false,
+        "ready_targets": [
+          "Angel of Jubilation",
+          "Grizzly Bears"
+        ],
+        "settled": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [],
+            []
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_black": false,
+          "target_present": true,
+          "target_tapped": false
+        },
+        "targets": [
+          "Angel of Jubilation",
+          "Grizzly Bears"
+        ]
+      }
+    },
+    "life-prohibited-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "65580fc424233d1a0c40539c35dfbf6f9ecc620640ab4db9efe50351e225a69c",
+        "rust": "cce5e956f8bb115ab75797a49c18dbd15fb8a9cdd64bd120d80d7d302d545cc2",
+        "xmage": "65580fc424233d1a0c40539c35dfbf6f9ecc620640ab4db9efe50351e225a69c"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "alternative": false,
+        "ready_targets": [
+          "Angel of Jubilation",
+          "Grizzly Bears"
+        ],
+        "settled": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [],
+            []
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_black": false,
+          "target_present": true,
+          "target_tapped": false
+        },
+        "targets": [
+          "Angel of Jubilation",
+          "Grizzly Bears"
+        ]
+      }
+    },
+    "lost-swamp-type-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "9aac02e478557ed973a2f0e873e8abe2e79f3f562b8c3d4e4297158e517317c8",
+        "rust": "6036275a99017d4ba4b06e6804fe574d2f14ff124c025780746164ad335eb999",
+        "xmage": "9aac02e478557ed973a2f0e873e8abe2e79f3f562b8c3d4e4297158e517317c8"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "alternative": false,
+        "ready_targets": [
+          "Grizzly Bears"
+        ],
+        "settled": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [],
+            []
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_black": false,
+          "target_present": true,
+          "target_tapped": false
+        },
+        "targets": [
+          "Grizzly Bears"
+        ]
+      }
+    },
+    "lost-swamp-type-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "9aac02e478557ed973a2f0e873e8abe2e79f3f562b8c3d4e4297158e517317c8",
+        "rust": "6036275a99017d4ba4b06e6804fe574d2f14ff124c025780746164ad335eb999",
+        "xmage": "9aac02e478557ed973a2f0e873e8abe2e79f3f562b8c3d4e4297158e517317c8"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "alternative": false,
+        "ready_targets": [
+          "Grizzly Bears"
+        ],
+        "settled": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [],
+            []
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_black": false,
+          "target_present": true,
+          "target_tapped": false
+        },
+        "targets": [
+          "Grizzly Bears"
+        ]
+      }
+    },
+    "no-swamp-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "aab26948dfcda58dc85966fda7885eed3a69ce966d27bb5bdbbabf3c0caef32a",
+        "rust": "9b94882fe406dd6900324fe5c5a9b7628268b76eefef3cc0beb35001beaee327",
+        "xmage": "aab26948dfcda58dc85966fda7885eed3a69ce966d27bb5bdbbabf3c0caef32a"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "alternative": false,
+        "ready_targets": [
+          "Grizzly Bears"
+        ],
+        "settled": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Swamp"
+            ],
+            []
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_black": false,
+          "target_present": true,
+          "target_tapped": false
+        },
+        "targets": [
+          "Grizzly Bears"
+        ]
+      }
+    },
+    "no-swamp-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "aab26948dfcda58dc85966fda7885eed3a69ce966d27bb5bdbbabf3c0caef32a",
+        "rust": "9b94882fe406dd6900324fe5c5a9b7628268b76eefef3cc0beb35001beaee327",
+        "xmage": "aab26948dfcda58dc85966fda7885eed3a69ce966d27bb5bdbbabf3c0caef32a"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "alternative": false,
+        "ready_targets": [
+          "Grizzly Bears"
+        ],
+        "settled": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Swamp"
+            ],
+            []
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_black": false,
+          "target_present": true,
+          "target_tapped": false
+        },
+        "targets": [
+          "Grizzly Bears"
+        ]
+      }
+    },
+    "printed-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "22c8a101eb94198df143647c4737fedd3b577248b9c004176ba4e70200efd2c9",
+        "rust": "cce5dc676fff1479013c3bacc6414a504c352a6bb01b43528e2403b86dac54ad",
+        "xmage": "22c8a101eb94198df143647c4737fedd3b577248b9c004176ba4e70200efd2c9"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "alternative": true,
+        "cast": {
+          "black_paid": 1,
+          "life_paid": 0,
+          "mana_paid": 4,
+          "mana_value": 4,
+          "stack_size": 1,
+          "target_controller": "caster"
+        },
+        "ready_targets": [
+          "Craw Wurm",
+          "Darksteel Gargoyle",
+          "Grizzly Bears"
+        ],
+        "settled": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Grizzly Bears",
+              "Snuff Out"
+            ],
+            []
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_black": false,
+          "target_present": false,
+          "target_tapped": false
+        },
+        "targets": [
+          "Craw Wurm",
+          "Darksteel Gargoyle",
+          "Grizzly Bears"
+        ]
+      }
+    },
+    "printed-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "22c8a101eb94198df143647c4737fedd3b577248b9c004176ba4e70200efd2c9",
+        "rust": "cce5dc676fff1479013c3bacc6414a504c352a6bb01b43528e2403b86dac54ad",
+        "xmage": "22c8a101eb94198df143647c4737fedd3b577248b9c004176ba4e70200efd2c9"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "alternative": true,
+        "cast": {
+          "black_paid": 1,
+          "life_paid": 0,
+          "mana_paid": 4,
+          "mana_value": 4,
+          "stack_size": 1,
+          "target_controller": "caster"
+        },
+        "ready_targets": [
+          "Craw Wurm",
+          "Darksteel Gargoyle",
+          "Grizzly Bears"
+        ],
+        "settled": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Grizzly Bears",
+              "Snuff Out"
+            ],
+            []
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_black": false,
+          "target_present": false,
+          "target_tapped": false
+        },
+        "targets": [
+          "Craw Wurm",
+          "Darksteel Gargoyle",
+          "Grizzly Bears"
+        ]
+      }
+    },
+    "regeneration-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "ea364da0fe66ff04df26acdbd21e3b575aa25b5855bd40d88a66a40508df7fda",
+        "rust": "b479221f050532f33bc10b153f614b404ee721dbb18e7f87ecab5dc0590d7106",
+        "xmage": "ea364da0fe66ff04df26acdbd21e3b575aa25b5855bd40d88a66a40508df7fda"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_response": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [],
+            [
+              "Mending Touch"
+            ]
+          ],
+          "life": [
+            16,
+            20
+          ],
+          "stack_size": 1,
+          "target_black": false,
+          "target_present": true,
+          "target_tapped": false
+        },
+        "alternative": true,
+        "cast": {
+          "black_paid": 0,
+          "life_paid": 4,
+          "mana_paid": 0,
+          "mana_value": 4,
+          "stack_size": 1,
+          "target_controller": "opponent"
+        },
+        "ready_targets": [
+          "Grizzly Bears"
+        ],
+        "settled": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Snuff Out"
+            ],
+            [
+              "Grizzly Bears",
+              "Mending Touch"
+            ]
+          ],
+          "life": [
+            16,
+            20
+          ],
+          "stack_size": 0,
+          "target_black": false,
+          "target_present": false,
+          "target_tapped": false
+        },
+        "targets": [
+          "Grizzly Bears"
+        ]
+      }
+    },
+    "regeneration-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "ea364da0fe66ff04df26acdbd21e3b575aa25b5855bd40d88a66a40508df7fda",
+        "rust": "b479221f050532f33bc10b153f614b404ee721dbb18e7f87ecab5dc0590d7106",
+        "xmage": "ea364da0fe66ff04df26acdbd21e3b575aa25b5855bd40d88a66a40508df7fda"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_response": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [],
+            [
+              "Mending Touch"
+            ]
+          ],
+          "life": [
+            16,
+            20
+          ],
+          "stack_size": 1,
+          "target_black": false,
+          "target_present": true,
+          "target_tapped": false
+        },
+        "alternative": true,
+        "cast": {
+          "black_paid": 0,
+          "life_paid": 4,
+          "mana_paid": 0,
+          "mana_value": 4,
+          "stack_size": 1,
+          "target_controller": "opponent"
+        },
+        "ready_targets": [
+          "Grizzly Bears"
+        ],
+        "settled": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Snuff Out"
+            ],
+            [
+              "Grizzly Bears",
+              "Mending Touch"
+            ]
+          ],
+          "life": [
+            16,
+            20
+          ],
+          "stack_size": 0,
+          "target_black": false,
+          "target_present": false,
+          "target_tapped": false
+        },
+        "targets": [
+          "Grizzly Bears"
+        ]
+      }
+    },
+    "target-exiled-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "b685b5e8761912fc73bbe4f27faa5f2581429b654c75990e9d4f9f586122183c",
+        "rust": "0d08d4862df2a23debe2207ff2417236cf14472890b8148d0cbffd6e4c9fdd8a",
+        "xmage": "b685b5e8761912fc73bbe4f27faa5f2581429b654c75990e9d4f9f586122183c"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_response": {
+          "exile": [
+            [],
+            [
+              "Grizzly Bears"
+            ]
+          ],
+          "graveyard": [
+            [],
+            [
+              "Swords to Plowshares"
+            ]
+          ],
+          "life": [
+            16,
+            22
+          ],
+          "stack_size": 1,
+          "target_black": false,
+          "target_present": false,
+          "target_tapped": false
+        },
+        "alternative": true,
+        "cast": {
+          "black_paid": 0,
+          "life_paid": 4,
+          "mana_paid": 0,
+          "mana_value": 4,
+          "stack_size": 1,
+          "target_controller": "opponent"
+        },
+        "ready_targets": [
+          "Grizzly Bears"
+        ],
+        "settled": {
+          "exile": [
+            [],
+            [
+              "Grizzly Bears"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Snuff Out"
+            ],
+            [
+              "Swords to Plowshares"
+            ]
+          ],
+          "life": [
+            16,
+            22
+          ],
+          "stack_size": 0,
+          "target_black": false,
+          "target_present": false,
+          "target_tapped": false
+        },
+        "targets": [
+          "Grizzly Bears"
+        ]
+      }
+    },
+    "target-exiled-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "b685b5e8761912fc73bbe4f27faa5f2581429b654c75990e9d4f9f586122183c",
+        "rust": "0d08d4862df2a23debe2207ff2417236cf14472890b8148d0cbffd6e4c9fdd8a",
+        "xmage": "b685b5e8761912fc73bbe4f27faa5f2581429b654c75990e9d4f9f586122183c"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_response": {
+          "exile": [
+            [],
+            [
+              "Grizzly Bears"
+            ]
+          ],
+          "graveyard": [
+            [],
+            [
+              "Swords to Plowshares"
+            ]
+          ],
+          "life": [
+            16,
+            22
+          ],
+          "stack_size": 1,
+          "target_black": false,
+          "target_present": false,
+          "target_tapped": false
+        },
+        "alternative": true,
+        "cast": {
+          "black_paid": 0,
+          "life_paid": 4,
+          "mana_paid": 0,
+          "mana_value": 4,
+          "stack_size": 1,
+          "target_controller": "opponent"
+        },
+        "ready_targets": [
+          "Grizzly Bears"
+        ],
+        "settled": {
+          "exile": [
+            [],
+            [
+              "Grizzly Bears"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Snuff Out"
+            ],
+            [
+              "Swords to Plowshares"
+            ]
+          ],
+          "life": [
+            16,
+            22
+          ],
+          "stack_size": 0,
+          "target_black": false,
+          "target_present": false,
+          "target_tapped": false
+        },
+        "targets": [
+          "Grizzly Bears"
+        ]
+      }
+    },
+    "taxed-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "e156e25d8582658800198511b388d9e51ad0db3d593d8c73f76068f276fa5c1f",
+        "rust": "aadfa8411b1874cfa3af739d21a731debc9500fcbf41483d6326d8be882630c0",
+        "xmage": "e156e25d8582658800198511b388d9e51ad0db3d593d8c73f76068f276fa5c1f"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "alternative": true,
+        "cast": {
+          "black_paid": 1,
+          "life_paid": 4,
+          "mana_paid": 1,
+          "mana_value": 4,
+          "stack_size": 1,
+          "target_controller": "opponent"
+        },
+        "ready_targets": [
+          "Grizzly Bears",
+          "Thalia, Guardian of Thraben"
+        ],
+        "settled": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Snuff Out"
+            ],
+            [
+              "Grizzly Bears"
+            ]
+          ],
+          "life": [
+            16,
+            20
+          ],
+          "stack_size": 0,
+          "target_black": false,
+          "target_present": false,
+          "target_tapped": false
+        },
+        "targets": [
+          "Grizzly Bears",
+          "Thalia, Guardian of Thraben"
+        ]
+      }
+    },
+    "taxed-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "e156e25d8582658800198511b388d9e51ad0db3d593d8c73f76068f276fa5c1f",
+        "rust": "aadfa8411b1874cfa3af739d21a731debc9500fcbf41483d6326d8be882630c0",
+        "xmage": "e156e25d8582658800198511b388d9e51ad0db3d593d8c73f76068f276fa5c1f"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "alternative": true,
+        "cast": {
+          "black_paid": 1,
+          "life_paid": 4,
+          "mana_paid": 1,
+          "mana_value": 4,
+          "stack_size": 1,
+          "target_controller": "opponent"
+        },
+        "ready_targets": [
+          "Grizzly Bears",
+          "Thalia, Guardian of Thraben"
+        ],
+        "settled": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Snuff Out"
+            ],
+            [
+              "Grizzly Bears"
+            ]
+          ],
+          "life": [
+            16,
+            20
+          ],
+          "stack_size": 0,
+          "target_black": false,
+          "target_present": false,
+          "target_tapped": false
+        },
+        "targets": [
+          "Grizzly Bears",
+          "Thalia, Guardian of Thraben"
+        ]
+      }
+    },
+    "too-little-life-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "4fc47ccf4c546d2a5773f592d0bf63de6237f8f16fa4c79f6580e0ddcb62beb9",
+        "rust": "855f18e09431b01f8bbbb01d36ebe64de4b79b7c4f1b17155d274d87515a20f7",
+        "xmage": "4fc47ccf4c546d2a5773f592d0bf63de6237f8f16fa4c79f6580e0ddcb62beb9"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "alternative": false,
+        "ready_targets": [
+          "Grizzly Bears"
+        ],
+        "settled": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [],
+            []
+          ],
+          "life": [
+            3,
+            20
+          ],
+          "stack_size": 0,
+          "target_black": false,
+          "target_present": true,
+          "target_tapped": false
+        },
+        "targets": [
+          "Grizzly Bears"
+        ]
+      }
+    },
+    "too-little-life-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "4fc47ccf4c546d2a5773f592d0bf63de6237f8f16fa4c79f6580e0ddcb62beb9",
+        "rust": "855f18e09431b01f8bbbb01d36ebe64de4b79b7c4f1b17155d274d87515a20f7",
+        "xmage": "4fc47ccf4c546d2a5773f592d0bf63de6237f8f16fa4c79f6580e0ddcb62beb9"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "alternative": false,
+        "ready_targets": [
+          "Grizzly Bears"
+        ],
+        "settled": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [],
+            []
+          ],
+          "life": [
+            3,
+            20
+          ],
+          "stack_size": 0,
+          "target_black": false,
+          "target_present": true,
+          "target_tapped": false
+        },
+        "targets": [
+          "Grizzly Bears"
+        ]
+      }
+    }
+  }
+}

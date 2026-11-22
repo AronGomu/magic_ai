@@ -1,0 +1,197 @@
+{
+  "artifacts_sha256": {
+    "comparison.json": "5550cdccd3dc0d3523e72ff98351e8b5b37bb4e289d88e29e77d93ca48ed2ede",
+    "identity-a01.json": "720e65a5d3f31292689df175f76a7b0a69233380e418d112aa9ed783120fc63c",
+    "raw.tar.gz": "eb2c274a3e0fa81c01516dc9773c9c04c7cb045f71be4ca949dbc534e4612d5a"
+  },
+  "base": "fdd69a93741854bf850453588209ac54ac260af3",
+  "build_sha256": {
+    "mtg-desktop": "c2b7a7aa045d0570d5442d07178339f290ec30b3e3e2c52417054ace8d6b733c",
+    "mtg-runner": "2d77013c5b538a63bcc670cbb7c5aedfac1deeafc519d168597bc35897a8ea8a"
+  },
+  "cargo_lock_sha256": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+  "changed_source_sha256": {
+    "crates/mtg-cards/src/spells_tokens_family.rs": "777fff232e9da10e00127460b482810bdc3e85011f77852b0cb7e04a95680ad2",
+    "crates/mtg-cards/tests/family_registration.rs": "66bd25b02298a009840865611037e2c7f998d070cd693de63be9eea7dea3bf35",
+    "crates/mtg-core/src/game.rs": "649fec298093f1a7eb1adbeec0fdaa9582ee86919a7e8d7a121320ff8eb8ced2",
+    "crates/mtg-core/src/game/casting.rs": "4605d22d878b88f6c5e2707344ee32118fc0ccd1b4b622d36ac771f854c5682a",
+    "crates/mtg-desktop/src/decisions.rs": "6ecde9794f176e60ba73d1adf855ea933e4ece0a8cce43fab570c4fb0a075399",
+    "crates/mtg-desktop/tests/decision_forms.rs": "3f33b0ce5aa44d31ca152a5139b931778ae0623131cab97750248d6349a11490",
+    "crates/mtg-policy/src/controlled.rs": "72f9176729acb353abafb61888fc5de0c709640bea746768774862f69ec16694",
+    "crates/mtg-policy/src/rules.rs": "8703dcd8a8748a399418fe3f56c0d2f74fd3794fa06ce8ee6cb9c4e52aa3604d",
+    "crates/mtg-runner/src/session/q02_counter_tests.rs": "5fb15059796128129c42ab0dfcbbf5672f1b7a7fd71e02d6c5c72517082d3940",
+    "crates/mtg-runner/src/session/snuff_out_tests.rs": "e5750f4b2a1c10853e5e0bdfa3b20c89b89002b390166e4169420f52ed230fd8",
+    "crates/mtg-runner/tests/common/historical_catalogue.rs": "4388bc8df363ba2b32ac1c2da3451865e2f2e5d0dc7d90afb323c393d309d2e8",
+    "fixtures/snuff-out/windows.json": "44946836c5f077027bef2db8c6bf82792dff589f3f95143d4eae05597110e3e9",
+    "tools/snuff-out/audit.py": "fb61ab641b2619e0cc38cd7adc8fb106808d1e5f6ec492ac61ac81b03a1bfd87",
+    "tools/snuff-out/forge/MagicAiSnuffOutTest.java": "99a725d91c59700c4b3a7993c2452a52acdcc948f1b0271fec424f3dc19e4a62",
+    "tools/snuff-out/run-native.sh": "33b4befebb9dc7a3d457dacc655f252c5934d0d9b6d2b3671f41a7604da59894",
+    "tools/snuff-out/verify-replays.py": "8fdc897cc85c242a128aab12153e71cfb8fe09b381508dbe957658fb1f4e4bf1",
+    "tools/snuff-out/xmage/MagicAiSnuffOutTest.java": "0bbeaa2996cea42aa9450498b0fa25833f17980536e0132c8e7a4ccd8087edce",
+    "tools/test_coverage_index.py": "fc59fa3540b025219e6ab2986321f7f2a6b58f20fae1f634fb8277fa52949f47"
+  },
+  "frozen_reference_pins_sha256": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+  "frozen_rules_sha256": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+  "isolation": {
+    "build_lock": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+    "host_workspace_focus_or_global_input_used": false,
+    "input": "Session actions and application-local egui AccessKit input",
+    "native_jvm": "Headless with disposable pinned source copy, private JVM and XDG paths, host endpoints unset",
+    "rust": "Private XDG paths with host endpoints unset. In-memory decision forms."
+  },
+  "native": {
+    "forge": {
+      "adapter_sha256": "99a725d91c59700c4b3a7993c2452a52acdcc948f1b0271fec424f3dc19e4a62",
+      "authored_windows": 26,
+      "java_toolchain": "openjdk version \"27\" 2026-09-15",
+      "lock_journal": [
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+        "Queued:2026-11-22T12:15:00Z",
+        "Acquired:2026-11-22T12:16:43Z",
+        "Released:2026-11-22T12:17:20Z"
+      ],
+      "original_cases": [
+        {
+          "class": "forge.ai.AiReportScenarioTest",
+          "scope": "Roiling Vortex bot decision, direct source reference",
+          "test": "aiBehavesAsReported[#5879 free spell under the opponent's Roiling Vortex (should NOT play Snuff Out) [EXACT]](1)"
+        }
+      ],
+      "relevant_sources_sha256": [
+        "3d7fe196ee128a9b07efd612ad2d28fa656cbbf08bfcee381c0cb28bb2002798  forge-gui/res/cardsfolder/s/snuff_out.txt",
+        "8ac79a7095079d846fc3aabe776d2240d66e86402d7a2fa4f6558a8374e90496  forge-gui/res/cardsfolder/m/moonlace.txt",
+        "e0a5ba0c04292eaf070631ae5be7a271c969cc733c03356aff0a6bdd45479a6f  forge-gui/res/cardsfolder/d/deathlace.txt",
+        "b41e0311f70db6b84c2c637ef180d359dcf3c3d35f050a824e8417ecf882cda5  forge-gui/res/cardsfolder/m/mending_touch.txt",
+        "ee4f10d2ab4ccbb787e61b99a219768ea4f1e40ac8e35bce7e7bea639ea651d5  forge-gui/res/cardsfolder/t/thalia_guardian_of_thraben.txt",
+        "390ac7f3848ce155f54427cb1b453aa04a699c73bdde1f74e919ec40f117f1e0  forge-game/src/main/java/forge/game/ability/effects/DestroyEffect.java",
+        "ec853d8748612986cbfd3b158c70241b2b1f01712cbca54906b9c4f92a78ded7  forge-game/src/main/java/forge/game/cost/CostPayLife.java",
+        "2163b22a4780675a62cbbed91555500e2f46ac6356d2deb9abb35dd8b90113a4  forge-game/src/main/java/forge/game/GameActionUtil.java",
+        "12bc8d6d738cc2e34684944f53ff8a350124f3c97556e41fcfa02c8a7752f266  forge-gui-desktop/src/test/java/forge/ai/AiReportScenarioTest.java"
+      ],
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "runner_sha256": "33b4befebb9dc7a3d457dacc655f252c5934d0d9b6d2b3671f41a7604da59894",
+      "source_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78"
+    },
+    "xmage": {
+      "adapter_sha256": "0bbeaa2996cea42aa9450498b0fa25833f17980536e0132c8e7a4ccd8087edce",
+      "authored_windows": 26,
+      "java_toolchain": "openjdk version \"27\" 2026-09-15",
+      "lock_journal": [
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+        "Queued:2026-11-22T12:15:00Z",
+        "Acquired:2026-11-22T12:17:20Z",
+        "Released:2026-11-22T12:18:53Z"
+      ],
+      "original_cases": [
+        {
+          "class": "org.mage.test.cards.rules.AlternativeCostRuleTest",
+          "scope": "Contagion life-plus-exile alternative, related control",
+          "test": "test_PayLife"
+        }
+      ],
+      "relevant_sources_sha256": [
+        "d189b2e169bfaf2dda9287468199b49d882d5b01d81767309aff1af0888a3c42  Mage.Sets/src/mage/cards/s/SnuffOut.java",
+        "ef1c92ab00b9ca6d3aee33e767c3839906d7bce3b1b35df30c9564c78acf32fa  Mage.Sets/src/mage/cards/m/Moonlace.java",
+        "64d29cb237d454db966dd435223bdf132181f6059d8766fca5fb9e1bb16e95d9  Mage.Sets/src/mage/cards/d/Deathlace.java",
+        "44194d830233b66bde15886299d849aaff3fb0b7c33700a801cef4dce4198d78  Mage.Sets/src/mage/cards/m/MendingTouch.java",
+        "bad2c7e8956f7a1be67b8890b5953b8a87578a27942d0ee7f98ebc5e315cf668  Mage.Sets/src/mage/cards/t/ThaliaGuardianOfThraben.java",
+        "50e593333c49c56802fa00b28691f01008a2212154c08cc120560dc6a655fe00  Mage/src/main/java/mage/abilities/effects/common/DestroyTargetEffect.java",
+        "c8f22864cdcf8fec2928294b6d19e9cc92ca303cdeee82d00f422c9ebe8350c4  Mage/src/main/java/mage/abilities/costs/common/PayLifeCost.java",
+        "b0a55dc753a0b65f6075dd417a1cf6237599541a1e79d99c85aff3ccc0e73f98  Mage/src/main/java/mage/abilities/costs/AlternativeCostSourceAbility.java",
+        "5c811170d9219b2ee9b8e1ccc01c6ec56fa4c24a49e636183c3c9541513fe69a  Mage.Tests/src/test/java/org/mage/test/cards/rules/AlternativeCostRuleTest.java"
+      ],
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "runner_sha256": "33b4befebb9dc7a3d457dacc655f252c5934d0d9b6d2b3671f41a7604da59894",
+      "source_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d"
+    }
+  },
+  "paired_native_comparisons_matched": 52,
+  "preservation": {
+    "coverage_tests_passed": 23,
+    "frozen_s02": "verified",
+    "generated_c03_files_verified": 846,
+    "historical_a01_audits_verified": 2,
+    "historical_source_bindings_verified": 94
+  },
+  "qualification_granted": false,
+  "remaining": [
+    "Independent whole-card review and owner acceptance at an integrated head.",
+    "Live user-driven desktop acceptance.",
+    "Rust Roiling Vortex interaction and matching bot decision for Forge report #5879.",
+    "Production A01 admission, paired full matches and sideboard decisions, worker parity and resume."
+  ],
+  "rust": {
+    "byte_identical_repeat_projections": 26,
+    "byte_identical_repeat_recordings": 38,
+    "clippy_warnings_denied": "passed",
+    "formatting": "passed",
+    "headless_cli": {
+      "desktop_perspectives_verified": 204,
+      "inspections_verified": 24,
+      "runner_recordings_verified": 24,
+      "tampered_payloads_rejected": 6
+    },
+    "recordings": {
+      "fixture-recordings": {
+        "checkpoints": 74,
+        "content_hashes": [
+          "6d71bb64aa67c4718cd4bea6c78a0ae5860ec205ce9a230bb30080ba895c89da",
+          "9040207fc67c79078ace0100531e8d47a232a2febb02ac1981cf38dd901a529a"
+        ],
+        "files": 14,
+        "runtime_source_hash": "1c71e3c6d13934b23479a4b185fff9ac6cb04d8ce4267c6c035af89b76c23f8a",
+        "schema": 60
+      },
+      "recordings": {
+        "checkpoints": 102,
+        "content_hashes": [
+          "8534d98f437cb38a39fb1d8c806c2bf804983232ececd2a55e5bf7b929ae91eb"
+        ],
+        "files": 24,
+        "runtime_source_hash": "1c71e3c6d13934b23479a4b185fff9ac6cb04d8ce4267c6c035af89b76c23f8a",
+        "schema": 60
+      }
+    },
+    "test_results": {
+      "card-replay": {
+        "ignored": 0,
+        "passed": 258
+      },
+      "forms": {
+        "ignored": 0,
+        "passed": 47
+      },
+      "historical-catalogue": {
+        "ignored": 0,
+        "passed": 27
+      },
+      "replay-cli-tests": {
+        "ignored": 0,
+        "passed": 11
+      },
+      "snuff-first": {
+        "ignored": 0,
+        "passed": 4
+      },
+      "snuff-repeat": {
+        "ignored": 0,
+        "passed": 4
+      },
+      "workspace-lib": {
+        "ignored": 8,
+        "passed": 652
+      }
+    }
+  },
+  "separate_preliminary_failures": [
+    "Forge adapter initially used a Java List convenience method unavailable at its pinned release.",
+    "Rust response fixture initially found a Swamp controlled by the wrong seat when both seats held one.",
+    "Historical evidence and C03 link checks initially needed ignored inputs staged in the isolated worktree."
+  ],
+  "toolchain": {
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)"
+  },
+  "validation_commit": "7912965b271aac0b8ef46d102d5cdc49d4f25bc0",
+  "validation_tree": "3c8c28e05fe9198f45390166398181511f9acd26"
+}

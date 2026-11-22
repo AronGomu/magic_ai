@@ -1572,9 +1572,10 @@ impl ControlledPolicy {
                 });
                 let mut filtered = p.clone();
                 // A legal life payment can still lose the game before the
-                // counter resolves. Leave it to humans, and let staged
+                // spell resolves. Leave it to humans, and let staged
                 // funding try the printed mana cost instead.
-                if matches!(&filtered.alternative, Some(AlternativePrompt::ExileCard { life, .. })
+                if matches!(&filtered.alternative,
+                    Some(AlternativePrompt::ExileCard { life, .. } | AlternativePrompt::PayLife { life })
                     if *life > 0 && i32::from(*life) >= view.state.life[p.actor.index()])
                 {
                     filtered.alternative = None;

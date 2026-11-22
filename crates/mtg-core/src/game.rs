@@ -316,6 +316,10 @@ pub enum Effect {
     DestroyPermanent {
         can_regenerate: bool,
     },
+    DestroyCreatureNotOfColor {
+        color: Color,
+        can_regenerate: bool,
+    },
     RegeneratePermanent,
     ReplaceDamageUntilEndOfTurn {
         kind: DamageReplacementKind,
@@ -2858,7 +2862,10 @@ impl<'a> Game<'a> {
                                             power.max(0) as u32,
                                         )?;
                                     }
-                                    Effect::DestroyPermanent { can_regenerate } => {
+                                    Effect::DestroyPermanent { can_regenerate }
+                                    | Effect::DestroyCreatureNotOfColor {
+                                        can_regenerate, ..
+                                    } => {
                                         let Target::Object(id) = target else {
                                             unreachable!()
                                         };
@@ -3201,6 +3208,9 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
                 || damageable::is_type(definitions, &s.state, id, CardType::Planeswalker)),
         Effect::PutCreatureOnLibraryTop => matches!(target, Target::Object(id)
             if damageable::is_type(definitions, &s.state, id, CardType::Creature)),
+        Effect::DestroyCreatureNotOfColor { color, .. } => matches!(target, Target::Object(id)
+            if damageable::is_type(definitions, &s.state, id, CardType::Creature)
+                && !continuous::colors(definitions, &s.state, id).contains(color)),
         // CR 700.12: any one of these current creature subtypes makes an outlaw.
         Effect::DestroyNonOutlawCreature => matches!(target, Target::Object(id)
             if characteristics::creature_subtypes(definitions, &s.state, id).is_some_and(|types|
