@@ -32,15 +32,15 @@ class CoverageIndexTests(unittest.TestCase):
     def test_definition_membership_review_and_qualification_are_independent(self):
         report = build()
         self.assertEqual(report, build())
-        self.assertEqual(report['counts']['turn_definitions'], 161)
+        self.assertEqual(report['counts']['turn_definitions'], 162)
         # Pin the exact live catalogue membership, independently of historical receipts.
         registered = sorted(r['name'] for r in report['cards'] if r['definition_registered'])
         self.assertEqual(hashlib.sha256(json.dumps(registered, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest(),
-                         'c2e9d736a944329574471fce71b92ae364e57b12f886790946d1c67ff2cf6877')
+                         '7ed51147e6ba50138cf51d5ff00cd957a3dbc7276377c7ee0dec4cd3846ed0a3')
         for module in ('damage_family', 'cantrip_family', 'graveyard_lands_family',
                        'spells_tokens_family', 'interaction_family', 'combat_family',
                        'delver_family', 'brazen_borrower_family', 'chandra_family', 'bilbo_family',
-                       'engineered_explosives_family', 'ethereal_forager_family'):
+                       'engineered_explosives_family', 'ethereal_forager_family', 'soul_guide_lantern_family'):
             self.assertIn(f'crates/mtg-cards/src/{module}.rs', report['inputs'])
 
         self.assertEqual(report['counts']['reviews'], 68)
@@ -49,6 +49,10 @@ class CoverageIndexTests(unittest.TestCase):
         self.assertTrue(moon['definition_registered'])
         self.assertEqual(moon['oracle_id'], '94fac5fe-97d5-4c12-a80c-8efff9d853ae')
         self.assertFalse(moon['whole_card_or_deck_certified'])
+        lantern = cards['Soul-Guide Lantern']
+        self.assertTrue(lantern['definition_registered'])
+        self.assertEqual(lantern['oracle_id'], '1b5e6560-ff2e-4475-96cb-63f64c8a86db')
+        self.assertFalse(lantern['whole_card_or_deck_certified'])
         explosives = cards['Engineered Explosives']
         self.assertTrue(explosives['definition_registered'])
         self.assertEqual(explosives['oracle_id'], '95fd897e-9086-42c4-8e0d-61bb02333c5f')

@@ -1,0 +1,57 @@
+[
+  {
+    "name": "own-entry-draw",
+    "own": ["Plains", "Ponder"],
+    "opponent": ["Lightning Bolt", "Ornithopter"],
+    "target": "Ponder",
+    "draw": true
+  },
+  {
+    "name": "opponent-entry-sweep",
+    "own": ["Ponder"],
+    "opponent": ["Forest", "Lightning Bolt", "Ornithopter"],
+    "target": "Lightning Bolt"
+  },
+  {
+    "name": "empty-graveyards",
+    "own": [],
+    "opponent": []
+  },
+  {
+    "name": "replacement-draw",
+    "own": ["Ponder"],
+    "opponent": ["Forest"],
+    "target": "Forest",
+    "draw": true,
+    "leyline": true
+  },
+  {
+    "name": "draw-stifled",
+    "own": ["Ponder"],
+    "opponent": ["Forest"],
+    "target": "Forest",
+    "draw": true,
+    "response": "stifle"
+  },
+  {
+    "name": "sweep-updated",
+    "own": ["Plains", "Ponder"],
+    "opponent": ["Ornithopter"],
+    "target": "Ponder",
+    "response": "bolt"
+  },
+  {
+    "name": "entry-invalidated",
+    "own": ["Ponder"],
+    "opponent": ["Forest"],
+    "target": "Ponder",
+    "draw": true,
+    "response": "vacuum"
+  },
+  {
+    "name": "entry-suppressed",
+    "own": ["Ponder"],
+    "opponent": ["Forest"],
+    "thrull": true
+  }
+]

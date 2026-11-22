@@ -82,6 +82,8 @@ mod replicate_divided;
 mod rough_tumble;
 #[path = "sink_into_stupor_tests.rs"]
 mod sink_into_stupor;
+#[path = "soul_guide_lantern_tests.rs"]
+mod soul_guide_lantern;
 #[path = "spell_pierce_tests.rs"]
 mod spell_pierce;
 #[path = "steam_vents_tests.rs"]

@@ -287,7 +287,7 @@ fn targeted_action(
 }
 
 pub struct ControlledPolicy {
-    sacrifice_abilities: std::collections::BTreeMap<String, SacrificeAbility>,
+    sacrifice_abilities: std::collections::BTreeMap<String, Vec<SacrificeAbility>>,
     loyalty_abilities: std::collections::BTreeMap<String, Vec<LoyaltyAbility>>,
     subtypes: std::collections::BTreeMap<String, std::collections::BTreeSet<String>>,
     graveyard_exile: std::collections::BTreeSet<String>,
@@ -622,6 +622,26 @@ impl ControlledPolicy {
         let actor = view.state.actor;
         Ok(Some(hits[actor.opponent().index()] > hits[actor.index()]))
     }
+
+    fn useful_sacrifice_option(
+        view: &View,
+        instructions: &[Instruction],
+        budget: &mut WorkBudget,
+    ) -> Result<bool, String> {
+        let actor = view.state.actor;
+        match instructions {
+            [Instruction::ExileOpponentsGraveyards] => {
+                budget.spend(view.state.public_objects.len() as u64)?;
+                Ok(view
+                    .state
+                    .public_objects
+                    .iter()
+                    .any(|o| o.owner == actor.opponent() && o.zone == mtg_core::Zone::Graveyard))
+            }
+            [Instruction::Draw { count }] => Ok(view.state.library_sizes[actor.index()] >= *count),
+            _ => Ok(true),
+        }
+    }
     fn useful_graveyard_exile(
         &self,
         view: &View,
@@ -737,7 +757,11 @@ impl ControlledPolicy {
             {
                 continue;
             }
-            if let Some(ability) = self.sacrifice_abilities.get(&source.card) {
+            if let Some(abilities) = self.sacrifice_abilities.get(&source.card) {
+                let [ability] = abilities.as_slice() else {
+                    // Staged funding gets its cost from the selected ability.
+                    continue;
+                };
                 if let Some(useful) = Self::useful_sacrifice_sweep(view, source, ability, budget)? {
                     if useful {
                         costs.push(ability.cost.clone());
@@ -841,9 +865,8 @@ impl ControlledPolicy {
             sacrifice_abilities: definitions
                 .keys()
                 .filter_map(|name| {
-                    definitions
-                        .sacrifice_ability(name)
-                        .map(|a| (name.clone(), a.clone()))
+                    let abilities = definitions.sacrifice_abilities(name);
+                    (!abilities.is_empty()).then(|| (name.clone(), abilities.to_vec()))
                 })
                 .collect(),
             loyalty_abilities: definitions
@@ -1383,6 +1406,23 @@ impl ControlledPolicy {
                         .iter()
                         .find(|target| **target == Target::Player(p.actor.opponent()))
                         .or_else(|| p.targets.first())
+                } else if matches!(
+                    &p.ability.kind,
+                    SpellKind::PendingTargetedTrigger {
+                        effect: Effect::ExileGraveyardCard,
+                        ..
+                    }
+                ) {
+                    budget
+                        .spend(p.targets.len() as u64 * view.state.public_objects.len() as u64)?;
+                    p.targets
+                        .iter()
+                        .find(|&&target| {
+                            view.state.public_objects.iter().any(|o| {
+                                target == Target::Object(o.id) && o.owner == p.actor.opponent()
+                            })
+                        })
+                        .or_else(|| p.targets.first())
                 } else {
                     p.targets.first()
                 };
@@ -1667,13 +1707,25 @@ impl ControlledPolicy {
                 }
             }
             Prompt::SacrificeActivation(p) => {
-                budget.spend(
-                    1 + p.candidates.len() as u64 * view.state.public_objects.len() as u64,
-                )?;
+                budget.spend(1)?;
                 if p.actor != view.state.actor || p.actor != view.state.priority {
                     return Err("activation prompt does not match actor observation".into());
                 }
-                if p.candidates.iter().any(|id| {
+                let mut selected = None;
+                for option in &p.options {
+                    budget.spend(1)?;
+                    if Self::useful_sacrifice_option(view, &option.instructions, budget)? {
+                        selected = Some(option);
+                        break;
+                    }
+                }
+                if !p.options.is_empty() && selected.is_none() {
+                    return Ok(Choice::Action(Action::Pass));
+                }
+                let (candidates, cost) =
+                    selected.map_or((&p.candidates, &p.cost), |o| (&o.candidates, &o.cost));
+                budget.spend(candidates.len() as u64 * view.state.public_objects.len() as u64)?;
+                if candidates.iter().any(|id| {
                     !view.state.public_objects.iter().any(|o| {
                         o.id == *id
                             && o.zone == mtg_core::Zone::Battlefield
@@ -1682,8 +1734,7 @@ impl ControlledPolicy {
                 }) {
                     return Err("sacrifice candidate absent from public observation".into());
                 }
-                let sacrifice = p
-                    .candidates
+                let sacrifice = *candidates
                     .iter()
                     .min_by_key(|id| {
                         (
@@ -1693,10 +1744,20 @@ impl ControlledPolicy {
                         )
                     })
                     .ok_or("no legal sacrifice")?;
-                Action::ActivateSacrifice {
-                    source: p.source,
-                    sacrifice: *sacrifice,
-                    payment: allocate(&p.cost, p.available, budget)?,
+                let payment = allocate(cost, p.available, budget)?;
+                if let Some(option) = selected {
+                    Action::ActivateSacrificeOption {
+                        source: p.source,
+                        ability: option.index,
+                        sacrifice,
+                        payment,
+                    }
+                } else {
+                    Action::ActivateSacrifice {
+                        source: p.source,
+                        sacrifice,
+                        payment,
+                    }
                 }
             }
             Prompt::ChannelActivation(p) => {
@@ -2121,10 +2182,29 @@ impl ControlledPolicy {
                         .iter()
                         .find(|o| o.id == *source)
                         .ok_or("missing sacrifice source")?;
-                    let ability = self
+                    let abilities = self
                         .sacrifice_abilities
                         .get(&card.card)
                         .ok_or("missing sacrifice metadata")?;
+                    let [ability] = abilities.as_slice() else {
+                        for ability in abilities {
+                            budget.spend(1)?;
+                            if (funding == FundingMode::Announce
+                                || ability
+                                    .cost
+                                    .mana_payment(view.mana[p.actor.index()])
+                                    .is_some())
+                                && Self::useful_sacrifice_option(
+                                    view,
+                                    &ability.instructions,
+                                    budget,
+                                )?
+                            {
+                                return Ok(Choice::SacrificeSource(*source));
+                            }
+                        }
+                        continue;
+                    };
                     if Self::useful_sacrifice_sweep(view, card, ability, budget)? == Some(false) {
                         continue;
                     }

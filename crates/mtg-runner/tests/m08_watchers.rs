@@ -85,6 +85,7 @@ fn definitions() -> Definitions {
                 draw_number: None,
                 ability: gain(2),
             }],
+            ..Default::default()
         },
     )
     .unwrap();

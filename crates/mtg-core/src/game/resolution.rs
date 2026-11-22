@@ -119,6 +119,8 @@ pub enum Instruction {
         count: usize,
     },
     ExileAllGraveyards,
+    /// In the two-seat game, the controller of the resolving object has one opponent.
+    ExileOpponentsGraveyards,
     ReturnLinkedCreatures {
         link: ExileLink,
         add_subtype: String,
@@ -1704,6 +1706,10 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
             }
             Some(Instruction::ExileAllGraveyards) => {
                 zones::exile_graveyard_cards(defs, s, None)?;
+                None
+            }
+            Some(Instruction::ExileOpponentsGraveyards) => {
+                zones::exile_graveyard_cards(defs, s, Some(actor.opponent()))?;
                 None
             }
             Some(Instruction::ReturnLinkedCreatures {

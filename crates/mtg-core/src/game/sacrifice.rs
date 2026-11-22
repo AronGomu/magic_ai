@@ -17,17 +17,30 @@ pub struct SacrificeAbility {
 pub struct SacrificeActivationPrompt {
     pub actor: Player,
     pub source: ObjectId,
+    /// For multiple abilities, the first available option supplies these fields.
     pub candidates: Vec<ObjectId>,
     pub cost: ManaCost,
     pub available: [u16; 6],
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub options: Vec<SacrificeActivationOption>,
 }
 
-fn ability<'a>(
-    defs: &'a Definitions,
-    s: &Snapshot,
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct SacrificeActivationOption {
+    /// Index of the printed ability, stable even when other abilities are unavailable.
+    pub index: usize,
+    pub tap: bool,
+    pub cost: ManaCost,
+    pub candidates: Vec<ObjectId>,
+    pub instructions: Vec<Instruction>,
+}
+
+fn source_object<'a>(
+    defs: &Definitions,
+    s: &'a Snapshot,
     actor: Player,
     source: ObjectId,
-) -> Result<&'a SacrificeAbility, Error> {
+) -> Result<&'a crate::Object, Error> {
     if s.turn.is_none() {
         return Err(Error::Timing);
     }
@@ -36,18 +49,19 @@ fn ability<'a>(
         return Err(Error::IllegalObject);
     }
     prohibitions::check_nonmana_activation(defs, s, source)?;
-    let ability = defs
-        .sacrifice_ability(&o.card)
-        .ok_or(Error::IllegalObject)?;
-    if ability.tap
-        && (o.tapped
-            || (creature_stats(defs, &s.state, source).is_some()
-                && s.tap_unready.contains(&source)
-                && !combat::has_keyword(defs, &s.state, source, Keyword::Haste)))
-    {
+    Ok(o)
+}
+
+fn check_tap(
+    defs: &Definitions,
+    s: &Snapshot,
+    o: &crate::Object,
+    ability: &SacrificeAbility,
+) -> Result<(), Error> {
+    if ability.tap && (o.tapped || !continuous::tap_ready(defs, s, o.id)) {
         return Err(Error::IllegalObject);
     }
-    Ok(ability)
+    Ok(())
 }
 
 fn candidates(
@@ -91,21 +105,52 @@ impl Game<'_> {
         staged: bool,
     ) -> Result<SacrificeActivationPrompt, Error> {
         self.require_priority(actor)?;
-        let a = ability(self.definitions, &self.snapshot, actor, source)?;
+        let defs = self.definitions;
+        let s = &self.snapshot;
+        let object = source_object(defs, s, actor, source)?;
         let available = self.snapshot.mana[actor.index()];
-        if !staged && !can_pay(&a.cost, &available) {
-            return Err(Error::Payment);
+        let legal_candidates = |ability: &SacrificeAbility| {
+            check_tap(defs, s, object, ability)?;
+            if !staged && !can_pay(&ability.cost, &available) {
+                return Err(Error::Payment);
+            }
+            let choices = candidates(defs, s, actor, source, ability);
+            (!choices.is_empty())
+                .then_some(choices)
+                .ok_or(Error::IllegalObject)
+        };
+        if let Some(ability) = defs.sacrifice_ability(&object.card) {
+            return Ok(SacrificeActivationPrompt {
+                actor,
+                source,
+                candidates: legal_candidates(ability)?,
+                cost: ability.cost.clone(),
+                available,
+                options: vec![],
+            });
         }
-        let candidates = candidates(self.definitions, &self.snapshot, actor, source, a);
-        if candidates.is_empty() {
-            return Err(Error::IllegalObject);
-        }
+        let options = defs
+            .sacrifice_abilities(&object.card)
+            .iter()
+            .enumerate()
+            .filter_map(|(index, ability)| {
+                Some(SacrificeActivationOption {
+                    index,
+                    tap: ability.tap,
+                    candidates: legal_candidates(ability).ok()?,
+                    cost: ability.cost.clone(),
+                    instructions: ability.instructions.clone(),
+                })
+            })
+            .collect::<Vec<_>>();
+        let first = options.first().ok_or(Error::IllegalObject)?;
         Ok(SacrificeActivationPrompt {
             actor,
             source,
-            candidates,
-            cost: a.cost.clone(),
+            candidates: first.candidates.clone(),
+            cost: first.cost.clone(),
             available,
+            options,
         })
     }
 }
@@ -115,11 +160,22 @@ pub(super) fn activate(
     s: &mut Snapshot,
     actor: Player,
     source: ObjectId,
+    index: Option<usize>,
     sacrifice: ObjectId,
     payment: &[u16; 6],
 ) -> Result<(), Error> {
-    let mut a = ability(defs, s, actor, source)?.clone();
-    let source_card = s.state.objects[&source].card.clone();
+    let object = source_object(defs, s, actor, source)?;
+    let mut a = match index {
+        None => defs.sacrifice_ability(&object.card),
+        Some(index) if defs.sacrifice_ability(&object.card).is_none() => {
+            defs.sacrifice_abilities(&object.card).get(index)
+        }
+        Some(_) => None,
+    }
+    .ok_or(Error::IllegalObject)?
+    .clone();
+    check_tap(defs, s, object, &a)?;
+    let source_card = object.card.clone();
     mana_payment::prepare(defs, s, actor, &a.cost, payment, |s| {
         if !candidates(defs, s, actor, source, &a).contains(&sacrifice)
             || !s.state.objects.get(&sacrifice).is_some_and(|object| {
