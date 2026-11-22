@@ -199,6 +199,7 @@ impl Definition {
             Self::Creature { stats, .. }
             | Self::CreatureBackFace { stats, .. }
             | Self::CreatureFixture { stats }
+            | Self::CreatureLand { stats, .. }
             | Self::Vehicle { stats, .. }
             | Self::TokenCreature { stats, .. } => Some(stats),
             _ => None,
@@ -308,6 +309,7 @@ impl Definition {
                 | Self::ModalLandFace { .. }
                 | Self::UtilityLand { .. }
                 | Self::TypedLand { .. }
+                | Self::CreatureLand { .. }
                 | Self::TriggeredLand { .. }
                 | Self::FetchLand { .. }
                 | Self::ActivatedLand { .. }
@@ -426,6 +428,7 @@ pub(super) fn card_types(def: &Definition) -> BTreeSet<CardType> {
         | Definition::TriggeredLand { .. }
         | Definition::FetchLand { .. }
         | Definition::ActivatedLand { .. } => [CardType::Land].into(),
+        Definition::CreatureLand { .. } => [CardType::Creature, CardType::Land].into(),
         Definition::Instant { .. } | Definition::AlternativeInstant { .. } => {
             [CardType::Instant].into()
         }

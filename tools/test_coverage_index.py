@@ -32,11 +32,11 @@ class CoverageIndexTests(unittest.TestCase):
     def test_definition_membership_review_and_qualification_are_independent(self):
         report = build()
         self.assertEqual(report, build())
-        self.assertEqual(report['counts']['turn_definitions'], 181)
+        self.assertEqual(report['counts']['turn_definitions'], 182)
         # Pin the exact live catalogue membership, independently of historical receipts.
         registered = sorted(r['name'] for r in report['cards'] if r['definition_registered'])
         self.assertEqual(hashlib.sha256(json.dumps(registered, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest(),
-                         '5bcfe2cea246d4b069a46c5f0d4415fd93652774e729cc17cb7b289683d76147')
+                         '88e74e4162f61cbccb1d76e0dc99e3a09420238f20ace90e8b269ece212450a8')
         for module in ('damage_family', 'cantrip_family', 'graveyard_lands_family',
                        'spells_tokens_family', 'interaction_family', 'combat_family',
                        'delver_family', 'brazen_borrower_family', 'chandra_family', 'bilbo_family',
@@ -120,6 +120,10 @@ class CoverageIndexTests(unittest.TestCase):
         self.assertTrue(harbinger['definition_registered'])
         self.assertEqual(harbinger['bulk_oracle_matches'], ['84910453-e5dc-4bff-8554-86a5f4ab2746'])
         self.assertFalse(harbinger['whole_card_or_deck_certified'])
+        arbor = cards['Dryad Arbor']
+        self.assertTrue(arbor['definition_registered'])
+        self.assertEqual(arbor['bulk_oracle_matches'], ['e996cd67-739c-40f4-b276-0042acf26c71'])
+        self.assertFalse(arbor['whole_card_or_deck_certified'])
         lantern = cards['Soul-Guide Lantern']
         self.assertTrue(lantern['definition_registered'])
         self.assertEqual(lantern['oracle_id'], '1b5e6560-ff2e-4475-96cb-63f64c8a86db')

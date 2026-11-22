@@ -144,6 +144,7 @@ impl<'a> Game<'a> {
                         | Definition::ManaLand { .. }
                         | Definition::UtilityLand { .. }
                         | Definition::TypedLand { .. }
+                        | Definition::CreatureLand { .. }
                         | Definition::TriggeredLand { .. }
                         | Definition::FetchLand { .. }
                         | Definition::ActivatedLand { .. }

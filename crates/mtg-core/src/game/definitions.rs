@@ -829,6 +829,7 @@ impl Definitions {
         match self.cards.get_mut(name).ok_or(Error::Object)? {
             Definition::TokenCreature { subtypes, .. } => *subtypes = types,
             Definition::Creature { .. }
+            | Definition::CreatureLand { .. }
             | Definition::CreatureBackFace { .. }
             | Definition::CreatureFixture { .. } => {
                 if types.is_empty() {
@@ -851,6 +852,7 @@ impl Definitions {
             Some(Definition::TokenCreature { subtypes, .. }) => subtypes.clone(),
             Some(
                 Definition::Creature { .. }
+                | Definition::CreatureLand { .. }
                 | Definition::CreatureBackFace { .. }
                 | Definition::CreatureFixture { .. },
             ) => self

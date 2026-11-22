@@ -621,6 +621,11 @@ pub enum Definition {
         #[serde(default, skip_serializing_if = "Option::is_none")]
         life_for_untapped: Option<u16>,
     },
+    /// A nonbasic land creature with no mana cost and mana from its basic land types.
+    CreatureLand {
+        types: BTreeSet<BasicLandType>,
+        stats: Stats,
+    },
     BasicLand {
         mana: Mana,
     },
@@ -1606,6 +1611,7 @@ impl<'a> Game<'a> {
                         | Definition::ManaLand { .. }
                         | Definition::UtilityLand { .. }
                         | Definition::TypedLand { .. }
+                        | Definition::CreatureLand { .. }
                         | Definition::TriggeredLand { .. }
                         | Definition::FetchLand { .. }
                         | Definition::ActivatedLand { .. }
