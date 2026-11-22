@@ -1,0 +1,8 @@
+[
+  {"name":"hand-multiple","origin":"Hand","self_target":false,"chosen":"Brainstorm","hand":["Brainstorm","Brainstorm","Swamp","Ponder"]},
+  {"name":"hand-miss","origin":"Hand","self_target":false,"chosen":"Black Lotus","hand":["Brainstorm","Swamp"]},
+  {"name":"hand-self-split","origin":"Hand","self_target":true,"chosen":"Tumble","hand":["Rough // Tumble","Island"]},
+  {"name":"flashback-resolves","origin":"Graveyard","self_target":false,"chosen":"Brainstorm","hand":["Brainstorm","Swamp"]},
+  {"name":"flashback-countered","origin":"Graveyard","self_target":false,"chosen":null,"hand":["Brainstorm","Swamp"],"response":"Counterspell"},
+  {"name":"flashback-bounced","origin":"Graveyard","self_target":false,"chosen":null,"hand":["Brainstorm","Swamp"],"response":"Sink into Stupor"}
+]

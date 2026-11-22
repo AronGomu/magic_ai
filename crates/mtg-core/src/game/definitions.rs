@@ -65,6 +65,10 @@ pub struct Definitions {
     snow: BTreeSet<String>,
     #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
     nameable_cards: BTreeSet<String>,
+    #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
+    land_only_names: BTreeSet<String>,
+    #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
+    flashback_sacrifice: BTreeSet<String>,
 }
 impl std::ops::Deref for Definitions {
     type Target = BTreeMap<String, Definition>;
@@ -355,6 +359,8 @@ impl Definitions {
             legendary,
             snow,
             nameable_cards,
+            land_only_names,
+            flashback_sacrifice,
         } = source;
         if let Some(card) = source.invalid_adventure() {
             return Err(card.into());
@@ -434,6 +440,11 @@ impl Definitions {
                 return Err(name.clone());
             }
         }
+        for name in flashback_sacrifice {
+            if !matches!(cards.get(name), Some(Definition::TargetedSpell { .. })) {
+                return Err(name.clone());
+            }
+        }
         self.continuous_effects.extend(continuous_effects.clone());
         self.color_indicators.extend(color_indicators.clone());
         self.devoid.extend(devoid.clone());
@@ -460,6 +471,8 @@ impl Definitions {
         self.legendary.extend(legendary.clone());
         self.snow.extend(snow.clone());
         self.nameable_cards.extend(nameable_cards.clone());
+        self.land_only_names.extend(land_only_names.clone());
+        self.flashback_sacrifice.extend(flashback_sacrifice.clone());
         Ok(())
     }
     pub fn set_combat_damage_player_abilities(
@@ -873,6 +886,24 @@ impl Definitions {
     pub fn nameable_cards(&self) -> impl Iterator<Item = &str> {
         self.nameable_cards.iter().map(String::as_str)
     }
+    /// Oracle face names for which there is no nonland card or face with that name.
+    pub fn set_land_only_names(&mut self, names: impl IntoIterator<Item = String>) {
+        self.land_only_names = names.into_iter().collect();
+    }
+    pub fn can_name_nonland_card(&self, name: &str) -> bool {
+        self.can_name_card(name) && !self.land_only_names.contains(name)
+    }
+    /// Grant a targeted instant or sorcery flashback for sacrificing one creature.
+    pub fn set_flashback_sacrifice(&mut self, name: &str) -> Result<(), Error> {
+        if !matches!(self.get(name), Some(Definition::TargetedSpell { .. })) {
+            return Err(Error::IllegalObject);
+        }
+        self.flashback_sacrifice.insert(name.into());
+        Ok(())
+    }
+    pub(super) fn has_flashback_sacrifice(&self, name: &str) -> bool {
+        self.flashback_sacrifice.contains(name)
+    }
     /// The actual names of this characteristic definition (CR 709.4a).
     pub fn names<'a>(&'a self, key: &'a str) -> impl Iterator<Item = &'a str> {
         match self.get(key) {
@@ -898,6 +929,7 @@ impl Definitions {
         self.sacrifice_abilities.remove(&name);
         self.channel_abilities.remove(&name);
         self.ninjutsu_costs.remove(&name);
+        self.flashback_sacrifice.remove(&name);
         self.death_watchers.remove(&name);
         self.opening_battlefield.remove(&name);
         self.graveyard_replacements.remove(&name);
@@ -920,6 +952,7 @@ impl Definitions {
         self.sacrifice_abilities.remove(name);
         self.channel_abilities.remove(name);
         self.ninjutsu_costs.remove(name);
+        self.flashback_sacrifice.remove(name);
         self.death_watchers.remove(name);
         self.opening_battlefield.remove(name);
         self.graveyard_replacements.remove(name);
@@ -960,6 +993,8 @@ impl Definitions {
             .retain(|name, _| self.cards.contains_key(name));
         self.ninjutsu_costs
             .retain(|name, _| self.cards.contains_key(name));
+        self.flashback_sacrifice
+            .retain(|name| self.cards.contains_key(name));
         self.death_watchers
             .retain(|name, _| self.cards.contains_key(name));
         self.opening_battlefield
@@ -1040,6 +1075,8 @@ impl FromIterator<(String, Definition)> for Definitions {
             legendary: BTreeSet::new(),
             snow: BTreeSet::new(),
             nameable_cards: BTreeSet::new(),
+            land_only_names: BTreeSet::new(),
+            flashback_sacrifice: BTreeSet::new(),
         }
     }
 }

@@ -325,6 +325,19 @@ impl TurnPolicy {
                         .ok_or("naming source missing")?,
                 }
             }
+            ResolutionPrompt::NameNonlandCard { source, .. } => {
+                // Use the public spell's own name as a deterministic blind guess.
+                budget.spend(view.state.public_objects.len() as u64)?;
+                let spell = view
+                    .state
+                    .public_objects
+                    .iter()
+                    .find(|o| o.id == *source)
+                    .ok_or("naming spell missing")?;
+                ResolutionChoice::NameCard {
+                    name: spell.card.clone(),
+                }
+            }
             ResolutionPrompt::RevealHandDiscardNonland { candidates, .. } => {
                 budget.spend(candidates.len() as u64)?;
                 ResolutionChoice::Discard {

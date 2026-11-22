@@ -5,7 +5,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from build_card_names import ROOT, SOURCE, build, read_pinned
+from build_card_names import LAND_NAMES, ROOT, SOURCE, build, land_only_names, read_pinned
 
 
 class CardNamesTests(unittest.TestCase):
@@ -40,13 +40,21 @@ class CardNamesTests(unittest.TestCase):
         source = ROOT / SOURCE
         manifest = json.loads(source.with_suffix(source.suffix + '.manifest.json').read_text())
         recorded = json.loads((ROOT / 'data/oracle/nameable-card-names.json').read_text())
-        self.assertEqual(build(read_pinned(source, manifest)), {k: v for k, v in recorded.items() if k != 'source'})
+        cards = list(read_pinned(source, manifest))
+        self.assertEqual(build(cards), {k: v for k, v in recorded.items() if k != 'source'})
         self.assertEqual(recorded['card_records'], 39295)
         names = set(recorded['names'])
         self.assertTrue({'Disruptor Flute', 'Black Lotus', 'Insectile Aberration', 'Fire', 'Ice', 'Have a Bite'}.issubset(names))
         self.assertNotIn('Fire // Ice', names)
         self.assertNotIn('Delver of Secrets // Insectile Aberration', names)
         self.assertGreater(len(names), 30000)
+
+        land_names = json.loads((ROOT / LAND_NAMES).read_text())
+        self.assertEqual(land_names['source'], recorded['source'])
+        self.assertEqual(land_names['land_only_names'], land_only_names(cards))
+        lands = set(land_names['land_only_names'])
+        self.assertTrue({'Island', 'Dryad Arbor', 'Soporific Springs'}.issubset(lands))
+        self.assertTrue({'Sink into Stupor', 'Tumble', 'Black Lotus'}.issubset(names - lands))
 
 
 if __name__ == '__main__':

@@ -131,6 +131,130 @@ fn click(h: &mut Harness<'_, FormState>, role: Role, label: &str) {
 }
 
 #[test]
+fn cabal_therapy_form_requires_target_sacrifice_and_later_nonland_name_in_both_seats() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    for actor in [Player::One, Player::Two] {
+        let other = actor.opponent();
+        let target = if other == Player::One {
+            "Player 1"
+        } else {
+            "Player 2"
+        };
+        let decisions = [
+            (
+                actor,
+                Action::CastAlternative {
+                    spell: ObjectId(1),
+                    target: Target::Player(other),
+                    alternative: AlternativePayment::FlashbackSacrificeCreature {
+                        creature: ObjectId(2),
+                    },
+                },
+            ),
+            (actor, Action::Pass),
+            (other, Action::Pass),
+            (
+                actor,
+                Action::Resolve {
+                    choice: ResolutionChoice::NameCard {
+                        name: "Black Lotus".into(),
+                    },
+                },
+            ),
+        ];
+        let case = Case {
+            schema: 5,
+            name: "cabal-therapy-offscreen".into(),
+            source: Source {
+                engine: "project-original".into(),
+                revision: "C03 Cabal Therapy v1".into(),
+                file: file!().into(),
+                method: "cabal_therapy_form".into(),
+                license: "project".into(),
+            },
+            flow: Flow::Turns,
+            setup: Some(Setup {
+                active: actor,
+                life: [20; 2],
+                objects: [
+                    ("Cabal Therapy", actor, Zone::Graveyard),
+                    ("Grizzly Bears", actor, Zone::Battlefield),
+                    ("Brainstorm", other, Zone::Hand),
+                ]
+                .into_iter()
+                .map(|(card, owner, zone)| SetupObject {
+                    card: card.into(),
+                    owner,
+                    zone,
+                })
+                .collect(),
+            }),
+            opening: None,
+            random_outcomes: vec![],
+            decisions: decisions
+                .into_iter()
+                .map(|(actor, action)| Decision { actor, action })
+                .collect(),
+            assertions: vec![],
+        };
+        exercise_case(
+            "Cabal Therapy flashback",
+            &case,
+            &defs,
+            0,
+            |game, actor| {
+                Prompt::TargetedCast(
+                    game.cast_prompt_for_payment(actor, ObjectId(1), true)
+                        .unwrap(),
+                )
+            },
+            |h| {
+                h.get_by_label("Flashback — Sacrifice a creature you control");
+                assert!(
+                    h.query_by_role_and_label(Role::TextInput, "Card name")
+                        .is_none()
+                );
+                click(h, Role::RadioButton, target);
+                click(h, Role::Button, "Continue to payment");
+                assert!(h.state().output.is_none());
+                click(h, Role::RadioButton, "Grizzly Bears");
+                click(h, Role::Button, "Cast spell");
+            },
+            true,
+        );
+        exercise_case(
+            "Cabal Therapy naming",
+            &case,
+            &defs,
+            3,
+            |game, actor| {
+                assert!(game.resolution_prompt(actor.opponent()).is_err());
+                assert!(game.observe(actor).revealed_cards.is_empty());
+                Prompt::Resolution(game.resolution_prompt(actor).unwrap().unwrap())
+            },
+            |h| {
+                h.get_by_label("Choose a nonland card name");
+                let type_name = |h: &mut Harness<'_, FormState>, name| {
+                    h.get_by_role_and_label(Role::TextInput, "Card name")
+                        .focus();
+                    h.run();
+                    h.get_by_role_and_label(Role::TextInput, "Card name")
+                        .type_text(name);
+                    h.run();
+                    click(h, Role::Button, "Confirm choice");
+                };
+                type_name(h, "Swamp");
+                assert!(h.state().output.is_none());
+                h.state_mut().form = Form::default();
+                h.run();
+                type_name(h, "Black Lotus");
+            },
+            false,
+        );
+    }
+}
+
+#[test]
 fn borrower_form_labels_and_funds_the_targeted_adventure_in_both_seats() {
     use mtg_runner::session::Query;
 

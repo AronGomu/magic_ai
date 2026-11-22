@@ -508,7 +508,10 @@ impl Form {
     ) -> Option<CastPayment> {
         // Without a pool constraint this form collects an announcement for staged funding.
         let announce = mana_payable.is_none();
-        let mana_payable = mana_payable.unwrap_or(true);
+        let mana_payable = mana_payable.unwrap_or(true)
+            && !alternative_and_mana
+                .0
+                .is_some_and(AlternativePrompt::required);
         let mana = |form: &mut Self, ui: &mut Ui, cost: &ManaCost| {
             announce
                 .then_some([0; 6])
@@ -555,6 +558,12 @@ impl Form {
                 AlternativePrompt::PayLife { life } => {
                     ui.label(format!("Pay {life} life"));
                     AlternativePayment::PayLife
+                }
+                AlternativePrompt::FlashbackSacrificeCreature { candidates, .. } => {
+                    ui.label("Flashback — Sacrifice a creature you control");
+                    AlternativePayment::FlashbackSacrificeCreature {
+                        creature: select(ui, candidates)?,
+                    }
                 }
             };
             if additional.is_zero() {
@@ -783,6 +792,12 @@ impl Form {
                 }
                 AlternativePayment::PayLife => {
                     ui.label("Alternative cost: pay life");
+                }
+                AlternativePayment::FlashbackSacrificeCreature { creature } => {
+                    ui.label(format!(
+                        "Flashback cost: sacrifice {}",
+                        name(&names, *creature)
+                    ));
                 }
             },
             Action::CastPaid {
@@ -2941,15 +2956,20 @@ impl Form {
                 ui.label(&card.card);
                 Some(ResolutionChoice::AcknowledgeLook)
             }
-            ResolutionPrompt::NameCard { .. } => {
-                ui.heading("Choose a card name");
+            ResolutionPrompt::NameCard { .. } | ResolutionPrompt::NameNonlandCard { .. } => {
+                let nonland = matches!(p, ResolutionPrompt::NameNonlandCard { .. });
+                ui.heading(if nonland {
+                    "Choose a nonland card name"
+                } else {
+                    "Choose a card name"
+                });
                 ui.label("Enter the exact name of a card or one of its faces.");
                 let label = ui.label("Card name");
                 ui.text_edit_singleline(&mut self.card_name)
                     .labelled_by(label.id);
-                (!self.card_name.trim().is_empty()).then(|| ResolutionChoice::NameCard {
-                    name: self.card_name.trim().into(),
-                })
+                let name = self.card_name.trim();
+                (!name.is_empty() && (!nonland || mtg_cards::can_name_nonland_card(name)))
+                    .then(|| ResolutionChoice::NameCard { name: name.into() })
             }
             ResolutionPrompt::SearchNameAndExile {
                 player: owner,

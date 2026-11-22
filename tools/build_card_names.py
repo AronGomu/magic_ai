@@ -17,6 +17,7 @@ from normalize_oracle import atomic_json
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = 'data/oracle/oracle-cards-20261114220204.jsonl.gz'
 EXCLUDED_LAYOUTS = {'token', 'double_faced_token', 'emblem', 'art_series', 'front_card'}
+LAND_NAMES = 'data/oracle/land-only-card-names.json'
 
 
 def build(cards):
@@ -51,16 +52,30 @@ def read_pinned(source, manifest):
             yield json.loads(line)
 
 
+def land_only_names(cards):
+    lands, nonlands = set(), set()
+    for card in cards:
+        if card['layout'] in EXCLUDED_LAYOUTS:
+            continue
+        for face in card.get('card_faces') or [card]:
+            types = face['type_line'].split(' — ', 1)[0].split()
+            (lands if 'Land' in types else nonlands).add(face['name'])
+    return sorted(lands - nonlands)
+
+
 def main():
     source = ROOT / SOURCE
     manifest_path = source.with_suffix(source.suffix + '.manifest.json')
     manifest = json.loads(manifest_path.read_text())
-    result = build(read_pinned(source, manifest))
+    cards = list(read_pinned(source, manifest))
+    result = build(cards)
     if result['card_records'] != manifest['card_records']:
         raise ValueError('Oracle record count mismatch')
     result['source'] = {'path': SOURCE, 'sha256': manifest['sha256'],
                         'manifest_sha256': hashlib.sha256(manifest_path.read_bytes()).hexdigest()}
     atomic_json(ROOT / 'data/oracle/nameable-card-names.json', result)
+    atomic_json(ROOT / LAND_NAMES, {'schema': 1, 'source': result['source'],
+                                   'land_only_names': land_only_names(cards)})
     print(json.dumps({'records': result['card_records'], 'names': len(result['names']),
                       'playable_support_granted': False}))
 

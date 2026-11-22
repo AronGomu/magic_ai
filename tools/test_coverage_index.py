@@ -32,11 +32,11 @@ class CoverageIndexTests(unittest.TestCase):
     def test_definition_membership_review_and_qualification_are_independent(self):
         report = build()
         self.assertEqual(report, build())
-        self.assertEqual(report['counts']['turn_definitions'], 184)
+        self.assertEqual(report['counts']['turn_definitions'], 185)
         # Pin the exact live catalogue membership, independently of historical receipts.
         registered = sorted(r['name'] for r in report['cards'] if r['definition_registered'])
         self.assertEqual(hashlib.sha256(json.dumps(registered, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest(),
-                         '8b18f03c894b62dce3bf5a56d3d5d5415261d0e3586466a1bc47bfb8897360fc')
+                         '9523725a68ed99ac8384a997bbe5a05c79b7cf3c211523fdb51a7a4af0c5b172')
         for module in ('damage_family', 'cantrip_family', 'graveyard_lands_family',
                        'spells_tokens_family', 'interaction_family', 'combat_family',
                        'delver_family', 'brazen_borrower_family', 'chandra_family', 'bilbo_family',
@@ -46,6 +46,10 @@ class CoverageIndexTests(unittest.TestCase):
 
         self.assertEqual(report['counts']['reviews'], 68)
         cards = {r['name']: r for r in report['cards']}
+        therapy = cards['Cabal Therapy']
+        self.assertTrue(therapy['definition_registered'])
+        self.assertEqual(therapy['bulk_oracle_matches'], ['018107d1-ebf7-4657-bc91-c8374af55cc5'])
+        self.assertFalse(therapy['whole_card_or_deck_certified'])
         manipulator = cards['Dark Matter Manipulator']
         self.assertTrue(manipulator['definition_registered'])
         self.assertEqual(manipulator['bulk_oracle_matches'], ['6a3862f0-8dfc-4ac9-8eb9-faefcad685d4'])

@@ -200,6 +200,11 @@ pub(crate) fn first_alternative_payment(
         },
         AlternativePrompt::WithoutManaCost => AlternativePayment::WithoutManaCost,
         AlternativePrompt::PayLife { .. } => AlternativePayment::PayLife,
+        AlternativePrompt::FlashbackSacrificeCreature { candidates, .. } => {
+            AlternativePayment::FlashbackSacrificeCreature {
+                creature: *candidates.first().ok_or("no creature to sacrifice")?,
+            }
+        }
     })
 }
 
