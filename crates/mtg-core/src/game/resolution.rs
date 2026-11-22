@@ -152,6 +152,11 @@ pub enum Instruction {
         count: usize,
     },
     ExileAllGraveyards,
+    /// The affected player chooses one of their current creatures, if any,
+    /// and exiles it together with the cards in their graveyard.
+    ExileCreatureAndGraveyard {
+        player: Player,
+    },
     /// In the two-seat game, the controller of the resolving object has one opponent.
     ExileOpponentsGraveyards,
     ReturnLinkedCreatures {
@@ -373,6 +378,9 @@ pub enum ResolutionChoice {
     SacrificePermanent {
         permanent: ObjectId,
     },
+    ExileCreature {
+        creature: ObjectId,
+    },
     ReturnSourceToHand {
         return_card: bool,
     },
@@ -496,6 +504,10 @@ pub enum ResolutionPrompt {
     SacrificePermanent {
         actor: Player,
         filter: SacrificeFilter,
+        candidates: Vec<ObjectId>,
+    },
+    ExileCreature {
+        actor: Player,
         candidates: Vec<ObjectId>,
     },
     ReturnSourceToHand {
@@ -714,6 +726,7 @@ impl ResolutionPrompt {
             | Self::PayLife { actor, .. }
             | Self::PayEnergy { actor, .. }
             | Self::SacrificePermanent { actor, .. }
+            | Self::ExileCreature { actor, .. }
             | Self::MaySearchLand { actor }
             | Self::SearchLand { actor, .. }
             | Self::HandToTop { actor, .. }
@@ -833,6 +846,9 @@ enum Pending {
         actor: Player,
         filter: SacrificeFilter,
     },
+    ExileCreature {
+        actor: Player,
+    },
     MaySearchLand {
         player: Player,
         types: BTreeSet<BasicLandType>,
@@ -874,7 +890,8 @@ impl Resolution {
             Some(
                 Pending::PayMana { actor, .. }
                 | Pending::PayLife { actor, .. }
-                | Pending::SacrificePermanent { actor, .. },
+                | Pending::SacrificePermanent { actor, .. }
+                | Pending::ExileCreature { actor },
             ) => *actor,
             Some(Pending::CopyTarget {
                 optional_chooser: Some(actor),
@@ -1268,6 +1285,11 @@ impl<'a> Game<'a> {
                 actor,
                 filter: *filter,
                 candidates: sacrifice_candidates(self.definitions, &self.snapshot, actor, *filter)
+                    .collect(),
+            },
+            Pending::ExileCreature { .. } => ResolutionPrompt::ExileCreature {
+                actor,
+                candidates: exile_creature_candidates(self.definitions, &self.snapshot, actor)
                     .collect(),
             },
             Pending::MaySearchLand { .. } => ResolutionPrompt::MaySearchLand { actor },
@@ -1940,6 +1962,14 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                 zones::exile_graveyard_cards(defs, s, None)?;
                 None
             }
+            Some(Instruction::ExileCreatureAndGraveyard { player }) => {
+                if exile_creature_candidates(defs, s, player).next().is_some() {
+                    Some(Pending::ExileCreature { actor: player })
+                } else {
+                    zones::exile_graveyard_cards(defs, s, Some(player))?;
+                    None
+                }
+            }
             Some(Instruction::ExileOpponentsGraveyards) => {
                 zones::exile_graveyard_cards(defs, s, Some(actor.opponent()))?;
                 None
@@ -2532,15 +2562,28 @@ fn sacrifice_candidates<'a>(
     actor: Player,
     filter: SacrificeFilter,
 ) -> impl Iterator<Item = ObjectId> + 'a {
+    controlled_permanents(s, actor)
+        .filter(move |object| {
+            filter.matches(&continuous::types(defs, &s.state, object.id), object.token)
+        })
+        .map(|object| object.id)
+}
+
+fn exile_creature_candidates<'a>(
+    defs: &'a Definitions,
+    s: &'a Snapshot,
+    actor: Player,
+) -> impl Iterator<Item = ObjectId> + 'a {
+    controlled_permanents(s, actor)
+        .map(|object| object.id)
+        .filter(move |&id| continuous::types(defs, &s.state, id).contains(&CardType::Creature))
+}
+
+fn controlled_permanents(s: &Snapshot, actor: Player) -> impl Iterator<Item = &crate::Object> {
     s.state
         .objects
         .values()
-        .filter(move |object| {
-            object.zone == Zone::Battlefield
-                && object.controller == actor
-                && filter.matches(&continuous::types(defs, &s.state, object.id), object.token)
-        })
-        .map(|object| object.id)
+        .filter(move |object| object.zone == Zone::Battlefield && object.controller == actor)
 }
 
 pub(super) fn choose(
@@ -2916,6 +2959,16 @@ pub(super) fn choose(
                 return Err(Error::Choice);
             }
             control::sacrifice(defs, s, actor, *permanent)?;
+        }
+        (Pending::ExileCreature { .. }, ResolutionChoice::ExileCreature { creature }) => {
+            if !exile_creature_candidates(defs, s, actor).any(|id| id == *creature) {
+                return Err(Error::Choice);
+            }
+            // One exile event lets departure triggers see the pre-event battlefield.
+            let exiled: Vec<_> = std::iter::once(*creature)
+                .chain(zones::graveyard_cards(s, Some(actor)))
+                .collect();
+            zones::move_batch(defs, s, &exiled, Zone::Exile)?;
         }
         (
             Pending::MaySearchLand { player, types },

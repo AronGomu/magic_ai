@@ -217,6 +217,7 @@ pub enum Effect {
         draw: usize,
     },
     ExileTargetGraveyard,
+    TargetOpponentExilesCreatureAndGraveyard,
     ExileGraveyardCard,
     ExileLinkedGraveyardCard {
         link: ExileLink,
@@ -2564,6 +2565,17 @@ impl<'a> Game<'a> {
                                             Some(player),
                                         )?;
                                     }
+                                    Effect::TargetOpponentExilesCreatureAndGraveyard => {
+                                        let Target::Player(player) = target else {
+                                            unreachable!()
+                                        };
+                                        return resolution::begin(
+                                            self.definitions,
+                                            s,
+                                            resolving_spell,
+                                            vec![Instruction::ExileCreatureAndGraveyard { player }],
+                                        );
+                                    }
                                     Effect::ExileGraveyardCard => {
                                         let Target::Object(card) = target else {
                                             unreachable!()
@@ -3111,6 +3123,9 @@ fn spell_target(
 ) -> bool {
     targeting::permits(definitions, s, source, target)
         && match (effect, target) {
+            (Effect::TargetOpponentExilesCreatureAndGraveyard, Target::Player(player)) => {
+                player != source.controller
+            }
             (Effect::CopyPermanentToSource { .. }, Target::Object(target)) => {
                 source
                     .object
@@ -3195,6 +3210,7 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
         | Effect::ReturnOpponentNonlandPermanentWithGift { .. }
         | Effect::ReturnOpponentCreature
         | Effect::ReturnOpponentSpellOrNonlandPermanent
+        | Effect::TargetOpponentExilesCreatureAndGraveyard
         | Effect::SurveilThenDraw { .. }
         | Effect::DamageEachCreatureAndPlaneswalker { .. }
         | Effect::DestroyArtifactsWithManaValueAtMost { .. }

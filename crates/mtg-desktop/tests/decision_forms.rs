@@ -1188,6 +1188,113 @@ fn edict_form_requires_one_eligible_permanent_from_the_affected_seat() {
 }
 
 #[test]
+fn betrayal_form_requires_one_creature_from_the_targeted_opponent() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    for caster in [Player::One, Player::Two] {
+        let opponent = caster.opponent();
+        let creature = ObjectId(6);
+        let case = Case {
+            schema: 5,
+            flow: Flow::Turns,
+            name: "Strategic Betrayal exile form".into(),
+            source: Source {
+                engine: "project-original".into(),
+                revision: "Strategic Betrayal form v1".into(),
+                file: file!().into(),
+                method: format!("{caster:?}"),
+                license: "project".into(),
+            },
+            setup: Some(Setup {
+                active: caster,
+                life: [20; 2],
+                objects: [
+                    ("Strategic Betrayal", caster, Zone::Hand),
+                    ("Swamp", caster, Zone::Battlefield),
+                    ("Island", caster, Zone::Battlefield),
+                    ("Fish Token", caster, Zone::Battlefield),
+                    ("Fish Token", opponent, Zone::Battlefield),
+                    ("Grizzly Bears", opponent, Zone::Battlefield),
+                    ("Forest", opponent, Zone::Battlefield),
+                    ("Ponder", opponent, Zone::Graveyard),
+                ]
+                .map(|(card, owner, zone)| SetupObject {
+                    card: card.into(),
+                    owner,
+                    zone,
+                })
+                .into(),
+            }),
+            opening: None,
+            random_outcomes: vec![],
+            decisions: vec![
+                Decision {
+                    actor: caster,
+                    action: Action::PayWithManaAbilities {
+                        action: Box::new(Action::Cast {
+                            spell: ObjectId(1),
+                            target: Target::Player(opponent),
+                            payment: [0, 1, 1, 0, 0, 0],
+                        }),
+                        abilities: vec![
+                            ManaUse {
+                                source: ObjectId(2),
+                                mana: Mana::Black,
+                            },
+                            ManaUse {
+                                source: ObjectId(3),
+                                mana: Mana::Blue,
+                            },
+                        ],
+                    },
+                },
+                Decision {
+                    actor: caster,
+                    action: Action::Pass,
+                },
+                Decision {
+                    actor: opponent,
+                    action: Action::Pass,
+                },
+                Decision {
+                    actor: opponent,
+                    action: Action::Resolve {
+                        choice: ResolutionChoice::ExileCreature { creature },
+                    },
+                },
+            ],
+            assertions: vec![],
+        };
+        exercise_case(
+            &case.name,
+            &case,
+            &defs,
+            3,
+            |game, actor| {
+                assert_eq!(actor, opponent);
+                assert!(game.resolution_prompt(caster).is_err());
+                Prompt::Resolution(game.resolution_prompt(actor).unwrap().unwrap())
+            },
+            |h| {
+                h.get_by_label("Choose a creature to exile");
+                assert!(
+                    h.get_by_role_and_label(Role::Button, "Exile")
+                        .accesskit_node()
+                        .is_disabled()
+                );
+                assert!(h.query_by_label("Choose a target").is_none());
+                assert!(h.query_by_label("Fish Token (#4)").is_none());
+                assert!(h.query_by_label("Forest (#7)").is_none());
+                assert!(h.query_by_label("Ponder (#8)").is_none());
+                click(h, Role::RadioButton, "Fish Token (#5)");
+                click(h, Role::RadioButton, "Grizzly Bears (#6)");
+                click(h, Role::Button, "Exile");
+            },
+            true,
+        );
+    }
+}
+
+#[test]
 fn mystic_sanctuary_forms_announce_a_target_then_offer_both_resolution_choices() {
     let defs = mtg_cards::turn_scenario_definitions();
     for owner in [Player::One, Player::Two] {

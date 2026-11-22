@@ -1,0 +1,2263 @@
+{
+  "comparisons": {
+    "both-empty-One": {
+      "checkpoints": {
+        "after_response": null,
+        "cast": {
+          "black_paid": 1,
+          "mana_paid": 2,
+          "mana_value": 2,
+          "public": {
+            "battlefield": [
+              [
+                "Goblin Piker",
+                "Island",
+                "Swamp"
+              ],
+              []
+            ],
+            "exile": [
+              [],
+              [
+                "Preordain"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              []
+            ],
+            "stack_size": 1
+          },
+          "target": "opponent"
+        },
+        "decision": null,
+        "final": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            []
+          ],
+          "exile": [
+            [],
+            [
+              "Preordain"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder",
+              "Strategic Betrayal"
+            ],
+            []
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "mana_value": 2,
+          "public": {
+            "battlefield": [
+              [
+                "Goblin Piker",
+                "Island",
+                "Swamp"
+              ],
+              []
+            ],
+            "exile": [
+              [],
+              [
+                "Preordain"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              []
+            ],
+            "stack_size": 0
+          },
+          "target_count": [
+            1,
+            1
+          ],
+          "target_options": [
+            "opponent"
+          ]
+        }
+      },
+      "raw_sha256": {
+        "forge": "cdd8ef76129781d0e1952efa84a4477a58d238c650d6d633c3fe5c6c5e6d5447",
+        "rust": "3e818c9c36495cb449e3106e3fdb435b77d6abcf5c74eff18cebb850aacd56ee",
+        "xmage": "ac252e0a9e3719e5bd574e7ffa4bd1ea47184dcfebf5c5c6b58db9d6d929f00a"
+      }
+    },
+    "both-empty-Two": {
+      "checkpoints": {
+        "after_response": null,
+        "cast": {
+          "black_paid": 1,
+          "mana_paid": 2,
+          "mana_value": 2,
+          "public": {
+            "battlefield": [
+              [
+                "Goblin Piker",
+                "Island",
+                "Swamp"
+              ],
+              []
+            ],
+            "exile": [
+              [],
+              [
+                "Preordain"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              []
+            ],
+            "stack_size": 1
+          },
+          "target": "opponent"
+        },
+        "decision": null,
+        "final": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            []
+          ],
+          "exile": [
+            [],
+            [
+              "Preordain"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder",
+              "Strategic Betrayal"
+            ],
+            []
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "mana_value": 2,
+          "public": {
+            "battlefield": [
+              [
+                "Goblin Piker",
+                "Island",
+                "Swamp"
+              ],
+              []
+            ],
+            "exile": [
+              [],
+              [
+                "Preordain"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              []
+            ],
+            "stack_size": 0
+          },
+          "target_count": [
+            1,
+            1
+          ],
+          "target_options": [
+            "opponent"
+          ]
+        }
+      },
+      "raw_sha256": {
+        "forge": "cdd8ef76129781d0e1952efa84a4477a58d238c650d6d633c3fe5c6c5e6d5447",
+        "rust": "3e818c9c36495cb449e3106e3fdb435b77d6abcf5c74eff18cebb850aacd56ee",
+        "xmage": "ac252e0a9e3719e5bd574e7ffa4bd1ea47184dcfebf5c5c6b58db9d6d929f00a"
+      }
+    },
+    "creature-and-graveyard-One": {
+      "checkpoints": {
+        "after_response": null,
+        "cast": {
+          "black_paid": 1,
+          "mana_paid": 2,
+          "mana_value": 2,
+          "public": {
+            "battlefield": [
+              [
+                "Goblin Piker",
+                "Island",
+                "Swamp"
+              ],
+              [
+                "Darksteel Gargoyle",
+                "Grizzly Bears",
+                "Unlicensed Hearse"
+              ]
+            ],
+            "exile": [
+              [],
+              [
+                "Preordain"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              [
+                "Lightning Bolt",
+                "Ponder"
+              ]
+            ],
+            "stack_size": 1
+          },
+          "target": "opponent"
+        },
+        "decision": {
+          "candidates": [
+            "Darksteel Gargoyle",
+            "Grizzly Bears"
+          ],
+          "chooser": "opponent",
+          "public": {
+            "battlefield": [
+              [
+                "Goblin Piker",
+                "Island",
+                "Swamp"
+              ],
+              [
+                "Darksteel Gargoyle",
+                "Grizzly Bears",
+                "Unlicensed Hearse"
+              ]
+            ],
+            "exile": [
+              [],
+              [
+                "Preordain"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              [
+                "Lightning Bolt",
+                "Ponder"
+              ]
+            ],
+            "stack_size": 1
+          },
+          "selected": "Darksteel Gargoyle"
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Grizzly Bears",
+              "Unlicensed Hearse"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Darksteel Gargoyle",
+              "Lightning Bolt",
+              "Ponder",
+              "Preordain"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder",
+              "Strategic Betrayal"
+            ],
+            []
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "mana_value": 2,
+          "public": {
+            "battlefield": [
+              [
+                "Goblin Piker",
+                "Island",
+                "Swamp"
+              ],
+              [
+                "Darksteel Gargoyle",
+                "Grizzly Bears",
+                "Unlicensed Hearse"
+              ]
+            ],
+            "exile": [
+              [],
+              [
+                "Preordain"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              [
+                "Lightning Bolt",
+                "Ponder"
+              ]
+            ],
+            "stack_size": 0
+          },
+          "target_count": [
+            1,
+            1
+          ],
+          "target_options": [
+            "opponent"
+          ]
+        }
+      },
+      "raw_sha256": {
+        "forge": "22c3207fbb07305b49cdb81ec3c3cfcaf1abbcfefe9bf001fdbdba82798f02b4",
+        "rust": "bed9cfef13d128d206e99571a6450ef096f86bd55fab64a949589bb4e4de067a",
+        "xmage": "af75263b69cdbcc6ce586c90e0e41d3e07dbb67955947b54e873d2b47a443ff6"
+      }
+    },
+    "creature-and-graveyard-Two": {
+      "checkpoints": {
+        "after_response": null,
+        "cast": {
+          "black_paid": 1,
+          "mana_paid": 2,
+          "mana_value": 2,
+          "public": {
+            "battlefield": [
+              [
+                "Goblin Piker",
+                "Island",
+                "Swamp"
+              ],
+              [
+                "Darksteel Gargoyle",
+                "Grizzly Bears",
+                "Unlicensed Hearse"
+              ]
+            ],
+            "exile": [
+              [],
+              [
+                "Preordain"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              [
+                "Lightning Bolt",
+                "Ponder"
+              ]
+            ],
+            "stack_size": 1
+          },
+          "target": "opponent"
+        },
+        "decision": {
+          "candidates": [
+            "Darksteel Gargoyle",
+            "Grizzly Bears"
+          ],
+          "chooser": "opponent",
+          "public": {
+            "battlefield": [
+              [
+                "Goblin Piker",
+                "Island",
+                "Swamp"
+              ],
+              [
+                "Darksteel Gargoyle",
+                "Grizzly Bears",
+                "Unlicensed Hearse"
+              ]
+            ],
+            "exile": [
+              [],
+              [
+                "Preordain"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              [
+                "Lightning Bolt",
+                "Ponder"
+              ]
+            ],
+            "stack_size": 1
+          },
+          "selected": "Darksteel Gargoyle"
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Grizzly Bears",
+              "Unlicensed Hearse"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Darksteel Gargoyle",
+              "Lightning Bolt",
+              "Ponder",
+              "Preordain"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder",
+              "Strategic Betrayal"
+            ],
+            []
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "mana_value": 2,
+          "public": {
+            "battlefield": [
+              [
+                "Goblin Piker",
+                "Island",
+                "Swamp"
+              ],
+              [
+                "Darksteel Gargoyle",
+                "Grizzly Bears",
+                "Unlicensed Hearse"
+              ]
+            ],
+            "exile": [
+              [],
+              [
+                "Preordain"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              [
+                "Lightning Bolt",
+                "Ponder"
+              ]
+            ],
+            "stack_size": 0
+          },
+          "target_count": [
+            1,
+            1
+          ],
+          "target_options": [
+            "opponent"
+          ]
+        }
+      },
+      "raw_sha256": {
+        "forge": "22c3207fbb07305b49cdb81ec3c3cfcaf1abbcfefe9bf001fdbdba82798f02b4",
+        "rust": "bed9cfef13d128d206e99571a6450ef096f86bd55fab64a949589bb4e4de067a",
+        "xmage": "af75263b69cdbcc6ce586c90e0e41d3e07dbb67955947b54e873d2b47a443ff6"
+      }
+    },
+    "creature-only-One": {
+      "checkpoints": {
+        "after_response": null,
+        "cast": {
+          "black_paid": 1,
+          "mana_paid": 2,
+          "mana_value": 2,
+          "public": {
+            "battlefield": [
+              [
+                "Goblin Piker",
+                "Island",
+                "Swamp"
+              ],
+              [
+                "Stitcher's Supplier"
+              ]
+            ],
+            "exile": [
+              [],
+              [
+                "Preordain"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              []
+            ],
+            "stack_size": 1
+          },
+          "target": "opponent"
+        },
+        "decision": {
+          "candidates": [
+            "Stitcher's Supplier"
+          ],
+          "chooser": "opponent",
+          "public": {
+            "battlefield": [
+              [
+                "Goblin Piker",
+                "Island",
+                "Swamp"
+              ],
+              [
+                "Stitcher's Supplier"
+              ]
+            ],
+            "exile": [
+              [],
+              [
+                "Preordain"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              []
+            ],
+            "stack_size": 1
+          },
+          "selected": "Stitcher's Supplier"
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            []
+          ],
+          "exile": [
+            [],
+            [
+              "Preordain",
+              "Stitcher's Supplier"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder",
+              "Strategic Betrayal"
+            ],
+            []
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "mana_value": 2,
+          "public": {
+            "battlefield": [
+              [
+                "Goblin Piker",
+                "Island",
+                "Swamp"
+              ],
+              [
+                "Stitcher's Supplier"
+              ]
+            ],
+            "exile": [
+              [],
+              [
+                "Preordain"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              []
+            ],
+            "stack_size": 0
+          },
+          "target_count": [
+            1,
+            1
+          ],
+          "target_options": [
+            "opponent"
+          ]
+        }
+      },
+      "raw_sha256": {
+        "forge": "e44c0295b15f2259511ecd7b882dcb224eab672102d046cdc724ed64e12cc3dc",
+        "rust": "507bdb49fcf2bb06f479045b7db4b7f74c536496b9f5b245d35f13770da13f8d",
+        "xmage": "e2a2367ac933afaacf6b8fed720f3fb483f912e57f925b10b7c174a27b328dc8"
+      }
+    },
+    "creature-only-Two": {
+      "checkpoints": {
+        "after_response": null,
+        "cast": {
+          "black_paid": 1,
+          "mana_paid": 2,
+          "mana_value": 2,
+          "public": {
+            "battlefield": [
+              [
+                "Goblin Piker",
+                "Island",
+                "Swamp"
+              ],
+              [
+                "Stitcher's Supplier"
+              ]
+            ],
+            "exile": [
+              [],
+              [
+                "Preordain"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              []
+            ],
+            "stack_size": 1
+          },
+          "target": "opponent"
+        },
+        "decision": {
+          "candidates": [
+            "Stitcher's Supplier"
+          ],
+          "chooser": "opponent",
+          "public": {
+            "battlefield": [
+              [
+                "Goblin Piker",
+                "Island",
+                "Swamp"
+              ],
+              [
+                "Stitcher's Supplier"
+              ]
+            ],
+            "exile": [
+              [],
+              [
+                "Preordain"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              []
+            ],
+            "stack_size": 1
+          },
+          "selected": "Stitcher's Supplier"
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            []
+          ],
+          "exile": [
+            [],
+            [
+              "Preordain",
+              "Stitcher's Supplier"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder",
+              "Strategic Betrayal"
+            ],
+            []
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "mana_value": 2,
+          "public": {
+            "battlefield": [
+              [
+                "Goblin Piker",
+                "Island",
+                "Swamp"
+              ],
+              [
+                "Stitcher's Supplier"
+              ]
+            ],
+            "exile": [
+              [],
+              [
+                "Preordain"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              []
+            ],
+            "stack_size": 0
+          },
+          "target_count": [
+            1,
+            1
+          ],
+          "target_options": [
+            "opponent"
+          ]
+        }
+      },
+      "raw_sha256": {
+        "forge": "e44c0295b15f2259511ecd7b882dcb224eab672102d046cdc724ed64e12cc3dc",
+        "rust": "507bdb49fcf2bb06f479045b7db4b7f74c536496b9f5b245d35f13770da13f8d",
+        "xmage": "e2a2367ac933afaacf6b8fed720f3fb483f912e57f925b10b7c174a27b328dc8"
+      }
+    },
+    "graveyard-only-One": {
+      "checkpoints": {
+        "after_response": null,
+        "cast": {
+          "black_paid": 1,
+          "mana_paid": 2,
+          "mana_value": 2,
+          "public": {
+            "battlefield": [
+              [
+                "Goblin Piker",
+                "Island",
+                "Swamp"
+              ],
+              [
+                "Unlicensed Hearse"
+              ]
+            ],
+            "exile": [
+              [],
+              [
+                "Preordain"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              [
+                "Lightning Bolt",
+                "Ponder"
+              ]
+            ],
+            "stack_size": 1
+          },
+          "target": "opponent"
+        },
+        "decision": null,
+        "final": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Unlicensed Hearse"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Lightning Bolt",
+              "Ponder",
+              "Preordain"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder",
+              "Strategic Betrayal"
+            ],
+            []
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "mana_value": 2,
+          "public": {
+            "battlefield": [
+              [
+                "Goblin Piker",
+                "Island",
+                "Swamp"
+              ],
+              [
+                "Unlicensed Hearse"
+              ]
+            ],
+            "exile": [
+              [],
+              [
+                "Preordain"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              [
+                "Lightning Bolt",
+                "Ponder"
+              ]
+            ],
+            "stack_size": 0
+          },
+          "target_count": [
+            1,
+            1
+          ],
+          "target_options": [
+            "opponent"
+          ]
+        }
+      },
+      "raw_sha256": {
+        "forge": "7de421562757d2748f49daba0835814fb2e4cfdbe48f65614af21b3793512f73",
+        "rust": "a9ff505d5ec5ec8fe0dc49c8d101f07fac2e539e75dc02824ab97603bbf4175c",
+        "xmage": "027e6ada1e15e8a7171f50b9d5fedd77851c46638a4d2fbc0d4dbe0e15f0295c"
+      }
+    },
+    "graveyard-only-Two": {
+      "checkpoints": {
+        "after_response": null,
+        "cast": {
+          "black_paid": 1,
+          "mana_paid": 2,
+          "mana_value": 2,
+          "public": {
+            "battlefield": [
+              [
+                "Goblin Piker",
+                "Island",
+                "Swamp"
+              ],
+              [
+                "Unlicensed Hearse"
+              ]
+            ],
+            "exile": [
+              [],
+              [
+                "Preordain"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              [
+                "Lightning Bolt",
+                "Ponder"
+              ]
+            ],
+            "stack_size": 1
+          },
+          "target": "opponent"
+        },
+        "decision": null,
+        "final": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Unlicensed Hearse"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Lightning Bolt",
+              "Ponder",
+              "Preordain"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder",
+              "Strategic Betrayal"
+            ],
+            []
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "mana_value": 2,
+          "public": {
+            "battlefield": [
+              [
+                "Goblin Piker",
+                "Island",
+                "Swamp"
+              ],
+              [
+                "Unlicensed Hearse"
+              ]
+            ],
+            "exile": [
+              [],
+              [
+                "Preordain"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              [
+                "Lightning Bolt",
+                "Ponder"
+              ]
+            ],
+            "stack_size": 0
+          },
+          "target_count": [
+            1,
+            1
+          ],
+          "target_options": [
+            "opponent"
+          ]
+        }
+      },
+      "raw_sha256": {
+        "forge": "7de421562757d2748f49daba0835814fb2e4cfdbe48f65614af21b3793512f73",
+        "rust": "a9ff505d5ec5ec8fe0dc49c8d101f07fac2e539e75dc02824ab97603bbf4175c",
+        "xmage": "027e6ada1e15e8a7171f50b9d5fedd77851c46638a4d2fbc0d4dbe0e15f0295c"
+      }
+    },
+    "last-creature-removed-One": {
+      "checkpoints": {
+        "after_response": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Mountain"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Preordain"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Grizzly Bears",
+              "Lightning Bolt",
+              "Ponder"
+            ]
+          ],
+          "stack_size": 1
+        },
+        "cast": {
+          "black_paid": 1,
+          "mana_paid": 2,
+          "mana_value": 2,
+          "public": {
+            "battlefield": [
+              [
+                "Goblin Piker",
+                "Island",
+                "Swamp"
+              ],
+              [
+                "Grizzly Bears",
+                "Mountain"
+              ]
+            ],
+            "exile": [
+              [],
+              [
+                "Preordain"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              [
+                "Ponder"
+              ]
+            ],
+            "stack_size": 1
+          },
+          "target": "opponent"
+        },
+        "decision": null,
+        "final": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Mountain"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Grizzly Bears",
+              "Lightning Bolt",
+              "Ponder",
+              "Preordain"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder",
+              "Strategic Betrayal"
+            ],
+            []
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "mana_value": 2,
+          "public": {
+            "battlefield": [
+              [
+                "Goblin Piker",
+                "Island",
+                "Swamp"
+              ],
+              [
+                "Grizzly Bears",
+                "Mountain"
+              ]
+            ],
+            "exile": [
+              [],
+              [
+                "Preordain"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              [
+                "Ponder"
+              ]
+            ],
+            "stack_size": 0
+          },
+          "target_count": [
+            1,
+            1
+          ],
+          "target_options": [
+            "opponent"
+          ]
+        }
+      },
+      "raw_sha256": {
+        "forge": "75544513196974d26fb6479b4702cf1f89e94c12c9db147ec4c92f4248791e2a",
+        "rust": "cd29d1a53c6b50e417394961a096b8b26600b6ddd82c1a0a8a6d6cbb4a33e6f2",
+        "xmage": "7af48575cf2b14c645e610c0a50bdde4282dd9aaf273b3848d1ffd7323b3395f"
+      }
+    },
+    "last-creature-removed-Two": {
+      "checkpoints": {
+        "after_response": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Mountain"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Preordain"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Grizzly Bears",
+              "Lightning Bolt",
+              "Ponder"
+            ]
+          ],
+          "stack_size": 1
+        },
+        "cast": {
+          "black_paid": 1,
+          "mana_paid": 2,
+          "mana_value": 2,
+          "public": {
+            "battlefield": [
+              [
+                "Goblin Piker",
+                "Island",
+                "Swamp"
+              ],
+              [
+                "Grizzly Bears",
+                "Mountain"
+              ]
+            ],
+            "exile": [
+              [],
+              [
+                "Preordain"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              [
+                "Ponder"
+              ]
+            ],
+            "stack_size": 1
+          },
+          "target": "opponent"
+        },
+        "decision": null,
+        "final": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Mountain"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Grizzly Bears",
+              "Lightning Bolt",
+              "Ponder",
+              "Preordain"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder",
+              "Strategic Betrayal"
+            ],
+            []
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "mana_value": 2,
+          "public": {
+            "battlefield": [
+              [
+                "Goblin Piker",
+                "Island",
+                "Swamp"
+              ],
+              [
+                "Grizzly Bears",
+                "Mountain"
+              ]
+            ],
+            "exile": [
+              [],
+              [
+                "Preordain"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              [
+                "Ponder"
+              ]
+            ],
+            "stack_size": 0
+          },
+          "target_count": [
+            1,
+            1
+          ],
+          "target_options": [
+            "opponent"
+          ]
+        }
+      },
+      "raw_sha256": {
+        "forge": "75544513196974d26fb6479b4702cf1f89e94c12c9db147ec4c92f4248791e2a",
+        "rust": "cd29d1a53c6b50e417394961a096b8b26600b6ddd82c1a0a8a6d6cbb4a33e6f2",
+        "xmage": "7af48575cf2b14c645e610c0a50bdde4282dd9aaf273b3848d1ffd7323b3395f"
+      }
+    },
+    "opponent-gains-hexproof-One": {
+      "checkpoints": {
+        "after_response": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Forest",
+              "Grizzly Bears"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Preordain"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Ponder",
+              "Veil of Summer"
+            ]
+          ],
+          "stack_size": 1
+        },
+        "cast": {
+          "black_paid": 1,
+          "mana_paid": 2,
+          "mana_value": 2,
+          "public": {
+            "battlefield": [
+              [
+                "Goblin Piker",
+                "Island",
+                "Swamp"
+              ],
+              [
+                "Forest",
+                "Grizzly Bears"
+              ]
+            ],
+            "exile": [
+              [],
+              [
+                "Preordain"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              [
+                "Ponder"
+              ]
+            ],
+            "stack_size": 1
+          },
+          "target": "opponent"
+        },
+        "decision": null,
+        "final": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Forest",
+              "Grizzly Bears"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Preordain"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder",
+              "Strategic Betrayal"
+            ],
+            [
+              "Ponder",
+              "Veil of Summer"
+            ]
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "mana_value": 2,
+          "public": {
+            "battlefield": [
+              [
+                "Goblin Piker",
+                "Island",
+                "Swamp"
+              ],
+              [
+                "Forest",
+                "Grizzly Bears"
+              ]
+            ],
+            "exile": [
+              [],
+              [
+                "Preordain"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              [
+                "Ponder"
+              ]
+            ],
+            "stack_size": 0
+          },
+          "target_count": [
+            1,
+            1
+          ],
+          "target_options": [
+            "opponent"
+          ]
+        }
+      },
+      "raw_sha256": {
+        "forge": "36c23f40b39aecf9bd7cce77092f68c88e530bf22db8927543b117f351de7ea7",
+        "rust": "9ee737abdfe642d25790747a2baaf39d8d7cb7b622efc75dd6bfc86e40ad7f93",
+        "xmage": "c88783c02bc135f589c9a4a28df4d8f6649b9887083a21d801f89c58ca663c1d"
+      }
+    },
+    "opponent-gains-hexproof-Two": {
+      "checkpoints": {
+        "after_response": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Forest",
+              "Grizzly Bears"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Preordain"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Ponder",
+              "Veil of Summer"
+            ]
+          ],
+          "stack_size": 1
+        },
+        "cast": {
+          "black_paid": 1,
+          "mana_paid": 2,
+          "mana_value": 2,
+          "public": {
+            "battlefield": [
+              [
+                "Goblin Piker",
+                "Island",
+                "Swamp"
+              ],
+              [
+                "Forest",
+                "Grizzly Bears"
+              ]
+            ],
+            "exile": [
+              [],
+              [
+                "Preordain"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              [
+                "Ponder"
+              ]
+            ],
+            "stack_size": 1
+          },
+          "target": "opponent"
+        },
+        "decision": null,
+        "final": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Forest",
+              "Grizzly Bears"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Preordain"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder",
+              "Strategic Betrayal"
+            ],
+            [
+              "Ponder",
+              "Veil of Summer"
+            ]
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "mana_value": 2,
+          "public": {
+            "battlefield": [
+              [
+                "Goblin Piker",
+                "Island",
+                "Swamp"
+              ],
+              [
+                "Forest",
+                "Grizzly Bears"
+              ]
+            ],
+            "exile": [
+              [],
+              [
+                "Preordain"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              [
+                "Ponder"
+              ]
+            ],
+            "stack_size": 0
+          },
+          "target_count": [
+            1,
+            1
+          ],
+          "target_options": [
+            "opponent"
+          ]
+        }
+      },
+      "raw_sha256": {
+        "forge": "36c23f40b39aecf9bd7cce77092f68c88e530bf22db8927543b117f351de7ea7",
+        "rust": "9ee737abdfe642d25790747a2baaf39d8d7cb7b622efc75dd6bfc86e40ad7f93",
+        "xmage": "c88783c02bc135f589c9a4a28df4d8f6649b9887083a21d801f89c58ca663c1d"
+      }
+    },
+    "simultaneous-graveyard-departure-One": {
+      "checkpoints": {
+        "after_exile": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            []
+          ],
+          "exile": [
+            [],
+            [
+              "Island",
+              "Murktide Regent",
+              "Ponder",
+              "Preordain"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder",
+              "Strategic Betrayal"
+            ],
+            []
+          ],
+          "stack_size": 1
+        },
+        "after_response": null,
+        "cast": {
+          "black_paid": 1,
+          "mana_paid": 2,
+          "mana_value": 2,
+          "public": {
+            "battlefield": [
+              [
+                "Goblin Piker",
+                "Island",
+                "Swamp"
+              ],
+              [
+                "Murktide Regent"
+              ]
+            ],
+            "exile": [
+              [],
+              [
+                "Preordain"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              [
+                "Island",
+                "Ponder"
+              ]
+            ],
+            "stack_size": 1
+          },
+          "target": "opponent"
+        },
+        "decision": {
+          "candidates": [
+            "Murktide Regent"
+          ],
+          "chooser": "opponent",
+          "public": {
+            "battlefield": [
+              [
+                "Goblin Piker",
+                "Island",
+                "Swamp"
+              ],
+              [
+                "Murktide Regent"
+              ]
+            ],
+            "exile": [
+              [],
+              [
+                "Preordain"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              [
+                "Island",
+                "Ponder"
+              ]
+            ],
+            "stack_size": 1
+          },
+          "selected": "Murktide Regent"
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            []
+          ],
+          "exile": [
+            [],
+            [
+              "Island",
+              "Murktide Regent",
+              "Ponder",
+              "Preordain"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder",
+              "Strategic Betrayal"
+            ],
+            []
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "mana_value": 2,
+          "public": {
+            "battlefield": [
+              [
+                "Goblin Piker",
+                "Island",
+                "Swamp"
+              ],
+              [
+                "Murktide Regent"
+              ]
+            ],
+            "exile": [
+              [],
+              [
+                "Preordain"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              [
+                "Island",
+                "Ponder"
+              ]
+            ],
+            "stack_size": 0
+          },
+          "target_count": [
+            1,
+            1
+          ],
+          "target_options": [
+            "opponent"
+          ]
+        }
+      },
+      "raw_sha256": {
+        "forge": "acb1bde6b5703f6b5f43a958c44511cd2c43cde575257bbf7f6c70d5b69a07be",
+        "rust": "e184a4e2114c88f0638c7905622a285ba4084ec735d1872a57f194c4e2d015f6",
+        "xmage": "4e90e52ba58247b70e3fe6ace66137f25189aa536422cb11172b540a57beedb7"
+      }
+    },
+    "simultaneous-graveyard-departure-Two": {
+      "checkpoints": {
+        "after_exile": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            []
+          ],
+          "exile": [
+            [],
+            [
+              "Island",
+              "Murktide Regent",
+              "Ponder",
+              "Preordain"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder",
+              "Strategic Betrayal"
+            ],
+            []
+          ],
+          "stack_size": 1
+        },
+        "after_response": null,
+        "cast": {
+          "black_paid": 1,
+          "mana_paid": 2,
+          "mana_value": 2,
+          "public": {
+            "battlefield": [
+              [
+                "Goblin Piker",
+                "Island",
+                "Swamp"
+              ],
+              [
+                "Murktide Regent"
+              ]
+            ],
+            "exile": [
+              [],
+              [
+                "Preordain"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              [
+                "Island",
+                "Ponder"
+              ]
+            ],
+            "stack_size": 1
+          },
+          "target": "opponent"
+        },
+        "decision": {
+          "candidates": [
+            "Murktide Regent"
+          ],
+          "chooser": "opponent",
+          "public": {
+            "battlefield": [
+              [
+                "Goblin Piker",
+                "Island",
+                "Swamp"
+              ],
+              [
+                "Murktide Regent"
+              ]
+            ],
+            "exile": [
+              [],
+              [
+                "Preordain"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              [
+                "Island",
+                "Ponder"
+              ]
+            ],
+            "stack_size": 1
+          },
+          "selected": "Murktide Regent"
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            []
+          ],
+          "exile": [
+            [],
+            [
+              "Island",
+              "Murktide Regent",
+              "Ponder",
+              "Preordain"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder",
+              "Strategic Betrayal"
+            ],
+            []
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "mana_value": 2,
+          "public": {
+            "battlefield": [
+              [
+                "Goblin Piker",
+                "Island",
+                "Swamp"
+              ],
+              [
+                "Murktide Regent"
+              ]
+            ],
+            "exile": [
+              [],
+              [
+                "Preordain"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              [
+                "Island",
+                "Ponder"
+              ]
+            ],
+            "stack_size": 0
+          },
+          "target_count": [
+            1,
+            1
+          ],
+          "target_options": [
+            "opponent"
+          ]
+        }
+      },
+      "raw_sha256": {
+        "forge": "acb1bde6b5703f6b5f43a958c44511cd2c43cde575257bbf7f6c70d5b69a07be",
+        "rust": "e184a4e2114c88f0638c7905622a285ba4084ec735d1872a57f194c4e2d015f6",
+        "xmage": "4e90e52ba58247b70e3fe6ace66137f25189aa536422cb11172b540a57beedb7"
+      }
+    },
+    "token-and-graveyard-One": {
+      "checkpoints": {
+        "after_response": null,
+        "cast": {
+          "black_paid": 1,
+          "mana_paid": 2,
+          "mana_value": 2,
+          "public": {
+            "battlefield": [
+              [
+                "Goblin Piker",
+                "Island",
+                "Swamp"
+              ],
+              [
+                "Fish Token",
+                "Grizzly Bears"
+              ]
+            ],
+            "exile": [
+              [],
+              [
+                "Preordain"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              [
+                "Ponder"
+              ]
+            ],
+            "stack_size": 1
+          },
+          "target": "opponent"
+        },
+        "decision": {
+          "candidates": [
+            "Fish Token",
+            "Grizzly Bears"
+          ],
+          "chooser": "opponent",
+          "public": {
+            "battlefield": [
+              [
+                "Goblin Piker",
+                "Island",
+                "Swamp"
+              ],
+              [
+                "Fish Token",
+                "Grizzly Bears"
+              ]
+            ],
+            "exile": [
+              [],
+              [
+                "Preordain"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              [
+                "Ponder"
+              ]
+            ],
+            "stack_size": 1
+          },
+          "selected": "Fish Token"
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Grizzly Bears"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Ponder",
+              "Preordain"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder",
+              "Strategic Betrayal"
+            ],
+            []
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "mana_value": 2,
+          "public": {
+            "battlefield": [
+              [
+                "Goblin Piker",
+                "Island",
+                "Swamp"
+              ],
+              [
+                "Fish Token",
+                "Grizzly Bears"
+              ]
+            ],
+            "exile": [
+              [],
+              [
+                "Preordain"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              [
+                "Ponder"
+              ]
+            ],
+            "stack_size": 0
+          },
+          "target_count": [
+            1,
+            1
+          ],
+          "target_options": [
+            "opponent"
+          ]
+        }
+      },
+      "raw_sha256": {
+        "forge": "1f97fe92b99060613cf0a51534dccc1caca73bbc4720d978cf31e97111f5ef99",
+        "rust": "fedd75460dc50add1645d2d68073bf07e05123c60d071b5680fb7d67f5a4adf9",
+        "xmage": "31128aeca93b56b57986e2a7e255d7ec83b0ebf3d7dbf4a53aab7d8aecaaf94c"
+      }
+    },
+    "token-and-graveyard-Two": {
+      "checkpoints": {
+        "after_response": null,
+        "cast": {
+          "black_paid": 1,
+          "mana_paid": 2,
+          "mana_value": 2,
+          "public": {
+            "battlefield": [
+              [
+                "Goblin Piker",
+                "Island",
+                "Swamp"
+              ],
+              [
+                "Fish Token",
+                "Grizzly Bears"
+              ]
+            ],
+            "exile": [
+              [],
+              [
+                "Preordain"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              [
+                "Ponder"
+              ]
+            ],
+            "stack_size": 1
+          },
+          "target": "opponent"
+        },
+        "decision": {
+          "candidates": [
+            "Fish Token",
+            "Grizzly Bears"
+          ],
+          "chooser": "opponent",
+          "public": {
+            "battlefield": [
+              [
+                "Goblin Piker",
+                "Island",
+                "Swamp"
+              ],
+              [
+                "Fish Token",
+                "Grizzly Bears"
+              ]
+            ],
+            "exile": [
+              [],
+              [
+                "Preordain"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              [
+                "Ponder"
+              ]
+            ],
+            "stack_size": 1
+          },
+          "selected": "Fish Token"
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Grizzly Bears"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Ponder",
+              "Preordain"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder",
+              "Strategic Betrayal"
+            ],
+            []
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "mana_value": 2,
+          "public": {
+            "battlefield": [
+              [
+                "Goblin Piker",
+                "Island",
+                "Swamp"
+              ],
+              [
+                "Fish Token",
+                "Grizzly Bears"
+              ]
+            ],
+            "exile": [
+              [],
+              [
+                "Preordain"
+              ]
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              [
+                "Ponder"
+              ]
+            ],
+            "stack_size": 0
+          },
+          "target_count": [
+            1,
+            1
+          ],
+          "target_options": [
+            "opponent"
+          ]
+        }
+      },
+      "raw_sha256": {
+        "forge": "1f97fe92b99060613cf0a51534dccc1caca73bbc4720d978cf31e97111f5ef99",
+        "rust": "fedd75460dc50add1645d2d68073bf07e05123c60d071b5680fb7d67f5a4adf9",
+        "xmage": "31128aeca93b56b57986e2a7e255d7ec83b0ebf3d7dbf4a53aab7d8aecaaf94c"
+      }
+    }
+  },
+  "fixture_sha256": "95ea6b6382357b5f190361b05841dff8abbb25d954433b3a58fbee7819370dc0",
+  "native_comparisons_matched": 30,
+  "native_differences": [
+    {
+      "checkpoints": {
+        "after_exile": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            []
+          ],
+          "exile": [
+            [],
+            [
+              "Island",
+              "Murktide Regent",
+              "Ponder",
+              "Preordain"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder",
+              "Strategic Betrayal"
+            ],
+            []
+          ],
+          "stack_size": 0
+        }
+      },
+      "engine": "xmage",
+      "window": "simultaneous-graveyard-departure-One"
+    },
+    {
+      "checkpoints": {
+        "after_exile": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            []
+          ],
+          "exile": [
+            [],
+            [
+              "Island",
+              "Murktide Regent",
+              "Ponder",
+              "Preordain"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder",
+              "Strategic Betrayal"
+            ],
+            []
+          ],
+          "stack_size": 0
+        }
+      },
+      "engine": "xmage",
+      "window": "simultaneous-graveyard-departure-Two"
+    }
+  ],
+  "reference_revisions": {
+    "forge": "75a77f431f84c32dda05c43a44980acbaef872f0",
+    "xmage": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8"
+  },
+  "windows_with_seats": 16
+}

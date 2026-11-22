@@ -1,0 +1,243 @@
+{
+  "affected_variants": 7,
+  "base_commit": "534bec4a9d31b83858b5b61a2138b83ba857ed7c",
+  "clause": {
+    "ability_kind": "spell_resolution_instruction",
+    "face": 0,
+    "oracle_text": "Target opponent exiles a creature they control and their graveyard.",
+    "paragraph_id": "b1b3f6c2490b84163b9d271f7c32937f988fc14548a2fcfed8bbcef64a2048e7"
+  },
+  "compiled_catalogues_sha256": {
+    "base": "948fd99eaac8df56a701cca196dcce726762533d5a08d140d5add81e8e9d600e",
+    "with_betrayal": "2c16613f3850a2e339d487caa3b6915762bb299a7ee49a98e4b1ae02f2736db1"
+  },
+  "compiled_names_missing_from_source_scanner": [
+    "Rough",
+    "Tumble",
+    "Veil of Summer"
+  ],
+  "copies_by_zone": {
+    "main": 3,
+    "sideboard": 4
+  },
+  "definition_complete_variants": {
+    "base": 192,
+    "with_betrayal": 195
+  },
+  "face": {
+    "cmc": 2.0,
+    "color_identity": [
+      "B"
+    ],
+    "colors": [
+      "B"
+    ],
+    "keywords": [],
+    "layout": "normal",
+    "mana_cost": "{1}{B}",
+    "name": "Strategic Betrayal",
+    "oracle_text": "Target opponent exiles a creature they control and their graveyard.",
+    "type_line": "Sorcery"
+  },
+  "frozen_variants": 1595,
+  "identity": "0127c13f-7b0f-44c3-8b35-97f306c5f239",
+  "inputs_sha256": {
+    "crates/mtg-cards/src/bilbo_family.rs": "7d7f3f30abb6edc44efdebce33d626626b2943ab75765d513ce6a6d8598d7ce9",
+    "crates/mtg-cards/src/brazen_borrower_family.rs": "43502a6311afa6cdbb8bb1dc50b4e0bd104453485db420648552d0eaac6bf6e5",
+    "crates/mtg-cards/src/cantrip_family.rs": "f25a5a151c79bf512a1265dc7bdfd0c3e8b313b1ca33d86fa9efe0bd5fad1f4c",
+    "crates/mtg-cards/src/chandra_family.rs": "b3443bcf3847a30a28252fed800d22bce3b5aba2d9edb4628168702758f89fe8",
+    "crates/mtg-cards/src/combat_family.rs": "ce105966a7c111df507fbe416a5ddb4ba3b5b2ad87a79ee853795d905648faca",
+    "crates/mtg-cards/src/damage_family.rs": "a01c25997d0f7f33f91046591e08186aada58810607b53b315d1301fc8592c3a",
+    "crates/mtg-cards/src/dauthi.rs": "f65ae55e9daf737bc9b8b5422df87297c35f495af72933a854ec20d5f9d7fa6e",
+    "crates/mtg-cards/src/delver_family.rs": "f3284d147209af50523dd0211c5748fcac5fb77b4b9a99b73081b453b3217361",
+    "crates/mtg-cards/src/devour.rs": "79b52b5f709445c95c58cb6c8cfb59616138cebfd04f0dc8ba092e1c806b60a8",
+    "crates/mtg-cards/src/engineered_explosives_family.rs": "40271b8d7936f2eb90a7a1cba3063a159b73463bdaf6f26f3877c3b90eb0972e",
+    "crates/mtg-cards/src/ethereal_forager_family.rs": "255c29c22bcbbbdb2a1699be332f6d32752a2d3a7d055e857daff025ec01dcdd",
+    "crates/mtg-cards/src/graveyard_lands_family.rs": "7386627ab92c6cb3796487660033d6cf744674efa79fe94b116c01fa5254f9e3",
+    "crates/mtg-cards/src/gust.rs": "8ec7e44eac501d221a84987b14dec38b70d1ee3a762fe957f088c7d0e28bd0ec",
+    "crates/mtg-cards/src/interaction_family.rs": "175909c54cf0dabf1f9892d934857f607baea85401bd39312d00e716ef6af09f",
+    "crates/mtg-cards/src/kaito_family.rs": "4be6a3c550d286514373d63fc6f4f3f6eec3beee3fc628ecb4cb33ca5955490e",
+    "crates/mtg-cards/src/lib.rs": "e81dab7a6ffb2235644c04d2e2c8554ba31f1a0350992f2556c8d2939fbae5bd",
+    "crates/mtg-cards/src/mill_watchers.rs": "2bcbfa262120df542f3147bc20aad476419648140f3b1f9ce04238363b72a234",
+    "crates/mtg-cards/src/soul_guide_lantern_family.rs": "2b2d73985025feb001a50443ba8d3af14506cf87cee5538f80c5a1e1769a2c48",
+    "crates/mtg-cards/src/spells_tokens_family.rs": "157bb6ea4c51ecc23ce03f8669d9cb7b0c9584bd65644f1ff43d0f72b1f10b9f",
+    "crates/mtg-cards/src/tamiyo_family.rs": "861a1b02c07519be75ac56164799cd565d9a94e134e5d9717285abbb6a254e5f",
+    "data/card-matrix.json": "931ac221c271346c716d2b3dca30941e58a0cc63d3e9ce372561c89615997d78",
+    "data/card-mechanic-reviews.json": "665ce1729a11533be5894afc52684442cd2d971958bb0dbebd150cb659168c23",
+    "data/oracle/bulk-catalog.json": "786ae95c0491fc5f7ca4fbe1bef71e4c94419bdd0c1504e70d5c1344dc6bef32",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "data/selected-pool/frozen/admission.json": "056efdecf57ca03e52dfefb4100c77df070197c1ffe5d8540df2a7646c74b19b",
+    "data/selected-pool/frozen/pool.json": "1518509729c55dcf65edba97e3452e55fbb26f9305b3bf1642ac38888907bf13",
+    "docs/GRILL_2026_11_14_rust_mtg/legacy-scope/provisional-card-names.txt": "4598b6dddaaef569171064c81b7fb5174bd98d89e04d25bb0871a5d881d5b138",
+    "docs/coverage/c03/backlog.json": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b",
+    "fixtures/strategic-betrayal/windows.json": "95ea6b6382357b5f190361b05841dff8abbb25d954433b3a58fbee7819370dc0",
+    "tickets/parallel-implementation/selected/card-0127c13f-7b0f-44c3-8b35-97f306c5f239.md": "9a9c08c103f0a7a8b1b3f1325e0217ff5d465a8b19dd43ed6189ecf67594cb4a"
+  },
+  "literal_source_scanner": {
+    "after": 177,
+    "before": 176,
+    "membership_sha256": "5029cc02c10e1a71d86a9b409c870c9e5783aefde2a834471943d6905e661aab"
+  },
+  "oracle_source_binding": {
+    "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "object_sha256": "1572d28dff2065502e0dc820f5ebce8fc237bf90a3e9624ac91c6d9989d3dfce",
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "uri": "https://api.scryfall.com/cards/95617742-548d-464a-bb89-a858ffa9018f"
+  },
+  "owner_ticket": "tickets/parallel-implementation/selected/card-0127c13f-7b0f-44c3-8b35-97f306c5f239.md",
+  "qualification_granted": false,
+  "release_notes": "https://magic.wizards.com/en/news/feature/tarkir-dragonstorm-release-notes",
+  "rules_paragraphs_sha256": {
+    "101.3": "1fbfe9f57a6a47cd5ca44cebeaeb93ed2c472cf59c14dc718913a3efbefc3f5f",
+    "109.5": "dd0562cfb8a971a40de86bf6d8d1a093f156d02a65b95fce995c4166e5ae3c8f",
+    "111.7": "0d7c419811c078a7ae2dade9a6c44b843386e26c1b8c95f599c94a85a399aa43",
+    "115.10a": "c963ef9651ebb7449bf9a5b01d73560a01eaffa65666fee6a2676bb9af6ad31d",
+    "115.1a": "df411e629794d1c56c50f0bdf2cb6838844513f818e0ea444e1122a2568c4a9a",
+    "117.1a": "b73e2f586678e67a16702af4db195e7ad1dd4360a0f5663a660cbd6ac1ddc1c4",
+    "202.3": "022c6c08fa56cc251e7993edbccd91343ae1db9f446e375fac785f3e201947c3",
+    "307.1": "d476073b3ea516d800daaad6729a146d2eb2d4a01dd767bfc7e2c370dfe2d725",
+    "400.3": "16c56515612de5e8c2dec35fe556c3c60296c21cabdefaf8f0dc3a2f02a4da1b",
+    "400.7": "cecd4e29bd49598e6b268456385ca119beff77fc43dac8121de5fcdeb5024e98",
+    "404.1": "f51ce017b9b0a2aae292174efefffab888c27620db1b5caa74e74c27669248ef",
+    "406.3": "e6c1c744693fd5d39f638cf31f51024e8d879290fa7d6473a507985ef6698eb4",
+    "601.2c": "2e68e453a443fd2bc4ac361f48a844d572a04ff0f7113b5c11220293e848bec4",
+    "601.2h": "2e288961acdbc8a8f9b787d9b9b45585aa0d0abec6c496033750f078cf76727f",
+    "603.10a": "49d6075d53022b378e3ddda24df27e85c82955487c4d255a791c45db800ad5fb",
+    "608.2b": "86d54f6f6f03d52decaea9892ce74f682fcfa43a93e612930b3a2564a3c4c542",
+    "608.2c": "44f2057e47f7054f6c4561dbee417fc1df2b984260409fc6564c9dd073551678",
+    "608.2d": "1d394b507870c30a05e10ce269fa35e735f9b14797fb97cdb6db3d8b185dc504",
+    "613.1b": "cf41cbcd56355ad378a62bf6150a560dd5f7d81031dde1761df3eed228c2959d",
+    "613.1d": "a35adc2c8389013ba540687337d2dacf287d5328957c3951a39964c09cb7bf03",
+    "614.1a": "ca07410f64122ff201f66199c6564534ebce6d09ed63d6a0e73c78995ce96fc4",
+    "701.13a": "66f7fd89f2c2b10f3ebfc6e3f25773801a928bf25002ab5ddf939db088b7291e",
+    "702.11b": "3020195e04ad0b9fe3616ae2774bbd84ba00cde61a25b1545893ae2e1b1e9395",
+    "702.11c": "a025898e99882fc3b3ab9b0ce03186c39439a10dc2eff71118bcaaa7585b9015",
+    "704.4": "5598c3d00ef37f9ac088d52fa0f9e9e73bf2beb7226ec484ce142f02f2818645",
+    "704.5d": "652b9cd8a669f1b2f1eca1c4ee495a2f4af756afcb89fe105ac99182332cf36b",
+    "704.5m": "586dc93d703666e30907d1b380cec49109bc26775b1124999f17ffd9ff486d5f",
+    "707.10": "960c6d6e54af22cf24c8b9d5bb0f00811c76589d3a6ef828d015fe31ccc42c14",
+    "707.10c": "c3a057dc786440a23cb99d0517de92c1f5e44ae220bfd66f51f4574557b28ca1"
+  },
+  "selected_definitions": {
+    "base": 133,
+    "with_betrayal": 134
+  },
+  "selected_identities": 745,
+  "source_commit": "b92c6527511d453d8add012b715d5d6a55e92542",
+  "turn_definitions": {
+    "base": 179,
+    "with_betrayal": 180
+  },
+  "variant_counts_by_missing_identities": {
+    "base": {
+      "0": 192,
+      "1": 21,
+      "2": 6,
+      "3": 73,
+      "4": 44,
+      "5": 20,
+      "6": 11,
+      "7": 18,
+      "8": 58,
+      "9": 70,
+      "10": 109,
+      "11": 97,
+      "12": 91,
+      "13": 76,
+      "14": 62,
+      "15": 56,
+      "16": 57,
+      "17": 45,
+      "18": 36,
+      "19": 27,
+      "20": 37,
+      "21": 25,
+      "22": 66,
+      "23": 96,
+      "24": 91,
+      "25": 70,
+      "26": 26,
+      "27": 13,
+      "31": 1,
+      "56": 1
+    },
+    "with_betrayal": {
+      "0": 195,
+      "1": 18,
+      "2": 6,
+      "3": 73,
+      "4": 44,
+      "5": 21,
+      "6": 10,
+      "7": 18,
+      "8": 58,
+      "9": 72,
+      "10": 107,
+      "11": 97,
+      "12": 91,
+      "13": 76,
+      "14": 62,
+      "15": 56,
+      "16": 57,
+      "17": 45,
+      "18": 36,
+      "19": 27,
+      "20": 38,
+      "21": 24,
+      "22": 66,
+      "23": 96,
+      "24": 91,
+      "25": 70,
+      "26": 26,
+      "27": 13,
+      "31": 1,
+      "56": 1
+    }
+  },
+  "variants_completed_by_betrayal": {
+    "13a0d9a7a06874138bcdb0db3a8becb4764c24c70ab6b4036ef783de72ea6de6": {
+      "archetype": "Dimir Tempo",
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "missing_definitions": {
+        "base": [
+          "0127c13f-7b0f-44c3-8b35-97f306c5f239"
+        ],
+        "with_betrayal": []
+      },
+      "play_accepted": false
+    },
+    "50f1299d6f58f3146e5b500f09fa098b8acfb8403d7c9bd5fe7f9821c386e7c5": {
+      "archetype": "Dimir Tempo",
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "missing_definitions": {
+        "base": [
+          "0127c13f-7b0f-44c3-8b35-97f306c5f239"
+        ],
+        "with_betrayal": []
+      },
+      "play_accepted": false
+    },
+    "981558d373f640a060819bebf7049c9e3cd89cd04a4ff3d0ae5d15b8ffc6ec19": {
+      "archetype": "Dimir Tempo",
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": {
+        "base": [
+          "0127c13f-7b0f-44c3-8b35-97f306c5f239"
+        ],
+        "with_betrayal": []
+      },
+      "play_accepted": false
+    }
+  }
+}

@@ -112,6 +112,8 @@ mod soul_guide_lantern;
 mod spell_pierce;
 #[path = "steam_vents_tests.rs"]
 mod steam_vents;
+#[path = "strategic_betrayal_tests.rs"]
+mod strategic_betrayal;
 #[path = "submerge_tests.rs"]
 mod submerge;
 #[path = "tamiyo_tests.rs"]

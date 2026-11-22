@@ -32,11 +32,11 @@ class CoverageIndexTests(unittest.TestCase):
     def test_definition_membership_review_and_qualification_are_independent(self):
         report = build()
         self.assertEqual(report, build())
-        self.assertEqual(report['counts']['turn_definitions'], 177)
+        self.assertEqual(report['counts']['turn_definitions'], 178)
         # Pin the exact live catalogue membership, independently of historical receipts.
         registered = sorted(r['name'] for r in report['cards'] if r['definition_registered'])
         self.assertEqual(hashlib.sha256(json.dumps(registered, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest(),
-                         '9ab42baec371fcd1b6a16dc25568144e0c49f81448fbc2983330a95cbaa61f0a')
+                         'a680b2f2f3063d76f083c3db3e810f85d236e5a0cf75a2c49607c36dacc39f5c')
         for module in ('damage_family', 'cantrip_family', 'graveyard_lands_family',
                        'spells_tokens_family', 'interaction_family', 'combat_family',
                        'delver_family', 'brazen_borrower_family', 'chandra_family', 'bilbo_family',
@@ -46,6 +46,10 @@ class CoverageIndexTests(unittest.TestCase):
 
         self.assertEqual(report['counts']['reviews'], 68)
         cards = {r['name']: r for r in report['cards']}
+        betrayal = cards['Strategic Betrayal']
+        self.assertTrue(betrayal['definition_registered'])
+        self.assertEqual(betrayal['bulk_oracle_matches'], ['0127c13f-7b0f-44c3-8b35-97f306c5f239'])
+        self.assertFalse(betrayal['whole_card_or_deck_certified'])
         barrowgoyf = cards['Barrowgoyf']
         self.assertTrue(barrowgoyf['definition_registered'])
         self.assertEqual(barrowgoyf['oracle_id'], '74c0164c-130f-4572-9066-626c77f6e2ff')

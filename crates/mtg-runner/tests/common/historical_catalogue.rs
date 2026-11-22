@@ -68,6 +68,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Spell Pierce",
         "Spirit of the Labyrinth",
         "Steam Vents",
+        "Strategic Betrayal",
         "Submerge",
         "Tamiyo, Inquisitive Student",
         "Tamiyo, Seasoned Scholar",

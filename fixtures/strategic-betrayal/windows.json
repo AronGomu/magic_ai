@@ -1,0 +1,60 @@
+[
+  {
+    "name": "creature-and-graveyard",
+    "opponent_battlefield": ["Darksteel Gargoyle", "Grizzly Bears", "Unlicensed Hearse"],
+    "opponent_graveyard": ["Ponder", "Lightning Bolt"],
+    "candidates": ["Darksteel Gargoyle", "Grizzly Bears"],
+    "selected": "Darksteel Gargoyle"
+  },
+  {
+    "name": "graveyard-only",
+    "opponent_battlefield": ["Unlicensed Hearse"],
+    "opponent_graveyard": ["Ponder", "Lightning Bolt"],
+    "candidates": [],
+    "selected": null
+  },
+  {
+    "name": "creature-only",
+    "opponent_battlefield": ["Stitcher's Supplier"],
+    "opponent_graveyard": [],
+    "candidates": ["Stitcher's Supplier"],
+    "selected": "Stitcher's Supplier"
+  },
+  {
+    "name": "both-empty",
+    "opponent_battlefield": [],
+    "opponent_graveyard": [],
+    "candidates": [],
+    "selected": null
+  },
+  {
+    "name": "token-and-graveyard",
+    "opponent_battlefield": ["Fish Token", "Grizzly Bears"],
+    "opponent_graveyard": ["Ponder"],
+    "candidates": ["Fish Token", "Grizzly Bears"],
+    "selected": "Fish Token"
+  },
+  {
+    "name": "simultaneous-graveyard-departure",
+    "opponent_battlefield": ["Murktide Regent"],
+    "opponent_graveyard": ["Ponder", "Island"],
+    "candidates": ["Murktide Regent"],
+    "selected": "Murktide Regent"
+  },
+  {
+    "name": "last-creature-removed",
+    "opponent_battlefield": ["Grizzly Bears"],
+    "opponent_graveyard": ["Ponder"],
+    "response": "Lightning Bolt",
+    "candidates": [],
+    "selected": null
+  },
+  {
+    "name": "opponent-gains-hexproof",
+    "opponent_battlefield": ["Grizzly Bears"],
+    "opponent_graveyard": ["Ponder"],
+    "response": "Veil of Summer",
+    "candidates": [],
+    "selected": null
+  }
+]
