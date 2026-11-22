@@ -81,7 +81,10 @@ for kind in recordings projections; do
 done >"$out/determinism.log"
 
 capture binaries cargo build --offline --locked -p mtg-runner -p mtg-desktop --bins
-(cd "$CARGO_TARGET_DIR/debug" && sha256sum mtg-runner mtg-desktop) >"$out/binaries.sha256"
+# Keep the same readers when later integration tests rebuild the GUI feature set.
+mkdir "$runtime/replay-binaries"
+cp --reflink=auto "$CARGO_TARGET_DIR/debug/"{mtg-runner,mtg-desktop} "$runtime/replay-binaries/"
+(cd "$runtime/replay-binaries" && sha256sum mtg-runner mtg-desktop) >"$out/binaries.sha256"
 
 git archive "$base" Cargo.toml Cargo.lock crates data/oracle/nameable-card-names.json \
     | tar -x -C "$base_tree"
@@ -100,7 +103,7 @@ capture historical-replays cargo test --offline --locked -p mtg-runner \
 capture clippy cargo clippy --offline --locked --workspace --all-targets --all-features -- -D warnings
 release_build_lock
 
-capture replay-readers python3 "$scope/verify-replays.py" "$out" "$CARGO_TARGET_DIR/debug"
+capture replay-readers python3 "$scope/verify-replays.py" "$out" "$runtime/replay-binaries"
 capture identity python3 "$scope/audit.py" "$out/base-catalogue.txt" "$out/current-catalogue.txt" "$out/identity-a01.json"
 capture coverage env PYTHONPATH="$root/tools" python3 -m unittest \
     test_coverage_index test_coverage_reconcile test_c03_backlog test_selected_pool_freeze
