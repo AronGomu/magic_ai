@@ -1,0 +1,930 @@
+{
+  "comparisons_per_engine": 22,
+  "differences": {},
+  "exact_matches": {
+    "forge": 22,
+    "xmage": 22
+  },
+  "fixture_sha256": "67476a58cbaa54f4b8144a24c97209a316f836a25bde3e04070eb412cae2b9d7",
+  "originals_executed": {
+    "forge": [
+      "forge.ai.FlatMonteCarloGraveyardLandsTest.printWhatEachDeckIsRead"
+    ],
+    "xmage": [
+      "org.mage.test.cards.single.dmu.SerraParagonTest.testLandGainsAbility",
+      "org.mage.test.cards.single.khm.DraugrNecromancerTest.testCastAdventureCreatureFromExileWithSnow",
+      "org.mage.test.cards.single.khm.DraugrNecromancerTest.testCastAdventureSpellFromExileWithSnow",
+      "org.mage.test.cards.single.khm.DraugrNecromancerTest.testCastFromExileWithSnow",
+      "org.mage.test.cards.single.khm.DraugrNecromancerTest.testCastMDFCBackFromExileWithSnow",
+      "org.mage.test.cards.single.khm.DraugrNecromancerTest.testCastMDFCFrontFromExileWithSnow",
+      "org.mage.test.sets.BoosterGenerationTest.testMastersEditionII"
+    ]
+  },
+  "qualification_granted": false,
+  "windows": {
+    "bloodstained-mire-One": {
+      "projection_sha256": {
+        "forge": "bf2f2c3e3579e11383692bae9696ac577b43a224f0569e1a4db3c6f464b14b86",
+        "rust": "8d55107ffce57e91901ea6956120f47dae029b3a0a941406be05a5edb2aac926",
+        "xmage": "bc003acb4e72003251d183041c65307df4114ee825e5d93c4535acbe1d764e80"
+      },
+      "rust": {
+        "activation": {
+          "library_size": 6,
+          "life": 19,
+          "source_in_graveyard": true,
+          "stack_size": 1
+        },
+        "candidates": [
+          "Mountain",
+          "Snow-Covered Swamp",
+          "Swamp"
+        ],
+        "resolution": {
+          "land": {
+            "basic": true,
+            "name": "Snow-Covered Swamp",
+            "snow": true,
+            "swamp": true,
+            "untapped": true
+          },
+          "library_size": 5,
+          "stack_size": 0
+        }
+      }
+    },
+    "bloodstained-mire-Two": {
+      "projection_sha256": {
+        "forge": "bf2f2c3e3579e11383692bae9696ac577b43a224f0569e1a4db3c6f464b14b86",
+        "rust": "8d55107ffce57e91901ea6956120f47dae029b3a0a941406be05a5edb2aac926",
+        "xmage": "bc003acb4e72003251d183041c65307df4114ee825e5d93c4535acbe1d764e80"
+      },
+      "rust": {
+        "activation": {
+          "library_size": 6,
+          "life": 19,
+          "source_in_graveyard": true,
+          "stack_size": 1
+        },
+        "candidates": [
+          "Mountain",
+          "Snow-Covered Swamp",
+          "Swamp"
+        ],
+        "resolution": {
+          "land": {
+            "basic": true,
+            "name": "Snow-Covered Swamp",
+            "snow": true,
+            "swamp": true,
+            "untapped": true
+          },
+          "library_size": 5,
+          "stack_size": 0
+        }
+      }
+    },
+    "marsh-flats-One": {
+      "projection_sha256": {
+        "forge": "bae47630220c8140b37e27495b7222a41f272ed2c4027c46cd1bda11873115d1",
+        "rust": "49f84151dafb6c0eb24d4bbadf159fdbe12f9cf40e6c6f32c29f5c15e39dceda",
+        "xmage": "49e730f48654173382a47beb41bdd58a80ffddf3a0757cc5f711d1d7549cf05d"
+      },
+      "rust": {
+        "activation": {
+          "library_size": 6,
+          "life": 19,
+          "source_in_graveyard": true,
+          "stack_size": 1
+        },
+        "candidates": [
+          "Plains",
+          "Snow-Covered Swamp",
+          "Swamp"
+        ],
+        "resolution": {
+          "land": {
+            "basic": true,
+            "name": "Snow-Covered Swamp",
+            "snow": true,
+            "swamp": true,
+            "untapped": true
+          },
+          "library_size": 5,
+          "stack_size": 0
+        }
+      }
+    },
+    "marsh-flats-Two": {
+      "projection_sha256": {
+        "forge": "bae47630220c8140b37e27495b7222a41f272ed2c4027c46cd1bda11873115d1",
+        "rust": "49f84151dafb6c0eb24d4bbadf159fdbe12f9cf40e6c6f32c29f5c15e39dceda",
+        "xmage": "49e730f48654173382a47beb41bdd58a80ffddf3a0757cc5f711d1d7549cf05d"
+      },
+      "rust": {
+        "activation": {
+          "library_size": 6,
+          "life": 19,
+          "source_in_graveyard": true,
+          "stack_size": 1
+        },
+        "candidates": [
+          "Plains",
+          "Snow-Covered Swamp",
+          "Swamp"
+        ],
+        "resolution": {
+          "land": {
+            "basic": true,
+            "name": "Snow-Covered Swamp",
+            "snow": true,
+            "swamp": true,
+            "untapped": true
+          },
+          "library_size": 5,
+          "stack_size": 0
+        }
+      }
+    },
+    "massacre-no-plains-One": {
+      "projection_sha256": {
+        "forge": "a8672cd98ac6a8a2e1a5b196dcd890bca221527f47d08cc44a9ed470b4d81e17",
+        "rust": "2b8b178e9a318c125621e3a25379de55b0f76ee8bd717855e52b2deeb1c2c0ea",
+        "xmage": "a8672cd98ac6a8a2e1a5b196dcd890bca221527f47d08cc44a9ed470b4d81e17"
+      },
+      "rust": {
+        "initial": {
+          "alternative": false,
+          "black": true,
+          "mana_value": 4,
+          "sorcery": true,
+          "state": {
+            "bauble": 1,
+            "creatures": [
+              [
+                "Craw Wurm:6/4/0",
+                "Grizzly Bears:2/2/0"
+              ],
+              [
+                "Craw Wurm:6/4/0",
+                "Grizzly Bears:2/2/0"
+              ]
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "stack_size": 0
+          }
+        },
+        "resolved": {
+          "bauble": 1,
+          "creatures": [
+            [
+              "Craw Wurm:6/4/0",
+              "Grizzly Bears:2/2/0"
+            ],
+            [
+              "Craw Wurm:6/4/0",
+              "Grizzly Bears:2/2/0"
+            ]
+          ],
+          "graveyards": [
+            [],
+            []
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0
+        }
+      }
+    },
+    "massacre-no-plains-Two": {
+      "projection_sha256": {
+        "forge": "a8672cd98ac6a8a2e1a5b196dcd890bca221527f47d08cc44a9ed470b4d81e17",
+        "rust": "2b8b178e9a318c125621e3a25379de55b0f76ee8bd717855e52b2deeb1c2c0ea",
+        "xmage": "a8672cd98ac6a8a2e1a5b196dcd890bca221527f47d08cc44a9ed470b4d81e17"
+      },
+      "rust": {
+        "initial": {
+          "alternative": false,
+          "black": true,
+          "mana_value": 4,
+          "sorcery": true,
+          "state": {
+            "bauble": 1,
+            "creatures": [
+              [
+                "Craw Wurm:6/4/0",
+                "Grizzly Bears:2/2/0"
+              ],
+              [
+                "Craw Wurm:6/4/0",
+                "Grizzly Bears:2/2/0"
+              ]
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "stack_size": 0
+          }
+        },
+        "resolved": {
+          "bauble": 1,
+          "creatures": [
+            [
+              "Craw Wurm:6/4/0",
+              "Grizzly Bears:2/2/0"
+            ],
+            [
+              "Craw Wurm:6/4/0",
+              "Grizzly Bears:2/2/0"
+            ]
+          ],
+          "graveyards": [
+            [],
+            []
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0
+        }
+      }
+    },
+    "massacre-opposing-swamp-One": {
+      "projection_sha256": {
+        "forge": "a8672cd98ac6a8a2e1a5b196dcd890bca221527f47d08cc44a9ed470b4d81e17",
+        "rust": "2b8b178e9a318c125621e3a25379de55b0f76ee8bd717855e52b2deeb1c2c0ea",
+        "xmage": "a8672cd98ac6a8a2e1a5b196dcd890bca221527f47d08cc44a9ed470b4d81e17"
+      },
+      "rust": {
+        "initial": {
+          "alternative": false,
+          "black": true,
+          "mana_value": 4,
+          "sorcery": true,
+          "state": {
+            "bauble": 1,
+            "creatures": [
+              [
+                "Craw Wurm:6/4/0",
+                "Grizzly Bears:2/2/0"
+              ],
+              [
+                "Craw Wurm:6/4/0",
+                "Grizzly Bears:2/2/0"
+              ]
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "stack_size": 0
+          }
+        },
+        "resolved": {
+          "bauble": 1,
+          "creatures": [
+            [
+              "Craw Wurm:6/4/0",
+              "Grizzly Bears:2/2/0"
+            ],
+            [
+              "Craw Wurm:6/4/0",
+              "Grizzly Bears:2/2/0"
+            ]
+          ],
+          "graveyards": [
+            [],
+            []
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0
+        }
+      }
+    },
+    "massacre-opposing-swamp-Two": {
+      "projection_sha256": {
+        "forge": "a8672cd98ac6a8a2e1a5b196dcd890bca221527f47d08cc44a9ed470b4d81e17",
+        "rust": "2b8b178e9a318c125621e3a25379de55b0f76ee8bd717855e52b2deeb1c2c0ea",
+        "xmage": "a8672cd98ac6a8a2e1a5b196dcd890bca221527f47d08cc44a9ed470b4d81e17"
+      },
+      "rust": {
+        "initial": {
+          "alternative": false,
+          "black": true,
+          "mana_value": 4,
+          "sorcery": true,
+          "state": {
+            "bauble": 1,
+            "creatures": [
+              [
+                "Craw Wurm:6/4/0",
+                "Grizzly Bears:2/2/0"
+              ],
+              [
+                "Craw Wurm:6/4/0",
+                "Grizzly Bears:2/2/0"
+              ]
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "stack_size": 0
+          }
+        },
+        "resolved": {
+          "bauble": 1,
+          "creatures": [
+            [
+              "Craw Wurm:6/4/0",
+              "Grizzly Bears:2/2/0"
+            ],
+            [
+              "Craw Wurm:6/4/0",
+              "Grizzly Bears:2/2/0"
+            ]
+          ],
+          "graveyards": [
+            [],
+            []
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0
+        }
+      }
+    },
+    "massacre-swamp-and-plains-One": {
+      "projection_sha256": {
+        "forge": "ff2013ae956af159f9467055669c1e47f9d4b7a28e1a43ac82f80ecccb64507e",
+        "rust": "e192d409cdfec01cf02ee9fe64eb939fd5ce379b53ddfd3f61dce67e4cb09c6c",
+        "xmage": "ff2013ae956af159f9467055669c1e47f9d4b7a28e1a43ac82f80ecccb64507e"
+      },
+      "rust": {
+        "cast": {
+          "alternative": true,
+          "mana_paid": 0,
+          "mana_value": 4,
+          "targets": 0
+        },
+        "initial": {
+          "alternative": true,
+          "black": true,
+          "mana_value": 4,
+          "sorcery": true,
+          "state": {
+            "bauble": 1,
+            "creatures": [
+              [
+                "Craw Wurm:6/4/0",
+                "Grizzly Bears:2/2/0"
+              ],
+              [
+                "Craw Wurm:6/4/0",
+                "Grizzly Bears:2/2/0"
+              ]
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "stack_size": 0
+          }
+        },
+        "resolved": {
+          "bauble": 1,
+          "creatures": [
+            [
+              "Craw Wurm:4/2/0"
+            ],
+            [
+              "Craw Wurm:4/2/0"
+            ]
+          ],
+          "graveyards": [
+            [
+              "Grizzly Bears",
+              "Massacre"
+            ],
+            [
+              "Grizzly Bears"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0
+        }
+      }
+    },
+    "massacre-swamp-and-plains-Two": {
+      "projection_sha256": {
+        "forge": "ff2013ae956af159f9467055669c1e47f9d4b7a28e1a43ac82f80ecccb64507e",
+        "rust": "e192d409cdfec01cf02ee9fe64eb939fd5ce379b53ddfd3f61dce67e4cb09c6c",
+        "xmage": "ff2013ae956af159f9467055669c1e47f9d4b7a28e1a43ac82f80ecccb64507e"
+      },
+      "rust": {
+        "cast": {
+          "alternative": true,
+          "mana_paid": 0,
+          "mana_value": 4,
+          "targets": 0
+        },
+        "initial": {
+          "alternative": true,
+          "black": true,
+          "mana_value": 4,
+          "sorcery": true,
+          "state": {
+            "bauble": 1,
+            "creatures": [
+              [
+                "Craw Wurm:6/4/0",
+                "Grizzly Bears:2/2/0"
+              ],
+              [
+                "Craw Wurm:6/4/0",
+                "Grizzly Bears:2/2/0"
+              ]
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "stack_size": 0
+          }
+        },
+        "resolved": {
+          "bauble": 1,
+          "creatures": [
+            [
+              "Craw Wurm:4/2/0"
+            ],
+            [
+              "Craw Wurm:4/2/0"
+            ]
+          ],
+          "graveyards": [
+            [
+              "Grizzly Bears",
+              "Massacre"
+            ],
+            [
+              "Grizzly Bears"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0
+        }
+      }
+    },
+    "play-One": {
+      "projection_sha256": {
+        "forge": "f591b773ce1dbcfdbe2b0d63349b8389cb7f7bf9315af20ced4fcbb151ca5b80",
+        "rust": "8dd78a5925e3133dae4e848b1ba02415e070be84e31dd3c2897a2a4f499139fa",
+        "xmage": "9be9e90e12319d8f4818a699a183d2a88aecbe9e7aab12361e14353bf6d19a61"
+      },
+      "rust": {
+        "after_play": {
+          "land": {
+            "basic": true,
+            "name": "Snow-Covered Swamp",
+            "snow": true,
+            "swamp": true,
+            "untapped": true
+          },
+          "stack_size": 0
+        },
+        "after_tap": {
+          "black": 1,
+          "pool": 1,
+          "stack_size": 0,
+          "tapped": true
+        },
+        "empty_at_combat": true,
+        "rejected": {
+          "opposing_turn": true,
+          "second_land": true
+        }
+      }
+    },
+    "play-Two": {
+      "projection_sha256": {
+        "forge": "f591b773ce1dbcfdbe2b0d63349b8389cb7f7bf9315af20ced4fcbb151ca5b80",
+        "rust": "8dd78a5925e3133dae4e848b1ba02415e070be84e31dd3c2897a2a4f499139fa",
+        "xmage": "9be9e90e12319d8f4818a699a183d2a88aecbe9e7aab12361e14353bf6d19a61"
+      },
+      "rust": {
+        "after_play": {
+          "land": {
+            "basic": true,
+            "name": "Snow-Covered Swamp",
+            "snow": true,
+            "swamp": true,
+            "untapped": true
+          },
+          "stack_size": 0
+        },
+        "after_tap": {
+          "black": 1,
+          "pool": 1,
+          "stack_size": 0,
+          "tapped": true
+        },
+        "empty_at_combat": true,
+        "rejected": {
+          "opposing_turn": true,
+          "second_land": true
+        }
+      }
+    },
+    "polluted-delta-One": {
+      "projection_sha256": {
+        "forge": "d0f93fdd1df44995e878ffb736806315c353974ce3b15a287f03616be7c61bd8",
+        "rust": "2e039933bbda283432c6a38e55c6be32feb2341a593a8094f6443775c62f9568",
+        "xmage": "f865e2612b934565a3db0c2a525182ab049603613d84856b6e03845db865e7ba"
+      },
+      "rust": {
+        "activation": {
+          "library_size": 6,
+          "life": 19,
+          "source_in_graveyard": true,
+          "stack_size": 1
+        },
+        "candidates": [
+          "Island",
+          "Snow-Covered Swamp",
+          "Swamp"
+        ],
+        "resolution": {
+          "land": {
+            "basic": true,
+            "name": "Snow-Covered Swamp",
+            "snow": true,
+            "swamp": true,
+            "untapped": true
+          },
+          "library_size": 5,
+          "stack_size": 0
+        }
+      }
+    },
+    "polluted-delta-Two": {
+      "projection_sha256": {
+        "forge": "d0f93fdd1df44995e878ffb736806315c353974ce3b15a287f03616be7c61bd8",
+        "rust": "2e039933bbda283432c6a38e55c6be32feb2341a593a8094f6443775c62f9568",
+        "xmage": "f865e2612b934565a3db0c2a525182ab049603613d84856b6e03845db865e7ba"
+      },
+      "rust": {
+        "activation": {
+          "library_size": 6,
+          "life": 19,
+          "source_in_graveyard": true,
+          "stack_size": 1
+        },
+        "candidates": [
+          "Island",
+          "Snow-Covered Swamp",
+          "Swamp"
+        ],
+        "resolution": {
+          "land": {
+            "basic": true,
+            "name": "Snow-Covered Swamp",
+            "snow": true,
+            "swamp": true,
+            "untapped": true
+          },
+          "library_size": 5,
+          "stack_size": 0
+        }
+      }
+    },
+    "scalding-tarn-One": {
+      "projection_sha256": {
+        "forge": "e98af9d4e9957e3ba3227628cba6c9c886530174344649b2a17b56da19b33d85",
+        "rust": "2d18773b7cad15d624dc16c3dc13f439270d3702e7f69275af015a33254f2a36",
+        "xmage": "c37f1f80a9386857b550e26af5ced0a528cf6ca8c11a6a199ade582206682881"
+      },
+      "rust": {
+        "activation": {
+          "library_size": 6,
+          "life": 19,
+          "source_in_graveyard": true,
+          "stack_size": 1
+        },
+        "candidates": [
+          "Island",
+          "Mountain"
+        ],
+        "resolution": {
+          "land": {
+            "basic": true,
+            "name": "Mountain",
+            "snow": false,
+            "swamp": false,
+            "untapped": true
+          },
+          "library_size": 5,
+          "stack_size": 0
+        }
+      }
+    },
+    "scalding-tarn-Two": {
+      "projection_sha256": {
+        "forge": "e98af9d4e9957e3ba3227628cba6c9c886530174344649b2a17b56da19b33d85",
+        "rust": "2d18773b7cad15d624dc16c3dc13f439270d3702e7f69275af015a33254f2a36",
+        "xmage": "c37f1f80a9386857b550e26af5ced0a528cf6ca8c11a6a199ade582206682881"
+      },
+      "rust": {
+        "activation": {
+          "library_size": 6,
+          "life": 19,
+          "source_in_graveyard": true,
+          "stack_size": 1
+        },
+        "candidates": [
+          "Island",
+          "Mountain"
+        ],
+        "resolution": {
+          "land": {
+            "basic": true,
+            "name": "Mountain",
+            "snow": false,
+            "swamp": false,
+            "untapped": true
+          },
+          "library_size": 5,
+          "stack_size": 0
+        }
+      }
+    },
+    "snuff-opposing-swamp-One": {
+      "projection_sha256": {
+        "forge": "fc21ee6e7b07d6ad12e4fd4e6de96d22606733964941ae11de3738b47f29596b",
+        "rust": "4e95ce0fa6d743ecfbe938d98db50a20b72083d7bb4f85dc3e8c10e06a6eb486",
+        "xmage": "fc21ee6e7b07d6ad12e4fd4e6de96d22606733964941ae11de3738b47f29596b"
+      },
+      "rust": {
+        "alternative": false,
+        "ready_targets": [
+          "Grizzly Bears"
+        ],
+        "settled": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Snow-Covered Swamp"
+            ],
+            []
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_black": false,
+          "target_present": true,
+          "target_tapped": false
+        },
+        "targets": [
+          "Grizzly Bears"
+        ]
+      }
+    },
+    "snuff-opposing-swamp-Two": {
+      "projection_sha256": {
+        "forge": "fc21ee6e7b07d6ad12e4fd4e6de96d22606733964941ae11de3738b47f29596b",
+        "rust": "4e95ce0fa6d743ecfbe938d98db50a20b72083d7bb4f85dc3e8c10e06a6eb486",
+        "xmage": "fc21ee6e7b07d6ad12e4fd4e6de96d22606733964941ae11de3738b47f29596b"
+      },
+      "rust": {
+        "alternative": false,
+        "ready_targets": [
+          "Grizzly Bears"
+        ],
+        "settled": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Snow-Covered Swamp"
+            ],
+            []
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_black": false,
+          "target_present": true,
+          "target_tapped": false
+        },
+        "targets": [
+          "Grizzly Bears"
+        ]
+      }
+    },
+    "snuff-own-swamp-One": {
+      "projection_sha256": {
+        "forge": "f272bee7c273fa24ab899faf296c8cdde8061a40b07bc2537da03cc6a666857b",
+        "rust": "5ca8c33b0f45ef9a701eaeaa317d4eaba20a1709bf56a70776121a571c4397dd",
+        "xmage": "f272bee7c273fa24ab899faf296c8cdde8061a40b07bc2537da03cc6a666857b"
+      },
+      "rust": {
+        "alternative": true,
+        "cast": {
+          "black_paid": 0,
+          "life_paid": 4,
+          "mana_paid": 0,
+          "mana_value": 4,
+          "stack_size": 1,
+          "target_controller": "opponent"
+        },
+        "ready_targets": [
+          "Grizzly Bears"
+        ],
+        "settled": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Snuff Out"
+            ],
+            [
+              "Grizzly Bears"
+            ]
+          ],
+          "life": [
+            16,
+            20
+          ],
+          "stack_size": 0,
+          "target_black": false,
+          "target_present": false,
+          "target_tapped": false
+        },
+        "targets": [
+          "Grizzly Bears"
+        ]
+      }
+    },
+    "snuff-own-swamp-Two": {
+      "projection_sha256": {
+        "forge": "f272bee7c273fa24ab899faf296c8cdde8061a40b07bc2537da03cc6a666857b",
+        "rust": "5ca8c33b0f45ef9a701eaeaa317d4eaba20a1709bf56a70776121a571c4397dd",
+        "xmage": "f272bee7c273fa24ab899faf296c8cdde8061a40b07bc2537da03cc6a666857b"
+      },
+      "rust": {
+        "alternative": true,
+        "cast": {
+          "black_paid": 0,
+          "life_paid": 4,
+          "mana_paid": 0,
+          "mana_value": 4,
+          "stack_size": 1,
+          "target_controller": "opponent"
+        },
+        "ready_targets": [
+          "Grizzly Bears"
+        ],
+        "settled": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Snuff Out"
+            ],
+            [
+              "Grizzly Bears"
+            ]
+          ],
+          "life": [
+            16,
+            20
+          ],
+          "stack_size": 0,
+          "target_black": false,
+          "target_present": false,
+          "target_tapped": false
+        },
+        "targets": [
+          "Grizzly Bears"
+        ]
+      }
+    },
+    "verdant-catacombs-One": {
+      "projection_sha256": {
+        "forge": "28157654214ae7a59ea75a504d7508cd89db648dcd29811c769e3c26fbfcadaa",
+        "rust": "0b093991dffad86f3075e3fcef187ce58e0c6c6f875839acfcd64ca5219c49c1",
+        "xmage": "c8e18590894b9c025f900a16ea6a3270c50f74779d5ea317d8740a7add331c82"
+      },
+      "rust": {
+        "activation": {
+          "library_size": 6,
+          "life": 19,
+          "source_in_graveyard": true,
+          "stack_size": 1
+        },
+        "candidates": [
+          "Forest",
+          "Snow-Covered Swamp",
+          "Swamp"
+        ],
+        "resolution": {
+          "land": {
+            "basic": true,
+            "name": "Snow-Covered Swamp",
+            "snow": true,
+            "swamp": true,
+            "untapped": true
+          },
+          "library_size": 5,
+          "stack_size": 0
+        }
+      }
+    },
+    "verdant-catacombs-Two": {
+      "projection_sha256": {
+        "forge": "28157654214ae7a59ea75a504d7508cd89db648dcd29811c769e3c26fbfcadaa",
+        "rust": "0b093991dffad86f3075e3fcef187ce58e0c6c6f875839acfcd64ca5219c49c1",
+        "xmage": "c8e18590894b9c025f900a16ea6a3270c50f74779d5ea317d8740a7add331c82"
+      },
+      "rust": {
+        "activation": {
+          "library_size": 6,
+          "life": 19,
+          "source_in_graveyard": true,
+          "stack_size": 1
+        },
+        "candidates": [
+          "Forest",
+          "Snow-Covered Swamp",
+          "Swamp"
+        ],
+        "resolution": {
+          "land": {
+            "basic": true,
+            "name": "Snow-Covered Swamp",
+            "snow": true,
+            "swamp": true,
+            "untapped": true
+          },
+          "library_size": 5,
+          "stack_size": 0
+        }
+      }
+    }
+  }
+}

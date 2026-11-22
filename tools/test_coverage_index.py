@@ -32,11 +32,11 @@ class CoverageIndexTests(unittest.TestCase):
     def test_definition_membership_review_and_qualification_are_independent(self):
         report = build()
         self.assertEqual(report, build())
-        self.assertEqual(report['counts']['turn_definitions'], 176)
+        self.assertEqual(report['counts']['turn_definitions'], 177)
         # Pin the exact live catalogue membership, independently of historical receipts.
         registered = sorted(r['name'] for r in report['cards'] if r['definition_registered'])
         self.assertEqual(hashlib.sha256(json.dumps(registered, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest(),
-                         '59b75cc8307eaf600c5fc88436a7904566a1791e0a801e0c6d585bff14292035')
+                         '9ab42baec371fcd1b6a16dc25568144e0c49f81448fbc2983330a95cbaa61f0a')
         for module in ('damage_family', 'cantrip_family', 'graveyard_lands_family',
                        'spells_tokens_family', 'interaction_family', 'combat_family',
                        'delver_family', 'brazen_borrower_family', 'chandra_family', 'bilbo_family',
@@ -260,7 +260,8 @@ class CoverageIndexTests(unittest.TestCase):
             self.assertTrue(cards[name]['definition_registered'])
             self.assertFalse(cards[name]['candidate_membership'])
         for name, oracle_id in (('Snow-Covered Island', '5b2460a5-6ae5-4cad-ba94-1a9e98e6e4c0'),
-                                ('Snow-Covered Mountain', 'ca9f660b-e07d-4f42-a46e-abd0ca72510c')):
+                                ('Snow-Covered Mountain', 'ca9f660b-e07d-4f42-a46e-abd0ca72510c'),
+                                ('Snow-Covered Swamp', 'd8239a86-7184-4005-ba1e-2dddcd756c47')):
             snow = cards[name]
             self.assertTrue(snow['definition_registered'])
             self.assertEqual(snow['oracle_id'], oracle_id)

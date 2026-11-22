@@ -16,6 +16,8 @@ use mtg_runner::{
 mod snow_covered_island;
 #[path = "basic_land_decisions/snow_covered_mountain.rs"]
 mod snow_covered_mountain;
+#[path = "basic_land_decisions/snow_covered_swamp.rs"]
+mod snow_covered_swamp;
 
 const BASICS: [(&str, Mana); 2] = [("Island", Mana::Blue), ("Mountain", Mana::Red)];
 const SPELLS: [&str; 4] = [
