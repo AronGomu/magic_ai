@@ -16,6 +16,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Chandra, Chill of Compliance",
         "Counterbalance",
         "Cursed Totem",
+        "Dark Matter Manipulator",
         "Flusterstorm",
         "Damping Sphere",
         "Delver of Secrets",
