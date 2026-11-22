@@ -95,8 +95,8 @@ mod equipment;
 mod graveyard_cast;
 pub use attachments::Enchant;
 pub use casting::{
-    AlternativeCost, AlternativePayment, AlternativePrompt, CastCostChoice, CastPayment, Color,
-    KickerPrompt,
+    AdditionalPayment, AlternativeCost, AlternativePayment, AlternativePrompt, CastCostChoice,
+    CastPayment, Color, DiscardOrLifePrompt, KickerPrompt,
 };
 pub use classes::{ClassLevel, ClassLevelPrompt};
 pub use entries::{EntryController, EntryWatcher, TokenCreationReplacement};
@@ -548,6 +548,13 @@ pub enum Definition {
         cost: ManaCost,
         timing: SpellTiming,
         effect: Effect,
+    },
+    /// A targeted spell with a required choice between discarding a card and paying life.
+    TargetedSpellWithDiscardOrLife {
+        cost: ManaCost,
+        timing: SpellTiming,
+        effect: Effect,
+        life: u16,
     },
     /// A single optional mana kicker cost selects the targeting and effect for this cast.
     TargetedKickerSpell {
@@ -1320,6 +1327,8 @@ pub struct CastPrompt {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub kicker: Option<Box<KickerPrompt>>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub discard_or_life: Option<DiscardOrLifePrompt>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub adventure: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub phyrexian: Option<PhyrexianPrompt>,
@@ -1947,6 +1956,7 @@ impl<'a> Game<'a> {
                 | Definition::Instant { .. }
                 | Definition::AlternativeInstant { .. }
                 | Definition::TargetedSpell { .. }
+                | Definition::TargetedSpellWithDiscardOrLife { .. }
                 | Definition::TargetedKickerSpell { .. }
                 | Definition::GiftBounceSpell { .. }
                 | Definition::Aura { .. }

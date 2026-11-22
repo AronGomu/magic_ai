@@ -1,4 +1,4 @@
-//! Targeted spell casting, including timing and nonmana alternative costs.
+//! Targeted spell casting, including timing and nonmana costs.
 use super::*;
 /// The five object colors. Colorless objects have an empty color set.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
@@ -52,6 +52,11 @@ pub enum AlternativePayment {
     WithoutManaCost,
     PayLife,
 }
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum AdditionalPayment {
+    Discard { card: ObjectId },
+    PayLife,
+}
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum CastPayment {
     Mana([u16; 6]),
@@ -65,12 +70,22 @@ pub enum CastPayment {
         alternative: AlternativePayment,
         payment: [u16; 6],
     },
+    ManaAndAdditional {
+        additional: AdditionalPayment,
+        payment: [u16; 6],
+    },
 }
 /// Cost choices and paid objects that can matter after payment.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum CastCostChoice {
     WithoutManaCost,
     Kicked {
+        #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+        without_mana_cost: bool,
+    },
+    DiscardOrLife {
+        /// None records a discard without exposing the old hand identity.
+        life_paid: Option<u16>,
         #[serde(default, skip_serializing_if = "std::ops::Not::not")]
         without_mana_cost: bool,
     },
@@ -113,6 +128,12 @@ pub struct KickerPrompt {
     pub targets: Vec<Target>,
 }
 
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct DiscardOrLifePrompt {
+    pub discard_candidates: Vec<ObjectId>,
+    pub life: Option<u16>,
+}
+
 #[derive(Clone, Copy)]
 enum TargetedAdditional {
     None,
@@ -125,6 +146,7 @@ struct TargetedCast<'a> {
     effect: &'a Effect,
     tapped_gift_token: Option<&'a str>,
     kicker: Option<(&'a ManaCost, &'a Effect)>,
+    discard_or_life: Option<u16>,
     alternative: Option<&'a AlternativeCost>,
     adventure: Option<&'a str>,
 }
@@ -173,6 +195,7 @@ fn definition<'a>(
     };
     let mut tapped_gift_token = None;
     let mut kicker = None;
+    let mut discard_or_life = None;
     let (cost, effect, alternative) = match &defs[name] {
         Definition::ReplicateSpell {
             cost,
@@ -206,6 +229,18 @@ fn definition<'a>(
                 return Err(Error::Timing);
             }
             kicker = Some((additional, kicked_effect));
+            (cost, effect, None)
+        }
+        Definition::TargetedSpellWithDiscardOrLife {
+            cost,
+            timing,
+            effect,
+            life,
+        } => {
+            if *timing == SpellTiming::Sorcery && !permissions::sorcery_timing(s, actor, spell) {
+                return Err(Error::Timing);
+            }
+            discard_or_life = Some(*life);
             (cost, effect, None)
         }
         Definition::GiftBounceSpell {
@@ -242,9 +277,14 @@ fn definition<'a>(
         effect,
         tapped_gift_token,
         kicker,
+        discard_or_life,
         alternative,
         adventure,
     })
+}
+
+fn discard_candidate(object: &crate::Object, actor: Player, spell: ObjectId) -> bool {
+    object.id != spell && object.zone == Zone::Hand && object.owner == actor && object.is_card()
 }
 fn controls_land_type(
     defs: &Definitions,
@@ -454,6 +494,7 @@ impl Game<'_> {
         Ok(CastPrompt {
             gift: None,
             kicker: None,
+            discard_or_life: None,
             adventure: None,
             phyrexian: None,
             alternative_mana: ManaCost::default(),
@@ -517,10 +558,11 @@ impl Game<'_> {
         };
         let mana_payable = can_pay(&cost, &available);
         // Replicate uses its dedicated action, whose supported payment is mana.
-        let phyrexian = (!matches!(
-            self.definitions[&s.state.objects[&spell].card],
-            Definition::ReplicateSpell { .. }
-        ))
+        let phyrexian = (cast.discard_or_life.is_none()
+            && !matches!(
+                self.definitions[&s.state.objects[&spell].card],
+                Definition::ReplicateSpell { .. }
+            ))
         .then(|| {
             phyrexian::prompt(
                 &cost,
@@ -533,6 +575,25 @@ impl Game<'_> {
             .alternative
             .and_then(|c| alternative_prompt(self.definitions, s, actor, spell, c))
             .filter(|_| staged || can_pay(&alternative_mana, &available));
+        let discard_or_life = if let Some(amount) = cast.discard_or_life {
+            let discard_candidates: Vec<_> = s
+                .state
+                .objects
+                .values()
+                .filter(|object| discard_candidate(object, actor, spell))
+                .map(|object| object.id)
+                .collect();
+            let life = life::can_pay(defs, s, actor, u32::from(amount)).then_some(amount);
+            if life.is_none() && discard_candidates.is_empty() {
+                return Err(Error::Payment);
+            }
+            Some(DiscardOrLifePrompt {
+                discard_candidates,
+                life,
+            })
+        } else {
+            None
+        };
         let source = cast.source(defs, s, actor, spell)?;
         let kicker = cast.kicker.and_then(|(additional, effect)| {
             let total_cost = modifiers
@@ -566,6 +627,7 @@ impl Game<'_> {
         Ok(CastPrompt {
             gift,
             kicker,
+            discard_or_life,
             adventure: cast.adventure.map(str::to_owned),
             phyrexian,
             alternative_mana,
@@ -788,7 +850,11 @@ fn cast_paid(
         return Err(Error::Target);
     }
     let wards = targeting::wards(defs, s, actor, [target]);
-    let (object, cost_choice) = if let Some(name) = cast.adventure {
+    let (object, cost_choice) = if let Some(life) = cast.discard_or_life {
+        let (object, choice) =
+            pay_discard_or_life(defs, s, actor, spell, cast.cost, life, payment)?;
+        (object, Some(choice))
+    } else if let Some(name) = cast.adventure {
         cast_adventure(defs, s, actor, spell, name, cast.cost, payment)?
     } else {
         let choice = if let Some(kicker) = kicker {
@@ -818,6 +884,76 @@ fn cast_paid(
     )?;
     triggers::spell_cast(defs, s, actor, object)?;
     casting::finish_cast(defs, s)
+}
+
+fn pay_discard_or_life(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    actor: Player,
+    card: ObjectId,
+    printed: &ManaCost,
+    life: u16,
+    payment: &CastPayment,
+) -> Result<(ObjectId, CastCostChoice), Error> {
+    let CastPayment::ManaAndAdditional {
+        additional,
+        payment,
+    } = *payment
+    else {
+        return Err(Error::Payment);
+    };
+    let discard = match additional {
+        AdditionalPayment::Discard { card: discard }
+            if s.state
+                .objects
+                .get(&discard)
+                .is_some_and(|o| discard_candidate(o, actor, card)) =>
+        {
+            Some(discard)
+        }
+        AdditionalPayment::PayLife if life::can_pay(defs, s, actor, u32::from(life)) => None,
+        _ => return Err(Error::Payment),
+    };
+    let without_mana_cost = permissions::free(s, actor, card);
+    let base = permissions::mana_cost(s, actor, card, printed);
+    let origin = s.state.objects[&card].zone;
+    let spell = move_to_stack(defs, s, actor, card)?;
+    let total = spell_costs::for_spell_from_zone(defs, s, actor, spell, origin)?.apply(&base)?;
+    let scope = mana_payment::Scope::for_spell(defs, s, spell);
+    let life_paid = discard.is_none().then_some(life);
+    scope
+        .prepare(defs, s, actor, &total, &payment, |s| match discard {
+            Some(id)
+                if s.state
+                    .objects
+                    .get(&id)
+                    .is_some_and(|o| discard_candidate(o, actor, spell)) =>
+            {
+                Ok(())
+            }
+            None if life::can_pay(defs, s, actor, u32::from(life)) => Ok(()),
+            _ => Err(Error::Payment),
+        })
+        .map_err(|error| match error {
+            Error::ManaPaymentPreview(mut prompt) => {
+                prompt.life = life_paid;
+                Error::ManaPaymentPreview(prompt)
+            }
+            error => error,
+        })?;
+    if let Some(id) = discard {
+        zones::move_cost(defs, s, id, ZoneCost::Discard)?;
+    } else {
+        life::pay(defs, s, actor, u32::from(life))?;
+    }
+    scope.deduct(s, actor, &payment);
+    Ok((
+        spell,
+        CastCostChoice::DiscardOrLife {
+            life_paid,
+            without_mana_cost,
+        },
+    ))
 }
 
 pub(super) fn cast_adventure(
@@ -895,6 +1031,7 @@ pub(super) fn pay_cost_from(
             alternative,
             payment,
         } => (payment, Some(alternative), [0; 5]),
+        CastPayment::ManaAndAdditional { .. } => return Err(Error::Payment),
     };
     // Determine the total before paying any costs; a paid cost cannot retroactively
     // remove an already locked increase (CR 601.2f-h).

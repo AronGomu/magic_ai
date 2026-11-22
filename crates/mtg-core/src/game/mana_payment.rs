@@ -213,7 +213,8 @@ impl Action {
             | Self::CastDividedDamage { payment, .. } => match payment {
                 CastPayment::Mana(payment)
                 | CastPayment::AlternativeAndMana { payment, .. }
-                | CastPayment::Phyrexian { payment, .. } => payment,
+                | CastPayment::Phyrexian { payment, .. }
+                | CastPayment::ManaAndAdditional { payment, .. } => payment,
                 CastPayment::Alternative(alternative) => {
                     *payment = CastPayment::AlternativeAndMana {
                         alternative: alternative.clone(),

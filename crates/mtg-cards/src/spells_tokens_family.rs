@@ -66,6 +66,22 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         );
         defs.insert(
+            "Bitter Triumph".into(),
+            Definition::TargetedSpellWithDiscardOrLife {
+                cost: ManaCost {
+                    required: [0, 0, 1, 0, 0, 0],
+                    generic: 1,
+                    ..Default::default()
+                },
+                timing: SpellTiming::Instant,
+                effect: Effect::DestroyPermanentWithTypes {
+                    types: [CardType::Creature, CardType::Planeswalker].into(),
+                    maximum_mana_value: None,
+                },
+                life: 3,
+            },
+        );
+        defs.insert(
             "Strategic Betrayal".into(),
             Definition::TargetedSpell {
                 cost: ManaCost {
