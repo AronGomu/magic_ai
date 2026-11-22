@@ -1,0 +1,203 @@
+{
+  "base_commit": "cd185eb28b0d1d1abccbd31ebf7272a230c9d66b",
+  "files_sha256": {
+    "REPORT.md": "d4337ab1ef3e1bd379ea34d4c8eb973ca3cea2738b68d4c6508c0ea482ef848d",
+    "comparison.json": "1b10e59788e28cd600df026b333abe218a38431e0603b04efe564d2c7d4958c1",
+    "identity-a01.json": "faad4444e62bb7ad859d1e2dd3dea81162feb50f979f2c6b59f0f861cb0a122f",
+    "raw.tar.gz": "069c0f57f98263abac103e4863f3d19c507924bdbf22bc8cf500aa1e26eb92bc"
+  },
+  "implementation_commit": "a7a0b4d7b0462fd55ec3f87e66e9c516e0923b83",
+  "implementation_sources_sha256": {
+    "crates/mtg-cards/src/interaction_family.rs": "60a59e4f14e4f705c292fbfd2b55329c3d83802dffa7c69354f6a773bb2b6a82",
+    "crates/mtg-cards/tests/family_registration.rs": "76d6b5f397c38eda4a0b7557cb4b2f370c141d52c754f9d11c9866d48837319e",
+    "crates/mtg-runner/src/session/karn_argent_defender_tests.rs": "50778a973aa1765c0ee32a55e328d612e6cca5babf1b5bd935b5f855063be787",
+    "crates/mtg-runner/src/session/q02_counter_tests.rs": "59a82e10c793f3f4823f47893a948a10870ca753b01019a75b7c48e368c669b1",
+    "crates/mtg-runner/tests/common/historical_catalogue.rs": "fedcbe730c1ac70c5648756905e27ee29c2f7a715608cade9f9d344eedc83aa2",
+    "fixtures/karn-argent-defender/windows.json": "d4eb3baf0eb0f79fb6a41cdfcb7bcd95b052688aa30bdaf3602bcaf61518a11e",
+    "tools/karn-argent-defender/audit.py": "d4ca47e746f0e91227e15ea2f59377f783c2334497c76e902d8982ddfee049ff",
+    "tools/karn-argent-defender/compare.py": "fd50f90e85053fa08c01c0da35a9b39387dc700cd714d66fb08b6d389b09a2a1",
+    "tools/karn-argent-defender/forge/MagicAiKarnArgentDefenderTest.java": "5cacd8f44f51f94fa5802c442d856f5c5546cadae698030a1d59729db356750d",
+    "tools/karn-argent-defender/run-native.sh": "3d0900bff054f500a6c0ddbdab3fe80b03cbca16aa66390b7a5671e9014e6c9d",
+    "tools/karn-argent-defender/xmage/MagicAiKarnArgentDefenderTest.java": "252c3ab3ffe72888e65f02d31516af2b550d7cc802a4dc8673add1557e052487",
+    "tools/test_coverage_index.py": "ad9b86438c169394d2701ec499ed3dca063e59f2b9100793c1fdfd0aaeab6151"
+  },
+  "implementation_tree": "da6e3ed7b754b64ff171cb1c541349da2ee41aff",
+  "native": {
+    "forge": {
+      "adapter_sha256": "5cacd8f44f51f94fa5802c442d856f5c5546cadae698030a1d59729db356750d",
+      "archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "authored_passed": 6,
+      "original_methods": {
+        "testHushbringer": "passed"
+      },
+      "raw_directory": "forge-final",
+      "reports_sha256": {
+        "TEST-TestSuite.xml": "6869d13b8a8e7d1978d07e3c156ad4a7038d4aaecf5e711b79736e2670887b28"
+      },
+      "source_pin": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "test_selectors": "MagicAiKarnArgentDefenderTest,GameSimulationTest#testHushbringer"
+    },
+    "xmage": {
+      "adapter_sha256": "252c3ab3ffe72888e65f02d31516af2b550d7cc802a4dc8673add1557e052487",
+      "archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "authored_passed": 6,
+      "original_methods": {
+        "testHushbringer": "passed",
+        "testInteractionWithToporOrb": "passed",
+        "testMoonshadow": "passed",
+        "testPitDweller": "passed",
+        "testWallOfOmens": "passed",
+        "test_OneOrMoreTokensEnter": "passed"
+      },
+      "raw_directory": "xmage-final",
+      "reports_sha256": {
+        "TEST-org.mage.test.cards.abilities.keywords.PersistTest.xml": "276e8d49c5232e99ecfbdba481012369b9b963cd264f386db7bd65cd2e157c47",
+        "TEST-org.mage.test.cards.replacement.TorporOrbTest.xml": "86998167ba3b620474536ed3c9e65516d91e37b81fa5c0c673918a2006313224",
+        "TEST-org.mage.test.magicai.MagicAiKarnArgentDefenderTest.xml": "b85f2de8916971703eec1b5bd8f2f92c7b1c4c58a2dda8c8e286082eb128601a"
+      },
+      "source_pin": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "test_selectors": "MagicAiKarnArgentDefenderTest,TorporOrbTest,PersistTest#testInteractionWithToporOrb"
+    }
+  },
+  "native_exact_matches": {
+    "forge": 6,
+    "xmage": 6
+  },
+  "protected_historical_evidence_and_generated_blocks_match_base": true,
+  "remaining_acceptance": [
+    "Independent C03 card-owner adjudication and remaining applicability review",
+    "Production play admission and live graphical acceptance",
+    "A01 full-roster paired matches, sideboarding, worker-count parity and resume"
+  ],
+  "replay": {
+    "byte_identical_repeats": {
+      "projections": 6,
+      "sessions": 10
+    },
+    "cli_sha256": {
+      "mtg-desktop": "db524a0709923b32f0c111aafcda55b7ca87f0a2a70fe11f87e4afab020649b8",
+      "mtg-runner": "1b2a1fa8dd3f059c7787ffb4209ad4be5a5f812b167aea2f4784639585998e4a"
+    },
+    "content_sha256": {
+      "artifact-One": "cf96b43fbf7e87b95503e1a1393143bd9ccbe9f837580da0bed768b4762c4c53",
+      "artifact-Two": "cf96b43fbf7e87b95503e1a1393143bd9ccbe9f837580da0bed768b4762c4c53",
+      "copy-and-ability-loss-One": "5a2d79499b0a6f85d0b25c5411517faf43b0d93997e54f277f5fac99bcea0960",
+      "copy-and-ability-loss-Two": "5a2d79499b0a6f85d0b25c5411517faf43b0d93997e54f277f5fac99bcea0960",
+      "creature-One": "5a2d79499b0a6f85d0b25c5411517faf43b0d93997e54f277f5fac99bcea0960",
+      "creature-Two": "5a2d79499b0a6f85d0b25c5411517faf43b0d93997e54f277f5fac99bcea0960",
+      "enchantment-One": "5a2d79499b0a6f85d0b25c5411517faf43b0d93997e54f277f5fac99bcea0960",
+      "enchantment-Two": "5a2d79499b0a6f85d0b25c5411517faf43b0d93997e54f277f5fac99bcea0960",
+      "timing-and-tokens-One": "5a2d79499b0a6f85d0b25c5411517faf43b0d93997e54f277f5fac99bcea0960",
+      "timing-and-tokens-Two": "5a2d79499b0a6f85d0b25c5411517faf43b0d93997e54f277f5fac99bcea0960"
+    },
+    "desktop_perspectives_verified": 216,
+    "engine_source_hash": "4786de70cc8f07f05f15da9529a007231124053315be525c3ec24ceee86257bf",
+    "inspections_verified": 8,
+    "recording_sha256": {
+      "artifact-One.json": "6029859b2f65c9b5e9473ca2536f0c505e387698c6356c24036912901c2d12f1",
+      "artifact-Two.json": "3058465e0f5d2c185b5971a9c1c2f1f044da885e18078d2cfc90af1e0a424962",
+      "copy-and-ability-loss-One.json": "c5c58dbb72c36a651c23968fcdd98a2ed91c017dcb563ea9bb8a4e14513ede0c",
+      "copy-and-ability-loss-Two.json": "c396ad6de2701cd05b59eca1a6731a97bc3e3891f53b786cc2b9b9d39a96a2e3",
+      "creature-One.json": "6eb71562603a774d626af382f06a0c55a82b072c6acf1ca324831ac9158252b2",
+      "creature-Two.json": "ce51e78820b235320b1492fcf3ec2b0d67f0085ff178f0affbad979e3bec7b00",
+      "enchantment-One.json": "8bf0940e531e7d9135f130ddcb61261cb15c5a1d59ade89d4bb6fca02925dace",
+      "enchantment-Two.json": "0c1af00f30c24d705553036d9af396f7bf310c1badb87253c1a01f805011b79b",
+      "timing-and-tokens-One.json": "bcdfc90d68ad0b6ef5f95746186e06259a29920c8ae09c9da03be9715a65bf8f",
+      "timing-and-tokens-Two.json": "171ba78897fe9f7fc1878ad65f19e2e1d48a36298217a59c968fcd2018bd8691"
+    },
+    "rules_verified": 8,
+    "schema": 60,
+    "session_rules_verified": 10,
+    "tampered_payloads_rejected": 4
+  },
+  "test_focus": {
+    "build_lock": "Exclusive flock on Git-common magic-ai-serial-build.lock",
+    "display": "Host display, session bus and compositor endpoints cleared",
+    "input": "In-process Session decisions, headless test scripts, and in-memory egui/AccessKit tests",
+    "policy": "docs/TEST_FOCUS_POLICY.md",
+    "reference_engines": "Headless disposable JVMs, isolated Maven caches, Java homes and XDG directories"
+  },
+  "validation": {
+    "cards-replay": {
+      "ignored": 0,
+      "log_sha256": "5c80a1e840b9e2cdd345c4486c8a9a2d44fa51bef565c98baa9583127d529a0c",
+      "passed": 258
+    },
+    "clippy_all_targets_warnings_denied": "passed",
+    "desktop-forms": {
+      "ignored": 0,
+      "log_sha256": "b53d0768090c9895ac45f37b38109f54d62fbdfb9d312c62726c7034544e37bd",
+      "passed": 41
+    },
+    "entry-regressions": {
+      "ignored": 0,
+      "log_sha256": "5edced291a903fb80c7ec9d738819ee16e5c5a67567a4b283a0ccc2df7abf17d",
+      "passed": 20
+    },
+    "frozen_s02_verified": true,
+    "generated_c03_files_verified": 846,
+    "historical-catalogue": {
+      "ignored": 0,
+      "log_sha256": "46d06f782555e652e0f0b9d34625a47d04e14900dc39caa302a8e1c307766a86",
+      "passed": 27
+    },
+    "historical_a01_audits": [
+      "artifacts/a01-registry-gap-0vPRbn/gaps.json: OK",
+      "artifacts/a01-registry-current-iP65lO/gaps.json: OK"
+    ],
+    "historical_source_bindings_verified": 94,
+    "logs_sha256": {
+      "c03.log": "9a34e4f2ece79c2c6a8fe4970351347b55f08998541645baf53afee2b3753367",
+      "cards-replay.log": "5c80a1e840b9e2cdd345c4486c8a9a2d44fa51bef565c98baa9583127d529a0c",
+      "cargo-version.log": "14ab5dfd23578f447306a242015826f1669cdcb09ea7c3773c0aed7e33b803fc",
+      "checks.log": "682770e18b348cf37e7c875ad780a5ebc86adc46ad8e5f536aff63f7bdc90bc4",
+      "cli-build-early.log": "35e10a66bdf3e3ebb4252a5590558a2985c7c93f0d950f1237a0fdf17b5e9522",
+      "cli-build.log": "7a3a64f3dd9f9623a1d3f7f5f9514d8523b71d22279a8516e2b2a58a76b1561c",
+      "clippy.log": "b48cf98d8cca6359c79e620c13a60906d0fb10710d23c89438f41d5a49f0519a",
+      "desktop-forms.log": "b53d0768090c9895ac45f37b38109f54d62fbdfb9d312c62726c7034544e37bd",
+      "entry-regressions.log": "5edced291a903fb80c7ec9d738819ee16e5c5a67567a4b283a0ccc2df7abf17d",
+      "fmt.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "forge-final.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "forge-first.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "forge-second.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "freeze.log": "bdc8cd9729634c8da227111217797615486d5b283bbf364115396f9b884b20d7",
+      "historical-a01.log": "0945feb8c1139b7ca301de1d9e0d6ed4acc9a2f3c0b7cd96e113eaca121574af",
+      "historical-catalogue.log": "46d06f782555e652e0f0b9d34625a47d04e14900dc39caa302a8e1c307766a86",
+      "historical-coverage-final.log": "6aefc63ed127804265f4444669ff14ccc35f6e932d7b0cfa1207b4414165ecdb",
+      "historical-coverage.log": "dd1959bc33cfbf9b2034fcbe9649f9234bace128ebaaa3165c03bde6004eca58",
+      "implementation-sources.log": "ccb72ecbf6145846cf6f3b88964a4b0d1f1bf4323bcef8126a9b9a897f7db0ca",
+      "python-tests-bound.log": "99a37eeb35dd4c87ed5bd10979d2615a45b744df76d0501007f33ba98f740323",
+      "python-tests-final.log": "95d4bead72ade733927f1887bb8746845e747875a34c20a2fe02d5e15046336b",
+      "python-tests.log": "bd0fd55a8cd21d7487f9c226cd775af29cf82e19e7fbd9ae6915dded6e6c965e",
+      "repeat-diff.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "replay-cli.log": "1c625db6493b5417e07ebc2cc1a77796cd840f1db4efeeb94d1c963123ed2b07",
+      "rust-copy-corrected.log": "aa114c13c424ab46aa254e713f25da37b35ff54da212f5fce7c77a8df88b1c01",
+      "rust-final.log": "8e83a638d5438bfceaf57eb9559aaed10d3cc184a628e93a490addc65bd5525c",
+      "rust-first.log": "2fd401c3054203fb01b5d22f25849b6fc7f3f12ced974b45fb6e4baab3b417d5",
+      "rust-repeat.log": "58b6820d80009898f363b3e3866fc080bf91f851833922fa1a8321b0c99c60d8",
+      "rustc-version.log": "5ceb9590041aa7c7fac067f941fef4ba7b210666dd5d363a2fa298b490f3cd5e",
+      "workspace-libraries.log": "abf83b4fef2a7287e771b9abd2956a2323abfdcb65beb739ecec1f569ef326fa",
+      "xmage-final.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "xmage-first.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "xmage-second.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "python_controls_passed": 23,
+    "rust-final": {
+      "ignored": 0,
+      "log_sha256": "8e83a638d5438bfceaf57eb9559aaed10d3cc184a628e93a490addc65bd5525c",
+      "passed": 3
+    },
+    "rust-repeat": {
+      "ignored": 0,
+      "log_sha256": "58b6820d80009898f363b3e3866fc080bf91f851833922fa1a8321b0c99c60d8",
+      "passed": 3
+    },
+    "rustfmt": "passed",
+    "workspace-libraries": {
+      "ignored": 8,
+      "log_sha256": "abf83b4fef2a7287e771b9abd2956a2323abfdcb65beb739ecec1f569ef326fa",
+      "passed": 607
+    }
+  },
+  "whole_card_qualification_granted": false
+}

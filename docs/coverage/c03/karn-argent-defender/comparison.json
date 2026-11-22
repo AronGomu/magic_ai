@@ -1,0 +1,75 @@
+{
+  "cases": {
+    "artifact-One": {
+      "differences": {
+        "forge": {},
+        "xmage": {}
+      },
+      "projection_sha256": {
+        "forge": "07a213e95c21ed0b712a3af7c116de524e4664be7624dd113f47313c238c7768",
+        "rust": "1fabe54bf56595df82f35fb88f2510bcbe08766abfeb8cf6ffd7b196acc6092b",
+        "xmage": "07a213e95c21ed0b712a3af7c116de524e4664be7624dd113f47313c238c7768"
+      }
+    },
+    "artifact-Two": {
+      "differences": {
+        "forge": {},
+        "xmage": {}
+      },
+      "projection_sha256": {
+        "forge": "07a213e95c21ed0b712a3af7c116de524e4664be7624dd113f47313c238c7768",
+        "rust": "1fabe54bf56595df82f35fb88f2510bcbe08766abfeb8cf6ffd7b196acc6092b",
+        "xmage": "07a213e95c21ed0b712a3af7c116de524e4664be7624dd113f47313c238c7768"
+      }
+    },
+    "creature-One": {
+      "differences": {
+        "forge": {},
+        "xmage": {}
+      },
+      "projection_sha256": {
+        "forge": "efbaf331a6de938435c8e3c33a8e08037603c8bf0995120eb7e0441184ee7822",
+        "rust": "0c5fdcb4bead73dccdac6db5fc536d4b20544781ecab31f50300946c915d9ecd",
+        "xmage": "efbaf331a6de938435c8e3c33a8e08037603c8bf0995120eb7e0441184ee7822"
+      }
+    },
+    "creature-Two": {
+      "differences": {
+        "forge": {},
+        "xmage": {}
+      },
+      "projection_sha256": {
+        "forge": "efbaf331a6de938435c8e3c33a8e08037603c8bf0995120eb7e0441184ee7822",
+        "rust": "0c5fdcb4bead73dccdac6db5fc536d4b20544781ecab31f50300946c915d9ecd",
+        "xmage": "efbaf331a6de938435c8e3c33a8e08037603c8bf0995120eb7e0441184ee7822"
+      }
+    },
+    "enchantment-One": {
+      "differences": {
+        "forge": {},
+        "xmage": {}
+      },
+      "projection_sha256": {
+        "forge": "a4bd28c48dac5170e32bfa0ee1303b135a2ae77c079a0d78099516301c08c0f6",
+        "rust": "820c4690580d94d401fa5fd54c71b938fdee324e920882ee10aab9cbe0c1a9a7",
+        "xmage": "a4bd28c48dac5170e32bfa0ee1303b135a2ae77c079a0d78099516301c08c0f6"
+      }
+    },
+    "enchantment-Two": {
+      "differences": {
+        "forge": {},
+        "xmage": {}
+      },
+      "projection_sha256": {
+        "forge": "a4bd28c48dac5170e32bfa0ee1303b135a2ae77c079a0d78099516301c08c0f6",
+        "rust": "820c4690580d94d401fa5fd54c71b938fdee324e920882ee10aab9cbe0c1a9a7",
+        "xmage": "a4bd28c48dac5170e32bfa0ee1303b135a2ae77c079a0d78099516301c08c0f6"
+      }
+    }
+  },
+  "exact_matches": {
+    "forge": 6,
+    "xmage": 6
+  },
+  "fixture_sha256": "d4eb3baf0eb0f79fb6a41cdfcb7bcd95b052688aa30bdaf3602bcaf61518a11e"
+}

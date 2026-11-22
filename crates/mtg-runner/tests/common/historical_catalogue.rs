@@ -28,6 +28,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Ghost Vacuum",
         "Hexing Squelcher",
         "Invoke the Winds",
+        "Karn, Argent Defender",
         "Into the Flood Maw",
         "Lazotep Plating",
         "Meltdown",

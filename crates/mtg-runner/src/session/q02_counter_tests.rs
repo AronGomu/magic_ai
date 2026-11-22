@@ -42,6 +42,8 @@ mod grafdiggers_cage;
 mod hexing_squelcher;
 #[path = "into_the_flood_maw_tests.rs"]
 mod into_the_flood_maw;
+#[path = "karn_argent_defender_tests.rs"]
+mod karn_argent_defender;
 #[path = "meltdown_tests.rs"]
 mod meltdown;
 #[path = "q02_mistrise_originals.rs"]
