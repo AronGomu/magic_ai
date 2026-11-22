@@ -114,6 +114,34 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             }],
         )
         .expect("valid nonbasic land subtype effect");
+        let harbinger = "Harbinger of the Seas";
+        defs.insert(
+            harbinger.into(),
+            Definition::Creature {
+                additional_types: Default::default(),
+                cost: ManaCost {
+                    generic: 1,
+                    required: [0, 2, 0, 0, 0, 0],
+                    ..Default::default()
+                },
+                stats: Stats::Fixed {
+                    power: 2,
+                    toughness: 2,
+                },
+                keywords: Default::default(),
+                abilities: Default::default(),
+            },
+        );
+        defs.set_creature_subtypes(harbinger, ["Merfolk".into(), "Wizard".into()])
+            .expect("valid creature subtypes");
+        defs.set_continuous_effects(
+            harbinger,
+            vec![StaticEffect {
+                selection: Selection::NonbasicLands,
+                changes: vec![Change::SetBasicLandTypes([BasicLandType::Island].into())],
+            }],
+        )
+        .expect("valid nonbasic land subtype effect");
         let ward = WardCost::Life(2);
         let squelcher = "Hexing Squelcher";
         defs.insert(
