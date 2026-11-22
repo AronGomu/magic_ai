@@ -1,4 +1,5 @@
 //! Human-editable typed choices. The engine remains the final legality check.
+use crate::ui::activation_effect_label;
 use eframe::egui::{self, Ui};
 use mtg_core::{ObjectId, Player, game::*};
 use mtg_policy::match_play;
@@ -196,15 +197,6 @@ fn names(frame: &Frame, prompt: &Prompt) -> BTreeMap<ObjectId, String> {
     }
     result
 }
-pub(crate) fn activation_effect_label(instructions: &[Instruction]) -> Option<String> {
-    Some(match instructions {
-        [Instruction::ExileOpponentsGraveyards] => "Exile each opponent's graveyard".into(),
-        [Instruction::Draw { count: 1 }] => "Draw a card".into(),
-        [Instruction::Draw { count }] => format!("Draw {count} cards"),
-        _ => return None,
-    })
-}
-
 fn spell_name(s: &Spell) -> String {
     match &s.kind {
         SpellKind::PlayerTrigger { ability } => format!("{} — triggered ability", ability.name()),

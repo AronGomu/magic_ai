@@ -1,10 +1,9 @@
 //! Native replay-board spike. Rules execution stays behind the verified model.
-use crate::decisions::activation_effect_label;
 use crate::replay::{Content, GameFrame, GamePrompt, Inspection, Position, Replay};
 use eframe::egui::{self, Color32, RichText, Ui};
 use mtg_core::{
     ObjectId, Player, PublicObject, Zone,
-    game::{Action, Effect, Progress, SpellKind, Step, Target, View},
+    game::{Action, Effect, Instruction, Progress, SpellKind, Step, Target, View},
 };
 use mtg_policy::match_play;
 use mtg_runner::matches::Phase;
@@ -19,6 +18,15 @@ const TABLE: Color32 = Color32::from_rgb(26, 48, 43);
 const INK: Color32 = Color32::from_rgb(235, 231, 216);
 const MUTED: Color32 = Color32::from_rgb(166, 181, 179);
 const ACCENT: Color32 = Color32::from_rgb(231, 190, 112);
+
+pub(crate) fn activation_effect_label(instructions: &[Instruction]) -> Option<String> {
+    Some(match instructions {
+        [Instruction::ExileOpponentsGraveyards] => "Exile each opponent's graveyard".into(),
+        [Instruction::Draw { count: 1 }] => "Draw a card".into(),
+        [Instruction::Draw { count }] => format!("Draw {count} cards"),
+        _ => return None,
+    })
+}
 
 pub fn configure(ctx: &egui::Context) {
     ctx.set_theme(egui::Theme::Dark);
