@@ -10,6 +10,7 @@ import mage.cards.Cards;
 import mage.constants.PhaseStep;
 import mage.constants.Zone;
 import mage.game.Game;
+import mage.game.events.TableEvent;
 import mage.game.stack.Spell;
 import mage.players.Player;
 import org.junit.Test;
@@ -75,6 +76,18 @@ public class MagicAiCabalTherapyTest extends CardTestPlayerBase {
         JsonObject result = new JsonObject();
         UUID[] physical = new UUID[1];
         int[] counters = new int[2];
+        List<String> revealed = new ArrayList<>();
+        currentGame.addTableEventListener(event -> {
+            if (event.getEventType() == TableEvent.EventType.INFO && event.getMessage().contains(" reveals ")) {
+                Game game = currentGame;
+                assertTrue(revealed.isEmpty());
+                assertEquals(choice, game.getState().getValue(physical[0].toString() + ChooseACardNameEffect.INFO_KEY));
+                // XMage clears the revealed-card window by the next priority checkpoint.
+                revealed.addAll(game.getState().getRevealed().values().stream()
+                        .flatMap(cards -> cards.getCards(game).stream()).map(Card::getName)
+                        .sorted().collect(Collectors.toList()));
+            }
+        });
         runCode("Therapy before announcement", 1, MAIN, actor, (info, player, game) -> {
             physical[0] = (flashback ? player.getGraveyard() : player.getHand()).getCards(game).stream()
                     .filter(card -> card.getName().equals(THERAPY)).findFirst().orElseThrow(() -> new AssertionError(THERAPY)).getId();
@@ -114,10 +127,8 @@ public class MagicAiCabalTherapyTest extends CardTestPlayerBase {
             Zone destination = game.getState().getZone(physical[0]);
             String chosen = (String) game.getState().getValue(physical[0].toString() + ChooseACardNameEffect.INFO_KEY);
             assertEquals(choice, chosen);
-            List<String> revealed = game.getState().getRevealed().values().stream()
-                    .flatMap(cards -> cards.getCards(game).stream()).map(Card::getName).sorted().collect(Collectors.toList());
             Gson gson = new Gson();
-            result.addProperty("destination", destination.name());
+            result.addProperty("destination", destination == Zone.EXILED ? "EXILE" : destination.name());
             result.addProperty("named", chosen);
             result.add("revealed", gson.toJsonTree(revealed));
             result.add("hand", gson.toJsonTree(names(handOwner.getHand(), game)));
