@@ -104,7 +104,6 @@ public class MagicAiCabalTherapyTest extends AITest {
                 ? original.getAllPossibleAbilities(actor, false).stream().filter(SpellAbility::isFlashback)
                     .findFirst().orElseThrow()
                 : original.getFirstSpellAbility();
-        long originalTimestamp = original.getGameTimestamp();
         SpellAbility announced = announce(game, actor, ability, playing -> {
             var discard = playing.getSubAbility();
             assertTrue(discard.canTarget(target));
@@ -113,7 +112,9 @@ public class MagicAiCabalTherapyTest extends AITest {
         Card stacked = announced.getHostCard();
         long stackTimestamp = stacked.getGameTimestamp();
         assertEquals(stacked.getId(), original.getId());
-        assertNotEquals(stackTimestamp, originalTimestamp);
+        // Forge creates a new stack object while retaining the prior game timestamp.
+        assertNotSame(stacked, original);
+        assertTrue(actor.getCardsIn(origin, THERAPY).isEmpty());
         assertTrue(stacked.isInZone(ZoneType.Stack));
         assertNull(chosen.get());
         assertTrue(revealed.get().isEmpty());
