@@ -3,6 +3,7 @@
 //! `evaluate_runtime`, which derives and reevaluates dependencies from predicates
 //! and source-ability existence after each application.
 use super::*;
+use std::num::NonZeroU16;
 
 pub(super) const DEVOID: &str = "Devoid";
 
@@ -90,6 +91,13 @@ pub enum Change {
     GrantWard(WardCost),
     BaseStats(i32, i32),
     ModifyStats(i16, i16),
+    /// Apply the bonus once per full group of cards in the affected object's
+    /// current controller's graveyard.
+    ModifyStatsPerControllerGraveyard {
+        cards: NonZeroU16,
+        power: i16,
+        toughness: i16,
+    },
     SwitchStats,
 }
 impl Change {
@@ -109,7 +117,9 @@ impl Change {
             Self::Colors(_) | Self::AddColors(_) => Layer::Color,
             Self::RemoveAbilities | Self::Ability(_) | Self::GrantWard(_) => Layer::Ability,
             Self::BaseStats(..) => Layer::BaseStats,
-            Self::ModifyStats(..) => Layer::ModifyStats,
+            Self::ModifyStats(..) | Self::ModifyStatsPerControllerGraveyard { .. } => {
+                Layer::ModifyStats
+            }
             Self::SwitchStats => Layer::SwitchStats,
         }
     }
@@ -122,12 +132,16 @@ impl Change {
     }
 
     /// Returns whether a land type was set, for deriving its mana in layer 4.
-    fn apply(&self, value: &mut Characteristics) -> Result<bool, LayerError> {
+    fn apply(
+        &self,
+        value: &mut Characteristics,
+        graveyard_sizes: Option<[usize; 2]>,
+    ) -> Result<bool, LayerError> {
         match self {
             Self::Batch(changes) => {
                 let mut set_land_types = false;
                 for change in changes {
-                    set_land_types |= change.apply(value)?;
+                    set_land_types |= change.apply(value, graveyard_sizes)?;
                 }
                 return Ok(set_land_types);
             }
@@ -191,16 +205,23 @@ impl Change {
             Self::GrantWard(cost) => value.granted_wards.push(*cost),
             Self::BaseStats(p, t) => value.stats = Some((*p, *t)),
             Self::ModifyStats(p, t) => {
-                if let Some(stats) = &mut value.stats {
-                    stats.0 = stats
-                        .0
-                        .checked_add(i32::from(*p))
-                        .ok_or(LayerError::StatOverflow)?;
-                    stats.1 = stats
-                        .1
-                        .checked_add(i32::from(*t))
-                        .ok_or(LayerError::StatOverflow)?;
-                }
+                modify_stats(value, i32::from(*p), i32::from(*t))?;
+            }
+            Self::ModifyStatsPerControllerGraveyard {
+                cards,
+                power,
+                toughness,
+            } => {
+                let size =
+                    graveyard_sizes.ok_or(LayerError::InvalidChange)?[value.controller.index()];
+                let groups = i32::try_from(size / usize::from(cards.get()))
+                    .map_err(|_| LayerError::StatOverflow)?;
+                let bonus = |amount| {
+                    groups
+                        .checked_mul(i32::from(amount))
+                        .ok_or(LayerError::StatOverflow)
+                };
+                modify_stats(value, bonus(*power)?, bonus(*toughness)?)?;
             }
             Self::SwitchStats => {
                 if let Some((p, t)) = &mut value.stats {
@@ -211,6 +232,15 @@ impl Change {
         Ok(false)
     }
 }
+
+fn modify_stats(value: &mut Characteristics, power: i32, toughness: i32) -> Result<(), LayerError> {
+    if let Some((p, t)) = &mut value.stats {
+        *p = p.checked_add(power).ok_or(LayerError::StatOverflow)?;
+        *t = t.checked_add(toughness).ok_or(LayerError::StatOverflow)?;
+    }
+    Ok(())
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Affected {
     Objects(BTreeSet<ObjectId>),
@@ -261,23 +291,25 @@ pub enum LayerError {
 /// Re-evaluate from immutable base values every time, never from the prior result.
 /// Printed Devoid applies before other layer-5 effects. Other CDA effects,
 /// copy/text substitution, dependency discovery and duration/control readiness
-/// are caller obligations.
+/// are caller obligations. Graveyard-size modifiers require the runtime's
+/// card counts, which are absent from these characteristic-only inputs.
 pub fn evaluate(
     base: &BTreeMap<ObjectId, Characteristics>,
     components: &[Component],
 ) -> Result<BTreeMap<ObjectId, Characteristics>, LayerError> {
-    evaluate_impl(base, components, false)
+    evaluate_impl(base, components, None)
 }
 pub(super) fn evaluate_runtime(
     base: &BTreeMap<ObjectId, Characteristics>,
     components: &[Component],
+    graveyard_sizes: [usize; 2],
 ) -> Result<BTreeMap<ObjectId, Characteristics>, LayerError> {
-    evaluate_impl(base, components, true)
+    evaluate_impl(base, components, Some(graveyard_sizes))
 }
 fn evaluate_impl(
     base: &BTreeMap<ObjectId, Characteristics>,
     components: &[Component],
-    infer: bool,
+    graveyard_sizes: Option<[usize; 2]>,
 ) -> Result<BTreeMap<ObjectId, Characteristics>, LayerError> {
     let mut seen = BTreeSet::new();
     let mut identities = BTreeMap::new();
@@ -334,7 +366,7 @@ fn evaluate_impl(
             let mut inferred: Vec<Component> = pending.values().map(|c| (*c).clone()).collect();
             // Supported selectors/guards never inspect P/T. Do not evaluate
             // hypothetical arithmetic orders merely to discover dependencies.
-            if infer && layer < Layer::BaseStats {
+            if graveyard_sizes.is_some() && layer < Layer::BaseStats {
                 for first in &mut inferred {
                     let before = plan(first, &values, &started, &affected_sets);
                     for second in pending
@@ -344,7 +376,9 @@ fn evaluate_impl(
                         let mut after = values.clone();
                         if let Some(ids) = plan(second, &values, &started, &affected_sets) {
                             for id in ids {
-                                second.change.apply(after.get_mut(&id).unwrap())?;
+                                second
+                                    .change
+                                    .apply(after.get_mut(&id).unwrap(), graveyard_sizes)?;
                             }
                         }
                         if before != plan(first, &after, &started, &affected_sets) {
@@ -380,7 +414,7 @@ fn evaluate_impl(
             started.insert(c.effect);
             for id in affected {
                 let value = values.get_mut(&id).unwrap();
-                if c.change.apply(value)? {
+                if c.change.apply(value, graveyard_sizes)? {
                     lands_with_set_types.insert(id);
                 }
             }

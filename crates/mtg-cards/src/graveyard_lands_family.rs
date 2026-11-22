@@ -1,5 +1,9 @@
 //! Graveyard, legendary and land controlled definitions.
 use mtg_core::game::*;
+use mtg_core::game::{
+    continuous::{Selection, StaticEffect},
+    layers::Change,
+};
 
 pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
     static FAMILY: std::sync::OnceLock<crate::registration::DefinitionFamily> =
@@ -118,6 +122,42 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                 ability: mtg_core::game::EntryTrigger::Instructions(vec![Instruction::Mill {
                     count: 3,
                 }]),
+            }],
+        )
+        .unwrap();
+        let manipulator = "Dark Matter Manipulator";
+        defs.insert(
+            manipulator.into(),
+            Definition::Creature {
+                additional_types: Default::default(),
+                cost: ManaCost {
+                    required: [0, 0, 1, 0, 0, 0],
+                    ..Default::default()
+                },
+                stats: Stats::Fixed {
+                    power: 1,
+                    toughness: 2,
+                },
+                keywords: Default::default(),
+                abilities: CreatureAbilities {
+                    enter_triggers: vec![EntryTrigger::Instructions(vec![Instruction::Mill {
+                        count: 3,
+                    }])],
+                    ..Default::default()
+                },
+            },
+        );
+        defs.set_creature_subtypes(manipulator, ["Human".into(), "Warlock".into()])
+            .unwrap();
+        defs.set_continuous_effects(
+            manipulator,
+            vec![StaticEffect {
+                selection: Selection::Source,
+                changes: vec![Change::ModifyStatsPerControllerGraveyard {
+                    cards: std::num::NonZeroU16::new(7).unwrap(),
+                    power: 2,
+                    toughness: 0,
+                }],
             }],
         )
         .unwrap();

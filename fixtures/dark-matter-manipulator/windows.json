@@ -1,0 +1,9 @@
+[
+  {"name":"under-seven","graveyard":3,"opponent_graveyard":14,"library":["Island","Ponder","Mountain","Brainstorm"],"power_before_mill":1,"power_after_mill":1},
+  {"name":"cross-seven-and-exile","graveyard":4,"opponent_graveyard":14,"library":["Island","Ponder","Mountain","Brainstorm"],"power_before_mill":1,"power_after_mill":3,"crypt":true},
+  {"name":"under-fourteen","graveyard":10,"opponent_graveyard":0,"library":["Island","Ponder","Mountain","Brainstorm"],"power_before_mill":3,"power_after_mill":3},
+  {"name":"cross-fourteen-short-library","graveyard":13,"opponent_graveyard":0,"library":["Ponder"],"power_before_mill":3,"power_after_mill":5},
+  {"name":"empty-library","graveyard":7,"opponent_graveyard":0,"library":[],"power_before_mill":3,"power_after_mill":3},
+  {"name":"voidwalker-replacement","graveyard":4,"opponent_graveyard":14,"library":["Island","Ponder","Mountain","Brainstorm"],"power_before_mill":1,"power_after_mill":1,"voidwalker":true},
+  {"name":"change-controller","graveyard":4,"opponent_graveyard":14,"library":["Island","Ponder","Mountain","Brainstorm"],"power_before_mill":1,"power_after_mill":3,"change_controller":true}
+]

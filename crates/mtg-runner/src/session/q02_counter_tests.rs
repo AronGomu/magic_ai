@@ -28,6 +28,8 @@ mod counterbalance;
 mod cursed_totem;
 #[path = "damping_sphere_tests.rs"]
 mod damping_sphere;
+#[path = "dark_matter_manipulator_tests.rs"]
+mod dark_matter_manipulator;
 #[path = "q02_daze_windows.rs"]
 mod daze_windows;
 #[path = "delver_tests.rs"]

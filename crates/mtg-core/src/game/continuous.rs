@@ -685,7 +685,11 @@ pub(super) fn evaluate_state(
             &[Change::ModifyStats(1, 1)],
         )?;
     }
-    let types = layers::evaluate_runtime(&base, &components).map_err(error)?;
+    let mut graveyard_sizes = [0; 2];
+    for card in characteristics::graveyard_cards(state, None) {
+        graveyard_sizes[card.owner.index()] += 1;
+    }
+    let types = layers::evaluate_runtime(&base, &components, graveyard_sizes).map_err(error)?;
     let grave = |owner: Option<Player>| {
         characteristics::graveyard_cards(state, owner)
             .flat_map(|o| types[&o.id].types.iter().copied())
@@ -812,7 +816,8 @@ pub(super) fn evaluate_state(
             )?;
         }
     }
-    let mut values = layers::evaluate_runtime(&base, &components).map_err(error)?;
+    let mut values =
+        layers::evaluate_runtime(&base, &components, graveyard_sizes).map_err(error)?;
     for (id, value) in &mut values {
         if value.zone != Zone::Battlefield && value.controller != state.objects[id].controller {
             return Err(Error::Unsupported(
