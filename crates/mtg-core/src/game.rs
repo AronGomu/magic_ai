@@ -1319,6 +1319,9 @@ pub struct PriorityPrompt {
     #[serde(default)]
     pub divided_damage_spells: Vec<ObjectId>,
     pub creature_spells: Vec<ObjectId>,
+    /// Creature spells cast normally from the graveyard using an origin permission.
+    #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
+    pub graveyard_creature_casts: BTreeSet<ObjectId>,
     pub untargeted_spells: Vec<ObjectId>,
     /// Announced Adventure names for the corresponding targeted or untargeted spells.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
@@ -1826,6 +1829,7 @@ impl<'a> Game<'a> {
             split_spells: vec![],
             divided_damage_spells: vec![],
             creature_spells: vec![],
+            graveyard_creature_casts: BTreeSet::new(),
             untargeted_spells: vec![],
             adventure_spells: BTreeMap::new(),
             lands: vec![],
@@ -2001,11 +2005,11 @@ impl<'a> Game<'a> {
                     prompt.split_spells.push(*id);
                 }
                 Definition::Creature { .. } => {
-                    if self
-                        .creature_cast_prompt_for_payment(actor, *id, staged)
-                        .is_ok()
-                    {
+                    if let Ok(cast) = self.creature_cast_prompt_for_payment(actor, *id, staged) {
                         prompt.creature_spells.push(*id);
+                        if object.zone == Zone::Graveyard && cast.escape.is_none() {
+                            prompt.graveyard_creature_casts.insert(*id);
+                        }
                     }
                     if let Some(name) = self.definitions.adventure(&object.card) {
                         match self.definitions[name] {

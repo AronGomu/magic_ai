@@ -3762,11 +3762,23 @@ fn hogaak_form_combines_convoke_and_delve_without_mana_in_both_seats() {
                         game: Some(game.observe(actor)),
                         prompt: None,
                     },
-                    initial: Prompt::CreatureCast(game.creature_cast_prompt(actor, spell).unwrap()),
+                    initial: Prompt::Priority(game.priority_prompt(actor).unwrap()),
                     payment: None,
                     output: None,
                 },
             );
+        h.run();
+        click(
+            &mut h,
+            Role::Button,
+            "Cast from graveyard: Hogaak, Arisen Necropolis",
+        );
+        assert!(matches!(
+            h.state_mut().output.take(),
+            Some(Intent::Query(Query::CreatureCast(id))) if id == spell
+        ));
+        h.state_mut().initial =
+            Prompt::CreatureCast(game.creature_cast_prompt(actor, spell).unwrap());
         h.run();
         click(&mut h, Role::Button, "Choose convoke payment");
         let Some(Intent::Query(Query::ManaPayment { action, abilities })) =

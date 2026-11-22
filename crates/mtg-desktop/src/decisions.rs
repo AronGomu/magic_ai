@@ -1310,13 +1310,18 @@ impl Form {
                 for (group, ids, query) in groups {
                     for id in *ids {
                         let query = query(*id);
-                        let group = if matches!(query, Query::CreatureCast(_))
-                            && frame.game.as_ref().is_some_and(|view| {
+                        let group = if matches!(query, Query::CreatureCast(_)) {
+                            if p.graveyard_creature_casts.contains(id) {
+                                "Cast from graveyard"
+                            } else if frame.game.as_ref().is_some_and(|view| {
                                 view.characteristics
                                     .get(id)
                                     .is_some_and(|card| card.zone == mtg_core::Zone::Graveyard)
                             }) {
-                            "Escape"
+                                "Escape"
+                            } else {
+                                group
+                            }
                         } else {
                             group
                         };
