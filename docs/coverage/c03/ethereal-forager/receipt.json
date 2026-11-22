@@ -1,0 +1,166 @@
+{
+  "base_commit": "a4b49809fc06c373099652a8944090b93c97593f",
+  "focus_isolation": {
+    "build_lock": "Exclusive flock on magic-ai-serial-build.lock in the Git common directory",
+    "desktop": "In-memory egui and AccessKit events, with host display and session variables unset and an isolated XDG runtime directory",
+    "native": "Offline Maven and headless JVM in isolated source, dependency, and user home copies"
+  },
+  "generated_c03_files_verified": 846,
+  "historical_a01_audits": [
+    "4845845bec9a74eeeaf5d5e2490a62081a020642cd39eea6290901aa981afe4c  artifacts/a01-registry-gap-0vPRbn/gaps.json",
+    "11a95fedb1ad389b17b0bd915fc210f6b7003cc1448f64ee5dcd7479c952e855  artifacts/a01-registry-current-iP65lO/gaps.json"
+  ],
+  "identity_audit_sha256": "7a83bdaa05a2f77eace419b7e0ca810c2eb49345d836b95d3642ca43a821a92f",
+  "implementation_commit": "af04be0e85ab0a6e76be9e16f9150007659a0603",
+  "native": {
+    "forge": {
+      "exit": 0,
+      "log_directory": "forge-1",
+      "reference_revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "reference_source_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78  -",
+      "suites": [
+        {
+          "class": "forge.ai.simulation.MagicAiEtherealForagerTest",
+          "failures": 0,
+          "tests": 12
+        }
+      ],
+      "tested_project": [
+        "af04be0e85ab0a6e76be9e16f9150007659a0603",
+        "b91e4bc1e940ec6013470d2999210c0d3d9b4c8e"
+      ]
+    },
+    "xmage": {
+      "exit": 0,
+      "log_directory": "xmage-3",
+      "reference_revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "reference_source_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d  -",
+      "suites": [
+        {
+          "class": "org.mage.test.cards.abilities.keywords.DelveTest",
+          "failures": 0,
+          "tests": 4
+        },
+        {
+          "class": "org.mage.test.cards.continuous.CommandersCastTest",
+          "failures": 0,
+          "tests": 1
+        },
+        {
+          "class": "org.mage.test.magicai.MagicAiEtherealForagerTest",
+          "failures": 0,
+          "tests": 12
+        }
+      ],
+      "tested_project": [
+        "f9f62c50c3bc462712879c0ff03796927fd7e57a",
+        "fb4dce5053d29137cf8ffecaf89bb009db022779"
+      ]
+    }
+  },
+  "native_comparison_sha256": "4bf792887c4bbafcb048ed0752a81e1cb1f30c966e10ed878138ba704ed94049",
+  "play_admission_or_qualification_granted": false,
+  "python_coverage_guards": 17,
+  "raw_archive_sha256": "5f9ea28354cec8c76669cddb30395c12ac48649926ba6274c30fb938996d5500",
+  "recording_sha256": {
+    "bounce-and-recast-One.json": "0c3688ce9ee4eb2fbe4a5d1aeeca2f4e39e484726acbc345fde0a1f4ead0931b",
+    "bounce-and-recast-Two.json": "2e2f747db41524ba54cf13ddfd04776b65b271d603dfcdd4599d28c15bc40e1a",
+    "control-change-One.json": "9d1476134cf7e079b0d4095e6166185807368dc0049c0e35d5b5b531a20b2dc5",
+    "control-change-Two.json": "c93a0b064fcbe0b1aaca850de6f9e06b738f8d298a27de26e3bf7010d6835438",
+    "countered-and-flying-One.json": "d8f40b060e376a1c317c4b4966f53db1ed82814a081a6dc2ffb5a8e898122f6a",
+    "countered-and-flying-Two.json": "d35288ac9ee39144c78a290fa708269b670504c635de2810536f72ce04c54897",
+    "decline-One.json": "4fd333cbc09f8d6d73c1057d9e5a709dbcc2c44d6e22f612ff93578a9cbff92f",
+    "decline-Two.json": "fdba27fc7cb8020ba4b0fd942db54b741af0f5a595b7a88b35f9b8227b0a748f",
+    "lands-only-One.json": "e4db411b812f440c27035770186655747d1633f2cc01ad6dcc4cebb5cbd7fc87",
+    "lands-only-Two.json": "72ade84e68897518e981e8e61506b62489e267e6475964ec120f6a92e501fb24",
+    "mana-only-One.json": "a853a39e93bb69806d3839d0209337b9915e43b43c298a91385d4bc5a1308a16",
+    "mana-only-Two.json": "c5bc73c31b4dad8577efbe43aae31f904659cbb14a38e66c29cefdacfb4c4cee",
+    "return-instant-One.json": "b43c4c35e084a3b55454da3c630514afd36d39359cd67624a86b4bb68c09aa28",
+    "return-instant-Two.json": "ba4dd61b6eddeeb322ad4fb8a15cbab2ccf10c6dbee1699060015a126abd3f07",
+    "return-sorcery-One.json": "b421267d8c06d2461e5afd6db159e30e3aecb88523c3c4ceb64fe5601560a4f3",
+    "return-sorcery-Two.json": "1e3752a7b4ec6a66b727e52aff05c3b4f4aa00d656a0b4b0397d9879d87b83e0",
+    "source-removed-One.json": "1f2db728c450f62b10bc9da455d7b48ca2b28f607cda59afe77c9d7ec939cd79",
+    "source-removed-Two.json": "8b7daac119899d38342d9c7310a7f10e00164106f8b7e41f05d0570771e8068b"
+  },
+  "replay_summary_sha256": "8ddfa1e7ab1ba67975792ab8ce6bae92085c9628b478a209491712173a6b0795",
+  "rust": {
+    "catalogue": {
+      "command": "cargo test --locked --offline -j 4 -p mtg-cards --test family_registration",
+      "exit": 0,
+      "results": [
+        "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s"
+      ]
+    },
+    "cli": {
+      "command": "cargo build --locked --offline -j 4 -p mtg-runner -p mtg-desktop --bins",
+      "exit": 0,
+      "results": []
+    },
+    "clippy": {
+      "command": "cargo clippy --locked --offline -j 4 --workspace --all-targets --all-features -- -D warnings",
+      "exit": 0,
+      "results": []
+    },
+    "delve-unit": {
+      "command": "cargo test --locked --offline -j 4 -p mtg-core --lib delve::tests",
+      "exit": 0,
+      "results": [
+        "test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 335 filtered out; finished in 0.00s"
+      ]
+    },
+    "fmt": {
+      "command": "cargo fmt --all -- --check",
+      "exit": 0,
+      "results": []
+    },
+    "focused": {
+      "command": "env FORAGER_RECORDINGS=/home/aron/.t3/worktrees/Magic_AI/t3-6f4a4aca-6f49db2a077b1cc8/.tmp/magic-ai-ethereal.5WGY4n/final-recordings FORAGER_PROJECTIONS=/home/aron/.t3/worktrees/Magic_AI/t3-6f4a4aca-6f49db2a077b1cc8/.tmp/magic-ai-ethereal.5WGY4n/final-projections cargo test --locked --offline -j 4 -p mtg-runner --lib ethereal_forager",
+      "exit": 0,
+      "results": [
+        "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 199 filtered out; finished in 18.11s"
+      ]
+    },
+    "form-suite": {
+      "command": "cargo test --locked --offline -j 4 -p mtg-desktop --features gui-tests --test decision_forms",
+      "exit": 0,
+      "results": [
+        "test result: ok. 40 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.65s"
+      ]
+    },
+    "libraries": {
+      "command": "cargo test --locked --offline -j 4 --workspace --lib",
+      "exit": 101,
+      "results": [
+        "test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "test result: ok. 342 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s",
+        "test result: FAILED. 1 passed; 6 failed; 8 ignored; 0 measured; 0 filtered out; finished in 20.00s"
+      ]
+    },
+    "libraries-short": {
+      "command": "cargo test --locked --offline -j 4 --workspace --lib",
+      "exit": 0,
+      "results": [
+        "test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "test result: ok. 342 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s",
+        "test result: ok. 7 passed; 0 failed; 8 ignored; 0 measured; 0 filtered out; finished in 2.35s",
+        "test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s",
+        "test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.89s",
+        "test result: ok. 203 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 166.42s"
+      ]
+    },
+    "repeated": {
+      "command": "env FORAGER_RECORDINGS=/home/aron/.t3/worktrees/Magic_AI/t3-6f4a4aca-6f49db2a077b1cc8/.tmp/magic-ai-ethereal.5WGY4n/repeat-recordings FORAGER_PROJECTIONS=/home/aron/.t3/worktrees/Magic_AI/t3-6f4a4aca-6f49db2a077b1cc8/.tmp/magic-ai-ethereal.5WGY4n/repeat-projections cargo test --locked --offline -j 4 -p mtg-runner --lib ethereal_forager",
+      "exit": 0,
+      "results": [
+        "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 199 filtered out; finished in 18.24s"
+      ]
+    },
+    "toolchain": {
+      "command": "cargo -Vv",
+      "exit": 0,
+      "results": []
+    }
+  },
+  "tested_rust_commit": "af04be0e85ab0a6e76be9e16f9150007659a0603",
+  "tested_rust_tree": "b91e4bc1e940ec6013470d2999210c0d3d9b4c8e"
+}
