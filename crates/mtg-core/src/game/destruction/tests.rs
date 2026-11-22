@@ -142,6 +142,76 @@ fn zone(g: &Game<'_>, card: &str) -> Option<Zone> {
 }
 
 #[test]
+fn destruction_life_loss_uses_the_targets_last_battlefield_mana_value() {
+    let mut defs = defs();
+    defs.insert(
+        "removal".into(),
+        Definition::TargetedSpell {
+            cost: ManaCost::default(),
+            timing: SpellTiming::Sorcery,
+            effect: Effect::DestroyOpponentPermanentAndLoseLife {
+                types: [CardType::Creature, CardType::Enchantment].into(),
+            },
+        },
+    );
+    defs.insert(
+        "template".into(),
+        Definition::Creature {
+            cost: ManaCost {
+                generic: 5,
+                ..Default::default()
+            },
+            additional_types: BTreeSet::new(),
+            stats: Stats::Fixed {
+                power: 3,
+                toughness: 3,
+            },
+            keywords: BTreeSet::new(),
+            abilities: Default::default(),
+        },
+    );
+    defs.insert(
+        "payment lock".into(),
+        enchantment([StaticAbility::PlayersCantPayLife].into()),
+    );
+    let mut setup = setup(&[("bear", B), ("template", A), ("payment lock", B)]);
+    setup.objects[0].card = "removal".into();
+    let mut g = Game::with_turns(&defs, &setup).unwrap();
+    let target = ObjectId(2);
+    g.act(
+        A,
+        &Action::Cast {
+            spell: ObjectId(1),
+            target: Target::Object(target),
+            payment: [0; 6],
+        },
+    )
+    .unwrap();
+    assert_eq!(
+        g.snapshot
+            .mana_value(&defs, &g.snapshot.state.objects[&target]),
+        0
+    );
+
+    // Apply an intervening copy to the same battlefield object while removal is on the stack.
+    permanent_copy::resolve(&defs, &mut g.snapshot, target, ObjectId(3), ObjectId(0)).unwrap();
+    assert_eq!(
+        g.snapshot
+            .mana_value(&defs, &g.snapshot.state.objects[&target]),
+        5
+    );
+    assert_eq!(life::payable(&defs, &g.snapshot, A), 0);
+    assert_eq!(g.snapshot.state.life, [20, 20]);
+    resolve(&mut g);
+
+    assert_eq!(g.snapshot.state.life, [15, 20]);
+    assert!(!g.snapshot.state.objects.contains_key(&target));
+    assert_eq!(zone(&g, "bear"), Some(Zone::Graveyard));
+    assert_eq!(zone(&g, "template"), Some(Zone::Battlefield));
+    assert_eq!(zone(&g, "removal"), Some(Zone::Graveyard));
+}
+
+#[test]
 fn targeted_artifact_or_enchantment_destruction_uses_current_types() {
     let mut defs = defs();
     defs.insert(

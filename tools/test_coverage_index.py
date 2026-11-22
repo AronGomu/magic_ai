@@ -32,11 +32,11 @@ class CoverageIndexTests(unittest.TestCase):
     def test_definition_membership_review_and_qualification_are_independent(self):
         report = build()
         self.assertEqual(report, build())
-        self.assertEqual(report['counts']['turn_definitions'], 184)
+        self.assertEqual(report['counts']['turn_definitions'], 185)
         # Pin the exact live catalogue membership, independently of historical receipts.
         registered = sorted(r['name'] for r in report['cards'] if r['definition_registered'])
         self.assertEqual(hashlib.sha256(json.dumps(registered, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest(),
-                         '8b18f03c894b62dce3bf5a56d3d5d5415261d0e3586466a1bc47bfb8897360fc')
+                         '572d41a073d0abb4437b49a139929e6fb32fe56413431010d40d3c1122a27111')
         for module in ('damage_family', 'cantrip_family', 'graveyard_lands_family',
                        'spells_tokens_family', 'interaction_family', 'combat_family',
                        'delver_family', 'brazen_borrower_family', 'chandra_family', 'bilbo_family',
@@ -90,6 +90,10 @@ class CoverageIndexTests(unittest.TestCase):
         self.assertTrue(snuff_out['definition_registered'])
         self.assertEqual(snuff_out['oracle_id'], '324824cb-f938-401c-b9b5-d8908b431ef0')
         self.assertFalse(snuff_out['whole_card_or_deck_certified'])
+        swarm = cards['Feed the Swarm']
+        self.assertTrue(swarm['definition_registered'])
+        self.assertEqual(swarm['bulk_oracle_matches'], ['5825997b-10d7-4a36-972c-a80ddd90b8ed'])
+        self.assertFalse(swarm['whole_card_or_deck_certified'])
         nethergoyf = cards['Nethergoyf']
         self.assertTrue(nethergoyf['definition_registered'])
         self.assertEqual(nethergoyf['oracle_id'], '040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9')
