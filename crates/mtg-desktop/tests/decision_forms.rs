@@ -982,6 +982,28 @@ fn blue_elemental_blast_form_announces_and_funds_both_modes_in_both_seats() {
 
 #[test]
 fn brotherhoods_end_forms_offer_both_modes_without_target_inputs() {
+    untargeted_modal_form(
+        "Brotherhood's End",
+        &[
+            "Deal 3 damage to each creature and each planeswalker",
+            "Destroy all artifacts with mana value 3 or less",
+        ],
+    );
+}
+
+#[test]
+fn edict_forms_offer_all_three_modes_without_target_inputs() {
+    untargeted_modal_form(
+        "Sheoldred's Edict",
+        &[
+            "Each opponent sacrifices a nontoken creature of their choice",
+            "Each opponent sacrifices a creature token of their choice",
+            "Each opponent sacrifices a planeswalker of their choice",
+        ],
+    );
+}
+
+fn untargeted_modal_form(card: &str, labels: &[&str]) {
     use mtg_runner::session::Query;
 
     let defs = mtg_cards::turn_scenario_definitions();
@@ -997,7 +1019,7 @@ fn brotherhoods_end_forms_offer_both_modes_without_target_inputs() {
                 active: actor,
                 life: [20; 2],
                 objects: vec![SetupObject {
-                    card: "Brotherhood's End".into(),
+                    card: card.into(),
                     owner: actor,
                     zone: Zone::Hand,
                 }],
@@ -1034,13 +1056,7 @@ fn brotherhoods_end_forms_offer_both_modes_without_target_inputs() {
                     },
                 )
         };
-        for (mode, label) in [
-            "Deal 3 damage to each creature and each planeswalker",
-            "Destroy all artifacts with mana value 3 or less",
-        ]
-        .into_iter()
-        .enumerate()
-        {
+        for (mode, label) in labels.iter().enumerate() {
             let mut menu = panel(Prompt::Modal(
                 game.modal_prompt_for_payment(actor, spell, true).unwrap(),
             ));
@@ -1052,6 +1068,8 @@ fn brotherhoods_end_forms_offer_both_modes_without_target_inputs() {
                 .mode_cast_prompt_for_payment(actor, spell, mode, true)
                 .unwrap();
             let mut form = panel(Prompt::ModeCast { mode, cast });
+            form.run();
+            assert!(form.query_by_label("Choose a target").is_none());
             click(&mut form, Role::Button, "Continue to payment");
             assert!(matches!(&form.state().output,
             Some(Intent::Query(Query::ManaPayment { action, abilities }))
@@ -1059,6 +1077,113 @@ fn brotherhoods_end_forms_offer_both_modes_without_target_inputs() {
                     spell, mode, targets: vec![], payment: [0; 6],
                 }));
         }
+    }
+}
+
+#[test]
+fn edict_form_requires_one_eligible_permanent_from_the_affected_seat() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    for caster in [Player::One, Player::Two] {
+        let chooser = caster.opponent();
+        let case = Case {
+            schema: 5,
+            flow: Flow::Turns,
+            name: "Sheoldred's Edict sacrifice form".into(),
+            source: Source {
+                engine: "project-original".into(),
+                revision: "Sheoldred's Edict form v1".into(),
+                file: file!().into(),
+                method: format!("{caster:?}"),
+                license: "project".into(),
+            },
+            setup: Some(Setup {
+                active: caster,
+                life: [20; 2],
+                objects: [
+                    ("Sheoldred's Edict", caster, Zone::Hand),
+                    ("Swamp", caster, Zone::Battlefield),
+                    ("Island", caster, Zone::Battlefield),
+                    ("Fish Token", caster, Zone::Battlefield),
+                    ("Soldier Token", chooser, Zone::Battlefield),
+                    ("Soldier Token", chooser, Zone::Battlefield),
+                    ("Delver of Secrets", chooser, Zone::Battlefield),
+                ]
+                .map(|(card, owner, zone)| SetupObject {
+                    card: card.into(),
+                    owner,
+                    zone,
+                })
+                .into(),
+            }),
+            opening: None,
+            random_outcomes: vec![],
+            decisions: vec![
+                Decision {
+                    actor: caster,
+                    action: Action::PayWithManaAbilities {
+                        action: Box::new(Action::CastModeWithTargets {
+                            spell: ObjectId(1),
+                            mode: 1,
+                            targets: vec![],
+                            payment: [0, 1, 1, 0, 0, 0],
+                        }),
+                        abilities: vec![
+                            ManaUse {
+                                source: ObjectId(2),
+                                mana: Mana::Black,
+                            },
+                            ManaUse {
+                                source: ObjectId(3),
+                                mana: Mana::Blue,
+                            },
+                        ],
+                    },
+                },
+                Decision {
+                    actor: caster,
+                    action: Action::Pass,
+                },
+                Decision {
+                    actor: chooser,
+                    action: Action::Pass,
+                },
+                Decision {
+                    actor: chooser,
+                    action: Action::Resolve {
+                        choice: ResolutionChoice::SacrificePermanent {
+                            permanent: ObjectId(6),
+                        },
+                    },
+                },
+            ],
+            assertions: vec![],
+        };
+        exercise_case(
+            &case.name,
+            &case,
+            &defs,
+            3,
+            |game, actor| {
+                assert_eq!(actor, chooser);
+                assert!(game.resolution_prompt(caster).is_err());
+                Prompt::Resolution(game.resolution_prompt(actor).unwrap().unwrap())
+            },
+            |h| {
+                h.get_by_label("Choose a creature token to sacrifice");
+                assert!(
+                    h.get_by_role_and_label(Role::Button, "Sacrifice")
+                        .accesskit_node()
+                        .is_disabled()
+                );
+                assert!(h.query_by_label("Choose a target").is_none());
+                assert!(h.query_by_label("Fish Token (#4)").is_none());
+                assert!(h.query_by_label("Delver of Secrets (#7)").is_none());
+                click(h, Role::RadioButton, "Soldier Token (#5)");
+                click(h, Role::RadioButton, "Soldier Token (#6)");
+                click(h, Role::Button, "Sacrifice");
+            },
+            true,
+        );
     }
 }
 

@@ -2182,6 +2182,12 @@ fn effect_name(effect: &Effect) -> String {
         Effect::DestroyArtifactsWithManaValueAtMost { maximum } => {
             format!("Destroy all artifacts with mana value {maximum} or less")
         }
+        Effect::EachOpponentSacrifices { filter } => {
+            format!(
+                "Each opponent sacrifices a {} of their choice",
+                sacrifice_label(*filter)
+            )
+        }
         Effect::DamageEachTarget {
             amount,
             maximum_targets: 2,
@@ -2200,6 +2206,14 @@ fn effect_name(effect: &Effect) -> String {
             "Return target nonland permanent to its owner's hand".into()
         }
         _ => format!("{effect:?}"),
+    }
+}
+
+fn sacrifice_label(filter: SacrificeFilter) -> &'static str {
+    match filter {
+        SacrificeFilter::NontokenCreature => "nontoken creature",
+        SacrificeFilter::CreatureToken => "creature token",
+        SacrificeFilter::Planeswalker => "planeswalker",
     }
 }
 
@@ -2292,6 +2306,32 @@ impl Form {
                 Some(ResolutionChoice::Devour {
                     creatures: self.selected.clone(),
                 })
+            }
+            ResolutionPrompt::SacrificePermanent {
+                filter, candidates, ..
+            } => {
+                ui.heading(format!(
+                    "Choose a {} to sacrifice",
+                    sacrifice_label(*filter)
+                ));
+                for id in candidates {
+                    ui.push_id(id.0, |ui| {
+                        ui.radio_value(
+                            &mut self.selected,
+                            vec![*id],
+                            target_label(names, Target::Object(*id)),
+                        );
+                    });
+                }
+                let action = match self.selected.as_slice() {
+                    [permanent] if candidates.contains(permanent) => Some(Action::Resolve {
+                        choice: ResolutionChoice::SacrificePermanent {
+                            permanent: *permanent,
+                        },
+                    }),
+                    _ => None,
+                };
+                return submit(ui, "Sacrifice", action);
             }
             ResolutionPrompt::ReturnSourceToHand { source, .. } => {
                 ui.heading("Return a card to your hand?");

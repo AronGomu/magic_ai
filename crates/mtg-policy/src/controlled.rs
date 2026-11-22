@@ -435,6 +435,7 @@ impl ControlledPolicy {
             Effect::SurveilThenDraw { .. }
                 | Effect::DamageEachCreatureAndPlaneswalker { .. }
                 | Effect::DestroyArtifactsWithManaValueAtMost { .. }
+                | Effect::EachOpponentSacrifices { .. }
         ) {
             return Ok(vec![]);
         }
@@ -524,6 +525,17 @@ impl ControlledPolicy {
             Effect::DestroyArtifactsWithManaValueAtMost { maximum } => {
                 Ok(Self::opposing_artifact_threshold(view, budget)?
                     .is_some_and(|value| u32::from(value) <= *maximum))
+            }
+            Effect::EachOpponentSacrifices { filter } => {
+                budget.spend(view.state.public_objects.len() as u64)?;
+                Ok(view.state.public_objects.iter().any(|object| {
+                    object.zone == mtg_core::Zone::Battlefield
+                        && object.controller == view.state.actor.opponent()
+                        && view
+                            .characteristics
+                            .get(&object.id)
+                            .is_some_and(|current| filter.matches(&current.types, object.token))
+                }))
             }
             _ => Ok(!self.modal_targets(view, effect, budget)?.is_empty()),
         }

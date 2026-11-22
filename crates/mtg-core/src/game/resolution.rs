@@ -17,6 +17,24 @@ impl SpellTiming {
         }
     }
 }
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum SacrificeFilter {
+    NontokenCreature,
+    CreatureToken,
+    Planeswalker,
+}
+
+impl SacrificeFilter {
+    pub fn matches(self, types: &BTreeSet<CardType>, token: bool) -> bool {
+        match self {
+            Self::NontokenCreature => !token && types.contains(&CardType::Creature),
+            Self::CreatureToken => token && types.contains(&CardType::Creature),
+            Self::Planeswalker => types.contains(&CardType::Planeswalker),
+        }
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Instruction {
     Crew,
@@ -92,6 +110,10 @@ pub enum Instruction {
     /// The energy cost is the specified permanent's current mana value.
     SacrificeUnlessPayEnergy {
         target: ObjectId,
+    },
+    /// The opponent of the resolving object's controller chooses as this resolves.
+    EachOpponentSacrifices {
+        filter: SacrificeFilter,
     },
     Radiation,
     MayReturnSourceFromGraveyard,
@@ -346,6 +368,9 @@ pub enum ResolutionChoice {
     Devour {
         creatures: Vec<ObjectId>,
     },
+    SacrificePermanent {
+        permanent: ObjectId,
+    },
     ReturnSourceToHand {
         return_card: bool,
     },
@@ -466,6 +491,11 @@ pub enum ResolutionPrompt {
         cards: Vec<PublicObject>,
     },
     Devour(DevourPrompt),
+    SacrificePermanent {
+        actor: Player,
+        filter: SacrificeFilter,
+        candidates: Vec<ObjectId>,
+    },
     ReturnSourceToHand {
         actor: Player,
         source: ObjectId,
@@ -681,6 +711,7 @@ impl ResolutionPrompt {
             | Self::PayMana { actor, .. }
             | Self::PayLife { actor, .. }
             | Self::PayEnergy { actor, .. }
+            | Self::SacrificePermanent { actor, .. }
             | Self::MaySearchLand { actor }
             | Self::SearchLand { actor, .. }
             | Self::HandToTop { actor, .. }
@@ -796,6 +827,10 @@ enum Pending {
         target: ObjectId,
         amount: u32,
     },
+    SacrificePermanent {
+        actor: Player,
+        filter: SacrificeFilter,
+    },
     MaySearchLand {
         player: Player,
         types: BTreeSet<BasicLandType>,
@@ -834,7 +869,11 @@ impl Resolution {
     pub(super) fn actor(&self) -> Player {
         match &self.pending {
             Some(Pending::DiscardHand { player, .. }) => *player,
-            Some(Pending::PayMana { actor, .. } | Pending::PayLife { actor, .. }) => *actor,
+            Some(
+                Pending::PayMana { actor, .. }
+                | Pending::PayLife { actor, .. }
+                | Pending::SacrificePermanent { actor, .. },
+            ) => *actor,
             Some(Pending::CopyTarget {
                 optional_chooser: Some(actor),
                 ..
@@ -1222,6 +1261,12 @@ impl<'a> Game<'a> {
                     .snapshot
                     .state
                     .player_counter(actor, PlayerCounterKind::Energy),
+            },
+            Pending::SacrificePermanent { filter, .. } => ResolutionPrompt::SacrificePermanent {
+                actor,
+                filter: *filter,
+                candidates: sacrifice_candidates(self.definitions, &self.snapshot, actor, *filter)
+                    .collect(),
             },
             Pending::MaySearchLand { .. } => ResolutionPrompt::MaySearchLand { actor },
             Pending::SearchLand { types, searcher } => {
@@ -1782,6 +1827,12 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                 } else {
                     None
                 }
+            }
+            Some(Instruction::EachOpponentSacrifices { filter }) => {
+                let actor = actor.opponent();
+                sacrifice_candidates(defs, s, actor, filter)
+                    .next()
+                    .map(|_| Pending::SacrificePermanent { actor, filter })
             }
             Some(Instruction::GrantTargetingRestrictionUntilEndOfTurn {
                 restriction,
@@ -2422,6 +2473,23 @@ fn can_keep(
     continuous::types(defs, &s.state, id).is_disjoint(excluded_types)
 }
 
+fn sacrifice_candidates<'a>(
+    defs: &'a Definitions,
+    s: &'a Snapshot,
+    actor: Player,
+    filter: SacrificeFilter,
+) -> impl Iterator<Item = ObjectId> + 'a {
+    s.state
+        .objects
+        .values()
+        .filter(move |object| {
+            object.zone == Zone::Battlefield
+                && object.controller == actor
+                && filter.matches(&continuous::types(defs, &s.state, object.id), object.token)
+        })
+        .map(|object| object.id)
+}
+
 pub(super) fn choose(
     defs: &Definitions,
     s: &mut Snapshot,
@@ -2786,6 +2854,15 @@ pub(super) fn choose(
             } else {
                 control::sacrifice(defs, s, actor, *target)?;
             }
+        }
+        (
+            Pending::SacrificePermanent { filter, .. },
+            ResolutionChoice::SacrificePermanent { permanent },
+        ) => {
+            if !sacrifice_candidates(defs, s, actor, *filter).any(|id| id == *permanent) {
+                return Err(Error::Choice);
+            }
+            control::sacrifice(defs, s, actor, *permanent)?;
         }
         (
             Pending::MaySearchLand { player, types },
