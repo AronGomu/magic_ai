@@ -98,6 +98,8 @@ mod rough_tumble;
 mod shoot_the_sheriff;
 #[path = "sink_into_stupor_tests.rs"]
 mod sink_into_stupor;
+#[path = "snuff_out_tests.rs"]
+mod snuff_out;
 #[path = "soul_guide_lantern_tests.rs"]
 mod soul_guide_lantern;
 #[path = "spell_pierce_tests.rs"]

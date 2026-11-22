@@ -40,12 +40,17 @@ pub enum AlternativeCost {
         you_control: BasicLandType,
         opponent_controls: BasicLandType,
     },
+    PayLifeIfLandType {
+        life: u16,
+        land_type: BasicLandType,
+    },
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum AlternativePayment {
     ExileCard { card: ObjectId },
     ReturnLand { land: ObjectId },
     WithoutManaCost,
+    PayLife,
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum CastPayment {
@@ -93,6 +98,9 @@ pub enum AlternativePrompt {
         candidates: Vec<ObjectId>,
     },
     WithoutManaCost,
+    PayLife {
+        life: u16,
+    },
 }
 struct TargetedCast<'a> {
     cost: &'a ManaCost,
@@ -204,6 +212,20 @@ fn definition<'a>(
         adventure,
     })
 }
+fn controls_land_type(
+    defs: &Definitions,
+    s: &Snapshot,
+    actor: Player,
+    kind: BasicLandType,
+) -> bool {
+    let types = BTreeSet::from([kind]);
+    s.state.objects.values().any(|o| {
+        o.zone == Zone::Battlefield
+            && o.controller == actor
+            && lands::matches_current(defs, &s.state, o.id, &types)
+    })
+}
+
 pub(super) fn alternative_prompt(
     defs: &Definitions,
     s: &Snapshot,
@@ -272,17 +294,13 @@ pub(super) fn alternative_prompt(
         AlternativeCost::WithoutManaCostIfLandTypes {
             you_control,
             opponent_controls,
-        } => {
-            let controls = |player, land_type| {
-                let types = BTreeSet::from([land_type]);
-                s.state.objects.values().any(|o| {
-                    o.zone == Zone::Battlefield
-                        && o.controller == player
-                        && lands::matches_current(defs, &s.state, o.id, &types)
-                })
-            };
-            (controls(actor, *you_control) && controls(actor.opponent(), *opponent_controls))
-                .then_some(AlternativePrompt::WithoutManaCost)
+        } => (controls_land_type(defs, s, actor, *you_control)
+            && controls_land_type(defs, s, actor.opponent(), *opponent_controls))
+        .then_some(AlternativePrompt::WithoutManaCost),
+        AlternativeCost::PayLifeIfLandType { life, land_type } => {
+            (life::can_pay(defs, s, actor, u32::from(*life))
+                && controls_land_type(defs, s, actor, *land_type))
+            .then_some(AlternativePrompt::PayLife { life: *life })
         }
     }
 }
@@ -804,51 +822,64 @@ pub(super) fn pay_cost_from(
     } else {
         cost.mana_payment_cost(life_symbols)?
     };
-    let life_paid = life_symbols.into_iter().map(u32::from).sum::<u32>() * 2;
     let total = spell_costs::for_spell_from_zone(defs, s, actor, spell, origin)?.apply(&base)?;
-    let waive_mana = matches!(alternative, Some(AlternativePayment::WithoutManaCost));
     // Eligibility to choose the alternative is checked before funding. Costs
     // paid later (including mana abilities) can change which lands are controlled.
-    if waive_mana
-        && alternative_cost.and_then(|cost| alternative_prompt(defs, s, actor, spell, cost))
-            != Some(AlternativePrompt::WithoutManaCost)
-    {
-        return Err(Error::Payment);
-    }
+    let fixed_life = match alternative {
+        Some(AlternativePayment::PayLife) => {
+            let Some(AlternativeCost::PayLifeIfLandType { life, land_type }) = alternative_cost
+            else {
+                return Err(Error::Payment);
+            };
+            if !controls_land_type(defs, s, actor, *land_type) {
+                return Err(Error::Payment);
+            }
+            u32::from(*life)
+        }
+        Some(AlternativePayment::WithoutManaCost) => {
+            if alternative_cost.and_then(|cost| alternative_prompt(defs, s, actor, spell, cost))
+                != Some(AlternativePrompt::WithoutManaCost)
+            {
+                return Err(Error::Payment);
+            }
+            0
+        }
+        Some(AlternativePayment::ExileCard { .. } | AlternativePayment::ReturnLand { .. })
+        | None => 0,
+    };
+    let life_paid = fixed_life + life_symbols.into_iter().map(u32::from).sum::<u32>() * 2;
     let check = |s: &Snapshot| {
         if !life::can_pay(defs, s, actor, life_paid) {
             return Err(Error::Payment);
         }
         match alternative {
-            Some(AlternativePayment::WithoutManaCost) | None => Ok(None),
-            Some(payment) => {
-                alternative_move(defs, s, actor, spell, alternative_cost, payment).map(Some)
+            Some(
+                payment @ (AlternativePayment::ExileCard { .. }
+                | AlternativePayment::ReturnLand { .. }),
+            ) => alternative_move(defs, s, actor, spell, alternative_cost, payment).map(Some),
+            Some(AlternativePayment::PayLife | AlternativePayment::WithoutManaCost) | None => {
+                Ok(None)
             }
         }
     };
     let scope = mana_payment::Scope::for_spell(defs, s, spell);
     let movement = scope.prepare(defs, s, actor, &total, mana, check)?;
+    let life_paid = life_paid + movement.map_or(0, |(_, _, life)| life);
+    life::pay(defs, s, actor, life_paid)?;
+    if let Some((object, purpose, _)) = movement {
+        zones::move_cost(defs, s, object, purpose)?;
+    }
     let cost_choice = if let Some(payment) = alternative {
-        let life_paid = if let Some((object, purpose, life_paid)) = movement {
-            life::pay(defs, s, actor, life_paid)?;
-            zones::move_cost(defs, s, object, purpose)?;
-            life_paid
-        } else {
-            0
-        };
         Some(CastCostChoice::Alternative {
             payment: payment.clone(),
             life_paid,
         })
+    } else if free {
+        Some(CastCostChoice::WithoutManaCost)
     } else {
-        life::pay(defs, s, actor, life_paid)?;
-        if free {
-            Some(CastCostChoice::WithoutManaCost)
-        } else {
-            (life_symbols != [0; 5]).then_some(CastCostChoice::PhyrexianLife {
-                symbols: life_symbols,
-            })
-        }
+        (life_symbols != [0; 5]).then_some(CastCostChoice::PhyrexianLife {
+            symbols: life_symbols,
+        })
     };
     scope.deduct(s, actor, mana);
 

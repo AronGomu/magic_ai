@@ -514,6 +514,10 @@ impl Form {
                     ui.label("Cast without paying the mana cost");
                     AlternativePayment::WithoutManaCost
                 }
+                AlternativePrompt::PayLife { life } => {
+                    ui.label(format!("Pay {life} life"));
+                    AlternativePayment::PayLife
+                }
             };
             if additional.is_zero() {
                 Some(CastPayment::Alternative(alternative))
@@ -710,6 +714,9 @@ impl Form {
                 }
                 AlternativePayment::WithoutManaCost => {
                     ui.label("Alternative cost: cast without paying the mana cost");
+                }
+                AlternativePayment::PayLife => {
+                    ui.label("Alternative cost: pay life");
                 }
             },
             Action::CastPaid {

@@ -150,6 +150,7 @@ pub(crate) fn first_alternative_payment(
             card: *candidates.first().ok_or("no exile candidate")?,
         },
         AlternativePrompt::WithoutManaCost => AlternativePayment::WithoutManaCost,
+        AlternativePrompt::PayLife { .. } => AlternativePayment::PayLife,
     })
 }
 

@@ -32,11 +32,11 @@ class CoverageIndexTests(unittest.TestCase):
     def test_definition_membership_review_and_qualification_are_independent(self):
         report = build()
         self.assertEqual(report, build())
-        self.assertEqual(report['counts']['turn_definitions'], 170)
+        self.assertEqual(report['counts']['turn_definitions'], 171)
         # Pin the exact live catalogue membership, independently of historical receipts.
         registered = sorted(r['name'] for r in report['cards'] if r['definition_registered'])
         self.assertEqual(hashlib.sha256(json.dumps(registered, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest(),
-                         '1184bd8c2906e3f329b2f191ca39ea5f0e2aefccaba8e4b52558bdf2cc5715ad')
+                         'c3eb421426dcbbd0a79f8d9cf0b21c2b35f99386e0a739d5dc1ef4a46a0880e9')
         for module in ('damage_family', 'cantrip_family', 'graveyard_lands_family',
                        'spells_tokens_family', 'interaction_family', 'combat_family',
                        'delver_family', 'brazen_borrower_family', 'chandra_family', 'bilbo_family',
@@ -66,6 +66,10 @@ class CoverageIndexTests(unittest.TestCase):
         self.assertTrue(sheriff['definition_registered'])
         self.assertEqual(sheriff['oracle_id'], '2038138e-2e52-41e4-90fc-443fa054c5c0')
         self.assertFalse(sheriff['whole_card_or_deck_certified'])
+        snuff_out = cards['Snuff Out']
+        self.assertTrue(snuff_out['definition_registered'])
+        self.assertEqual(snuff_out['oracle_id'], '324824cb-f938-401c-b9b5-d8908b431ef0')
+        self.assertFalse(snuff_out['whole_card_or_deck_certified'])
         nethergoyf = cards['Nethergoyf']
         self.assertTrue(nethergoyf['definition_registered'])
         self.assertEqual(nethergoyf['oracle_id'], '040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9')

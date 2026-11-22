@@ -3026,6 +3026,76 @@ fn submerge_form_casts_without_choosing_a_land_in_both_seats() {
 }
 
 #[test]
+fn snuff_out_form_announces_four_life_and_a_nonblack_target() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    let spell = ObjectId(1);
+    for actor in [Player::One, Player::Two] {
+        let case = Case {
+            schema: 5,
+            flow: Flow::Turns,
+            name: format!("snuff-out-form-{actor:?}"),
+            source: Source {
+                engine: "project-original".into(),
+                revision: "Snuff Out form v1".into(),
+                file: file!().into(),
+                method: "snuff_out_form_announces_four_life_and_a_nonblack_target".into(),
+                license: "project".into(),
+            },
+            setup: Some(Setup {
+                active: actor,
+                life: [20; 2],
+                objects: [
+                    ("Snuff Out", actor, Zone::Hand),
+                    ("Swamp", actor, Zone::Battlefield),
+                    ("Grizzly Bears", actor.opponent(), Zone::Battlefield),
+                    ("Child of Night", actor.opponent(), Zone::Battlefield),
+                ]
+                .into_iter()
+                .map(|(card, owner, zone)| SetupObject {
+                    card: card.into(),
+                    owner,
+                    zone,
+                })
+                .collect(),
+            }),
+            opening: None,
+            random_outcomes: vec![],
+            decisions: vec![Decision {
+                actor,
+                action: Action::CastAlternative {
+                    spell,
+                    target: Target::Object(ObjectId(3)),
+                    alternative: AlternativePayment::PayLife,
+                },
+            }],
+            assertions: vec![],
+        };
+        for staged in [false, true] {
+            exercise_case(
+                &case.name,
+                &case,
+                &defs,
+                0,
+                |g, p| Prompt::TargetedCast(g.cast_prompt_for_payment(p, spell, staged).unwrap()),
+                |h| {
+                    assert!(
+                        h.query_by_role_and_label(Role::RadioButton, "Child of Night")
+                            .is_none()
+                    );
+                    click(h, Role::RadioButton, "Grizzly Bears");
+                    if staged {
+                        click(h, Role::CheckBox, "Use alternative cost");
+                    }
+                    h.get_by_role_and_label(Role::Label, "Pay 4 life");
+                    click(h, Role::Button, "Cast spell");
+                },
+                staged,
+            );
+        }
+    }
+}
+
+#[test]
 fn massacre_form_offers_printed_and_alternative_payment_without_a_target() {
     let defs = mtg_cards::turn_scenario_definitions();
     let spell = ObjectId(1);

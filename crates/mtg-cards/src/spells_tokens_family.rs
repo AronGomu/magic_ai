@@ -144,6 +144,24 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         );
         defs.insert(
+            "Snuff Out".into(),
+            Definition::AlternativeInstant {
+                cost: ManaCost {
+                    required: [0, 0, 1, 0, 0, 0],
+                    generic: 3,
+                    ..Default::default()
+                },
+                effect: Effect::DestroyCreatureNotOfColor {
+                    color: Color::Black,
+                    can_regenerate: false,
+                },
+                alternative: AlternativeCost::PayLifeIfLandType {
+                    life: 4,
+                    land_type: BasicLandType::Swamp,
+                },
+            },
+        );
+        defs.insert(
             "Massacre".into(),
             Definition::AlternativeSpell {
                 cost: ManaCost {

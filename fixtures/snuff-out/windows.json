@@ -1,0 +1,93 @@
+[
+  {
+    "name": "printed",
+    "caster": [["Swamp", "Battlefield"], ["Forest", "Battlefield"], ["Forest", "Battlefield"], ["Forest", "Battlefield"], ["Grizzly Bears", "Battlefield"]],
+    "opponent": [["Child of Night", "Battlefield"], ["Craw Wurm", "Battlefield"], ["Darksteel Gargoyle", "Battlefield"]],
+    "target": "Grizzly Bears", "payment": "Mana", "alternative": true,
+    "targets": ["Craw Wurm", "Darksteel Gargoyle", "Grizzly Bears"], "end_zone": "Graveyard"
+  },
+  {
+    "name": "life-off-turn",
+    "caster": [["Underground Sea", "Battlefield"]],
+    "opponent": [["Grizzly Bears", "Battlefield"]],
+    "target": "Grizzly Bears", "payment": "Life", "alternative": true, "off_turn": true, "tap_sea": true,
+    "targets": ["Grizzly Bears"], "end_zone": "Graveyard"
+  },
+  {
+    "name": "no-swamp",
+    "caster": [["Forest", "Battlefield"], ["Swamp", "Graveyard"]],
+    "opponent": [["Swamp", "Battlefield"], ["Grizzly Bears", "Battlefield"]],
+    "target": "Grizzly Bears", "payment": "Blocked", "alternative": false,
+    "targets": ["Grizzly Bears"], "end_zone": "Battlefield"
+  },
+  {
+    "name": "lost-swamp-type",
+    "caster": [["Underground Sea", "Battlefield"]],
+    "opponent": [["Blood Moon", "Battlefield"], ["Grizzly Bears", "Battlefield"]],
+    "target": "Grizzly Bears", "payment": "Blocked", "alternative": false,
+    "targets": ["Grizzly Bears"], "end_zone": "Battlefield"
+  },
+  {
+    "name": "too-little-life",
+    "caster": [["Swamp", "Battlefield"]],
+    "opponent": [["Grizzly Bears", "Battlefield"]],
+    "target": "Grizzly Bears", "payment": "Blocked", "alternative": false, "life": 3,
+    "targets": ["Grizzly Bears"], "end_zone": "Battlefield"
+  },
+  {
+    "name": "life-prohibited",
+    "caster": [["Swamp", "Battlefield"]],
+    "opponent": [["Angel of Jubilation", "Battlefield"], ["Grizzly Bears", "Battlefield"]],
+    "target": "Grizzly Bears", "payment": "Blocked", "alternative": false,
+    "targets": ["Angel of Jubilation", "Grizzly Bears"], "end_zone": "Battlefield"
+  },
+  {
+    "name": "becomes-colorless",
+    "caster": [["Underground Sea", "Battlefield"], ["Moonlace", "Hand"]],
+    "opponent": [["Child of Night", "Battlefield"], ["Putrid Leech", "Battlefield"]],
+    "target": "Child of Night", "payment": "Life", "alternative": true, "before": "Moonlace",
+    "targets": [], "ready_targets": ["Child of Night"], "end_zone": "Graveyard"
+  },
+  {
+    "name": "becomes-black",
+    "caster": [["Swamp", "Battlefield"]],
+    "opponent": [["Swamp", "Battlefield"], ["Grizzly Bears", "Battlefield"], ["Deathlace", "Hand"]],
+    "target": "Grizzly Bears", "payment": "Life", "alternative": true, "response": "Deathlace",
+    "targets": ["Grizzly Bears"], "end_zone": "Battlefield"
+  },
+  {
+    "name": "target-exiled",
+    "caster": [["Swamp", "Battlefield"]],
+    "opponent": [["Plains", "Battlefield"], ["Grizzly Bears", "Battlefield"], ["Swords to Plowshares", "Hand"]],
+    "target": "Grizzly Bears", "payment": "Life", "alternative": true, "response": "Swords to Plowshares",
+    "targets": ["Grizzly Bears"], "end_zone": "Exile"
+  },
+  {
+    "name": "regeneration",
+    "caster": [["Swamp", "Battlefield"]],
+    "opponent": [["Forest", "Battlefield"], ["Grizzly Bears", "Battlefield"], ["Mending Touch", "Hand"]],
+    "target": "Grizzly Bears", "payment": "Life", "alternative": true, "response": "Mending Touch",
+    "targets": ["Grizzly Bears"], "end_zone": "Graveyard"
+  },
+  {
+    "name": "indestructible",
+    "caster": [["Swamp", "Battlefield"]],
+    "opponent": [["Darksteel Gargoyle", "Battlefield"]],
+    "target": "Darksteel Gargoyle", "payment": "Life", "alternative": true,
+    "targets": ["Darksteel Gargoyle"], "end_zone": "Battlefield"
+  },
+  {
+    "name": "graveyard-replacement",
+    "caster": [["Swamp", "Battlefield"], ["Grizzly Bears", "Battlefield"]],
+    "opponent": [["Dauthi Voidwalker", "Battlefield"]],
+    "target": "Grizzly Bears", "payment": "Life", "alternative": true,
+    "targets": ["Grizzly Bears"], "end_zone": "Exile"
+  },
+  {
+    "name": "taxed",
+    "caster": [["Swamp", "Battlefield"]],
+    "opponent": [["Grizzly Bears", "Battlefield"], ["Thalia, Guardian of Thraben", "Battlefield"]],
+    "target": "Grizzly Bears", "payment": "Life", "alternative": true,
+    "targets": ["Grizzly Bears", "Thalia, Guardian of Thraben"], "end_zone": "Graveyard"
+  }
+]
