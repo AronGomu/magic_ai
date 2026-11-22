@@ -593,6 +593,29 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                 },
             },
         );
+        let karn = "Karn, Argent Defender";
+        defs.insert(
+            karn.into(),
+            Definition::Creature {
+                additional_types: [CardType::Artifact].into(),
+                cost: ManaCost {
+                    generic: 2,
+                    ..Default::default()
+                },
+                stats: Stats::Fixed {
+                    power: 1,
+                    toughness: 3,
+                },
+                keywords: Default::default(),
+                abilities: CreatureAbilities {
+                    static_abilities: [StaticAbility::SuppressArtifactAndCreatureEntryTriggers]
+                        .into(),
+                    ..Default::default()
+                },
+            },
+        );
+        defs.mark_legendary(karn).unwrap();
+        defs.set_creature_subtypes(karn, ["Golem".into()]).unwrap();
         defs.insert(
             "Disruptor Flute".into(),
             Definition::Artifact {
