@@ -1,0 +1,138 @@
+{
+  "base_commit": "13046579c7a3213311100575ce4ec1398b4f001b",
+  "desktop_followup_commit": "036aa2ae31f485acc07ff28ab5ad61cf2f7c2311",
+  "desktop_followup_tree": "f45b7458a75b052a691409c1c433f3455328423d",
+  "files_sha256": {
+    "REPORT.md": "51bdc26a7d9e0c42db6287699e721e8a6203c79c401006c3fb2c842a8b19852c",
+    "comparison.json": "77e1a2b292228c534c7122f962504927aa6dc0f60575db422c7884e260de43b9",
+    "identity-a01.json": "9bdab3b3f89616487a421133bb4637a216dee292746ac99ab05ea0e5c6e98d0f",
+    "raw.tar.gz": "ff654f7131319483ae21fad28042e7abc26ebdfd7e6e889d617ce14687ec4d08"
+  },
+  "focus_isolation": {
+    "build_lock": "Exclusive flock through the Git-common magic-ai-serial-build.lock",
+    "desktop": "In-memory egui and application-local AccessKit events. Display and session endpoints unset for all test and CLI processes.",
+    "host_input_or_workspace_switch": false,
+    "native": "Headless JVMs with isolated Git archives, Maven repository, XDG directories, Java home and temp paths."
+  },
+  "implementation_commit": "c69ed82202854eef912e3468ad58a05dd7c2dade",
+  "implementation_tree": "e77431177f06ff45a30856f266f90888a8943e2b",
+  "native": {
+    "forge": {
+      "adapter_sha256": "1069f350da1273cf0c846281e680fe375c63820297956ec67eb1436a157d2721",
+      "compiled_adapter_checksums_sha256": "580be7220300c5e850f78afaf0975bf1e01deb0a8f2db369117062b54cdb5376",
+      "fixture_sha256": "079fa0c3896f12cc5ba2379aaa420abc32898d7b1fad34c71e784e9ef2ea9b91",
+      "raw_directory": "native/forge",
+      "report_sha256": "a1d32627323e8650bff814ca412ba9994975fe92bf13337dd286048a505ca0bf",
+      "source_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "source_revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "tested_project_commit": "c69ed82202854eef912e3468ad58a05dd7c2dade",
+      "tested_project_tree": "e77431177f06ff45a30856f266f90888a8943e2b",
+      "tests": 16
+    },
+    "xmage": {
+      "adapter_sha256": "5ec9996bb30489eaaa84eacd59b53d97a4dd89f9d146f87eb2f3f426009034ce",
+      "compiled_adapter_checksums_sha256": "1297b09c21054503b7fbfbd3b30210c3165f99b1398918a9c597b9c82f785c01",
+      "fixture_sha256": "079fa0c3896f12cc5ba2379aaa420abc32898d7b1fad34c71e784e9ef2ea9b91",
+      "raw_directory": "native/xmage",
+      "report_sha256": "0a585123adbedfa0f730171839134446bfb138c6586851cce249e8e8af7c3c2d",
+      "source_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "source_revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "tested_project_commit": "c69ed82202854eef912e3468ad58a05dd7c2dade",
+      "tested_project_tree": "e77431177f06ff45a30856f266f90888a8943e2b",
+      "tests": 16
+    }
+  },
+  "native_exact_comparisons": {
+    "forge": 16,
+    "xmage": 16
+  },
+  "qualification_granted": false,
+  "remaining_acceptance": [
+    "Independent C03 whole-card adjudication and live worker-to-desktop acceptance",
+    "Authored comparisons for copied abilities, overlapping interactive replacements, and broader draw restrictions",
+    "Combined Blood Moon development preflight, production play admission and A01 representative games, sideboarding, worker-count parity and campaign resume"
+  ],
+  "replay": {
+    "desktop_perspectives_verified": 320,
+    "inspections_verified": 28,
+    "joint_variant_worker_admitted": false,
+    "recordings_sha256": {
+      "bot-activation-false-One.json": "b610ce2372ce054e57962367dae054b9cf339cd0b10bcae1412cf6ba5ac30274",
+      "bot-activation-false-Two.json": "0abb4ab81aa243a33b7c14334dbe393a493260c95997ff76a7fce164bc2c39ba",
+      "bot-activation-true-One.json": "68d4f599f8b3addbc628d3c30f003bc83bd7aae71c769222a40ca0ff9297a63c",
+      "bot-activation-true-Two.json": "c3f81eff5be655f656cf2299a789aec6b9454b841547da433cc92d175fd66593",
+      "bot-entry-One.json": "be52e00fe6d4f745cb3e714abc31e4cf185d49e3bb6c0aac5f0efab9ae0a7a42",
+      "bot-entry-Two.json": "506438879da08cb8f046c9460dce637dabd98f0f05b8f33838d1338b30528c6f",
+      "draw-above-entry-One.json": "90a7b33be5249cd01731d279612da2e32618d8e3eb49c1c37fe70b21f0e746d8",
+      "draw-above-entry-Two.json": "9ec554819f8ba03734a0cdd2fceba7c9b5025b0b7e6590a1720bfde857aefb16",
+      "draw-stifled-One.json": "b8e16f820532513ac43ec0f1c610ff40dd90b2ddc3c9fc7959e049e629a19a80",
+      "draw-stifled-Two.json": "7a568a48e63a29e7c526b475153340c7836e69cb3a05a77995150004078eaf18",
+      "empty-graveyards-One.json": "4ffb55d8a93b91fce2647995b5906330aae7f4f383dd97ec299836c382fd2476",
+      "empty-graveyards-Two.json": "ff69df97948729e59edbdc943ca40957d7863b36df39598deb396ec314a23dba",
+      "entry-invalidated-One.json": "e6387c72a45898648d7d40ed8709efcd4a10617e2014276badeb18fef3c44e92",
+      "entry-invalidated-Two.json": "f7b8774b93468055d2d73b0f66e79dc02ef4b97883231d8738ba35bca0fc92bb",
+      "entry-suppressed-One.json": "b392faf428782c24676f0b990191a03de91358112d1f23559b7754ab4801a19d",
+      "entry-suppressed-Two.json": "3866e9d39ce458220a646ec361e1b966592a1964fd8cb5f3a87a2686ca4cf3fa",
+      "null-rod-One.json": "e475a795e1cbd87b35e13047320591ea3519dfd968e53951e9ef4cc2a0ef13e7",
+      "null-rod-Two.json": "3478df076aeedf64f3be48b7a07dbd31a85ed2b2f96e8be8c714c389cd3f7996",
+      "opponent-entry-sweep-One.json": "8abe23f83d430b632343a83eece2dd1378db078eaecf25b5c3fcfc31c3296a52",
+      "opponent-entry-sweep-Two.json": "9175b39533aa21a4425dacd3ff7fd49aff6dff2e05f61c5ca107b6982f05225c",
+      "own-entry-draw-One.json": "e299df22820ff90328cb46d27d2b56634b49d76543437566cda7b2402dbdc05d",
+      "own-entry-draw-Two.json": "1467f4d0840171ae79e84433baadb8e0b9d539ccd8cd90c2a0a17e389f811706",
+      "replacement-draw-One.json": "a18ac3bed2c5cbfb9663e06a0147aa79267f9fb6485d1d8c33f52680b8a629de",
+      "replacement-draw-Two.json": "901a977fc57b566e6b5804336053988ff4e305323f3ce20b2f0312d23916f5a7",
+      "stolen-sweep-One.json": "098097b801bb7f13b21f5d1757917571fd0832e398d75f82b55635858ca7b86b",
+      "stolen-sweep-Two.json": "367a48d764bb6db9751e850f8e03426a5c64dd2243968550c8e6183eff409c86",
+      "sweep-updated-One.json": "d6e4721a10e2887f285058aed7c8fb5bf3ae311243412d731de3943793ae9ad4",
+      "sweep-updated-Two.json": "a6b339611b2b830c532ac305f43bb9c0593a239efe7f1701db674e3db48242c4"
+    },
+    "repeated_bytes_identical": true,
+    "repeated_rust_projections": 16,
+    "rules_verified": 28,
+    "tampered_payloads_rejected": 6
+  },
+  "retained_harness_attempts": [
+    "First Cargo check needed the new default watcher metadata field in a legacy fixture.",
+    "First focused Rust matrix queried Session for pooled choices. Session always stages these queries, so the final test checks pooled choices through Game and staged choices through Session.",
+    "First all-target Clippy pass needed the shared activation labels to be visible to the standalone in-memory UI harness.",
+    "First Forge adapter used Player where the tap event provides PlayerView, and Java sequenced List methods unavailable at the pinned release level.",
+    "First XMage adapter passed a player name as a card-target argument; only the two Lightning Bolt response cases failed. The adapter now uses the harness player-target syntax."
+  ],
+  "seat_parity": {
+    "forge": true,
+    "rust": true,
+    "xmage": true
+  },
+  "validation": {
+    "cargo_clippy_all_targets_warnings_denied": "passed",
+    "cargo_fmt": "passed",
+    "frozen_s02_verified": true,
+    "generated_c03_files_verified": 846,
+    "headless_desktop_forms": {
+      "ignored": 0,
+      "passed": 42
+    },
+    "historical_a01_audits": [
+      "4845845bec9a74eeeaf5d5e2490a62081a020642cd39eea6290901aa981afe4c  artifacts/a01-registry-gap-0vPRbn/gaps.json",
+      "11a95fedb1ad389b17b0bd915fc210f6b7003cc1448f64ee5dcd7479c952e855  artifacts/a01-registry-current-iP65lO/gaps.json"
+    ],
+    "historical_source_bindings_verified": 94,
+    "python_coverage_and_freeze_controls_passed": 35,
+    "rust_family_registration": {
+      "ignored": 0,
+      "passed": 9
+    },
+    "rust_historical_catalogue": {
+      "ignored": 0,
+      "passed": 31
+    },
+    "rust_replay_suite": {
+      "ignored": 0,
+      "passed": 69
+    },
+    "rust_workspace_libraries": {
+      "ignored": 8,
+      "passed": 608
+    }
+  }
+}

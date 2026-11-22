@@ -1,0 +1,144 @@
+{
+  "agreements": {
+    "forge": 16,
+    "xmage": 16
+  },
+  "comparisons_per_engine": 16,
+  "qualification_granted": false,
+  "scope": "Compare Soul-Guide Lantern across its cast, entry trigger and sacrifice abilities.",
+  "seat_parity": {
+    "forge": true,
+    "rust": true,
+    "xmage": true
+  },
+  "windows": {
+    "draw-stifled-One": {
+      "differences": {},
+      "trace_sha256": {
+        "forge": "873cb9b750dcf135412867fffd2b74904ef7b97807f3a3acdc1cb7f29541d2fe",
+        "rust": "ae2eeadea9bd14d1b7073366be8a2a17e154179751c72bc79b1657344e7c9e10",
+        "xmage": "873cb9b750dcf135412867fffd2b74904ef7b97807f3a3acdc1cb7f29541d2fe"
+      }
+    },
+    "draw-stifled-Two": {
+      "differences": {},
+      "trace_sha256": {
+        "forge": "873cb9b750dcf135412867fffd2b74904ef7b97807f3a3acdc1cb7f29541d2fe",
+        "rust": "ae2eeadea9bd14d1b7073366be8a2a17e154179751c72bc79b1657344e7c9e10",
+        "xmage": "873cb9b750dcf135412867fffd2b74904ef7b97807f3a3acdc1cb7f29541d2fe"
+      }
+    },
+    "empty-graveyards-One": {
+      "differences": {},
+      "trace_sha256": {
+        "forge": "f7bf842113291d826e3593c08a40dda03138e65197a802693afce6f98314fc41",
+        "rust": "73a97b3abd6326f7a3d893d2d3ec41f0f0a48c97329d66a4bdfadc643faed065",
+        "xmage": "f7bf842113291d826e3593c08a40dda03138e65197a802693afce6f98314fc41"
+      }
+    },
+    "empty-graveyards-Two": {
+      "differences": {},
+      "trace_sha256": {
+        "forge": "f7bf842113291d826e3593c08a40dda03138e65197a802693afce6f98314fc41",
+        "rust": "73a97b3abd6326f7a3d893d2d3ec41f0f0a48c97329d66a4bdfadc643faed065",
+        "xmage": "f7bf842113291d826e3593c08a40dda03138e65197a802693afce6f98314fc41"
+      }
+    },
+    "entry-invalidated-One": {
+      "differences": {},
+      "trace_sha256": {
+        "forge": "125854b6e01df48df04345b38317db025b71eb0ac2692d47e3bc10b3525e4eee",
+        "rust": "c507d88f5c089ab48d8cccba8e648f1c5cb0623e9fbba600edd2746294a98f6a",
+        "xmage": "125854b6e01df48df04345b38317db025b71eb0ac2692d47e3bc10b3525e4eee"
+      }
+    },
+    "entry-invalidated-Two": {
+      "differences": {},
+      "trace_sha256": {
+        "forge": "125854b6e01df48df04345b38317db025b71eb0ac2692d47e3bc10b3525e4eee",
+        "rust": "c507d88f5c089ab48d8cccba8e648f1c5cb0623e9fbba600edd2746294a98f6a",
+        "xmage": "125854b6e01df48df04345b38317db025b71eb0ac2692d47e3bc10b3525e4eee"
+      }
+    },
+    "entry-suppressed-One": {
+      "differences": {},
+      "trace_sha256": {
+        "forge": "5fc4abb07fab38def3b65b4c45f614054509bff1033aaefb03a4a8b49623da7f",
+        "rust": "d60a7bca624edb3f04ac558234b7d289f83c58ffda32f4c3c0ec9567df83699c",
+        "xmage": "5fc4abb07fab38def3b65b4c45f614054509bff1033aaefb03a4a8b49623da7f"
+      }
+    },
+    "entry-suppressed-Two": {
+      "differences": {},
+      "trace_sha256": {
+        "forge": "5fc4abb07fab38def3b65b4c45f614054509bff1033aaefb03a4a8b49623da7f",
+        "rust": "d60a7bca624edb3f04ac558234b7d289f83c58ffda32f4c3c0ec9567df83699c",
+        "xmage": "5fc4abb07fab38def3b65b4c45f614054509bff1033aaefb03a4a8b49623da7f"
+      }
+    },
+    "opponent-entry-sweep-One": {
+      "differences": {},
+      "trace_sha256": {
+        "forge": "82671398d3b00a90e646588cfb6c392903b12fa75a29b4dda44d9b6efd981fba",
+        "rust": "9f4be5bec28544e27810d4ca7c780f0ff4310404d5e3ad0adf3720ae8f6a01f7",
+        "xmage": "82671398d3b00a90e646588cfb6c392903b12fa75a29b4dda44d9b6efd981fba"
+      }
+    },
+    "opponent-entry-sweep-Two": {
+      "differences": {},
+      "trace_sha256": {
+        "forge": "82671398d3b00a90e646588cfb6c392903b12fa75a29b4dda44d9b6efd981fba",
+        "rust": "9f4be5bec28544e27810d4ca7c780f0ff4310404d5e3ad0adf3720ae8f6a01f7",
+        "xmage": "82671398d3b00a90e646588cfb6c392903b12fa75a29b4dda44d9b6efd981fba"
+      }
+    },
+    "own-entry-draw-One": {
+      "differences": {},
+      "trace_sha256": {
+        "forge": "95cb58094ed919eb89d8ef6d457925e2f82fb4807099f90e032c52bfba33e804",
+        "rust": "c1b5865f5533a84fe739936e349d0bff5bab5586d7b74c276201d76493e02de3",
+        "xmage": "95cb58094ed919eb89d8ef6d457925e2f82fb4807099f90e032c52bfba33e804"
+      }
+    },
+    "own-entry-draw-Two": {
+      "differences": {},
+      "trace_sha256": {
+        "forge": "95cb58094ed919eb89d8ef6d457925e2f82fb4807099f90e032c52bfba33e804",
+        "rust": "c1b5865f5533a84fe739936e349d0bff5bab5586d7b74c276201d76493e02de3",
+        "xmage": "95cb58094ed919eb89d8ef6d457925e2f82fb4807099f90e032c52bfba33e804"
+      }
+    },
+    "replacement-draw-One": {
+      "differences": {},
+      "trace_sha256": {
+        "forge": "97bac3f3ae85cdbad514cad93a34eae9fd93c9dd5e1f56fa2bc7270d59e1f0ba",
+        "rust": "0ae18d602a02c05933d009379da2cd6f9ded6454b9bfe4ac570f5f21bd36ef39",
+        "xmage": "97bac3f3ae85cdbad514cad93a34eae9fd93c9dd5e1f56fa2bc7270d59e1f0ba"
+      }
+    },
+    "replacement-draw-Two": {
+      "differences": {},
+      "trace_sha256": {
+        "forge": "97bac3f3ae85cdbad514cad93a34eae9fd93c9dd5e1f56fa2bc7270d59e1f0ba",
+        "rust": "0ae18d602a02c05933d009379da2cd6f9ded6454b9bfe4ac570f5f21bd36ef39",
+        "xmage": "97bac3f3ae85cdbad514cad93a34eae9fd93c9dd5e1f56fa2bc7270d59e1f0ba"
+      }
+    },
+    "sweep-updated-One": {
+      "differences": {},
+      "trace_sha256": {
+        "forge": "e50801e944bdf7522230e3992ed4e75d14be99b9abd5920359e64a62a4d01903",
+        "rust": "b73cb326ae6bdb88217f7635befb9cfc3bf8dd979fc1a6a32e822eec3406ef56",
+        "xmage": "e50801e944bdf7522230e3992ed4e75d14be99b9abd5920359e64a62a4d01903"
+      }
+    },
+    "sweep-updated-Two": {
+      "differences": {},
+      "trace_sha256": {
+        "forge": "e50801e944bdf7522230e3992ed4e75d14be99b9abd5920359e64a62a4d01903",
+        "rust": "b73cb326ae6bdb88217f7635befb9cfc3bf8dd979fc1a6a32e822eec3406ef56",
+        "xmage": "e50801e944bdf7522230e3992ed4e75d14be99b9abd5920359e64a62a4d01903"
+      }
+    }
+  }
+}
