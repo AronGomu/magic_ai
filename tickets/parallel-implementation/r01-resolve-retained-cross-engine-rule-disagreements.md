@@ -88,3 +88,11 @@ Borrower by its graveyard card types before offering Petty Theft.
 Rust and pinned Forge offer the Adventure. The discrepancy remains
 open for disposition.
 [Validation and comparison](../../docs/coverage/c03/bilbo/REPORT.md)
+
+## Steam Vents under Blood Moon
+
+The Steam Vents comparison reproduces the Soporific Springs discrepancy
+in both seats. Pinned XMage still offers the two-life payment. Rust and
+pinned Forge enter Steam Vents untapped as a Mountain without that choice.
+The shared discrepancy remains open for disposition.
+[Validation and comparison](../../docs/coverage/c03/steam-vents/REPORT.md)

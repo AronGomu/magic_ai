@@ -104,6 +104,7 @@ fn alternative_tax_locks_before_funding_and_the_tapped_land_returns_to_its_owner
             "Silt Junction".into(),
             Definition::TypedLand {
                 types: [BasicLandType::Island, BasicLandType::Mountain].into(),
+                life_for_untapped: None,
             },
         ),
         (

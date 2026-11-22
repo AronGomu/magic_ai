@@ -55,7 +55,7 @@ impl Definition {
             | Self::ModalLandFace { mana, .. }
             | Self::ActivatedLand { mana, .. }
             | Self::UtilityLand { mana, .. } => vec![*mana],
-            Self::TypedLand { types } | Self::TriggeredLand { types, .. } => {
+            Self::TypedLand { types, .. } | Self::TriggeredLand { types, .. } => {
                 types.iter().map(|t| t.mana()).collect()
             }
             _ => return None,

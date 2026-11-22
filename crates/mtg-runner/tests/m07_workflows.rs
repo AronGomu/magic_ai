@@ -143,6 +143,7 @@ fn bot_resolution_commits_the_whole_payment_or_declines_without_a_partial_tap() 
             "Tidal Dial".into(),
             Definition::TypedLand {
                 types: [BasicLandType::Island, BasicLandType::Forest].into(),
+                life_for_untapped: None,
             },
         ),
         (

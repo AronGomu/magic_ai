@@ -1,0 +1,1905 @@
+{
+  "agreements": {
+    "forge": 18,
+    "xmage": 16
+  },
+  "comparisons_per_engine": 18,
+  "differences": {
+    "play-blood-moon-One": {
+      "xmage": "pinned_xmage_applies_the_printed_entry_replacement_under_blood_moon"
+    },
+    "play-blood-moon-Two": {
+      "xmage": "pinned_xmage_applies_the_printed_entry_replacement_under_blood_moon"
+    }
+  },
+  "qualification_granted": false,
+  "scope": "Compare complete paired Steam Vents windows and retain exact native rule divergences.",
+  "windows": {
+    "fetch-decline-One": {
+      "forge": {
+        "activation": {
+          "graveyard": [
+            "Scalding Tarn"
+          ],
+          "library_size": 6,
+          "life": 19,
+          "stack_size": 1
+        },
+        "choice": {
+          "amount": 2,
+          "life_before": 19
+        },
+        "entered": {
+          "land_plays": 0,
+          "library_size": 5,
+          "life": 19,
+          "mana_choices": [],
+          "mana_value": 0,
+          "name": "Steam Vents",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Mountain"
+          ],
+          "tapped": true
+        },
+        "library": [
+          "Island",
+          "Mountain",
+          "Plains",
+          "Forest",
+          "Ponder"
+        ],
+        "mana_made": null,
+        "search": {
+          "candidates": [
+            "Island",
+            "Mountain",
+            "Steam Vents"
+          ],
+          "selected": "Steam Vents"
+        }
+      },
+      "rust": {
+        "activation": {
+          "graveyard": [
+            "Scalding Tarn"
+          ],
+          "library_size": 6,
+          "life": 19,
+          "stack_size": 1
+        },
+        "choice": {
+          "amount": 2,
+          "life_before": 19
+        },
+        "entered": {
+          "land_plays": 0,
+          "library_size": 5,
+          "life": 19,
+          "mana_choices": [],
+          "mana_value": 0,
+          "name": "Steam Vents",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Mountain"
+          ],
+          "tapped": true
+        },
+        "library": [
+          "Island",
+          "Mountain",
+          "Plains",
+          "Forest",
+          "Ponder"
+        ],
+        "mana_made": null,
+        "search": {
+          "candidates": [
+            "Island",
+            "Mountain",
+            "Steam Vents"
+          ],
+          "selected": "Steam Vents"
+        }
+      },
+      "xmage": {
+        "activation": {
+          "graveyard": [
+            "Scalding Tarn"
+          ],
+          "library_size": 6,
+          "life": 19,
+          "stack_size": 1
+        },
+        "choice": {
+          "amount": 2,
+          "life_before": 19
+        },
+        "entered": {
+          "land_plays": 0,
+          "library_size": 5,
+          "life": 19,
+          "mana_choices": [],
+          "mana_value": 0,
+          "name": "Steam Vents",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Mountain"
+          ],
+          "tapped": true
+        },
+        "library": [
+          "Island",
+          "Mountain",
+          "Plains",
+          "Forest",
+          "Ponder"
+        ],
+        "mana_made": null,
+        "search": {
+          "candidates": [
+            "Island",
+            "Mountain",
+            "Steam Vents"
+          ],
+          "selected": "Steam Vents"
+        }
+      }
+    },
+    "fetch-decline-Two": {
+      "forge": {
+        "activation": {
+          "graveyard": [
+            "Scalding Tarn"
+          ],
+          "library_size": 6,
+          "life": 19,
+          "stack_size": 1
+        },
+        "choice": {
+          "amount": 2,
+          "life_before": 19
+        },
+        "entered": {
+          "land_plays": 0,
+          "library_size": 5,
+          "life": 19,
+          "mana_choices": [],
+          "mana_value": 0,
+          "name": "Steam Vents",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Mountain"
+          ],
+          "tapped": true
+        },
+        "library": [
+          "Island",
+          "Mountain",
+          "Plains",
+          "Forest",
+          "Ponder"
+        ],
+        "mana_made": null,
+        "search": {
+          "candidates": [
+            "Island",
+            "Mountain",
+            "Steam Vents"
+          ],
+          "selected": "Steam Vents"
+        }
+      },
+      "rust": {
+        "activation": {
+          "graveyard": [
+            "Scalding Tarn"
+          ],
+          "library_size": 6,
+          "life": 19,
+          "stack_size": 1
+        },
+        "choice": {
+          "amount": 2,
+          "life_before": 19
+        },
+        "entered": {
+          "land_plays": 0,
+          "library_size": 5,
+          "life": 19,
+          "mana_choices": [],
+          "mana_value": 0,
+          "name": "Steam Vents",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Mountain"
+          ],
+          "tapped": true
+        },
+        "library": [
+          "Island",
+          "Mountain",
+          "Plains",
+          "Forest",
+          "Ponder"
+        ],
+        "mana_made": null,
+        "search": {
+          "candidates": [
+            "Island",
+            "Mountain",
+            "Steam Vents"
+          ],
+          "selected": "Steam Vents"
+        }
+      },
+      "xmage": {
+        "activation": {
+          "graveyard": [
+            "Scalding Tarn"
+          ],
+          "library_size": 6,
+          "life": 19,
+          "stack_size": 1
+        },
+        "choice": {
+          "amount": 2,
+          "life_before": 19
+        },
+        "entered": {
+          "land_plays": 0,
+          "library_size": 5,
+          "life": 19,
+          "mana_choices": [],
+          "mana_value": 0,
+          "name": "Steam Vents",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Mountain"
+          ],
+          "tapped": true
+        },
+        "library": [
+          "Island",
+          "Mountain",
+          "Plains",
+          "Forest",
+          "Ponder"
+        ],
+        "mana_made": null,
+        "search": {
+          "candidates": [
+            "Island",
+            "Mountain",
+            "Steam Vents"
+          ],
+          "selected": "Steam Vents"
+        }
+      }
+    },
+    "fetch-island-pay-One": {
+      "forge": {
+        "activation": {
+          "graveyard": [
+            "Flooded Strand"
+          ],
+          "library_size": 6,
+          "life": 19,
+          "stack_size": 1
+        },
+        "choice": {
+          "amount": 2,
+          "life_before": 19
+        },
+        "entered": {
+          "land_plays": 0,
+          "library_size": 5,
+          "life": 17,
+          "mana_choices": [
+            "Blue",
+            "Red"
+          ],
+          "mana_value": 0,
+          "name": "Steam Vents",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Mountain"
+          ],
+          "tapped": false
+        },
+        "library": [
+          "Island",
+          "Mountain",
+          "Plains",
+          "Forest",
+          "Ponder"
+        ],
+        "mana_made": "Blue",
+        "search": {
+          "candidates": [
+            "Island",
+            "Plains",
+            "Steam Vents"
+          ],
+          "selected": "Steam Vents"
+        }
+      },
+      "rust": {
+        "activation": {
+          "graveyard": [
+            "Flooded Strand"
+          ],
+          "library_size": 6,
+          "life": 19,
+          "stack_size": 1
+        },
+        "choice": {
+          "amount": 2,
+          "life_before": 19
+        },
+        "entered": {
+          "land_plays": 0,
+          "library_size": 5,
+          "life": 17,
+          "mana_choices": [
+            "Blue",
+            "Red"
+          ],
+          "mana_value": 0,
+          "name": "Steam Vents",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Mountain"
+          ],
+          "tapped": false
+        },
+        "library": [
+          "Island",
+          "Mountain",
+          "Plains",
+          "Forest",
+          "Ponder"
+        ],
+        "mana_made": "Blue",
+        "search": {
+          "candidates": [
+            "Island",
+            "Plains",
+            "Steam Vents"
+          ],
+          "selected": "Steam Vents"
+        }
+      },
+      "xmage": {
+        "activation": {
+          "graveyard": [
+            "Flooded Strand"
+          ],
+          "library_size": 6,
+          "life": 19,
+          "stack_size": 1
+        },
+        "choice": {
+          "amount": 2,
+          "life_before": 19
+        },
+        "entered": {
+          "land_plays": 0,
+          "library_size": 5,
+          "life": 17,
+          "mana_choices": [
+            "Blue",
+            "Red"
+          ],
+          "mana_value": 0,
+          "name": "Steam Vents",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Mountain"
+          ],
+          "tapped": false
+        },
+        "library": [
+          "Island",
+          "Mountain",
+          "Plains",
+          "Forest",
+          "Ponder"
+        ],
+        "mana_made": "Blue",
+        "search": {
+          "candidates": [
+            "Island",
+            "Plains",
+            "Steam Vents"
+          ],
+          "selected": "Steam Vents"
+        }
+      }
+    },
+    "fetch-island-pay-Two": {
+      "forge": {
+        "activation": {
+          "graveyard": [
+            "Flooded Strand"
+          ],
+          "library_size": 6,
+          "life": 19,
+          "stack_size": 1
+        },
+        "choice": {
+          "amount": 2,
+          "life_before": 19
+        },
+        "entered": {
+          "land_plays": 0,
+          "library_size": 5,
+          "life": 17,
+          "mana_choices": [
+            "Blue",
+            "Red"
+          ],
+          "mana_value": 0,
+          "name": "Steam Vents",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Mountain"
+          ],
+          "tapped": false
+        },
+        "library": [
+          "Island",
+          "Mountain",
+          "Plains",
+          "Forest",
+          "Ponder"
+        ],
+        "mana_made": "Blue",
+        "search": {
+          "candidates": [
+            "Island",
+            "Plains",
+            "Steam Vents"
+          ],
+          "selected": "Steam Vents"
+        }
+      },
+      "rust": {
+        "activation": {
+          "graveyard": [
+            "Flooded Strand"
+          ],
+          "library_size": 6,
+          "life": 19,
+          "stack_size": 1
+        },
+        "choice": {
+          "amount": 2,
+          "life_before": 19
+        },
+        "entered": {
+          "land_plays": 0,
+          "library_size": 5,
+          "life": 17,
+          "mana_choices": [
+            "Blue",
+            "Red"
+          ],
+          "mana_value": 0,
+          "name": "Steam Vents",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Mountain"
+          ],
+          "tapped": false
+        },
+        "library": [
+          "Island",
+          "Mountain",
+          "Plains",
+          "Forest",
+          "Ponder"
+        ],
+        "mana_made": "Blue",
+        "search": {
+          "candidates": [
+            "Island",
+            "Plains",
+            "Steam Vents"
+          ],
+          "selected": "Steam Vents"
+        }
+      },
+      "xmage": {
+        "activation": {
+          "graveyard": [
+            "Flooded Strand"
+          ],
+          "library_size": 6,
+          "life": 19,
+          "stack_size": 1
+        },
+        "choice": {
+          "amount": 2,
+          "life_before": 19
+        },
+        "entered": {
+          "land_plays": 0,
+          "library_size": 5,
+          "life": 17,
+          "mana_choices": [
+            "Blue",
+            "Red"
+          ],
+          "mana_value": 0,
+          "name": "Steam Vents",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Mountain"
+          ],
+          "tapped": false
+        },
+        "library": [
+          "Island",
+          "Mountain",
+          "Plains",
+          "Forest",
+          "Ponder"
+        ],
+        "mana_made": "Blue",
+        "search": {
+          "candidates": [
+            "Island",
+            "Plains",
+            "Steam Vents"
+          ],
+          "selected": "Steam Vents"
+        }
+      }
+    },
+    "fetch-mountain-pay-One": {
+      "forge": {
+        "activation": {
+          "graveyard": [
+            "Bloodstained Mire"
+          ],
+          "library_size": 6,
+          "life": 19,
+          "stack_size": 1
+        },
+        "choice": {
+          "amount": 2,
+          "life_before": 19
+        },
+        "entered": {
+          "land_plays": 0,
+          "library_size": 5,
+          "life": 17,
+          "mana_choices": [
+            "Blue",
+            "Red"
+          ],
+          "mana_value": 0,
+          "name": "Steam Vents",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Mountain"
+          ],
+          "tapped": false
+        },
+        "library": [
+          "Island",
+          "Mountain",
+          "Plains",
+          "Forest",
+          "Ponder"
+        ],
+        "mana_made": "Red",
+        "search": {
+          "candidates": [
+            "Mountain",
+            "Steam Vents"
+          ],
+          "selected": "Steam Vents"
+        }
+      },
+      "rust": {
+        "activation": {
+          "graveyard": [
+            "Bloodstained Mire"
+          ],
+          "library_size": 6,
+          "life": 19,
+          "stack_size": 1
+        },
+        "choice": {
+          "amount": 2,
+          "life_before": 19
+        },
+        "entered": {
+          "land_plays": 0,
+          "library_size": 5,
+          "life": 17,
+          "mana_choices": [
+            "Blue",
+            "Red"
+          ],
+          "mana_value": 0,
+          "name": "Steam Vents",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Mountain"
+          ],
+          "tapped": false
+        },
+        "library": [
+          "Island",
+          "Mountain",
+          "Plains",
+          "Forest",
+          "Ponder"
+        ],
+        "mana_made": "Red",
+        "search": {
+          "candidates": [
+            "Mountain",
+            "Steam Vents"
+          ],
+          "selected": "Steam Vents"
+        }
+      },
+      "xmage": {
+        "activation": {
+          "graveyard": [
+            "Bloodstained Mire"
+          ],
+          "library_size": 6,
+          "life": 19,
+          "stack_size": 1
+        },
+        "choice": {
+          "amount": 2,
+          "life_before": 19
+        },
+        "entered": {
+          "land_plays": 0,
+          "library_size": 5,
+          "life": 17,
+          "mana_choices": [
+            "Blue",
+            "Red"
+          ],
+          "mana_value": 0,
+          "name": "Steam Vents",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Mountain"
+          ],
+          "tapped": false
+        },
+        "library": [
+          "Island",
+          "Mountain",
+          "Plains",
+          "Forest",
+          "Ponder"
+        ],
+        "mana_made": "Red",
+        "search": {
+          "candidates": [
+            "Mountain",
+            "Steam Vents"
+          ],
+          "selected": "Steam Vents"
+        }
+      }
+    },
+    "fetch-mountain-pay-Two": {
+      "forge": {
+        "activation": {
+          "graveyard": [
+            "Bloodstained Mire"
+          ],
+          "library_size": 6,
+          "life": 19,
+          "stack_size": 1
+        },
+        "choice": {
+          "amount": 2,
+          "life_before": 19
+        },
+        "entered": {
+          "land_plays": 0,
+          "library_size": 5,
+          "life": 17,
+          "mana_choices": [
+            "Blue",
+            "Red"
+          ],
+          "mana_value": 0,
+          "name": "Steam Vents",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Mountain"
+          ],
+          "tapped": false
+        },
+        "library": [
+          "Island",
+          "Mountain",
+          "Plains",
+          "Forest",
+          "Ponder"
+        ],
+        "mana_made": "Red",
+        "search": {
+          "candidates": [
+            "Mountain",
+            "Steam Vents"
+          ],
+          "selected": "Steam Vents"
+        }
+      },
+      "rust": {
+        "activation": {
+          "graveyard": [
+            "Bloodstained Mire"
+          ],
+          "library_size": 6,
+          "life": 19,
+          "stack_size": 1
+        },
+        "choice": {
+          "amount": 2,
+          "life_before": 19
+        },
+        "entered": {
+          "land_plays": 0,
+          "library_size": 5,
+          "life": 17,
+          "mana_choices": [
+            "Blue",
+            "Red"
+          ],
+          "mana_value": 0,
+          "name": "Steam Vents",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Mountain"
+          ],
+          "tapped": false
+        },
+        "library": [
+          "Island",
+          "Mountain",
+          "Plains",
+          "Forest",
+          "Ponder"
+        ],
+        "mana_made": "Red",
+        "search": {
+          "candidates": [
+            "Mountain",
+            "Steam Vents"
+          ],
+          "selected": "Steam Vents"
+        }
+      },
+      "xmage": {
+        "activation": {
+          "graveyard": [
+            "Bloodstained Mire"
+          ],
+          "library_size": 6,
+          "life": 19,
+          "stack_size": 1
+        },
+        "choice": {
+          "amount": 2,
+          "life_before": 19
+        },
+        "entered": {
+          "land_plays": 0,
+          "library_size": 5,
+          "life": 17,
+          "mana_choices": [
+            "Blue",
+            "Red"
+          ],
+          "mana_value": 0,
+          "name": "Steam Vents",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Mountain"
+          ],
+          "tapped": false
+        },
+        "library": [
+          "Island",
+          "Mountain",
+          "Plains",
+          "Forest",
+          "Ponder"
+        ],
+        "mana_made": "Red",
+        "search": {
+          "candidates": [
+            "Mountain",
+            "Steam Vents"
+          ],
+          "selected": "Steam Vents"
+        }
+      }
+    },
+    "fetch-unpayable-One": {
+      "forge": {
+        "activation": {
+          "graveyard": [
+            "Scalding Tarn"
+          ],
+          "library_size": 6,
+          "life": 1,
+          "stack_size": 1
+        },
+        "choice": null,
+        "entered": {
+          "land_plays": 0,
+          "library_size": 5,
+          "life": 1,
+          "mana_choices": [],
+          "mana_value": 0,
+          "name": "Steam Vents",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Mountain"
+          ],
+          "tapped": true
+        },
+        "library": [
+          "Island",
+          "Mountain",
+          "Plains",
+          "Forest",
+          "Ponder"
+        ],
+        "mana_made": null,
+        "search": {
+          "candidates": [
+            "Island",
+            "Mountain",
+            "Steam Vents"
+          ],
+          "selected": "Steam Vents"
+        }
+      },
+      "rust": {
+        "activation": {
+          "graveyard": [
+            "Scalding Tarn"
+          ],
+          "library_size": 6,
+          "life": 1,
+          "stack_size": 1
+        },
+        "choice": null,
+        "entered": {
+          "land_plays": 0,
+          "library_size": 5,
+          "life": 1,
+          "mana_choices": [],
+          "mana_value": 0,
+          "name": "Steam Vents",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Mountain"
+          ],
+          "tapped": true
+        },
+        "library": [
+          "Island",
+          "Mountain",
+          "Plains",
+          "Forest",
+          "Ponder"
+        ],
+        "mana_made": null,
+        "search": {
+          "candidates": [
+            "Island",
+            "Mountain",
+            "Steam Vents"
+          ],
+          "selected": "Steam Vents"
+        }
+      },
+      "xmage": {
+        "activation": {
+          "graveyard": [
+            "Scalding Tarn"
+          ],
+          "library_size": 6,
+          "life": 1,
+          "stack_size": 1
+        },
+        "choice": null,
+        "entered": {
+          "land_plays": 0,
+          "library_size": 5,
+          "life": 1,
+          "mana_choices": [],
+          "mana_value": 0,
+          "name": "Steam Vents",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Mountain"
+          ],
+          "tapped": true
+        },
+        "library": [
+          "Island",
+          "Mountain",
+          "Plains",
+          "Forest",
+          "Ponder"
+        ],
+        "mana_made": null,
+        "search": {
+          "candidates": [
+            "Island",
+            "Mountain",
+            "Steam Vents"
+          ],
+          "selected": "Steam Vents"
+        }
+      }
+    },
+    "fetch-unpayable-Two": {
+      "forge": {
+        "activation": {
+          "graveyard": [
+            "Scalding Tarn"
+          ],
+          "library_size": 6,
+          "life": 1,
+          "stack_size": 1
+        },
+        "choice": null,
+        "entered": {
+          "land_plays": 0,
+          "library_size": 5,
+          "life": 1,
+          "mana_choices": [],
+          "mana_value": 0,
+          "name": "Steam Vents",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Mountain"
+          ],
+          "tapped": true
+        },
+        "library": [
+          "Island",
+          "Mountain",
+          "Plains",
+          "Forest",
+          "Ponder"
+        ],
+        "mana_made": null,
+        "search": {
+          "candidates": [
+            "Island",
+            "Mountain",
+            "Steam Vents"
+          ],
+          "selected": "Steam Vents"
+        }
+      },
+      "rust": {
+        "activation": {
+          "graveyard": [
+            "Scalding Tarn"
+          ],
+          "library_size": 6,
+          "life": 1,
+          "stack_size": 1
+        },
+        "choice": null,
+        "entered": {
+          "land_plays": 0,
+          "library_size": 5,
+          "life": 1,
+          "mana_choices": [],
+          "mana_value": 0,
+          "name": "Steam Vents",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Mountain"
+          ],
+          "tapped": true
+        },
+        "library": [
+          "Island",
+          "Mountain",
+          "Plains",
+          "Forest",
+          "Ponder"
+        ],
+        "mana_made": null,
+        "search": {
+          "candidates": [
+            "Island",
+            "Mountain",
+            "Steam Vents"
+          ],
+          "selected": "Steam Vents"
+        }
+      },
+      "xmage": {
+        "activation": {
+          "graveyard": [
+            "Scalding Tarn"
+          ],
+          "library_size": 6,
+          "life": 1,
+          "stack_size": 1
+        },
+        "choice": null,
+        "entered": {
+          "land_plays": 0,
+          "library_size": 5,
+          "life": 1,
+          "mana_choices": [],
+          "mana_value": 0,
+          "name": "Steam Vents",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Mountain"
+          ],
+          "tapped": true
+        },
+        "library": [
+          "Island",
+          "Mountain",
+          "Plains",
+          "Forest",
+          "Ponder"
+        ],
+        "mana_made": null,
+        "search": {
+          "candidates": [
+            "Island",
+            "Mountain",
+            "Steam Vents"
+          ],
+          "selected": "Steam Vents"
+        }
+      }
+    },
+    "play-blood-moon-One": {
+      "forge": {
+        "activation": null,
+        "choice": null,
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 20,
+          "mana_choices": [
+            "Red"
+          ],
+          "mana_value": 0,
+          "name": "Steam Vents",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Mountain"
+          ],
+          "tapped": false
+        },
+        "library": null,
+        "mana_made": "Red",
+        "search": null
+      },
+      "rust": {
+        "activation": null,
+        "choice": null,
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 20,
+          "mana_choices": [
+            "Red"
+          ],
+          "mana_value": 0,
+          "name": "Steam Vents",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Mountain"
+          ],
+          "tapped": false
+        },
+        "library": null,
+        "mana_made": "Red",
+        "search": null
+      },
+      "xmage": {
+        "activation": null,
+        "choice": {
+          "amount": 2,
+          "life_before": 20
+        },
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 20,
+          "mana_choices": [],
+          "mana_value": 0,
+          "name": "Steam Vents",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Mountain"
+          ],
+          "tapped": true
+        },
+        "library": null,
+        "mana_made": null,
+        "search": null
+      }
+    },
+    "play-blood-moon-Two": {
+      "forge": {
+        "activation": null,
+        "choice": null,
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 20,
+          "mana_choices": [
+            "Red"
+          ],
+          "mana_value": 0,
+          "name": "Steam Vents",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Mountain"
+          ],
+          "tapped": false
+        },
+        "library": null,
+        "mana_made": "Red",
+        "search": null
+      },
+      "rust": {
+        "activation": null,
+        "choice": null,
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 20,
+          "mana_choices": [
+            "Red"
+          ],
+          "mana_value": 0,
+          "name": "Steam Vents",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Mountain"
+          ],
+          "tapped": false
+        },
+        "library": null,
+        "mana_made": "Red",
+        "search": null
+      },
+      "xmage": {
+        "activation": null,
+        "choice": {
+          "amount": 2,
+          "life_before": 20
+        },
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 20,
+          "mana_choices": [],
+          "mana_value": 0,
+          "name": "Steam Vents",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Mountain"
+          ],
+          "tapped": true
+        },
+        "library": null,
+        "mana_made": null,
+        "search": null
+      }
+    },
+    "play-decline-One": {
+      "forge": {
+        "activation": null,
+        "choice": {
+          "amount": 2,
+          "life_before": 20
+        },
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 20,
+          "mana_choices": [],
+          "mana_value": 0,
+          "name": "Steam Vents",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Mountain"
+          ],
+          "tapped": true
+        },
+        "library": null,
+        "mana_made": null,
+        "search": null
+      },
+      "rust": {
+        "activation": null,
+        "choice": {
+          "amount": 2,
+          "life_before": 20
+        },
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 20,
+          "mana_choices": [],
+          "mana_value": 0,
+          "name": "Steam Vents",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Mountain"
+          ],
+          "tapped": true
+        },
+        "library": null,
+        "mana_made": null,
+        "search": null
+      },
+      "xmage": {
+        "activation": null,
+        "choice": {
+          "amount": 2,
+          "life_before": 20
+        },
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 20,
+          "mana_choices": [],
+          "mana_value": 0,
+          "name": "Steam Vents",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Mountain"
+          ],
+          "tapped": true
+        },
+        "library": null,
+        "mana_made": null,
+        "search": null
+      }
+    },
+    "play-decline-Two": {
+      "forge": {
+        "activation": null,
+        "choice": {
+          "amount": 2,
+          "life_before": 20
+        },
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 20,
+          "mana_choices": [],
+          "mana_value": 0,
+          "name": "Steam Vents",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Mountain"
+          ],
+          "tapped": true
+        },
+        "library": null,
+        "mana_made": null,
+        "search": null
+      },
+      "rust": {
+        "activation": null,
+        "choice": {
+          "amount": 2,
+          "life_before": 20
+        },
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 20,
+          "mana_choices": [],
+          "mana_value": 0,
+          "name": "Steam Vents",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Mountain"
+          ],
+          "tapped": true
+        },
+        "library": null,
+        "mana_made": null,
+        "search": null
+      },
+      "xmage": {
+        "activation": null,
+        "choice": {
+          "amount": 2,
+          "life_before": 20
+        },
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 20,
+          "mana_choices": [],
+          "mana_value": 0,
+          "name": "Steam Vents",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Mountain"
+          ],
+          "tapped": true
+        },
+        "library": null,
+        "mana_made": null,
+        "search": null
+      }
+    },
+    "play-pay-blue-One": {
+      "forge": {
+        "activation": null,
+        "choice": {
+          "amount": 2,
+          "life_before": 20
+        },
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 18,
+          "mana_choices": [
+            "Blue",
+            "Red"
+          ],
+          "mana_value": 0,
+          "name": "Steam Vents",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Mountain"
+          ],
+          "tapped": false
+        },
+        "library": null,
+        "mana_made": "Blue",
+        "search": null
+      },
+      "rust": {
+        "activation": null,
+        "choice": {
+          "amount": 2,
+          "life_before": 20
+        },
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 18,
+          "mana_choices": [
+            "Blue",
+            "Red"
+          ],
+          "mana_value": 0,
+          "name": "Steam Vents",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Mountain"
+          ],
+          "tapped": false
+        },
+        "library": null,
+        "mana_made": "Blue",
+        "search": null
+      },
+      "xmage": {
+        "activation": null,
+        "choice": {
+          "amount": 2,
+          "life_before": 20
+        },
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 18,
+          "mana_choices": [
+            "Blue",
+            "Red"
+          ],
+          "mana_value": 0,
+          "name": "Steam Vents",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Mountain"
+          ],
+          "tapped": false
+        },
+        "library": null,
+        "mana_made": "Blue",
+        "search": null
+      }
+    },
+    "play-pay-blue-Two": {
+      "forge": {
+        "activation": null,
+        "choice": {
+          "amount": 2,
+          "life_before": 20
+        },
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 18,
+          "mana_choices": [
+            "Blue",
+            "Red"
+          ],
+          "mana_value": 0,
+          "name": "Steam Vents",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Mountain"
+          ],
+          "tapped": false
+        },
+        "library": null,
+        "mana_made": "Blue",
+        "search": null
+      },
+      "rust": {
+        "activation": null,
+        "choice": {
+          "amount": 2,
+          "life_before": 20
+        },
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 18,
+          "mana_choices": [
+            "Blue",
+            "Red"
+          ],
+          "mana_value": 0,
+          "name": "Steam Vents",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Mountain"
+          ],
+          "tapped": false
+        },
+        "library": null,
+        "mana_made": "Blue",
+        "search": null
+      },
+      "xmage": {
+        "activation": null,
+        "choice": {
+          "amount": 2,
+          "life_before": 20
+        },
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 18,
+          "mana_choices": [
+            "Blue",
+            "Red"
+          ],
+          "mana_value": 0,
+          "name": "Steam Vents",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Mountain"
+          ],
+          "tapped": false
+        },
+        "library": null,
+        "mana_made": "Blue",
+        "search": null
+      }
+    },
+    "play-pay-red-One": {
+      "forge": {
+        "activation": null,
+        "choice": {
+          "amount": 2,
+          "life_before": 20
+        },
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 18,
+          "mana_choices": [
+            "Blue",
+            "Red"
+          ],
+          "mana_value": 0,
+          "name": "Steam Vents",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Mountain"
+          ],
+          "tapped": false
+        },
+        "library": null,
+        "mana_made": "Red",
+        "search": null
+      },
+      "rust": {
+        "activation": null,
+        "choice": {
+          "amount": 2,
+          "life_before": 20
+        },
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 18,
+          "mana_choices": [
+            "Blue",
+            "Red"
+          ],
+          "mana_value": 0,
+          "name": "Steam Vents",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Mountain"
+          ],
+          "tapped": false
+        },
+        "library": null,
+        "mana_made": "Red",
+        "search": null
+      },
+      "xmage": {
+        "activation": null,
+        "choice": {
+          "amount": 2,
+          "life_before": 20
+        },
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 18,
+          "mana_choices": [
+            "Blue",
+            "Red"
+          ],
+          "mana_value": 0,
+          "name": "Steam Vents",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Mountain"
+          ],
+          "tapped": false
+        },
+        "library": null,
+        "mana_made": "Red",
+        "search": null
+      }
+    },
+    "play-pay-red-Two": {
+      "forge": {
+        "activation": null,
+        "choice": {
+          "amount": 2,
+          "life_before": 20
+        },
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 18,
+          "mana_choices": [
+            "Blue",
+            "Red"
+          ],
+          "mana_value": 0,
+          "name": "Steam Vents",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Mountain"
+          ],
+          "tapped": false
+        },
+        "library": null,
+        "mana_made": "Red",
+        "search": null
+      },
+      "rust": {
+        "activation": null,
+        "choice": {
+          "amount": 2,
+          "life_before": 20
+        },
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 18,
+          "mana_choices": [
+            "Blue",
+            "Red"
+          ],
+          "mana_value": 0,
+          "name": "Steam Vents",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Mountain"
+          ],
+          "tapped": false
+        },
+        "library": null,
+        "mana_made": "Red",
+        "search": null
+      },
+      "xmage": {
+        "activation": null,
+        "choice": {
+          "amount": 2,
+          "life_before": 20
+        },
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 18,
+          "mana_choices": [
+            "Blue",
+            "Red"
+          ],
+          "mana_value": 0,
+          "name": "Steam Vents",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Mountain"
+          ],
+          "tapped": false
+        },
+        "library": null,
+        "mana_made": "Red",
+        "search": null
+      }
+    },
+    "play-unpayable-One": {
+      "forge": {
+        "activation": null,
+        "choice": null,
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 1,
+          "mana_choices": [],
+          "mana_value": 0,
+          "name": "Steam Vents",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Mountain"
+          ],
+          "tapped": true
+        },
+        "library": null,
+        "mana_made": null,
+        "search": null
+      },
+      "rust": {
+        "activation": null,
+        "choice": null,
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 1,
+          "mana_choices": [],
+          "mana_value": 0,
+          "name": "Steam Vents",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Mountain"
+          ],
+          "tapped": true
+        },
+        "library": null,
+        "mana_made": null,
+        "search": null
+      },
+      "xmage": {
+        "activation": null,
+        "choice": null,
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 1,
+          "mana_choices": [],
+          "mana_value": 0,
+          "name": "Steam Vents",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Mountain"
+          ],
+          "tapped": true
+        },
+        "library": null,
+        "mana_made": null,
+        "search": null
+      }
+    },
+    "play-unpayable-Two": {
+      "forge": {
+        "activation": null,
+        "choice": null,
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 1,
+          "mana_choices": [],
+          "mana_value": 0,
+          "name": "Steam Vents",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Mountain"
+          ],
+          "tapped": true
+        },
+        "library": null,
+        "mana_made": null,
+        "search": null
+      },
+      "rust": {
+        "activation": null,
+        "choice": null,
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 1,
+          "mana_choices": [],
+          "mana_value": 0,
+          "name": "Steam Vents",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Mountain"
+          ],
+          "tapped": true
+        },
+        "library": null,
+        "mana_made": null,
+        "search": null
+      },
+      "xmage": {
+        "activation": null,
+        "choice": null,
+        "entered": {
+          "land_plays": 1,
+          "library_size": 0,
+          "life": 1,
+          "mana_choices": [],
+          "mana_value": 0,
+          "name": "Steam Vents",
+          "opponent_life": 20,
+          "stack_size": 0,
+          "subtypes": [
+            "Island",
+            "Mountain"
+          ],
+          "tapped": true
+        },
+        "library": null,
+        "mana_made": null,
+        "search": null
+      }
+    }
+  }
+}

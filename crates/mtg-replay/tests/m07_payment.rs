@@ -15,6 +15,7 @@ fn resolution_records_funding_order_even_when_both_perspectives_match() {
             "Stillwater Cell".into(),
             Definition::TypedLand {
                 types: [BasicLandType::Island, BasicLandType::Forest].into(),
+                life_for_untapped: None,
             },
         ),
         (

@@ -271,6 +271,7 @@ fn native_dependency_projection() {
         CAUSEWAY.into(),
         Definition::TypedLand {
             types: Default::default(),
+            life_for_untapped: None,
         },
     );
     defs.set_continuous_effects(

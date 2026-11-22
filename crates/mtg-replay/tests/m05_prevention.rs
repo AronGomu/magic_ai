@@ -510,6 +510,7 @@ fn m05_loss_checks_wait_for_resolution_and_price_is_simultaneous() {
                 "dual".into(),
                 Definition::TypedLand {
                     types: [BasicLandType::Island, BasicLandType::Mountain].into(),
+                    life_for_untapped: None,
                 },
             ),
         ]);

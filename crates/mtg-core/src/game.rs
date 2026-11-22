@@ -555,8 +555,12 @@ pub enum Definition {
     FetchLand {
         types: BTreeSet<BasicLandType>,
     },
+    /// A nonbasic land with intrinsic mana from its basic land types.
     TypedLand {
         types: BTreeSet<BasicLandType>,
+        /// If present, the land enters tapped unless its controller pays this much life.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        life_for_untapped: Option<u16>,
     },
     BasicLand {
         mana: Mana,

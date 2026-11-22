@@ -445,7 +445,7 @@ fn base(defs: &Definitions, state: &State) -> BTreeMap<ObjectId, Characteristics
             }
             subtypes.extend(o.added_subtypes.iter().cloned());
             match def {
-                Definition::TypedLand { types } | Definition::TriggeredLand { types, .. } => {
+                Definition::TypedLand { types, .. } | Definition::TriggeredLand { types, .. } => {
                     subtypes.extend(types.iter().map(|t| t.subtype().into()))
                 }
                 Definition::BasicLand { mana } => {

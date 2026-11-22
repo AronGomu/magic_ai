@@ -260,6 +260,9 @@ fn options(
         Definition::ModalLandFace {
             life_for_untapped, ..
         } => Some(life_for_untapped),
+        Definition::TypedLand {
+            life_for_untapped, ..
+        } => life_for_untapped,
         _ => None,
     };
     let (intrinsically_tapped, land_requirement) = match definition {

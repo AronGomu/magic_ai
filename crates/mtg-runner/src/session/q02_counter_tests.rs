@@ -78,6 +78,8 @@ mod rough_tumble;
 mod sink_into_stupor;
 #[path = "spell_pierce_tests.rs"]
 mod spell_pierce;
+#[path = "steam_vents_tests.rs"]
+mod steam_vents;
 #[path = "submerge_tests.rs"]
 mod submerge;
 #[path = "tamiyo_tests.rs"]
