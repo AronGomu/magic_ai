@@ -627,6 +627,9 @@ impl Form {
             Action::ActivateChannel { source, .. } => {
                 format!("Fund Channel for {}", name(&names, *source))
             }
+            Action::ActivateNinjutsu { source, .. } => {
+                format!("Fund Ninjutsu for {}", name(&names, *source))
+            }
             Action::ResolveSiege { .. } => "Fund the transformed cast".into(),
             Action::Resolve {
                 choice: ResolutionChoice::CastCardCopy { .. },
@@ -656,6 +659,12 @@ impl Form {
                 for &target in targets {
                     ui.label(format!("Target: {}", target_label(&names, target)));
                 }
+            }
+            Action::ActivateNinjutsu { attacker, .. } => {
+                ui.label(format!(
+                    "Return {} to its owner's hand",
+                    name(&names, *attacker)
+                ));
             }
             _ => {}
         }
@@ -859,11 +868,22 @@ impl Form {
     }
 
     pub fn show(&mut self, ui: &mut Ui, frame: &Frame, prompt: &Prompt) -> Option<Intent> {
-        self.show_with_cast_funding(ui, frame, prompt, CastForm::Pooled)
+        self.show_with_cast_funding(ui, frame, prompt, CastForm::Pooled, None)
     }
 
     pub fn show_staged(&mut self, ui: &mut Ui, frame: &Frame, prompt: &Prompt) -> Option<Intent> {
-        self.show_with_cast_funding(ui, frame, prompt, CastForm::Staged)
+        self.show_with_cast_funding(ui, frame, prompt, CastForm::Staged, None)
+    }
+
+    /// Render a staged prompt with labels from the session's card catalogue.
+    pub fn show_live(
+        &mut self,
+        ui: &mut Ui,
+        frame: &Frame,
+        prompt: &Prompt,
+        definitions: &Definitions,
+    ) -> Option<Intent> {
+        self.show_with_cast_funding(ui, frame, prompt, CastForm::Staged, Some(definitions))
     }
 
     fn show_with_cast_funding(
@@ -872,6 +892,7 @@ impl Form {
         frame: &Frame,
         prompt: &Prompt,
         cast_form: CastForm,
+        definitions: Option<&Definitions>,
     ) -> Option<Intent> {
         let names = names(frame, prompt);
         match prompt {
@@ -994,14 +1015,29 @@ impl Form {
                     else {
                         continue;
                     };
-                    let description = format!(
-                        "Activate {} ability {}{}",
-                        name(&names, *source),
-                        ability + 1,
-                        chosen
-                            .map(|t| format!(" targeting {}", target_name(&names, t)))
-                            .unwrap_or_default()
-                    );
+                    let card = name(&names, *source);
+                    let description = definitions
+                        .and_then(|defs| defs.loyalty_abilities(&card).get(*ability))
+                        .and_then(|ability| {
+                            let text = if let Some(Effect::TapCreatureAndStun { counters }) =
+                                ability.effect
+                            {
+                                format!(
+                                    "Tap target creature and put {counters} stun counters on it"
+                                )
+                            } else {
+                                activation_effect_label(&ability.instructions)?
+                            };
+                            let cost = match ability.delta {
+                                0 => "0".into(),
+                                n => format!("{n:+}"),
+                            };
+                            Some(format!("{card} ({cost}) · {text}"))
+                        })
+                        .unwrap_or_else(|| format!("Activate {card} ability {}", ability + 1));
+                    let description = chosen.map_or(description.clone(), |target| {
+                        format!("{description} targeting {}", target_name(&names, target))
+                    });
                     if let Some(intent) = submit(ui, &description, Some(action.clone())) {
                         return Some(intent);
                     }
@@ -1115,6 +1151,7 @@ impl Form {
                     ("Activate", &p.targeted_ability_sources, Query::Activation),
                     ("Activate", &p.tap_ability_sources, Query::TapActivation),
                     ("Channel", &p.channel_sources, Query::ChannelActivation),
+                    ("Ninjutsu", &p.ninjutsu_sources, Query::Ninjutsu),
                     (
                         "Activate",
                         &p.artifact_ability_sources,
@@ -1451,6 +1488,30 @@ impl Form {
                         payment: [0; 6],
                     }),
                 )
+            }
+            Prompt::Ninjutsu(p) => {
+                ui.heading(format!("Ninjutsu {}", name(&names, p.source)));
+                ui.label("Choose an unblocked attacker to return");
+                for &attacker in &p.attackers {
+                    ui.push_id(attacker.0, |ui| {
+                        ui.radio_value(
+                            &mut self.target,
+                            Some(Target::Object(attacker)),
+                            name(&names, attacker),
+                        );
+                    });
+                }
+                let action = match self.target {
+                    Some(Target::Object(attacker)) if p.attackers.contains(&attacker) => {
+                        Some(Action::ActivateNinjutsu {
+                            source: p.source,
+                            attacker,
+                            payment: [0; 6],
+                        })
+                    }
+                    _ => None,
+                };
+                announce_payment(ui, "Activate Ninjutsu", &p.cost, action)
             }
             Prompt::SacrificeActivation(p) => {
                 let option = if p.options.is_empty() {
@@ -2172,7 +2233,13 @@ impl Form {
                 return announce_payment(ui, label, &cost, Some(resolve(Some(Box::new(action)))));
             }
         };
-        match self.show_with_cast_funding(ui, frame, &prompt, CastForm::DuringResolution(label)) {
+        match self.show_with_cast_funding(
+            ui,
+            frame,
+            &prompt,
+            CastForm::DuringResolution(label),
+            None,
+        ) {
             Some(Intent::Submit(Response::Game(action))) => Some(Intent::Submit(Response::Game(
                 resolve(Some(Box::new(action))),
             ))),

@@ -62,6 +62,7 @@ pub enum Change {
         types: BTreeSet<CardType>,
         subtypes: BTreeSet<String>,
     },
+    SetCreatureType(String),
     Supertypes {
         add: BTreeSet<String>,
         remove: BTreeSet<String>,
@@ -93,6 +94,7 @@ impl Change {
             Self::Control(_) => Layer::Control,
             Self::Name(_) => Layer::Text,
             Self::AddTypesAndSubtypes { .. }
+            | Self::SetCreatureType(_)
             | Self::Types { .. }
             | Self::Supertypes { .. }
             | Self::Subtypes { .. }
@@ -135,6 +137,14 @@ impl Change {
             Self::AddTypesAndSubtypes { types, subtypes } => {
                 value.types.extend(types);
                 value.subtypes.extend(subtypes.iter().cloned());
+            }
+            Self::SetCreatureType(subtype) => {
+                // CR 205.1a. Instant and sorcery card types are retained.
+                value
+                    .types
+                    .retain(|t| matches!(t, CardType::Instant | CardType::Sorcery));
+                value.types.insert(CardType::Creature);
+                value.subtypes = [subtype.clone()].into();
             }
             Self::Supertypes { add, remove } => {
                 value.supertypes.retain(|t| !remove.contains(t));
@@ -205,6 +215,14 @@ pub enum Affected {
         controller: Option<Player>,
     },
     Object(ObjectId),
+    ObjectControlledBy {
+        object: ObjectId,
+        player: Player,
+    },
+    BattlefieldSubtypeControlledBy {
+        subtype: String,
+        player: Player,
+    },
     CreaturesControlledBySource,
     OtherCreaturesControlledBySource,
     NonbasicLands,
@@ -403,6 +421,14 @@ fn plan(
             .filter(|(id, v)| match &c.affected {
                 Affected::AllObjects => true,
                 Affected::Object(target) => **id == *target,
+                Affected::ObjectControlledBy { object, player } => {
+                    **id == *object && v.controller == *player
+                }
+                Affected::BattlefieldSubtypeControlledBy { subtype, player } => {
+                    v.zone == Zone::Battlefield
+                        && v.controller == *player
+                        && v.subtypes.contains(subtype)
+                }
                 Affected::Objects(ids) => ids.contains(id),
                 Affected::Matching {
                     zone,

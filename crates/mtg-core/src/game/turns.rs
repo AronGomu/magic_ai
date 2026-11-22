@@ -259,6 +259,8 @@ pub struct TurnView {
     pub schedule: TurnSchedule,
     #[serde(default, skip_serializing_if = "no_draws")]
     pub draws_this_draw_step: [u32; 2],
+    #[serde(default, skip_serializing_if = "no_life_loss")]
+    pub life_lost_this_turn: [bool; 2],
     pub spells_cast: [u32; 2],
     pub number: u32,
     pub active: Player,
@@ -359,6 +361,9 @@ pub(super) struct TurnState {
     /// Successful draws from all steps, including before a limit enters.
     #[serde(default, skip_serializing_if = "no_draws")]
     pub draws_this_turn: [u32; 2],
+    /// Enable event tracking for catalogues with a life-loss-history consumer.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub life_lost_this_turn: Option<[bool; 2]>,
     pub spells_cast: [u32; 2],
     pub number: u32,
     pub step: Step,
@@ -373,6 +378,7 @@ impl TurnState {
         TurnView {
             schedule: self.schedule.clone(),
             draws_this_draw_step: self.draws_this_draw_step,
+            life_lost_this_turn: self.life_lost_this_turn.unwrap_or_default(),
             spells_cast: self.spells_cast,
             number: self.number,
             active,
@@ -418,6 +424,7 @@ impl Game<'_> {
             schedule: TurnSchedule::default(),
             draws_this_draw_step: [0; 2],
             draws_this_turn: [0; 2],
+            life_lost_this_turn: definitions.tracks_life_loss().then_some([false; 2]),
             spells_cast: [0; 2],
             number: 1,
             step: Step::PrecombatMain,
@@ -965,6 +972,9 @@ fn finish_cleanup(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
     turn.lands_played = 0;
     turn.spells_cast = [0; 2];
     turn.draws_this_turn = [0; 2];
+    if let Some(losses) = &mut turn.life_lost_this_turn {
+        *losses = [false; 2];
+    }
     turn.pending = None;
     turn.ready.clear();
     // Untap is automatic and grants no priority (CR 502.3–4).
@@ -978,9 +988,18 @@ fn finish_cleanup(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
         turn.ready.insert(object.id);
         s.tap_unready.remove(&object.id);
     }
-    start_upkeep_or_draw(defs, s)
+    let changed_characteristics = continuous::update_active_turn(s);
+    start_upkeep_or_draw(defs, s)?;
+    if changed_characteristics {
+        state_based_actions(defs, s)?;
+    }
+    Ok(())
 }
 
 fn no_draws(counts: &[u32; 2]) -> bool {
     *counts == [0; 2]
+}
+
+fn no_life_loss(losses: &[bool; 2]) -> bool {
+    *losses == [false; 2]
 }

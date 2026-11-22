@@ -190,6 +190,7 @@ impl Action {
             | Self::ActivateSacrificeOption { payment, .. }
             | Self::ActivateArtifactReturn { payment, .. }
             | Self::ActivateChannel { payment, .. }
+            | Self::ActivateNinjutsu { payment, .. }
             | Self::ActivateTapAbility { payment, .. }
             | Self::ResolveSiege {
                 cast: true,
@@ -335,6 +336,7 @@ fn check_window(game: &Game<'_>, actor: Player, action: &Action) -> Result<(), E
         | Action::ActivateSacrificeOption { .. }
         | Action::ActivateArtifactReturn { .. }
         | Action::ActivateChannel { .. }
+        | Action::ActivateNinjutsu { .. }
         | Action::ActivateTapAbility { .. } => game.require_priority(actor),
         Action::Resolve {
             choice:

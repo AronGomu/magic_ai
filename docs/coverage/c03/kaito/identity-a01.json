@@ -1,0 +1,339 @@
+{
+  "affected_variants": 221,
+  "base_commit": "c93762ece372e5b2806e0ad2c490ae7ea256d3c4",
+  "catalogue_sha256": "f82f47caa9594d57fe5dd71994c91fa2b1d354ae72a04aa77f2d6a2c10cf7dc5",
+  "clauses": [
+    {
+      "face": 0,
+      "oracle_text": "+1: You get an emblem with \"Ninjas you control get +1/+1.\"",
+      "paragraph_id": "9b48afac6410abe31587b4deeb26903bad76ff135626a592aa824c3879ab0115"
+    },
+    {
+      "face": 0,
+      "oracle_text": "0: Surveil 2. Then draw a card for each opponent who lost life this turn.",
+      "paragraph_id": "1aaac801778206ee1e8d7256f3122211324fff01b7137e906587b07c2adf644e"
+    },
+    {
+      "face": 0,
+      "oracle_text": "During your turn, as long as Kaito has one or more loyalty counters on him, he's a 3/4 Ninja creature and has hexproof.",
+      "paragraph_id": "0f5504b0128d7da8df7887776fdfdba68e2f35d102733f862a1069d726fa6e6d"
+    },
+    {
+      "face": 0,
+      "oracle_text": "Ninjutsu {1}{U}{B} ({1}{U}{B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)",
+      "paragraph_id": "2176426b1ef05e0eaf38798f7a9669bd7449241b5600cf2e2365337b7263c9bb"
+    },
+    {
+      "face": 0,
+      "oracle_text": "−2: Tap target creature. Put two stun counters on it.",
+      "paragraph_id": "5f3b06755596a857b844170d1b7acf13b1f2f3a2e47b5617b951e19ed5e6fafe"
+    }
+  ],
+  "compiled_names_missing_from_source_scanner": [
+    "Rough",
+    "Tumble",
+    "Veil of Summer"
+  ],
+  "compiled_turn_definitions": [
+    170,
+    171
+  ],
+  "copies_by_zone": {
+    "main": 340,
+    "sideboard": 58
+  },
+  "definition_complete_variants": {
+    "base": 129,
+    "both_projected": 130,
+    "kaito": 129,
+    "nethergoyf_only_projected": 129
+  },
+  "face": {
+    "cmc": 4.0,
+    "color_identity": [
+      "B",
+      "U"
+    ],
+    "colors": [
+      "B",
+      "U"
+    ],
+    "keywords": [
+      "Surveil",
+      "Ninjutsu"
+    ],
+    "layout": "normal",
+    "loyalty": "4",
+    "mana_cost": "{2}{U}{B}",
+    "name": "Kaito, Bane of Nightmares",
+    "oracle_text": "Ninjutsu {1}{U}{B} ({1}{U}{B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nDuring your turn, as long as Kaito has one or more loyalty counters on him, he's a 3/4 Ninja creature and has hexproof.\n+1: You get an emblem with \"Ninjas you control get +1/+1.\"\n0: Surveil 2. Then draw a card for each opponent who lost life this turn.\n−2: Tap target creature. Put two stun counters on it.",
+    "type_line": "Legendary Planeswalker — Kaito"
+  },
+  "frozen_variants": 1595,
+  "generated_emblem_metadata": "b1d3c5ee-22fe-46e6-86ec-185f296d13a7",
+  "identity": "fa43077b-5d8b-4fb1-8dda-2a9185e6715e",
+  "inputs_sha256": {
+    "crates/mtg-cards/src/bilbo_family.rs": "7d7f3f30abb6edc44efdebce33d626626b2943ab75765d513ce6a6d8598d7ce9",
+    "crates/mtg-cards/src/brazen_borrower_family.rs": "43502a6311afa6cdbb8bb1dc50b4e0bd104453485db420648552d0eaac6bf6e5",
+    "crates/mtg-cards/src/cantrip_family.rs": "f25a5a151c79bf512a1265dc7bdfd0c3e8b313b1ca33d86fa9efe0bd5fad1f4c",
+    "crates/mtg-cards/src/chandra_family.rs": "b3443bcf3847a30a28252fed800d22bce3b5aba2d9edb4628168702758f89fe8",
+    "crates/mtg-cards/src/combat_family.rs": "b314dcd4620e745d78fffe6b3e07e7d3a149aac4a75c8c8086ba4b346808979f",
+    "crates/mtg-cards/src/damage_family.rs": "c1f22731e66b8c9900cc8ed1f899e8c78ad3163970bd6c635a54c0fea21b2e4c",
+    "crates/mtg-cards/src/dauthi.rs": "f65ae55e9daf737bc9b8b5422df87297c35f495af72933a854ec20d5f9d7fa6e",
+    "crates/mtg-cards/src/delver_family.rs": "f3284d147209af50523dd0211c5748fcac5fb77b4b9a99b73081b453b3217361",
+    "crates/mtg-cards/src/devour.rs": "79b52b5f709445c95c58cb6c8cfb59616138cebfd04f0dc8ba092e1c806b60a8",
+    "crates/mtg-cards/src/engineered_explosives_family.rs": "40271b8d7936f2eb90a7a1cba3063a159b73463bdaf6f26f3877c3b90eb0972e",
+    "crates/mtg-cards/src/ethereal_forager_family.rs": "255c29c22bcbbbdb2a1699be332f6d32752a2d3a7d055e857daff025ec01dcdd",
+    "crates/mtg-cards/src/graveyard_lands_family.rs": "8431c95d85a3598e0ca449cb181e5698c87592082f0b7e2efca9e409f9928083",
+    "crates/mtg-cards/src/gust.rs": "8ec7e44eac501d221a84987b14dec38b70d1ee3a762fe957f088c7d0e28bd0ec",
+    "crates/mtg-cards/src/interaction_family.rs": "0f377f18b0eccdd7f9709c56345a21b1d01c32237b6128f5cd3396d5f5ea76f2",
+    "crates/mtg-cards/src/kaito_family.rs": "4be6a3c550d286514373d63fc6f4f3f6eec3beee3fc628ecb4cb33ca5955490e",
+    "crates/mtg-cards/src/lib.rs": "e81dab7a6ffb2235644c04d2e2c8554ba31f1a0350992f2556c8d2939fbae5bd",
+    "crates/mtg-cards/src/mill_watchers.rs": "2bcbfa262120df542f3147bc20aad476419648140f3b1f9ce04238363b72a234",
+    "crates/mtg-cards/src/soul_guide_lantern_family.rs": "2b2d73985025feb001a50443ba8d3af14506cf87cee5538f80c5a1e1769a2c48",
+    "crates/mtg-cards/src/spells_tokens_family.rs": "a6269d8e0f11ba725127dc188748d9bcc40dd8651c8040474c9a5a65f97a0b1c",
+    "crates/mtg-cards/src/tamiyo_family.rs": "861a1b02c07519be75ac56164799cd565d9a94e134e5d9717285abbb6a254e5f",
+    "data/card-matrix.json": "931ac221c271346c716d2b3dca30941e58a0cc63d3e9ce372561c89615997d78",
+    "data/card-mechanic-reviews.json": "665ce1729a11533be5894afc52684442cd2d971958bb0dbebd150cb659168c23",
+    "data/oracle/bulk-catalog.json": "786ae95c0491fc5f7ca4fbe1bef71e4c94419bdd0c1504e70d5c1344dc6bef32",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "data/selected-pool/frozen/admission.json": "056efdecf57ca03e52dfefb4100c77df070197c1ffe5d8540df2a7646c74b19b",
+    "data/selected-pool/frozen/pool.json": "1518509729c55dcf65edba97e3452e55fbb26f9305b3bf1642ac38888907bf13",
+    "docs/GRILL_2026_11_14_rust_mtg/legacy-scope/provisional-card-names.txt": "4598b6dddaaef569171064c81b7fb5174bd98d89e04d25bb0871a5d881d5b138",
+    "docs/coverage/c03/backlog.json": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b",
+    "tickets/parallel-implementation/selected/card-040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9.md": "5ce1fadb5ece326ac83e9fb735c8b1657f24ef44d185e4adead11391e616c84d",
+    "tickets/parallel-implementation/selected/card-fa43077b-5d8b-4fb1-8dda-2a9185e6715e.md": "8072049ffbdb66fb99141e1143d8921a768e565f86d15947e66d5e6a9eb3b65d"
+  },
+  "joint_variant_gap": {
+    "7e2cdaee448a1df442f485214a78c3b38059668e196f86a7d89590fe777e76ba": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copy_counts": {
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9": {
+          "main": 4,
+          "sideboard": 0
+        },
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e": {
+          "main": 2,
+          "sideboard": 0
+        }
+      },
+      "missing_definitions": {
+        "base": [
+          "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+          "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+        ],
+        "both_projected": [],
+        "kaito": [
+          "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9"
+        ],
+        "nethergoyf_only_projected": [
+          "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+        ]
+      },
+      "play_accepted": false
+    }
+  },
+  "keyword_rule_bindings": {
+    "Ninjutsu": {
+      "fallback": "Exact Oracle text and reviewed family primitives; source ability-word labels do not define separate rules",
+      "headings": []
+    },
+    "Surveil": {
+      "fallback": "Exact Oracle text and reviewed family primitives; source ability-word labels do not define separate rules",
+      "headings": []
+    }
+  },
+  "oracle_source_binding": {
+    "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "object_sha256": "a9426d8b297a1b2201db1a3bf37f6d8467f79723b48a09f0f9187d658c1d37e3",
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "uri": "https://api.scryfall.com/cards/55a14f30-4ff9-4472-90a6-c3139f1c18e5"
+  },
+  "qualification_granted": false,
+  "rules_paragraphs_sha256": {
+    "113.7a": "6eafae30a8edc3e7edf339f3ddde24448548b1168c84306e00b01ad4028ffe3d",
+    "114.2": "9304011007e39ce8fc7fae65368d95af3c49c953e92907cc8ec7913ad0d0dec8",
+    "114.4": "1262ced46f44bfc26515c5f6cfff6b86319a4ac4b4d14d0ac8d80a918c9169f5",
+    "118.11": "ad24a420df20d92ca5fbd42e90f505b4ea1d8126231c8e2a16fc847d6c84f4d9",
+    "119.3": "9a5ff675580c92511c80b8e4c7af38dfcccf68396feb69b0ffe82b369eed7186",
+    "119.4": "3ab79ef171a8f6bc7f7359885110a7ac1302c4872f88826cdb01ef65b3bcaa27",
+    "122.1d": "816fe21b426b70d95beaba9590fbbbaf644eaf5217d0fbcd71e3a3654a278b1f",
+    "205.1a": "90edcc6245b7300a0110b17d265afab09c387057eb6b29f06f0a54c4a8367c33",
+    "306.5b": "b524b68cee5be0c208ec1410225ac21a4fe20d41872b2cdcb52bb73993e62f5a",
+    "400.7": "cecd4e29bd49598e6b268456385ca119beff77fc43dac8121de5fcdeb5024e98",
+    "506.3a": "a40e6ae832540a64533d1e85baac183645645da02f60aa4f0546071a6b198778",
+    "506.3b": "74d1c686890aa1d6b1882ae5ceeb302bb6c33922eef2aeaee8a1e857484a0df3",
+    "506.3c": "ef198aa06cac6a7944747675378f82f438da43ebcef3b9fe8049224413e6f0cc",
+    "506.3d": "cb37dba399c68f268d02db4ee84d427dfdcb8f57cd5660d698523a4eb5a551c7",
+    "506.4c": "06bfc7a229fcf2a8ea13bb95d40d68aa6639147b8f0a0d1015b83ad608ab72ea",
+    "508.4": "6016257ff48126241ea26fe2a1e37704b6a00fc8e6228fcf9e738b4e78174265",
+    "508.4a": "92e5f7e7dac713151484f1f6d971dabbcfbaa9591c2957956297349afa8b60bd",
+    "508.4d": "548898aadbee998bbd0e76d694a7f16174ea6f8f09ccec17dc6932b56c783036",
+    "509.1h": "1d5b46d3eb4e26edc8dac870c041b3ef62d402de617029dacbb8894721e822b1",
+    "510.4": "412f12aeb18f20111a97968e10d7527c3334928c6e3ed532104b726c1d840c18",
+    "602.2b": "d76ff3ff7e6bfa31f6866ba002f6cfaf941025f6cc260d754459ad294125b835",
+    "606.2": "e8d80762ab3897d59f1a1b12dc12e1c206d4f6776007a4b28a1612a5a402435c",
+    "606.3": "6a42f010cbbce20694993ac4bfddd46ed66958afdd84782d1be393eb58edbdbe",
+    "606.4": "2aa7704d34055718630070a88f84b100d03af7d9b5c4d415c4f991ab62f136f8",
+    "608.2b": "86d54f6f6f03d52decaea9892ce74f682fcfa43a93e612930b3a2564a3c4c542",
+    "613.1d": "a35adc2c8389013ba540687337d2dacf287d5328957c3951a39964c09cb7bf03",
+    "613.1f": "5989d9ab6130f2aaebc881d62143c33697d5475e811b27946283769b49858044",
+    "613.4b": "b11fe04161c70ac803a7b1232799bc5fa90ccd3b6554d77ed4bc7b901d81ffc8",
+    "613.4c": "69a916fddbf924278f8e8b9b542b09786e037633ea5a8f3d64ac25c0974a77e3",
+    "613.6": "579321ba6fb01d73bc8f7175a54e4137a5b0cc7e9d153abe4d36cf9df2df3199",
+    "614.12": "cc739285bc1258828527fe3c9a2a621e24cb216fdc8e5d86f7aee934a907bbdb",
+    "701.25a": "335754b1bfac9e021ed10a0087dffe1443566aa1ef989eafb919e14b8ba2ea61",
+    "702.11b": "3020195e04ad0b9fe3616ae2774bbd84ba00cde61a25b1545893ae2e1b1e9395",
+    "702.49a": "3210a80b3f428b679c8e15570068a64389376ada9301608f4f6c6344eca67154",
+    "702.49b": "441eab822cc1105e88849622ecbc4dc1fda571c549ad91089d88917898d0ba21",
+    "702.49c": "b08ed118acb34bc241f34300a1a382b00b514479bfb3cc5ad68fbad69256985a",
+    "702.49d": "668720c249fdda751d128edf7ea675ed655749f0766deb723a0cb9db1df7f697",
+    "704.5i": "9cabfbdbdc750ad01f7a6a5e9f53d2f718510d23bc93b3bb299b3eabb7aa4942",
+    "707.10": "960c6d6e54af22cf24c8b9d5bb0f00811c76589d3a6ef828d015fe31ccc42c14"
+  },
+  "selected_definitions": {
+    "base": 124,
+    "both_projected": 126,
+    "kaito": 125,
+    "nethergoyf_only_projected": 125
+  },
+  "selected_identities": 745,
+  "variant_counts_by_missing_identities": {
+    "base": {
+      "0": 129,
+      "1": 1,
+      "2": 1,
+      "3": 11,
+      "4": 89,
+      "5": 70,
+      "6": 47,
+      "7": 26,
+      "8": 65,
+      "9": 71,
+      "10": 108,
+      "11": 95,
+      "12": 92,
+      "13": 78,
+      "14": 63,
+      "15": 58,
+      "16": 54,
+      "17": 48,
+      "18": 35,
+      "19": 28,
+      "20": 33,
+      "21": 28,
+      "22": 62,
+      "23": 83,
+      "24": 90,
+      "25": 80,
+      "26": 33,
+      "27": 14,
+      "28": 1,
+      "31": 1,
+      "56": 1
+    },
+    "both_projected": {
+      "0": 130,
+      "1": 8,
+      "2": 32,
+      "3": 82,
+      "4": 51,
+      "5": 39,
+      "6": 20,
+      "7": 22,
+      "8": 58,
+      "9": 71,
+      "10": 107,
+      "11": 94,
+      "12": 91,
+      "13": 78,
+      "14": 63,
+      "15": 58,
+      "16": 54,
+      "17": 48,
+      "18": 35,
+      "19": 28,
+      "20": 33,
+      "21": 28,
+      "22": 63,
+      "23": 82,
+      "24": 90,
+      "25": 80,
+      "26": 33,
+      "27": 14,
+      "28": 1,
+      "31": 1,
+      "56": 1
+    },
+    "kaito": {
+      "0": 129,
+      "1": 2,
+      "2": 9,
+      "3": 83,
+      "4": 69,
+      "5": 48,
+      "6": 19,
+      "7": 24,
+      "8": 59,
+      "9": 71,
+      "10": 107,
+      "11": 94,
+      "12": 91,
+      "13": 78,
+      "14": 63,
+      "15": 58,
+      "16": 54,
+      "17": 48,
+      "18": 35,
+      "19": 28,
+      "20": 33,
+      "21": 28,
+      "22": 63,
+      "23": 82,
+      "24": 90,
+      "25": 80,
+      "26": 33,
+      "27": 14,
+      "28": 1,
+      "31": 1,
+      "56": 1
+    },
+    "nethergoyf_only_projected": {
+      "0": 129,
+      "1": 2,
+      "2": 7,
+      "3": 38,
+      "4": 81,
+      "5": 55,
+      "6": 37,
+      "7": 28,
+      "8": 63,
+      "9": 70,
+      "10": 108,
+      "11": 95,
+      "12": 92,
+      "13": 78,
+      "14": 63,
+      "15": 58,
+      "16": 54,
+      "17": 48,
+      "18": 35,
+      "19": 28,
+      "20": 33,
+      "21": 28,
+      "22": 62,
+      "23": 83,
+      "24": 90,
+      "25": 80,
+      "26": 33,
+      "27": 14,
+      "28": 1,
+      "31": 1,
+      "56": 1
+    }
+  }
+}

@@ -55,6 +55,7 @@ pub enum Prompt {
     Crew(CrewPrompt),
     SacrificeActivation(SacrificeActivationPrompt),
     ChannelActivation(ChannelActivationPrompt),
+    Ninjutsu(NinjutsuPrompt),
     TapActivation(TapAbilityPrompt),
     Activation(ActivationPrompt),
     Mana(ManaPrompt),
@@ -83,6 +84,7 @@ pub enum Query {
     Crew(ObjectId),
     SacrificeActivation(ObjectId),
     ChannelActivation(ObjectId),
+    Ninjutsu(ObjectId),
     TapActivation(ObjectId),
     Activation(ObjectId),
     Mana(ObjectId),
@@ -304,6 +306,10 @@ impl<'a> Session<'a> {
             ),
             Query::ChannelActivation(id) => Prompt::ChannelActivation(
                 game.channel_prompt_for_payment(actor, id, staged)
+                    .map_err(cast_error)?,
+            ),
+            Query::Ninjutsu(id) => Prompt::Ninjutsu(
+                game.ninjutsu_prompt_for_payment(actor, id, staged)
                     .map_err(cast_error)?,
             ),
             Query::TapActivation(id) => Prompt::TapActivation(

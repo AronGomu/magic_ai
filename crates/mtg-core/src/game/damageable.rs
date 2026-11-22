@@ -25,7 +25,7 @@ pub(super) fn initialize(defs: &Definitions, state: &mut State, id: ObjectId) ->
         .map_err(|_| Error::Capacity)
 }
 
-/// VEIL activation seam: apply a signed loyalty cost to a real planeswalker.
+/// Apply a signed loyalty cost to a planeswalker or a permanent with a registered loyalty ability.
 /// This is a cost primitive, not an activation action. The caller must validate
 /// controller, priority, sorcery timing, restrictions and once-per-turn use in its
 /// staged action, pay this cost, put the ability on the stack, then run SBAs.
@@ -37,14 +37,14 @@ pub fn pay_loyalty_cost(
     id: ObjectId,
     delta: i32,
 ) -> Result<(), Error> {
-    if !is_type(defs, state, id, CardType::Planeswalker) {
+    let object = state.objects.get(&id).ok_or(Error::IllegalObject)?;
+    if object.zone != Zone::Battlefield
+        || (defs.loyalty_abilities(&object.card).is_empty()
+            && !is_type(defs, state, id, CardType::Planeswalker))
+    {
         return Err(Error::IllegalObject);
     }
-    let old = state.objects[&id]
-        .counters
-        .get(&CounterKind::Loyalty)
-        .copied()
-        .unwrap_or(0);
+    let old = object.counter_count(CounterKind::Loyalty);
     let next = i32::from(old).checked_add(delta).ok_or(Error::Payment)?;
     let next = u16::try_from(next).map_err(|_| Error::Payment)?;
     if next == 0 {

@@ -1,0 +1,1942 @@
+{
+  "agreement_count": 28,
+  "fixture_sha256": "14fb29fa1bc90547efc3e104799d42cfc03297ab34edab26f7a6abe52a94f746",
+  "qualification_granted": false,
+  "unresolved": [],
+  "windows": {
+    "emblem-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "b928f406ff3e826b2faac4d17764baf177960ea8f6efbf7aa7ae91c0d3cdd556",
+        "rust": "55b8a9306ad6147a0f9749a1406d936cc939d15bcff82d5d15b26edf8eb2ed0e",
+        "xmage": "b928f406ff3e826b2faac4d17764baf177960ea8f6efbf7aa7ae91c0d3cdd556"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after": {
+          "emblems": 1,
+          "graveyard": [],
+          "hand": [
+            [],
+            []
+          ],
+          "kaito": {
+            "attacking": false,
+            "creature": true,
+            "hexproof": true,
+            "loyalty": 5,
+            "ninja": true,
+            "stats": [
+              4,
+              5
+            ],
+            "tapped": false,
+            "walker": false
+          },
+          "library": [
+            5,
+            5
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack": 0,
+          "target": null
+        },
+        "announced": {
+          "emblems": 0,
+          "graveyard": [],
+          "hand": [
+            [],
+            []
+          ],
+          "kaito": {
+            "attacking": false,
+            "creature": true,
+            "hexproof": true,
+            "loyalty": 5,
+            "ninja": true,
+            "stats": [
+              3,
+              4
+            ],
+            "tapped": false,
+            "walker": false
+          },
+          "library": [
+            5,
+            5
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack": 1,
+          "target": null
+        },
+        "before": {
+          "emblems": 0,
+          "graveyard": [],
+          "hand": [
+            [],
+            []
+          ],
+          "kaito": {
+            "attacking": false,
+            "creature": true,
+            "hexproof": true,
+            "loyalty": 4,
+            "ninja": true,
+            "stats": [
+              3,
+              4
+            ],
+            "tapped": false,
+            "walker": false
+          },
+          "library": [
+            5,
+            5
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack": 0,
+          "target": null
+        },
+        "later": {
+          "emblems": 1,
+          "graveyard": [],
+          "hand": [
+            [],
+            []
+          ],
+          "kaito": {
+            "attacking": false,
+            "creature": false,
+            "hexproof": false,
+            "loyalty": 5,
+            "ninja": false,
+            "stats": null,
+            "tapped": false,
+            "walker": true
+          },
+          "library": [
+            5,
+            5
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack": 0,
+          "target": null
+        }
+      }
+    },
+    "emblem-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "b928f406ff3e826b2faac4d17764baf177960ea8f6efbf7aa7ae91c0d3cdd556",
+        "rust": "55b8a9306ad6147a0f9749a1406d936cc939d15bcff82d5d15b26edf8eb2ed0e",
+        "xmage": "b928f406ff3e826b2faac4d17764baf177960ea8f6efbf7aa7ae91c0d3cdd556"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after": {
+          "emblems": 1,
+          "graveyard": [],
+          "hand": [
+            [],
+            []
+          ],
+          "kaito": {
+            "attacking": false,
+            "creature": true,
+            "hexproof": true,
+            "loyalty": 5,
+            "ninja": true,
+            "stats": [
+              4,
+              5
+            ],
+            "tapped": false,
+            "walker": false
+          },
+          "library": [
+            5,
+            5
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack": 0,
+          "target": null
+        },
+        "announced": {
+          "emblems": 0,
+          "graveyard": [],
+          "hand": [
+            [],
+            []
+          ],
+          "kaito": {
+            "attacking": false,
+            "creature": true,
+            "hexproof": true,
+            "loyalty": 5,
+            "ninja": true,
+            "stats": [
+              3,
+              4
+            ],
+            "tapped": false,
+            "walker": false
+          },
+          "library": [
+            5,
+            5
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack": 1,
+          "target": null
+        },
+        "before": {
+          "emblems": 0,
+          "graveyard": [],
+          "hand": [
+            [],
+            []
+          ],
+          "kaito": {
+            "attacking": false,
+            "creature": true,
+            "hexproof": true,
+            "loyalty": 4,
+            "ninja": true,
+            "stats": [
+              3,
+              4
+            ],
+            "tapped": false,
+            "walker": false
+          },
+          "library": [
+            5,
+            5
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack": 0,
+          "target": null
+        },
+        "later": {
+          "emblems": 1,
+          "graveyard": [],
+          "hand": [
+            [],
+            []
+          ],
+          "kaito": {
+            "attacking": false,
+            "creature": false,
+            "hexproof": false,
+            "loyalty": 5,
+            "ninja": false,
+            "stats": null,
+            "tapped": false,
+            "walker": true
+          },
+          "library": [
+            5,
+            5
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack": 0,
+          "target": null
+        }
+      }
+    },
+    "ninjutsu-late-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "146cb28cabbb8ccbc02c15bd3722c3da89bd2bbff99c37860dea70d7284ad3c2",
+        "rust": "0045614f36a3fda91b3ef20f838ab55cc002617bc88a11bd4566111798984563",
+        "xmage": "146cb28cabbb8ccbc02c15bd3722c3da89bd2bbff99c37860dea70d7284ad3c2"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after": {
+          "emblems": 0,
+          "graveyard": [],
+          "hand": [
+            [
+              "Grizzly Bears",
+              "Ponder"
+            ],
+            []
+          ],
+          "kaito": {
+            "attacking": true,
+            "creature": true,
+            "hexproof": true,
+            "loyalty": 4,
+            "ninja": true,
+            "stats": [
+              3,
+              4
+            ],
+            "tapped": true,
+            "walker": false
+          },
+          "library": [
+            5,
+            5
+          ],
+          "life": [
+            20,
+            18
+          ],
+          "stack": 0,
+          "target": null
+        },
+        "announced": {
+          "emblems": 0,
+          "graveyard": [],
+          "hand": [
+            [
+              "Grizzly Bears",
+              "Kaito, Bane of Nightmares",
+              "Ponder"
+            ],
+            []
+          ],
+          "kaito": null,
+          "library": [
+            5,
+            5
+          ],
+          "life": [
+            20,
+            18
+          ],
+          "stack": 1,
+          "target": null
+        },
+        "before": {
+          "emblems": 0,
+          "graveyard": [],
+          "hand": [
+            [
+              "Kaito, Bane of Nightmares",
+              "Ponder"
+            ],
+            []
+          ],
+          "kaito": null,
+          "library": [
+            5,
+            5
+          ],
+          "life": [
+            20,
+            18
+          ],
+          "stack": 0,
+          "target": null
+        },
+        "later": {
+          "emblems": 0,
+          "graveyard": [],
+          "hand": [
+            [
+              "Grizzly Bears",
+              "Ponder"
+            ],
+            []
+          ],
+          "kaito": {
+            "attacking": false,
+            "creature": true,
+            "hexproof": true,
+            "loyalty": 4,
+            "ninja": true,
+            "stats": [
+              3,
+              4
+            ],
+            "tapped": true,
+            "walker": false
+          },
+          "library": [
+            5,
+            5
+          ],
+          "life": [
+            20,
+            18
+          ],
+          "stack": 0,
+          "target": null
+        }
+      }
+    },
+    "ninjutsu-late-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "146cb28cabbb8ccbc02c15bd3722c3da89bd2bbff99c37860dea70d7284ad3c2",
+        "rust": "0045614f36a3fda91b3ef20f838ab55cc002617bc88a11bd4566111798984563",
+        "xmage": "146cb28cabbb8ccbc02c15bd3722c3da89bd2bbff99c37860dea70d7284ad3c2"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after": {
+          "emblems": 0,
+          "graveyard": [],
+          "hand": [
+            [
+              "Grizzly Bears",
+              "Ponder"
+            ],
+            []
+          ],
+          "kaito": {
+            "attacking": true,
+            "creature": true,
+            "hexproof": true,
+            "loyalty": 4,
+            "ninja": true,
+            "stats": [
+              3,
+              4
+            ],
+            "tapped": true,
+            "walker": false
+          },
+          "library": [
+            5,
+            5
+          ],
+          "life": [
+            20,
+            18
+          ],
+          "stack": 0,
+          "target": null
+        },
+        "announced": {
+          "emblems": 0,
+          "graveyard": [],
+          "hand": [
+            [
+              "Grizzly Bears",
+              "Kaito, Bane of Nightmares",
+              "Ponder"
+            ],
+            []
+          ],
+          "kaito": null,
+          "library": [
+            5,
+            5
+          ],
+          "life": [
+            20,
+            18
+          ],
+          "stack": 1,
+          "target": null
+        },
+        "before": {
+          "emblems": 0,
+          "graveyard": [],
+          "hand": [
+            [
+              "Kaito, Bane of Nightmares",
+              "Ponder"
+            ],
+            []
+          ],
+          "kaito": null,
+          "library": [
+            5,
+            5
+          ],
+          "life": [
+            20,
+            18
+          ],
+          "stack": 0,
+          "target": null
+        },
+        "later": {
+          "emblems": 0,
+          "graveyard": [],
+          "hand": [
+            [
+              "Grizzly Bears",
+              "Ponder"
+            ],
+            []
+          ],
+          "kaito": {
+            "attacking": false,
+            "creature": true,
+            "hexproof": true,
+            "loyalty": 4,
+            "ninja": true,
+            "stats": [
+              3,
+              4
+            ],
+            "tapped": true,
+            "walker": false
+          },
+          "library": [
+            5,
+            5
+          ],
+          "life": [
+            20,
+            18
+          ],
+          "stack": 0,
+          "target": null
+        }
+      }
+    },
+    "ninjutsu-planeswalker-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "bf3f383ba3b4ab05ea23407dd7fcf080cc5885daaa752bfba8cc93de7335d817",
+        "rust": "97b6f30ccfbd535736c57866a3e7e5b29d90d288a609028a614561eec8005beb",
+        "xmage": "bf3f383ba3b4ab05ea23407dd7fcf080cc5885daaa752bfba8cc93de7335d817"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after": {
+          "emblems": 0,
+          "graveyard": [],
+          "hand": [
+            [
+              "Grizzly Bears",
+              "Ponder"
+            ],
+            []
+          ],
+          "kaito": {
+            "attacking": true,
+            "creature": true,
+            "hexproof": true,
+            "loyalty": 4,
+            "ninja": true,
+            "stats": [
+              3,
+              4
+            ],
+            "tapped": true,
+            "walker": false
+          },
+          "library": [
+            5,
+            5
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack": 0,
+          "target": {
+            "loyalty": 3,
+            "stun": 0,
+            "tapped": false
+          }
+        },
+        "announced": {
+          "emblems": 0,
+          "graveyard": [],
+          "hand": [
+            [
+              "Grizzly Bears",
+              "Kaito, Bane of Nightmares",
+              "Ponder"
+            ],
+            []
+          ],
+          "kaito": null,
+          "library": [
+            5,
+            5
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack": 1,
+          "target": {
+            "loyalty": 3,
+            "stun": 0,
+            "tapped": false
+          }
+        },
+        "before": {
+          "emblems": 0,
+          "graveyard": [],
+          "hand": [
+            [
+              "Kaito, Bane of Nightmares",
+              "Ponder"
+            ],
+            []
+          ],
+          "kaito": null,
+          "library": [
+            5,
+            5
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack": 0,
+          "target": {
+            "loyalty": 3,
+            "stun": 0,
+            "tapped": false
+          }
+        },
+        "later": {
+          "emblems": 0,
+          "graveyard": [],
+          "hand": [
+            [
+              "Grizzly Bears",
+              "Ponder"
+            ],
+            []
+          ],
+          "kaito": {
+            "attacking": false,
+            "creature": true,
+            "hexproof": true,
+            "loyalty": 4,
+            "ninja": true,
+            "stats": [
+              3,
+              4
+            ],
+            "tapped": true,
+            "walker": false
+          },
+          "library": [
+            5,
+            5
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack": 0,
+          "target": null
+        }
+      }
+    },
+    "ninjutsu-planeswalker-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "bf3f383ba3b4ab05ea23407dd7fcf080cc5885daaa752bfba8cc93de7335d817",
+        "rust": "97b6f30ccfbd535736c57866a3e7e5b29d90d288a609028a614561eec8005beb",
+        "xmage": "bf3f383ba3b4ab05ea23407dd7fcf080cc5885daaa752bfba8cc93de7335d817"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after": {
+          "emblems": 0,
+          "graveyard": [],
+          "hand": [
+            [
+              "Grizzly Bears",
+              "Ponder"
+            ],
+            []
+          ],
+          "kaito": {
+            "attacking": true,
+            "creature": true,
+            "hexproof": true,
+            "loyalty": 4,
+            "ninja": true,
+            "stats": [
+              3,
+              4
+            ],
+            "tapped": true,
+            "walker": false
+          },
+          "library": [
+            5,
+            5
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack": 0,
+          "target": {
+            "loyalty": 3,
+            "stun": 0,
+            "tapped": false
+          }
+        },
+        "announced": {
+          "emblems": 0,
+          "graveyard": [],
+          "hand": [
+            [
+              "Grizzly Bears",
+              "Kaito, Bane of Nightmares",
+              "Ponder"
+            ],
+            []
+          ],
+          "kaito": null,
+          "library": [
+            5,
+            5
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack": 1,
+          "target": {
+            "loyalty": 3,
+            "stun": 0,
+            "tapped": false
+          }
+        },
+        "before": {
+          "emblems": 0,
+          "graveyard": [],
+          "hand": [
+            [
+              "Kaito, Bane of Nightmares",
+              "Ponder"
+            ],
+            []
+          ],
+          "kaito": null,
+          "library": [
+            5,
+            5
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack": 0,
+          "target": {
+            "loyalty": 3,
+            "stun": 0,
+            "tapped": false
+          }
+        },
+        "later": {
+          "emblems": 0,
+          "graveyard": [],
+          "hand": [
+            [
+              "Grizzly Bears",
+              "Ponder"
+            ],
+            []
+          ],
+          "kaito": {
+            "attacking": false,
+            "creature": true,
+            "hexproof": true,
+            "loyalty": 4,
+            "ninja": true,
+            "stats": [
+              3,
+              4
+            ],
+            "tapped": true,
+            "walker": false
+          },
+          "library": [
+            5,
+            5
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack": 0,
+          "target": null
+        }
+      }
+    },
+    "ninjutsu-player-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "2e9363cb6032f3fad13fb4f640f9863e302b79d9ff76440cacd2262549780020",
+        "rust": "9e8dcb034ebd72ce1519f08e2fd15e452ca522e648c598445a45b00569565dd7",
+        "xmage": "2e9363cb6032f3fad13fb4f640f9863e302b79d9ff76440cacd2262549780020"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after": {
+          "emblems": 0,
+          "graveyard": [],
+          "hand": [
+            [
+              "Grizzly Bears",
+              "Ponder"
+            ],
+            []
+          ],
+          "kaito": {
+            "attacking": true,
+            "creature": true,
+            "hexproof": true,
+            "loyalty": 4,
+            "ninja": true,
+            "stats": [
+              3,
+              4
+            ],
+            "tapped": true,
+            "walker": false
+          },
+          "library": [
+            5,
+            5
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack": 0,
+          "target": null
+        },
+        "announced": {
+          "emblems": 0,
+          "graveyard": [],
+          "hand": [
+            [
+              "Grizzly Bears",
+              "Kaito, Bane of Nightmares",
+              "Ponder"
+            ],
+            []
+          ],
+          "kaito": null,
+          "library": [
+            5,
+            5
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack": 1,
+          "target": null
+        },
+        "before": {
+          "emblems": 0,
+          "graveyard": [],
+          "hand": [
+            [
+              "Kaito, Bane of Nightmares",
+              "Ponder"
+            ],
+            []
+          ],
+          "kaito": null,
+          "library": [
+            5,
+            5
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack": 0,
+          "target": null
+        },
+        "later": {
+          "emblems": 0,
+          "graveyard": [],
+          "hand": [
+            [
+              "Grizzly Bears",
+              "Ponder"
+            ],
+            []
+          ],
+          "kaito": {
+            "attacking": false,
+            "creature": true,
+            "hexproof": true,
+            "loyalty": 4,
+            "ninja": true,
+            "stats": [
+              3,
+              4
+            ],
+            "tapped": true,
+            "walker": false
+          },
+          "library": [
+            5,
+            5
+          ],
+          "life": [
+            20,
+            17
+          ],
+          "stack": 0,
+          "target": null
+        }
+      }
+    },
+    "ninjutsu-player-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "2e9363cb6032f3fad13fb4f640f9863e302b79d9ff76440cacd2262549780020",
+        "rust": "9e8dcb034ebd72ce1519f08e2fd15e452ca522e648c598445a45b00569565dd7",
+        "xmage": "2e9363cb6032f3fad13fb4f640f9863e302b79d9ff76440cacd2262549780020"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after": {
+          "emblems": 0,
+          "graveyard": [],
+          "hand": [
+            [
+              "Grizzly Bears",
+              "Ponder"
+            ],
+            []
+          ],
+          "kaito": {
+            "attacking": true,
+            "creature": true,
+            "hexproof": true,
+            "loyalty": 4,
+            "ninja": true,
+            "stats": [
+              3,
+              4
+            ],
+            "tapped": true,
+            "walker": false
+          },
+          "library": [
+            5,
+            5
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack": 0,
+          "target": null
+        },
+        "announced": {
+          "emblems": 0,
+          "graveyard": [],
+          "hand": [
+            [
+              "Grizzly Bears",
+              "Kaito, Bane of Nightmares",
+              "Ponder"
+            ],
+            []
+          ],
+          "kaito": null,
+          "library": [
+            5,
+            5
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack": 1,
+          "target": null
+        },
+        "before": {
+          "emblems": 0,
+          "graveyard": [],
+          "hand": [
+            [
+              "Kaito, Bane of Nightmares",
+              "Ponder"
+            ],
+            []
+          ],
+          "kaito": null,
+          "library": [
+            5,
+            5
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack": 0,
+          "target": null
+        },
+        "later": {
+          "emblems": 0,
+          "graveyard": [],
+          "hand": [
+            [
+              "Grizzly Bears",
+              "Ponder"
+            ],
+            []
+          ],
+          "kaito": {
+            "attacking": false,
+            "creature": true,
+            "hexproof": true,
+            "loyalty": 4,
+            "ninja": true,
+            "stats": [
+              3,
+              4
+            ],
+            "tapped": true,
+            "walker": false
+          },
+          "library": [
+            5,
+            5
+          ],
+          "life": [
+            20,
+            17
+          ],
+          "stack": 0,
+          "target": null
+        }
+      }
+    },
+    "stun-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "6d2f1ee19d0da0a40ac6d0fe9cac443af4dfac22bc0919e5d7ab9dd330b1a738",
+        "rust": "9c344594e0819bd3f2fdbf857c9c759df097b6fc5342b748c8ba31d8bef4061f",
+        "xmage": "6d2f1ee19d0da0a40ac6d0fe9cac443af4dfac22bc0919e5d7ab9dd330b1a738"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after": {
+          "emblems": 0,
+          "graveyard": [],
+          "hand": [
+            [],
+            []
+          ],
+          "kaito": {
+            "attacking": false,
+            "creature": true,
+            "hexproof": true,
+            "loyalty": 2,
+            "ninja": true,
+            "stats": [
+              3,
+              4
+            ],
+            "tapped": false,
+            "walker": false
+          },
+          "library": [
+            5,
+            5
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack": 0,
+          "target": {
+            "loyalty": 0,
+            "stun": 2,
+            "tapped": true
+          }
+        },
+        "announced": {
+          "emblems": 0,
+          "graveyard": [],
+          "hand": [
+            [],
+            []
+          ],
+          "kaito": {
+            "attacking": false,
+            "creature": true,
+            "hexproof": true,
+            "loyalty": 2,
+            "ninja": true,
+            "stats": [
+              3,
+              4
+            ],
+            "tapped": false,
+            "walker": false
+          },
+          "library": [
+            5,
+            5
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack": 1,
+          "target": {
+            "loyalty": 0,
+            "stun": 0,
+            "tapped": false
+          }
+        },
+        "before": {
+          "emblems": 0,
+          "graveyard": [],
+          "hand": [
+            [],
+            []
+          ],
+          "kaito": {
+            "attacking": false,
+            "creature": true,
+            "hexproof": true,
+            "loyalty": 4,
+            "ninja": true,
+            "stats": [
+              3,
+              4
+            ],
+            "tapped": false,
+            "walker": false
+          },
+          "library": [
+            5,
+            5
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack": 0,
+          "target": {
+            "loyalty": 0,
+            "stun": 0,
+            "tapped": false
+          }
+        },
+        "later": {
+          "emblems": 0,
+          "graveyard": [],
+          "hand": [
+            [],
+            []
+          ],
+          "kaito": {
+            "attacking": false,
+            "creature": false,
+            "hexproof": false,
+            "loyalty": 2,
+            "ninja": false,
+            "stats": null,
+            "tapped": false,
+            "walker": true
+          },
+          "library": [
+            5,
+            5
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack": 0,
+          "target": {
+            "loyalty": 0,
+            "stun": 1,
+            "tapped": true
+          }
+        }
+      }
+    },
+    "stun-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "6d2f1ee19d0da0a40ac6d0fe9cac443af4dfac22bc0919e5d7ab9dd330b1a738",
+        "rust": "9c344594e0819bd3f2fdbf857c9c759df097b6fc5342b748c8ba31d8bef4061f",
+        "xmage": "6d2f1ee19d0da0a40ac6d0fe9cac443af4dfac22bc0919e5d7ab9dd330b1a738"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after": {
+          "emblems": 0,
+          "graveyard": [],
+          "hand": [
+            [],
+            []
+          ],
+          "kaito": {
+            "attacking": false,
+            "creature": true,
+            "hexproof": true,
+            "loyalty": 2,
+            "ninja": true,
+            "stats": [
+              3,
+              4
+            ],
+            "tapped": false,
+            "walker": false
+          },
+          "library": [
+            5,
+            5
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack": 0,
+          "target": {
+            "loyalty": 0,
+            "stun": 2,
+            "tapped": true
+          }
+        },
+        "announced": {
+          "emblems": 0,
+          "graveyard": [],
+          "hand": [
+            [],
+            []
+          ],
+          "kaito": {
+            "attacking": false,
+            "creature": true,
+            "hexproof": true,
+            "loyalty": 2,
+            "ninja": true,
+            "stats": [
+              3,
+              4
+            ],
+            "tapped": false,
+            "walker": false
+          },
+          "library": [
+            5,
+            5
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack": 1,
+          "target": {
+            "loyalty": 0,
+            "stun": 0,
+            "tapped": false
+          }
+        },
+        "before": {
+          "emblems": 0,
+          "graveyard": [],
+          "hand": [
+            [],
+            []
+          ],
+          "kaito": {
+            "attacking": false,
+            "creature": true,
+            "hexproof": true,
+            "loyalty": 4,
+            "ninja": true,
+            "stats": [
+              3,
+              4
+            ],
+            "tapped": false,
+            "walker": false
+          },
+          "library": [
+            5,
+            5
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack": 0,
+          "target": {
+            "loyalty": 0,
+            "stun": 0,
+            "tapped": false
+          }
+        },
+        "later": {
+          "emblems": 0,
+          "graveyard": [],
+          "hand": [
+            [],
+            []
+          ],
+          "kaito": {
+            "attacking": false,
+            "creature": false,
+            "hexproof": false,
+            "loyalty": 2,
+            "ninja": false,
+            "stats": null,
+            "tapped": false,
+            "walker": true
+          },
+          "library": [
+            5,
+            5
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack": 0,
+          "target": {
+            "loyalty": 0,
+            "stun": 1,
+            "tapped": true
+          }
+        }
+      }
+    },
+    "surveil-loss-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "ef48c2b5ad0be07ea4c2ae75a47be7f0d92d2de2256860a43e6a7c649d39ed56",
+        "rust": "3f918dffc4cafd7bab9f18ce6758f333654ff2149739be7e2032d5055b0f33b9",
+        "xmage": "ef48c2b5ad0be07ea4c2ae75a47be7f0d92d2de2256860a43e6a7c649d39ed56"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after": {
+          "emblems": 0,
+          "graveyard": [
+            "Lightning Bolt",
+            "Swamp"
+          ],
+          "hand": [
+            [
+              "Island"
+            ],
+            []
+          ],
+          "kaito": {
+            "attacking": false,
+            "creature": true,
+            "hexproof": true,
+            "loyalty": 4,
+            "ninja": true,
+            "stats": [
+              3,
+              4
+            ],
+            "tapped": false,
+            "walker": false
+          },
+          "library": [
+            3,
+            5
+          ],
+          "life": [
+            20,
+            17
+          ],
+          "stack": 0,
+          "target": null
+        },
+        "announced": {
+          "emblems": 0,
+          "graveyard": [
+            "Lightning Bolt"
+          ],
+          "hand": [
+            [],
+            []
+          ],
+          "kaito": {
+            "attacking": false,
+            "creature": true,
+            "hexproof": true,
+            "loyalty": 4,
+            "ninja": true,
+            "stats": [
+              3,
+              4
+            ],
+            "tapped": false,
+            "walker": false
+          },
+          "library": [
+            5,
+            5
+          ],
+          "life": [
+            20,
+            17
+          ],
+          "stack": 1,
+          "target": null
+        },
+        "before": {
+          "emblems": 0,
+          "graveyard": [
+            "Lightning Bolt"
+          ],
+          "hand": [
+            [],
+            []
+          ],
+          "kaito": {
+            "attacking": false,
+            "creature": true,
+            "hexproof": true,
+            "loyalty": 4,
+            "ninja": true,
+            "stats": [
+              3,
+              4
+            ],
+            "tapped": false,
+            "walker": false
+          },
+          "library": [
+            5,
+            5
+          ],
+          "life": [
+            20,
+            17
+          ],
+          "stack": 0,
+          "target": null
+        },
+        "later": {
+          "emblems": 0,
+          "graveyard": [
+            "Lightning Bolt",
+            "Swamp"
+          ],
+          "hand": [
+            [
+              "Island"
+            ],
+            []
+          ],
+          "kaito": {
+            "attacking": false,
+            "creature": false,
+            "hexproof": false,
+            "loyalty": 4,
+            "ninja": false,
+            "stats": null,
+            "tapped": false,
+            "walker": true
+          },
+          "library": [
+            3,
+            5
+          ],
+          "life": [
+            20,
+            17
+          ],
+          "stack": 0,
+          "target": null
+        }
+      }
+    },
+    "surveil-loss-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "ef48c2b5ad0be07ea4c2ae75a47be7f0d92d2de2256860a43e6a7c649d39ed56",
+        "rust": "3f918dffc4cafd7bab9f18ce6758f333654ff2149739be7e2032d5055b0f33b9",
+        "xmage": "ef48c2b5ad0be07ea4c2ae75a47be7f0d92d2de2256860a43e6a7c649d39ed56"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after": {
+          "emblems": 0,
+          "graveyard": [
+            "Lightning Bolt",
+            "Swamp"
+          ],
+          "hand": [
+            [
+              "Island"
+            ],
+            []
+          ],
+          "kaito": {
+            "attacking": false,
+            "creature": true,
+            "hexproof": true,
+            "loyalty": 4,
+            "ninja": true,
+            "stats": [
+              3,
+              4
+            ],
+            "tapped": false,
+            "walker": false
+          },
+          "library": [
+            3,
+            5
+          ],
+          "life": [
+            20,
+            17
+          ],
+          "stack": 0,
+          "target": null
+        },
+        "announced": {
+          "emblems": 0,
+          "graveyard": [
+            "Lightning Bolt"
+          ],
+          "hand": [
+            [],
+            []
+          ],
+          "kaito": {
+            "attacking": false,
+            "creature": true,
+            "hexproof": true,
+            "loyalty": 4,
+            "ninja": true,
+            "stats": [
+              3,
+              4
+            ],
+            "tapped": false,
+            "walker": false
+          },
+          "library": [
+            5,
+            5
+          ],
+          "life": [
+            20,
+            17
+          ],
+          "stack": 1,
+          "target": null
+        },
+        "before": {
+          "emblems": 0,
+          "graveyard": [
+            "Lightning Bolt"
+          ],
+          "hand": [
+            [],
+            []
+          ],
+          "kaito": {
+            "attacking": false,
+            "creature": true,
+            "hexproof": true,
+            "loyalty": 4,
+            "ninja": true,
+            "stats": [
+              3,
+              4
+            ],
+            "tapped": false,
+            "walker": false
+          },
+          "library": [
+            5,
+            5
+          ],
+          "life": [
+            20,
+            17
+          ],
+          "stack": 0,
+          "target": null
+        },
+        "later": {
+          "emblems": 0,
+          "graveyard": [
+            "Lightning Bolt",
+            "Swamp"
+          ],
+          "hand": [
+            [
+              "Island"
+            ],
+            []
+          ],
+          "kaito": {
+            "attacking": false,
+            "creature": false,
+            "hexproof": false,
+            "loyalty": 4,
+            "ninja": false,
+            "stats": null,
+            "tapped": false,
+            "walker": true
+          },
+          "library": [
+            3,
+            5
+          ],
+          "life": [
+            20,
+            17
+          ],
+          "stack": 0,
+          "target": null
+        }
+      }
+    },
+    "surveil-no-loss-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "e755dae0e0a8f098c17125a4bd6e3c05602b6767d20861310204be1e56f62c7b",
+        "rust": "f28ae7db32bda5bed2f5167142c8f770e389aefa212fb5fac6bb326a3ab27140",
+        "xmage": "e755dae0e0a8f098c17125a4bd6e3c05602b6767d20861310204be1e56f62c7b"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after": {
+          "emblems": 0,
+          "graveyard": [
+            "Swamp"
+          ],
+          "hand": [
+            [],
+            []
+          ],
+          "kaito": {
+            "attacking": false,
+            "creature": true,
+            "hexproof": true,
+            "loyalty": 4,
+            "ninja": true,
+            "stats": [
+              3,
+              4
+            ],
+            "tapped": false,
+            "walker": false
+          },
+          "library": [
+            4,
+            5
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack": 0,
+          "target": null
+        },
+        "announced": {
+          "emblems": 0,
+          "graveyard": [],
+          "hand": [
+            [],
+            []
+          ],
+          "kaito": {
+            "attacking": false,
+            "creature": true,
+            "hexproof": true,
+            "loyalty": 4,
+            "ninja": true,
+            "stats": [
+              3,
+              4
+            ],
+            "tapped": false,
+            "walker": false
+          },
+          "library": [
+            5,
+            5
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack": 1,
+          "target": null
+        },
+        "before": {
+          "emblems": 0,
+          "graveyard": [],
+          "hand": [
+            [],
+            []
+          ],
+          "kaito": {
+            "attacking": false,
+            "creature": true,
+            "hexproof": true,
+            "loyalty": 4,
+            "ninja": true,
+            "stats": [
+              3,
+              4
+            ],
+            "tapped": false,
+            "walker": false
+          },
+          "library": [
+            5,
+            5
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack": 0,
+          "target": null
+        },
+        "later": {
+          "emblems": 0,
+          "graveyard": [
+            "Swamp"
+          ],
+          "hand": [
+            [],
+            []
+          ],
+          "kaito": {
+            "attacking": false,
+            "creature": false,
+            "hexproof": false,
+            "loyalty": 4,
+            "ninja": false,
+            "stats": null,
+            "tapped": false,
+            "walker": true
+          },
+          "library": [
+            4,
+            5
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack": 0,
+          "target": null
+        }
+      }
+    },
+    "surveil-no-loss-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "e755dae0e0a8f098c17125a4bd6e3c05602b6767d20861310204be1e56f62c7b",
+        "rust": "f28ae7db32bda5bed2f5167142c8f770e389aefa212fb5fac6bb326a3ab27140",
+        "xmage": "e755dae0e0a8f098c17125a4bd6e3c05602b6767d20861310204be1e56f62c7b"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after": {
+          "emblems": 0,
+          "graveyard": [
+            "Swamp"
+          ],
+          "hand": [
+            [],
+            []
+          ],
+          "kaito": {
+            "attacking": false,
+            "creature": true,
+            "hexproof": true,
+            "loyalty": 4,
+            "ninja": true,
+            "stats": [
+              3,
+              4
+            ],
+            "tapped": false,
+            "walker": false
+          },
+          "library": [
+            4,
+            5
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack": 0,
+          "target": null
+        },
+        "announced": {
+          "emblems": 0,
+          "graveyard": [],
+          "hand": [
+            [],
+            []
+          ],
+          "kaito": {
+            "attacking": false,
+            "creature": true,
+            "hexproof": true,
+            "loyalty": 4,
+            "ninja": true,
+            "stats": [
+              3,
+              4
+            ],
+            "tapped": false,
+            "walker": false
+          },
+          "library": [
+            5,
+            5
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack": 1,
+          "target": null
+        },
+        "before": {
+          "emblems": 0,
+          "graveyard": [],
+          "hand": [
+            [],
+            []
+          ],
+          "kaito": {
+            "attacking": false,
+            "creature": true,
+            "hexproof": true,
+            "loyalty": 4,
+            "ninja": true,
+            "stats": [
+              3,
+              4
+            ],
+            "tapped": false,
+            "walker": false
+          },
+          "library": [
+            5,
+            5
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack": 0,
+          "target": null
+        },
+        "later": {
+          "emblems": 0,
+          "graveyard": [
+            "Swamp"
+          ],
+          "hand": [
+            [],
+            []
+          ],
+          "kaito": {
+            "attacking": false,
+            "creature": false,
+            "hexproof": false,
+            "loyalty": 4,
+            "ninja": false,
+            "stats": null,
+            "tapped": false,
+            "walker": true
+          },
+          "library": [
+            4,
+            5
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack": 0,
+          "target": null
+        }
+      }
+    }
+  }
+}

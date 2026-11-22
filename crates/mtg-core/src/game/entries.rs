@@ -89,6 +89,19 @@ pub(super) fn enter_played_face(
     Ok(())
 }
 
+pub(super) fn enter_tapped_and_attacking(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    object: ObjectId,
+    destination: Option<Target>,
+) -> Result<(), Error> {
+    let mut entry = Entry::from_object(&s.state.objects[&object]);
+    entry.tapped = true;
+    entry.attack_destination = destination;
+    commit_entries(defs, s, vec![entry], &BTreeMap::new(), None)?;
+    Ok(())
+}
+
 pub(super) fn needs_name(defs: &Definitions, s: &Snapshot, entry: &Entry) -> Result<bool, Error> {
     // CR 614.12 evaluates the printed replacement on the prospective permanent.
     Ok(defs[entry.card()].chooses_card_name()
@@ -367,6 +380,7 @@ fn commit_entries(
     zones::move_batch(defs, s, &sacrifices, Zone::Graveyard)?;
     let mut moved = Vec::with_capacity(entries.len());
     let mut entered = Vec::with_capacity(entries.len());
+    let mut attacks = vec![];
     let mut exiled_card = false;
     for entry in entries {
         let chosen_name = entry.source.and_then(|id| names.get(&id)).cloned();
@@ -409,11 +423,14 @@ fn commit_entries(
         siege::initialize_protector(defs, s, id);
         moved.push(id);
         entered.push(id);
+        if let Some(destination) = entry.attack_destination {
+            attacks.push((id, destination));
+        }
     }
     if let Some(modification) = modification {
         modification.install(&mut s.state, &entered)?;
     }
-    detect_batch(defs, s, &entered)?;
+    detect_batch(defs, s, &entered, &attacks)?;
     if exiled_card {
         triggers::card_exiled(defs, s)?;
     }
@@ -426,7 +443,7 @@ pub(super) fn detect_entry(
     s: &mut Snapshot,
     entered: ObjectId,
 ) -> Result<(), Error> {
-    detect_batch(defs, s, &[entered])
+    detect_batch(defs, s, &[entered], &[])
 }
 
 /// CR 603.2d: each effect adds to the number of times the original ability
@@ -472,8 +489,16 @@ fn trigger_counts(
     Some(counts)
 }
 
-fn detect_batch(defs: &Definitions, s: &mut Snapshot, entered: &[ObjectId]) -> Result<(), Error> {
+fn detect_batch(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    entered: &[ObjectId],
+    attacks: &[(ObjectId, Target)],
+) -> Result<(), Error> {
     continuous::refresh(defs, s)?;
+    for &(id, destination) in attacks {
+        combat::put_attacking(defs, s, id, destination);
+    }
     let mut detected = vec![];
     for id in entered {
         let object = s.state.objects.get(id).ok_or(Error::Object)?;

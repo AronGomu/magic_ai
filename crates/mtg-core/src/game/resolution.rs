@@ -46,6 +46,7 @@ pub enum Instruction {
         colors: BTreeSet<Color>,
         count: usize,
     },
+    DrawForOpponentsWhoLostLifeThisTurn,
     SiegeDefeat {
         battle: ObjectId,
         back_face: String,
@@ -162,6 +163,11 @@ pub enum Instruction {
         name: String,
     },
     EnterPermanent,
+    /// The original ability keeps its source revealed while on the stack (CR 702.49b).
+    Ninjutsu {
+        destination: Option<Target>,
+        original_ability: ObjectId,
+    },
     RevealHandDiscardNonland {
         player: Player,
     },
@@ -1544,10 +1550,20 @@ fn hand(s: &Snapshot, actor: Player) -> Vec<ObjectId> {
         .collect()
 }
 pub(super) fn revealed_hand(s: &Snapshot) -> Vec<PublicObject> {
-    match s.resolving.as_ref().and_then(|r| r.pending.as_ref()) {
-        Some(Pending::RevealHandDiscardNonland { player }) => s.state.observe(*player).own_hand,
-        _ => vec![],
-    }
+    let revealed_player = match s.resolving.as_ref().and_then(|r| r.pending.as_ref()) {
+        Some(Pending::RevealHandDiscardNonland { player }) => Some(*player),
+        _ => None,
+    };
+    let revealed = ninjutsu::revealed_sources(s);
+    s.state
+        .objects
+        .values()
+        .filter(|object| {
+            object.zone == Zone::Hand
+                && (revealed_player == Some(object.owner) || revealed.contains(&object.id))
+        })
+        .map(PublicObject::from)
+        .collect()
 }
 fn discard_candidates(defs: &Definitions, s: &Snapshot, player: Player) -> Vec<ObjectId> {
     hand(s, player)
@@ -1635,10 +1651,29 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                 crew::resolve(defs, s, source, actor)?;
                 None
             }
+            Some(Instruction::Ninjutsu { destination, .. }) => {
+                let source = s
+                    .resolving
+                    .as_ref()
+                    .unwrap()
+                    .spell
+                    .kind
+                    .source()
+                    .ok_or(Error::Object)?;
+                ninjutsu::resolve(defs, s, actor, source, destination)?;
+                None
+            }
 
             Some(Instruction::DrawIfOpponentCastColorsThisTurn { colors, count }) => {
                 if !s.cast_colors_this_turn[actor.opponent().index()].is_disjoint(&colors) {
                     draw_cards(defs, s, actor, count)?;
+                }
+                None
+            }
+            Some(Instruction::DrawForOpponentsWhoLostLifeThisTurn) => {
+                let turn = s.turn.as_ref().ok_or(Error::Timing)?;
+                if turn.life_lost_this_turn.unwrap_or_default()[actor.opponent().index()] {
+                    draw_cards(defs, s, actor, 1)?;
                 }
                 None
             }
@@ -1675,6 +1710,9 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                     player: actor,
                     ability,
                 });
+                if ability == EmblemAbility::NinjaAnthem {
+                    continuous::add_emblem_anthem(&mut s.state, actor, "Ninja")?;
+                }
                 None
             }
             Some(Instruction::DiscardHand { player, count }) => {
@@ -1858,15 +1896,11 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                     .then_some(Pending::RevealHandDiscardNonland { player })
             }
             Some(Instruction::LoseLife { amount }) => {
-                s.state.life[actor.index()] = s.state.life[actor.index()]
-                    .checked_sub(i32::from(amount))
-                    .ok_or(Error::Capacity)?;
+                life::lose(s, actor, u32::from(amount))?;
                 None
             }
             Some(Instruction::EachOpponentLosesLife { amount }) => {
-                s.state.life[actor.opponent().index()] = s.state.life[actor.opponent().index()]
-                    .checked_sub(i32::from(amount))
-                    .ok_or(Error::Capacity)?;
+                life::lose(s, actor.opponent(), u32::from(amount))?;
                 None
             }
             Some(

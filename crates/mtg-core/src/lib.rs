@@ -182,6 +182,30 @@ pub struct PublicObject {
     pub zone: Zone,
     pub tapped: bool,
 }
+impl From<&Object> for PublicObject {
+    fn from(object: &Object) -> Self {
+        Self {
+            added_subtypes: object.added_subtypes.clone(),
+            counters: object.counters.clone(),
+            chosen_name: object.chosen_name.clone(),
+            class_level: object.class_level,
+            token: object.token,
+            spell_copy: object.spell_copy,
+            card_copy: object.card_copy,
+            attached_to: object.attached_to,
+            id: object.id,
+            uncopied_face: object.uncopied_face.clone(),
+            copies_back_face: object.copies_back_face,
+            permanent_copy: object.permanent_copy,
+            exiled_with: object.exiled_with,
+            card: object.card.clone(),
+            owner: object.owner,
+            controller: object.controller,
+            zone: object.zone,
+            tapped: object.tapped,
+        }
+    }
+}
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Observation {
     #[serde(default, skip_serializing_if = "no_player_counters")]
@@ -456,35 +480,15 @@ impl State {
             library_sizes: [0, 0],
         };
         for object in self.objects.values() {
-            let public = PublicObject {
-                added_subtypes: object.added_subtypes.clone(),
-                counters: object.counters.clone(),
-                chosen_name: object.chosen_name.clone(),
-                class_level: object.class_level,
-                token: object.token,
-                spell_copy: object.spell_copy,
-                card_copy: object.card_copy,
-                attached_to: object.attached_to,
-                id: object.id,
-                uncopied_face: object.uncopied_face.clone(),
-                copies_back_face: object.copies_back_face,
-                permanent_copy: object.permanent_copy,
-                exiled_with: object.exiled_with,
-                card: object.card.clone(),
-                owner: object.owner,
-                controller: object.controller,
-                zone: object.zone,
-                tapped: object.tapped,
-            };
             match object.zone {
                 Zone::Library => result.library_sizes[object.owner.index()] += 1,
                 Zone::Hand => {
                     result.hand_sizes[object.owner.index()] += 1;
                     if object.owner == actor {
-                        result.own_hand.push(public)
+                        result.own_hand.push(object.into())
                     }
                 }
-                _ => result.public_objects.push(public),
+                _ => result.public_objects.push(object.into()),
             }
         }
         result

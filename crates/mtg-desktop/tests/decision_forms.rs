@@ -5169,3 +5169,108 @@ fn barrowgoyf_forms_offer_both_optional_choices_in_both_seats() {
         }
     }
 }
+
+#[test]
+fn kaito_form_selects_an_attacker_and_announces_ninjutsu_in_both_seats() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    for actor in [Player::One, Player::Two] {
+        let opponent = actor.opponent();
+        let objects = [
+            ("Kaito, Bane of Nightmares", actor, Zone::Hand),
+            ("Grizzly Bears", actor, Zone::Battlefield),
+            ("Ornithopter", actor, Zone::Battlefield),
+            ("Island", actor, Zone::Battlefield),
+            ("Swamp", actor, Zone::Battlefield),
+            ("Mountain", actor, Zone::Battlefield),
+        ]
+        .map(|(card, owner, zone)| SetupObject {
+            card: card.into(),
+            owner,
+            zone,
+        });
+        let mut case = Case {
+            schema: 5,
+            flow: Flow::Turns,
+            name: "Kaito ninjutsu form".into(),
+            source: Source {
+                engine: "project-original".into(),
+                revision: "C03 Kaito v1".into(),
+                file: file!().into(),
+                method: "kaito_form_selects_an_attacker_and_announces_ninjutsu_in_both_seats"
+                    .into(),
+                license: "project".into(),
+            },
+            setup: Some(Setup {
+                active: actor,
+                life: [20; 2],
+                objects: objects.into(),
+            }),
+            opening: None,
+            random_outcomes: vec![],
+            decisions: vec![],
+            assertions: vec![],
+        };
+        for decision_actor in [actor, opponent, actor, opponent] {
+            case.decisions.push(Decision {
+                actor: decision_actor,
+                action: Action::Pass,
+            });
+        }
+        case.decisions.extend([
+            Decision {
+                actor,
+                action: Action::DeclareAttackers {
+                    attackers: vec![ObjectId(2), ObjectId(3)],
+                },
+            },
+            Decision {
+                actor,
+                action: Action::Pass,
+            },
+            Decision {
+                actor: opponent,
+                action: Action::Pass,
+            },
+            Decision {
+                actor: opponent,
+                action: Action::DeclareBlockers { blocks: vec![] },
+            },
+        ]);
+        for (source, mana) in [(4, Mana::Blue), (5, Mana::Black), (6, Mana::Red)] {
+            case.decisions.push(Decision {
+                actor,
+                action: Action::TapLand {
+                    source: ObjectId(source),
+                    mana,
+                },
+            });
+        }
+        case.decisions.push(Decision {
+            actor,
+            action: Action::ActivateNinjutsu {
+                source: ObjectId(1),
+                attacker: ObjectId(3),
+                payment: [0, 1, 1, 1, 0, 0],
+            },
+        });
+        exercise_case(
+            "select the ninjutsu cost",
+            &case,
+            &defs,
+            case.decisions.len() - 1,
+            |game, actor| {
+                Prompt::Ninjutsu(
+                    game.ninjutsu_prompt_for_payment(actor, ObjectId(1), true)
+                        .unwrap(),
+                )
+            },
+            |h| {
+                h.get_by_label("Activate Ninjutsu");
+                assert!(h.state().output.is_none());
+                click(h, Role::RadioButton, "Ornithopter");
+                click(h, Role::Button, "Activate Ninjutsu");
+            },
+            true,
+        );
+    }
+}

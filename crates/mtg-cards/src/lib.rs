@@ -10,6 +10,7 @@ mod engineered_explosives_family;
 mod ethereal_forager_family;
 mod graveyard_lands_family;
 mod interaction_family;
+mod kaito_family;
 mod mistrise_companions;
 mod negation_companions;
 pub mod registration;
@@ -282,6 +283,7 @@ pub fn turn_scenario_definitions() -> mtg_core::game::Definitions {
             soul_guide_lantern_family::family(),
             spells_tokens_family::family(),
             interaction_family::family(),
+            kaito_family::family(),
             veil_family(),
             combat_family::family(),
             gust::family(),

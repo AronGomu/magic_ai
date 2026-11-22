@@ -13,6 +13,8 @@ pub use artifacts::{
 };
 mod channel;
 pub use channel::{ChannelAbility, ChannelActivationPrompt, ChannelEffect};
+mod ninjutsu;
+pub use ninjutsu::NinjutsuPrompt;
 mod sacrifice;
 pub use sacrifice::{SacrificeAbility, SacrificeActivationOption, SacrificeActivationPrompt};
 mod casting;
@@ -225,6 +227,9 @@ pub enum Effect {
         untap: bool,
     },
     TapArtifactOrCreatureAndStun {
+        counters: u16,
+    },
+    TapCreatureAndStun {
         counters: u16,
     },
     DamageThen {
@@ -813,6 +818,7 @@ pub struct Emblem {
 pub enum EmblemAbility {
     NoMaximumHandSize,
     DrawOnSpellCast,
+    NinjaAnthem,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -1124,6 +1130,11 @@ pub enum Action {
         target: Option<Target>,
         payment: [u16; 6],
     },
+    ActivateNinjutsu {
+        source: ObjectId,
+        attacker: ObjectId,
+        payment: [u16; 6],
+    },
     OrderTriggers {
         abilities: Vec<ObjectId>,
     },
@@ -1227,6 +1238,8 @@ pub struct PriorityPrompt {
     pub sacrifice_ability_sources: Vec<ObjectId>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub channel_sources: Vec<ObjectId>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub ninjutsu_sources: Vec<ObjectId>,
     pub class_sources: Vec<ObjectId>,
     pub equip_sources: Vec<ObjectId>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
@@ -1737,6 +1750,7 @@ impl<'a> Game<'a> {
             variable_loyalty,
             sacrifice_ability_sources: vec![],
             channel_sources: vec![],
+            ninjutsu_sources: vec![],
             class_sources: vec![],
             equip_sources: vec![],
             fortify_sources: vec![],
@@ -1775,6 +1789,13 @@ impl<'a> Game<'a> {
                 && self.channel_prompt_for_payment(actor, *id, staged).is_ok()
             {
                 prompt.channel_sources.push(*id);
+            }
+            if object.zone == Zone::Hand
+                && object.owner == actor
+                && self.definitions.ninjutsu_cost(&object.card).is_some()
+                && self.ninjutsu_prompt_for_payment(actor, *id, staged).is_ok()
+            {
+                prompt.ninjutsu_sources.push(*id);
             }
             if self
                 .sacrifice_activation_prompt_for_payment(actor, *id, staged)
@@ -2149,6 +2170,11 @@ impl<'a> Game<'a> {
                 target,
                 payment,
             } => channel::activate(self.definitions, s, actor, *source, *target, payment)?,
+            Action::ActivateNinjutsu {
+                source,
+                attacker,
+                payment,
+            } => ninjutsu::activate(self.definitions, s, actor, *source, *attacker, payment)?,
             Action::ActivateLand { source, target } => {
                 lands::activate(self.definitions, s, actor, *source, *target)?
             }
@@ -2549,7 +2575,8 @@ impl<'a> Game<'a> {
                                             s.state.objects.get_mut(&id).unwrap().untap();
                                         }
                                     }
-                                    Effect::TapArtifactOrCreatureAndStun { counters } => {
+                                    Effect::TapArtifactOrCreatureAndStun { counters }
+                                    | Effect::TapCreatureAndStun { counters } => {
                                         let Target::Object(id) = target else {
                                             return Err(Error::Target);
                                         };
@@ -3139,6 +3166,8 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
         Effect::TapArtifactOrCreatureAndStun { .. } => matches!(target, Target::Object(id)
             if damageable::is_type(definitions, &s.state, id, CardType::Artifact)
                 || damageable::is_type(definitions, &s.state, id, CardType::Creature)),
+        Effect::TapCreatureAndStun { .. } => matches!(target, Target::Object(id)
+            if damageable::is_type(definitions, &s.state, id, CardType::Creature)),
         Effect::SearchGraveyardCardName => named_search::legal_target(definitions, s, target),
         Effect::ExileGraveyardCard | Effect::ExileLinkedGraveyardCard { .. } => {
             matches!(target, Target::Object(id)
@@ -3283,9 +3312,7 @@ fn apply_damage(
 ) -> Result<(), Error> {
     match target {
         Target::Player(player) => {
-            s.state.life[player.index()] =
-                i32::try_from(i64::from(s.state.life[player.index()]) - i64::from(amount))
-                    .map_err(|_| Error::Capacity)?;
+            life::lose(s, player, amount)?;
         }
         Target::Object(id) => {
             let object = s.state.objects.get(&id).ok_or(Error::Target)?;

@@ -1,0 +1,190 @@
+{
+  "artifacts_sha256": {
+    "comparison.json": "e128bd0c8a3534d44da880544d2f662e38b89308ef1100374144990962bfc4fb",
+    "identity-a01.json": "bbc957c7c94aeb7ed9b87d2bc1e8b722beff28cd7301fffdd01df9d7bfdf7ee3",
+    "raw.tar.gz": "b4cec9483d82c4730e30098dc6be8786c33fb1105bd9bc491333bec056894b7e"
+  },
+  "base": "c93762ece372e5b2806e0ad2c490ae7ea256d3c4",
+  "changed_source_sha256": {
+    "crates/mtg-cards/src/kaito_family.rs": "4be6a3c550d286514373d63fc6f4f3f6eec3beee3fc628ecb4cb33ca5955490e",
+    "crates/mtg-cards/src/lib.rs": "e81dab7a6ffb2235644c04d2e2c8554ba31f1a0350992f2556c8d2939fbae5bd",
+    "crates/mtg-cards/tests/family_registration.rs": "90f76d772aedad006e52a8290a6a675ba97aa35c3ddb74771e8e9c70a52e3191",
+    "crates/mtg-core/src/game.rs": "36dcac666b1faa3e372d17524a1bb83ceceffd9409c1d5e4ea9a30d394a94973",
+    "crates/mtg-core/src/game/characteristics.rs": "eed5d6e0a4c098c20a14b3bc162520e93f5ab9289d3171d31713a54b72fcc24d",
+    "crates/mtg-core/src/game/combat.rs": "eae714ee2a090e49e733f179e06eef85973ce833f0e97ec5649f94392483b78a",
+    "crates/mtg-core/src/game/continuous.rs": "247ced58f76a48d48f83c891a0b60d0db00f43eb1c2844a09361d77367967d56",
+    "crates/mtg-core/src/game/damageable.rs": "fb6197c36745b3bca5e988357b9ff5a24eb998cdcbd773854c6bf832d2c2b2a9",
+    "crates/mtg-core/src/game/definitions.rs": "410ae342573cdd445cc76abf274a2ca5e361cc4bfddb4f866a03c2309c746265",
+    "crates/mtg-core/src/game/entries.rs": "055537c6132dc508027d4cb345560a568791d71c18af9a83f709ea1afdec9f84",
+    "crates/mtg-core/src/game/entries/replacements.rs": "a5f1a443f13720958e5fde2dbc615bbdd85f211565545ff9d8bb88fd9d9efcbf",
+    "crates/mtg-core/src/game/layers.rs": "5829634f67fbf556be4b5bd5e4adaafa4d57a37abf43d2075ed7ac172e2e1324",
+    "crates/mtg-core/src/game/life.rs": "cecee3f216907a97c8d9306860635b3a57b938c885cab894cf4d18f12f73f473",
+    "crates/mtg-core/src/game/loyalty.rs": "954f8f153870146d748da3d4869612d5a0ef88b8f4a5f83fdae229e803c30787",
+    "crates/mtg-core/src/game/mana_payment.rs": "e9c5d68f42ec9524c3012e9dcdc9d0ab7ffe55264c92951fa5985ea016c0a2f0",
+    "crates/mtg-core/src/game/ninjutsu.rs": "daa9ecd8d3e0f81caeb93b995e066b1d3ee8b03ba2a58a7afd0c95761bbaf791",
+    "crates/mtg-core/src/game/radiation.rs": "d7fa33c4f897ccbdf5788dc9fcc7eec0b5b4546ae444530ef1ab0fc7488519fa",
+    "crates/mtg-core/src/game/resolution.rs": "367424bb24f14daff78934ba6512f3a3fa091612a00e82eade8e9ed927ae70bb",
+    "crates/mtg-core/src/game/targeting.rs": "a04f3738e1707dc52271eb700eab044c23db0e6f94d44bf7322216e8dffa6c7c",
+    "crates/mtg-core/src/game/turns.rs": "36f1d3ad4652a2e201c927ae01ccde38b0ed2df43f5c0937b279066d60681424",
+    "crates/mtg-core/src/lib.rs": "3d0131915ea9bbc159a6aa58d4f16f658a3493380688e658bd188efc3522c9b7",
+    "crates/mtg-desktop/src/decisions.rs": "e4143548afe30b0eedeb20b53cf5d86b9a7cafc994c7dfd26c9915e249d6fad0",
+    "crates/mtg-desktop/src/play.rs": "5c41acf9889d3701caff4ba594e5ae3dd915fcd7cca2e005e843b5dc606a8784",
+    "crates/mtg-desktop/src/replay.rs": "e12d398fe2aad333ceedbd924c56daa0f14e5824e9e00bd562f2087905c84ad2",
+    "crates/mtg-desktop/src/ui.rs": "e5b04436389a4d19bf79194201b279d13ba11ef075cc8bdf0957df0c7526d7d7",
+    "crates/mtg-desktop/tests/decision_forms.rs": "780af96d52664ecfbf82c5777b61997f80cca7924e4b5daa60106a78ee74085d",
+    "crates/mtg-policy/src/controlled.rs": "db8da817bc4ff01dba3e6080a4b0a3c2ec7f37bc548c9422712fe96acc03a0f5",
+    "crates/mtg-policy/src/generalist.rs": "fd28663c81e7e5621a52de5e9030d5722d2e1c3cd0dfc47f36d903f86a5395f7",
+    "crates/mtg-replay/src/rules.rs": "fa06a553a1edf888c14b9de094214d1b1885ec56bf996612791af075fc772870",
+    "crates/mtg-runner/src/funding.rs": "0accc00b62eab7ca5af2bd8cee28f315b748a9e29ef4ab3b85d49b25270c1d6e",
+    "crates/mtg-runner/src/lib.rs": "0a4fef96835efa4fb358a30adc3810749be0c65477d7bb1363e49ae2288d7334",
+    "crates/mtg-runner/src/session.rs": "b67f3fd24a8d2bf17bf609421eec1d4bbe7215b088a4d5f4c1719d8b0ff877ba",
+    "crates/mtg-runner/src/session/kaito_tests.rs": "f8bdd1858a638d2541892730620ce3016573fd0e890875363e73cb8ba050a71c",
+    "crates/mtg-runner/src/session/q02_counter_tests.rs": "bce64e4a0d2567cf4ee3495b5e3db7fe4d8af5dda0c768faa4e5ac80868df344",
+    "crates/mtg-runner/tests/common/historical_catalogue.rs": "d2cc07750819337c3a4e2e0b857a37374d13bd3db2a5085eb835beeaa64e2fb7",
+    "fixtures/kaito/windows.json": "14fb29fa1bc90547efc3e104799d42cfc03297ab34edab26f7a6abe52a94f746",
+    "tools/audit_coverage_reconcile.py": "c508d5249742f8d1b56790ed3aa086e44fd02e53e789ba106b7f5418c12f9aba",
+    "tools/kaito/audit.py": "5c606ba8988ce972ed0c9282a7c6e57cd6e7af8ff6ba1e16a8d4dea7b1115630",
+    "tools/kaito/forge/MagicAiKaitoTest.java": "c289903d10ce39371bb1a6800ea0e02a538e4238fb87045224433ae888e075bf",
+    "tools/kaito/run-native.sh": "a1e9ecc91aa4c1100885b13afe12ac8645cb7b7dc86603fe9a852ed39b1d2659",
+    "tools/kaito/xmage/MagicAiKaitoTest.java": "236d4e534a60e3ec3e7217552f697160c06e50a2b32173a5daa70d5bd266a4cf",
+    "tools/test_coverage_index.py": "cb07ec7d3459cc03f9d21ad5cc81c8ea87aacb4788480a51ee9fee8e5b66ae3e"
+  },
+  "changes_after_native_project_pin": [
+    "crates/mtg-desktop/src/decisions.rs",
+    "crates/mtg-runner/src/session/kaito_tests.rs"
+  ],
+  "implementation_commit": "e2359efad58f908e3696d3c1e69cadee254ab128",
+  "isolation": {
+    "build_lock": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+    "display_or_window_manager": "No display sockets or session bus inherited",
+    "host_workspace_focus_or_global_input_used": false,
+    "input": "Engine actions and application-local AccessKit input",
+    "manual_live_desktop_acceptance": "Open",
+    "private_xdg_directories": true,
+    "rendering": "Headless JVM and Rust CLI. In-memory egui for decision forms."
+  },
+  "joint_catalogue_audit": {
+    "combined_build_run": false,
+    "isolated_catalogue_sizes": [
+      171,
+      171
+    ],
+    "kaito_catalogue_sha256": "f82f47caa9594d57fe5dd71994c91fa2b1d354ae72a04aa77f2d6a2c10cf7dc5",
+    "nethergoyf_catalogue_sha256": "dc911c88d85bb2bb82e8d58d919a11aa4cd1f1064044241a574108924cc57ce7",
+    "nethergoyf_checkout": "e22a350644841b3b6a2271ed73ffd7a99ff8ac96",
+    "union_size": 172
+  },
+  "native": {
+    "forge": {
+      "adapter_sha256": "c289903d10ce39371bb1a6800ea0e02a538e4238fb87045224433ae888e075bf",
+      "authored_windows": 14,
+      "lock_journal": [
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+        "Queued:2026-11-22T11:28:37Z",
+        "Acquired:2026-11-22T11:29:10Z",
+        "Released:2026-11-22T11:29:46Z"
+      ],
+      "original_cases": [
+        "forge.ai.FlatMonteCarloActivatedAbilityTest.ninjutsuIsATrickForAfterTheBlocks"
+      ],
+      "raw_directory": "forge-final",
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "runner_sha256": "a1e9ecc91aa4c1100885b13afe12ac8645cb7b7dc86603fe9a852ed39b1d2659",
+      "source_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78  -",
+      "tests": 15
+    },
+    "xmage": {
+      "adapter_sha256": "236d4e534a60e3ec3e7217552f697160c06e50a2b32173a5daa70d5bd266a4cf",
+      "authored_windows": 14,
+      "lock_journal": [
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+        "Queued:2026-11-22T11:28:37Z",
+        "Acquired:2026-11-22T11:29:46Z",
+        "Released:2026-11-22T11:31:12Z"
+      ],
+      "original_cases": [
+        "org.mage.test.cards.abilities.keywords.NinjutsuTest.testMultipleUsage",
+        "org.mage.test.combat.FirstStrikeTest.ninjutsuTwice"
+      ],
+      "raw_directory": "xmage-final",
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "runner_sha256": "a1e9ecc91aa4c1100885b13afe12ac8645cb7b7dc86603fe9a852ed39b1d2659",
+      "source_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d  -",
+      "tests": 16
+    }
+  },
+  "native_agreement": 28,
+  "native_project_tree": "a6c3070025caa9f37731517a0c8ef45026db2f3c",
+  "publication_guards": {
+    "all_target_feature_clippy": "pass",
+    "c03_generated_files_verified": 846,
+    "coverage_tests": 23,
+    "format": "pass",
+    "historical_sources_verified": 94,
+    "s02_frozen_pool_verified": true
+  },
+  "remaining_acceptance": [
+    "Independent whole-card review and combined build against the integration head",
+    "Manual live desktop acceptance",
+    "A01 production admission and full campaigns with matches, sideboards, paired seats, worker-count and resume parity"
+  ],
+  "rust_test_results": {
+    "cards-replay": {
+      "failed": 0,
+      "ignored": 0,
+      "passed": 258
+    },
+    "desktop-forms": {
+      "failed": 0,
+      "ignored": 0,
+      "passed": 45
+    },
+    "desktop-headless": {
+      "failed": 0,
+      "ignored": 0,
+      "passed": 11
+    },
+    "historical-catalogue": {
+      "failed": 0,
+      "ignored": 0,
+      "passed": 15
+    },
+    "repeat": {
+      "failed": 0,
+      "ignored": 0,
+      "passed": 9
+    },
+    "replay": {
+      "failed": 0,
+      "ignored": 0,
+      "passed": 9
+    },
+    "workspace": {
+      "failed": 0,
+      "ignored": 8,
+      "passed": 639
+    }
+  },
+  "rust_toolchain": {
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)"
+  },
+  "rust_validated_commit": "171d279e049e5fa037a928434bac218023841fc0",
+  "rust_validated_tree": "ee2a65fa674b08ea0767dd50d67677c877761174",
+  "strict_replay": {
+    "checkpoints": 918,
+    "cli": {
+      "custom_catalogue_recordings_verified_in_session_tests": 6,
+      "desktop_perspectives_verified": 12,
+      "runner_checkpoints_verified": 814,
+      "runner_recordings_verified": 26,
+      "tampered_payloads_rejected_by_readers": 6
+    },
+    "engine_source_hash": "016d6883079a0374e5d95877a98da1716acee5f091b289f9f7b08e57f883a644",
+    "matched_seat_observations": 1836,
+    "recordings": 32,
+    "repeat_projection_files_byte_identical": 14,
+    "repeat_recordings_byte_identical": 32
+  },
+  "unresolved_native_windows": []
+}

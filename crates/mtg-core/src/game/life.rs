@@ -1,4 +1,4 @@
-//! Shared life gain and payment.
+//! Shared life loss, gain and payment.
 use super::*;
 
 pub(super) fn payable(defs: &Definitions, s: &Snapshot, player: Player) -> i32 {
@@ -22,7 +22,21 @@ pub(super) fn pay(
     if !can_pay(defs, s, player, amount) {
         return Err(Error::Payment);
     }
-    s.state.life[player.index()] -= i32::try_from(amount).map_err(|_| Error::Capacity)?;
+    lose(s, player, amount)
+}
+
+pub(super) fn lose(s: &mut Snapshot, player: Player, amount: u32) -> Result<(), Error> {
+    let index = player.index();
+    s.state.life[index] = i32::try_from(i64::from(s.state.life[index]) - i64::from(amount))
+        .map_err(|_| Error::Capacity)?;
+    if amount > 0
+        && let Some(losses) = s
+            .turn
+            .as_mut()
+            .and_then(|turn| turn.life_lost_this_turn.as_mut())
+    {
+        losses[index] = true;
+    }
     Ok(())
 }
 

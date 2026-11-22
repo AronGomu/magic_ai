@@ -1,0 +1,9 @@
+[
+  {"name":"ninjutsu-player"},
+  {"name":"ninjutsu-planeswalker"},
+  {"name":"ninjutsu-late"},
+  {"name":"emblem"},
+  {"name":"surveil-loss"},
+  {"name":"surveil-no-loss"},
+  {"name":"stun"}
+]

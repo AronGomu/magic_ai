@@ -325,6 +325,7 @@ impl PlayApp {
                                 | Prompt::TieredCast(_)
                                 | Prompt::SplitCast(_)
                                 | Prompt::DividedDamage(_)
+                                | Prompt::Ninjutsu(_)
                         ))
                     ) && ui.button("Edit announcement").clicked()
                     {
@@ -348,7 +349,7 @@ impl PlayApp {
                         self.form = Form::default();
                         self.form_key = Some(key);
                     }
-                    self.form.show_staged(ui, frame, &prompt)
+                    self.form.show_live(ui, frame, &prompt, &self.definitions)
                 }
             };
         });
@@ -478,6 +479,7 @@ fn replay_prompt(p: &Prompt) -> Option<GamePrompt<'_>> {
         Prompt::Priority(p) => GamePrompt::Priority {
             sacrifices: None,
             channels: None,
+            ninjutsu: None,
             prompt: p,
             casts: &[],
             activations: &[],

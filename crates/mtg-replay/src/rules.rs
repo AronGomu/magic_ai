@@ -4,9 +4,9 @@ use mtg_core::{
     Player,
     game::{
         Action, ActivationPrompt, CastPrompt, ChannelActivationPrompt, CostPrompt, CreatureState,
-        Definitions, Game, LegendPrompt, OpeningPrompt, OpeningSetup, PriorityPrompt, Progress,
-        ResolutionPrompt, Setup, SplitCastPrompt, Step, TriggerPrompt, TriggerTargetPrompt,
-        TurnPrompt, View,
+        Definitions, Game, LegendPrompt, NinjutsuPrompt, OpeningPrompt, OpeningSetup,
+        PriorityPrompt, Progress, ResolutionPrompt, Setup, SplitCastPrompt, Step, TriggerPrompt,
+        TriggerTargetPrompt, TurnPrompt, View,
     },
 };
 use serde::{Deserialize, Serialize};
@@ -94,6 +94,8 @@ pub struct Checkpoint {
     pub sacrifice_activation_prompts: Vec<mtg_core::game::SacrificeActivationPrompt>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub channel_activation_prompts: Vec<ChannelActivationPrompt>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub ninjutsu_prompts: Vec<NinjutsuPrompt>,
     pub turn_prompt: Option<TurnPrompt>,
     pub opening_prompt: Option<OpeningPrompt>,
     pub resolution_prompt: Option<ResolutionPrompt>,
@@ -149,6 +151,7 @@ pub fn engine_source_hash() -> String {
             include_str!("../../mtg-core/src/game/permanent_copy.rs"),
             include_str!("../../mtg-core/src/game/artifacts.rs"),
             include_str!("../../mtg-core/src/game/channel.rs"),
+            include_str!("../../mtg-core/src/game/ninjutsu.rs"),
             include_str!("../../mtg-core/src/game/sacrifice.rs"),
             include_str!("../../mtg-core/src/game/amass.rs"),
             include_str!("../../mtg-core/src/game/equipment.rs"),
@@ -186,6 +189,7 @@ pub fn engine_source_hash() -> String {
             include_str!("../../mtg-cards/src/negation_companions.rs"),
             include_str!("../../mtg-cards/src/combat_family.rs"),
             include_str!("../../mtg-cards/src/bilbo_family.rs"),
+            include_str!("../../mtg-cards/src/kaito_family.rs"),
             include_str!("../../mtg-cards/src/damage_family.rs"),
             include_str!("../../mtg-cards/src/spells_tokens_family.rs"),
             include_str!("../../mtg-cards/src/graveyard_lands_family.rs"),
@@ -393,10 +397,24 @@ fn checkpoint(game: &Game<'_>) -> Result<Checkpoint, String> {
         })
         .transpose()?
         .unwrap_or_default();
+    let ninjutsu_prompts = priority_prompt
+        .as_ref()
+        .map(|p| {
+            p.ninjutsu_sources
+                .iter()
+                .map(|id| {
+                    game.ninjutsu_prompt_for_payment(p.actor, *id, false)
+                        .map_err(|e| e.to_string())
+                })
+                .collect::<Result<Vec<_>, _>>()
+        })
+        .transpose()?
+        .unwrap_or_default();
     Ok(Checkpoint {
         siege_cast_prompt,
         sacrifice_activation_prompts,
         channel_activation_prompts,
+        ninjutsu_prompts,
         replacement_prompt,
         state_hash: hash(game.snapshot()).map_err(|e| e.to_string())?,
         observations: [game.observe(Player::One), game.observe(Player::Two)],

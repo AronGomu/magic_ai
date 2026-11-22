@@ -32,15 +32,16 @@ class CoverageIndexTests(unittest.TestCase):
     def test_definition_membership_review_and_qualification_are_independent(self):
         report = build()
         self.assertEqual(report, build())
-        self.assertEqual(report['counts']['turn_definitions'], 169)
+        self.assertEqual(report['counts']['turn_definitions'], 170)
         # Pin the exact live catalogue membership, independently of historical receipts.
         registered = sorted(r['name'] for r in report['cards'] if r['definition_registered'])
         self.assertEqual(hashlib.sha256(json.dumps(registered, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest(),
-                         '98f2ac94538eab1af11b3dbbb0c51fa2c9ae61ecc1149502a0cec3d4de0be048')
+                         '1184bd8c2906e3f329b2f191ca39ea5f0e2aefccaba8e4b52558bdf2cc5715ad')
         for module in ('damage_family', 'cantrip_family', 'graveyard_lands_family',
                        'spells_tokens_family', 'interaction_family', 'combat_family',
                        'delver_family', 'brazen_borrower_family', 'chandra_family', 'bilbo_family',
-                       'engineered_explosives_family', 'ethereal_forager_family', 'soul_guide_lantern_family'):
+                       'engineered_explosives_family', 'ethereal_forager_family', 'soul_guide_lantern_family',
+                       'kaito_family'):
             self.assertIn(f'crates/mtg-cards/src/{module}.rs', report['inputs'])
 
         self.assertEqual(report['counts']['reviews'], 68)
@@ -49,6 +50,10 @@ class CoverageIndexTests(unittest.TestCase):
         self.assertTrue(barrowgoyf['definition_registered'])
         self.assertEqual(barrowgoyf['oracle_id'], '74c0164c-130f-4572-9066-626c77f6e2ff')
         self.assertFalse(barrowgoyf['whole_card_or_deck_certified'])
+        kaito = cards['Kaito, Bane of Nightmares']
+        self.assertTrue(kaito['definition_registered'])
+        self.assertEqual(kaito['oracle_id'], 'fa43077b-5d8b-4fb1-8dda-2a9185e6715e')
+        self.assertFalse(kaito['whole_card_or_deck_certified'])
         massacre = cards['Massacre']
         self.assertTrue(massacre['definition_registered'])
         self.assertEqual(massacre['oracle_id'], 'ce1866e9-28de-4bcc-9999-11958e6c13a6')
