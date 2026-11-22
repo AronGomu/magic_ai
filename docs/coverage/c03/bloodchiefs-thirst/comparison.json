@@ -1,0 +1,951 @@
+{
+  "comparisons": {
+    "graveyard-replacement-One": {
+      "checkpoints": {
+        "after_response": null,
+        "cast": {
+          "black_paid": 1,
+          "candidates": [
+            "Delver of Secrets"
+          ],
+          "kicked": false,
+          "mana_paid": 1,
+          "mana_value": 1,
+          "stack_size": 1,
+          "target": "Delver of Secrets"
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Forest",
+              "Island",
+              "Leyline of the Void",
+              "Swamp",
+              "Swamp"
+            ],
+            []
+          ],
+          "exile": [
+            [],
+            [
+              "Delver of Secrets"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Bloodchief's Thirst"
+            ],
+            []
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "mana_value": 1,
+          "public": {
+            "battlefield": [
+              [
+                "Forest",
+                "Island",
+                "Leyline of the Void",
+                "Swamp",
+                "Swamp"
+              ],
+              [
+                "Delver of Secrets"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "stack_size": 0
+          }
+        }
+      },
+      "raw_sha256": {
+        "forge": "6b85c4ff53741876d8038bd8fc6f5400eb587dea6d02e415d464de530c319695",
+        "rust": "ba4ea59c03143acc4ee8a6a4a11484066589f02f3b7444bf40284ff00e84d637",
+        "xmage": "6b85c4ff53741876d8038bd8fc6f5400eb587dea6d02e415d464de530c319695"
+      }
+    },
+    "graveyard-replacement-Two": {
+      "checkpoints": {
+        "after_response": null,
+        "cast": {
+          "black_paid": 1,
+          "candidates": [
+            "Delver of Secrets"
+          ],
+          "kicked": false,
+          "mana_paid": 1,
+          "mana_value": 1,
+          "stack_size": 1,
+          "target": "Delver of Secrets"
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Forest",
+              "Island",
+              "Leyline of the Void",
+              "Swamp",
+              "Swamp"
+            ],
+            []
+          ],
+          "exile": [
+            [],
+            [
+              "Delver of Secrets"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Bloodchief's Thirst"
+            ],
+            []
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "mana_value": 1,
+          "public": {
+            "battlefield": [
+              [
+                "Forest",
+                "Island",
+                "Leyline of the Void",
+                "Swamp",
+                "Swamp"
+              ],
+              [
+                "Delver of Secrets"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "stack_size": 0
+          }
+        }
+      },
+      "raw_sha256": {
+        "forge": "6b85c4ff53741876d8038bd8fc6f5400eb587dea6d02e415d464de530c319695",
+        "rust": "ba4ea59c03143acc4ee8a6a4a11484066589f02f3b7444bf40284ff00e84d637",
+        "xmage": "6b85c4ff53741876d8038bd8fc6f5400eb587dea6d02e415d464de530c319695"
+      }
+    },
+    "indestructible-One": {
+      "checkpoints": {
+        "after_response": null,
+        "cast": {
+          "black_paid": 2,
+          "candidates": [
+            "Darksteel Gargoyle"
+          ],
+          "kicked": true,
+          "mana_paid": 4,
+          "mana_value": 1,
+          "stack_size": 1,
+          "target": "Darksteel Gargoyle"
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Forest",
+              "Island",
+              "Swamp",
+              "Swamp"
+            ],
+            [
+              "Darksteel Gargoyle"
+            ]
+          ],
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Bloodchief's Thirst"
+            ],
+            []
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "mana_value": 1,
+          "public": {
+            "battlefield": [
+              [
+                "Forest",
+                "Island",
+                "Swamp",
+                "Swamp"
+              ],
+              [
+                "Darksteel Gargoyle"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "stack_size": 0
+          }
+        }
+      },
+      "raw_sha256": {
+        "forge": "4560534c2e07ec418900bc79cffb435a63d28fd45db7ece73ae09fb4169ba98f",
+        "rust": "73c1b50e53edd31224ddd7ae2ceb7c2cd2a2fd58ad53cdc74004371277909356",
+        "xmage": "4560534c2e07ec418900bc79cffb435a63d28fd45db7ece73ae09fb4169ba98f"
+      }
+    },
+    "indestructible-Two": {
+      "checkpoints": {
+        "after_response": null,
+        "cast": {
+          "black_paid": 2,
+          "candidates": [
+            "Darksteel Gargoyle"
+          ],
+          "kicked": true,
+          "mana_paid": 4,
+          "mana_value": 1,
+          "stack_size": 1,
+          "target": "Darksteel Gargoyle"
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Forest",
+              "Island",
+              "Swamp",
+              "Swamp"
+            ],
+            [
+              "Darksteel Gargoyle"
+            ]
+          ],
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Bloodchief's Thirst"
+            ],
+            []
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "mana_value": 1,
+          "public": {
+            "battlefield": [
+              [
+                "Forest",
+                "Island",
+                "Swamp",
+                "Swamp"
+              ],
+              [
+                "Darksteel Gargoyle"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "stack_size": 0
+          }
+        }
+      },
+      "raw_sha256": {
+        "forge": "4560534c2e07ec418900bc79cffb435a63d28fd45db7ece73ae09fb4169ba98f",
+        "rust": "73c1b50e53edd31224ddd7ae2ceb7c2cd2a2fd58ad53cdc74004371277909356",
+        "xmage": "4560534c2e07ec418900bc79cffb435a63d28fd45db7ece73ae09fb4169ba98f"
+      }
+    },
+    "kicked-boundary-One": {
+      "checkpoints": {
+        "after_response": null,
+        "cast": {
+          "black_paid": 2,
+          "candidates": [
+            "Grizzly Bears",
+            "Kaito, Bane of Nightmares",
+            "Ornithopter"
+          ],
+          "kicked": true,
+          "mana_paid": 4,
+          "mana_value": 1,
+          "stack_size": 1,
+          "target": "Grizzly Bears"
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Forest",
+              "Island",
+              "Ornithopter",
+              "Swamp",
+              "Swamp"
+            ],
+            [
+              "Kaito, Bane of Nightmares",
+              "Nihil Spellbomb"
+            ]
+          ],
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Bloodchief's Thirst"
+            ],
+            [
+              "Grizzly Bears"
+            ]
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "mana_value": 1,
+          "public": {
+            "battlefield": [
+              [
+                "Forest",
+                "Island",
+                "Ornithopter",
+                "Swamp",
+                "Swamp"
+              ],
+              [
+                "Grizzly Bears",
+                "Kaito, Bane of Nightmares",
+                "Nihil Spellbomb"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "stack_size": 0
+          }
+        }
+      },
+      "raw_sha256": {
+        "forge": "b44ec79f487905a6c03cc3017f795250775489ddd06c33b9045be5c8f0232322",
+        "rust": "f0817dce457d0b846d5734a674b57b758e4de1dcfbe9a856db25ca242646ee87",
+        "xmage": "b44ec79f487905a6c03cc3017f795250775489ddd06c33b9045be5c8f0232322"
+      }
+    },
+    "kicked-boundary-Two": {
+      "checkpoints": {
+        "after_response": null,
+        "cast": {
+          "black_paid": 2,
+          "candidates": [
+            "Grizzly Bears",
+            "Kaito, Bane of Nightmares",
+            "Ornithopter"
+          ],
+          "kicked": true,
+          "mana_paid": 4,
+          "mana_value": 1,
+          "stack_size": 1,
+          "target": "Grizzly Bears"
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Forest",
+              "Island",
+              "Ornithopter",
+              "Swamp",
+              "Swamp"
+            ],
+            [
+              "Kaito, Bane of Nightmares",
+              "Nihil Spellbomb"
+            ]
+          ],
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Bloodchief's Thirst"
+            ],
+            [
+              "Grizzly Bears"
+            ]
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "mana_value": 1,
+          "public": {
+            "battlefield": [
+              [
+                "Forest",
+                "Island",
+                "Ornithopter",
+                "Swamp",
+                "Swamp"
+              ],
+              [
+                "Grizzly Bears",
+                "Kaito, Bane of Nightmares",
+                "Nihil Spellbomb"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "stack_size": 0
+          }
+        }
+      },
+      "raw_sha256": {
+        "forge": "b44ec79f487905a6c03cc3017f795250775489ddd06c33b9045be5c8f0232322",
+        "rust": "f0817dce457d0b846d5734a674b57b758e4de1dcfbe9a856db25ca242646ee87",
+        "xmage": "b44ec79f487905a6c03cc3017f795250775489ddd06c33b9045be5c8f0232322"
+      }
+    },
+    "kicked-walker-One": {
+      "checkpoints": {
+        "after_response": null,
+        "cast": {
+          "black_paid": 2,
+          "candidates": [
+            "Kaito, Bane of Nightmares"
+          ],
+          "kicked": true,
+          "mana_paid": 4,
+          "mana_value": 1,
+          "stack_size": 1,
+          "target": "Kaito, Bane of Nightmares"
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Forest",
+              "Island",
+              "Swamp",
+              "Swamp"
+            ],
+            [
+              "Nihil Spellbomb"
+            ]
+          ],
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Bloodchief's Thirst"
+            ],
+            [
+              "Kaito, Bane of Nightmares"
+            ]
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "mana_value": 1,
+          "public": {
+            "battlefield": [
+              [
+                "Forest",
+                "Island",
+                "Swamp",
+                "Swamp"
+              ],
+              [
+                "Kaito, Bane of Nightmares",
+                "Nihil Spellbomb"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "stack_size": 0
+          }
+        }
+      },
+      "raw_sha256": {
+        "forge": "e398b00a954d1d9669b406809a6ef6807f66b34331013679909cb38a62ebad8b",
+        "rust": "9fada4125a3b3c9c1dc8e2dd90320f6925c8057d183cad2d666c026c61f03509",
+        "xmage": "e398b00a954d1d9669b406809a6ef6807f66b34331013679909cb38a62ebad8b"
+      }
+    },
+    "kicked-walker-Two": {
+      "checkpoints": {
+        "after_response": null,
+        "cast": {
+          "black_paid": 2,
+          "candidates": [
+            "Kaito, Bane of Nightmares"
+          ],
+          "kicked": true,
+          "mana_paid": 4,
+          "mana_value": 1,
+          "stack_size": 1,
+          "target": "Kaito, Bane of Nightmares"
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Forest",
+              "Island",
+              "Swamp",
+              "Swamp"
+            ],
+            [
+              "Nihil Spellbomb"
+            ]
+          ],
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Bloodchief's Thirst"
+            ],
+            [
+              "Kaito, Bane of Nightmares"
+            ]
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "mana_value": 1,
+          "public": {
+            "battlefield": [
+              [
+                "Forest",
+                "Island",
+                "Swamp",
+                "Swamp"
+              ],
+              [
+                "Kaito, Bane of Nightmares",
+                "Nihil Spellbomb"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "stack_size": 0
+          }
+        }
+      },
+      "raw_sha256": {
+        "forge": "e398b00a954d1d9669b406809a6ef6807f66b34331013679909cb38a62ebad8b",
+        "rust": "9fada4125a3b3c9c1dc8e2dd90320f6925c8057d183cad2d666c026c61f03509",
+        "xmage": "e398b00a954d1d9669b406809a6ef6807f66b34331013679909cb38a62ebad8b"
+      }
+    },
+    "target-left-One": {
+      "checkpoints": {
+        "after_response": {
+          "battlefield": [
+            [
+              "Forest",
+              "Island",
+              "Swamp",
+              "Swamp"
+            ],
+            [
+              "Mountain"
+            ]
+          ],
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [],
+            [
+              "Grizzly Bears",
+              "Lightning Bolt"
+            ]
+          ],
+          "stack_size": 1
+        },
+        "cast": {
+          "black_paid": 1,
+          "candidates": [
+            "Grizzly Bears"
+          ],
+          "kicked": false,
+          "mana_paid": 1,
+          "mana_value": 1,
+          "stack_size": 1,
+          "target": "Grizzly Bears"
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Forest",
+              "Island",
+              "Swamp",
+              "Swamp"
+            ],
+            [
+              "Mountain"
+            ]
+          ],
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Bloodchief's Thirst"
+            ],
+            [
+              "Grizzly Bears",
+              "Lightning Bolt"
+            ]
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "mana_value": 1,
+          "public": {
+            "battlefield": [
+              [
+                "Forest",
+                "Island",
+                "Swamp",
+                "Swamp"
+              ],
+              [
+                "Grizzly Bears",
+                "Mountain"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "stack_size": 0
+          }
+        }
+      },
+      "raw_sha256": {
+        "forge": "def6e1fb61ce14eb3c11034e4267e01b62a4113062b7d46531122207fdd9bea2",
+        "rust": "71cfe699a97b3fcb31db92c4528d3fd68e41ef34e7f567f473191dbea5df9fd2",
+        "xmage": "def6e1fb61ce14eb3c11034e4267e01b62a4113062b7d46531122207fdd9bea2"
+      }
+    },
+    "target-left-Two": {
+      "checkpoints": {
+        "after_response": {
+          "battlefield": [
+            [
+              "Forest",
+              "Island",
+              "Swamp",
+              "Swamp"
+            ],
+            [
+              "Mountain"
+            ]
+          ],
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [],
+            [
+              "Grizzly Bears",
+              "Lightning Bolt"
+            ]
+          ],
+          "stack_size": 1
+        },
+        "cast": {
+          "black_paid": 1,
+          "candidates": [
+            "Grizzly Bears"
+          ],
+          "kicked": false,
+          "mana_paid": 1,
+          "mana_value": 1,
+          "stack_size": 1,
+          "target": "Grizzly Bears"
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Forest",
+              "Island",
+              "Swamp",
+              "Swamp"
+            ],
+            [
+              "Mountain"
+            ]
+          ],
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Bloodchief's Thirst"
+            ],
+            [
+              "Grizzly Bears",
+              "Lightning Bolt"
+            ]
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "mana_value": 1,
+          "public": {
+            "battlefield": [
+              [
+                "Forest",
+                "Island",
+                "Swamp",
+                "Swamp"
+              ],
+              [
+                "Grizzly Bears",
+                "Mountain"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "stack_size": 0
+          }
+        }
+      },
+      "raw_sha256": {
+        "forge": "def6e1fb61ce14eb3c11034e4267e01b62a4113062b7d46531122207fdd9bea2",
+        "rust": "71cfe699a97b3fcb31db92c4528d3fd68e41ef34e7f567f473191dbea5df9fd2",
+        "xmage": "def6e1fb61ce14eb3c11034e4267e01b62a4113062b7d46531122207fdd9bea2"
+      }
+    },
+    "unkicked-boundary-One": {
+      "checkpoints": {
+        "after_response": null,
+        "cast": {
+          "black_paid": 1,
+          "candidates": [
+            "Grizzly Bears",
+            "Ornithopter"
+          ],
+          "kicked": false,
+          "mana_paid": 1,
+          "mana_value": 1,
+          "stack_size": 1,
+          "target": "Grizzly Bears"
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Forest",
+              "Island",
+              "Ornithopter",
+              "Swamp",
+              "Swamp"
+            ],
+            [
+              "Kaito, Bane of Nightmares",
+              "Nihil Spellbomb"
+            ]
+          ],
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Bloodchief's Thirst"
+            ],
+            [
+              "Grizzly Bears"
+            ]
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "mana_value": 1,
+          "public": {
+            "battlefield": [
+              [
+                "Forest",
+                "Island",
+                "Ornithopter",
+                "Swamp",
+                "Swamp"
+              ],
+              [
+                "Grizzly Bears",
+                "Kaito, Bane of Nightmares",
+                "Nihil Spellbomb"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "stack_size": 0
+          }
+        }
+      },
+      "raw_sha256": {
+        "forge": "3ef88c7007e2d619297773a01ef39f422c69ec05e45c01ea63026111a1c0d4f7",
+        "rust": "c06f1b635cbee1d9a8c9d18642c26c2156ee5cb96ba588282a39f3d0847747ac",
+        "xmage": "3ef88c7007e2d619297773a01ef39f422c69ec05e45c01ea63026111a1c0d4f7"
+      }
+    },
+    "unkicked-boundary-Two": {
+      "checkpoints": {
+        "after_response": null,
+        "cast": {
+          "black_paid": 1,
+          "candidates": [
+            "Grizzly Bears",
+            "Ornithopter"
+          ],
+          "kicked": false,
+          "mana_paid": 1,
+          "mana_value": 1,
+          "stack_size": 1,
+          "target": "Grizzly Bears"
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Forest",
+              "Island",
+              "Ornithopter",
+              "Swamp",
+              "Swamp"
+            ],
+            [
+              "Kaito, Bane of Nightmares",
+              "Nihil Spellbomb"
+            ]
+          ],
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Bloodchief's Thirst"
+            ],
+            [
+              "Grizzly Bears"
+            ]
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "mana_value": 1,
+          "public": {
+            "battlefield": [
+              [
+                "Forest",
+                "Island",
+                "Ornithopter",
+                "Swamp",
+                "Swamp"
+              ],
+              [
+                "Grizzly Bears",
+                "Kaito, Bane of Nightmares",
+                "Nihil Spellbomb"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "stack_size": 0
+          }
+        }
+      },
+      "raw_sha256": {
+        "forge": "3ef88c7007e2d619297773a01ef39f422c69ec05e45c01ea63026111a1c0d4f7",
+        "rust": "c06f1b635cbee1d9a8c9d18642c26c2156ee5cb96ba588282a39f3d0847747ac",
+        "xmage": "3ef88c7007e2d619297773a01ef39f422c69ec05e45c01ea63026111a1c0d4f7"
+      }
+    }
+  },
+  "fixture_sha256": "878dbd952541ad136b1f78039c65a689abeb8649964b66ba5f625f4de050489c",
+  "native_comparisons_matched": 24,
+  "reference_revisions": {
+    "forge": "75a77f431f84c32dda05c43a44980acbaef872f0",
+    "xmage": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8"
+  },
+  "windows_with_seats": 12
+}

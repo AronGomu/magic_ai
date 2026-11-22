@@ -1,0 +1,175 @@
+{
+  "artifacts_sha256": {
+    "REPORT.md": "ae049186f2e73156a7f22f9ea976c444f7db2cf95da44c2cd167cd662cd40cb2",
+    "comparison.json": "f8f025f92c8bc0a21e3b20450c8339fc58f3ebbc8e989121f8d4bf3900b61626",
+    "identity-a01.json": "d2346a2c2273289be422bf45b9bd7eee19023d0c5f955fa243303840a4d435c9",
+    "raw.tar.gz": "d263c0aec3f3ad1770d8201440cbea4059ae35d148da60f6fae33da8920b7731"
+  },
+  "base_commit": "e99e46684ab76559b3cc7e0b7799681fd8ea34d9",
+  "binaries_sha256": {
+    "target/debug/mtg-desktop": "af7ab83d892c3610acdd8844570bbdf96024af7c061be44a6270fa4501ae181a",
+    "target/debug/mtg-runner": "3e4a2ed3a4852123ffc5ef80c0f1127836026700da6f2f1bf703afeba553651e"
+  },
+  "changed_source_sha256": {
+    "crates/mtg-cards/src/spells_tokens_family.rs": "a31909415f85d06468378ee3be6734da818c45a34aeed1b3da45186072cf40ad",
+    "crates/mtg-cards/tests/family_registration.rs": "20aa4a85e5ce62a7e008961ec8d8f0b90b3045da6eb9fa66389a97fa7ae0efd9",
+    "crates/mtg-core/src/game.rs": "10188a74d2720305cea845c3f3740c771acfdad05207b24ef3831dfcc1c8e680",
+    "crates/mtg-core/src/game/card_copy.rs": "c4c6fcfd6facac25b4bb47f78c50b8abdb0910adc054f19ae5f54e4872b24326",
+    "crates/mtg-core/src/game/casting.rs": "58d552c3a676c6365f1a1a0402f78a39e280c8c6de1a8fb8a1a89630fc5de046",
+    "crates/mtg-core/src/game/characteristics.rs": "f71fae6b7efd39239064f89175de4612a8130d8d63b102aef7c1e39f38e1db84",
+    "crates/mtg-core/src/game/graveyard_cast.rs": "b85eb9c1fd084c47500396b0dc103a7e4c755048ec79c157af1650d7403486be",
+    "crates/mtg-core/src/game/mana_payment.rs": "29fe9d084f641e3cf0a104b4c868ff605c01e06babe479e809e5e607db15ee54",
+    "crates/mtg-core/src/game/opening.rs": "f5d56c1080ad5c04cb8cd041a9e437ce6881466fdacbd703b1c783f8cbe2532b",
+    "crates/mtg-core/src/game/replicate.rs": "b9a69aa2a588cc5c8acf881372a0bcc1b518855322ae1b430764d4f761e05303",
+    "crates/mtg-core/src/game/spell_costs.rs": "6b3282f346619a54193fcb70c6ffe5f2db5d97a4623c1cbb9dd632fc26b205e5",
+    "crates/mtg-desktop/src/decisions.rs": "842ce8aa3a8aac94afe7a6b13e4c10f175d6bd5ac14e3163d86762d199a85319",
+    "crates/mtg-desktop/src/ui.rs": "3076a7fad408849146530b955883d9ee23d4eb48e74c4cc3faa090b5f7a02804",
+    "crates/mtg-desktop/tests/decision_forms.rs": "2f2ecfc5ca42448c3a414af68e801dc863bbeb42a36f0c9520958ee9a286b685",
+    "crates/mtg-policy/src/controlled.rs": "9e0a506bda549091ae97c7577d4985664211e0c3d517c6dcd710bae30ff156e9",
+    "crates/mtg-policy/src/rules.rs": "274512dc8a9f7c888b98fe4d6c32714df63679b5b515f99aaf7a2399d88b20da",
+    "crates/mtg-runner/src/session/bloodchiefs_thirst_tests.rs": "db4b92a70bbeec50698c3b9e8717d7527fc63c00a3d28dd3de61c1673562b916",
+    "crates/mtg-runner/src/session/q02_counter_tests.rs": "176690e21bcd41ef36194b07a6fde5c172fb28fa49338b3fc9250b0959197238",
+    "crates/mtg-runner/tests/common/historical_catalogue.rs": "0a3a5f90860ef3aecbaba7003448608196902c202826946efa07ea8d681fea5d",
+    "fixtures/bloodchiefs-thirst/windows.json": "878dbd952541ad136b1f78039c65a689abeb8649964b66ba5f625f4de050489c",
+    "tools/bloodchiefs-thirst/audit.py": "2d5a77f0c17cbfcbfb89f8f1b35f45f7ce1e55b06cfd5a261399eb7a328866e0",
+    "tools/bloodchiefs-thirst/forge/MagicAiBloodchiefsThirstTest.java": "12b950cc814e313901d72726f3b35186b64f30daf2fe2e15a55803c5e79db0b3",
+    "tools/bloodchiefs-thirst/run-native.sh": "7fe0cdfa32cb60c971683acc57c7e5874ca3f52381882b060a962d63c23b104b",
+    "tools/bloodchiefs-thirst/verify-replays.py": "5aeb198cd3c3344ea0b9837ca38a6738ef20e11558aaa8dac73b935cad11a1c4",
+    "tools/bloodchiefs-thirst/xmage/MagicAiBloodchiefsThirstTest.java": "61d4b770ed8bbe079f04f3ff70e854101972f4dc910fc346f99f6a845623cfdb",
+    "tools/test_coverage_index.py": "46f738b11394e9c0a0cd256f4b6bfd8579f97fbe78ad6253a012316c98e1cda4"
+  },
+  "compiled_guard_commit": "1c511dcf8d2439fdfd3ed4a44083c2a82539dccc",
+  "compiled_guard_tree": "8ab98422d572dfaba0ac25f9cf3b16884ac5e6e8",
+  "merge_preview": {
+    "combined_compiled_definitions": 179,
+    "combined_definition_complete_variants": 192,
+    "combined_literal_definitions": 176,
+    "combined_literal_membership_sha256": "59b75cc8307eaf600c5fc88436a7904566a1791e0a801e0c6d585bff14292035",
+    "combined_selected_definitions": 133,
+    "compiled_guard_after_merge_preview": 178,
+    "compiled_guard_must_expect": 179,
+    "conflicting_live_guard": "tools/test_coverage_index.py",
+    "implementation_head": "1c511dcf8d2439fdfd3ed4a44083c2a82539dccc",
+    "merge_tree_preview": "a4d0c91e8404d32da95def94570f635ec4ec8f8c",
+    "other_head": "4b24d7e43d905863b93cbb43d1cefecc3180335d",
+    "runtime_revalidated": false
+  },
+  "native": {
+    "forge": {
+      "adapter_sha256": "12b950cc814e313901d72726f3b35186b64f30daf2fe2e15a55803c5e79db0b3",
+      "authored_cases": 12,
+      "compiled_adapter_manifest_sha256": "472694ee53aa9e5826d12a749169fbd775e5ae0dbb1e05ab562b232cbac43a5e",
+      "engine_revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "engine_source_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "java": "openjdk version \"27\" 2026-09-15",
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "native_sources_manifest_sha256": "41bc2f3373b1e6bf12cdc68f8fd455f56a916a0f1a1d7af2fdb297ab76c65f5b",
+      "original_cases": [
+        "aiBehavesAsReported[#4443 kicked Bloodchief's Thirst on a 2-mana creature (kicker only for a 3+ mana value target) [APPROX]](1)"
+      ],
+      "project_commit": "f95cd0e87072c057f68865c0d926b7000981c29b",
+      "project_tree": "1a9a4ec738797adbb211b6d67269b95fae1e5bce"
+    },
+    "xmage": {
+      "adapter_sha256": "61d4b770ed8bbe079f04f3ff70e854101972f4dc910fc346f99f6a845623cfdb",
+      "authored_cases": 12,
+      "compiled_adapter_manifest_sha256": "d51685a854aa818ead19c300a795973b850dfc426e6f549284d148f64e023165",
+      "engine_revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "engine_source_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "java": "openjdk version \"27\" 2026-09-15",
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "native_sources_manifest_sha256": "12d20def71cabcdc5cee5f5ee559bfc737b82ca9479299d81eb41462aae6b3e1",
+      "original_cases": [
+        "test_ZCC_CopiedSpellMustKeepKickerStatus",
+        "test_FreeCast_Normal"
+      ],
+      "project_commit": "1c511dcf8d2439fdfd3ed4a44083c2a82539dccc",
+      "project_tree": "8ab98422d572dfaba0ac25f9cf3b16884ac5e6e8"
+    }
+  },
+  "native_comparisons_matched": 24,
+  "qualification_granted": false,
+  "remaining": [
+    "Independent review and revalidation on the integration head.",
+    "Manual live desktop acceptance.",
+    "Disposition of additional original-case and interaction coverage.",
+    "Dimir Tempo production deck admission and complete exact-variant acceptance.",
+    "A01 paired full matches, sideboarding, worker-count parity, and interruption/resume trace equivalence."
+  ],
+  "replay": {
+    "definitions_content_hash": "25654276d90be4c13e31b4074da263c07b1009e9faa3022a1d1e26f3e7cbdaaa",
+    "desktop_inspections_verified": 26,
+    "desktop_perspectives_verified": 260,
+    "engine_source_hash": "8c50c2cebdc4b46118063697e734fc701c58f9017644b9a66a8901373643fd2d",
+    "fixture_only_strict_checkpoints": 96,
+    "fixture_only_strict_recordings": 10,
+    "projections_identical_on_repeat": 12,
+    "recordings_identical_on_repeat": 36,
+    "strict_runner_checkpoints": 130,
+    "strict_runner_recordings": 26,
+    "tampered_payloads_identical_on_repeat": 3,
+    "tampered_payloads_rejected_by_both_readers": [
+      "wrong-announcement",
+      "wrong-kicker",
+      "wrong-observation"
+    ]
+  },
+  "runtime_source_commit": "f95cd0e87072c057f68865c0d926b7000981c29b",
+  "runtime_source_tree": "1a9a4ec738797adbb211b6d67269b95fae1e5bce",
+  "rust_tools": {
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)"
+  },
+  "test_isolation": {
+    "input": "Engine actions and in-memory egui forms with application-local AccessKit input.",
+    "native": "Headless JVM and private pinned source archive, Maven repository, Java home, and runtime paths.",
+    "runtime": "Private XDG runtime, cache, config, and data. Host display, compositor, and session bus connections removed.",
+    "serial_build_lock": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock"
+  },
+  "validation": {
+    "all_target_all_feature_clippy": "passed",
+    "archived_runtime_sources_verified": 94,
+    "first_card_policy_replay_run": "The compiled catalogue guard still expected 177. The guard-only commit updated it to 178 and reran the suite.",
+    "formatting": "passed",
+    "frozen_pool_byte_verification": "passed",
+    "generated_c03_files_byte_verified": 846,
+    "historical_a01_inputs_sha256": {
+      "artifacts/a01-registry-current-iP65lO/gaps.json": "11a95fedb1ad389b17b0bd915fc210f6b7003cc1448f64ee5dcd7479c952e855",
+      "artifacts/a01-registry-gap-0vPRbn/gaps.json": "4845845bec9a74eeeaf5d5e2490a62081a020642cd39eea6290901aa981afe4c"
+    },
+    "optional_full_match_session_sweep": {
+      "completed_tests": 6,
+      "pending_tests": 5,
+      "status": "stopped to release the build lock for the clean native runs"
+    },
+    "python_tests_passed": 52,
+    "rust_tests": {
+      "card-policy-replay-guard": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 273
+      },
+      "desktop": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 63
+      },
+      "paired": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 10
+      },
+      "repeat": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 10
+      },
+      "workspace-libraries": {
+        "failed": 0,
+        "ignored": 8,
+        "passed": 693
+      }
+    },
+    "shared_payment_and_copy_suites_passed": 21
+  }
+}
