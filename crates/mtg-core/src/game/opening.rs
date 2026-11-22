@@ -125,6 +125,7 @@ impl<'a> Game<'a> {
                     Definition::ReplicateSpell { .. }
                         | Definition::DividedCreatureDamage { .. }
                         | Definition::TargetedSpell { .. }
+                        | Definition::TargetedKickerSpell { .. }
                         | Definition::TargetedStormSpell { .. }
                         | Definition::ModalSpell { .. }
                         | Definition::TieredSpell { .. }

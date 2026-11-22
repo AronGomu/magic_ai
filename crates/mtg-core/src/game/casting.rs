@@ -70,6 +70,10 @@ pub enum CastPayment {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum CastCostChoice {
     WithoutManaCost,
+    Kicked {
+        #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+        without_mana_cost: bool,
+    },
     Alternative {
         payment: AlternativePayment,
         life_paid: u32,
@@ -102,10 +106,25 @@ pub enum AlternativePrompt {
         life: u16,
     },
 }
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct KickerPrompt {
+    pub additional_cost: ManaCost,
+    pub total_cost: ManaCost,
+    pub targets: Vec<Target>,
+}
+
+#[derive(Clone, Copy)]
+enum TargetedAdditional {
+    None,
+    Gift(Player),
+    Kicker,
+}
+
 struct TargetedCast<'a> {
     cost: &'a ManaCost,
     effect: &'a Effect,
     tapped_gift_token: Option<&'a str>,
+    kicker: Option<(&'a ManaCost, &'a Effect)>,
     alternative: Option<&'a AlternativeCost>,
     adventure: Option<&'a str>,
 }
@@ -153,6 +172,7 @@ fn definition<'a>(
         &o.card
     };
     let mut tapped_gift_token = None;
+    let mut kicker = None;
     let (cost, effect, alternative) = match &defs[name] {
         Definition::ReplicateSpell {
             cost,
@@ -173,6 +193,19 @@ fn definition<'a>(
             if *timing == SpellTiming::Sorcery && !permissions::sorcery_timing(s, actor, spell) {
                 return Err(Error::Timing);
             }
+            (cost, effect, None)
+        }
+        Definition::TargetedKickerSpell {
+            cost,
+            timing,
+            effect,
+            kicker: additional,
+            kicked_effect,
+        } => {
+            if *timing == SpellTiming::Sorcery && !permissions::sorcery_timing(s, actor, spell) {
+                return Err(Error::Timing);
+            }
+            kicker = Some((additional, kicked_effect));
             (cost, effect, None)
         }
         Definition::GiftBounceSpell {
@@ -208,6 +241,7 @@ fn definition<'a>(
         cost,
         effect,
         tapped_gift_token,
+        kicker,
         alternative,
         adventure,
     })
@@ -419,6 +453,7 @@ impl Game<'_> {
         };
         Ok(CastPrompt {
             gift: None,
+            kicker: None,
             adventure: None,
             phyrexian: None,
             alternative_mana: ManaCost::default(),
@@ -498,10 +533,28 @@ impl Game<'_> {
             .alternative
             .and_then(|c| alternative_prompt(self.definitions, s, actor, spell, c))
             .filter(|_| staged || can_pay(&alternative_mana, &available));
-        if !staged && !mana_payable && alternative.is_none() && phyrexian.is_none() {
+        let source = cast.source(defs, s, actor, spell)?;
+        let kicker = cast.kicker.and_then(|(additional, effect)| {
+            let total_cost = modifiers
+                .apply_with_additional_mana(&base, additional, 1)
+                .ok()?;
+            if !staged && !can_pay(&total_cost, &available) {
+                return None;
+            }
+            Some(Box::new(KickerPrompt {
+                additional_cost: additional.clone(),
+                total_cost,
+                targets: legal_targets(defs, s, &source, effect),
+            }))
+        });
+        if !staged
+            && !mana_payable
+            && alternative.is_none()
+            && phyrexian.is_none()
+            && kicker.is_none()
+        {
             return Err(Error::Payment);
         }
-        let source = cast.source(defs, s, actor, spell)?;
         let targets = legal_targets(defs, s, &source, cast.effect);
         let gift = cast.tapped_gift_token.map(|token| {
             Box::new(GiftPrompt {
@@ -512,6 +565,7 @@ impl Game<'_> {
         });
         Ok(CastPrompt {
             gift,
+            kicker,
             adventure: cast.adventure.map(str::to_owned),
             phyrexian,
             alternative_mana,
@@ -672,19 +726,27 @@ pub(super) fn cast(
         (None, Some(cost)) => CastPayment::Alternative(cost.clone()),
         _ => return Err(Error::Payment),
     };
-    cast_paid(defs, s, actor, spell, target, &payment, None)
+    cast_paid(
+        defs,
+        s,
+        actor,
+        spell,
+        target,
+        &payment,
+        TargetedAdditional::None,
+    )
 }
 
-pub(super) fn cast_paid(
+fn cast_paid(
     defs: &Definitions,
     s: &mut Snapshot,
     actor: Player,
     spell: ObjectId,
     target: Target,
     payment: &CastPayment,
-    recipient: Option<Player>,
+    additional: TargetedAdditional,
 ) -> Result<(), Error> {
-    if recipient.is_none()
+    if matches!(additional, TargetedAdditional::None)
         && matches!(
             s.state.objects.get(&spell).map(|o| &defs[&o.card]),
             Some(Definition::ReplicateSpell { .. })
@@ -696,17 +758,25 @@ pub(super) fn cast_paid(
         return replicate::cast(defs, s, actor, spell, target, 0, mana);
     }
     let cast = definition(defs, s, actor, spell)?;
-    let effect = if let Some(recipient) = recipient {
-        let tapped_token = cast.tapped_gift_token.ok_or(Error::Choice)?;
-        if recipient != actor.opponent() {
-            return Err(Error::Choice);
+    let (effect, kicker) = match additional {
+        TargetedAdditional::Gift(recipient) => {
+            let tapped_token = cast.tapped_gift_token.ok_or(Error::Choice)?;
+            if recipient != actor.opponent() {
+                return Err(Error::Choice);
+            }
+            (
+                Effect::ReturnOpponentNonlandPermanentWithGift {
+                    recipient,
+                    tapped_token: tapped_token.to_owned(),
+                },
+                None,
+            )
         }
-        Effect::ReturnOpponentNonlandPermanentWithGift {
-            recipient,
-            tapped_token: tapped_token.to_owned(),
+        TargetedAdditional::Kicker => {
+            let (cost, effect) = cast.kicker.ok_or(Error::Choice)?;
+            (effect.clone(), Some(cost))
         }
-    } else {
-        cast.effect.clone()
+        TargetedAdditional::None => (cast.effect.clone(), None),
     };
     if !spell_target(
         defs,
@@ -721,7 +791,19 @@ pub(super) fn cast_paid(
     let (object, cost_choice) = if let Some(name) = cast.adventure {
         cast_adventure(defs, s, actor, spell, name, cast.cost, payment)?
     } else {
-        let choice = pay_cost(defs, s, actor, spell, cast.cost, cast.alternative, payment)?;
+        let choice = if let Some(kicker) = kicker {
+            let CastPayment::Mana(mana) = payment else {
+                return Err(Error::Payment);
+            };
+            let without_mana_cost = permissions::free(s, actor, spell);
+            let base = permissions::mana_cost(s, actor, spell, cast.cost);
+            let total = spell_costs::for_spell(defs, s, actor, spell)?
+                .apply_with_additional_mana(&base, kicker, 1)?;
+            mana_payment::Scope::for_spell(defs, s, spell).spend(defs, s, actor, &total, mana)?;
+            Some(CastCostChoice::Kicked { without_mana_cost })
+        } else {
+            pay_cost(defs, s, actor, spell, cast.cost, cast.alternative, payment)?
+        };
         (move_to_stack(defs, s, actor, spell)?, choice)
     };
     targeting::stack(
@@ -926,13 +1008,42 @@ pub(super) fn announce(
             spell,
             target,
             payment,
-        } => cast_paid(defs, s, actor, *spell, *target, payment, None),
+        } => cast_paid(
+            defs,
+            s,
+            actor,
+            *spell,
+            *target,
+            payment,
+            TargetedAdditional::None,
+        ),
         Action::CastWithGift {
             spell,
             recipient,
             target,
             payment,
-        } => cast_paid(defs, s, actor, *spell, *target, payment, Some(*recipient)),
+        } => cast_paid(
+            defs,
+            s,
+            actor,
+            *spell,
+            *target,
+            payment,
+            TargetedAdditional::Gift(*recipient),
+        ),
+        Action::CastKicked {
+            spell,
+            target,
+            payment,
+        } => cast_paid(
+            defs,
+            s,
+            actor,
+            *spell,
+            *target,
+            &CastPayment::Mana(*payment),
+            TargetedAdditional::Kicker,
+        ),
         Action::Cast {
             spell,
             target,

@@ -30,53 +30,16 @@ impl ReplicatePrompt {
                 (cost.base, cost.modifiers)
             });
         let mut base = base.clone();
+        base.generic = generic;
         if let Some(required) = self.adjustment.as_ref().and_then(|cost| cost.base_required) {
             base.required = required;
         }
-        adjusted_cost(&base, generic, &self.cost, times, modifiers)
+        modifiers.apply_with_additional_mana(&base, &self.cost, times)
     }
 }
 
 pub fn total_cost(base: &ManaCost, replicate: &ManaCost, times: u16) -> Result<ManaCost, Error> {
-    adjusted_cost(
-        base,
-        base.generic,
-        replicate,
-        times,
-        SpellCostModifiers::default(),
-    )
-}
-
-fn adjusted_cost(
-    base: &ManaCost,
-    base_generic: u16,
-    replicate: &ManaCost,
-    times: u16,
-    modifiers: SpellCostModifiers,
-) -> Result<ManaCost, Error> {
-    let mut result = base.clone();
-    for (total, extra) in result.hybrid.iter_mut().zip(replicate.hybrid) {
-        *total = extra
-            .checked_mul(times)
-            .and_then(|n| total.checked_add(n))
-            .ok_or(Error::Capacity)?;
-    }
-    for (total, extra) in result.phyrexian.iter_mut().zip(replicate.phyrexian) {
-        *total = extra
-            .checked_mul(times)
-            .and_then(|n| total.checked_add(n))
-            .ok_or(Error::Capacity)?;
-    }
-    for (total, extra) in result.required.iter_mut().zip(replicate.required) {
-        *total = extra
-            .checked_mul(times)
-            .and_then(|n| total.checked_add(n))
-            .ok_or(Error::Capacity)?;
-    }
-    let generic = u64::from(base_generic) + u64::from(replicate.generic) * u64::from(times);
-    result.generic = modifiers.generic(generic)?;
-    modifiers.apply_required(&mut result.required)?;
-    Ok(result)
+    SpellCostModifiers::default().apply_with_additional_mana(base, replicate, times)
 }
 
 pub(super) fn prompt(
@@ -88,7 +51,8 @@ pub(super) fn prompt(
     let (mut low, mut high) = (0u32, u32::from(u16::MAX));
     while low < high {
         let mid = low + (high - low).div_ceil(2);
-        if adjusted_cost(base, base.generic, cost, mid as u16, modifiers)
+        if modifiers
+            .apply_with_additional_mana(base, cost, mid as u16)
             .is_ok_and(|total| available.is_none_or(|pool| can_pay(&total, pool)))
         {
             low = mid;
@@ -144,7 +108,7 @@ pub(super) fn cast(
     let cost_choice = permissions::free(s, actor, id).then_some(CastCostChoice::WithoutManaCost);
     let base = permissions::mana_cost(s, actor, id, cost);
     let modifiers = spell_costs::for_spell(defs, s, actor, id)?;
-    let total = adjusted_cost(&base, base.generic, replicate, times, modifiers)?;
+    let total = modifiers.apply_with_additional_mana(&base, replicate, times)?;
     mana_payment::Scope::NoncreatureSpell.spend(defs, s, actor, &total, payment)?;
     let object = casting::move_to_stack(defs, s, actor, id)?;
     let spell = Spell {

@@ -225,6 +225,7 @@ fn contracted_turn_composition_excludes_damage_fixtures_and_preserves_naming() {
         "Barrowgoyf",
         "Bilbo, Thief in the Night",
         "Blood Moon",
+        "Bloodchief's Thirst",
         "Boseiju, Who Endures",
         "Blue Elemental Blast",
         "Brotherhood's End",

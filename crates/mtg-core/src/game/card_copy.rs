@@ -53,6 +53,7 @@ pub(super) fn template<'a>(
                 Definition::Instant { .. }
                     | Definition::AlternativeInstant { .. }
                     | Definition::TargetedSpell { .. }
+                    | Definition::TargetedKickerSpell { .. }
                     | Definition::GiftBounceSpell { .. }
                     | Definition::TargetedStormSpell { .. }
                     | Definition::ReplicateSpell { .. }
@@ -167,6 +168,7 @@ pub(super) fn cast(
         Action::Cast { spell, .. }
         | Action::CastPaid { spell, .. }
         | Action::CastWithGift { spell, .. }
+        | Action::CastKicked { spell, .. }
         | Action::CastAlternative { spell, .. }
         | Action::CastMode { spell, .. }
         | Action::CastModeWithTargets { spell, .. }

@@ -8,6 +8,8 @@ mod barrowgoyf;
 mod bilbo;
 #[path = "blood_moon_tests.rs"]
 mod blood_moon;
+#[path = "bloodchiefs_thirst_tests.rs"]
+mod bloodchiefs_thirst;
 #[path = "boseiju_tests.rs"]
 mod boseiju;
 #[path = "brazen_borrower_tests.rs"]

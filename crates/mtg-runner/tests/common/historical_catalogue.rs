@@ -6,6 +6,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Barrowgoyf",
         "Bilbo, Thief in the Night",
         "Blood Moon",
+        "Bloodchief's Thirst",
         "Boseiju, Who Endures",
         "Blue Elemental Blast",
         "Brotherhood's End",
