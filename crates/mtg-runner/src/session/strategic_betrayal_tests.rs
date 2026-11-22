@@ -753,7 +753,10 @@ fn copy_retargets_from_its_controller_and_can_exile_a_hexproof_creature() {
             Id(9)
         );
         find(&g, caster, caster, Exile, "Ponder");
-        assert_eq!(g.view(caster).stack, [original.clone()]);
+        assert_eq!(
+            g.view(caster).stack.as_slice(),
+            std::slice::from_ref(&original)
+        );
         g.pair();
         assert_eq!(chooser(&g, caster, original.object), [Id(10)]);
         g.act(exile(Id(10)));
