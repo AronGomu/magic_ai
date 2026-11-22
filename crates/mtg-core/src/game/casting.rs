@@ -45,6 +45,10 @@ pub enum AlternativeCost {
         land_type: BasicLandType,
     },
     FlashbackSacrificeCreature,
+    OpponentGainsLifeIfLandType {
+        life: u16,
+        land_type: BasicLandType,
+    },
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum AlternativePayment {
@@ -53,6 +57,7 @@ pub enum AlternativePayment {
     WithoutManaCost,
     PayLife,
     FlashbackSacrificeCreature { creature: ObjectId },
+    OpponentGainsLife,
 }
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub enum AdditionalPayment {
@@ -126,6 +131,9 @@ pub enum AlternativePrompt {
         candidates: Vec<ObjectId>,
         /// A separate permission may also offer a cast for the printed mana cost.
         required: bool,
+    },
+    OpponentGainsLife {
+        life: u16,
     },
 }
 impl AlternativePrompt {
@@ -414,6 +422,10 @@ pub(super) fn alternative_prompt(
                 candidates,
                 required: false,
             })
+        }
+        AlternativeCost::OpponentGainsLifeIfLandType { life, land_type } => {
+            (controls_land_type(defs, s, actor, *land_type) && life::can_gain(defs, s))
+                .then_some(AlternativePrompt::OpponentGainsLife { life: *life })
         }
     }
 }
@@ -1219,7 +1231,7 @@ pub(super) fn pay_cost_from(
     let total = spell_costs::for_spell_from_zone(defs, s, actor, spell, origin)?.apply(&base)?;
     // Eligibility to choose the alternative is checked before funding. Costs
     // paid later (including mana abilities) can change which lands are controlled.
-    let fixed_life = match alternative {
+    let (fixed_life, opponent_life_gain) = match alternative {
         Some(AlternativePayment::PayLife) => {
             let Some(AlternativeCost::PayLifeIfLandType { life, land_type }) = alternative_cost
             else {
@@ -1228,7 +1240,7 @@ pub(super) fn pay_cost_from(
             if !controls_land_type(defs, s, actor, *land_type) {
                 return Err(Error::Payment);
             }
-            u32::from(*life)
+            (u32::from(*life), None)
         }
         Some(AlternativePayment::WithoutManaCost) => {
             if alternative_cost.and_then(|cost| alternative_prompt(defs, s, actor, spell, cost))
@@ -1236,18 +1248,28 @@ pub(super) fn pay_cost_from(
             {
                 return Err(Error::Payment);
             }
-            0
+            (0, None)
+        }
+        Some(AlternativePayment::OpponentGainsLife) => {
+            let Some(AlternativePrompt::OpponentGainsLife { life }) =
+                alternative_cost.and_then(|cost| alternative_prompt(defs, s, actor, spell, cost))
+            else {
+                return Err(Error::Payment);
+            };
+            (0, Some(life))
         }
         Some(
             AlternativePayment::ExileCard { .. }
             | AlternativePayment::ReturnLand { .. }
             | AlternativePayment::FlashbackSacrificeCreature { .. },
         )
-        | None => 0,
+        | None => (0, None),
     };
     let life_paid = fixed_life + life_symbols.into_iter().map(u32::from).sum::<u32>() * 2;
     let check = |s: &Snapshot| {
-        if !life::can_pay(defs, s, actor, life_paid) {
+        if !life::can_pay(defs, s, actor, life_paid)
+            || (opponent_life_gain.is_some() && !life::can_gain(defs, s))
+        {
             return Err(Error::Payment);
         }
         match alternative {
@@ -1256,15 +1278,21 @@ pub(super) fn pay_cost_from(
                 | AlternativePayment::ReturnLand { .. }
                 | AlternativePayment::FlashbackSacrificeCreature { .. }),
             ) => alternative_move(defs, s, actor, spell, alternative_cost, payment).map(Some),
-            Some(AlternativePayment::PayLife | AlternativePayment::WithoutManaCost) | None => {
-                Ok(None)
-            }
+            Some(
+                AlternativePayment::PayLife
+                | AlternativePayment::WithoutManaCost
+                | AlternativePayment::OpponentGainsLife,
+            )
+            | None => Ok(None),
         }
     };
     let scope = mana_payment::Scope::for_spell(defs, s, spell);
     let movement = scope.prepare(defs, s, actor, &total, mana, check)?;
     let life_paid = life_paid + movement.map_or(0, |(_, _, life)| life);
     life::pay(defs, s, actor, life_paid)?;
+    if let Some(amount) = opponent_life_gain {
+        life::gain(defs, s, actor.opponent(), u32::from(amount))?;
+    }
     if let Some((object, purpose, _)) = movement {
         zones::move_cost(defs, s, object, purpose)?;
     }

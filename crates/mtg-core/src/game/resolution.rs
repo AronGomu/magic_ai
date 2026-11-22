@@ -134,6 +134,9 @@ pub enum Instruction {
     ChooseExiledForFreePlay {
         counter: crate::CounterKind,
     },
+    DestroyPermanentsOfType {
+        card_type: CardType,
+    },
     DestroyArtifactsAndEnchantments {
         life_per_destroyed: u16,
     },
@@ -2497,6 +2500,10 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
             }
             Some(Instruction::DestroyArtifactsAndEnchantments { life_per_destroyed }) => {
                 destruction::artifacts_and_enchantments(defs, s, actor, life_per_destroyed)?;
+                None
+            }
+            Some(Instruction::DestroyPermanentsOfType { card_type }) => {
+                destruction::of_type(defs, s, card_type)?;
                 None
             }
             Some(Instruction::DestroyArtifactsWithManaValueAtMostX) => {

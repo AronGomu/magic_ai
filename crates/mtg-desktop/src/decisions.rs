@@ -593,6 +593,10 @@ impl Form {
                     ui.label(format!("Pay {life} life"));
                     AlternativePayment::PayLife
                 }
+                AlternativePrompt::OpponentGainsLife { life } => {
+                    ui.label(format!("Have your opponent gain {life} life"));
+                    AlternativePayment::OpponentGainsLife
+                }
                 AlternativePrompt::FlashbackSacrificeCreature { candidates, .. } => {
                     ui.label("Flashback — Sacrifice a creature you control");
                     AlternativePayment::FlashbackSacrificeCreature {
@@ -835,6 +839,9 @@ impl Form {
                 }
                 AlternativePayment::PayLife => {
                     ui.label("Alternative cost: pay life");
+                }
+                AlternativePayment::OpponentGainsLife => {
+                    ui.label("Alternative cost: your opponent gains life");
                 }
                 AlternativePayment::FlashbackSacrificeCreature { creature } => {
                     ui.label(format!(

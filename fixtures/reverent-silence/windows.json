@@ -1,0 +1,14 @@
+[
+  {"name": "basic-forest", "caster_lands": ["Forest"], "alternative": true, "payment": "alternative"},
+  {"name": "tapped-dual", "caster_lands": ["Bayou"], "tapped": true, "alternative": true, "payment": "alternative"},
+  {"name": "dryad-arbor", "caster_lands": ["Dryad Arbor"], "alternative": true, "payment": "alternative"},
+  {"name": "ordinary-with-forest", "caster_lands": ["Forest", "Plains", "Plains", "Plains"], "alternative": true, "payment": "mana"},
+  {"name": "opponent-forest", "caster_lands": ["Mountain"], "opponent_lands": ["Forest"], "alternative": false, "payment": "blocked"},
+  {"name": "blood-moon", "caster_lands": ["Bayou"], "opponent_enchantment": "Blood Moon", "alternative": false, "payment": "blocked"},
+  {"name": "life-prohibited", "caster_lands": ["Forest"], "opponent_enchantment": "Witch Hunt", "alternative": false, "payment": "blocked"},
+  {"name": "ordinary-through-prohibition", "caster_lands": ["Forest", "Plains", "Plains", "Plains"], "opponent_enchantment": "Witch Hunt", "alternative": false, "payment": "mana"},
+  {"name": "off-turn", "caster_lands": ["Forest"], "off_turn": true, "alternative": false, "payment": "blocked"},
+  {"name": "no-enchantments", "caster_lands": ["Forest"], "empty": true, "alternative": true, "payment": "alternative"},
+  {"name": "simultaneous-leyline", "caster_lands": ["Forest"], "opponent_enchantment": "Leyline of the Void", "alternative": true, "payment": "alternative"},
+  {"name": "countered", "caster_lands": ["Forest"], "opponent_lands": ["Island", "Island"], "countered": true, "alternative": true, "payment": "alternative"}
+]

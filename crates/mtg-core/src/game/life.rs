@@ -13,6 +13,10 @@ pub(super) fn can_pay(defs: &Definitions, s: &Snapshot, player: Player, amount: 
     amount == 0 || i64::from(amount) <= i64::from(payable(defs, s, player))
 }
 
+pub(super) fn can_gain(defs: &Definitions, s: &Snapshot) -> bool {
+    !restricted(defs, s, StaticAbility::PlayersCantGainLife)
+}
+
 pub(super) fn pay(
     defs: &Definitions,
     s: &mut Snapshot,
@@ -56,7 +60,7 @@ pub(super) fn gain(
     player: Player,
     amount: u32,
 ) -> Result<(), Error> {
-    if amount == 0 || restricted(defs, s, StaticAbility::PlayersCantGainLife) {
+    if amount == 0 || !can_gain(defs, s) {
         return Ok(());
     }
     s.state.life[player.index()] =

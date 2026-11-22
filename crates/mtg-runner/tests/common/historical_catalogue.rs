@@ -65,6 +65,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Pyroclasm",
         "Red Elemental Blast",
         "Rough // Tumble",
+        "Reverent Silence",
         "Rough",
         "Sheoldred's Edict",
         "Shoot the Sheriff",
