@@ -1,0 +1,898 @@
+{
+  "matches_by_engine": {
+    "forge": 12,
+    "xmage": 12
+  },
+  "native_pins": {
+    "forge": "75a77f431f84c32dda05c43a44980acbaef872f0",
+    "xmage": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8"
+  },
+  "original_test_cases": {
+    "forge": [
+      "forge.ai.FlatMonteCarloCardDiagnosticsTest.printWhatTheAiThinksOfCabalTherapy",
+      "forge.ai.FlatMonteCarloNamedDiscardTest.aBlindGuessNamesAnImportantNonlandCardOfTheOpponent",
+      "forge.ai.FlatMonteCarloNamedDiscardTest.aCardSeenRevealedInTheHandIsTheOneNamed",
+      "forge.ai.FlatMonteCarloNamedDiscardTest.aCardWithDiscardMeIsNamedAgainstItself",
+      "forge.ai.FlatMonteCarloNamedDiscardTest.anEmptyOrSingleCardHandIsNotWorthIt",
+      "forge.ai.FlatMonteCarloNamedDiscardTest.anOrdinaryHandIsNotThrownAwayByItself",
+      "forge.ai.FlatMonteCarloNamedDiscardTest.bridgeFromBelowInHandIsNamedAgainstItself",
+      "forge.ai.FlatMonteCarloNamedDiscardTest.cabalTherapyInHandDoesNotMakeTheAiAimItAtItself",
+      "forge.ai.FlatMonteCarloNamedDiscardTest.theGuardRefusesTherapyAimedAtTheAiWithNothingToNameButNotAtTheOpponent",
+      "forge.ai.FlatMonteCarloNamedDiscardTest.theHeuristicsNowApproveCabalTherapyAgainstAHandOfSeveralCards",
+      "forge.ai.FlatMonteCarloNamedDiscardTest.theNameTheAiChoseIsInTheLogAtTheDefaultVerbosity",
+      "forge.ai.FlatMonteCarloNamedDiscardTest.withNothingSeenTheMostCommonNonlandCardOfTheirDeckIsNamed",
+      "forge.ai.MagicStackIllegalTargetTest.cabalTherapyFlashbackGoesBackToTheGraveyard",
+      "forge.ai.MagicStackIllegalTargetTest.cabalTherapyIsNotLostFromHand"
+    ],
+    "xmage": [
+      "org.mage.test.cards.abilities.keywords.DiscardTest.testCabalTherapyAfterMathCard",
+      "org.mage.test.cards.single.dka.GrafdiggersCageTest.testFlashbackNonPermanent"
+    ]
+  },
+  "project_commits": {
+    "forge": "dc4df4a703016acc7578e7682ddbae84c123ac71",
+    "rust": "614c7c93f10171d0d6785b2b624412af618fa6b7",
+    "xmage": "614c7c93f10171d0d6785b2b624412af618fa6b7"
+  },
+  "windows": [
+    {
+      "differences": {
+        "forge": {},
+        "xmage": {}
+      },
+      "projections": {
+        "forge": {
+          "destination": "EXILE",
+          "discarded": [],
+          "hand": [
+            "Brainstorm",
+            "Swamp"
+          ],
+          "named": null,
+          "revealed": [],
+          "stack": {
+            "mana_paid": 0,
+            "mana_value": 1,
+            "sacrificed": true,
+            "self_target": false
+          }
+        },
+        "rust": {
+          "destination": "EXILE",
+          "discarded": [],
+          "hand": [
+            "Brainstorm",
+            "Swamp"
+          ],
+          "named": null,
+          "revealed": [],
+          "stack": {
+            "mana_paid": 0,
+            "mana_value": 1,
+            "sacrificed": true,
+            "self_target": false
+          }
+        },
+        "xmage": {
+          "destination": "EXILE",
+          "discarded": [],
+          "hand": [
+            "Brainstorm",
+            "Swamp"
+          ],
+          "named": null,
+          "revealed": [],
+          "stack": {
+            "mana_paid": 0,
+            "mana_value": 1,
+            "sacrificed": true,
+            "self_target": false
+          }
+        }
+      },
+      "sha256": {
+        "forge": "5386b788cfb99aee2c0b9cca2abae00386740e6fb12da8d24bfe4d73be37efd7",
+        "rust": "a6dcd897cd1f8393da655ee46d42b9cab7e4d3507c9acc4a7592785b8cc983e3",
+        "xmage": "5386b788cfb99aee2c0b9cca2abae00386740e6fb12da8d24bfe4d73be37efd7"
+      },
+      "window": "flashback-bounced-One"
+    },
+    {
+      "differences": {
+        "forge": {},
+        "xmage": {}
+      },
+      "projections": {
+        "forge": {
+          "destination": "EXILE",
+          "discarded": [],
+          "hand": [
+            "Brainstorm",
+            "Swamp"
+          ],
+          "named": null,
+          "revealed": [],
+          "stack": {
+            "mana_paid": 0,
+            "mana_value": 1,
+            "sacrificed": true,
+            "self_target": false
+          }
+        },
+        "rust": {
+          "destination": "EXILE",
+          "discarded": [],
+          "hand": [
+            "Brainstorm",
+            "Swamp"
+          ],
+          "named": null,
+          "revealed": [],
+          "stack": {
+            "mana_paid": 0,
+            "mana_value": 1,
+            "sacrificed": true,
+            "self_target": false
+          }
+        },
+        "xmage": {
+          "destination": "EXILE",
+          "discarded": [],
+          "hand": [
+            "Brainstorm",
+            "Swamp"
+          ],
+          "named": null,
+          "revealed": [],
+          "stack": {
+            "mana_paid": 0,
+            "mana_value": 1,
+            "sacrificed": true,
+            "self_target": false
+          }
+        }
+      },
+      "sha256": {
+        "forge": "5386b788cfb99aee2c0b9cca2abae00386740e6fb12da8d24bfe4d73be37efd7",
+        "rust": "a6dcd897cd1f8393da655ee46d42b9cab7e4d3507c9acc4a7592785b8cc983e3",
+        "xmage": "5386b788cfb99aee2c0b9cca2abae00386740e6fb12da8d24bfe4d73be37efd7"
+      },
+      "window": "flashback-bounced-Two"
+    },
+    {
+      "differences": {
+        "forge": {},
+        "xmage": {}
+      },
+      "projections": {
+        "forge": {
+          "destination": "EXILE",
+          "discarded": [],
+          "hand": [
+            "Brainstorm",
+            "Swamp"
+          ],
+          "named": null,
+          "revealed": [],
+          "stack": {
+            "mana_paid": 0,
+            "mana_value": 1,
+            "sacrificed": true,
+            "self_target": false
+          }
+        },
+        "rust": {
+          "destination": "EXILE",
+          "discarded": [],
+          "hand": [
+            "Brainstorm",
+            "Swamp"
+          ],
+          "named": null,
+          "revealed": [],
+          "stack": {
+            "mana_paid": 0,
+            "mana_value": 1,
+            "sacrificed": true,
+            "self_target": false
+          }
+        },
+        "xmage": {
+          "destination": "EXILE",
+          "discarded": [],
+          "hand": [
+            "Brainstorm",
+            "Swamp"
+          ],
+          "named": null,
+          "revealed": [],
+          "stack": {
+            "mana_paid": 0,
+            "mana_value": 1,
+            "sacrificed": true,
+            "self_target": false
+          }
+        }
+      },
+      "sha256": {
+        "forge": "5386b788cfb99aee2c0b9cca2abae00386740e6fb12da8d24bfe4d73be37efd7",
+        "rust": "a6dcd897cd1f8393da655ee46d42b9cab7e4d3507c9acc4a7592785b8cc983e3",
+        "xmage": "5386b788cfb99aee2c0b9cca2abae00386740e6fb12da8d24bfe4d73be37efd7"
+      },
+      "window": "flashback-countered-One"
+    },
+    {
+      "differences": {
+        "forge": {},
+        "xmage": {}
+      },
+      "projections": {
+        "forge": {
+          "destination": "EXILE",
+          "discarded": [],
+          "hand": [
+            "Brainstorm",
+            "Swamp"
+          ],
+          "named": null,
+          "revealed": [],
+          "stack": {
+            "mana_paid": 0,
+            "mana_value": 1,
+            "sacrificed": true,
+            "self_target": false
+          }
+        },
+        "rust": {
+          "destination": "EXILE",
+          "discarded": [],
+          "hand": [
+            "Brainstorm",
+            "Swamp"
+          ],
+          "named": null,
+          "revealed": [],
+          "stack": {
+            "mana_paid": 0,
+            "mana_value": 1,
+            "sacrificed": true,
+            "self_target": false
+          }
+        },
+        "xmage": {
+          "destination": "EXILE",
+          "discarded": [],
+          "hand": [
+            "Brainstorm",
+            "Swamp"
+          ],
+          "named": null,
+          "revealed": [],
+          "stack": {
+            "mana_paid": 0,
+            "mana_value": 1,
+            "sacrificed": true,
+            "self_target": false
+          }
+        }
+      },
+      "sha256": {
+        "forge": "5386b788cfb99aee2c0b9cca2abae00386740e6fb12da8d24bfe4d73be37efd7",
+        "rust": "a6dcd897cd1f8393da655ee46d42b9cab7e4d3507c9acc4a7592785b8cc983e3",
+        "xmage": "5386b788cfb99aee2c0b9cca2abae00386740e6fb12da8d24bfe4d73be37efd7"
+      },
+      "window": "flashback-countered-Two"
+    },
+    {
+      "differences": {
+        "forge": {},
+        "xmage": {}
+      },
+      "projections": {
+        "forge": {
+          "destination": "EXILE",
+          "discarded": [
+            "Brainstorm"
+          ],
+          "hand": [
+            "Swamp"
+          ],
+          "named": "Brainstorm",
+          "revealed": [
+            "Brainstorm",
+            "Swamp"
+          ],
+          "stack": {
+            "mana_paid": 0,
+            "mana_value": 1,
+            "sacrificed": true,
+            "self_target": false
+          }
+        },
+        "rust": {
+          "destination": "EXILE",
+          "discarded": [
+            "Brainstorm"
+          ],
+          "hand": [
+            "Swamp"
+          ],
+          "named": "Brainstorm",
+          "revealed": [
+            "Brainstorm",
+            "Swamp"
+          ],
+          "stack": {
+            "mana_paid": 0,
+            "mana_value": 1,
+            "sacrificed": true,
+            "self_target": false
+          }
+        },
+        "xmage": {
+          "destination": "EXILE",
+          "discarded": [
+            "Brainstorm"
+          ],
+          "hand": [
+            "Swamp"
+          ],
+          "named": "Brainstorm",
+          "revealed": [
+            "Brainstorm",
+            "Swamp"
+          ],
+          "stack": {
+            "mana_paid": 0,
+            "mana_value": 1,
+            "sacrificed": true,
+            "self_target": false
+          }
+        }
+      },
+      "sha256": {
+        "forge": "27cde9011aac22e778a70fb74528658f05b17f3117e9a0b4fe00bda9887b7c3e",
+        "rust": "4e5208210699a30ba52c8c42915f059864a05a7aec028f2471f93607f4f178f7",
+        "xmage": "27cde9011aac22e778a70fb74528658f05b17f3117e9a0b4fe00bda9887b7c3e"
+      },
+      "window": "flashback-resolves-One"
+    },
+    {
+      "differences": {
+        "forge": {},
+        "xmage": {}
+      },
+      "projections": {
+        "forge": {
+          "destination": "EXILE",
+          "discarded": [
+            "Brainstorm"
+          ],
+          "hand": [
+            "Swamp"
+          ],
+          "named": "Brainstorm",
+          "revealed": [
+            "Brainstorm",
+            "Swamp"
+          ],
+          "stack": {
+            "mana_paid": 0,
+            "mana_value": 1,
+            "sacrificed": true,
+            "self_target": false
+          }
+        },
+        "rust": {
+          "destination": "EXILE",
+          "discarded": [
+            "Brainstorm"
+          ],
+          "hand": [
+            "Swamp"
+          ],
+          "named": "Brainstorm",
+          "revealed": [
+            "Brainstorm",
+            "Swamp"
+          ],
+          "stack": {
+            "mana_paid": 0,
+            "mana_value": 1,
+            "sacrificed": true,
+            "self_target": false
+          }
+        },
+        "xmage": {
+          "destination": "EXILE",
+          "discarded": [
+            "Brainstorm"
+          ],
+          "hand": [
+            "Swamp"
+          ],
+          "named": "Brainstorm",
+          "revealed": [
+            "Brainstorm",
+            "Swamp"
+          ],
+          "stack": {
+            "mana_paid": 0,
+            "mana_value": 1,
+            "sacrificed": true,
+            "self_target": false
+          }
+        }
+      },
+      "sha256": {
+        "forge": "27cde9011aac22e778a70fb74528658f05b17f3117e9a0b4fe00bda9887b7c3e",
+        "rust": "4e5208210699a30ba52c8c42915f059864a05a7aec028f2471f93607f4f178f7",
+        "xmage": "27cde9011aac22e778a70fb74528658f05b17f3117e9a0b4fe00bda9887b7c3e"
+      },
+      "window": "flashback-resolves-Two"
+    },
+    {
+      "differences": {
+        "forge": {},
+        "xmage": {}
+      },
+      "projections": {
+        "forge": {
+          "destination": "GRAVEYARD",
+          "discarded": [],
+          "hand": [
+            "Brainstorm",
+            "Swamp"
+          ],
+          "named": "Black Lotus",
+          "revealed": [
+            "Brainstorm",
+            "Swamp"
+          ],
+          "stack": {
+            "mana_paid": 1,
+            "mana_value": 1,
+            "sacrificed": false,
+            "self_target": false
+          }
+        },
+        "rust": {
+          "destination": "GRAVEYARD",
+          "discarded": [],
+          "hand": [
+            "Brainstorm",
+            "Swamp"
+          ],
+          "named": "Black Lotus",
+          "revealed": [
+            "Brainstorm",
+            "Swamp"
+          ],
+          "stack": {
+            "mana_paid": 1,
+            "mana_value": 1,
+            "sacrificed": false,
+            "self_target": false
+          }
+        },
+        "xmage": {
+          "destination": "GRAVEYARD",
+          "discarded": [],
+          "hand": [
+            "Brainstorm",
+            "Swamp"
+          ],
+          "named": "Black Lotus",
+          "revealed": [
+            "Brainstorm",
+            "Swamp"
+          ],
+          "stack": {
+            "mana_paid": 1,
+            "mana_value": 1,
+            "sacrificed": false,
+            "self_target": false
+          }
+        }
+      },
+      "sha256": {
+        "forge": "9cba0cdb4740756d2e227aae60980e6616169792ce7cff08549785b4a3cd2586",
+        "rust": "baf3b87f504221d3c14ad22a07038061eef80afb5904e59a52c7ca315f52bcaa",
+        "xmage": "9cba0cdb4740756d2e227aae60980e6616169792ce7cff08549785b4a3cd2586"
+      },
+      "window": "hand-miss-One"
+    },
+    {
+      "differences": {
+        "forge": {},
+        "xmage": {}
+      },
+      "projections": {
+        "forge": {
+          "destination": "GRAVEYARD",
+          "discarded": [],
+          "hand": [
+            "Brainstorm",
+            "Swamp"
+          ],
+          "named": "Black Lotus",
+          "revealed": [
+            "Brainstorm",
+            "Swamp"
+          ],
+          "stack": {
+            "mana_paid": 1,
+            "mana_value": 1,
+            "sacrificed": false,
+            "self_target": false
+          }
+        },
+        "rust": {
+          "destination": "GRAVEYARD",
+          "discarded": [],
+          "hand": [
+            "Brainstorm",
+            "Swamp"
+          ],
+          "named": "Black Lotus",
+          "revealed": [
+            "Brainstorm",
+            "Swamp"
+          ],
+          "stack": {
+            "mana_paid": 1,
+            "mana_value": 1,
+            "sacrificed": false,
+            "self_target": false
+          }
+        },
+        "xmage": {
+          "destination": "GRAVEYARD",
+          "discarded": [],
+          "hand": [
+            "Brainstorm",
+            "Swamp"
+          ],
+          "named": "Black Lotus",
+          "revealed": [
+            "Brainstorm",
+            "Swamp"
+          ],
+          "stack": {
+            "mana_paid": 1,
+            "mana_value": 1,
+            "sacrificed": false,
+            "self_target": false
+          }
+        }
+      },
+      "sha256": {
+        "forge": "9cba0cdb4740756d2e227aae60980e6616169792ce7cff08549785b4a3cd2586",
+        "rust": "baf3b87f504221d3c14ad22a07038061eef80afb5904e59a52c7ca315f52bcaa",
+        "xmage": "9cba0cdb4740756d2e227aae60980e6616169792ce7cff08549785b4a3cd2586"
+      },
+      "window": "hand-miss-Two"
+    },
+    {
+      "differences": {
+        "forge": {},
+        "xmage": {}
+      },
+      "projections": {
+        "forge": {
+          "destination": "GRAVEYARD",
+          "discarded": [
+            "Brainstorm",
+            "Brainstorm"
+          ],
+          "hand": [
+            "Ponder",
+            "Swamp"
+          ],
+          "named": "Brainstorm",
+          "revealed": [
+            "Brainstorm",
+            "Brainstorm",
+            "Ponder",
+            "Swamp"
+          ],
+          "stack": {
+            "mana_paid": 1,
+            "mana_value": 1,
+            "sacrificed": false,
+            "self_target": false
+          }
+        },
+        "rust": {
+          "destination": "GRAVEYARD",
+          "discarded": [
+            "Brainstorm",
+            "Brainstorm"
+          ],
+          "hand": [
+            "Ponder",
+            "Swamp"
+          ],
+          "named": "Brainstorm",
+          "revealed": [
+            "Brainstorm",
+            "Brainstorm",
+            "Ponder",
+            "Swamp"
+          ],
+          "stack": {
+            "mana_paid": 1,
+            "mana_value": 1,
+            "sacrificed": false,
+            "self_target": false
+          }
+        },
+        "xmage": {
+          "destination": "GRAVEYARD",
+          "discarded": [
+            "Brainstorm",
+            "Brainstorm"
+          ],
+          "hand": [
+            "Ponder",
+            "Swamp"
+          ],
+          "named": "Brainstorm",
+          "revealed": [
+            "Brainstorm",
+            "Brainstorm",
+            "Ponder",
+            "Swamp"
+          ],
+          "stack": {
+            "mana_paid": 1,
+            "mana_value": 1,
+            "sacrificed": false,
+            "self_target": false
+          }
+        }
+      },
+      "sha256": {
+        "forge": "76367d0b4082fe2e0423ece25c2d41d582a6c411e9294ffc74df2e4b74cc9d82",
+        "rust": "3289678fe6dba01b2368170d997c359c1d66cae0d2d480ec8aa4cdf6ecdad403",
+        "xmage": "76367d0b4082fe2e0423ece25c2d41d582a6c411e9294ffc74df2e4b74cc9d82"
+      },
+      "window": "hand-multiple-One"
+    },
+    {
+      "differences": {
+        "forge": {},
+        "xmage": {}
+      },
+      "projections": {
+        "forge": {
+          "destination": "GRAVEYARD",
+          "discarded": [
+            "Brainstorm",
+            "Brainstorm"
+          ],
+          "hand": [
+            "Ponder",
+            "Swamp"
+          ],
+          "named": "Brainstorm",
+          "revealed": [
+            "Brainstorm",
+            "Brainstorm",
+            "Ponder",
+            "Swamp"
+          ],
+          "stack": {
+            "mana_paid": 1,
+            "mana_value": 1,
+            "sacrificed": false,
+            "self_target": false
+          }
+        },
+        "rust": {
+          "destination": "GRAVEYARD",
+          "discarded": [
+            "Brainstorm",
+            "Brainstorm"
+          ],
+          "hand": [
+            "Ponder",
+            "Swamp"
+          ],
+          "named": "Brainstorm",
+          "revealed": [
+            "Brainstorm",
+            "Brainstorm",
+            "Ponder",
+            "Swamp"
+          ],
+          "stack": {
+            "mana_paid": 1,
+            "mana_value": 1,
+            "sacrificed": false,
+            "self_target": false
+          }
+        },
+        "xmage": {
+          "destination": "GRAVEYARD",
+          "discarded": [
+            "Brainstorm",
+            "Brainstorm"
+          ],
+          "hand": [
+            "Ponder",
+            "Swamp"
+          ],
+          "named": "Brainstorm",
+          "revealed": [
+            "Brainstorm",
+            "Brainstorm",
+            "Ponder",
+            "Swamp"
+          ],
+          "stack": {
+            "mana_paid": 1,
+            "mana_value": 1,
+            "sacrificed": false,
+            "self_target": false
+          }
+        }
+      },
+      "sha256": {
+        "forge": "76367d0b4082fe2e0423ece25c2d41d582a6c411e9294ffc74df2e4b74cc9d82",
+        "rust": "3289678fe6dba01b2368170d997c359c1d66cae0d2d480ec8aa4cdf6ecdad403",
+        "xmage": "76367d0b4082fe2e0423ece25c2d41d582a6c411e9294ffc74df2e4b74cc9d82"
+      },
+      "window": "hand-multiple-Two"
+    },
+    {
+      "differences": {
+        "forge": {},
+        "xmage": {}
+      },
+      "projections": {
+        "forge": {
+          "destination": "GRAVEYARD",
+          "discarded": [
+            "Rough // Tumble"
+          ],
+          "hand": [
+            "Island"
+          ],
+          "named": "Tumble",
+          "revealed": [
+            "Island",
+            "Rough // Tumble"
+          ],
+          "stack": {
+            "mana_paid": 1,
+            "mana_value": 1,
+            "sacrificed": false,
+            "self_target": true
+          }
+        },
+        "rust": {
+          "destination": "GRAVEYARD",
+          "discarded": [
+            "Rough // Tumble"
+          ],
+          "hand": [
+            "Island"
+          ],
+          "named": "Tumble",
+          "revealed": [
+            "Island",
+            "Rough // Tumble"
+          ],
+          "stack": {
+            "mana_paid": 1,
+            "mana_value": 1,
+            "sacrificed": false,
+            "self_target": true
+          }
+        },
+        "xmage": {
+          "destination": "GRAVEYARD",
+          "discarded": [
+            "Rough // Tumble"
+          ],
+          "hand": [
+            "Island"
+          ],
+          "named": "Tumble",
+          "revealed": [
+            "Island",
+            "Rough // Tumble"
+          ],
+          "stack": {
+            "mana_paid": 1,
+            "mana_value": 1,
+            "sacrificed": false,
+            "self_target": true
+          }
+        }
+      },
+      "sha256": {
+        "forge": "2e6f276883f3d1b10f21ac56bc444bb9ee5dffa9eab5d808e0805a6a1d06d345",
+        "rust": "14420f2c030a3b396fdf20b159d7c251e4fa159bf8c6d60809e95fb998bd4d73",
+        "xmage": "2e6f276883f3d1b10f21ac56bc444bb9ee5dffa9eab5d808e0805a6a1d06d345"
+      },
+      "window": "hand-self-split-One"
+    },
+    {
+      "differences": {
+        "forge": {},
+        "xmage": {}
+      },
+      "projections": {
+        "forge": {
+          "destination": "GRAVEYARD",
+          "discarded": [
+            "Rough // Tumble"
+          ],
+          "hand": [
+            "Island"
+          ],
+          "named": "Tumble",
+          "revealed": [
+            "Island",
+            "Rough // Tumble"
+          ],
+          "stack": {
+            "mana_paid": 1,
+            "mana_value": 1,
+            "sacrificed": false,
+            "self_target": true
+          }
+        },
+        "rust": {
+          "destination": "GRAVEYARD",
+          "discarded": [
+            "Rough // Tumble"
+          ],
+          "hand": [
+            "Island"
+          ],
+          "named": "Tumble",
+          "revealed": [
+            "Island",
+            "Rough // Tumble"
+          ],
+          "stack": {
+            "mana_paid": 1,
+            "mana_value": 1,
+            "sacrificed": false,
+            "self_target": true
+          }
+        },
+        "xmage": {
+          "destination": "GRAVEYARD",
+          "discarded": [
+            "Rough // Tumble"
+          ],
+          "hand": [
+            "Island"
+          ],
+          "named": "Tumble",
+          "revealed": [
+            "Island",
+            "Rough // Tumble"
+          ],
+          "stack": {
+            "mana_paid": 1,
+            "mana_value": 1,
+            "sacrificed": false,
+            "self_target": true
+          }
+        }
+      },
+      "sha256": {
+        "forge": "2e6f276883f3d1b10f21ac56bc444bb9ee5dffa9eab5d808e0805a6a1d06d345",
+        "rust": "14420f2c030a3b396fdf20b159d7c251e4fa159bf8c6d60809e95fb998bd4d73",
+        "xmage": "2e6f276883f3d1b10f21ac56bc444bb9ee5dffa9eab5d808e0805a6a1d06d345"
+      },
+      "window": "hand-self-split-Two"
+    }
+  ],
+  "windows_sha256": "d4a0d9e4e0c83e4acda8c7fa6ce68880e102992554e6312be2b7ed3701d70bcb"
+}

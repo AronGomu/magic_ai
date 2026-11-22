@@ -19,6 +19,7 @@ BINARIES = ("mtg-desktop", "mtg-desktop-worker", "mtg-play", "mtg-replay-viewer"
 FIXTURE = "fixtures/matches/forest-creatures.json"
 GUIDE = "docs/INSTALL_LINUX.md"
 CARD_NAMES = "data/oracle/nameable-card-names.json"
+LAND_CARD_NAMES = "data/oracle/land-only-card-names.json"
 
 
 def capture(*command):
@@ -63,11 +64,17 @@ def package(args):
         scratch = Path(scratch)
         source = scratch / "source"
         source.mkdir()
+        oracle_inputs = [CARD_NAMES]
+        if subprocess.run(
+            ["git", "-C", ROOT, "cat-file", "-e", f"{commit}:{LAND_CARD_NAMES}"],
+            stderr=subprocess.DEVNULL,
+        ).returncode == 0:
+            oracle_inputs.append(LAND_CARD_NAMES)
         # Stream the tracked build inputs. Local edits never enter the package.
         with subprocess.Popen(
             [
                 "git", "-C", ROOT, "archive", commit, "Cargo.toml", "Cargo.lock",
-                "crates", CARD_NAMES, FIXTURE, GUIDE,
+                "crates", *oracle_inputs, FIXTURE, GUIDE,
             ],
             stdout=subprocess.PIPE,
         ) as snapshot:
@@ -130,6 +137,8 @@ def package(args):
                 "build_libc": capture("getconf", "GNU_LIBC_VERSION"),
             },
         }
+        if LAND_CARD_NAMES in oracle_inputs:
+            manifest["embedded_land_names_sha256"] = digest(source / LAND_CARD_NAMES)
         (stage / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
         checksums = [
             f"{digest(path)}  {path.relative_to(stage)}"

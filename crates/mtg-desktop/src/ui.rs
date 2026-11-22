@@ -856,6 +856,9 @@ pub(crate) fn details(
     });
     ui.separator();
     let view = game.observation;
+    if let Some(name) = &view.named_card {
+        ui.label(format!("Named · {name}"));
+    }
     if !view.revealed_cards.is_empty() {
         ui.label(format!("Revealed · {}", view.revealed_cards.join(", ")));
     }

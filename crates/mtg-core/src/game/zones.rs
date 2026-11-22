@@ -531,6 +531,7 @@ fn stage_action<'a>(
     };
     staged.snapshot.zone_decisions = decisions;
     staged.snapshot.revealed_cards.clear();
+    staged.snapshot.named_card = None;
     let result = match (probe_funding, action) {
         (true, Action::PayWithManaAbilities { action, abilities }) => {
             mana_payment::commit(&mut staged, actor, action, abilities, true)
@@ -570,8 +571,11 @@ pub(super) fn move_to_library_top(
     id: ObjectId,
 ) -> Result<(), Error> {
     let fresh = move_object(defs, s, id, Zone::Library)?;
-    if let Some(turn) = &mut s.turn {
-        let owner = s.state.objects[&fresh].owner;
+    let object = &s.state.objects[&fresh];
+    if object.zone == Zone::Library
+        && let Some(turn) = &mut s.turn
+    {
+        let owner = object.owner;
         turn.libraries[owner.index()].push_front(fresh);
     }
     Ok(())
@@ -819,6 +823,13 @@ fn plan_and_move(
     }
     let mut regenerated = BTreeMap::new();
     let mut destinations = vec![destination; ids.len()];
+    if !matches!(destination, Zone::Stack | Zone::Graveyard | Zone::Hand) {
+        for (id, destination) in ids.iter().zip(&mut destinations) {
+            if s.flashback_spells.contains(id) {
+                *destination = Zone::Exile;
+            }
+        }
+    }
     let mut counters = vec![None; ids.len()];
     let mut adventured = BTreeMap::new();
     if matches!(destination, Zone::Graveyard | Zone::Hand) {
@@ -841,7 +852,7 @@ fn plan_and_move(
                 from: object.zone,
                 destination,
             };
-            let effects = match destination {
+            let mut effects = match destination {
                 Zone::Graveyard => graveyard_options(defs, s, object, purpose),
                 Zone::Hand if purpose != MovePurpose::Draw =>
                     static_replacements(defs, s)
@@ -853,6 +864,16 @@ fn plan_and_move(
                         .collect(),
                 _ => continue,
             };
+            if s.flashback_spells.contains(&id) {
+                effects.push(option(
+                    ReplacementId {
+                        ability: 1,
+                        ..stack_replacement(id)
+                    },
+                    &object.card,
+                    "Exile the spell cast with flashback",
+                ));
+            }
             let cost = match purpose {
                 MovePurpose::Cost(cost) => Some(cost),
                 _ => None,
@@ -942,6 +963,7 @@ fn plan_and_move(
         s.exile_play_permissions.retain(|p| p.card != *id);
         s.adventure_permissions.remove(id);
         s.spell_graveyard_exile.remove(id);
+        s.flashback_spells.remove(id);
         if let Some(&controller) = adventured.get(id) {
             s.adventure_permissions.insert(fresh, controller);
         }

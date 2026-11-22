@@ -1,0 +1,257 @@
+{
+  "base_commit": "5420fe083dbde388d8b73d81cbd37cf9b4b6649f",
+  "draft_runs": {
+    "forge-draft": "Native source file name corrected.",
+    "forge-draft2": "Forge adapter API type corrected.",
+    "forge-draft3": "Forge retains the old timestamp on stack entry while creating a new card object. The adapter now tests object identity and original zone absence.",
+    "initial-check.log": "Incorrect test-build match site corrected.",
+    "python": "Worktree initially lacked historical input links. Linked reads verified against the primary checkout.",
+    "rust": "Expected staged action for the bot; the bot legitimately used a direct zero-mana cast.",
+    "rust-draft": "Initial four Session tests passed. Desktop match exhaustiveness corrected.",
+    "xmage": "All native tests passed. Adapter initially read the reveal after XMage cleared it; captures moved to the native public event.",
+    "xmage-draft": "Adapter made compatible with the pinned Java 8 source level.",
+    "xmage-draft2": "Java 8 Optional requires an exception supplier."
+  },
+  "identity": "018107d1-ebf7-4657-bc91-c8374af55cc5",
+  "native_validation": {
+    "forge": {
+      "adapter_sha256": "70c68ea68c6d2c8a72a87a6ee4c509332f2945b397bbc6ff28fe968442fafe28",
+      "build_lock": [
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+        "Queued:2026-11-22T17:34:26Z",
+        "Acquired:2026-11-22T17:38:35Z",
+        "Released:2026-11-22T17:39:11Z"
+      ],
+      "log_sha256": "d38da431095e1af4091cd39f7992362a9badfcd18afbd5f8ca97f9c0640a451d",
+      "matched_windows": 12,
+      "original_test_cases": [
+        "forge.ai.FlatMonteCarloCardDiagnosticsTest.printWhatTheAiThinksOfCabalTherapy",
+        "forge.ai.FlatMonteCarloNamedDiscardTest.aBlindGuessNamesAnImportantNonlandCardOfTheOpponent",
+        "forge.ai.FlatMonteCarloNamedDiscardTest.aCardSeenRevealedInTheHandIsTheOneNamed",
+        "forge.ai.FlatMonteCarloNamedDiscardTest.aCardWithDiscardMeIsNamedAgainstItself",
+        "forge.ai.FlatMonteCarloNamedDiscardTest.anEmptyOrSingleCardHandIsNotWorthIt",
+        "forge.ai.FlatMonteCarloNamedDiscardTest.anOrdinaryHandIsNotThrownAwayByItself",
+        "forge.ai.FlatMonteCarloNamedDiscardTest.bridgeFromBelowInHandIsNamedAgainstItself",
+        "forge.ai.FlatMonteCarloNamedDiscardTest.cabalTherapyInHandDoesNotMakeTheAiAimItAtItself",
+        "forge.ai.FlatMonteCarloNamedDiscardTest.theGuardRefusesTherapyAimedAtTheAiWithNothingToNameButNotAtTheOpponent",
+        "forge.ai.FlatMonteCarloNamedDiscardTest.theHeuristicsNowApproveCabalTherapyAgainstAHandOfSeveralCards",
+        "forge.ai.FlatMonteCarloNamedDiscardTest.theNameTheAiChoseIsInTheLogAtTheDefaultVerbosity",
+        "forge.ai.FlatMonteCarloNamedDiscardTest.withNothingSeenTheMostCommonNonlandCardOfTheirDeckIsNamed",
+        "forge.ai.MagicStackIllegalTargetTest.cabalTherapyFlashbackGoesBackToTheGraveyard",
+        "forge.ai.MagicStackIllegalTargetTest.cabalTherapyIsNotLostFromHand"
+      ],
+      "project_revision_and_tree": [
+        "dc4df4a703016acc7578e7682ddbae84c123ac71",
+        "b2cb89411f7469e357a3776e4e27e3be4cca9543"
+      ],
+      "reference_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "reference_pin": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "runner_sha256": "e3c1d119bd8def9c696169fd5c77c20eaa8fa91b9e24e1d8411832771eef741e",
+      "sources_sha256": [
+        "ed430aba6c4727314ac40e9ea002af496da1383db8501db72621c8eb67870e3c  forge-gui/res/cardsfolder/c/cabal_therapy.txt",
+        "bfb09f5f442de710573ac9b664f60d5f0e9fbcf94fa4b51d163d0a2a11563926  forge-game/src/main/java/forge/game/ability/effects/ChooseCardNameEffect.java",
+        "faa1cebe024f33906e8273a583928869cc7f84cd9503c9e379949de55207841c  forge-game/src/main/java/forge/game/ability/effects/DiscardEffect.java",
+        "e1af11d19214b1c39255bf0a27b6eaaffb68cea7ec01231d1f9ba8f8b4e3e477  forge-gui-desktop/src/test/java/forge/ai/FlatMonteCarloNamedDiscardTest.java",
+        "8885311678784b6785f39cf570eba3ed34c82d4387ed5dae2623168e11099de4  forge-gui-desktop/src/test/java/forge/ai/FlatMonteCarloCardDiagnosticsTest.java",
+        "74daafd1d3c155e81d898302c528d19b7e58c636a7cb855f85756aaada342ee9  forge-gui-desktop/src/test/java/forge/ai/MagicStackIllegalTargetTest.java"
+      ],
+      "test_selectors": "MagicAiCabalTherapyTest,FlatMonteCarloNamedDiscardTest,FlatMonteCarloCardDiagnosticsTest#printWhatTheAiThinksOfCabalTherapy,MagicStackIllegalTargetTest#cabalTherapyIsNotLostFromHand+cabalTherapyFlashbackGoesBackToTheGraveyard"
+    },
+    "xmage": {
+      "adapter_sha256": "f2fb6ac36e6981c2061a6afefde15458fbfa07e9ab37d7170bb5704cdb95dbff",
+      "build_lock": [
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+        "Queued:2026-11-22T17:39:05Z",
+        "Acquired:2026-11-22T17:47:52Z",
+        "Released:2026-11-22T17:49:23Z"
+      ],
+      "log_sha256": "447bae5e3f58734cc6bc8990e35f9e630cc460142ec230aab62219885d74e7c9",
+      "matched_windows": 12,
+      "original_test_cases": [
+        "org.mage.test.cards.abilities.keywords.DiscardTest.testCabalTherapyAfterMathCard",
+        "org.mage.test.cards.single.dka.GrafdiggersCageTest.testFlashbackNonPermanent"
+      ],
+      "project_revision_and_tree": [
+        "614c7c93f10171d0d6785b2b624412af618fa6b7",
+        "ee51ffb132b838835fea773620c8fa3e9668f227"
+      ],
+      "reference_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "reference_pin": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "runner_sha256": "e3c1d119bd8def9c696169fd5c77c20eaa8fa91b9e24e1d8411832771eef741e",
+      "sources_sha256": [
+        "7c55de440fc6fd8eb7accc594e128cf3bdf74acab550ae67ebcc0d179d8015a8  Mage.Sets/src/mage/cards/c/CabalTherapy.java",
+        "6a3cea9f6a49b61f425bf267cc280a991d4d1315322b11059cd0604e0dd76e87  Mage/src/main/java/mage/abilities/keyword/FlashbackAbility.java",
+        "a18d9f2d1f337e63f0fce07abc6cb9d27d89b8443e34269f4af74b8628ab4142  Mage.Tests/src/test/java/org/mage/test/cards/abilities/keywords/DiscardTest.java",
+        "be1dbb0b75d025dfc784d6be1c21a283de9e04de5c07e1004a0263194714cf26  Mage.Tests/src/test/java/org/mage/test/cards/single/dka/GrafdiggersCageTest.java"
+      ],
+      "test_selectors": "MagicAiCabalTherapyTest,DiscardTest#testCabalTherapyAfterMathCard,GrafdiggersCageTest#testFlashbackNonPermanent"
+    }
+  },
+  "published_sha256": {
+    "comparison.json": "0fd399f0aebb7cc5f905563ad134453a01c421968d9cb487a89835a3d79fa64f",
+    "identity-a01.json": "5f722a14039f25ffcfcb5c753df889ebe7bb0b783013c9c25b24be7f2a3d43c4",
+    "raw.tar.gz": "4f5c9c2a37a9922f18f15585ef70c17f31f0491409340ff8946d730e49a277fb",
+    "replays.json": "da2978d7e1d9a289ed0a26a97efe089a7ed70e229100c2a7b05fa1ab619f6cb8"
+  },
+  "qualification_granted": false,
+  "remaining": [
+    "Independent whole-card review",
+    "Live desktop acceptance",
+    "Interchangeable names",
+    "Graveyard ordering where rule 404.3 matters",
+    "Production admission",
+    "Paired complete campaign matches, sideboarding, worker parity, and resumed-trace equivalence"
+  ],
+  "replay_summary": {
+    "desktop_inspections_verified": 24,
+    "desktop_perspectives_verified": 284,
+    "engine_source_hash": "53807c49bfb91858e0abb2975789893dbe0dd675535d46e5cf9f9a1742140d87",
+    "runner_checkpoints_verified": 142,
+    "runner_recordings_verified": 24,
+    "stock_definitions_content_hash": "25d71d21133980b10c7d4f7102ae2fa52644f5e0a6f39a3bc333f8a5038a0979",
+    "tampered_payloads_rejected_by_both_readers": [
+      "illegal-land-name",
+      "wrong-second-seat-observation"
+    ]
+  },
+  "rust_build_lock": [
+    "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+    "Queued:2026-11-22T17:36:44Z",
+    "Acquired:2026-11-22T17:40:37Z",
+    "Released:2026-11-22T17:47:52Z"
+  ],
+  "rust_project_revision_and_tree": [
+    "614c7c93f10171d0d6785b2b624412af618fa6b7",
+    "ee51ffb132b838835fea773620c8fa3e9668f227"
+  ],
+  "rust_validation": {
+    "binaries": {
+      "command": "cargo build --offline --locked -p mtg-runner -p mtg-desktop --bins",
+      "exit": 0,
+      "log": "rust-verified/binaries.log",
+      "sha256": "d5f15d337b1681c745d6e69554e2bd745dbb080bb99e380accde827ae72effd2"
+    },
+    "cards-policy-replay": {
+      "command": "cargo test --offline --locked -p mtg-cards -p mtg-policy -p mtg-replay --tests",
+      "exit": 0,
+      "log": "rust-verified/cards-policy-replay.log",
+      "passed_tests": 273,
+      "sha256": "f09daf27414cfd7f49569e2723dc42d13fe6a6d915401dbcb9d338f7d7c6f869"
+    },
+    "catalogue-base": {
+      "command": "catalogue /var/tmp/cabal-therapy-validation.Qwek63/cabal-therapy-base.pOYhp1/target /var/tmp/cabal-therapy-validation.Qwek63/cabal-therapy-base.pOYhp1/base-catalogue /var/tmp/cabal-therapy-validation.Qwek63/rust-verified/base-catalogue.txt",
+      "exit": 0,
+      "log": "rust-verified/catalogue-base.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "catalogue-base-build": {
+      "command": "env CARGO_TARGET_DIR=/var/tmp/cabal-therapy-validation.Qwek63/cabal-therapy-base.pOYhp1/target cargo build --offline --locked --manifest-path /var/tmp/cabal-therapy-validation.Qwek63/cabal-therapy-base.pOYhp1/Cargo.toml -p mtg-cards",
+      "exit": 0,
+      "log": "rust-verified/catalogue-base-build.log",
+      "sha256": "33144fb22734f0d52955f2950b03c4f8c69e9782f726f57fd6b0a51039f70817"
+    },
+    "catalogue-current": {
+      "command": "catalogue /var/tmp/cabal-therapy-validation.Qwek63/target /var/tmp/cabal-therapy-validation.Qwek63/cabal-therapy-base.pOYhp1/current-catalogue /var/tmp/cabal-therapy-validation.Qwek63/rust-verified/current-catalogue.txt",
+      "exit": 0,
+      "log": "rust-verified/catalogue-current.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "catalogue-current-build": {
+      "command": "cargo build --offline --locked -p mtg-cards",
+      "exit": 0,
+      "log": "rust-verified/catalogue-current-build.log",
+      "sha256": "af1d2cf35aacaf94dd1c8a40bb1eb81981171b00ae7b6668106f5acb3a38e60c"
+    },
+    "clippy": {
+      "command": "cargo clippy --offline --locked --workspace --all-targets --all-features -- -D warnings",
+      "exit": 0,
+      "log": "rust-verified/clippy.log",
+      "sha256": "2c7fe0b788d3c142362897186d2d1fb868ef39e0e48c5500884b710fd435905b"
+    },
+    "coverage": {
+      "command": "env PYTHONPATH=/home/aron/.t3/worktrees/Magic_AI/t3-a5163ee7-7a3e8f56a6791b62/tools python3 -m unittest test_card_names test_coverage_index test_coverage_reconcile test_c03_backlog test_selected_pool_freeze",
+      "exit": 0,
+      "log": "rust-verified/coverage.log",
+      "sha256": "e6141e683ec85a0ee03b63a41132d8538b1fb9431920e575a45028e30597f062"
+    },
+    "desktop": {
+      "command": "cargo test --offline --locked -p mtg-desktop --features gui-tests --test decision_forms --test replay",
+      "exit": 0,
+      "log": "rust-verified/desktop.log",
+      "passed_tests": 68,
+      "sha256": "03e70d7fd0f244b72c5bfd66714b0d3ec15bcd2e9683ec1c6af448512ee62197"
+    },
+    "focused": {
+      "command": "focused /var/tmp/cabal-therapy-validation.Qwek63/rust-verified",
+      "exit": 0,
+      "log": "rust-verified/focused.log",
+      "passed_tests": 5,
+      "sha256": "6e46e410f2537f9052dec53469ed4a3dd98e01b0edeb5a601d8cc7b889df8edb"
+    },
+    "formatting": {
+      "command": "cargo fmt --all -- --check",
+      "exit": 0,
+      "log": "rust-verified/formatting.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "frozen-pool": {
+      "command": "python3 tools/freeze_selected_pool.py --verify data/selected-pool/frozen",
+      "exit": 0,
+      "log": "rust-verified/frozen-pool.log",
+      "sha256": "bdc8cd9729634c8da227111217797615486d5b283bbf364115396f9b884b20d7"
+    },
+    "generated-c03": {
+      "command": "python3 tools/generate_c03_backlog.py --verify",
+      "exit": 0,
+      "log": "rust-verified/generated-c03.log",
+      "sha256": "9a34e4f2ece79c2c6a8fe4970351347b55f08998541645baf53afee2b3753367"
+    },
+    "historical-replays": {
+      "command": "cargo test --offline --locked -p mtg-runner --test bowmasters --test devour --test gust --test mill_watchers --test pashalik --test radiation --test supplier",
+      "exit": 0,
+      "log": "rust-verified/historical-replays.log",
+      "passed_tests": 27,
+      "sha256": "c1a675531d732c4a95caaedd63cb841de925a348e99d2e82df3600f69c88bc30"
+    },
+    "identity": {
+      "command": "python3 tools/cabal-therapy/audit.py identity /var/tmp/cabal-therapy-validation.Qwek63/rust-verified/base-catalogue.txt /var/tmp/cabal-therapy-validation.Qwek63/rust-verified/current-catalogue.txt /var/tmp/cabal-therapy-validation.Qwek63/rust-verified/identity-a01.json",
+      "exit": 0,
+      "log": "rust-verified/identity.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "libraries": {
+      "command": "cargo test --offline --locked --workspace --lib",
+      "exit": 0,
+      "log": "rust-verified/libraries.log",
+      "passed_tests": 720,
+      "sha256": "4c962fd107644fa1744509c3aebac72c4e2dc4c1955af3e75cbc0f3c81cf6af4"
+    },
+    "preserved-coverage": {
+      "command": "python3 tools/verify_coverage_reconcile.py --mode historical",
+      "exit": 0,
+      "log": "rust-verified/preserved-coverage.log",
+      "sha256": "6aefc63ed127804265f4444669ff14ccc35f6e932d7b0cfa1207b4414165ecdb"
+    },
+    "repeat": {
+      "command": "focused /var/tmp/cabal-therapy-validation.Qwek63/rust-verified/repeat",
+      "exit": 0,
+      "log": "rust-verified/repeat.log",
+      "passed_tests": 5,
+      "sha256": "03d00dec857c58b586825c0f8c033375b2274e7282330afa18bfb2f57c9ec42e"
+    },
+    "replay-readers": {
+      "command": "python3 tools/cabal-therapy/verify-replays.py /var/tmp/cabal-therapy-validation.Qwek63/rust-verified /var/tmp/cabal-therapy-validation.Qwek63/target/debug",
+      "exit": 0,
+      "log": "rust-verified/replay-readers.log",
+      "sha256": "1a31425b9573c38b7c54fa0d054bd3d0e5632d3d0e10a7cd56175350e1247559"
+    }
+  },
+  "test_isolation": {
+    "desktop": "In-memory egui rendering with application-local AccessKit events. No display or host window.",
+    "native": "Offline Maven, isolated copies of pinned source and dependency cache, headless JVMs and private Java homes.",
+    "policy": "docs/TEST_FOCUS_POLICY.md",
+    "rust": "Headless tests and stock CLI readers. Host display and session endpoints unset. Private XDG runtime directories.",
+    "shared_build_lock": "Git common directory magic-ai-serial-build.lock",
+    "workspace_and_focus": "No host workspace, display, focus or global input was used."
+  }
+}

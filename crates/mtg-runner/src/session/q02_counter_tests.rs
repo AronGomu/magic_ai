@@ -18,6 +18,8 @@ mod boseiju;
 mod brazen_borrower;
 #[path = "brotherhoods_end_tests.rs"]
 mod brotherhoods_end;
+#[path = "cabal_therapy_tests.rs"]
+mod cabal_therapy;
 #[path = "chain_lightning_tests.rs"]
 mod chain_lightning;
 #[path = "chandra_tests.rs"]

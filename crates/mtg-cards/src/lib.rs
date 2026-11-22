@@ -48,6 +48,26 @@ pub fn nameable_card_names() -> &'static std::collections::BTreeSet<String> {
     })
 }
 
+fn land_only_card_names() -> &'static std::collections::BTreeSet<String> {
+    static NAMES: std::sync::OnceLock<std::collections::BTreeSet<String>> =
+        std::sync::OnceLock::new();
+    NAMES.get_or_init(|| {
+        #[derive(Deserialize)]
+        struct Catalogue {
+            land_only_names: std::collections::BTreeSet<String>,
+        }
+        serde_json::from_str::<Catalogue>(include_str!(
+            "../../../data/oracle/land-only-card-names.json"
+        ))
+        .expect("pinned Oracle land names")
+        .land_only_names
+    })
+}
+
+pub fn can_name_nonland_card(name: &str) -> bool {
+    nameable_card_names().contains(name) && !land_only_card_names().contains(name)
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]
 #[serde(deny_unknown_fields)]
 pub struct Deck {
@@ -296,6 +316,7 @@ pub fn turn_scenario_definitions() -> mtg_core::game::Definitions {
     )
     .expect("disjoint turn families");
     defs.set_nameable_cards(nameable_card_names().iter().cloned());
+    defs.set_land_only_names(land_only_card_names().iter().cloned());
     defs
 }
 

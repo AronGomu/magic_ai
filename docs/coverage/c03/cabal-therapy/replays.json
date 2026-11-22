@@ -1,0 +1,12 @@
+{
+  "desktop_inspections_verified": 24,
+  "desktop_perspectives_verified": 284,
+  "engine_source_hash": "53807c49bfb91858e0abb2975789893dbe0dd675535d46e5cf9f9a1742140d87",
+  "runner_checkpoints_verified": 142,
+  "runner_recordings_verified": 24,
+  "stock_definitions_content_hash": "25d71d21133980b10c7d4f7102ae2fa52644f5e0a6f39a3bc333f8a5038a0979",
+  "tampered_payloads_rejected_by_both_readers": [
+    "illegal-land-name",
+    "wrong-second-seat-observation"
+  ]
+}

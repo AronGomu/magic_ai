@@ -200,6 +200,9 @@ pub enum Instruction {
     RevealHandDiscardNonland {
         player: Player,
     },
+    NameNonlandAndDiscard {
+        player: Player,
+    },
     LoseLife {
         amount: u16,
     },
@@ -554,6 +557,10 @@ pub enum ResolutionPrompt {
         actor: Player,
         source: ObjectId,
     },
+    NameNonlandCard {
+        actor: Player,
+        source: ObjectId,
+    },
     RevealHandDiscardNonland {
         actor: Player,
         player: Player,
@@ -708,7 +715,7 @@ impl ResolutionPrompt {
             | Self::PutMilledCardInHand { actor, .. } => *actor,
             Self::ExilePlayPermission { actor, .. } => *actor,
             Self::Amass { actor, .. } | Self::SearchNameAndExile { actor, .. } => *actor,
-            Self::NameCard { actor, .. } => *actor,
+            Self::NameCard { actor, .. } | Self::NameNonlandCard { actor, .. } => *actor,
             Self::RevealHandDiscardNonland { actor, .. } => *actor,
             Self::CopyTarget { actor, .. }
             | Self::CopyDividedTargets { actor, .. }
@@ -785,6 +792,9 @@ enum Pending {
     },
     NameCard {
         source: ObjectId,
+    },
+    NameNonlandAndDiscard {
+        player: Player,
     },
     RevealHandDiscardNonland {
         player: Player,
@@ -1181,6 +1191,10 @@ impl<'a> Game<'a> {
                 actor,
                 source: *source,
             },
+            Pending::NameNonlandAndDiscard { .. } => ResolutionPrompt::NameNonlandCard {
+                actor,
+                source: r.spell.object,
+            },
             Pending::DiscardHand { count, .. } => ResolutionPrompt::DiscardHand {
                 actor,
                 count: *count,
@@ -1290,8 +1304,7 @@ impl<'a> Game<'a> {
             },
             Pending::ExileCreature { .. } => ResolutionPrompt::ExileCreature {
                 actor,
-                candidates: exile_creature_candidates(self.definitions, &self.snapshot, actor)
-                    .collect(),
+                candidates: controlled_creatures(self.definitions, &self.snapshot, actor).collect(),
             },
             Pending::MaySearchLand { .. } => ResolutionPrompt::MaySearchLand { actor },
             Pending::SearchLand { types, searcher } => {
@@ -1964,7 +1977,7 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                 None
             }
             Some(Instruction::ExileCreatureAndGraveyard { player }) => {
-                if exile_creature_candidates(defs, s, player).next().is_some() {
+                if controlled_creatures(defs, s, player).next().is_some() {
                     Some(Pending::ExileCreature { actor: player })
                 } else {
                     zones::exile_graveyard_cards(defs, s, Some(player))?;
@@ -2048,6 +2061,9 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                 // through the same choice interface without allowing a discard.
                 (!hand(s, player).is_empty())
                     .then_some(Pending::RevealHandDiscardNonland { player })
+            }
+            Some(Instruction::NameNonlandAndDiscard { player }) => {
+                Some(Pending::NameNonlandAndDiscard { player })
             }
             Some(Instruction::LoseLife { amount }) => {
                 life::lose(s, actor, u32::from(amount))?;
@@ -2570,7 +2586,7 @@ fn sacrifice_candidates<'a>(
         .map(|object| object.id)
 }
 
-fn exile_creature_candidates<'a>(
+pub(super) fn controlled_creatures<'a>(
     defs: &'a Definitions,
     s: &'a Snapshot,
     actor: Player,
@@ -2734,6 +2750,26 @@ pub(super) fn choose(
                 return Err(Error::Choice);
             }
             entries::enter_named(defs, s, *source, name.clone())?;
+        }
+        (Pending::NameNonlandAndDiscard { player }, ResolutionChoice::NameCard { name }) => {
+            if !defs.can_name_nonland_card(name) {
+                return Err(Error::Choice);
+            }
+            let hand = hand(s, *player);
+            s.named_card = Some(name.clone());
+            s.revealed_cards
+                .extend(hand.iter().map(|id| s.state.objects[id].card.clone()));
+            let matches: Vec<_> = hand
+                .into_iter()
+                .filter(|id| {
+                    let current = continuous::current(defs, &s.state, *id);
+                    let key = current
+                        .as_ref()
+                        .map_or(s.state.objects[id].card.as_str(), |c| c.name.as_str());
+                    defs.names(key).any(|candidate| candidate == name)
+                })
+                .collect();
+            zones::move_batch(defs, s, &matches, Zone::Graveyard)?;
         }
         (Pending::RevealHandDiscardNonland { player }, ResolutionChoice::Discard { card }) => {
             let candidates = discard_candidates(defs, s, *player);
@@ -2962,7 +2998,7 @@ pub(super) fn choose(
             control::sacrifice(defs, s, actor, *permanent)?;
         }
         (Pending::ExileCreature { .. }, ResolutionChoice::ExileCreature { creature }) => {
-            if !exile_creature_candidates(defs, s, actor).any(|id| id == *creature) {
+            if !controlled_creatures(defs, s, actor).any(|id| id == *creature) {
                 return Err(Error::Choice);
             }
             // One exile event lets departure triggers see the pre-event battlefield.

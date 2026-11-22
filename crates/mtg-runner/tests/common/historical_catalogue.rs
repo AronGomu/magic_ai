@@ -12,6 +12,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Blue Elemental Blast",
         "Brotherhood's End",
         "Brazen Borrower",
+        "Cabal Therapy",
         "Chain Lightning",
         "Chandra, Chill of Compliance",
         "Counterbalance",
@@ -89,5 +90,6 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
     ] {
         defs.remove(name).unwrap();
     }
+    defs.set_land_only_names([]);
     defs
 }

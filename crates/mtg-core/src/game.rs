@@ -261,6 +261,8 @@ pub enum Effect {
     RevealHandDiscardNonland {
         life_loss: u16,
     },
+    /// Choose a nonland Oracle name, then reveal the target player's hand and discard every match.
+    NameNonlandAndDiscard,
     ExchangeControlOrSacrificeSource,
     /// Exchange the source with an opponent's creature. On success, gain energy
     /// and sacrifice that creature unless its mana value is paid in energy.
@@ -905,6 +907,8 @@ pub struct Snapshot {
     next_spell_uncounterable: BTreeSet<Player>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     revealed_cards: Vec<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    named_card: Option<String>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     targeting_grants: Vec<TargetingGrant>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -915,6 +919,8 @@ pub struct Snapshot {
     adventure_permissions: BTreeMap<ObjectId, Player>,
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     spell_graveyard_exile: BTreeMap<ObjectId, SpellGraveyardExile>,
+    #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
+    flashback_spells: BTreeSet<ObjectId>,
     /// Creatures that have not been controlled since their controller's most recent turn began.
     #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
     tap_unready: BTreeSet<ObjectId>,
@@ -992,6 +998,9 @@ pub struct View {
     /// Card names publicly revealed by the most recent decision.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub revealed_cards: Vec<String>,
+    /// Card name publicly chosen by the most recent decision.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub named_card: Option<String>,
     /// Public active targeting restrictions, including printed permanent abilities.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub targeting_restrictions: Vec<TargetingGrant>,
@@ -1682,6 +1691,8 @@ impl<'a> Game<'a> {
                 exile_play_permissions: vec![],
                 adventure_permissions: Default::default(),
                 spell_graveyard_exile: Default::default(),
+                flashback_spells: Default::default(),
+                named_card: None,
                 tap_unready: BTreeSet::new(),
                 replacement: None,
                 zone_decisions: Default::default(),
@@ -1752,6 +1763,7 @@ impl<'a> Game<'a> {
             next_spell_uncounterable: self.snapshot.next_spell_uncounterable.clone(),
             uncounterable_spells: countering::protected_spells(self.definitions, &self.snapshot),
             revealed_cards: self.snapshot.revealed_cards.clone(),
+            named_card: self.snapshot.named_card.clone(),
             exile_play_permissions: self.snapshot.exile_play_permissions.clone(),
             adventure_permissions: self.snapshot.adventure_permissions.clone(),
             spell_graveyard_exile: self.snapshot.spell_graveyard_exile.clone(),
@@ -2543,6 +2555,17 @@ impl<'a> Game<'a> {
                                             ],
                                         );
                                     }
+                                    Effect::NameNonlandAndDiscard => {
+                                        let Target::Player(player) = target else {
+                                            unreachable!()
+                                        };
+                                        return resolution::begin(
+                                            self.definitions,
+                                            s,
+                                            resolving_spell,
+                                            vec![Instruction::NameNonlandAndDiscard { player }],
+                                        );
+                                    }
                                     Effect::LookAndDelayedDraw { draw, .. }
                                     | Effect::LookAtRandomHandCardAndDelayedDraw { draw } => {
                                         let Target::Player(player) = target else {
@@ -3283,6 +3306,7 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
         | Effect::LookAtRandomHandCardAndDelayedDraw { .. }
         | Effect::ExileTargetGraveyard
         | Effect::RevealHandDiscardNonland { .. }
+        | Effect::NameNonlandAndDiscard
         | Effect::GainControlOfSource => {
             matches!(target, Target::Player(_))
         }

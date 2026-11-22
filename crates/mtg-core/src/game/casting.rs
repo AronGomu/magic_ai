@@ -44,6 +44,7 @@ pub enum AlternativeCost {
         life: u16,
         land_type: BasicLandType,
     },
+    FlashbackSacrificeCreature,
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum AlternativePayment {
@@ -51,6 +52,7 @@ pub enum AlternativePayment {
     ReturnLand { land: ObjectId },
     WithoutManaCost,
     PayLife,
+    FlashbackSacrificeCreature { creature: ObjectId },
 }
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub enum AdditionalPayment {
@@ -120,6 +122,19 @@ pub enum AlternativePrompt {
     PayLife {
         life: u16,
     },
+    FlashbackSacrificeCreature {
+        candidates: Vec<ObjectId>,
+        /// A separate permission may also offer a cast for the printed mana cost.
+        required: bool,
+    },
+}
+impl AlternativePrompt {
+    pub fn required(&self) -> bool {
+        matches!(
+            self,
+            Self::FlashbackSacrificeCreature { required: true, .. }
+        )
+    }
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct KickerPrompt {
@@ -149,6 +164,7 @@ struct TargetedCast<'a> {
     discard_or_life: Option<u16>,
     alternative: Option<&'a AlternativeCost>,
     adventure: Option<&'a str>,
+    requires_alternative: bool,
 }
 
 impl TargetedCast<'_> {
@@ -186,11 +202,22 @@ fn definition<'a>(
             Definition::TargetedSpell { .. } | Definition::Instant { .. }
         )
     });
+    let cast_origin = permissions::require_cast_origin(defs, s, actor, spell);
+    let flashback = o.zone == Zone::Graveyard
+        && o.owner == actor
+        && o.is_card()
+        && defs.has_flashback_sacrifice(&o.card)
+        && continuous::printed_abilities(defs, &s.state, spell);
+    let requires_alternative = flashback && cast_origin.is_err();
     let name = if let Some(name) = adventure {
         permissions::require_adventure_origin(defs, s, actor, spell)?;
         name
     } else {
-        permissions::require_cast_origin(defs, s, actor, spell)?;
+        if flashback {
+            prohibitions::check_cast(defs, s, o.zone)?;
+        } else {
+            cast_origin?;
+        }
         &o.card
     };
     let mut tapped_gift_token = None;
@@ -278,8 +305,13 @@ fn definition<'a>(
         tapped_gift_token,
         kicker,
         discard_or_life,
-        alternative,
+        alternative: if flashback {
+            Some(&AlternativeCost::FlashbackSacrificeCreature)
+        } else {
+            alternative
+        },
         adventure,
+        requires_alternative,
     })
 }
 
@@ -375,6 +407,13 @@ pub(super) fn alternative_prompt(
             (life::can_pay(defs, s, actor, u32::from(*life))
                 && controls_land_type(defs, s, actor, *land_type))
             .then_some(AlternativePrompt::PayLife { life: *life })
+        }
+        AlternativeCost::FlashbackSacrificeCreature => {
+            let candidates: Vec<_> = resolution::controlled_creatures(defs, s, actor).collect();
+            (!candidates.is_empty()).then_some(AlternativePrompt::FlashbackSacrificeCreature {
+                candidates,
+                required: false,
+            })
         }
     }
 }
@@ -556,9 +595,10 @@ impl Game<'_> {
         } else {
             ManaCost::default()
         };
-        let mana_payable = can_pay(&cost, &available);
+        let mana_payable = !cast.requires_alternative && can_pay(&cost, &available);
         // Replicate uses its dedicated action, whose supported payment is mana.
-        let phyrexian = (cast.discard_or_life.is_none()
+        let phyrexian = (!cast.requires_alternative
+            && cast.discard_or_life.is_none()
             && !matches!(
                 self.definitions[&s.state.objects[&spell].card],
                 Definition::ReplicateSpell { .. }
@@ -571,10 +611,18 @@ impl Game<'_> {
             )
         })
         .flatten();
-        let alternative = cast
+        let mut alternative = cast
             .alternative
             .and_then(|c| alternative_prompt(self.definitions, s, actor, spell, c))
             .filter(|_| staged || can_pay(&alternative_mana, &available));
+        if let Some(AlternativePrompt::FlashbackSacrificeCreature { required, .. }) =
+            &mut alternative
+        {
+            *required = cast.requires_alternative;
+        }
+        if cast.requires_alternative && alternative.is_none() {
+            return Err(Error::Payment);
+        }
         let discard_or_life = if let Some(amount) = cast.discard_or_life {
             let discard_candidates: Vec<_> = s
                 .state
@@ -820,6 +868,19 @@ fn cast_paid(
         return replicate::cast(defs, s, actor, spell, target, 0, mana);
     }
     let cast = definition(defs, s, actor, spell)?;
+    let flashback = matches!(
+        payment,
+        CastPayment::Alternative(AlternativePayment::FlashbackSacrificeCreature { .. })
+            | CastPayment::AlternativeAndMana {
+                alternative: AlternativePayment::FlashbackSacrificeCreature { .. },
+                ..
+            }
+    );
+    if (cast.requires_alternative && !flashback)
+        || (flashback && cast.alternative != Some(&AlternativeCost::FlashbackSacrificeCreature))
+    {
+        return Err(Error::Payment);
+    }
     let (effect, kicker) = match additional {
         TargetedAdditional::Gift(recipient) => {
             let tapped_token = cast.tapped_gift_token.ok_or(Error::Choice)?;
@@ -850,7 +911,21 @@ fn cast_paid(
         return Err(Error::Target);
     }
     let wards = targeting::wards(defs, s, actor, [target]);
-    let (object, cost_choice) = if let Some(life) = cast.discard_or_life {
+    let (object, cost_choice) = if flashback {
+        // The spell moves before its total is locked and the creature is sacrificed.
+        let object = move_to_stack(defs, s, actor, spell)?;
+        let choice = pay_cost_from(
+            defs,
+            s,
+            actor,
+            (object, Zone::Graveyard),
+            cast.cost,
+            cast.alternative,
+            payment,
+        )?;
+        s.flashback_spells.insert(object);
+        (object, choice)
+    } else if let Some(life) = cast.discard_or_life {
         let (object, choice) =
             pay_discard_or_life(defs, s, actor, spell, cast.cost, life, payment)?;
         (object, Some(choice))
@@ -1068,7 +1143,11 @@ pub(super) fn pay_cost_from(
             }
             0
         }
-        Some(AlternativePayment::ExileCard { .. } | AlternativePayment::ReturnLand { .. })
+        Some(
+            AlternativePayment::ExileCard { .. }
+            | AlternativePayment::ReturnLand { .. }
+            | AlternativePayment::FlashbackSacrificeCreature { .. },
+        )
         | None => 0,
     };
     let life_paid = fixed_life + life_symbols.into_iter().map(u32::from).sum::<u32>() * 2;
@@ -1079,7 +1158,8 @@ pub(super) fn pay_cost_from(
         match alternative {
             Some(
                 payment @ (AlternativePayment::ExileCard { .. }
-                | AlternativePayment::ReturnLand { .. }),
+                | AlternativePayment::ReturnLand { .. }
+                | AlternativePayment::FlashbackSacrificeCreature { .. }),
             ) => alternative_move(defs, s, actor, spell, alternative_cost, payment).map(Some),
             Some(AlternativePayment::PayLife | AlternativePayment::WithoutManaCost) | None => {
                 Ok(None)
@@ -1130,6 +1210,10 @@ fn alternative_move(
         {
             Ok((*land, ZoneCost::ReturnToHand, 0))
         }
+        (
+            AlternativePayment::FlashbackSacrificeCreature { creature },
+            AlternativePrompt::FlashbackSacrificeCreature { candidates, .. },
+        ) if candidates.contains(creature) => Ok((*creature, ZoneCost::Sacrifice, 0)),
         _ => Err(Error::Payment),
     }
 }

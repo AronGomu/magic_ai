@@ -10,6 +10,19 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
         std::sync::OnceLock::new();
     FAMILY.get_or_init(|| {
         let mut defs = Definitions::default();
+        defs.insert(
+            "Cabal Therapy".into(),
+            Definition::TargetedSpell {
+                cost: ManaCost {
+                    required: [0, 0, 1, 0, 0, 0],
+                    ..Default::default()
+                },
+                timing: SpellTiming::Sorcery,
+                effect: Effect::NameNonlandAndDiscard,
+            },
+        );
+        defs.set_flashback_sacrifice("Cabal Therapy")
+            .expect("targeted sorcery supports flashback");
         let fish = "Fish Token";
         defs.insert(
             fish.into(),
