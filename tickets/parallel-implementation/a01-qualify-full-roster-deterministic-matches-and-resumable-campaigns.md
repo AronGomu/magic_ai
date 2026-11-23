@@ -52,6 +52,12 @@ matches its earlier counterpart after excluding the match source
 fingerprint. The runner library suite passed 469 tests. Local evidence
 is under `artifacts/frozen-campaign-sideboard-preflight-tuMa7R/`.
 
+A fresh one-worker campaign using the same executable and inputs
+produced byte-identical recordings for both chooser assignments and an
+identical summary. Attempt records confirm one worker in the fresh run
+and two in the comparison run. The local recording digests and summary
+are under `artifacts/frozen-campaign-single-worker-cQYRMS/`.
+
 Revision `5bdbe31a` passed two campaign regressions covering invalid
 registered-pool rejection, standalone recording parity, worker counts,
 and cancellation and resume with a test catalogue. The local log is
