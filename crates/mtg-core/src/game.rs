@@ -938,6 +938,9 @@ pub struct Snapshot {
     /// Public cast-time colors per caster; independent of later object identity/control.
     #[serde(default)]
     cast_colors_this_turn: [BTreeSet<Color>; 2],
+    /// Present when a definition checks whether a player has cast a spell this game.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    cast_spell_this_game: Option<[bool; 2]>,
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     battle_protectors: BTreeMap<ObjectId, Player>,
     #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
@@ -1742,6 +1745,9 @@ impl<'a> Game<'a> {
                 battle_protectors: BTreeMap::new(),
                 targeting_grants: vec![],
                 cast_colors_this_turn: Default::default(),
+                cast_spell_this_game: definitions
+                    .tracks_first_spell_of_game()
+                    .then_some([false; 2]),
                 uncounterable_players: BTreeSet::new(),
                 next_spell_uncounterable: BTreeSet::new(),
                 revealed_cards: vec![],

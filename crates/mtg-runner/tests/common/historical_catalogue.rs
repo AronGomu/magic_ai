@@ -54,6 +54,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Moonshadow",
         "Nethergoyf",
         "Nihil Spellbomb",
+        "Once Upon a Time",
         "Meditate",
         "Murktide Regent",
         "Mystic Sanctuary",

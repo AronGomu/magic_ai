@@ -376,6 +376,9 @@ pub enum LookChoice {
     KeepOneAndGraveyard,
     /// Optionally reveal one qualifying card and bottom the others at random.
     RevealAndKeepOne {
+        /// When nonempty, a qualifying card must have at least one of these types.
+        #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
+        required_any_type: BTreeSet<CardType>,
         excluded_types: BTreeSet<CardType>,
     },
     Surveil,
@@ -1136,6 +1139,7 @@ impl<'a> Game<'a> {
             (cost, x)
         };
         let alternative = if let Definition::AlternativeSpell { alternative, .. } = def
+            && !permissions::free(s, actor, spell)
             && let Some(choice) = casting::alternative_prompt(defs, s, actor, spell, alternative)
         {
             let cost = permissions::spell_cost(defs, s, actor, spell, &ManaCost::default())?;
@@ -1495,14 +1499,26 @@ impl<'a> Game<'a> {
             },
             Pending::Look {
                 cards,
-                choice: LookChoice::RevealAndKeepOne { excluded_types },
+                choice:
+                    LookChoice::RevealAndKeepOne {
+                        required_any_type,
+                        excluded_types,
+                    },
             } => ResolutionPrompt::RevealAndKeep {
                 actor,
                 cards: cards.iter().map(public).collect(),
                 candidates: cards
                     .iter()
                     .copied()
-                    .filter(|id| can_keep(self.definitions, &self.snapshot, *id, excluded_types))
+                    .filter(|id| {
+                        can_reveal_and_keep(
+                            self.definitions,
+                            &self.snapshot,
+                            *id,
+                            required_any_type,
+                            excluded_types,
+                        )
+                    })
                     .collect(),
             },
             Pending::Look {
@@ -2793,6 +2809,18 @@ fn can_keep(
     continuous::types(defs, &s.state, id).is_disjoint(excluded_types)
 }
 
+fn can_reveal_and_keep(
+    defs: &Definitions,
+    s: &Snapshot,
+    id: ObjectId,
+    required_any_type: &BTreeSet<CardType>,
+    excluded_types: &BTreeSet<CardType>,
+) -> bool {
+    let types = continuous::types(defs, &s.state, id);
+    types.is_disjoint(excluded_types)
+        && (required_any_type.is_empty() || !types.is_disjoint(required_any_type))
+}
+
 pub(super) fn sacrifice_candidates<'a>(
     defs: &'a Definitions,
     s: &'a Snapshot,
@@ -3351,12 +3379,17 @@ pub(super) fn choose(
         (
             Pending::Look {
                 cards,
-                choice: LookChoice::RevealAndKeepOne { excluded_types },
+                choice:
+                    LookChoice::RevealAndKeepOne {
+                        required_any_type,
+                        excluded_types,
+                    },
             },
             ResolutionChoice::RevealAndKeep { card },
         ) => {
             if let Some(id) = card
-                && (!cards.contains(id) || !can_keep(defs, s, *id, excluded_types))
+                && (!cards.contains(id)
+                    || !can_reveal_and_keep(defs, s, *id, required_any_type, excluded_types))
             {
                 return Err(Error::Choice);
             }

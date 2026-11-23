@@ -1,0 +1,72 @@
+[
+  {
+    "name": "free-creature",
+    "paid": false,
+    "prior_cast": false,
+    "library": ["Lightning Bolt", "Grizzly Bears", "Dryad Arbor", "Swamp", "Ponder", "Mountain", "Island"],
+    "candidates": [1, 2, 3],
+    "keep": 1,
+    "random": [0, 1, 0],
+    "bottom": [3, 4, 2, 0]
+  },
+  {
+    "name": "paid-land",
+    "paid": true,
+    "prior_cast": false,
+    "library": ["Ponder", "Brazen Borrower", "Forest", "Counterspell", "Blood Moon", "Plains"],
+    "candidates": [1, 2],
+    "keep": 2,
+    "random": [2, 0, 1],
+    "bottom": [4, 1, 0, 3]
+  },
+  {
+    "name": "decline",
+    "paid": false,
+    "prior_cast": false,
+    "library": ["Island", "Lightning Bolt", "Grizzly Bears", "Ponder", "Brainstorm", "Swamp"],
+    "candidates": [0, 2],
+    "keep": null,
+    "random": [1, 0, 1, 0],
+    "bottom": [2, 3, 4, 0, 1]
+  },
+  {
+    "name": "no-match-short",
+    "paid": false,
+    "prior_cast": false,
+    "library": ["Lightning Bolt", "Ponder"],
+    "candidates": [],
+    "keep": null,
+    "random": [0],
+    "bottom": [1, 0]
+  },
+  {
+    "name": "empty",
+    "paid": false,
+    "prior_cast": false,
+    "library": [],
+    "candidates": [],
+    "keep": null,
+    "random": [],
+    "bottom": []
+  },
+  {
+    "name": "singleton",
+    "paid": false,
+    "prior_cast": false,
+    "library": ["Forest"],
+    "candidates": [0],
+    "keep": 0,
+    "random": [],
+    "bottom": []
+  },
+  {
+    "name": "after-own-spell",
+    "paid": true,
+    "prior_cast": true,
+    "library": ["Ponder", "Mountain", "Grizzly Bears"],
+    "candidates": [1, 2],
+    "keep": 2,
+    "random": [0],
+    "bottom": [1, 0]
+  }
+]

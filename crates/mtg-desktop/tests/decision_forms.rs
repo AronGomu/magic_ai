@@ -4097,6 +4097,101 @@ fn massacre_form_offers_printed_and_alternative_payment_without_a_target() {
 }
 
 #[test]
+fn once_upon_a_time_form_submits_the_alternative_and_private_keep_choices() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    let spell = ObjectId(1);
+    for actor in [Player::One, Player::Two] {
+        let mut case = Case {
+            schema: 5,
+            flow: Flow::Turns,
+            name: format!("once-upon-a-time-form-{actor:?}"),
+            source: Source {
+                engine: "project-original".into(),
+                revision: "C03 Once Upon a Time form v1".into(),
+                file: file!().into(),
+                method: "once_upon_a_time_form_submits_the_alternative_and_private_keep_choices"
+                    .into(),
+                license: "project".into(),
+            },
+            setup: Some(Setup {
+                active: actor,
+                life: [20; 2],
+                objects: [
+                    ("Once Upon a Time", Zone::Hand),
+                    ("Ponder", Zone::Library),
+                    ("Grizzly Bears", Zone::Library),
+                    ("Forest", Zone::Library),
+                ]
+                .map(|(card, zone)| SetupObject {
+                    card: card.into(),
+                    owner: actor,
+                    zone,
+                })
+                .into(),
+            }),
+            opening: None,
+            random_outcomes: vec![0, 0],
+            decisions: vec![
+                Decision {
+                    actor,
+                    action: Action::CastSpellPaid {
+                        spell,
+                        payment: CastPayment::Alternative(AlternativePayment::WithoutManaCost),
+                    },
+                },
+                Decision {
+                    actor,
+                    action: Action::Pass,
+                },
+                Decision {
+                    actor: actor.opponent(),
+                    action: Action::Pass,
+                },
+            ],
+            assertions: vec![],
+        };
+        exercise_case(
+            &case.name,
+            &case,
+            &defs,
+            0,
+            |g, p| Prompt::SpellCast(g.spell_cast_prompt_for_payment(p, spell, true).unwrap()),
+            |h| {
+                click(h, Role::CheckBox, "Use alternative cost");
+                h.get_by_role_and_label(Role::Label, "Cast without paying the mana cost");
+                click(h, Role::Button, "Cast spell");
+            },
+            true,
+        );
+        for (label, card) in [
+            ("Keep no card", None),
+            ("Grizzly Bears", Some(ObjectId(3))),
+            ("Forest", Some(ObjectId(4))),
+        ] {
+            case.decisions.push(Decision {
+                actor,
+                action: Action::Resolve {
+                    choice: ResolutionChoice::RevealAndKeep { card },
+                },
+            });
+            exercise_case(
+                &case.name,
+                &case,
+                &defs,
+                3,
+                |g, p| Prompt::Resolution(g.resolution_prompt(p).unwrap().unwrap()),
+                |h| {
+                    click(h, Role::RadioButton, label);
+                    click(h, Role::Button, "Confirm choice");
+                },
+                true,
+            );
+            case.decisions.pop();
+        }
+    }
+}
+
+#[test]
 fn silent_gravestone_form_announces_untargeted_payment_in_both_seats() {
     let defs = mtg_cards::turn_scenario_definitions();
     let source = ObjectId(1);

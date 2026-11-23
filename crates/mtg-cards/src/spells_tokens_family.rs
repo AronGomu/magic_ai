@@ -127,6 +127,25 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         );
         defs.insert(
+            "Once Upon a Time".into(),
+            Definition::AlternativeSpell {
+                cost: ManaCost {
+                    generic: 1,
+                    required: [0, 0, 0, 0, 1, 0],
+                    ..Default::default()
+                },
+                timing: SpellTiming::Instant,
+                instructions: vec![Instruction::Look {
+                    count: 5,
+                    choice: LookChoice::RevealAndKeepOne {
+                        required_any_type: [CardType::Creature, CardType::Land].into(),
+                        excluded_types: Default::default(),
+                    },
+                }],
+                alternative: AlternativeCost::WithoutManaCostIfFirstSpell,
+            },
+        );
+        defs.insert(
             "Flare of Malice".into(),
             Definition::AlternativeSpell {
                 cost: ManaCost {

@@ -38,6 +38,7 @@ pub fn mistrise_original_definitions() -> Definitions {
             instructions: vec![Instruction::Look {
                 count: 4,
                 choice: LookChoice::RevealAndKeepOne {
+                    required_any_type: Default::default(),
                     excluded_types: [CardType::Land, CardType::Creature].into(),
                 },
             }],

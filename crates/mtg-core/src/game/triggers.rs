@@ -456,6 +456,9 @@ pub(super) fn spell_cast(
     }
     // Record every cast path, before the object can resolve, be countered or leave.
     // Spell copies do not call this hook and are not casts.
+    if let Some(cast) = &mut s.cast_spell_this_game {
+        cast[actor.index()] = true;
+    }
     s.cast_colors_this_turn[actor.index()].extend(continuous::colors(defs, &s.state, object.id));
     let types = continuous::types(defs, &s.state, object.id);
     let instant_or_sorcery =
