@@ -394,6 +394,31 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                 ability: None,
             },
         );
+        let thalia = "Thalia, Guardian of Thraben";
+        defs.insert(
+            thalia.into(),
+            Definition::Creature {
+                additional_types: Default::default(),
+                cost: ManaCost {
+                    generic: 1,
+                    required: [1, 0, 0, 0, 0, 0],
+                    ..Default::default()
+                },
+                stats: Stats::Fixed {
+                    power: 2,
+                    toughness: 1,
+                },
+                keywords: [Keyword::FirstStrike].into(),
+                abilities: CreatureAbilities {
+                    static_abilities: [StaticAbility::IncreaseNoncreatureSpellCost(1)].into(),
+                    ..Default::default()
+                },
+            },
+        );
+        defs.set_creature_subtypes(thalia, ["Human".into(), "Soldier".into()])
+            .unwrap();
+        defs.mark_legendary(thalia).unwrap();
+
         for (name, ability) in [
             (
                 "Sphere of Resistance",

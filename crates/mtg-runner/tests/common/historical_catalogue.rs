@@ -57,6 +57,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Collector Ouphe",
         "Sphere of Resistance",
         "Thorn of Amethyst",
+        "Thalia, Guardian of Thraben",
         "Wastes",
         "Snow-Covered Wastes",
         "Snow-Covered Plains",

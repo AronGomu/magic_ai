@@ -4,27 +4,6 @@ use mtg_core::{CounterKind, game::*};
 
 pub fn negation_companion_definitions() -> Definitions {
     let mut defs = crate::turn_scenario_definitions();
-    let thalia = "Thalia, Guardian of Thraben";
-    defs.insert(
-        thalia.into(),
-        Definition::Creature {
-            additional_types: Default::default(),
-            cost: white_cost(1),
-            stats: Stats::Fixed {
-                power: 2,
-                toughness: 1,
-            },
-            keywords: [Keyword::FirstStrike].into(),
-            abilities: CreatureAbilities {
-                static_abilities: [StaticAbility::IncreaseNoncreatureSpellCost(1)].into(),
-                ..Default::default()
-            },
-        },
-    );
-    defs.set_creature_subtypes(thalia, ["Human".into(), "Soldier".into()])
-        .unwrap();
-    defs.mark_legendary(thalia).unwrap();
-
     let familiar = "Stonebinder's Familiar";
     defs.insert(
         familiar.into(),
