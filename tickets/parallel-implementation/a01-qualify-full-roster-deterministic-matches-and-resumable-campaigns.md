@@ -23,6 +23,13 @@ Execution lane: Integration. Status: proposed; implementation and qualification 
 
 ## Validation receipts
 
+Hurkyl's Recall supplies the final definition for one frozen Dimir Tempo
+variant from base `15ee48e8`. The roster has 346 of 1,595 variants with
+complete definitions. Staged Session play and strict replay passed in both
+seats. Native comparisons, whole-card review, live desktop acceptance,
+production admission, and campaign qualification remain open.
+[Hurkyl's Recall validation](../../docs/coverage/c03/hurkyls-recall/REPORT.md)
+
 Snapcaster Mage supplies the final sideboard definition for one frozen Dimir
 Tempo variant from base `3c773af7`. The compiled catalogue covers 157 of 745
 selected identities and brings the roster to 344 of 1,595 variants with

@@ -166,6 +166,9 @@ pub enum Instruction {
         count: usize,
     },
     ExileAllGraveyards,
+    ReturnOwnedArtifacts {
+        owner: Player,
+    },
     /// Exile the original battlefield source and the current graveyard cards in one event.
     ExileSourceAndAllGraveyards,
     /// The affected player chooses one of their current creatures, if any,
@@ -2160,6 +2163,20 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                 // Optional milling requires the full count (CR 118.12, 701.17b).
                 (library.len() >= count)
                     .then_some(Pending::MayMillThenPutCardInHand { count, card_type })
+            }
+            Some(Instruction::ReturnOwnedArtifacts { owner }) => {
+                let artifacts = s
+                    .state
+                    .objects
+                    .values()
+                    .filter(|object| {
+                        object.owner == owner
+                            && damageable::is_type(defs, &s.state, object.id, CardType::Artifact)
+                    })
+                    .map(|object| object.id)
+                    .collect::<Vec<_>>();
+                zones::move_batch(defs, s, &artifacts, Zone::Hand)?;
+                None
             }
             Some(Instruction::ExileAllGraveyards) => {
                 zones::exile_graveyard_cards(defs, s, None)?;

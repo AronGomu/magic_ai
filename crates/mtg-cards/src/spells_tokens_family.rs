@@ -291,6 +291,18 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         );
         defs.insert(
+            "Hurkyl's Recall".into(),
+            Definition::TargetedSpell {
+                cost: ManaCost {
+                    required: [0, 1, 0, 0, 0, 0],
+                    generic: 1,
+                    ..Default::default()
+                },
+                timing: SpellTiming::Instant,
+                effect: Effect::ReturnArtifactsOwnedByTarget,
+            },
+        );
+        defs.insert(
             "Submerge".into(),
             Definition::AlternativeInstant {
                 cost: ManaCost {

@@ -76,6 +76,8 @@ mod harbinger_of_the_seas;
 mod hexing_squelcher;
 #[path = "hogaak_tests.rs"]
 mod hogaak;
+#[path = "hurkyls_recall_tests.rs"]
+mod hurkyls_recall;
 #[path = "into_the_flood_maw_tests.rs"]
 mod into_the_flood_maw;
 #[path = "kaito_tests.rs"]

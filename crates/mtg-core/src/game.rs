@@ -225,6 +225,7 @@ pub enum Effect {
         draw: usize,
     },
     ExileTargetGraveyard,
+    ReturnArtifactsOwnedByTarget,
     TargetOpponentExilesCreatureAndGraveyard,
     /// The targeted opponent chooses among their highest-mana-value creatures or planeswalkers.
     TargetOpponentExilesGreatestManaValuePermanent,
@@ -2698,6 +2699,17 @@ impl<'a> Game<'a> {
                                             ],
                                         );
                                     }
+                                    Effect::ReturnArtifactsOwnedByTarget => {
+                                        let Target::Player(owner) = target else {
+                                            unreachable!()
+                                        };
+                                        return resolution::begin(
+                                            self.definitions,
+                                            s,
+                                            resolving_spell,
+                                            vec![Instruction::ReturnOwnedArtifacts { owner }],
+                                        );
+                                    }
                                     Effect::ExileTargetGraveyard => {
                                         let Target::Player(player) = target else {
                                             unreachable!()
@@ -3523,6 +3535,7 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
         | Effect::LookAndDelayedDraw { .. }
         | Effect::LookAtRandomHandCardAndDelayedDraw { .. }
         | Effect::ExileTargetGraveyard
+        | Effect::ReturnArtifactsOwnedByTarget
         | Effect::RevealHandDiscardNonland { .. }
         | Effect::NameNonlandAndDiscard
         | Effect::GainControlOfSource => {
