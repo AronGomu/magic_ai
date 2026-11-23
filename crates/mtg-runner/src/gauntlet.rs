@@ -535,6 +535,10 @@ fn jobs(config: &CampaignConfig, catalog: Option<&Catalog>) -> Result<VecDeque<J
         Some(catalog) => crate::matches::Match::new(setup, catalog, &definitions)?,
         None => crate::matches::Match::development(setup, &definitions)?,
     };
+    for (seat, (deck, plan)) in config.decks.iter().zip(&config.plans).enumerate() {
+        crate::session::validate_sideboard_plan(deck, plan)
+            .map_err(|error| format!("seat {} sideboard plan: {error}", seat + 1))?;
+    }
     let mut jobs = VecDeque::new();
     for seed in &config.seeds {
         for chooser in [Player::One, Player::Two] {

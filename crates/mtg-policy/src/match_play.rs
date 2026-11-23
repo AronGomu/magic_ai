@@ -44,6 +44,39 @@ pub struct Rule {
     pub bring_in: Counts,
     pub take_out: Counts,
 }
+impl Rule {
+    pub fn apply(
+        &self,
+        main: &mut Counts,
+        registered_sideboard: &Counts,
+        budget: &mut WorkBudget,
+    ) -> Result<(), String> {
+        for (name, count) in &self.take_out {
+            budget.spend(1)?;
+            if *count == 0 {
+                return Err("zero sideboard plan quantity".into());
+            }
+            let n = main
+                .get_mut(name)
+                .ok_or("sideboard plan removes an absent main-deck card")?;
+            *n = n
+                .checked_sub(*count)
+                .ok_or("sideboard plan removes too many copies")?;
+        }
+        main.retain(|_, n| *n > 0);
+        for (name, count) in &self.bring_in {
+            budget.spend(1)?;
+            if *count == 0 || *count > registered_sideboard.get(name).copied().unwrap_or(0) {
+                return Err("sideboard plan adds unavailable copies".into());
+            }
+            let n = main.entry(name.clone()).or_default();
+            *n = n
+                .checked_add(*count)
+                .ok_or("sideboard plan quantity overflow")?;
+        }
+        Ok(())
+    }
+}
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Plan {
@@ -89,31 +122,7 @@ impl Plan {
                     {
                         continue;
                     }
-                    for (name, count) in &rule.take_out {
-                        budget.spend(1)?;
-                        if *count == 0 {
-                            return Err("zero sideboard plan quantity".into());
-                        }
-                        let n = main
-                            .get_mut(name)
-                            .ok_or("sideboard plan removes an absent main-deck card")?;
-                        *n = n
-                            .checked_sub(*count)
-                            .ok_or("sideboard plan removes too many copies")?;
-                    }
-                    main.retain(|_, n| *n > 0);
-                    for (name, count) in &rule.bring_in {
-                        budget.spend(1)?;
-                        if *count == 0
-                            || *count > view.registered_sideboard.get(name).copied().unwrap_or(0)
-                        {
-                            return Err("sideboard plan adds unavailable copies".into());
-                        }
-                        let n = main.entry(name.clone()).or_default();
-                        *n = n
-                            .checked_add(*count)
-                            .ok_or("sideboard plan quantity overflow")?;
-                    }
+                    rule.apply(&mut main, &view.registered_sideboard, budget)?;
                     break;
                 }
                 Ok(Action::Sideboard { main })

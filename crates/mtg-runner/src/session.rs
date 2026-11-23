@@ -160,6 +160,12 @@ impl<'a> Session<'a> {
         if config.max_games == 0 || config.max_decisions == 0 || config.work_per_decision == 0 {
             return Err("positive deterministic match budgets required".into());
         }
+        for (seat, control) in controls.iter().enumerate() {
+            if matches!(control, Control::Bot) {
+                validate_sideboard_plan(&config.setup.decks[seat], &config.plans[seat])
+                    .map_err(|error| format!("seat {} sideboard plan: {error}", seat + 1))?;
+            }
+        }
         Ok(Self {
             definitions,
             config,
@@ -539,3 +545,18 @@ mod q02_counter_tests;
 
 #[cfg(test)]
 mod q02_cutter_tests;
+
+pub(crate) fn validate_sideboard_plan(
+    deck: &mtg_cards::Deck,
+    plan: &mtg_policy::match_play::Plan,
+) -> Result<(), String> {
+    for rule in &plan.rules {
+        let mut main = deck.main.clone();
+        let mut budget = mtg_policy::WorkBudget {
+            remaining: u64::MAX,
+        };
+        rule.apply(&mut main, &deck.sideboard, &mut budget)?;
+        deck.sideboarded(main).map_err(|error| error.to_string())?;
+    }
+    Ok(())
+}
