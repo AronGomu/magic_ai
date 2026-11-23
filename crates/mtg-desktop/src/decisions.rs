@@ -2187,7 +2187,9 @@ impl Form {
                             {
                                 ui.selectable_value(&mut self.creature_type, name.into(), name);
                             }
-                        });
+                        })
+                        .response
+                        .labelled_by(label.id);
                     let choice = CREATURE_TYPES
                         .iter()
                         .find(|name| name.eq_ignore_ascii_case(self.creature_type.trim()));
