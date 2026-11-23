@@ -26,6 +26,14 @@ case "$scenario" in
             sources=(forge-gui/res/cardsfolder/l/{lilianas_defeat,liliana_vess}.txt)
         fi
         ;;
+    dark-ritual)
+        class=MagicAiDarkRitualTest
+        if [[ "$engine" == xmage ]]; then
+            sources=(Mage.Sets/src/mage/cards/{d/DarkRitual,c/Counterspell,n/Nethergoyf}.java)
+        else
+            sources=(forge-gui/res/cardsfolder/{d/dark_ritual,c/counterspell,n/nethergoyf}.txt)
+        fi
+        ;;
     *) printf 'Unknown probe: %s\n' "$scenario" >&2; exit 2 ;;
 esac
 common=$(git rev-parse --path-format=absolute --git-common-dir)
