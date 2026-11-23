@@ -255,6 +255,7 @@ pub enum Instruction {
         name: String,
     },
     EnterPermanent,
+    UntapSource,
     /// The original ability keeps its source revealed while on the stack (CR 702.49b).
     Ninjutsu {
         destination: Option<Target>,
@@ -2520,6 +2521,15 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                     name,
                     scope,
                 })
+            }
+            Some(Instruction::UntapSource) => {
+                if let Some(source) = s.resolving.as_ref().and_then(|r| r.spell.kind.source())
+                    && let Some(object) = s.state.objects.get_mut(&source)
+                    && object.zone == Zone::Battlefield
+                {
+                    object.untap();
+                }
+                None
             }
             Some(Instruction::EnterPermanent) => {
                 let spell = &s.resolving.as_ref().unwrap().spell;

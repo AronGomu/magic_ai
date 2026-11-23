@@ -75,6 +75,8 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Elemental Eruption",
         "Choke",
         "Back to Basics",
+        "Basalt Monolith",
+        "Grim Monolith",
         "Dragon Elemental",
         "Witch-Blessed Meadow",
         "Thalia, Guardian of Thraben",

@@ -194,6 +194,7 @@ mod suppression_tests {
 pub enum StaticAbility {
     SkipUntapForLandSubtype(BasicLandType),
     SkipUntapForNonbasicLands,
+    SkipOwnUntap,
     DamageCantBePrevented,
     /// Damage dealt by this permanent can't be prevented.
     ThisDamageCantBePrevented,

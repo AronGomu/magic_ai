@@ -578,6 +578,32 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
         );
         defs.set_creature_subtypes("Collector Ouphe", ["Ouphe".into()])
             .expect("registered creature");
+        for (name, cast, untap) in [("Basalt Monolith", 3, 3), ("Grim Monolith", 2, 4)] {
+            defs.insert(
+                name.into(),
+                Definition::Artifact {
+                    cost: ManaCost {
+                        generic: cast,
+                        ..Default::default()
+                    },
+                    mana_ability: Some(ManaAbility {
+                        choices: vec![Mana::Colorless],
+                        amount: 3,
+                        cost: ManaActivationCost::Tap,
+                        damage_controller: 0,
+                    }),
+                    enter_triggers: vec![],
+                    static_abilities: [StaticAbility::SkipOwnUntap].into(),
+                    ability: Some(ArtifactAbility::Pay(TapAbility {
+                        cost: ManaCost {
+                            generic: untap,
+                            ..Default::default()
+                        },
+                        instructions: vec![Instruction::UntapSource],
+                    })),
+                },
+            );
+        }
         defs.insert(
             "Null Rod".into(),
             Definition::Artifact {

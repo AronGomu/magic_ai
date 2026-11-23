@@ -93,12 +93,12 @@ pub struct TapAbility {
 }
 
 impl Definition {
-    /// A printed untargeted nonmana ability with a tap cost.
+    /// A printed untargeted nonmana ability supported by the activation form.
     pub fn tap_ability(&self) -> Option<&TapAbility> {
         match self {
             Self::UtilityLand { tap_ability, .. }
             | Self::Artifact {
-                ability: Some(ArtifactAbility::Tap(tap_ability)),
+                ability: Some(ArtifactAbility::Tap(tap_ability) | ArtifactAbility::Pay(tap_ability)),
                 ..
             } => Some(tap_ability),
             _ => None,
@@ -159,7 +159,7 @@ impl Game<'_> {
         staged: bool,
     ) -> Result<TapAbilityPrompt, Error> {
         self.require_priority(actor)?;
-        let ability = tap_ability(self.definitions, &self.snapshot, actor, source)?;
+        let (ability, _) = tap_ability(self.definitions, &self.snapshot, actor, source)?;
         let available = self.snapshot.mana[actor.index()];
         if !staged && !can_pay(&ability.cost, &available) {
             return Err(Error::Payment);
@@ -196,19 +196,28 @@ fn tap_ability<'a>(
     s: &Snapshot,
     actor: Player,
     source: ObjectId,
-) -> Result<&'a TapAbility, Error> {
+) -> Result<(&'a TapAbility, bool), Error> {
     if s.turn.is_none() {
         return Err(Error::Timing);
     }
-    tap_source(defs, s, actor, source)?;
-    let ability = s
-        .state
-        .faces(&s.state.objects[&source])
-        .definition(defs)
-        .tap_ability()
-        .ok_or(Error::IllegalObject)?;
+    let object = s.state.objects.get(&source).ok_or(Error::Object)?;
+    if object.zone != Zone::Battlefield || object.controller != actor {
+        return Err(Error::IllegalObject);
+    }
+    let definition = s.state.faces(object).definition(defs);
+    let ability = definition.tap_ability().ok_or(Error::IllegalObject)?;
+    let requires_tap = !matches!(
+        definition,
+        Definition::Artifact {
+            ability: Some(ArtifactAbility::Pay(_)),
+            ..
+        }
+    );
+    if requires_tap {
+        tap_source(defs, s, actor, source)?;
+    }
     prohibitions::check_nonmana_activation(defs, s, source)?;
-    Ok(ability)
+    Ok((ability, requires_tap))
 }
 
 pub(super) fn activate_tap_ability(
@@ -218,14 +227,18 @@ pub(super) fn activate_tap_ability(
     source: ObjectId,
     payment: &[u16; 6],
 ) -> Result<(), Error> {
-    let ability = tap_ability(defs, s, actor, source)?;
+    let (ability, requires_tap) = tap_ability(defs, s, actor, source)?;
     let source_card = s.state.objects[&source].card.clone();
     // Funding occurs before the final tap cost. Using the source for mana
     // would leave it unable to pay that cost.
     match mana_payment::prepare(defs, s, actor, &ability.cost, payment, |s| {
-        tap_source(defs, s, actor, source)
+        if requires_tap {
+            tap_source(defs, s, actor, source)
+        } else {
+            Ok(())
+        }
     }) {
-        Err(Error::ManaPaymentPreview(mut prompt)) => {
+        Err(Error::ManaPaymentPreview(mut prompt)) if requires_tap => {
             prompt.mana_sources.retain(|m| m.source != source);
             return Err(Error::ManaPaymentPreview(prompt));
         }
@@ -234,7 +247,9 @@ pub(super) fn activate_tap_ability(
     let object = ObjectId(s.state.next_id);
     s.state.next_id = s.state.next_id.checked_add(1).ok_or(Error::Capacity)?;
     mana_payment::deduct(s, actor, payment);
-    s.state.objects.get_mut(&source).unwrap().tapped = true;
+    if requires_tap {
+        s.state.objects.get_mut(&source).unwrap().tapped = true;
+    }
     s.stack.push(Spell {
         cost_choice: None,
         object,

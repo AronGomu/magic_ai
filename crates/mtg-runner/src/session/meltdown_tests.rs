@@ -84,7 +84,6 @@ fn definitions() -> Definitions {
                 abilities: Default::default(),
             },
         ),
-        ("Basalt Monolith".into(), artifact(3)),
         ("Thran Dynamo".into(), artifact(4)),
         (LATTICE.into(), artifact(6)),
         (

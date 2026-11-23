@@ -984,29 +984,32 @@ fn finish_cleanup(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
     let changed_characteristics = continuous::update_active_turn(s);
     let mut locked_subtypes = BTreeSet::new();
     let mut lock_nonbasics = false;
-    for (_, _, ability) in continuous::battlefield_static_abilities(defs, &s.state) {
+    let mut locked = BTreeSet::new();
+    for (source, _, ability) in continuous::battlefield_static_abilities(defs, &s.state) {
         match ability {
             StaticAbility::SkipUntapForLandSubtype(subtype) => {
                 locked_subtypes.insert(subtype);
             }
             StaticAbility::SkipUntapForNonbasicLands => lock_nonbasics = true,
+            StaticAbility::SkipOwnUntap => {
+                locked.insert(source.id);
+            }
             _ => {}
         }
     }
-    let locked: BTreeSet<_> = if lock_nonbasics || !locked_subtypes.is_empty() {
-        s.state
-            .objects
-            .values()
-            .filter(|o| o.zone == Zone::Battlefield && o.controller == s.active && o.tapped)
-            .filter(|o| {
-                (lock_nonbasics && continuous::nonbasic(defs, &s.state, o.id))
-                    || lands::matches_current(defs, &s.state, o.id, &locked_subtypes)
-            })
-            .map(|o| o.id)
-            .collect()
-    } else {
-        BTreeSet::new()
-    };
+    if lock_nonbasics || !locked_subtypes.is_empty() {
+        locked.extend(
+            s.state
+                .objects
+                .values()
+                .filter(|o| o.zone == Zone::Battlefield && o.controller == s.active && o.tapped)
+                .filter(|o| {
+                    (lock_nonbasics && continuous::nonbasic(defs, &s.state, o.id))
+                        || lands::matches_current(defs, &s.state, o.id, &locked_subtypes)
+                })
+                .map(|o| o.id),
+        );
+    }
     let turn = s.turn.as_mut().unwrap();
     for object in s
         .state

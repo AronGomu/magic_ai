@@ -5,6 +5,7 @@ use crate::CounterKind;
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum ArtifactAbility {
     Tap(TapAbility),
+    Pay(TapAbility),
     LookAndDelayedDraw {
         look: usize,
         draw: usize,
@@ -32,7 +33,10 @@ impl ArtifactAbility {
                 Effect::LookAtRandomHandCardAndDelayedDraw { draw }
             }
             Self::ExileTargetGraveyard => Effect::ExileTargetGraveyard,
-            Self::Tap(_) | Self::LinkedExile { .. } | Self::ExileLinkedGraveyardCards { .. } => {
+            Self::Tap(_)
+            | Self::Pay(_)
+            | Self::LinkedExile { .. }
+            | Self::ExileLinkedGraveyardCards { .. } => {
                 return None;
             }
         })
@@ -198,7 +202,7 @@ impl Game<'_> {
         let defs = self.definitions;
         let s = &self.snapshot;
         let ability = ability(defs, s, actor, source)?;
-        if matches!(ability, ArtifactAbility::Tap(_)) {
+        if matches!(ability, ArtifactAbility::Tap(_) | ArtifactAbility::Pay(_)) {
             return Err(Error::IllegalObject);
         }
         let targeting_source = targeting::Source::ability(defs, s, actor, source);
