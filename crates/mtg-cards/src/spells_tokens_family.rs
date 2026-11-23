@@ -123,6 +123,17 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         );
         defs.insert(
+            "Minor Misstep".into(),
+            Definition::TargetedSpell {
+                cost: ManaCost {
+                    required: [0, 1, 0, 0, 0, 0],
+                    ..Default::default()
+                },
+                timing: SpellTiming::Instant,
+                effect: Effect::CounterSpellWithManaValueAtMost { maximum: 1 },
+            },
+        );
+        defs.insert(
             "Spell Snare".into(),
             Definition::Instant {
                 cost: ManaCost {

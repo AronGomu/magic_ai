@@ -352,6 +352,9 @@ pub enum Effect {
         types: BTreeSet<CardType>,
         token: String,
     },
+    CounterSpellWithManaValueAtMost {
+        maximum: u32,
+    },
     CounterSpellWithManaValue {
         value: u32,
     },
@@ -3322,6 +3325,7 @@ impl<'a> Game<'a> {
                                     | Effect::CounterNoncreatureAndExile
                                     | Effect::CounterSpellByControllerGraveyardSize
                                     | Effect::CounterSpellWithManaValue { .. }
+                                    | Effect::CounterSpellWithManaValueAtMost { .. }
                                     | Effect::CounterCreatureSpellByStats { .. }
                                     | Effect::CounterSpellOfColor { .. }
                                     | Effect::CounterIfColor { .. } => {
@@ -3817,6 +3821,7 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
         | Effect::CounterIfColor { .. }
         | Effect::CounterSpellAndCreateToken { .. }
         | Effect::CounterSpellWithManaValue { .. }
+        | Effect::CounterSpellWithManaValueAtMost { .. }
         | Effect::CounterCreatureSpellByStats { .. }
         | Effect::CounterSpellOfColor { .. } => {
             matches!(target, Target::Object(id)
@@ -3824,6 +3829,10 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
                 && match effect {
                     Effect::CounterSpellAndCreateToken { types, .. } => {
                         !types.is_disjoint(&continuous::types(definitions, &s.state, id))
+                    }
+                    Effect::CounterSpellWithManaValueAtMost { maximum } => {
+                        s.state.objects.get(&id).is_some_and(|object|
+                            s.mana_value(definitions, object) <= *maximum)
                     }
                     Effect::CounterSpellWithManaValue { value } => {
                         s.state.objects.get(&id).is_some_and(|object|

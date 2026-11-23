@@ -468,6 +468,7 @@ enum CounterKind {
     Noncreature,
     CreatureByStats(i32),
     ManaValue(u32),
+    ManaValueAtMost(u32),
     Ability,
     TriggeredOrColorless,
 }
@@ -491,6 +492,13 @@ impl CounterKind {
             }
             Self::ManaValue(value) => {
                 !kind.is_ability() && view.mana_values.get(&spell.object) == Some(&value)
+            }
+            Self::ManaValueAtMost(maximum) => {
+                !kind.is_ability()
+                    && view
+                        .mana_values
+                        .get(&spell.object)
+                        .is_some_and(|value| *value <= maximum)
             }
             Self::CreatureByStats(maximum) => {
                 !kind.is_ability()
@@ -1456,6 +1464,9 @@ impl ControlledPolicy {
                         }
                         Effect::CounterSpellWithManaValue { value } => {
                             Some((name.clone(), CounterKind::ManaValue(*value)))
+                        }
+                        Effect::CounterSpellWithManaValueAtMost { maximum } => {
+                            Some((name.clone(), CounterKind::ManaValueAtMost(*maximum)))
                         }
                         Effect::CounterCreatureSpellByStats { maximum } => {
                             Some((name.clone(), CounterKind::CreatureByStats(*maximum)))
