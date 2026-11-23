@@ -1370,8 +1370,11 @@ impl ControlledPolicy {
                         | Definition::ReplicateSpell { effect, .. } => effect,
                         _ => return None,
                     };
-                    (matches!(effect, Effect::DamageToCreatureOrPlaneswalker { .. })
-                        || matches!(effect, Effect::DestroyPermanentWithTypes { types, .. }
+                    (matches!(
+                        effect,
+                        Effect::DamageToCreatureOrPlaneswalker { .. }
+                            | Effect::DestroyColoredCreatureOrPlaneswalker { .. }
+                    ) || matches!(effect, Effect::DestroyPermanentWithTypes { types, .. }
                             if types.len() == 2 && types.contains(&CardType::Creature)
                                 && types.contains(&CardType::Planeswalker)))
                     .then_some(name.clone())

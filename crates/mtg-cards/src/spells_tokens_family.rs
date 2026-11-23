@@ -45,6 +45,21 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             );
         }
         defs.insert(
+            "Liliana's Defeat".into(),
+            Definition::TargetedSpell {
+                cost: ManaCost {
+                    required: [0, 0, 1, 0, 0, 0],
+                    ..Default::default()
+                },
+                timing: SpellTiming::Sorcery,
+                effect: Effect::DestroyColoredCreatureOrPlaneswalker {
+                    color: Color::Black,
+                    life_loss_for_planeswalker_subtype: "Liliana".into(),
+                    life_loss: 3,
+                },
+            },
+        );
+        defs.insert(
             "Bloodchief's Thirst".into(),
             Definition::TargetedKickerSpell {
                 cost: ManaCost {

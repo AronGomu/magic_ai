@@ -944,6 +944,22 @@ pub(super) fn colors(defs: &Definitions, state: &State, id: ObjectId) -> BTreeSe
         .map(|v| v.colors)
         .unwrap_or_else(|| state.faces(&state.objects[&id]).colors(defs))
 }
+pub(super) fn has_planeswalker_subtype(
+    defs: &Definitions,
+    state: &State,
+    id: ObjectId,
+    subtype: &str,
+) -> bool {
+    if let Some(value) = current(defs, state, id) {
+        return value.types.contains(&CardType::Planeswalker) && value.subtypes.contains(subtype);
+    }
+    matches!(
+        state.faces(&state.objects[&id]).definition(defs),
+        Definition::PlaneswalkerBackFace { subtype: printed, .. }
+            | Definition::Planeswalker { subtype: Some(printed), .. } if printed == subtype
+    )
+}
+
 pub(super) fn nonbasic(defs: &Definitions, state: &State, id: ObjectId) -> bool {
     current(defs, state, id)
         .map(|v| v.is_nonbasic_land())

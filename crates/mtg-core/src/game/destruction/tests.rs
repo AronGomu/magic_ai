@@ -638,3 +638,90 @@ fn conditional_enchantment_life_loss_uses_current_types_and_actual_destruction()
         assert_eq!(zone(&g, "technique"), Some(Zone::Graveyard));
     }
 }
+
+#[test]
+fn colored_removal_checks_current_color_and_uses_the_liliana_subtype_and_controller() {
+    let mut defs = defs();
+    let cost = ManaCost {
+        required: [0, 0, 1, 0, 0, 0],
+        ..Default::default()
+    };
+    defs.insert(
+        "defeat".into(),
+        Definition::TargetedSpell {
+            cost: ManaCost::default(),
+            timing: SpellTiming::Sorcery,
+            effect: Effect::DestroyColoredCreatureOrPlaneswalker {
+                color: Color::Black,
+                life_loss_for_planeswalker_subtype: "Liliana".into(),
+                life_loss: 3,
+            },
+        },
+    );
+    for (name, subtype, cost) in [
+        ("walker", "Liliana", cost.clone()),
+        ("Liliana in name only", "Ashiok", cost),
+        ("off-color", "Liliana", ManaCost::default()),
+    ] {
+        defs.insert(
+            name.into(),
+            Definition::Planeswalker {
+                subtype: Some(subtype.into()),
+                cost,
+                loyalty: 3,
+                static_abilities: Default::default(),
+            },
+        );
+    }
+    defs.insert(
+        "recolor".into(),
+        Definition::Instant {
+            cost: ManaCost::default(),
+            effect: Effect::ChangeCharacteristics {
+                target_type: Some(CardType::Planeswalker),
+                changes: vec![layers::Change::Colors([Color::Blue].into())],
+                duration: continuous::Duration::UntilCleanup,
+            },
+        },
+    );
+    for (card, controller, recolor, expected_life) in [
+        ("walker", B, false, [20, 17]),
+        ("walker", A, false, [17, 20]),
+        ("Liliana in name only", B, false, [20, 20]),
+        ("walker", B, true, [20, 20]),
+    ] {
+        let mut setup = setup(&[(card, controller), ("off-color", B)]);
+        setup.objects[0].card = "defeat".into();
+        setup.objects.push(SetupObject {
+            card: "recolor".into(),
+            owner: B,
+            zone: Zone::Hand,
+        });
+        let mut game = Game::with_turns(&defs, &setup).unwrap();
+        let cast = |spell, target| Action::Cast {
+            spell: ObjectId(spell),
+            target: Target::Object(ObjectId(target)),
+            payment: [0; 6],
+        };
+        assert_eq!(
+            game.cast_prompt(A, ObjectId(1)).unwrap().targets,
+            [Target::Object(ObjectId(2))]
+        );
+        assert_eq!(game.act(A, &cast(1, 3)), Err(Error::Target));
+        game.act(A, &cast(1, 2)).unwrap();
+        if recolor {
+            game.act(A, &Action::Pass).unwrap();
+            game.act(B, &cast(4, 2)).unwrap();
+            resolve(&mut game);
+        }
+        resolve(&mut game);
+        assert_eq!(game.snapshot.state.life, expected_life);
+        let expected_zone = if recolor {
+            Zone::Battlefield
+        } else {
+            Zone::Graveyard
+        };
+        assert_eq!(zone(&game, card), Some(expected_zone));
+        assert_eq!(zone(&game, "off-color"), Some(Zone::Battlefield));
+    }
+}

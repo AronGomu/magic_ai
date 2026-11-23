@@ -272,6 +272,11 @@ pub enum Effect {
         maximum_mana_value: Option<u32>,
     },
     /// Destroy an opposing permanent of any listed type, then lose life equal to its mana value.
+    DestroyColoredCreatureOrPlaneswalker {
+        color: Color,
+        life_loss_for_planeswalker_subtype: String,
+        life_loss: u32,
+    },
     DestroyOpponentPermanentAndLoseLife {
         types: BTreeSet<CardType>,
     },
@@ -3003,6 +3008,26 @@ impl<'a> Game<'a> {
                                             ],
                                         );
                                     }
+                                    Effect::DestroyColoredCreatureOrPlaneswalker {
+                                        life_loss_for_planeswalker_subtype,
+                                        life_loss,
+                                        ..
+                                    } => {
+                                        let Target::Object(id) = target else {
+                                            unreachable!()
+                                        };
+                                        let controller = s.state.objects[&id].controller;
+                                        let loses_life = continuous::has_planeswalker_subtype(
+                                            self.definitions,
+                                            &s.state,
+                                            id,
+                                            &life_loss_for_planeswalker_subtype,
+                                        );
+                                        destruction::destroy(self.definitions, s, &[id])?;
+                                        if loses_life {
+                                            life::lose(s, controller, life_loss)?;
+                                        }
+                                    }
                                     Effect::DestroyOpponentPermanentAndLoseLife { .. } => {
                                         let Target::Object(id) = target else {
                                             unreachable!()
@@ -3632,6 +3657,14 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
             if characteristics::creature_subtypes(definitions, &s.state, id).is_some_and(|types|
                 !types.iter().any(|kind| matches!(kind.as_str(),
                     "Assassin" | "Mercenary" | "Pirate" | "Rogue" | "Warlock")))),
+        Effect::DestroyColoredCreatureOrPlaneswalker { color, .. } => {
+            matches!(target, Target::Object(id) if s.state.objects.get(&id).is_some_and(|object| {
+                object.zone == Zone::Battlefield
+                    && continuous::colors(definitions, &s.state, id).contains(color)
+                    && continuous::types(definitions, &s.state, id).iter().any(|kind|
+                        matches!(kind, CardType::Creature | CardType::Planeswalker))
+            }))
+        }
         Effect::DestroyPermanentWithTypes {
             types,
             maximum_mana_value,
