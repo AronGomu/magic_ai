@@ -29,3 +29,10 @@ The Rust, audit, and Clippy logs and replay artifacts are in
 `artifacts/stern-scolding-PHS2Ka`. Pinned Forge and XMage comparisons,
 desktop acceptance, independent review, admission, and campaign
 qualification remain open.
+
+The 4/2 branch now submits the staged cast through the ordinary
+Generalist in both seats. The Session asserts the exact one-blue-mana
+transaction and verifies that its decision is preserved in replay.
+The 2/4 branch still exercises human submission. Both tests and all
+eight strict recordings passed after the funding planner update.
+Evidence is under `artifacts/stern-scolding-generalist-VpgOkZ`.

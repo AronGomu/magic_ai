@@ -50,7 +50,11 @@ fn stern_scolding_checks_either_stat_and_replays_both_seats() {
                     session.query_cast(caster, Id(2)).targets,
                     [Target::Object(target)]
                 );
-                session.act(scold(target));
+                if name == "toughness" {
+                    session.bot(&scold(target));
+                } else {
+                    session.act(scold(target));
+                }
                 session.pair();
             } else {
                 session.reject(caster, revision, scold(target));
