@@ -123,6 +123,33 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         );
         defs.insert(
+            "Empty the Warrens".into(),
+            Definition::StormSpell {
+                cost: ManaCost {
+                    generic: 3,
+                    required: [0, 0, 0, 1, 0, 0],
+                    ..Default::default()
+                },
+                timing: SpellTiming::Sorcery,
+                instructions: vec![Instruction::CreateTokens {
+                    token: "Goblin Token".into(),
+                    count: 2,
+                }],
+            },
+        );
+        defs.insert(
+            "Grapeshot".into(),
+            Definition::TargetedStormSpell {
+                cost: ManaCost {
+                    generic: 1,
+                    required: [0, 0, 0, 1, 0, 0],
+                    ..Default::default()
+                },
+                timing: SpellTiming::Sorcery,
+                effect: Effect::Damage { amount: 1 },
+            },
+        );
+        defs.insert(
             "Weather the Storm".into(),
             Definition::StormSpell {
                 cost: ManaCost {

@@ -136,3 +136,84 @@ fn weather_the_storm_copies_once_for_each_prior_cast_in_both_seats() {
         game.replay_to("WEATHER_THE_STORM_EVIDENCE_DIR");
     }
 }
+
+#[test]
+fn red_storm_spells_copy_tokens_or_retarget_damage_in_both_seats() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    for caster in [Player::One, Player::Two] {
+        let opponent = caster.opponent();
+        for token_spell in [false, true] {
+            let name = if token_spell {
+                "Empty the Warrens"
+            } else {
+                "Grapeshot"
+            };
+            let mut objects = vec![object(name, caster, Hand), object(BOLT, caster, Hand)];
+            objects.extend((0..5).map(|_| object("Mountain", caster, Battlefield)));
+            let mut game = Fixture::new(
+                &defs,
+                &format!("red-storm-{caster:?}-tokens-{token_spell}"),
+                caster,
+                [20; 2],
+                objects,
+            );
+            game.act(staged(
+                cast(2, Target::Player(opponent), RED),
+                vec![use_mana(3, Mana::Red)],
+            ));
+            game.pair();
+            let amount = if token_spell { 4 } else { 2 };
+            let payment = [0, 0, 0, amount, 0, 0];
+            let cast = if token_spell {
+                Action::CastSpell {
+                    spell: Id(1),
+                    payment,
+                }
+            } else {
+                cast(1, Target::Player(opponent), payment)
+            };
+            game.act(staged(
+                cast,
+                (4..4 + u64::from(amount))
+                    .map(|id| use_mana(id, Mana::Red))
+                    .collect(),
+            ));
+            assert!(game.view(caster).stack[1].kind.is_ability());
+            game.pair();
+            if !token_spell {
+                assert!(matches!(
+                    game.0.observe(caster).unwrap().prompt,
+                    Some(Prompt::Resolution(ResolutionPrompt::CopyTarget { .. }))
+                ));
+                game.act(Action::Resolve {
+                    choice: ResolutionChoice::CopyTarget {
+                        target: Some(Target::Player(caster)),
+                    },
+                });
+            }
+            assert_eq!(game.view(caster).stack.len(), 2);
+            game.pair();
+            assert_eq!(
+                public(&game.view(caster), "Goblin Token", Battlefield),
+                if token_spell { 2 } else { 0 }
+            );
+            game.pair();
+            let view = game.view(caster);
+            assert!(view.stack.is_empty());
+            assert_eq!(public(&view, name, Graveyard), 1);
+            assert_eq!(
+                public(&view, "Goblin Token", Battlefield),
+                if token_spell { 4 } else { 0 }
+            );
+            assert_eq!(
+                view.state.life[caster.index()],
+                if token_spell { 20 } else { 19 }
+            );
+            assert_eq!(
+                view.state.life[opponent.index()],
+                if token_spell { 17 } else { 16 }
+            );
+            game.replay_to("RED_STORM_EVIDENCE_DIR");
+        }
+    }
+}
