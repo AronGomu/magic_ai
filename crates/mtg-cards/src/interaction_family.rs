@@ -734,6 +734,16 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         );
         defs.insert(
+            "Nature's Claim".into(),
+            Definition::Instant {
+                cost: ManaCost {
+                    required: [0, 0, 0, 0, 1, 0],
+                    ..Default::default()
+                },
+                effect: Effect::DestroyArtifactOrEnchantmentAndGrantLife { amount: 4 },
+            },
+        );
+        defs.insert(
             "Disenchant".into(),
             Definition::Instant {
                 cost: ManaCost {

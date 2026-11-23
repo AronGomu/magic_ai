@@ -996,3 +996,6 @@ mod izzet_charm;
 
 #[path = "rip_apart_tests.rs"]
 mod rip_apart;
+
+#[path = "natures_claim_tests.rs"]
+mod natures_claim;
