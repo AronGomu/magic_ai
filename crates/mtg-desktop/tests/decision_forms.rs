@@ -131,6 +131,120 @@ fn click(h: &mut Harness<'_, FormState>, role: Role, label: &str) {
 }
 
 #[test]
+fn flare_of_malice_forms_separate_the_cast_cost_from_the_opponents_choice() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    for caster in [Player::One, Player::Two] {
+        let opponent = caster.opponent();
+        let spell = ObjectId(1);
+        let case = Case {
+            schema: 5,
+            flow: Flow::Turns,
+            name: format!("flare-of-malice-form-{caster:?}"),
+            source: Source {
+                engine: "project-original".into(),
+                revision: "C03 Flare of Malice v1".into(),
+                file: file!().into(),
+                method: "flare_of_malice_forms".into(),
+                license: "project".into(),
+            },
+            setup: Some(Setup {
+                active: caster,
+                life: [20; 2],
+                objects: [
+                    ("Flare of Malice", caster, Zone::Hand),
+                    ("Orcish Bowmasters", caster, Zone::Battlefield),
+                    ("Grizzly Bears", caster, Zone::Battlefield),
+                    ("Grizzly Bears", opponent, Zone::Battlefield),
+                    ("Brazen Borrower", opponent, Zone::Battlefield),
+                    ("Chandra, Chill of Compliance", opponent, Zone::Battlefield),
+                ]
+                .into_iter()
+                .map(|(card, owner, zone)| SetupObject {
+                    card: card.into(),
+                    owner,
+                    zone,
+                })
+                .collect(),
+            }),
+            opening: None,
+            random_outcomes: vec![],
+            decisions: [
+                (
+                    caster,
+                    Action::CastSpellPaid {
+                        spell,
+                        payment: CastPayment::Alternative(AlternativePayment::SacrificeCreature {
+                            creature: ObjectId(2),
+                        }),
+                    },
+                ),
+                (caster, Action::Pass),
+                (opponent, Action::Pass),
+                (
+                    opponent,
+                    Action::Resolve {
+                        choice: ResolutionChoice::SacrificePermanent {
+                            permanent: ObjectId(5),
+                        },
+                    },
+                ),
+            ]
+            .into_iter()
+            .map(|(actor, action)| Decision { actor, action })
+            .collect(),
+            assertions: vec![],
+        };
+        exercise_case(
+            &case.name,
+            &case,
+            &defs,
+            0,
+            |game, actor| {
+                Prompt::SpellCast(
+                    game.spell_cast_prompt_for_payment(actor, spell, true)
+                        .unwrap(),
+                )
+            },
+            |h| {
+                click(h, Role::CheckBox, "Use alternative cost");
+                h.get_by_label("Sacrifice a nontoken black creature you control");
+                assert!(
+                    h.query_by_role_and_label(Role::RadioButton, "Grizzly Bears")
+                        .is_none()
+                );
+                click(h, Role::Button, "Continue to payment");
+                assert!(h.state().output.is_none());
+                click(h, Role::RadioButton, "Orcish Bowmasters");
+                click(h, Role::Button, "Cast spell");
+            },
+            true,
+        );
+        exercise_case(
+            &case.name,
+            &case,
+            &defs,
+            3,
+            |game, actor| Prompt::Resolution(game.resolution_prompt(actor).unwrap().unwrap()),
+            |h| {
+                h.get_by_label(
+                    "Choose a creature or planeswalker with the greatest mana value to sacrifice",
+                );
+                h.get_by_role_and_label(Role::RadioButton, "Chandra, Chill of Compliance (#6)");
+                assert!(
+                    h.query_by_role_and_label(Role::RadioButton, "Grizzly Bears (#4)")
+                        .is_none()
+                );
+                click(h, Role::Button, "Sacrifice");
+                assert!(h.state().output.is_none());
+                click(h, Role::RadioButton, "Brazen Borrower (#5)");
+                click(h, Role::Button, "Sacrifice");
+            },
+            true,
+        );
+    }
+}
+
+#[test]
 fn cabal_therapy_form_requires_target_sacrifice_and_later_nonland_name_in_both_seats() {
     let defs = mtg_cards::turn_scenario_definitions();
     for actor in [Player::One, Player::Two] {

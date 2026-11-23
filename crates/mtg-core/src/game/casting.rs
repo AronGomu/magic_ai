@@ -44,6 +44,9 @@ pub enum AlternativeCost {
         life: u16,
         land_type: BasicLandType,
     },
+    SacrificeNontokenCreature {
+        color: Color,
+    },
     FlashbackSacrificeCreature,
     OpponentGainsLifeIfLandType {
         life: u16,
@@ -56,6 +59,7 @@ pub enum AlternativePayment {
     ReturnLand { land: ObjectId },
     WithoutManaCost,
     PayLife,
+    SacrificeCreature { creature: ObjectId },
     FlashbackSacrificeCreature { creature: ObjectId },
     OpponentGainsLife,
 }
@@ -126,6 +130,10 @@ pub enum AlternativePrompt {
     WithoutManaCost,
     PayLife {
         life: u16,
+    },
+    SacrificeNontokenCreature {
+        color: Color,
+        candidates: Vec<ObjectId>,
     },
     FlashbackSacrificeCreature {
         candidates: Vec<ObjectId>,
@@ -415,6 +423,16 @@ pub(super) fn alternative_prompt(
             (life::can_pay(defs, s, actor, u32::from(*life))
                 && controls_land_type(defs, s, actor, *land_type))
             .then_some(AlternativePrompt::PayLife { life: *life })
+        }
+        AlternativeCost::SacrificeNontokenCreature { color } => {
+            let candidates: Vec<_> =
+                resolution::sacrifice_candidates(defs, s, actor, SacrificeFilter::NontokenCreature)
+                    .filter(|&id| continuous::colors(defs, &s.state, id).contains(color))
+                    .collect();
+            (!candidates.is_empty()).then_some(AlternativePrompt::SacrificeNontokenCreature {
+                color: *color,
+                candidates,
+            })
         }
         AlternativeCost::FlashbackSacrificeCreature => {
             let candidates: Vec<_> = resolution::controlled_creatures(defs, s, actor).collect();
@@ -1261,6 +1279,7 @@ pub(super) fn pay_cost_from(
         Some(
             AlternativePayment::ExileCard { .. }
             | AlternativePayment::ReturnLand { .. }
+            | AlternativePayment::SacrificeCreature { .. }
             | AlternativePayment::FlashbackSacrificeCreature { .. },
         )
         | None => (0, None),
@@ -1276,6 +1295,7 @@ pub(super) fn pay_cost_from(
             Some(
                 payment @ (AlternativePayment::ExileCard { .. }
                 | AlternativePayment::ReturnLand { .. }
+                | AlternativePayment::SacrificeCreature { .. }
                 | AlternativePayment::FlashbackSacrificeCreature { .. }),
             ) => alternative_move(defs, s, actor, spell, alternative_cost, payment).map(Some),
             Some(
@@ -1334,6 +1354,10 @@ fn alternative_move(
             Ok((*land, ZoneCost::ReturnToHand, 0))
         }
         (
+            AlternativePayment::SacrificeCreature { creature },
+            AlternativePrompt::SacrificeNontokenCreature { candidates, .. },
+        )
+        | (
             AlternativePayment::FlashbackSacrificeCreature { creature },
             AlternativePrompt::FlashbackSacrificeCreature { candidates, .. },
         ) if candidates.contains(creature) => Ok((*creature, ZoneCost::Sacrifice, 0)),

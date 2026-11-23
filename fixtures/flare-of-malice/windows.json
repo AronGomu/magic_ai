@@ -1,0 +1,74 @@
+[
+  {
+    "name": "mana-planeswalker",
+    "payment": "mana",
+    "caster_battlefield": ["Swamp", "Swamp", "Island", "Island", "Orcish Bowmasters"],
+    "opponent_battlefield": ["Grizzly Bears", "Blood Moon", "Chandra, Chill of Compliance"],
+    "cost_candidates": ["Orcish Bowmasters"],
+    "candidates": ["Chandra, Chill of Compliance"],
+    "sacrifice": "Chandra, Chill of Compliance"
+  },
+  {
+    "name": "sacrifice-tie",
+    "payment": "sacrifice",
+    "caster_battlefield": ["Orcish Bowmasters", "Grizzly Bears", "Swamp"],
+    "opponent_battlefield": ["Grizzly Bears", "Brazen Borrower", "Chandra, Chill of Compliance"],
+    "cost_candidates": ["Orcish Bowmasters"],
+    "candidates": ["Brazen Borrower", "Chandra, Chill of Compliance"],
+    "sacrifice": "Brazen Borrower"
+  },
+  {
+    "name": "sacrifice-countered",
+    "payment": "sacrifice",
+    "caster_battlefield": ["Orcish Bowmasters"],
+    "opponent_battlefield": ["Chandra, Chill of Compliance", "Island", "Island"],
+    "cost_candidates": ["Orcish Bowmasters"],
+    "response": "Counterspell",
+    "candidates": []
+  },
+  {
+    "name": "sacrifice-after-bounce",
+    "payment": "sacrifice",
+    "off_turn": true,
+    "caster_battlefield": ["Orcish Bowmasters"],
+    "opponent_battlefield": ["Kaito, Bane of Nightmares", "Karakas", "Hogaak, Arisen Necropolis", "Grizzly Bears"],
+    "cost_candidates": ["Orcish Bowmasters"],
+    "response": "Karakas",
+    "candidates": ["Kaito, Bane of Nightmares"],
+    "sacrifice": "Kaito, Bane of Nightmares"
+  },
+  {
+    "name": "mana-empty",
+    "payment": "mana",
+    "caster_battlefield": ["Swamp", "Swamp", "Island", "Island", "Hogaak, Arisen Necropolis"],
+    "opponent_battlefield": ["Island", "Mishra's Bauble"],
+    "cost_candidates": ["Hogaak, Arisen Necropolis"],
+    "candidates": []
+  },
+  {
+    "name": "sacrifice-token",
+    "payment": "sacrifice",
+    "caster_battlefield": ["Orcish Bowmasters"],
+    "opponent_battlefield": ["Fish Token"],
+    "cost_candidates": ["Orcish Bowmasters"],
+    "candidates": ["Fish Token"],
+    "sacrifice": "Fish Token"
+  },
+  {
+    "name": "sacrifice-replacement",
+    "payment": "sacrifice",
+    "caster_battlefield": ["Orcish Bowmasters"],
+    "opponent_battlefield": ["Dauthi Voidwalker", "Brazen Borrower"],
+    "cost_candidates": ["Orcish Bowmasters"],
+    "candidates": ["Brazen Borrower"],
+    "sacrifice": "Brazen Borrower"
+  },
+  {
+    "name": "blocked",
+    "payment": "blocked",
+    "caster_battlefield": ["Swamp", "Grizzly Bears"],
+    "opponent_battlefield": ["Orcish Bowmasters"],
+    "cost_candidates": [],
+    "candidates": []
+  }
+]

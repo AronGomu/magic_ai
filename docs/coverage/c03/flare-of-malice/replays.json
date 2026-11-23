@@ -1,0 +1,13 @@
+{
+  "checkpoints": 152,
+  "desktop_inspections": 26,
+  "desktop_perspectives": 304,
+  "engine_source_hash": "cf867253dadb969ee58d9442ea391c0fc91b2676cfb3fa97c62547551f45e14a",
+  "recordings": 26,
+  "rejected_by_both_cli_readers": [
+    "altered-seat-two-observation",
+    "below-maximum",
+    "nonblack-alternative"
+  ],
+  "stock_definitions_content_hash": "26b3f21b2fa7e0eb7a2c7454bed5e5894c13124cf1ad30e71aca420c26cb7523"
+}

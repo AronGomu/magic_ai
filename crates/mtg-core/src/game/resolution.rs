@@ -23,14 +23,19 @@ pub enum SacrificeFilter {
     NontokenCreature,
     CreatureToken,
     Planeswalker,
+    GreatestManaValueCreatureOrPlaneswalker,
 }
 
 impl SacrificeFilter {
+    /// Check type and token status before applying any mana value ranking.
     pub fn matches(self, types: &BTreeSet<CardType>, token: bool) -> bool {
         match self {
             Self::NontokenCreature => !token && types.contains(&CardType::Creature),
             Self::CreatureToken => token && types.contains(&CardType::Creature),
             Self::Planeswalker => types.contains(&CardType::Planeswalker),
+            Self::GreatestManaValueCreatureOrPlaneswalker => {
+                types.contains(&CardType::Creature) || types.contains(&CardType::Planeswalker)
+            }
         }
     }
 }
@@ -2788,16 +2793,25 @@ fn can_keep(
     continuous::types(defs, &s.state, id).is_disjoint(excluded_types)
 }
 
-fn sacrifice_candidates<'a>(
+pub(super) fn sacrifice_candidates<'a>(
     defs: &'a Definitions,
     s: &'a Snapshot,
     actor: Player,
     filter: SacrificeFilter,
 ) -> impl Iterator<Item = ObjectId> + 'a {
-    controlled_permanents(s, actor)
-        .filter(move |object| {
-            filter.matches(&continuous::types(defs, &s.state, object.id), object.token)
-        })
+    let eligible = controlled_permanents(s, actor).filter(move |object| {
+        filter.matches(&continuous::types(defs, &s.state, object.id), object.token)
+    });
+    let greatest = if filter == SacrificeFilter::GreatestManaValueCreatureOrPlaneswalker {
+        eligible
+            .clone()
+            .map(|object| s.mana_value(defs, object))
+            .max()
+    } else {
+        None
+    };
+    eligible
+        .filter(move |object| greatest.is_none_or(|value| s.mana_value(defs, object) == value))
         .map(|object| object.id)
 }
 
@@ -2811,7 +2825,10 @@ pub(super) fn controlled_creatures<'a>(
         .filter(move |&id| continuous::types(defs, &s.state, id).contains(&CardType::Creature))
 }
 
-fn controlled_permanents(s: &Snapshot, actor: Player) -> impl Iterator<Item = &crate::Object> {
+fn controlled_permanents(
+    s: &Snapshot,
+    actor: Player,
+) -> impl Iterator<Item = &crate::Object> + Clone {
     s.state
         .objects
         .values()

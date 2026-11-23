@@ -357,6 +357,7 @@ pub struct ControlledPolicy {
     nonbasic_damage: std::collections::BTreeMap<String, u16>,
     artifact_sweeps: std::collections::BTreeSet<String>,
     life_cost_creature_sweeps: std::collections::BTreeSet<String>,
+    untargeted_sacrifices: std::collections::BTreeMap<String, SacrificeFilter>,
     modes: std::collections::BTreeMap<String, Vec<Effect>>,
     types: std::collections::BTreeMap<String, std::collections::BTreeSet<CardType>>,
     opening: LandCountPolicy,
@@ -634,15 +635,7 @@ impl ControlledPolicy {
                     .is_some_and(|value| u32::from(value) <= *maximum))
             }
             Effect::EachOpponentSacrifices { filter } => {
-                budget.spend(view.state.public_objects.len() as u64)?;
-                Ok(view.state.public_objects.iter().any(|object| {
-                    object.zone == mtg_core::Zone::Battlefield
-                        && object.controller == view.state.actor.opponent()
-                        && view
-                            .characteristics
-                            .get(&object.id)
-                            .is_some_and(|current| filter.matches(&current.types, object.token))
-                }))
+                Self::opponent_has_sacrifice(view, *filter, budget)
             }
             _ => Ok(!self.modal_targets(view, effect, budget)?.is_empty()),
         }
@@ -686,6 +679,9 @@ impl ControlledPolicy {
         if self.life_cost_creature_sweeps.contains(name) {
             return Ok(Self::creature_sweep_x(view, u16::MAX, budget)?.is_some());
         }
+        if let Some(&filter) = self.untargeted_sacrifices.get(name) {
+            return Self::opponent_has_sacrifice(view, filter, budget);
+        }
         let Some(amount_per_land) = self.nonbasic_damage.get(name) else {
             return Ok(true);
         };
@@ -702,6 +698,22 @@ impl ControlledPolicy {
         Ok(damage[actor.opponent().index()] > 0
             && view.state.life[actor.index()] > 0
             && damage[actor.index()] < view.state.life[actor.index()] as u64)
+    }
+
+    fn opponent_has_sacrifice(
+        view: &View,
+        filter: SacrificeFilter,
+        budget: &mut WorkBudget,
+    ) -> Result<bool, String> {
+        budget.spend(view.state.public_objects.len() as u64)?;
+        Ok(view.state.public_objects.iter().any(|object| {
+            object.zone == mtg_core::Zone::Battlefield
+                && object.controller == view.state.actor.opponent()
+                && view
+                    .characteristics
+                    .get(&object.id)
+                    .is_some_and(|current| filter.matches(&current.types, object.token))
+        }))
     }
 
     fn opposing_artifact_threshold(
@@ -1351,6 +1363,21 @@ impl ControlledPolicy {
                             if types.len() == 2 && types.contains(&CardType::Creature)
                                 && types.contains(&CardType::Planeswalker)))
                     .then_some(name.clone())
+                })
+                .collect(),
+            untargeted_sacrifices: definitions
+                .iter()
+                .filter_map(|(name, definition)| {
+                    let instructions = match definition {
+                        Definition::Spell { instructions, .. }
+                        | Definition::AlternativeSpell { instructions, .. } => instructions,
+                        _ => return None,
+                    };
+                    let [Instruction::EachOpponentSacrifices { filter }] = instructions.as_slice()
+                    else {
+                        return None;
+                    };
+                    Some((name.clone(), *filter))
                 })
                 .collect(),
             nonbasic_lands: definitions

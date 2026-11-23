@@ -1,0 +1,249 @@
+{
+  "base_commit": "eabe911567a3b4c9a17ebc8211fb08c93550768a",
+  "changes_after_engine_comparison": "Only the live catalogue size assertion in family_registration.rs changed.",
+  "draft_failures": {
+    "first XMage adapter": "Its Java source used post-Java-8 syntax. The adapter was adjusted to the pinned target, then the native test suite passed.",
+    "first registration regression": "The live registry size assertion expected 195 entries. It was changed to 196 in the regression commit.",
+    "initial Rust window": "The harness requested a mana-ability step for a zero-mana sacrifice. It now submits the zero-mana alternative directly and stages the taxed one."
+  },
+  "evidence_sha256": {
+    "comparison.json": "a778a17edabd984b0ba8f01802d160fa3a10c40052edf00a152aec2e09681394",
+    "identity-a01.json": "787b3fbf4a4cd8b5bec0fa2dbcbcd8532027684b5d63fac8b7eb19b8d4c6573f",
+    "raw.tar.gz": "c5b3f419cb54ce0ad0c6d8120605996231c36f6d5cb25c42c43de7c768aca691",
+    "replays.json": "d6db0a4140f9c18c2e4b9e7d85df8d86b508f774759dc23e8a74ec999d618830"
+  },
+  "focus_isolation": {
+    "build_lock": "Git-common magic-ai-serial-build.lock",
+    "form_input": "In-memory egui with application-local AccessKit",
+    "host_display_session_variables_cleared": true,
+    "manual_desktop_session": false,
+    "test_surface": "Headless JVMs and CLI readers, private Unix socket for the development worker"
+  },
+  "native": {
+    "forge": {
+      "adapter_sha256": "35525c9b1a80c6c92dc034eddc50b25b3c4e33c6c50532e6421bae4123281fab",
+      "fixture_sha256": "614268f3e31a665e84530442283f75d4fa558d80f53d36d2a15dd54250c11197",
+      "java": "openjdk version \"27\" 2026-09-15",
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "projected_matches": 16,
+      "reference_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "reference_revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "related_originals_passed": 3,
+      "selectors": "MagicAiFlareOfMaliceTest,AiSacrificeDecisionTest",
+      "tested_commit": "55d2e2fe6fb1525e9e2e2ec942645284197b4cdc"
+    },
+    "xmage": {
+      "adapter_sha256": "42cff3bffa52687b55f0047317f10e291e49d289cd08c04c27069850695d9070",
+      "fixture_sha256": "614268f3e31a665e84530442283f75d4fa558d80f53d36d2a15dd54250c11197",
+      "java": "openjdk version \"27\" 2026-09-15",
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "projected_matches": 16,
+      "reference_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "reference_revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "related_originals_passed": 6,
+      "selectors": "MagicAiFlareOfMaliceTest,SacrificeTargetCostTest,AbilityPickerTest#test_RealGame_ActivatedAbilities_All",
+      "tested_commit": "55d2e2fe6fb1525e9e2e2ec942645284197b4cdc"
+    }
+  },
+  "qualification": {
+    "a01_campaign_qualified": false,
+    "live_desktop_accepted": false,
+    "production_play_admitted": false,
+    "whole_card_review_complete": false
+  },
+  "regression_commit": "397e78548a89bc3e0245bb48729174fb84a5986f",
+  "regression_tree": "f5e7d40fb811ccbf98ac7060bb272501f4f6a52b",
+  "rust": {
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "commands": {
+      "binaries": {
+        "command": "cargo build --offline --locked -p mtg-desktop -p mtg-runner --bins",
+        "exit": 0,
+        "log_sha256": "5f14e8cb580c15738515a59040d7ebaa4f1582ef7cb2b125caaa8945ebe60b27",
+        "run": "rust"
+      },
+      "cards-policy-replay": {
+        "command": "cargo test --offline --locked -p mtg-cards -p mtg-policy -p mtg-replay --tests",
+        "exit": 0,
+        "log_sha256": "8f13a71bacf1ceb238ec3af1e6e001ba5539e926d7218eafa48d67e891e4f743",
+        "run": "rust-guard",
+        "tests": {
+          "ignored": 0,
+          "passed": 273
+        }
+      },
+      "catalogue-base": {
+        "command": "catalogue /var/tmp/flare-rust.vxuAUw/base/target /var/tmp/flare-rust.vxuAUw/base-catalogue /var/tmp/flare-validation.E2DeE2/rust-final/base-catalogue.txt",
+        "exit": 0,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "run": "rust"
+      },
+      "catalogue-base-build": {
+        "command": "env CARGO_TARGET_DIR=/var/tmp/flare-rust.vxuAUw/base/target cargo build --offline --locked --manifest-path /var/tmp/flare-rust.vxuAUw/base/Cargo.toml -p mtg-cards",
+        "exit": 0,
+        "log_sha256": "cfd37555b4ccc9d09478c84c63fa3870178d87e57e00ad7196e29400f413680e",
+        "run": "rust"
+      },
+      "catalogue-current": {
+        "command": "catalogue /var/tmp/flare-validation.E2DeE2/target /var/tmp/flare-rust.vxuAUw/current-catalogue /var/tmp/flare-validation.E2DeE2/rust-final/current-catalogue.txt",
+        "exit": 0,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "run": "rust"
+      },
+      "catalogue-current-build": {
+        "command": "cargo build --offline --locked -p mtg-cards",
+        "exit": 0,
+        "log_sha256": "af1d2cf35aacaf94dd1c8a40bb1eb81981171b00ae7b6668106f5acb3a38e60c",
+        "run": "rust"
+      },
+      "clippy": {
+        "command": "cargo clippy --offline --locked --workspace --all-targets --all-features -- -D warnings",
+        "exit": 0,
+        "log_sha256": "ff680952e12b7057ece58135363a1607eb3abf2017ed1f765e549a0c825f7699",
+        "run": "rust-guard"
+      },
+      "coverage": {
+        "command": "env PYTHONPATH=tools python3 -m unittest test_coverage_index test_coverage_reconcile test_c03_backlog test_selected_pool_freeze",
+        "exit": 0,
+        "log_sha256": "d76ec32808621fe8786c01672c14d9b9c54a5bb1afd13334e775b21a13443fd0",
+        "run": "rust-guard",
+        "tests": {
+          "passed": 35
+        }
+      },
+      "desktop": {
+        "command": "cargo test --offline --locked -p mtg-desktop --features gui-tests --test decision_forms --test replay",
+        "exit": 0,
+        "log_sha256": "929a85d72faf45eb964754dced49ec6b6528090783d2bbabaa0eeeadaac8efa3",
+        "run": "rust",
+        "tests": {
+          "ignored": 0,
+          "passed": 74
+        }
+      },
+      "development": {
+        "command": "python3 tools/flare-of-malice/validate.py preflight /var/tmp/flare-validation.E2DeE2/rust-final /var/tmp/flare-validation.E2DeE2/target/debug/mtg-desktop /var/tmp/flare-validation.E2DeE2/rust-final/development.json",
+        "exit": 0,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "run": "rust"
+      },
+      "focused": {
+        "command": "focused /var/tmp/flare-validation.E2DeE2/rust-final",
+        "exit": 0,
+        "log_sha256": "b1c076390fff9748771ae122d78bc92f2cb9da4f931406b50735858549fef8aa",
+        "run": "rust",
+        "tests": {
+          "ignored": 0,
+          "passed": 5
+        }
+      },
+      "formatting": {
+        "command": "cargo fmt --all -- --check",
+        "exit": 0,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "run": "rust-guard"
+      },
+      "frozen-diff": {
+        "command": "git diff --exit-code eabe911567a3b4c9a17ebc8211fb08c93550768a -- data docs/coverage docs/baselines docs/r01 tickets/parallel-implementation/selected :\\(exclude\\)docs/coverage/c03/flare-of-malice/\\*\\*",
+        "exit": 0,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "run": "rust-guard"
+      },
+      "frozen-pool": {
+        "command": "python3 tools/freeze_selected_pool.py --verify data/selected-pool/frozen",
+        "exit": 0,
+        "log_sha256": "bdc8cd9729634c8da227111217797615486d5b283bbf364115396f9b884b20d7",
+        "run": "rust-guard"
+      },
+      "generated-c03": {
+        "command": "python3 tools/generate_c03_backlog.py --verify",
+        "exit": 0,
+        "log_sha256": "9a34e4f2ece79c2c6a8fe4970351347b55f08998541645baf53afee2b3753367",
+        "run": "rust-guard",
+        "verified_files": 846
+      },
+      "historical-replays": {
+        "command": "cargo test --offline --locked -p mtg-runner --test bowmasters --test devour --test gust --test mill_watchers --test pashalik --test radiation --test supplier",
+        "exit": 0,
+        "log_sha256": "735ac938fd584c8908517c5718ff5cb39d72cef525ebe1808eaf46da600828d4",
+        "run": "rust-guard",
+        "tests": {
+          "ignored": 0,
+          "passed": 27
+        }
+      },
+      "identity": {
+        "command": "python3 tools/flare-of-malice/validate.py roster /var/tmp/flare-validation.E2DeE2/rust-final/base-catalogue.txt /var/tmp/flare-validation.E2DeE2/rust-final/current-catalogue.txt /var/tmp/flare-validation.E2DeE2/rust-final/identity-a01.json",
+        "exit": 0,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "run": "rust"
+      },
+      "libraries": {
+        "command": "cargo test --offline --locked --workspace --lib",
+        "exit": 0,
+        "log_sha256": "8653c582b421cdcde1180442e7960a1b23419251f3569ac77c10ce0de816fe45",
+        "run": "rust",
+        "tests": {
+          "ignored": 8,
+          "passed": 761
+        }
+      },
+      "preserved-coverage": {
+        "command": "python3 tools/verify_coverage_reconcile.py --mode historical",
+        "exit": 0,
+        "log_sha256": "6aefc63ed127804265f4444669ff14ccc35f6e932d7b0cfa1207b4414165ecdb",
+        "run": "rust-guard",
+        "verified_sources": 94
+      },
+      "repeat": {
+        "command": "focused /var/tmp/flare-validation.E2DeE2/rust-final/repeat",
+        "exit": 0,
+        "log_sha256": "e7ab3bc1989c65a2bc984b61d61a909719a94e8311631ee5cd47aa2dbc2714d3",
+        "run": "rust",
+        "tests": {
+          "ignored": 0,
+          "passed": 5
+        }
+      },
+      "replay-readers": {
+        "command": "python3 tools/flare-of-malice/validate.py replays /var/tmp/flare-validation.E2DeE2/rust-final /var/tmp/flare-validation.E2DeE2/target/debug /var/tmp/flare-validation.E2DeE2/rust-final/replays.json",
+        "exit": 0,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "run": "rust"
+      }
+    },
+    "development_decks": {
+      "74644dc1567aae70b69e591e28355a8ce9c181d6c74b061e2307d464ed487238": {
+        "fixture_sha256": "afd523dbba7bfbfcd92f27b510668a885cbb726caeabeb734d322a21727d3a2a",
+        "production_play_accepted": false,
+        "validated_deck_slots": 2
+      },
+      "df44acffa05a428d6fef95f0a4b5da4f9f0aefe791be54a5d1641cbd7cb2b440": {
+        "fixture_sha256": "1a6497809267447d44e5b9341ab12a92af6f2e3c2c9638b69a107849495cf66e",
+        "production_play_accepted": false,
+        "validated_deck_slots": 2
+      }
+    },
+    "locked_binaries": {
+      "mtg-desktop": "69f57bf650e690c54bff8929dd04b6f93e25d8667ae2467a45018974f725a24c",
+      "mtg-desktop-worker": "dfa76a4e8f4314c73db612a2ae96f9ea885b6c0ea839a4cc630b689dd7ec5b41",
+      "mtg-runner": "acdac8885b32e09e1bd559c43f88f0b0b4bd9b0813b15fd903daca33bfc83e31"
+    },
+    "replay_verification": {
+      "checkpoints": 152,
+      "desktop_inspections": 26,
+      "desktop_perspectives": 304,
+      "engine_source_hash": "cf867253dadb969ee58d9442ea391c0fc91b2676cfb3fa97c62547551f45e14a",
+      "recordings": 26,
+      "rejected_by_both_cli_readers": [
+        "altered-seat-two-observation",
+        "below-maximum",
+        "nonblack-alternative"
+      ],
+      "stock_definitions_content_hash": "26b3f21b2fa7e0eb7a2c7454bed5e5894c13124cf1ad30e71aca420c26cb7523"
+    },
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)"
+  },
+  "tested_engine_commit": "55d2e2fe6fb1525e9e2e2ec942645284197b4cdc",
+  "tested_engine_tree": "84f8da963a8c059966ad1ec6c3dbcea67381e34c"
+}
