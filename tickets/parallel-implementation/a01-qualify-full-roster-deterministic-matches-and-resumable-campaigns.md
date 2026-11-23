@@ -23,6 +23,28 @@ Execution lane: Integration. Status: proposed; implementation and qualification 
 
 ## Validation receipts
 
+At `5bdbe31a`, compiled deck definitions cover 240 of 745 selected
+identities. All 361 definition-complete variants passed development
+preflight in both seats with their entire registered main decks and
+sideboards. The local receipt at
+`artifacts/frozen-roster-preflight-ttfs3i/receipt.json` binds each
+configuration to its result and records the runner digest.
+
+One exact frozen Hogaak Tempo list and one exact frozen Izzet Delver list
+then played at seed 1 in both seat orders. Hogaak Tempo won 2–1 in each
+order. The standalone verifier accepted both saved replays, and each
+recording contains the planned submissions by both seats before games
+two and three. The local receipts are
+`artifacts/frozen-cross-match-XZoPWW/receipt.json` and
+`artifacts/frozen-cross-match-reversed-bpva4o/receipt.json`.
+
+The same revision passed two campaign regressions covering invalid
+registered-pool rejection, standalone recording parity, worker counts,
+and cancellation and resume with a test catalogue. The local log is
+`artifacts/frozen-campaign-admission-xObYo7/test.log`. Production
+admission, whole-card review, and full-roster campaign qualification
+remain open.
+
 Hurkyl's Recall supplies the final definition for one frozen Dimir Tempo
 variant from base `15ee48e8`. The roster has 346 of 1,595 variants with
 complete definitions. Staged Session play and strict replay passed in both
