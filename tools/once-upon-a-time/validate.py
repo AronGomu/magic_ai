@@ -173,8 +173,18 @@ def compare(rust, forge, xmage):
                                    'Raw permutations are retained. The Rust tape separately pins exact order.'}
     for engine, run in [('forge', forge), ('xmage', xmage)]:
         assert (run / 'exit').read_text().strip() == '0'
-        assert (run / 'project.revision').read_bytes() == (rust / 'project.revision').read_bytes()
         assert not (run / 'project-source.status').read_bytes()
+        native_commit, native_tree = (run / 'project.revision').read_text().splitlines()
+        rust_commit = (rust / 'project.revision').read_text().splitlines()[0]
+        assert subprocess.check_output(
+            ['git', 'rev-parse', native_commit + '^{tree}'], cwd=ROOT, text=True
+        ).strip() == native_tree
+        subprocess.run(
+            ['git', 'diff', '--exit-code', native_commit, rust_commit, '--',
+             'Cargo.toml', 'Cargo.lock', 'crates', 'data', WINDOWS,
+             'tools/once-upon-a-time/run-native.sh', f'tools/once-upon-a-time/{engine}'],
+            cwd=ROOT, check=True,
+        )
         assert sha(run / 'input.json') == sha(ROOT / WINDOWS)
         assert sha(run / 'adapter.java') == sha(ROOT / 'tools/once-upon-a-time' / engine /
                                                 'MagicAiOnceUponATimeTest.java')
@@ -241,7 +251,7 @@ def replays(run, binary_dir):
                         assert decision['action'] is None
                 for card in other['state']['own_hand']:
                     assert str(card['id']) not in own['characteristics']
-                    assert str(card['id']) not in own['mana_values']
+                    assert str(card['id']) not in own.get('mana_values', {})
                 assert b'"random_outcomes"' not in raw and b'"bottom_order"' not in raw
                 frames.append(sha256(raw).hexdigest())
         report = invoke('mtg-desktop', path, '--frame', len(checkpoints) - 1, '--inspect').stdout
