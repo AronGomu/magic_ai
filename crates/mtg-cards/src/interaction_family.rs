@@ -34,6 +34,19 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
         defs.set_creature_subtypes(snapcaster, ["Human".into(), "Wizard".into()])
             .expect("Snapcaster Mage is a creature");
         defs.insert(
+            "Lava Dart".into(),
+            Definition::AlternativeInstant {
+                cost: ManaCost {
+                    required: [0, 0, 0, 1, 0, 0],
+                    ..Default::default()
+                },
+                effect: Effect::Damage { amount: 1 },
+                alternative: AlternativeCost::FlashbackSacrificeLand {
+                    land_type: BasicLandType::Mountain,
+                },
+            },
+        );
+        defs.insert(
             "Cabal Therapy".into(),
             Definition::TargetedSpell {
                 cost: ManaCost {

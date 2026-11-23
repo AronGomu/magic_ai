@@ -1373,3 +1373,15 @@ Fireblast, Fury, and Lava Dart. Lesson subtype interactions, native
 comparisons, replay evidence, and whole-card review remain open.
 [Rust regression](../../crates/mtg-runner/tests/price_of_freedom.rs) ·
 [Compiled audit](../../artifacts/price-of-freedom-JMb6UR/gaps.json)
+
+Lava Dart now supports its ordinary red payment and flashback by
+sacrificing a Mountain. Both seats verified the priority offer, rejection
+without mutation for a wrong subtype or controller, sacrifice of a tapped
+Volcanic Island, one damage per cast, exile after flashback, and replay of
+the full sequence. The six Cabal Therapy regressions also passed.
+The desktop and Generalist payment handlers compile with all workspace
+targets and features. Their live behavior for this card and native
+comparisons remain open. The compiled roster covers 244 of 745 selected
+identities. The affected variant still needs Fireblast and Fury.
+[Rust regression](../../crates/mtg-runner/tests/lava_dart.rs) ·
+[Compiled audit](../../artifacts/lava-dart-integration-oFWxNg/gaps.json)

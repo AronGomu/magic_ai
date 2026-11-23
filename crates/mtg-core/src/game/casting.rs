@@ -49,6 +49,9 @@ pub enum AlternativeCost {
         color: Color,
     },
     FlashbackSacrificeCreature,
+    FlashbackSacrificeLand {
+        land_type: BasicLandType,
+    },
     OpponentGainsLifeIfLandType {
         life: u16,
         land_type: BasicLandType,
@@ -73,6 +76,7 @@ pub enum AlternativePayment {
     PayLife,
     SacrificeCreature { creature: ObjectId },
     FlashbackSacrificeCreature { creature: ObjectId },
+    FlashbackSacrificeLand { land: ObjectId },
     OpponentGainsLife,
     Sneak { attacker: ObjectId },
 }
@@ -153,6 +157,11 @@ pub enum AlternativePrompt {
         /// A separate permission may also offer a cast for the printed mana cost.
         required: bool,
     },
+    FlashbackSacrificeLand {
+        land_type: BasicLandType,
+        candidates: Vec<ObjectId>,
+        required: bool,
+    },
     OpponentGainsLife {
         life: u16,
     },
@@ -166,6 +175,7 @@ impl AlternativePrompt {
         matches!(
             self,
             Self::FlashbackSacrificeCreature { required: true, .. }
+                | Self::FlashbackSacrificeLand { required: true, .. }
                 | Self::Sneak { required: true, .. }
         )
     }
@@ -238,10 +248,20 @@ fn definition<'a>(
     });
     let cast_origin = permissions::require_cast_origin(defs, s, actor, spell);
     let mana_flashback = permissions::mana_flashback(defs, s, actor, spell);
+    let printed_flashback = match &defs[&o.card] {
+        Definition::AlternativeInstant {
+            alternative: cost @ AlternativeCost::FlashbackSacrificeLand { .. },
+            ..
+        } => Some(cost),
+        _ if defs.has_flashback_sacrifice(&o.card) => {
+            Some(&AlternativeCost::FlashbackSacrificeCreature)
+        }
+        _ => None,
+    };
     let flashback = o.zone == Zone::Graveyard
         && o.owner == actor
         && o.is_card()
-        && defs.has_flashback_sacrifice(&o.card)
+        && printed_flashback.is_some()
         && continuous::printed_abilities(defs, &s.state, spell);
     let mut requires_alternative = flashback && cast_origin.is_err();
     let name = if let Some(name) = adventure {
@@ -360,9 +380,10 @@ fn definition<'a>(
         kicker,
         discard_or_life,
         alternative: if flashback {
-            Some(&AlternativeCost::FlashbackSacrificeCreature)
+            printed_flashback
         } else {
             alternative
+                .filter(|cost| !matches!(cost, AlternativeCost::FlashbackSacrificeLand { .. }))
         },
         adventure,
         requires_alternative,
@@ -409,7 +430,11 @@ pub(super) fn alternative_prompt(
 ) -> Option<AlternativePrompt> {
     if permissions::free(s, actor, spell)
         || (permissions::mana_flashback(defs, s, actor, spell)
-            && *cost != AlternativeCost::FlashbackSacrificeCreature)
+            && !matches!(
+                cost,
+                AlternativeCost::FlashbackSacrificeCreature
+                    | AlternativeCost::FlashbackSacrificeLand { .. }
+            ))
     {
         return None;
     }
@@ -453,7 +478,8 @@ pub(super) fn alternative_prompt(
                 candidates,
             })
         }
-        AlternativeCost::ReturnLand { land_type } => {
+        AlternativeCost::ReturnLand { land_type }
+        | AlternativeCost::FlashbackSacrificeLand { land_type } => {
             let types = BTreeSet::from([*land_type]);
             let candidates: Vec<_> = s
                 .state
@@ -466,7 +492,14 @@ pub(super) fn alternative_prompt(
                 })
                 .map(|o| o.id)
                 .collect();
-            (!candidates.is_empty()).then_some(AlternativePrompt::ReturnLand { candidates })
+            (!candidates.is_empty()).then(|| match cost {
+                AlternativeCost::ReturnLand { .. } => AlternativePrompt::ReturnLand { candidates },
+                _ => AlternativePrompt::FlashbackSacrificeLand {
+                    land_type: *land_type,
+                    candidates,
+                    required: false,
+                },
+            })
         }
         AlternativeCost::WithoutManaCostIfLandTypes {
             you_control,
@@ -753,6 +786,7 @@ impl Game<'_> {
             .filter(|_| staged || can_pay(&alternative_mana, &available));
         if let Some(
             AlternativePrompt::FlashbackSacrificeCreature { required, .. }
+            | AlternativePrompt::FlashbackSacrificeLand { required, .. }
             | AlternativePrompt::Sneak { required, .. },
         ) = &mut alternative
         {
@@ -1165,11 +1199,21 @@ fn cast_paid(
     };
     let flashback = matches!(
         alternative,
-        Some(AlternativePayment::FlashbackSacrificeCreature { .. })
+        Some(
+            AlternativePayment::FlashbackSacrificeCreature { .. }
+                | AlternativePayment::FlashbackSacrificeLand { .. }
+        )
     );
     let sneak = matches!(alternative, Some(AlternativePayment::Sneak { .. }));
     if (cast.requires_alternative && !(flashback || sneak))
-        || (flashback && cast.alternative != Some(&AlternativeCost::FlashbackSacrificeCreature))
+        || (flashback
+            && !matches!(
+                cast.alternative,
+                Some(
+                    AlternativeCost::FlashbackSacrificeCreature
+                        | AlternativeCost::FlashbackSacrificeLand { .. }
+                )
+            ))
         || (sneak && !matches!(cast.alternative, Some(AlternativeCost::Sneak { .. })))
     {
         return Err(Error::Payment);
@@ -1488,6 +1532,7 @@ pub(super) fn pay_cost_from(
             | AlternativePayment::ReturnLand { .. }
             | AlternativePayment::SacrificeCreature { .. }
             | AlternativePayment::FlashbackSacrificeCreature { .. }
+            | AlternativePayment::FlashbackSacrificeLand { .. }
             | AlternativePayment::Sneak { .. },
         )
         | None => (0, None),
@@ -1505,6 +1550,7 @@ pub(super) fn pay_cost_from(
                 | AlternativePayment::ReturnLand { .. }
                 | AlternativePayment::SacrificeCreature { .. }
                 | AlternativePayment::FlashbackSacrificeCreature { .. }
+                | AlternativePayment::FlashbackSacrificeLand { .. }
                 | AlternativePayment::Sneak { .. }),
             ) => alternative_move(defs, s, actor, spell, alternative_cost, payment).map(Some),
             Some(
@@ -1575,6 +1621,10 @@ fn alternative_move(
             AlternativePayment::FlashbackSacrificeCreature { creature },
             AlternativePrompt::FlashbackSacrificeCreature { candidates, .. },
         ) if candidates.contains(creature) => Ok((*creature, ZoneCost::Sacrifice, 0)),
+        (
+            AlternativePayment::FlashbackSacrificeLand { land },
+            AlternativePrompt::FlashbackSacrificeLand { candidates, .. },
+        ) if candidates.contains(land) => Ok((*land, ZoneCost::Sacrifice, 0)),
         _ => Err(Error::Payment),
     }
 }

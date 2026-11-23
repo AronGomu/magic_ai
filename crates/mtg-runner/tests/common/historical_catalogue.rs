@@ -6,6 +6,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "City of Traitors",
         "Guttersnipe",
         "Price of Freedom",
+        "Lava Dart",
         "Clue Token",
         "Baleful Strix",
         "Barrowgoyf",

@@ -620,6 +620,16 @@ impl Form {
                         creature: select(ui, candidates)?,
                     }
                 }
+                AlternativePrompt::FlashbackSacrificeLand {
+                    land_type,
+                    candidates,
+                    ..
+                } => {
+                    ui.label(format!("Flashback — Sacrifice a {land_type:?} you control"));
+                    AlternativePayment::FlashbackSacrificeLand {
+                        land: select(ui, candidates)?,
+                    }
+                }
                 AlternativePrompt::FlashbackSacrificeCreature { candidates, .. } => {
                     ui.label("Flashback — Sacrifice a creature you control");
                     AlternativePayment::FlashbackSacrificeCreature {
@@ -878,6 +888,9 @@ impl Form {
                         "Sacrifice {} for the alternative cost",
                         name(&names, *creature)
                     ));
+                }
+                AlternativePayment::FlashbackSacrificeLand { land } => {
+                    ui.label(format!("Flashback cost: sacrifice {}", name(&names, *land)));
                 }
                 AlternativePayment::FlashbackSacrificeCreature { creature } => {
                     ui.label(format!(
