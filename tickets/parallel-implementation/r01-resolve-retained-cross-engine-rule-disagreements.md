@@ -217,3 +217,19 @@ suites. The 68 authored projections matched the individually corrected
 runs exactly, including both mirrored prompt exclusions. Local logs,
 patch hashes and the comparison are under
 `artifacts/r01-combined-prompts-Ygzrou/`.
+
+## Wail of the Forgotten private keep
+
+The pristine Forge dig script reveals the kept card to the opponent
+when its unrestricted card filter is present. The private-keep run
+enables the dig effect's existing no-reveal option in an isolated
+archive. It uses the same authored inputs and adapter as the pristine
+run. The corrected Forge build passed all 18 tests, and all 18
+projections match the archived Rust and XMage outputs. Compared with
+pristine Forge, the only changes were the ten kept-card reveal
+callbacks. No other decision or game-state field changed.
+
+[Pristine comparison](../../docs/coverage/c03/wail-of-the-forgotten/comparison.json) ·
+[Corrected runner](../../tools/wail-of-the-forgotten/run-native.sh).
+Local comparison and build evidence are under
+`artifacts/r01-private-dig-aSMqAR/`.
