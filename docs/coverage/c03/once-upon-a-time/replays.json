@@ -1,0 +1,15 @@
+{
+  "checkpoints": 184,
+  "definitions_content_hash": "f1e1bd3cab6412eccb738c069dc3871445241de769f7f10f0a002c69ad966a22",
+  "desktop_inspections": 24,
+  "desktop_perspectives": 368,
+  "engine_source_hash": "efe4d7d3fdc8bfd5f2965f4549da97bd97a82825c23cf9aabbe08e948db2e843",
+  "recordings": 24,
+  "rejected_by_both_cli_readers": [
+    "altered-seat-two-reveal",
+    "changed-permutation",
+    "ineligible-card",
+    "missing-index",
+    "out-of-range-index"
+  ]
+}

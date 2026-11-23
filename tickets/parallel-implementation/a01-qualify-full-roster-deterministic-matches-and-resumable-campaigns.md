@@ -23,6 +23,13 @@ Execution lane: Integration. Status: proposed; implementation and qualification 
 
 ## Validation receipts
 
+Once Upon a Time supplies the last definition for two frozen Hogaak Tempo
+variants on base `631a1715`. Three more now need only Plague Engineer. The
+compiled catalogue covers 152 of 745 selected identities and brings the roster
+to 336 of 1,595 variants with complete definitions. Whole-card review,
+production admission, and campaign qualification remain open.
+[Once Upon a Time validation](../../docs/coverage/c03/once-upon-a-time/REPORT.md)
+
 Duress supplies the last sideboard definition for one Hogaak Tempo
 variant and one Dimir Tempo variant from base `eabe9115`. The compiled
 catalogue covers 150 of 745 selected identities and brings the

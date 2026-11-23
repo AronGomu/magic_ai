@@ -1,0 +1,344 @@
+{
+  "bottom_projection": "Native bottom membership is compared with multiplicities. Raw permutations are retained. The Rust tape separately pins exact order.",
+  "forge": {
+    "archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+    "authored_windows": 14,
+    "differences": {},
+    "matched_windows": [
+      "after-own-spell-One",
+      "after-own-spell-Two",
+      "decline-One",
+      "decline-Two",
+      "empty-One",
+      "empty-Two",
+      "free-creature-One",
+      "free-creature-Two",
+      "no-match-short-One",
+      "no-match-short-Two",
+      "paid-land-One",
+      "paid-land-Two",
+      "singleton-One",
+      "singleton-Two"
+    ],
+    "observed_bottom_orders": {
+      "after-own-spell-One": {
+        "forge": [
+          "Ponder",
+          "Mountain"
+        ],
+        "rust": [
+          "Mountain",
+          "Ponder"
+        ]
+      },
+      "after-own-spell-Two": {
+        "forge": [
+          "Mountain",
+          "Ponder"
+        ],
+        "rust": [
+          "Mountain",
+          "Ponder"
+        ]
+      },
+      "decline-One": {
+        "forge": [
+          "Brainstorm",
+          "Ponder",
+          "Grizzly Bears",
+          "Island",
+          "Lightning Bolt"
+        ],
+        "rust": [
+          "Grizzly Bears",
+          "Ponder",
+          "Brainstorm",
+          "Island",
+          "Lightning Bolt"
+        ]
+      },
+      "decline-Two": {
+        "forge": [
+          "Ponder",
+          "Brainstorm",
+          "Lightning Bolt",
+          "Island",
+          "Grizzly Bears"
+        ],
+        "rust": [
+          "Grizzly Bears",
+          "Ponder",
+          "Brainstorm",
+          "Island",
+          "Lightning Bolt"
+        ]
+      },
+      "empty-One": {
+        "forge": [],
+        "rust": []
+      },
+      "empty-Two": {
+        "forge": [],
+        "rust": []
+      },
+      "free-creature-One": {
+        "forge": [
+          "Dryad Arbor",
+          "Swamp",
+          "Lightning Bolt",
+          "Ponder"
+        ],
+        "rust": [
+          "Swamp",
+          "Ponder",
+          "Dryad Arbor",
+          "Lightning Bolt"
+        ]
+      },
+      "free-creature-Two": {
+        "forge": [
+          "Dryad Arbor",
+          "Lightning Bolt",
+          "Swamp",
+          "Ponder"
+        ],
+        "rust": [
+          "Swamp",
+          "Ponder",
+          "Dryad Arbor",
+          "Lightning Bolt"
+        ]
+      },
+      "no-match-short-One": {
+        "forge": [
+          "Ponder",
+          "Lightning Bolt"
+        ],
+        "rust": [
+          "Ponder",
+          "Lightning Bolt"
+        ]
+      },
+      "no-match-short-Two": {
+        "forge": [
+          "Ponder",
+          "Lightning Bolt"
+        ],
+        "rust": [
+          "Ponder",
+          "Lightning Bolt"
+        ]
+      },
+      "paid-land-One": {
+        "forge": [
+          "Brazen Borrower",
+          "Blood Moon",
+          "Ponder",
+          "Counterspell"
+        ],
+        "rust": [
+          "Blood Moon",
+          "Brazen Borrower",
+          "Ponder",
+          "Counterspell"
+        ]
+      },
+      "paid-land-Two": {
+        "forge": [
+          "Ponder",
+          "Brazen Borrower",
+          "Counterspell",
+          "Blood Moon"
+        ],
+        "rust": [
+          "Blood Moon",
+          "Brazen Borrower",
+          "Ponder",
+          "Counterspell"
+        ]
+      },
+      "singleton-One": {
+        "forge": [],
+        "rust": []
+      },
+      "singleton-Two": {
+        "forge": [],
+        "rust": []
+      }
+    },
+    "originals_passed": [],
+    "pin": "75a77f431f84c32dda05c43a44980acbaef872f0"
+  },
+  "xmage": {
+    "archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+    "authored_windows": 14,
+    "differences": {},
+    "matched_windows": [
+      "after-own-spell-One",
+      "after-own-spell-Two",
+      "decline-One",
+      "decline-Two",
+      "empty-One",
+      "empty-Two",
+      "free-creature-One",
+      "free-creature-Two",
+      "no-match-short-One",
+      "no-match-short-Two",
+      "paid-land-One",
+      "paid-land-Two",
+      "singleton-One",
+      "singleton-Two"
+    ],
+    "observed_bottom_orders": {
+      "after-own-spell-One": {
+        "rust": [
+          "Mountain",
+          "Ponder"
+        ],
+        "xmage": [
+          "Mountain",
+          "Ponder"
+        ]
+      },
+      "after-own-spell-Two": {
+        "rust": [
+          "Mountain",
+          "Ponder"
+        ],
+        "xmage": [
+          "Mountain",
+          "Ponder"
+        ]
+      },
+      "decline-One": {
+        "rust": [
+          "Grizzly Bears",
+          "Ponder",
+          "Brainstorm",
+          "Island",
+          "Lightning Bolt"
+        ],
+        "xmage": [
+          "Grizzly Bears",
+          "Brainstorm",
+          "Ponder",
+          "Lightning Bolt",
+          "Island"
+        ]
+      },
+      "decline-Two": {
+        "rust": [
+          "Grizzly Bears",
+          "Ponder",
+          "Brainstorm",
+          "Island",
+          "Lightning Bolt"
+        ],
+        "xmage": [
+          "Brainstorm",
+          "Ponder",
+          "Lightning Bolt",
+          "Island",
+          "Grizzly Bears"
+        ]
+      },
+      "empty-One": {
+        "rust": [],
+        "xmage": []
+      },
+      "empty-Two": {
+        "rust": [],
+        "xmage": []
+      },
+      "free-creature-One": {
+        "rust": [
+          "Swamp",
+          "Ponder",
+          "Dryad Arbor",
+          "Lightning Bolt"
+        ],
+        "xmage": [
+          "Lightning Bolt",
+          "Swamp",
+          "Dryad Arbor",
+          "Ponder"
+        ]
+      },
+      "free-creature-Two": {
+        "rust": [
+          "Swamp",
+          "Ponder",
+          "Dryad Arbor",
+          "Lightning Bolt"
+        ],
+        "xmage": [
+          "Swamp",
+          "Ponder",
+          "Dryad Arbor",
+          "Lightning Bolt"
+        ]
+      },
+      "no-match-short-One": {
+        "rust": [
+          "Ponder",
+          "Lightning Bolt"
+        ],
+        "xmage": [
+          "Ponder",
+          "Lightning Bolt"
+        ]
+      },
+      "no-match-short-Two": {
+        "rust": [
+          "Ponder",
+          "Lightning Bolt"
+        ],
+        "xmage": [
+          "Lightning Bolt",
+          "Ponder"
+        ]
+      },
+      "paid-land-One": {
+        "rust": [
+          "Blood Moon",
+          "Brazen Borrower",
+          "Ponder",
+          "Counterspell"
+        ],
+        "xmage": [
+          "Ponder",
+          "Blood Moon",
+          "Brazen Borrower",
+          "Counterspell"
+        ]
+      },
+      "paid-land-Two": {
+        "rust": [
+          "Blood Moon",
+          "Brazen Borrower",
+          "Ponder",
+          "Counterspell"
+        ],
+        "xmage": [
+          "Ponder",
+          "Brazen Borrower",
+          "Counterspell",
+          "Blood Moon"
+        ]
+      },
+      "singleton-One": {
+        "rust": [],
+        "xmage": []
+      },
+      "singleton-Two": {
+        "rust": [],
+        "xmage": []
+      }
+    },
+    "originals_passed": [
+      "org.mage.test.cards.single.eld.OnceUponATimeTest#test_castForFree",
+      "org.mage.test.cards.single.eld.OnceUponATimeTest#test_castRegularly"
+    ],
+    "pin": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8"
+  }
+}
