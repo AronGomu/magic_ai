@@ -7,8 +7,8 @@ out=$(realpath -m "${2:?provide a fresh output directory}")
 class=MagicAiBarrowgoyfTest
 mode=${3:-pristine}
 case "$mode" in
-    pristine|corrected) ;;
-    *) printf 'Expected pristine or corrected mode\n' >&2; exit 2 ;;
+    pristine|corrected|combined) ;;
+    *) printf 'Expected pristine, corrected, or combined mode\n' >&2; exit 2 ;;
 esac
 case "$engine" in
     forge)
@@ -78,8 +78,15 @@ sha256sum <"$scratch/source.tar" >"$out/archive.sha256"
 tar -xf "$scratch/source.tar" -C "$scratch/source"
 (cd "$scratch/source" && sha256sum "${sources[@]}") >"$out/sources.sha256"
 source_manifest="$out/sources.sha256"
-if [[ $mode == corrected ]]; then
-    cp "tools/barrowgoyf/$engine/optional-mill.patch" "$out/optional-mill.patch"
+if [[ $mode == corrected || $mode == combined ]]; then
+    patch="tools/barrowgoyf/$engine/optional-mill.patch"
+    if [[ $mode == combined ]]; then
+        patch="tools/r01-patches/$engine-optional-trigger-choices.patch"
+        if [[ $engine == xmage ]]; then
+            sources+=(Mage/src/main/java/mage/abilities/effects/common/counter/AddCountersSourceEffect.java)
+        fi
+    fi
+    cp "$patch" "$out/optional-mill.patch"
     sha256sum "$out/optional-mill.patch" >"$out/patch.sha256"
     (cd "$scratch/source" && git apply "$out/optional-mill.patch")
     source_manifest="$out/corrected-sources.sha256"
@@ -99,7 +106,7 @@ status=0
         "-Dtest=$selectors" -Dsurefire.failIfNoSpecifiedTests=false -Djava.awt.headless=true \
         "-Duser.home=$scratch/java-home" "-Djava.io.tmpdir=$scratch/java-tmp" \
         "-Dmagicai.barrowgoyf.input=$out/input.json" "-Dmagicai.barrowgoyf.output=$out/projection" \
-        "-Dmagicai.barrowgoyf.mode=$mode" test
+        "-Dmagicai.barrowgoyf.mode=${mode/combined/corrected}" test
 ) >"$out/adapter.log" 2>&1 || status=$?
 reports="$scratch/source/$module/target/surefire-reports"
 if [[ -d "$reports" ]]; then

@@ -8,8 +8,8 @@ scope=tools/powder-keg
 class=MagicAiPowderKegTest
 mode=${3:-decline}
 case "$mode" in
-    decline|accept-absent|corrected) ;;
-    *) printf 'Expected decline, accept-absent, or corrected mode\n' >&2; exit 2 ;;
+    decline|accept-absent|corrected|combined) ;;
+    *) printf 'Expected decline, accept-absent, corrected, or combined mode\n' >&2; exit 2 ;;
 esac
 originals=()
 case "$engine" in
@@ -86,8 +86,15 @@ sha256sum <"$scratch/source.tar" >"$out/archive.sha256"
 tar -xf "$scratch/source.tar" -C "$scratch/source"
 (cd "$scratch/source" && sha256sum "${sources[@]}") >"$out/sources.sha256"
 source_manifest="$out/sources.sha256"
-if [[ $mode == corrected ]]; then
-    cp "$scope/$engine/absent-source-counter.patch" "$out/absent-source-counter.patch"
+if [[ $mode == corrected || $mode == combined ]]; then
+    patch="$scope/$engine/absent-source-counter.patch"
+    if [[ $mode == combined ]]; then
+        patch="tools/r01-patches/$engine-optional-trigger-choices.patch"
+        if [[ $engine == xmage ]]; then
+            sources+=(Mage/src/main/java/mage/abilities/effects/common/MillThenPutInHandEffect.java)
+        fi
+    fi
+    cp "$patch" "$out/absent-source-counter.patch"
     sha256sum "$out/absent-source-counter.patch" >"$out/patch.sha256"
     (cd "$scratch/source" && git apply "$out/absent-source-counter.patch")
     source_manifest="$out/corrected-sources.sha256"

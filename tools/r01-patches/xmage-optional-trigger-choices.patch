@@ -1,0 +1,44 @@
+--- a/Mage/src/main/java/mage/abilities/TriggeredAbilityImpl.java
++++ b/Mage/src/main/java/mage/abilities/TriggeredAbilityImpl.java
+@@ -264,6 +264,14 @@
+             MageObject object = game.getObject(getSourceId());
+             Player player = game.getPlayer(this.getControllerId());
+             if (player == null || object == null
++                    || (getEffects().size() == 1
++                        && getEffects().get(0) instanceof MillThenPutInHandEffect
++                        && !((MillThenPutInHandEffect) getEffects().get(0)).canMillFullAmount(game, this, player))
++                    || (getEffects().size() == 1
++                        && getEffects().get(0) instanceof mage.abilities.effects.common.counter.AddCountersSourceEffect
++                        && ((mage.abilities.effects.common.counter.AddCountersSourceEffect) getEffects().get(0))
++                            .requiresBattlefieldSource()
++                        && getSourcePermanentIfItStillExists(game) == null)
+                     || (doOnlyOnceEachTurn && checkUsedAlready(game))
+                     || !player.chooseUse(
+                     getEffects().getOutcome(this),
+--- a/Mage/src/main/java/mage/abilities/effects/common/MillThenPutInHandEffect.java
++++ b/Mage/src/main/java/mage/abilities/effects/common/MillThenPutInHandEffect.java
+@@ -104,6 +104,10 @@
+         return new MillThenPutInHandEffect(this);
+     }
+ 
++    public boolean canMillFullAmount(Game game, Ability source, Player player) {
++        return amount.calculate(game, source, this) <= player.getLibrary().size();
++    }
++
+     @Override
+     public boolean apply(Game game, Ability source) {
+         Player player = game.getPlayer(source.getControllerId());
+
+--- a/Mage/src/main/java/mage/abilities/effects/common/counter/AddCountersSourceEffect.java
++++ b/Mage/src/main/java/mage/abilities/effects/common/counter/AddCountersSourceEffect.java
+@@ -108,6 +108,10 @@
+         return true;
+     }
+ 
++    public boolean requiresBattlefieldSource() {
++        return !putOnCard;
++    }
++
+     @Override
+     public AddCountersSourceEffect copy() {
+         return new AddCountersSourceEffect(this);

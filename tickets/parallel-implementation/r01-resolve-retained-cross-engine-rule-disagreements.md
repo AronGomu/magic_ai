@@ -188,3 +188,14 @@ Local logs and the exact comparison are under
 
 [Archived comparison](../../docs/coverage/c03/powder-keg/comparison.json) ·
 [Pinned rules](../../data/rules/MagicCompRules-20261106.txt#L2805)
+
+### Combined optional trigger corrections
+
+The optional mill and absent-source counter corrections share a
+trigger-resolution block in each reference. Use the merged patches
+through the native runners' `combined` mode to exercise both changes
+against the same source. All 78 test executions passed across four
+suites. The 68 authored projections matched the individually corrected
+runs exactly, including both mirrored prompt exclusions. Local logs,
+patch hashes and the comparison are under
+`artifacts/r01-combined-prompts-Ygzrou/`.
