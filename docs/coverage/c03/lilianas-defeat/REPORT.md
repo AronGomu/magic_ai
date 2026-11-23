@@ -46,5 +46,34 @@ The recordings, checksums, and passing log are under
 from reading the card name directly from a stack entry is preserved under
 `artifacts/lilianas-defeat-session-mVHSqt`.
 
-Pinned native comparisons, independent review, installed-client checks,
-production admission, and campaign qualification remain open.
+Independent review, installed-client checks, production admission, and
+campaign qualification remain open.
+
+## Pinned engine probes
+
+The headless probes cast the printed sorcery in both seats, using a Swamp
+for one black mana. Both probes test the black creature and black
+planeswalker target branches and assert the legal target set. Forge and
+XMage use Liliana Vess. The Rust Session uses a local planeswalker with
+the same color and subtype. The comparison maps these names only for
+the tested destruction and life-loss branches.
+
+```sh
+tools/run-pinned-native-probe.sh lilianas-defeat forge artifacts/defeat-forge
+tools/run-pinned-native-probe.sh lilianas-defeat xmage artifacts/defeat-xmage
+python3 tools/lilianas-defeat/compare.py \
+  artifacts/lilianas-defeat-replays artifacts/defeat-forge artifacts/defeat-xmage
+```
+
+Both pinned suites passed all four cases. The Rust recordings and native
+runs agreed on the one-black-mana cast, target and spell reaching the
+graveyard, and the final life totals. The opponent lost 3 life when the
+target was Liliana and lost no life when the target was Orcish Bowmasters.
+The native candidate sets matched the explicit Rust Session assertion.
+
+The retained evidence is under `artifacts/lilianas-defeat-native-BvqepW`.
+The initial XMage adapter failed to compile under its Java 8 test target.
+The corrected adapter passed at the same revision. All tests ran headlessly
+under the shared Git build lock. The native probes cover the ordinary
+resolution branches. The Rust response-time color-change case still has
+only local rules evidence.
