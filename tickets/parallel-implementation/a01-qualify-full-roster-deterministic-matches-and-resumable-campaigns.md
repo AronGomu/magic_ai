@@ -38,6 +38,13 @@ two and three. The local receipts are
 `artifacts/frozen-cross-match-XZoPWW/receipt.json` and
 `artifacts/frozen-cross-match-reversed-bpva4o/receipt.json`.
 
+The same frozen matchup also completed both starting-player chooser
+assignments in a two-worker development campaign. Each recording matched
+its standalone reference byte for byte. A one-worker resume verified and
+reused both completed jobs, preserving all recording and receipt hashes.
+The local parity receipt and resume summary are under
+`artifacts/frozen-cross-campaign-NkSQbi/`.
+
 The same revision passed two campaign regressions covering invalid
 registered-pool rejection, standalone recording parity, worker counts,
 and cancellation and resume with a test catalogue. The local log is
