@@ -48,6 +48,10 @@ pub enum AlternativeCost {
     SacrificeNontokenCreature {
         color: Color,
     },
+    SacrificeLands {
+        land_type: BasicLandType,
+        count: usize,
+    },
     FlashbackSacrificeCreature,
     FlashbackSacrificeLand {
         land_type: BasicLandType,
@@ -75,6 +79,7 @@ pub enum AlternativePayment {
     WithoutManaCost,
     PayLife,
     SacrificeCreature { creature: ObjectId },
+    SacrificeLands { lands: Vec<ObjectId> },
     FlashbackSacrificeCreature { creature: ObjectId },
     FlashbackSacrificeLand { land: ObjectId },
     OpponentGainsLife,
@@ -150,6 +155,11 @@ pub enum AlternativePrompt {
     },
     SacrificeNontokenCreature {
         color: Color,
+        candidates: Vec<ObjectId>,
+    },
+    SacrificeLands {
+        land_type: BasicLandType,
+        count: usize,
         candidates: Vec<ObjectId>,
     },
     FlashbackSacrificeCreature {
@@ -479,7 +489,8 @@ pub(super) fn alternative_prompt(
             })
         }
         AlternativeCost::ReturnLand { land_type }
-        | AlternativeCost::FlashbackSacrificeLand { land_type } => {
+        | AlternativeCost::FlashbackSacrificeLand { land_type }
+        | AlternativeCost::SacrificeLands { land_type, .. } => {
             let types = BTreeSet::from([*land_type]);
             let candidates: Vec<_> = s
                 .state
@@ -492,14 +503,28 @@ pub(super) fn alternative_prompt(
                 })
                 .map(|o| o.id)
                 .collect();
-            (!candidates.is_empty()).then(|| match cost {
-                AlternativeCost::ReturnLand { .. } => AlternativePrompt::ReturnLand { candidates },
-                _ => AlternativePrompt::FlashbackSacrificeLand {
-                    land_type: *land_type,
-                    candidates,
-                    required: false,
-                },
-            })
+            match cost {
+                AlternativeCost::SacrificeLands { count, .. }
+                    if *count > 0 && candidates.len() >= *count =>
+                {
+                    Some(AlternativePrompt::SacrificeLands {
+                        land_type: *land_type,
+                        count: *count,
+                        candidates,
+                    })
+                }
+                AlternativeCost::ReturnLand { .. } if !candidates.is_empty() => {
+                    Some(AlternativePrompt::ReturnLand { candidates })
+                }
+                AlternativeCost::FlashbackSacrificeLand { .. } if !candidates.is_empty() => {
+                    Some(AlternativePrompt::FlashbackSacrificeLand {
+                        land_type: *land_type,
+                        candidates,
+                        required: false,
+                    })
+                }
+                _ => None,
+            }
         }
         AlternativeCost::WithoutManaCostIfLandTypes {
             you_control,
@@ -1531,6 +1556,7 @@ pub(super) fn pay_cost_from(
             AlternativePayment::ExileCard { .. }
             | AlternativePayment::ReturnLand { .. }
             | AlternativePayment::SacrificeCreature { .. }
+            | AlternativePayment::SacrificeLands { .. }
             | AlternativePayment::FlashbackSacrificeCreature { .. }
             | AlternativePayment::FlashbackSacrificeLand { .. }
             | AlternativePayment::Sneak { .. },
@@ -1549,6 +1575,7 @@ pub(super) fn pay_cost_from(
                 payment @ (AlternativePayment::ExileCard { .. }
                 | AlternativePayment::ReturnLand { .. }
                 | AlternativePayment::SacrificeCreature { .. }
+                | AlternativePayment::SacrificeLands { .. }
                 | AlternativePayment::FlashbackSacrificeCreature { .. }
                 | AlternativePayment::FlashbackSacrificeLand { .. }
                 | AlternativePayment::Sneak { .. }),
@@ -1563,13 +1590,13 @@ pub(super) fn pay_cost_from(
     };
     let scope = mana_payment::Scope::for_spell(defs, s, spell);
     let movement = scope.prepare(defs, s, actor, &total, mana, check)?;
-    let life_paid = life_paid + movement.map_or(0, |(_, _, life)| life);
+    let life_paid = life_paid + movement.as_ref().map_or(0, |(_, _, life)| *life);
     life::pay(defs, s, actor, life_paid)?;
     if let Some(amount) = opponent_life_gain {
         life::gain(defs, s, actor.opponent(), u32::from(amount))?;
     }
-    if let Some((object, purpose, _)) = movement {
-        zones::move_cost(defs, s, object, purpose)?;
+    if let Some((objects, purpose, _)) = movement {
+        zones::move_cost_batch(defs, s, &objects, purpose)?;
     }
     let cost_choice = if let Some(payment) = alternative {
         Some(CastCostChoice::Alternative {
@@ -1595,23 +1622,23 @@ fn alternative_move(
     spell: ObjectId,
     cost: Option<&AlternativeCost>,
     payment: &AlternativePayment,
-) -> Result<(ObjectId, ZoneCost, u32), Error> {
+) -> Result<(Vec<ObjectId>, ZoneCost, u32), Error> {
     let cost = cost.ok_or(Error::Payment)?;
     let prompt = alternative_prompt(defs, s, actor, spell, cost).ok_or(Error::Payment)?;
     match (payment, prompt) {
         (
             AlternativePayment::ExileCard { card },
             AlternativePrompt::ExileCard { life, candidates },
-        ) if candidates.contains(card) => Ok((*card, ZoneCost::Exile, u32::from(life))),
+        ) if candidates.contains(card) => Ok((vec![*card], ZoneCost::Exile, u32::from(life))),
         (AlternativePayment::ReturnLand { land }, AlternativePrompt::ReturnLand { candidates })
             if candidates.contains(land) =>
         {
-            Ok((*land, ZoneCost::ReturnToHand, 0))
+            Ok((vec![*land], ZoneCost::ReturnToHand, 0))
         }
         (AlternativePayment::Sneak { attacker }, AlternativePrompt::Sneak { candidates, .. })
             if candidates.contains(attacker) =>
         {
-            Ok((*attacker, ZoneCost::ReturnToHand, 0))
+            Ok((vec![*attacker], ZoneCost::ReturnToHand, 0))
         }
         (
             AlternativePayment::SacrificeCreature { creature },
@@ -1620,11 +1647,22 @@ fn alternative_move(
         | (
             AlternativePayment::FlashbackSacrificeCreature { creature },
             AlternativePrompt::FlashbackSacrificeCreature { candidates, .. },
-        ) if candidates.contains(creature) => Ok((*creature, ZoneCost::Sacrifice, 0)),
+        ) if candidates.contains(creature) => Ok((vec![*creature], ZoneCost::Sacrifice, 0)),
         (
             AlternativePayment::FlashbackSacrificeLand { land },
             AlternativePrompt::FlashbackSacrificeLand { candidates, .. },
-        ) if candidates.contains(land) => Ok((*land, ZoneCost::Sacrifice, 0)),
+        ) if candidates.contains(land) => Ok((vec![*land], ZoneCost::Sacrifice, 0)),
+        (
+            AlternativePayment::SacrificeLands { lands },
+            AlternativePrompt::SacrificeLands {
+                count, candidates, ..
+            },
+        ) if lands.len() == count
+            && lands.iter().collect::<BTreeSet<_>>().len() == count
+            && lands.iter().all(|land| candidates.contains(land)) =>
+        {
+            Ok((lands.clone(), ZoneCost::Sacrifice, 0))
+        }
         _ => Err(Error::Payment),
     }
 }

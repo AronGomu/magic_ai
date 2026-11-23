@@ -215,6 +215,14 @@ pub(crate) fn first_alternative_payment(
                 creature: *candidates.first().ok_or("no creature to sacrifice")?,
             }
         }
+        AlternativePrompt::SacrificeLands {
+            count, candidates, ..
+        } => AlternativePayment::SacrificeLands {
+            lands: candidates
+                .get(..*count)
+                .ok_or("not enough lands to sacrifice")?
+                .to_vec(),
+        },
         AlternativePrompt::FlashbackSacrificeLand { candidates, .. } => {
             AlternativePayment::FlashbackSacrificeLand {
                 land: *candidates.first().ok_or("no land to sacrifice")?,

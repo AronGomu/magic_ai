@@ -1385,3 +1385,16 @@ comparisons remain open. The compiled roster covers 244 of 745 selected
 identities. The affected variant still needs Fireblast and Fury.
 [Rust regression](../../crates/mtg-runner/tests/lava_dart.rs) ·
 [Compiled audit](../../artifacts/lava-dart-integration-oFWxNg/gaps.json)
+
+Fireblast now supports its normal mana payment and a single sacrifice
+event for two distinct controlled Mountains. Both seats verified that a
+tapped Volcanic Island can pay, while a duplicate, a short selection, a
+wrong subtype, or an opposing Mountain leaves the state unchanged.
+Both legal payment paths resolved for four damage. Fireblast and Lava
+Dart regressions, catalogue checks, and workspace compilation with all
+targets and features passed. The compiled audit shows 245 of 745
+identities supported. Fury is the sole remaining definition gap for
+variant `84bf1a4d75eb…`. Native, card-specific client and bot, and
+whole-card validation remain open.
+[Rust regression](../../crates/mtg-runner/tests/fireblast.rs) ·
+[Compiled audit](../../artifacts/fireblast-integration-cypAQb/gaps.json)

@@ -122,6 +122,7 @@ pub struct Form {
     copy_targets: Vec<Option<ObjectId>>,
     modal_copy_targets: Vec<Option<Target>>,
     alternative: Option<ObjectId>,
+    sacrifice_lands: Vec<ObjectId>,
     use_alternative: bool,
     additional_payment: Option<AdditionalPayment>,
     life_symbols: [u16; 5],
@@ -620,6 +621,24 @@ impl Form {
                         creature: select(ui, candidates)?,
                     }
                 }
+                AlternativePrompt::SacrificeLands {
+                    land_type,
+                    count,
+                    candidates,
+                } => {
+                    ui.label(format!(
+                        "Choose {count} lands with the {land_type:?} subtype to sacrifice"
+                    ));
+                    self.sacrifice_lands
+                        .retain(|land| candidates.contains(land));
+                    self::select(ui, &mut self.sacrifice_lands, candidates, names);
+                    if self.sacrifice_lands.len() != *count {
+                        return None;
+                    }
+                    AlternativePayment::SacrificeLands {
+                        lands: self.sacrifice_lands.clone(),
+                    }
+                }
                 AlternativePrompt::FlashbackSacrificeLand {
                     land_type,
                     candidates,
@@ -887,6 +906,13 @@ impl Form {
                     ui.label(format!(
                         "Sacrifice {} for the alternative cost",
                         name(&names, *creature)
+                    ));
+                }
+                AlternativePayment::SacrificeLands { lands } => {
+                    let names = lands.iter().map(|id| name(&names, *id)).collect::<Vec<_>>();
+                    ui.label(format!(
+                        "Sacrifice {} for the alternative cost",
+                        names.join(", ")
                     ));
                 }
                 AlternativePayment::FlashbackSacrificeLand { land } => {
