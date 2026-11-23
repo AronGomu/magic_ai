@@ -6,6 +6,13 @@ use mtg_core::{
     },
 };
 
+use mtg_replay::rules::{self, Case, Decision, Expected, Flow, Source};
+
+fn act(game: &mut Game<'_>, decisions: &mut Vec<Decision>, actor: Player, action: Action) {
+    game.act(actor, &action).unwrap();
+    decisions.push(Decision { actor, action });
+}
+
 #[test]
 fn fury_casts_for_mana_or_evoke_and_respects_entry_suppression() {
     let defs = mtg_cards::turn_scenario_definitions();
@@ -49,9 +56,10 @@ fn fury_casts_for_mana_or_evoke_and_respects_entry_suppression() {
                 }));
             }
             let mut game = Game::with_turns(&defs, &setup).unwrap();
-            let resolve = |game: &mut Game<'_>| {
-                game.act(actor, &Action::Pass).unwrap();
-                game.act(opponent, &Action::Pass).unwrap();
+            let mut decisions = Vec::new();
+            let resolve = |game: &mut Game<'_>, decisions: &mut Vec<Decision>| {
+                act(game, decisions, actor, Action::Pass);
+                act(game, decisions, opponent, Action::Pass);
             };
             if evoke {
                 let offer = game.creature_cast_prompt(actor, Id(1)).unwrap();
@@ -70,7 +78,7 @@ fn fury_casts_for_mana_or_evoke_and_respects_entry_suppression() {
                 let before = game.observe(actor);
                 assert!(game.act(actor, &cast(Id(3))).is_err());
                 assert_eq!(game.observe(actor), before);
-                game.act(actor, &cast(Id(2))).unwrap();
+                act(&mut game, &mut decisions, actor, cast(Id(2)));
                 assert!(
                     game.observe(actor)
                         .state
@@ -80,26 +88,28 @@ fn fury_casts_for_mana_or_evoke_and_respects_entry_suppression() {
                 );
             } else {
                 for source in (5..10).map(Id) {
-                    game.act(
+                    act(
+                        &mut game,
+                        &mut decisions,
                         actor,
-                        &Action::TapLand {
+                        Action::TapLand {
                             source,
                             mana: Mana::Red,
                         },
-                    )
-                    .unwrap();
+                    );
                 }
-                game.act(
+                act(
+                    &mut game,
+                    &mut decisions,
                     actor,
-                    &Action::CastCreature {
+                    Action::CastCreature {
                         spell: Id(1),
                         payment: [0, 0, 0, 5, 0, 0],
                     },
-                )
-                .unwrap();
+                );
             }
             assert_eq!(game.observe(actor).stack.len(), 1);
-            resolve(&mut game);
+            resolve(&mut game, &mut decisions);
             if suppressed {
                 assert!(game.observe(actor).stack.is_empty());
                 assert!(game.trigger_target_prompt(actor).unwrap().is_none());
@@ -112,31 +122,33 @@ fn fury_casts_for_mana_or_evoke_and_respects_entry_suppression() {
                         matches!(item.kind, SpellKind::PendingTargetedTrigger { .. })
                             != sacrifice_first
                     });
-                    game.act(
+                    act(
+                        &mut game,
+                        &mut decisions,
                         actor,
-                        &Action::OrderTriggers {
+                        Action::OrderTriggers {
                             abilities: order.iter().map(|item| item.object).collect(),
                         },
-                    )
-                    .unwrap();
+                    );
                 }
                 let prompt = game.trigger_target_prompt(actor).unwrap().unwrap();
                 assert_eq!(prompt.divided_damage, Some(4));
                 assert!(prompt.targets.contains(&Target::Object(Id(4))));
-                game.act(
+                act(
+                    &mut game,
+                    &mut decisions,
                     actor,
-                    &Action::ChooseTriggerDamage {
+                    Action::ChooseTriggerDamage {
                         ability: prompt.ability.object,
                         assignments: vec![DamageAllocation {
                             target: Id(4),
                             amount: 4,
                         }],
                     },
-                )
-                .unwrap();
+                );
                 assert_eq!(game.observe(actor).stack.len(), if evoke { 2 } else { 1 });
                 if sacrifice_first {
-                    resolve(&mut game);
+                    resolve(&mut game, &mut decisions);
                     let view = game.observe(actor);
                     assert!(
                         view.state
@@ -151,7 +163,7 @@ fn fury_casts_for_mana_or_evoke_and_respects_entry_suppression() {
                             .any(|o| o.id == Id(4) && o.zone == Zone::Battlefield)
                     );
                 }
-                resolve(&mut game);
+                resolve(&mut game, &mut decisions);
                 assert!(
                     game.observe(actor)
                         .state
@@ -160,7 +172,7 @@ fn fury_casts_for_mana_or_evoke_and_respects_entry_suppression() {
                         .any(|o| o.card == "Grizzly Bears" && o.zone == Zone::Graveyard)
                 );
                 if evoke && !sacrifice_first {
-                    resolve(&mut game);
+                    resolve(&mut game, &mut decisions);
                 }
             }
             let end = game.observe(actor);
@@ -172,6 +184,64 @@ fn fury_casts_for_mana_or_evoke_and_respects_entry_suppression() {
                     } else {
                         Zone::Battlefield
                     }));
+            let case = Case {
+                schema: 5,
+                flow: Flow::Turns,
+                name: format!("fury-{actor:?}-{evoke}-{suppressed}-{sacrifice_first}"),
+                source: Source {
+                    engine: "official-rules".into(),
+                    revision: "2026-11-06".into(),
+                    file: "data/rules/MagicCompRules-20261106.txt".into(),
+                    method: "603.3, 608.2, 702.74".into(),
+                    license: "Rules referenced; project-owned scenario".into(),
+                },
+                setup: Some(setup),
+                opening: None,
+                random_outcomes: vec![],
+                assertions: vec![Expected {
+                    checkpoint: decisions.len(),
+                    life: [20, 20],
+                    stack_size: 0,
+                    progress: mtg_core::game::Progress::Active,
+                    step: None,
+                    creatures: None,
+                    hand_sizes: None,
+                    library_sizes: None,
+                }],
+                decisions,
+            };
+            let recording = rules::execute(&case, &defs).unwrap();
+            rules::verify(&recording, &defs).unwrap();
+            assert_eq!(recording, rules::execute(&case, &defs).unwrap());
+            assert_eq!(
+                recording.checkpoints.last().unwrap().observations,
+                [game.observe(Player::One), game.observe(Player::Two)]
+            );
+            if !suppressed {
+                let mut changed = recording.clone();
+                let assignments = changed
+                    .case
+                    .decisions
+                    .iter_mut()
+                    .find_map(|decision| match &mut decision.action {
+                        Action::ChooseTriggerDamage { assignments, .. } => Some(assignments),
+                        _ => None,
+                    })
+                    .unwrap();
+                assignments.clear();
+                assert!(rules::verify(&changed, &defs).is_err());
+            }
+            if let Some(dir) = std::env::var_os("MAGIC_FURY_REPLAYS") {
+                use std::io::Write;
+                let path = std::path::PathBuf::from(dir).join(format!("{}.json", case.name));
+                std::fs::OpenOptions::new()
+                    .write(true)
+                    .create_new(true)
+                    .open(path)
+                    .unwrap()
+                    .write_all(&serde_json::to_vec(&recording).unwrap())
+                    .unwrap();
+            }
         }
     }
 }

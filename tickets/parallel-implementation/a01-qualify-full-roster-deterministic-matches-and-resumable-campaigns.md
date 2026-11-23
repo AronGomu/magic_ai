@@ -1427,3 +1427,13 @@ client evidence, and independent whole-card review remain open.
 [Rust regression](../../crates/mtg-runner/tests/fury.rs) ·
 [Roster audit](../../artifacts/fury-integration-gVS8kv/gaps.json) ·
 [Development preflight](../../artifacts/fury-integration-gVS8kv/preflight.json)
+
+Fury’s strict replay follow-up covered eight scenarios across both seats.
+They exercise normal casting, each ordering of the two evoke triggers,
+and Torpor Orb suppression. Both test runs produced identical recordings,
+and the standalone runner verified all eight. Replacing a recorded
+allocation with a legal empty allocation caused a replay mismatch.
+Native comparison, live client evidence, and independent whole-card
+review remain open.
+[Standalone verification](../../artifacts/fury-replay-sFieQy/standalone.log) ·
+[Recording digests](../../artifacts/fury-replay-sFieQy/recordings.sha256)
