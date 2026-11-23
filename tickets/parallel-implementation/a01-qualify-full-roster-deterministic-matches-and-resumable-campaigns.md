@@ -45,7 +45,14 @@ reused both completed jobs, preserving all recording and receipt hashes.
 The local parity receipt and resume summary are under
 `artifacts/frozen-cross-campaign-NkSQbi/`.
 
-The same revision passed two campaign regressions covering invalid
+At `4c3dfaa8`, all 361 frozen configurations passed preflight again
+with startup validation of bot sideboard rules. Both current-source
+campaign jobs completed with zero technical failures. Each recording
+matches its earlier counterpart after excluding the match source
+fingerprint. The runner library suite passed 469 tests. Local evidence
+is under `artifacts/frozen-campaign-sideboard-preflight-tuMa7R/`.
+
+Revision `5bdbe31a` passed two campaign regressions covering invalid
 registered-pool rejection, standalone recording parity, worker counts,
 and cancellation and resume with a test catalogue. The local log is
 `artifacts/frozen-campaign-admission-xObYo7/test.log`. Production
