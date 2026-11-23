@@ -26,30 +26,23 @@ struct Window {
 
 fn definitions() -> Definitions {
     let mut defs = mtg_cards::turn_scenario_definitions();
-    for (name, player, change) in [
-        (SPHERE, SpellCostPlayer::Any, GenericCostChange::Increase(1)),
-        (
-            MEDALLION,
-            SpellCostPlayer::Controller,
-            GenericCostChange::Reduce(1),
-        ),
-    ] {
-        // Both native modifiers apply to the only spell cast in these windows,
-        // a blue creature cast by the artifact's controller.
-        defs.insert(
-            name.into(),
-            Definition::Artifact {
-                cost: ManaCost {
-                    generic: 2,
-                    ..Default::default()
-                },
-                mana_ability: None,
-                enter_triggers: vec![],
-                static_abilities: [StaticAbility::ModifySpellCost { player, change }].into(),
-                ability: None,
+    defs.insert(
+        MEDALLION.into(),
+        Definition::Artifact {
+            cost: ManaCost {
+                generic: 2,
+                ..Default::default()
             },
-        );
-    }
+            mana_ability: None,
+            enter_triggers: vec![],
+            static_abilities: [StaticAbility::ModifySpellCost {
+                player: SpellCostPlayer::Controller,
+                change: GenericCostChange::Reduce(1),
+            }]
+            .into(),
+            ability: None,
+        },
+    );
     defs
 }
 

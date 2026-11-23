@@ -55,6 +55,8 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Sear",
         "Stony Silence",
         "Collector Ouphe",
+        "Sphere of Resistance",
+        "Thorn of Amethyst",
         "Wastes",
         "Snow-Covered Wastes",
         "Snow-Covered Plains",

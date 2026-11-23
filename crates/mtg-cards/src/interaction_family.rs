@@ -394,6 +394,33 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                 ability: None,
             },
         );
+        for (name, ability) in [
+            (
+                "Sphere of Resistance",
+                StaticAbility::ModifySpellCost {
+                    player: SpellCostPlayer::Any,
+                    change: GenericCostChange::Increase(1),
+                },
+            ),
+            (
+                "Thorn of Amethyst",
+                StaticAbility::IncreaseNoncreatureSpellCost(1),
+            ),
+        ] {
+            defs.insert(
+                name.into(),
+                Definition::Artifact {
+                    cost: ManaCost {
+                        generic: 2,
+                        ..Default::default()
+                    },
+                    mana_ability: None,
+                    enter_triggers: vec![],
+                    static_abilities: [ability].into(),
+                    ability: None,
+                },
+            );
+        }
         defs.insert(
             "Stony Silence".into(),
             Definition::Enchantment {

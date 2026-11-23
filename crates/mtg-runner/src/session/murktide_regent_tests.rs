@@ -405,12 +405,10 @@ fn window(defs: &Definitions, spec: &Window, a: Player) {
 #[test]
 fn murktide_shared_windows_in_both_seats() {
     let mut defs = mtg_cards::turn_scenario_definitions();
-    for (name, change) in [
-        ("Sphere of Resistance", GenericCostChange::Increase(1)),
-        ("Helm of Awakening", GenericCostChange::Reduce(1)),
-    ] {
-        defs.insert(name.into(), cost_source(change, None));
-    }
+    defs.insert(
+        "Helm of Awakening".into(),
+        cost_source(GenericCostChange::Reduce(1), None),
+    );
     let windows: Vec<Window> = serde_json::from_str(include_str!(
         "../../../../fixtures/murktide-regent/windows.json"
     ))

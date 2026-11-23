@@ -1020,3 +1020,6 @@ mod elvish_visionary;
 
 #[path = "artifact_activation_locks_tests.rs"]
 mod artifact_activation_locks;
+
+#[path = "artifact_spell_taxes_tests.rs"]
+mod artifact_spell_taxes;
