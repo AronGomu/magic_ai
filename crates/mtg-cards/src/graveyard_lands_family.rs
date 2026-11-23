@@ -476,6 +476,11 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
         for (name, types) in [
             ("Steam Vents", [Island, Mountain]),
             ("Watery Grave", [Island, Swamp]),
+            ("Breeding Pool", [Forest, Island]),
+            ("Blood Crypt", [Swamp, Mountain]),
+            ("Sacred Foundry", [Mountain, Plains]),
+            ("Godless Shrine", [Plains, Swamp]),
+            ("Hallowed Fountain", [Plains, Island]),
         ] {
             defs.insert(
                 name.into(),

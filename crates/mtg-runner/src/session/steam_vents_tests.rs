@@ -608,3 +608,73 @@ fn payment_boundaries(land: &ShockLand) {
         }
     }
 }
+
+#[test]
+fn selected_roster_shock_lands_share_payment_and_intrinsic_mana() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    for (name, subtypes, mana) in [
+        (
+            "Breeding Pool",
+            ["Forest", "Island"],
+            [Mana::Green, Mana::Blue],
+        ),
+        (
+            "Blood Crypt",
+            ["Swamp", "Mountain"],
+            [Mana::Black, Mana::Red],
+        ),
+        (
+            "Sacred Foundry",
+            ["Mountain", "Plains"],
+            [Mana::Red, Mana::White],
+        ),
+        (
+            "Godless Shrine",
+            ["Plains", "Swamp"],
+            [Mana::White, Mana::Black],
+        ),
+        (
+            "Hallowed Fountain",
+            ["Plains", "Island"],
+            [Mana::White, Mana::Blue],
+        ),
+    ] {
+        for actor in [Player::One, Player::Two] {
+            for (accept, color) in [(false, None), (true, Some(mana[0])), (true, Some(mana[1]))] {
+                let mut g = Fixture::new(
+                    &defs,
+                    &format!("{name}-{actor:?}-{color:?}").replace(' ', "-"),
+                    actor,
+                    [20; 2],
+                    vec![object(name, actor, Hand)],
+                );
+                g.act(Action::PlayLand { land: Id(1) });
+                let Some(Prompt::Replacement(prompt)) = g.0.observe(actor).unwrap().prompt else {
+                    panic!("expected entry decision for {name}");
+                };
+                g.act(Action::ConfirmReplacement {
+                    effect: prompt.effects[0].id,
+                    accept,
+                });
+                let view = g.view(actor);
+                let land = view
+                    .state
+                    .public_objects
+                    .iter()
+                    .find(|o| o.card == name)
+                    .unwrap();
+                assert_eq!(land.zone, Battlefield);
+                assert_eq!(land.tapped, !accept);
+                assert_eq!(
+                    view.characteristics[&land.id].subtypes,
+                    subtypes.map(String::from).into()
+                );
+                assert_eq!(life(&g, actor), if accept { 18 } else { 20 });
+                if let Some(color) = color {
+                    tap(&mut g, land.id.0, color);
+                }
+                g.replay_to("SELECTED_SHOCK_EVIDENCE_DIR");
+            }
+        }
+    }
+}
