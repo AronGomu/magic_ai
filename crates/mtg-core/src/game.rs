@@ -226,6 +226,8 @@ pub enum Effect {
     },
     ExileTargetGraveyard,
     TargetOpponentExilesCreatureAndGraveyard,
+    /// The targeted opponent chooses among their highest-mana-value creatures or planeswalkers.
+    TargetOpponentExilesGreatestManaValuePermanent,
     ExileGraveyardCard,
     ExileLinkedGraveyardCard {
         link: ExileLink,
@@ -2699,6 +2701,21 @@ impl<'a> Game<'a> {
                                             vec![Instruction::ExileCreatureAndGraveyard { player }],
                                         );
                                     }
+                                    Effect::TargetOpponentExilesGreatestManaValuePermanent => {
+                                        let Target::Player(player) = target else {
+                                            unreachable!()
+                                        };
+                                        return resolution::begin(
+                                            self.definitions,
+                                            s,
+                                            resolving_spell,
+                                            vec![
+                                                Instruction::ExileGreatestManaValueCreatureOrPlaneswalker {
+                                                    player,
+                                                },
+                                            ],
+                                        );
+                                    }
                                     Effect::ExileGraveyardCard => {
                                         let Target::Object(card) = target else {
                                             unreachable!()
@@ -3281,6 +3298,7 @@ fn spell_target(
         && match (effect, target) {
             (
                 Effect::TargetOpponentExilesCreatureAndGraveyard
+                | Effect::TargetOpponentExilesGreatestManaValuePermanent
                 | Effect::TargetOpponentDiscard { .. }
                 | Effect::RevealOpponentHandDiscardNoncreatureNonland,
                 Target::Player(player),
@@ -3423,6 +3441,7 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
         | Effect::ReturnOpponentCreature
         | Effect::ReturnOpponentSpellOrNonlandPermanent
         | Effect::TargetOpponentExilesCreatureAndGraveyard
+        | Effect::TargetOpponentExilesGreatestManaValuePermanent
         | Effect::CounterSpellByControllerGraveyardSize
         | Effect::DestroyCreatureByControllerGraveyardSize
         | Effect::TargetOpponentDiscard { .. }

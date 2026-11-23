@@ -1,0 +1,270 @@
+{
+  "affected_variants": {
+    "29f5e5b0a66f65b5d2f6b4b2c04fb193db366c5f5e073b98b7c27041b01f74a7": {
+      "archetypes": [
+        "Hogaak Tempo"
+      ],
+      "copies": {
+        "main": {
+          "End of the Hunt": 0,
+          "Shredder's Technique": 0
+        },
+        "sideboard": {
+          "End of the Hunt": 2,
+          "Shredder's Technique": 1
+        }
+      },
+      "missing_after": [
+        "d92714c0-4e22-47f9-a4d4-405894e734d0"
+      ],
+      "missing_before": [
+        "74b8182e-54be-444a-97b1-84fc5fd3c290",
+        "d92714c0-4e22-47f9-a4d4-405894e734d0"
+      ],
+      "production_play_accepted": false
+    },
+    "7659bd3f40116e8e6180af0086b7084ca63a30c4394228f9faf95820791fdd13": {
+      "archetypes": [
+        "Hogaak Tempo"
+      ],
+      "copies": {
+        "main": {
+          "End of the Hunt": 0,
+          "Shredder's Technique": 0
+        },
+        "sideboard": {
+          "End of the Hunt": 2,
+          "Shredder's Technique": 1
+        }
+      },
+      "missing_after": [
+        "d92714c0-4e22-47f9-a4d4-405894e734d0"
+      ],
+      "missing_before": [
+        "74b8182e-54be-444a-97b1-84fc5fd3c290",
+        "d92714c0-4e22-47f9-a4d4-405894e734d0"
+      ],
+      "production_play_accepted": false
+    }
+  },
+  "base_commit": "83116a8c509ee9a0bc5da6f81b18fca0e6b64177",
+  "clauses": [
+    {
+      "ability_kind": "spell_resolution_instruction",
+      "exception_review": null,
+      "face": 0,
+      "oracle_text": "Target opponent exiles a creature or planeswalker they control with the greatest mana value among creatures and planeswalkers they control.",
+      "paragraph_id": "0d9a568cd6074571d0ae87e3711e6c80d8422f0822be846e0c4864ecf9e0a85e",
+      "quoted_nested_effects": [],
+      "review_status": "reviewed_inventory_not_qualification",
+      "reviewed_families": [
+        "costs-permissions-and-mana",
+        "definitions-and-characteristics",
+        "zones-library-and-decisions"
+      ]
+    }
+  ],
+  "compiled_catalogues_sha256": {
+    "base": "d5ad16ea43cef312fc4cb3837d769e061adb4a78b3aee4c4d481fb89585d0c03",
+    "current": "685e0927508bbd1c4bb3926cf6cffa5e8066f0408ca4ea47aa7ccf714aef9906"
+  },
+  "compiled_definitions": {
+    "base": 200,
+    "current": 201
+  },
+  "definition_complete_variants": {
+    "base": 340,
+    "current": 340,
+    "projected_with_companion": 343
+  },
+  "face": {
+    "cmc": 2.0,
+    "color_identity": [
+      "B"
+    ],
+    "colors": [
+      "B"
+    ],
+    "keywords": [],
+    "layout": "normal",
+    "mana_cost": "{1}{B}",
+    "name": "End of the Hunt",
+    "oracle_text": "Target opponent exiles a creature or planeswalker they control with the greatest mana value among creatures and planeswalkers they control.",
+    "type_line": "Sorcery"
+  },
+  "frozen_variants": 1595,
+  "identity": "74b8182e-54be-444a-97b1-84fc5fd3c290",
+  "inputs_sha256": {
+    "crates/mtg-cards/src/bilbo_family.rs": "7d7f3f30abb6edc44efdebce33d626626b2943ab75765d513ce6a6d8598d7ce9",
+    "crates/mtg-cards/src/brazen_borrower_family.rs": "43502a6311afa6cdbb8bb1dc50b4e0bd104453485db420648552d0eaac6bf6e5",
+    "crates/mtg-cards/src/cantrip_family.rs": "21023f9554a214d8caca872d4cac4ac0c748268126e7c0226ef003a191084e5d",
+    "crates/mtg-cards/src/chandra_family.rs": "b3443bcf3847a30a28252fed800d22bce3b5aba2d9edb4628168702758f89fe8",
+    "crates/mtg-cards/src/combat_family.rs": "2ba151d7f0aed44ee73fc26bdffb76cb5cf9dcc268ef375bf26f230758941ae3",
+    "crates/mtg-cards/src/damage_family.rs": "a01c25997d0f7f33f91046591e08186aada58810607b53b315d1301fc8592c3a",
+    "crates/mtg-cards/src/dauthi.rs": "f65ae55e9daf737bc9b8b5422df87297c35f495af72933a854ec20d5f9d7fa6e",
+    "crates/mtg-cards/src/delver_family.rs": "f3284d147209af50523dd0211c5748fcac5fb77b4b9a99b73081b453b3217361",
+    "crates/mtg-cards/src/devour.rs": "79b52b5f709445c95c58cb6c8cfb59616138cebfd04f0dc8ba092e1c806b60a8",
+    "crates/mtg-cards/src/engineered_explosives_family.rs": "40271b8d7936f2eb90a7a1cba3063a159b73463bdaf6f26f3877c3b90eb0972e",
+    "crates/mtg-cards/src/ethereal_forager_family.rs": "255c29c22bcbbbdb2a1699be332f6d32752a2d3a7d055e857daff025ec01dcdd",
+    "crates/mtg-cards/src/graveyard_lands_family.rs": "ba3a4ecc289ae0f970b439e56e1680033397438beb531c73c366bb914fe97e2a",
+    "crates/mtg-cards/src/gust.rs": "8ec7e44eac501d221a84987b14dec38b70d1ee3a762fe957f088c7d0e28bd0ec",
+    "crates/mtg-cards/src/interaction_family.rs": "a7abf4750e0437199692104cab7c209d45224426a11cdce67f364911f0338737",
+    "crates/mtg-cards/src/kaito_family.rs": "4be6a3c550d286514373d63fc6f4f3f6eec3beee3fc628ecb4cb33ca5955490e",
+    "crates/mtg-cards/src/lib.rs": "919a3c7f6a9fd86b9e4fa7f7af6fefb806a65652de66a698ebf376b6f60741bb",
+    "crates/mtg-cards/src/mill_watchers.rs": "2bcbfa262120df542f3147bc20aad476419648140f3b1f9ce04238363b72a234",
+    "crates/mtg-cards/src/soul_guide_lantern_family.rs": "2b2d73985025feb001a50443ba8d3af14506cf87cee5538f80c5a1e1769a2c48",
+    "crates/mtg-cards/src/spells_tokens_family.rs": "7662eb1b5d549b03e28f9ef59f5c8cf57e3295038dc6b513c5188451ca8178da",
+    "crates/mtg-cards/src/tamiyo_family.rs": "861a1b02c07519be75ac56164799cd565d9a94e134e5d9717285abbb6a254e5f",
+    "data/card-matrix.json": "931ac221c271346c716d2b3dca30941e58a0cc63d3e9ce372561c89615997d78",
+    "data/card-mechanic-reviews.json": "665ce1729a11533be5894afc52684442cd2d971958bb0dbebd150cb659168c23",
+    "data/oracle/bulk-catalog.json": "786ae95c0491fc5f7ca4fbe1bef71e4c94419bdd0c1504e70d5c1344dc6bef32",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "data/selected-pool/frozen/admission.json": "056efdecf57ca03e52dfefb4100c77df070197c1ffe5d8540df2a7646c74b19b",
+    "data/selected-pool/frozen/pool.json": "1518509729c55dcf65edba97e3452e55fbb26f9305b3bf1642ac38888907bf13",
+    "data/selected-pool/frozen/reviewed-oracle-paragraphs.json": "75a40e51df319cd4cc2fb7499eb7da407b46a570b2522afd64a3b5d0a095cc9a",
+    "docs/GRILL_2026_11_14_rust_mtg/legacy-scope/provisional-card-names.txt": "4598b6dddaaef569171064c81b7fb5174bd98d89e04d25bb0871a5d881d5b138",
+    "docs/coverage/c03/backlog.json": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b",
+    "fixtures/end-of-the-hunt/windows.json": "751ff21942f210f0377dc7bef8560ba95d334ca090903bf4628c2e583d6713a3",
+    "tickets/parallel-implementation/selected/card-74b8182e-54be-444a-97b1-84fc5fd3c290.md": "17842853d52b055b40822a38b30e3fceab0a9d514b96af8e99c9ebe37814fa11"
+  },
+  "missing_definition_histograms": {
+    "base": {
+      "0": 340,
+      "1": 12,
+      "2": 10,
+      "3": 4,
+      "5": 1,
+      "6": 4,
+      "7": 15,
+      "8": 70,
+      "9": 96,
+      "10": 153,
+      "11": 93,
+      "12": 76,
+      "13": 50,
+      "14": 59,
+      "15": 44,
+      "16": 41,
+      "17": 44,
+      "18": 31,
+      "19": 35,
+      "20": 44,
+      "21": 41,
+      "22": 82,
+      "23": 90,
+      "24": 71,
+      "25": 57,
+      "26": 19,
+      "27": 11,
+      "29": 1,
+      "56": 1
+    },
+    "current": {
+      "0": 340,
+      "1": 14,
+      "2": 8,
+      "3": 4,
+      "5": 1,
+      "6": 4,
+      "7": 15,
+      "8": 70,
+      "9": 96,
+      "10": 153,
+      "11": 93,
+      "12": 76,
+      "13": 50,
+      "14": 59,
+      "15": 44,
+      "16": 41,
+      "17": 44,
+      "18": 31,
+      "19": 35,
+      "20": 44,
+      "21": 41,
+      "22": 82,
+      "23": 90,
+      "24": 71,
+      "25": 57,
+      "26": 19,
+      "27": 11,
+      "29": 1,
+      "56": 1
+    },
+    "projected_with_companion": {
+      "0": 343,
+      "1": 11,
+      "2": 8,
+      "3": 4,
+      "5": 1,
+      "6": 4,
+      "7": 15,
+      "8": 70,
+      "9": 96,
+      "10": 153,
+      "11": 93,
+      "12": 76,
+      "13": 50,
+      "14": 59,
+      "15": 44,
+      "16": 41,
+      "17": 44,
+      "18": 31,
+      "19": 35,
+      "20": 44,
+      "21": 41,
+      "22": 82,
+      "23": 90,
+      "24": 71,
+      "25": 57,
+      "26": 19,
+      "27": 11,
+      "29": 1,
+      "56": 1
+    }
+  },
+  "oracle_source_binding": {
+    "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "object_sha256": "cf911f7b128c54ad58bad24400934069a07b04ef94b67c14afad06914cecc681",
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "uri": "https://api.scryfall.com/cards/0809b51a-6a05-4f18-9bf4-1b8382da648f"
+  },
+  "owner_ticket": "tickets/parallel-implementation/selected/card-74b8182e-54be-444a-97b1-84fc5fd3c290.md",
+  "qualification_granted": false,
+  "rules_paragraphs_sha256": {
+    "110.2": "eda2bdd4a118c93e172bc11ef399fe06d6b171be8337f81dead2578905316454",
+    "115.10a": "c963ef9651ebb7449bf9a5b01d73560a01eaffa65666fee6a2676bb9af6ad31d",
+    "115.1a": "df411e629794d1c56c50f0bdf2cb6838844513f818e0ea444e1122a2568c4a9a",
+    "117.1a": "b73e2f586678e67a16702af4db195e7ad1dd4360a0f5663a660cbd6ac1ddc1c4",
+    "117.2e": "3cc9977aec73d026e2e962bd6d9975676c21f6d05f8a3b81cba69b8e008f75ba",
+    "202.3": "022c6c08fa56cc251e7993edbccd91343ae1db9f446e375fac785f3e201947c3",
+    "202.3a": "e83b2c2897acce77ba3447d316e4bfa3fa249a8b195f0484b48b93e06aa6ff67",
+    "202.3b": "df047bbe1b8de995c6031afb7985f90cfc10101c59dc0ee9e12edaccbcfc7732",
+    "202.3e": "20a5360757711758fc4ee25a6b41bfb03ead2b8f979b69bb1550571356d5a9b5",
+    "307.1": "d476073b3ea516d800daaad6729a146d2eb2d4a01dd767bfc7e2c370dfe2d725",
+    "400.2": "23a4963187fe469bef1e8c42f0378cacb96d26109b538dd0da680a9d44ee736c",
+    "400.7": "cecd4e29bd49598e6b268456385ca119beff77fc43dac8121de5fcdeb5024e98",
+    "406.2": "3d59642cdf398f0d12da6b174451682b405084a5a26ff680927700334308dbf0",
+    "601.2c": "2e68e453a443fd2bc4ac361f48a844d572a04ff0f7113b5c11220293e848bec4",
+    "601.2e": "5018bdf165a44b908061d10b22018f6e9d5772fa60fbcd97dbc22f428cceec1e",
+    "601.2f": "0e5bab9baa20723de7bca986f8aad67092fb5cb90121850d21971bc7c6ec7df8",
+    "601.2g": "2e1360bd5e7e13b76ca1eb35e53e1958252a84074b0d270c0d7c697834e5c24e",
+    "601.2h": "2e288961acdbc8a8f9b787d9b9b45585aa0d0abec6c496033750f078cf76727f",
+    "608.2b": "86d54f6f6f03d52decaea9892ce74f682fcfa43a93e612930b3a2564a3c4c542",
+    "608.2c": "44f2057e47f7054f6c4561dbee417fc1df2b984260409fc6564c9dd073551678",
+    "608.2d": "1d394b507870c30a05e10ce269fa35e735f9b14797fb97cdb6db3d8b185dc504",
+    "609.3": "c63f2a7f102716539c3471b86fa901f32865293c140ff431a3a3828d8bd59d08",
+    "614.6": "75c176bf99c671a8a80bea37c2515e057ac786c7fa0dc72781cda5b908922149",
+    "701.13a": "66f7fd89f2c2b10f3ebfc6e3f25773801a928bf25002ab5ddf939db088b7291e",
+    "702.11c": "a025898e99882fc3b3ab9b0ce03186c39439a10dc2eff71118bcaaa7585b9015",
+    "702.11d": "45f504c34a509e85f4c71633d826180717788766bf0188ef2694a6436baef983",
+    "702.12b": "3c72b30ca93aaaeda1592032e9e16fdae6d266f09237da5c8d9593311e48243c",
+    "704.5d": "652b9cd8a669f1b2f1eca1c4ee495a2f4af756afcb89fe105ac99182332cf36b"
+  },
+  "selected_definitions": {
+    "base": 154,
+    "current": 155
+  },
+  "selected_identities": 745
+}

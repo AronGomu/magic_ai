@@ -262,6 +262,12 @@ variants at that checkpoint. Production admission and campaign
 qualification remain open.
 [Nethergoyf validation receipt](../../docs/coverage/c03/nethergoyf/REPORT.md)
 
+End of the Hunt adds the 155th of 745 frozen definitions from base
+`83116a8c`. Two Hogaak Tempo variants now need only Shredder's Technique,
+with 340 of 1,595 variants currently definition-complete. Production
+admission and campaign qualification remain open.
+[End of the Hunt validation](../../docs/coverage/c03/end-of-the-hunt/REPORT.md)
+
 ## Registry coverage checkpoint
 
 A source audit at `c85608c2` found definitions for 75 of the 745 frozen

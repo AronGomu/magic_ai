@@ -1,0 +1,3508 @@
+{
+  "engines": {
+    "forge": {
+      "archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78  -",
+      "authored_windows": 22,
+      "bounded_originals_passed": [
+        "forge.ai.AiIllegalTargetCastTest#noTargetsMeansNothingIsPaidAndTheAiRemembers"
+      ],
+      "differences": {},
+      "direct_originals": [],
+      "matched_windows": [
+        "direct-exile-skips-death-One",
+        "direct-exile-skips-death-Two",
+        "higher-enchantment-and-spell-routing-One",
+        "higher-enchantment-and-spell-routing-Two",
+        "indestructible-One",
+        "indestructible-Two",
+        "land-creature-at-zero-One",
+        "land-creature-at-zero-Two",
+        "no-creature-or-planeswalker-One",
+        "no-creature-or-planeswalker-Two",
+        "opponent-gains-hexproof-One",
+        "opponent-gains-hexproof-Two",
+        "planeswalker-over-creature-One",
+        "planeswalker-over-creature-Two",
+        "recompute-after-removal-One",
+        "recompute-after-removal-Two",
+        "tie-choose-creature-One",
+        "tie-choose-creature-Two",
+        "tie-choose-planeswalker-One",
+        "tie-choose-planeswalker-Two",
+        "token-only-One",
+        "token-only-Two"
+      ],
+      "project_commit": "ecb25f8272727a91c95a31d32909e893295312f5",
+      "project_tree": "19c71e5b61a1eb8e6206f28613548b2098d2fd44",
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0"
+    },
+    "xmage": {
+      "archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d  -",
+      "authored_windows": 22,
+      "bounded_originals_passed": [
+        "org.mage.test.cards.targets.HexproofPlayerTest#veilOfSummerOpponentCantTargetTest"
+      ],
+      "differences": {},
+      "direct_originals": [],
+      "matched_windows": [
+        "direct-exile-skips-death-One",
+        "direct-exile-skips-death-Two",
+        "higher-enchantment-and-spell-routing-One",
+        "higher-enchantment-and-spell-routing-Two",
+        "indestructible-One",
+        "indestructible-Two",
+        "land-creature-at-zero-One",
+        "land-creature-at-zero-Two",
+        "no-creature-or-planeswalker-One",
+        "no-creature-or-planeswalker-Two",
+        "opponent-gains-hexproof-One",
+        "opponent-gains-hexproof-Two",
+        "planeswalker-over-creature-One",
+        "planeswalker-over-creature-Two",
+        "recompute-after-removal-One",
+        "recompute-after-removal-Two",
+        "tie-choose-creature-One",
+        "tie-choose-creature-Two",
+        "tie-choose-planeswalker-One",
+        "tie-choose-planeswalker-Two",
+        "token-only-One",
+        "token-only-Two"
+      ],
+      "project_commit": "31f441a55b5df34c37b023e3ce8d0197315f629c",
+      "project_tree": "4f805955e3cd96d2084fe781645f36d3827bd142",
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8"
+    }
+  },
+  "rust": {
+    "direct-exile-skips-death-One": {
+      "after_response": null,
+      "cast": {
+        "black_paid": 1,
+        "mana_paid": 2,
+        "mana_value": 2,
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Chandra, Chill of Compliance",
+              "Guardian Automaton"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1
+        },
+        "target": "opponent"
+      },
+      "decision": {
+        "candidates": [
+          "Guardian Automaton"
+        ],
+        "chooser": "opponent",
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Chandra, Chill of Compliance",
+              "Guardian Automaton"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1
+        },
+        "selected": "Guardian Automaton"
+      },
+      "final": {
+        "battlefield": [
+          [
+            "Goblin Piker",
+            "Island",
+            "Swamp"
+          ],
+          [
+            "Chandra, Chill of Compliance"
+          ]
+        ],
+        "exile": [
+          [],
+          [
+            "Guardian Automaton",
+            "Spell Pierce"
+          ]
+        ],
+        "graveyard": [
+          [
+            "End of the Hunt",
+            "Ponder"
+          ],
+          [
+            "Preordain"
+          ]
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "stack_size": 0
+      },
+      "initial": {
+        "mana_value": 2,
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Chandra, Chill of Compliance",
+              "Guardian Automaton"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0
+        },
+        "target_count": [
+          1,
+          1
+        ],
+        "target_options": [
+          "opponent"
+        ]
+      }
+    },
+    "direct-exile-skips-death-Two": {
+      "after_response": null,
+      "cast": {
+        "black_paid": 1,
+        "mana_paid": 2,
+        "mana_value": 2,
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Chandra, Chill of Compliance",
+              "Guardian Automaton"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1
+        },
+        "target": "opponent"
+      },
+      "decision": {
+        "candidates": [
+          "Guardian Automaton"
+        ],
+        "chooser": "opponent",
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Chandra, Chill of Compliance",
+              "Guardian Automaton"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1
+        },
+        "selected": "Guardian Automaton"
+      },
+      "final": {
+        "battlefield": [
+          [
+            "Goblin Piker",
+            "Island",
+            "Swamp"
+          ],
+          [
+            "Chandra, Chill of Compliance"
+          ]
+        ],
+        "exile": [
+          [],
+          [
+            "Guardian Automaton",
+            "Spell Pierce"
+          ]
+        ],
+        "graveyard": [
+          [
+            "End of the Hunt",
+            "Ponder"
+          ],
+          [
+            "Preordain"
+          ]
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "stack_size": 0
+      },
+      "initial": {
+        "mana_value": 2,
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Chandra, Chill of Compliance",
+              "Guardian Automaton"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0
+        },
+        "target_count": [
+          1,
+          1
+        ],
+        "target_options": [
+          "opponent"
+        ]
+      }
+    },
+    "higher-enchantment-and-spell-routing-One": {
+      "after_response": null,
+      "cast": {
+        "black_paid": 1,
+        "mana_paid": 2,
+        "mana_value": 2,
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Chandra, Chill of Compliance",
+              "Grizzly Bears",
+              "Leyline of the Void"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1
+        },
+        "target": "opponent"
+      },
+      "decision": {
+        "candidates": [
+          "Chandra, Chill of Compliance"
+        ],
+        "chooser": "opponent",
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Chandra, Chill of Compliance",
+              "Grizzly Bears",
+              "Leyline of the Void"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1
+        },
+        "selected": "Chandra, Chill of Compliance"
+      },
+      "final": {
+        "battlefield": [
+          [
+            "Goblin Piker",
+            "Island",
+            "Swamp"
+          ],
+          [
+            "Grizzly Bears",
+            "Leyline of the Void"
+          ]
+        ],
+        "exile": [
+          [
+            "End of the Hunt"
+          ],
+          [
+            "Chandra, Chill of Compliance",
+            "Spell Pierce"
+          ]
+        ],
+        "graveyard": [
+          [
+            "Ponder"
+          ],
+          [
+            "Preordain"
+          ]
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "stack_size": 0
+      },
+      "initial": {
+        "mana_value": 2,
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Chandra, Chill of Compliance",
+              "Grizzly Bears",
+              "Leyline of the Void"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0
+        },
+        "target_count": [
+          1,
+          1
+        ],
+        "target_options": [
+          "opponent"
+        ]
+      }
+    },
+    "higher-enchantment-and-spell-routing-Two": {
+      "after_response": null,
+      "cast": {
+        "black_paid": 1,
+        "mana_paid": 2,
+        "mana_value": 2,
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Chandra, Chill of Compliance",
+              "Grizzly Bears",
+              "Leyline of the Void"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1
+        },
+        "target": "opponent"
+      },
+      "decision": {
+        "candidates": [
+          "Chandra, Chill of Compliance"
+        ],
+        "chooser": "opponent",
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Chandra, Chill of Compliance",
+              "Grizzly Bears",
+              "Leyline of the Void"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1
+        },
+        "selected": "Chandra, Chill of Compliance"
+      },
+      "final": {
+        "battlefield": [
+          [
+            "Goblin Piker",
+            "Island",
+            "Swamp"
+          ],
+          [
+            "Grizzly Bears",
+            "Leyline of the Void"
+          ]
+        ],
+        "exile": [
+          [
+            "End of the Hunt"
+          ],
+          [
+            "Chandra, Chill of Compliance",
+            "Spell Pierce"
+          ]
+        ],
+        "graveyard": [
+          [
+            "Ponder"
+          ],
+          [
+            "Preordain"
+          ]
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "stack_size": 0
+      },
+      "initial": {
+        "mana_value": 2,
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Chandra, Chill of Compliance",
+              "Grizzly Bears",
+              "Leyline of the Void"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0
+        },
+        "target_count": [
+          1,
+          1
+        ],
+        "target_options": [
+          "opponent"
+        ]
+      }
+    },
+    "indestructible-One": {
+      "after_response": null,
+      "cast": {
+        "black_paid": 1,
+        "mana_paid": 2,
+        "mana_value": 2,
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Darksteel Gargoyle",
+              "Grizzly Bears"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1
+        },
+        "target": "opponent"
+      },
+      "decision": {
+        "candidates": [
+          "Darksteel Gargoyle"
+        ],
+        "chooser": "opponent",
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Darksteel Gargoyle",
+              "Grizzly Bears"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1
+        },
+        "selected": "Darksteel Gargoyle"
+      },
+      "final": {
+        "battlefield": [
+          [
+            "Goblin Piker",
+            "Island",
+            "Swamp"
+          ],
+          [
+            "Grizzly Bears"
+          ]
+        ],
+        "exile": [
+          [],
+          [
+            "Darksteel Gargoyle",
+            "Spell Pierce"
+          ]
+        ],
+        "graveyard": [
+          [
+            "End of the Hunt",
+            "Ponder"
+          ],
+          [
+            "Preordain"
+          ]
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "stack_size": 0
+      },
+      "initial": {
+        "mana_value": 2,
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Darksteel Gargoyle",
+              "Grizzly Bears"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0
+        },
+        "target_count": [
+          1,
+          1
+        ],
+        "target_options": [
+          "opponent"
+        ]
+      }
+    },
+    "indestructible-Two": {
+      "after_response": null,
+      "cast": {
+        "black_paid": 1,
+        "mana_paid": 2,
+        "mana_value": 2,
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Darksteel Gargoyle",
+              "Grizzly Bears"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1
+        },
+        "target": "opponent"
+      },
+      "decision": {
+        "candidates": [
+          "Darksteel Gargoyle"
+        ],
+        "chooser": "opponent",
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Darksteel Gargoyle",
+              "Grizzly Bears"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1
+        },
+        "selected": "Darksteel Gargoyle"
+      },
+      "final": {
+        "battlefield": [
+          [
+            "Goblin Piker",
+            "Island",
+            "Swamp"
+          ],
+          [
+            "Grizzly Bears"
+          ]
+        ],
+        "exile": [
+          [],
+          [
+            "Darksteel Gargoyle",
+            "Spell Pierce"
+          ]
+        ],
+        "graveyard": [
+          [
+            "End of the Hunt",
+            "Ponder"
+          ],
+          [
+            "Preordain"
+          ]
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "stack_size": 0
+      },
+      "initial": {
+        "mana_value": 2,
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Darksteel Gargoyle",
+              "Grizzly Bears"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0
+        },
+        "target_count": [
+          1,
+          1
+        ],
+        "target_options": [
+          "opponent"
+        ]
+      }
+    },
+    "land-creature-at-zero-One": {
+      "after_response": null,
+      "cast": {
+        "black_paid": 1,
+        "mana_paid": 2,
+        "mana_value": 2,
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Dryad Arbor",
+              "Fish Token",
+              "Null Rod"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1
+        },
+        "target": "opponent"
+      },
+      "decision": {
+        "candidates": [
+          "Dryad Arbor",
+          "Fish Token"
+        ],
+        "chooser": "opponent",
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Dryad Arbor",
+              "Fish Token",
+              "Null Rod"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1
+        },
+        "selected": "Dryad Arbor"
+      },
+      "final": {
+        "battlefield": [
+          [
+            "Goblin Piker",
+            "Island",
+            "Swamp"
+          ],
+          [
+            "Fish Token",
+            "Null Rod"
+          ]
+        ],
+        "exile": [
+          [],
+          [
+            "Dryad Arbor",
+            "Spell Pierce"
+          ]
+        ],
+        "graveyard": [
+          [
+            "End of the Hunt",
+            "Ponder"
+          ],
+          [
+            "Preordain"
+          ]
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "stack_size": 0
+      },
+      "initial": {
+        "mana_value": 2,
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Dryad Arbor",
+              "Fish Token",
+              "Null Rod"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0
+        },
+        "target_count": [
+          1,
+          1
+        ],
+        "target_options": [
+          "opponent"
+        ]
+      }
+    },
+    "land-creature-at-zero-Two": {
+      "after_response": null,
+      "cast": {
+        "black_paid": 1,
+        "mana_paid": 2,
+        "mana_value": 2,
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Dryad Arbor",
+              "Fish Token",
+              "Null Rod"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1
+        },
+        "target": "opponent"
+      },
+      "decision": {
+        "candidates": [
+          "Dryad Arbor",
+          "Fish Token"
+        ],
+        "chooser": "opponent",
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Dryad Arbor",
+              "Fish Token",
+              "Null Rod"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1
+        },
+        "selected": "Dryad Arbor"
+      },
+      "final": {
+        "battlefield": [
+          [
+            "Goblin Piker",
+            "Island",
+            "Swamp"
+          ],
+          [
+            "Fish Token",
+            "Null Rod"
+          ]
+        ],
+        "exile": [
+          [],
+          [
+            "Dryad Arbor",
+            "Spell Pierce"
+          ]
+        ],
+        "graveyard": [
+          [
+            "End of the Hunt",
+            "Ponder"
+          ],
+          [
+            "Preordain"
+          ]
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "stack_size": 0
+      },
+      "initial": {
+        "mana_value": 2,
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Dryad Arbor",
+              "Fish Token",
+              "Null Rod"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0
+        },
+        "target_count": [
+          1,
+          1
+        ],
+        "target_options": [
+          "opponent"
+        ]
+      }
+    },
+    "no-creature-or-planeswalker-One": {
+      "after_response": null,
+      "cast": {
+        "black_paid": 1,
+        "mana_paid": 2,
+        "mana_value": 2,
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Forest",
+              "Null Rod"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1
+        },
+        "target": "opponent"
+      },
+      "decision": null,
+      "final": {
+        "battlefield": [
+          [
+            "Goblin Piker",
+            "Island",
+            "Swamp"
+          ],
+          [
+            "Forest",
+            "Null Rod"
+          ]
+        ],
+        "exile": [
+          [],
+          [
+            "Spell Pierce"
+          ]
+        ],
+        "graveyard": [
+          [
+            "End of the Hunt",
+            "Ponder"
+          ],
+          [
+            "Preordain"
+          ]
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "stack_size": 0
+      },
+      "initial": {
+        "mana_value": 2,
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Forest",
+              "Null Rod"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0
+        },
+        "target_count": [
+          1,
+          1
+        ],
+        "target_options": [
+          "opponent"
+        ]
+      }
+    },
+    "no-creature-or-planeswalker-Two": {
+      "after_response": null,
+      "cast": {
+        "black_paid": 1,
+        "mana_paid": 2,
+        "mana_value": 2,
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Forest",
+              "Null Rod"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1
+        },
+        "target": "opponent"
+      },
+      "decision": null,
+      "final": {
+        "battlefield": [
+          [
+            "Goblin Piker",
+            "Island",
+            "Swamp"
+          ],
+          [
+            "Forest",
+            "Null Rod"
+          ]
+        ],
+        "exile": [
+          [],
+          [
+            "Spell Pierce"
+          ]
+        ],
+        "graveyard": [
+          [
+            "End of the Hunt",
+            "Ponder"
+          ],
+          [
+            "Preordain"
+          ]
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "stack_size": 0
+      },
+      "initial": {
+        "mana_value": 2,
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Forest",
+              "Null Rod"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0
+        },
+        "target_count": [
+          1,
+          1
+        ],
+        "target_options": [
+          "opponent"
+        ]
+      }
+    },
+    "opponent-gains-hexproof-One": {
+      "after_response": {
+        "battlefield": [
+          [
+            "Goblin Piker",
+            "Island",
+            "Swamp"
+          ],
+          [
+            "Forest",
+            "Grizzly Bears"
+          ]
+        ],
+        "exile": [
+          [],
+          [
+            "Spell Pierce"
+          ]
+        ],
+        "graveyard": [
+          [
+            "Ponder"
+          ],
+          [
+            "Preordain",
+            "Veil of Summer"
+          ]
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "stack_size": 1
+      },
+      "cast": {
+        "black_paid": 1,
+        "mana_paid": 2,
+        "mana_value": 2,
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Forest",
+              "Grizzly Bears"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1
+        },
+        "target": "opponent"
+      },
+      "decision": null,
+      "final": {
+        "battlefield": [
+          [
+            "Goblin Piker",
+            "Island",
+            "Swamp"
+          ],
+          [
+            "Forest",
+            "Grizzly Bears"
+          ]
+        ],
+        "exile": [
+          [],
+          [
+            "Spell Pierce"
+          ]
+        ],
+        "graveyard": [
+          [
+            "End of the Hunt",
+            "Ponder"
+          ],
+          [
+            "Preordain",
+            "Veil of Summer"
+          ]
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "stack_size": 0
+      },
+      "initial": {
+        "mana_value": 2,
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Forest",
+              "Grizzly Bears"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0
+        },
+        "target_count": [
+          1,
+          1
+        ],
+        "target_options": [
+          "opponent"
+        ]
+      }
+    },
+    "opponent-gains-hexproof-Two": {
+      "after_response": {
+        "battlefield": [
+          [
+            "Goblin Piker",
+            "Island",
+            "Swamp"
+          ],
+          [
+            "Forest",
+            "Grizzly Bears"
+          ]
+        ],
+        "exile": [
+          [],
+          [
+            "Spell Pierce"
+          ]
+        ],
+        "graveyard": [
+          [
+            "Ponder"
+          ],
+          [
+            "Preordain",
+            "Veil of Summer"
+          ]
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "stack_size": 1
+      },
+      "cast": {
+        "black_paid": 1,
+        "mana_paid": 2,
+        "mana_value": 2,
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Forest",
+              "Grizzly Bears"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1
+        },
+        "target": "opponent"
+      },
+      "decision": null,
+      "final": {
+        "battlefield": [
+          [
+            "Goblin Piker",
+            "Island",
+            "Swamp"
+          ],
+          [
+            "Forest",
+            "Grizzly Bears"
+          ]
+        ],
+        "exile": [
+          [],
+          [
+            "Spell Pierce"
+          ]
+        ],
+        "graveyard": [
+          [
+            "End of the Hunt",
+            "Ponder"
+          ],
+          [
+            "Preordain",
+            "Veil of Summer"
+          ]
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "stack_size": 0
+      },
+      "initial": {
+        "mana_value": 2,
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Forest",
+              "Grizzly Bears"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0
+        },
+        "target_count": [
+          1,
+          1
+        ],
+        "target_options": [
+          "opponent"
+        ]
+      }
+    },
+    "planeswalker-over-creature-One": {
+      "after_response": null,
+      "cast": {
+        "black_paid": 1,
+        "mana_paid": 2,
+        "mana_value": 2,
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Grizzly Bears",
+              "Kaito, Bane of Nightmares"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1
+        },
+        "target": "opponent"
+      },
+      "decision": {
+        "candidates": [
+          "Kaito, Bane of Nightmares"
+        ],
+        "chooser": "opponent",
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Grizzly Bears",
+              "Kaito, Bane of Nightmares"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1
+        },
+        "selected": "Kaito, Bane of Nightmares"
+      },
+      "final": {
+        "battlefield": [
+          [
+            "Goblin Piker",
+            "Island",
+            "Swamp"
+          ],
+          [
+            "Grizzly Bears"
+          ]
+        ],
+        "exile": [
+          [],
+          [
+            "Kaito, Bane of Nightmares",
+            "Spell Pierce"
+          ]
+        ],
+        "graveyard": [
+          [
+            "End of the Hunt",
+            "Ponder"
+          ],
+          [
+            "Preordain"
+          ]
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "stack_size": 0
+      },
+      "initial": {
+        "mana_value": 2,
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Grizzly Bears",
+              "Kaito, Bane of Nightmares"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0
+        },
+        "target_count": [
+          1,
+          1
+        ],
+        "target_options": [
+          "opponent"
+        ]
+      }
+    },
+    "planeswalker-over-creature-Two": {
+      "after_response": null,
+      "cast": {
+        "black_paid": 1,
+        "mana_paid": 2,
+        "mana_value": 2,
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Grizzly Bears",
+              "Kaito, Bane of Nightmares"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1
+        },
+        "target": "opponent"
+      },
+      "decision": {
+        "candidates": [
+          "Kaito, Bane of Nightmares"
+        ],
+        "chooser": "opponent",
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Grizzly Bears",
+              "Kaito, Bane of Nightmares"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1
+        },
+        "selected": "Kaito, Bane of Nightmares"
+      },
+      "final": {
+        "battlefield": [
+          [
+            "Goblin Piker",
+            "Island",
+            "Swamp"
+          ],
+          [
+            "Grizzly Bears"
+          ]
+        ],
+        "exile": [
+          [],
+          [
+            "Kaito, Bane of Nightmares",
+            "Spell Pierce"
+          ]
+        ],
+        "graveyard": [
+          [
+            "End of the Hunt",
+            "Ponder"
+          ],
+          [
+            "Preordain"
+          ]
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "stack_size": 0
+      },
+      "initial": {
+        "mana_value": 2,
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Grizzly Bears",
+              "Kaito, Bane of Nightmares"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0
+        },
+        "target_count": [
+          1,
+          1
+        ],
+        "target_options": [
+          "opponent"
+        ]
+      }
+    },
+    "recompute-after-removal-One": {
+      "after_response": {
+        "battlefield": [
+          [
+            "Goblin Piker",
+            "Island",
+            "Swamp"
+          ],
+          [
+            "Grizzly Bears",
+            "Mountain"
+          ]
+        ],
+        "exile": [
+          [],
+          [
+            "Spell Pierce"
+          ]
+        ],
+        "graveyard": [
+          [
+            "Ponder"
+          ],
+          [
+            "Lightning Bolt",
+            "Murktide Regent",
+            "Preordain"
+          ]
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "stack_size": 1
+      },
+      "cast": {
+        "black_paid": 1,
+        "mana_paid": 2,
+        "mana_value": 2,
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Grizzly Bears",
+              "Mountain",
+              "Murktide Regent"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1
+        },
+        "target": "opponent"
+      },
+      "decision": {
+        "candidates": [
+          "Grizzly Bears"
+        ],
+        "chooser": "opponent",
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Grizzly Bears",
+              "Mountain"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Lightning Bolt",
+              "Murktide Regent",
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1
+        },
+        "selected": "Grizzly Bears"
+      },
+      "final": {
+        "battlefield": [
+          [
+            "Goblin Piker",
+            "Island",
+            "Swamp"
+          ],
+          [
+            "Mountain"
+          ]
+        ],
+        "exile": [
+          [],
+          [
+            "Grizzly Bears",
+            "Spell Pierce"
+          ]
+        ],
+        "graveyard": [
+          [
+            "End of the Hunt",
+            "Ponder"
+          ],
+          [
+            "Lightning Bolt",
+            "Murktide Regent",
+            "Preordain"
+          ]
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "stack_size": 0
+      },
+      "initial": {
+        "mana_value": 2,
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Grizzly Bears",
+              "Mountain",
+              "Murktide Regent"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0
+        },
+        "target_count": [
+          1,
+          1
+        ],
+        "target_options": [
+          "opponent"
+        ]
+      }
+    },
+    "recompute-after-removal-Two": {
+      "after_response": {
+        "battlefield": [
+          [
+            "Goblin Piker",
+            "Island",
+            "Swamp"
+          ],
+          [
+            "Grizzly Bears",
+            "Mountain"
+          ]
+        ],
+        "exile": [
+          [],
+          [
+            "Spell Pierce"
+          ]
+        ],
+        "graveyard": [
+          [
+            "Ponder"
+          ],
+          [
+            "Lightning Bolt",
+            "Murktide Regent",
+            "Preordain"
+          ]
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "stack_size": 1
+      },
+      "cast": {
+        "black_paid": 1,
+        "mana_paid": 2,
+        "mana_value": 2,
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Grizzly Bears",
+              "Mountain",
+              "Murktide Regent"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1
+        },
+        "target": "opponent"
+      },
+      "decision": {
+        "candidates": [
+          "Grizzly Bears"
+        ],
+        "chooser": "opponent",
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Grizzly Bears",
+              "Mountain"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Lightning Bolt",
+              "Murktide Regent",
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1
+        },
+        "selected": "Grizzly Bears"
+      },
+      "final": {
+        "battlefield": [
+          [
+            "Goblin Piker",
+            "Island",
+            "Swamp"
+          ],
+          [
+            "Mountain"
+          ]
+        ],
+        "exile": [
+          [],
+          [
+            "Grizzly Bears",
+            "Spell Pierce"
+          ]
+        ],
+        "graveyard": [
+          [
+            "End of the Hunt",
+            "Ponder"
+          ],
+          [
+            "Lightning Bolt",
+            "Murktide Regent",
+            "Preordain"
+          ]
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "stack_size": 0
+      },
+      "initial": {
+        "mana_value": 2,
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Grizzly Bears",
+              "Mountain",
+              "Murktide Regent"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0
+        },
+        "target_count": [
+          1,
+          1
+        ],
+        "target_options": [
+          "opponent"
+        ]
+      }
+    },
+    "tie-choose-creature-One": {
+      "after_response": null,
+      "cast": {
+        "black_paid": 1,
+        "mana_paid": 2,
+        "mana_value": 2,
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Chandra, Chill of Compliance",
+              "Glowing One",
+              "Grizzly Bears"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1
+        },
+        "target": "opponent"
+      },
+      "decision": {
+        "candidates": [
+          "Chandra, Chill of Compliance",
+          "Glowing One"
+        ],
+        "chooser": "opponent",
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Chandra, Chill of Compliance",
+              "Glowing One",
+              "Grizzly Bears"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1
+        },
+        "selected": "Glowing One"
+      },
+      "final": {
+        "battlefield": [
+          [
+            "Goblin Piker",
+            "Island",
+            "Swamp"
+          ],
+          [
+            "Chandra, Chill of Compliance",
+            "Grizzly Bears"
+          ]
+        ],
+        "exile": [
+          [],
+          [
+            "Glowing One",
+            "Spell Pierce"
+          ]
+        ],
+        "graveyard": [
+          [
+            "End of the Hunt",
+            "Ponder"
+          ],
+          [
+            "Preordain"
+          ]
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "stack_size": 0
+      },
+      "initial": {
+        "mana_value": 2,
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Chandra, Chill of Compliance",
+              "Glowing One",
+              "Grizzly Bears"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0
+        },
+        "target_count": [
+          1,
+          1
+        ],
+        "target_options": [
+          "opponent"
+        ]
+      }
+    },
+    "tie-choose-creature-Two": {
+      "after_response": null,
+      "cast": {
+        "black_paid": 1,
+        "mana_paid": 2,
+        "mana_value": 2,
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Chandra, Chill of Compliance",
+              "Glowing One",
+              "Grizzly Bears"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1
+        },
+        "target": "opponent"
+      },
+      "decision": {
+        "candidates": [
+          "Chandra, Chill of Compliance",
+          "Glowing One"
+        ],
+        "chooser": "opponent",
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Chandra, Chill of Compliance",
+              "Glowing One",
+              "Grizzly Bears"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1
+        },
+        "selected": "Glowing One"
+      },
+      "final": {
+        "battlefield": [
+          [
+            "Goblin Piker",
+            "Island",
+            "Swamp"
+          ],
+          [
+            "Chandra, Chill of Compliance",
+            "Grizzly Bears"
+          ]
+        ],
+        "exile": [
+          [],
+          [
+            "Glowing One",
+            "Spell Pierce"
+          ]
+        ],
+        "graveyard": [
+          [
+            "End of the Hunt",
+            "Ponder"
+          ],
+          [
+            "Preordain"
+          ]
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "stack_size": 0
+      },
+      "initial": {
+        "mana_value": 2,
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Chandra, Chill of Compliance",
+              "Glowing One",
+              "Grizzly Bears"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0
+        },
+        "target_count": [
+          1,
+          1
+        ],
+        "target_options": [
+          "opponent"
+        ]
+      }
+    },
+    "tie-choose-planeswalker-One": {
+      "after_response": null,
+      "cast": {
+        "black_paid": 1,
+        "mana_paid": 2,
+        "mana_value": 2,
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Chandra, Chill of Compliance",
+              "Glowing One",
+              "Grizzly Bears"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1
+        },
+        "target": "opponent"
+      },
+      "decision": {
+        "candidates": [
+          "Chandra, Chill of Compliance",
+          "Glowing One"
+        ],
+        "chooser": "opponent",
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Chandra, Chill of Compliance",
+              "Glowing One",
+              "Grizzly Bears"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1
+        },
+        "selected": "Chandra, Chill of Compliance"
+      },
+      "final": {
+        "battlefield": [
+          [
+            "Goblin Piker",
+            "Island",
+            "Swamp"
+          ],
+          [
+            "Glowing One",
+            "Grizzly Bears"
+          ]
+        ],
+        "exile": [
+          [],
+          [
+            "Chandra, Chill of Compliance",
+            "Spell Pierce"
+          ]
+        ],
+        "graveyard": [
+          [
+            "End of the Hunt",
+            "Ponder"
+          ],
+          [
+            "Preordain"
+          ]
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "stack_size": 0
+      },
+      "initial": {
+        "mana_value": 2,
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Chandra, Chill of Compliance",
+              "Glowing One",
+              "Grizzly Bears"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0
+        },
+        "target_count": [
+          1,
+          1
+        ],
+        "target_options": [
+          "opponent"
+        ]
+      }
+    },
+    "tie-choose-planeswalker-Two": {
+      "after_response": null,
+      "cast": {
+        "black_paid": 1,
+        "mana_paid": 2,
+        "mana_value": 2,
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Chandra, Chill of Compliance",
+              "Glowing One",
+              "Grizzly Bears"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1
+        },
+        "target": "opponent"
+      },
+      "decision": {
+        "candidates": [
+          "Chandra, Chill of Compliance",
+          "Glowing One"
+        ],
+        "chooser": "opponent",
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Chandra, Chill of Compliance",
+              "Glowing One",
+              "Grizzly Bears"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1
+        },
+        "selected": "Chandra, Chill of Compliance"
+      },
+      "final": {
+        "battlefield": [
+          [
+            "Goblin Piker",
+            "Island",
+            "Swamp"
+          ],
+          [
+            "Glowing One",
+            "Grizzly Bears"
+          ]
+        ],
+        "exile": [
+          [],
+          [
+            "Chandra, Chill of Compliance",
+            "Spell Pierce"
+          ]
+        ],
+        "graveyard": [
+          [
+            "End of the Hunt",
+            "Ponder"
+          ],
+          [
+            "Preordain"
+          ]
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "stack_size": 0
+      },
+      "initial": {
+        "mana_value": 2,
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Chandra, Chill of Compliance",
+              "Glowing One",
+              "Grizzly Bears"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0
+        },
+        "target_count": [
+          1,
+          1
+        ],
+        "target_options": [
+          "opponent"
+        ]
+      }
+    },
+    "token-only-One": {
+      "after_response": null,
+      "cast": {
+        "black_paid": 1,
+        "mana_paid": 2,
+        "mana_value": 2,
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Fish Token"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1
+        },
+        "target": "opponent"
+      },
+      "decision": {
+        "candidates": [
+          "Fish Token"
+        ],
+        "chooser": "opponent",
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Fish Token"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1
+        },
+        "selected": "Fish Token"
+      },
+      "final": {
+        "battlefield": [
+          [
+            "Goblin Piker",
+            "Island",
+            "Swamp"
+          ],
+          []
+        ],
+        "exile": [
+          [],
+          [
+            "Spell Pierce"
+          ]
+        ],
+        "graveyard": [
+          [
+            "End of the Hunt",
+            "Ponder"
+          ],
+          [
+            "Preordain"
+          ]
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "stack_size": 0
+      },
+      "initial": {
+        "mana_value": 2,
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Fish Token"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0
+        },
+        "target_count": [
+          1,
+          1
+        ],
+        "target_options": [
+          "opponent"
+        ]
+      }
+    },
+    "token-only-Two": {
+      "after_response": null,
+      "cast": {
+        "black_paid": 1,
+        "mana_paid": 2,
+        "mana_value": 2,
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Fish Token"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1
+        },
+        "target": "opponent"
+      },
+      "decision": {
+        "candidates": [
+          "Fish Token"
+        ],
+        "chooser": "opponent",
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Fish Token"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1
+        },
+        "selected": "Fish Token"
+      },
+      "final": {
+        "battlefield": [
+          [
+            "Goblin Piker",
+            "Island",
+            "Swamp"
+          ],
+          []
+        ],
+        "exile": [
+          [],
+          [
+            "Spell Pierce"
+          ]
+        ],
+        "graveyard": [
+          [
+            "End of the Hunt",
+            "Ponder"
+          ],
+          [
+            "Preordain"
+          ]
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "stack_size": 0
+      },
+      "initial": {
+        "mana_value": 2,
+        "public": {
+          "battlefield": [
+            [
+              "Goblin Piker",
+              "Island",
+              "Swamp"
+            ],
+            [
+              "Fish Token"
+            ]
+          ],
+          "exile": [
+            [],
+            [
+              "Spell Pierce"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Preordain"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0
+        },
+        "target_count": [
+          1,
+          1
+        ],
+        "target_options": [
+          "opponent"
+        ]
+      }
+    }
+  }
+}

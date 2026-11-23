@@ -162,6 +162,7 @@ impl TurnPolicy {
                 ResolutionChoice::Devour { creatures: vec![] }
             }
             ResolutionPrompt::SacrificePermanent { candidates, .. }
+            | ResolutionPrompt::ExileGreatestManaValuePermanent { candidates, .. }
             | ResolutionPrompt::ExileCreature { candidates, .. } => {
                 budget.spend(candidates.len() as u64)?;
                 let permanent = candidates
@@ -169,12 +170,14 @@ impl TurnPolicy {
                     .copied()
                     .min_by_key(|id| (view.mana_values.get(id).copied().unwrap_or(0), *id))
                     .ok_or("no eligible permanent")?;
-                if matches!(prompt, ResolutionPrompt::ExileCreature { .. }) {
-                    ResolutionChoice::ExileCreature {
+                match prompt {
+                    ResolutionPrompt::ExileCreature { .. } => ResolutionChoice::ExileCreature {
                         creature: permanent,
+                    },
+                    ResolutionPrompt::ExileGreatestManaValuePermanent { .. } => {
+                        ResolutionChoice::ExilePermanent { permanent }
                     }
-                } else {
-                    ResolutionChoice::SacrificePermanent { permanent }
+                    _ => ResolutionChoice::SacrificePermanent { permanent },
                 }
             }
             ResolutionPrompt::ReturnSourceToHand { .. } => {

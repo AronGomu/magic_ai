@@ -2690,16 +2690,20 @@ impl Form {
                 })
             }
             ResolutionPrompt::SacrificePermanent { candidates, .. }
+            | ResolutionPrompt::ExileGreatestManaValuePermanent { candidates, .. }
             | ResolutionPrompt::ExileCreature { candidates, .. } => {
-                let (heading, button) =
-                    if let ResolutionPrompt::SacrificePermanent { filter, .. } = p {
-                        (
-                            format!("Choose a {} to sacrifice", sacrifice_label(*filter)),
-                            "Sacrifice",
-                        )
-                    } else {
-                        ("Choose a creature to exile".into(), "Exile")
-                    };
+                let (heading, button) = match p {
+                    ResolutionPrompt::SacrificePermanent { filter, .. } => (
+                        format!("Choose a {} to sacrifice", sacrifice_label(*filter)),
+                        "Sacrifice",
+                    ),
+                    ResolutionPrompt::ExileGreatestManaValuePermanent { .. } => (
+                        "Choose a creature or planeswalker with the greatest mana value to exile"
+                            .into(),
+                        "Exile",
+                    ),
+                    _ => ("Choose a creature to exile".into(), "Exile"),
+                };
                 ui.heading(heading);
                 for id in candidates {
                     ui.push_id(id.0, |ui| {
@@ -2712,14 +2716,20 @@ impl Form {
                 }
                 let action = match self.selected.as_slice() {
                     [permanent] if candidates.contains(permanent) => Some(Action::Resolve {
-                        choice: if matches!(p, ResolutionPrompt::ExileCreature { .. }) {
-                            ResolutionChoice::ExileCreature {
-                                creature: *permanent,
+                        choice: match p {
+                            ResolutionPrompt::ExileCreature { .. } => {
+                                ResolutionChoice::ExileCreature {
+                                    creature: *permanent,
+                                }
                             }
-                        } else {
-                            ResolutionChoice::SacrificePermanent {
+                            ResolutionPrompt::ExileGreatestManaValuePermanent { .. } => {
+                                ResolutionChoice::ExilePermanent {
+                                    permanent: *permanent,
+                                }
+                            }
+                            _ => ResolutionChoice::SacrificePermanent {
                                 permanent: *permanent,
-                            }
+                            },
                         },
                     }),
                     _ => None,

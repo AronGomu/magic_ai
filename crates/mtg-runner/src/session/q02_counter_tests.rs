@@ -46,6 +46,8 @@ mod drown_in_the_loch;
 mod dryad_arbor;
 #[path = "duress_tests.rs"]
 mod duress;
+#[path = "end_of_the_hunt_tests.rs"]
+mod end_of_the_hunt;
 #[path = "engineered_explosives_tests.rs"]
 mod engineered_explosives;
 #[path = "ethereal_forager_tests.rs"]

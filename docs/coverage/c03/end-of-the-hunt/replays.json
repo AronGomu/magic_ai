@@ -1,0 +1,19 @@
+{
+  "checkpoints": 176,
+  "definitions_content_hash": "f8cf14907e636225bd0d99d188912c270064ca7baacdb89382c957123986c70e",
+  "desktop_explicit_inspections": 30,
+  "desktop_perspectives": 352,
+  "engine_source_hash": "9828ab02d4c5ffb7ab7c717c9fbad0361c559ea00d832f57713adef45664ecbf",
+  "ranked_exile_choices": 22,
+  "recordings": 30,
+  "rejected_by_both_cli_readers": [
+    "changed-candidates-One",
+    "changed-candidates-Two",
+    "changed-observation-One",
+    "changed-observation-Two",
+    "out-of-set-One",
+    "out-of-set-Two",
+    "wrong-actor-One",
+    "wrong-actor-Two"
+  ]
+}

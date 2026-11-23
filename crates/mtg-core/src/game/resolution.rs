@@ -173,6 +173,9 @@ pub enum Instruction {
     ExileCreatureAndGraveyard {
         player: Player,
     },
+    ExileGreatestManaValueCreatureOrPlaneswalker {
+        player: Player,
+    },
     /// In the two-seat game, the controller of the resolving object has one opponent.
     ExileOpponentsGraveyards,
     ReturnLinkedCreatures {
@@ -430,6 +433,9 @@ pub enum ResolutionChoice {
     ExileCreature {
         creature: ObjectId,
     },
+    ExilePermanent {
+        permanent: ObjectId,
+    },
     ReturnSourceToHand {
         return_card: bool,
     },
@@ -559,6 +565,10 @@ pub enum ResolutionPrompt {
         candidates: Vec<ObjectId>,
     },
     ExileCreature {
+        actor: Player,
+        candidates: Vec<ObjectId>,
+    },
+    ExileGreatestManaValuePermanent {
         actor: Player,
         candidates: Vec<ObjectId>,
     },
@@ -804,6 +814,7 @@ impl ResolutionPrompt {
             | Self::PayEnergy { actor, .. }
             | Self::SacrificePermanent { actor, .. }
             | Self::ExileCreature { actor, .. }
+            | Self::ExileGreatestManaValuePermanent { actor, .. }
             | Self::MaySearchLand { actor }
             | Self::SearchLand { actor, .. }
             | Self::HandToTop { actor, .. }
@@ -936,6 +947,9 @@ enum Pending {
     ExileCreature {
         actor: Player,
     },
+    ExileGreatestManaValuePermanent {
+        actor: Player,
+    },
     MaySearchLand {
         player: Player,
         types: BTreeSet<BasicLandType>,
@@ -978,7 +992,8 @@ impl Resolution {
                 Pending::PayMana { actor, .. }
                 | Pending::PayLife { actor, .. }
                 | Pending::SacrificePermanent { actor, .. }
-                | Pending::ExileCreature { actor },
+                | Pending::ExileCreature { actor }
+                | Pending::ExileGreatestManaValuePermanent { actor },
             ) => *actor,
             Some(Pending::CopyTarget {
                 optional_chooser: Some(actor),
@@ -1408,13 +1423,29 @@ impl<'a> Game<'a> {
             Pending::SacrificePermanent { filter, .. } => ResolutionPrompt::SacrificePermanent {
                 actor,
                 filter: *filter,
-                candidates: sacrifice_candidates(self.definitions, &self.snapshot, actor, *filter)
-                    .collect(),
+                candidates: permanent_choice_candidates(
+                    self.definitions,
+                    &self.snapshot,
+                    actor,
+                    *filter,
+                )
+                .collect(),
             },
             Pending::ExileCreature { .. } => ResolutionPrompt::ExileCreature {
                 actor,
                 candidates: controlled_creatures(self.definitions, &self.snapshot, actor).collect(),
             },
+            Pending::ExileGreatestManaValuePermanent { .. } => {
+                ResolutionPrompt::ExileGreatestManaValuePermanent {
+                    actor,
+                    candidates: greatest_creature_or_planeswalker_candidates(
+                        self.definitions,
+                        &self.snapshot,
+                        actor,
+                    )
+                    .collect(),
+                }
+            }
             Pending::MaySearchLand { .. } => ResolutionPrompt::MaySearchLand { actor },
             Pending::SearchLand { types, searcher } => {
                 let player = searcher.unwrap_or(r.spell.controller);
@@ -2077,7 +2108,7 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
             }
             Some(Instruction::EachOpponentSacrifices { filter }) => {
                 let actor = actor.opponent();
-                sacrifice_candidates(defs, s, actor, filter)
+                permanent_choice_candidates(defs, s, actor, filter)
                     .next()
                     .map(|_| Pending::SacrificePermanent { actor, filter })
             }
@@ -2158,6 +2189,11 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                     zones::exile_graveyard_cards(defs, s, Some(player))?;
                     None
                 }
+            }
+            Some(Instruction::ExileGreatestManaValueCreatureOrPlaneswalker { player }) => {
+                greatest_creature_or_planeswalker_candidates(defs, s, player)
+                    .next()
+                    .map(|_| Pending::ExileGreatestManaValuePermanent { actor: player })
             }
             Some(Instruction::ExileOpponentsGraveyards) => {
                 zones::exile_graveyard_cards(defs, s, Some(actor.opponent()))?;
@@ -2799,7 +2835,7 @@ fn can_reveal_and_keep(
         && (required_any_type.is_empty() || !types.is_disjoint(required_any_type))
 }
 
-pub(super) fn sacrifice_candidates<'a>(
+pub(super) fn permanent_choice_candidates<'a>(
     defs: &'a Definitions,
     s: &'a Snapshot,
     actor: Player,
@@ -2819,6 +2855,19 @@ pub(super) fn sacrifice_candidates<'a>(
     eligible
         .filter(move |object| greatest.is_none_or(|value| s.mana_value(defs, object) == value))
         .map(|object| object.id)
+}
+
+fn greatest_creature_or_planeswalker_candidates<'a>(
+    defs: &'a Definitions,
+    s: &'a Snapshot,
+    actor: Player,
+) -> impl Iterator<Item = ObjectId> + 'a {
+    permanent_choice_candidates(
+        defs,
+        s,
+        actor,
+        SacrificeFilter::GreatestManaValueCreatureOrPlaneswalker,
+    )
 }
 
 pub(super) fn controlled_creatures<'a>(
@@ -3250,7 +3299,7 @@ pub(super) fn choose(
             Pending::SacrificePermanent { filter, .. },
             ResolutionChoice::SacrificePermanent { permanent },
         ) => {
-            if !sacrifice_candidates(defs, s, actor, *filter).any(|id| id == *permanent) {
+            if !permanent_choice_candidates(defs, s, actor, *filter).any(|id| id == *permanent) {
                 return Err(Error::Choice);
             }
             control::sacrifice(defs, s, actor, *permanent)?;
@@ -3264,6 +3313,17 @@ pub(super) fn choose(
                 .chain(zones::graveyard_cards(s, Some(actor)))
                 .collect();
             zones::move_batch(defs, s, &exiled, Zone::Exile)?;
+        }
+        (
+            Pending::ExileGreatestManaValuePermanent { .. },
+            ResolutionChoice::ExilePermanent { permanent },
+        ) => {
+            if !greatest_creature_or_planeswalker_candidates(defs, s, actor)
+                .any(|id| id == *permanent)
+            {
+                return Err(Error::Choice);
+            }
+            zones::move_object(defs, s, *permanent, Zone::Exile)?;
         }
         (
             Pending::MaySearchLand { player, types },
