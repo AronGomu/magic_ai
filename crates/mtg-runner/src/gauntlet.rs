@@ -404,6 +404,12 @@ impl Worker {
         })
     }
     fn submit(&mut self, job: Job, dir: &Path, catalog: Option<&Catalog>) -> Result<()> {
+        let partial = dir.join("staging").join(format!("{}.json", job.id));
+        match fs::remove_file(&partial) {
+            Ok(()) => {}
+            Err(error) if error.kind() == ErrorKind::NotFound => {}
+            Err(error) => return Err(format!("prepare staging for {}: {error}", job.id)),
+        }
         let mut index = 0;
         let attempt = loop {
             let path = dir
@@ -429,10 +435,6 @@ impl Worker {
                 detail: None,
             },
         )?;
-        let partial = dir.join("staging").join(format!("{}.json", job.id));
-        if partial.exists() {
-            fs::remove_file(&partial).map_err(|e| e.to_string())?;
-        }
         let request = Request {
             input: job.input.clone(),
             output: partial.clone(),
@@ -940,6 +942,29 @@ pub fn cancel(dir: &Path) -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn staging_failure_does_not_create_a_running_attempt() {
+        let dir = std::env::temp_dir().join(format!("magic-b02-staging-{}", std::process::id()));
+        fs::create_dir(&dir).unwrap();
+        fs::create_dir(dir.join("attempts")).unwrap();
+        fs::create_dir_all(dir.join("staging/1-One.json")).unwrap();
+        let config = serde_json::from_str(include_str!(
+            "../../../fixtures/gauntlet/forest-creature-matches.json"
+        ))
+        .unwrap();
+        let job = jobs(&CampaignConfig::Match(Box::new(config)), None)
+            .unwrap()
+            .pop_front()
+            .unwrap();
+        let mut worker = Worker::start(Path::new("/bin/true")).unwrap();
+        let error = worker.submit(job, &dir, None).unwrap_err();
+        let attempts = fs::read_dir(dir.join("attempts")).unwrap().count();
+        fs::remove_dir_all(dir).unwrap();
+        assert!(error.contains("prepare staging for 1-One"), "{error}");
+        assert!(worker.running.is_none());
+        assert_eq!(attempts, 0);
+    }
 
     #[test]
     fn receipt_publication_cannot_overwrite_a_committed_receipt() {
