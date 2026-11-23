@@ -1048,6 +1048,7 @@ fn plan_moves(
         s.exile_play_permissions.retain(|p| p.card != *id);
         s.adventure_permissions.remove(id);
         s.spell_graveyard_exile.remove(id);
+        s.mana_flashback.remove(id);
         s.flashback_spells.remove(id);
         if let Some(&controller) = adventured.get(id) {
             s.adventure_permissions.insert(fresh, controller);

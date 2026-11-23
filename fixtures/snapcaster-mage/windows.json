@@ -1,0 +1,13 @@
+[
+  {"name":"opponent-turn-instant","card":"Lightning Bolt","opponent_turn":true,"payment":1},
+  {"name":"countered-flashback","card":"Lightning Bolt","response":"Counterspell","payment":1},
+  {"name":"bounced-flashback","card":"Lightning Bolt","response":"Sink into Stupor","payment":1},
+  {"name":"exiled-trigger-target","card":"Lightning Bolt","response":"Tormod's Crypt"},
+  {"name":"expires-at-cleanup","card":"Lightning Bolt","cleanup":true},
+  {"name":"sorcery-timing","card":"Time Walk","opponent_turn":true},
+  {"name":"casting-prohibition","card":"Lightning Bolt","permanent":"Grafdigger's Cage"},
+  {"name":"targeting-prohibition","card":"Lightning Bolt","permanent":"Silent Gravestone"},
+  {"name":"entry-suppression","card":"Lightning Bolt","permanent":"Doorkeeper Thrull"},
+  {"name":"no-legal-target","card":null},
+  {"name":"cost-increase","card":"Lightning Bolt","permanent":"Damping Sphere","payment":2}
+]

@@ -7763,3 +7763,166 @@ fn shredders_technique_form_announces_target_and_sneak_cost_in_both_seats() {
         );
     }
 }
+
+#[test]
+fn snapcaster_mage_uses_public_graveyard_targets_and_staged_cast_in_both_seats() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    let mage = ObjectId(1);
+    let bolt = ObjectId(2);
+    let red = [0, 0, 0, 1, 0, 0];
+    for actor in [Player::One, Player::Two] {
+        let opponent = actor.opponent();
+        let mut case = Case {
+            schema: 5,
+            flow: Flow::Turns,
+            name: format!("Snapcaster Mage form {actor:?}"),
+            source: Source {
+                engine: "project-original".into(),
+                revision: "C03 Snapcaster Mage v1".into(),
+                file: file!().into(),
+                method:
+                    "snapcaster_mage_uses_public_graveyard_targets_and_staged_cast_in_both_seats"
+                        .into(),
+                license: "project".into(),
+            },
+            setup: Some(Setup {
+                active: actor,
+                life: [20; 2],
+                objects: [
+                    ("Snapcaster Mage", actor, Zone::Hand),
+                    ("Lightning Bolt", actor, Zone::Graveyard),
+                    ("Ponder", actor, Zone::Graveyard),
+                    ("Spell Pierce", opponent, Zone::Graveyard),
+                    ("Island", actor, Zone::Battlefield),
+                    ("Island", actor, Zone::Battlefield),
+                    ("Mountain", actor, Zone::Battlefield),
+                ]
+                .into_iter()
+                .map(|(card, owner, zone)| SetupObject {
+                    card: card.into(),
+                    owner,
+                    zone,
+                })
+                .collect(),
+            }),
+            opening: None,
+            random_outcomes: vec![],
+            decisions: vec![
+                Decision {
+                    actor,
+                    action: Action::PayWithManaAbilities {
+                        action: Box::new(Action::CastCreature {
+                            spell: mage,
+                            payment: [0, 2, 0, 0, 0, 0],
+                        }),
+                        abilities: [ObjectId(5), ObjectId(6)]
+                            .into_iter()
+                            .map(|source| ManaUse {
+                                source,
+                                mana: Mana::Blue,
+                            })
+                            .collect(),
+                    },
+                },
+                Decision {
+                    actor,
+                    action: Action::Pass,
+                },
+                Decision {
+                    actor: opponent,
+                    action: Action::Pass,
+                },
+            ],
+            assertions: vec![],
+        };
+        let mut game = Game::with_turns(&defs, case.setup.as_ref().unwrap()).unwrap();
+        for decision in &case.decisions {
+            game.act(decision.actor, &decision.action).unwrap();
+        }
+        let trigger = game.trigger_target_prompt(actor).unwrap().unwrap();
+        let open_graveyard = case.decisions.len();
+        case.decisions.push(Decision {
+            actor,
+            action: Action::ChooseTriggerTarget {
+                ability: trigger.ability.object,
+                target: Some(Target::Object(bolt)),
+            },
+        });
+        let seat = match actor {
+            Player::One => "Player 1",
+            Player::Two => "Player 2",
+        };
+        exercise_case(
+            "Snapcaster Mage entry target",
+            &case,
+            &defs,
+            open_graveyard,
+            |game, actor| {
+                Prompt::TriggerTarget(game.trigger_target_prompt(actor).unwrap().unwrap())
+            },
+            |h| {
+                h.get_by_label("Choose a card to give flashback");
+                let other = if actor == Player::One {
+                    "Player 2"
+                } else {
+                    "Player 1"
+                };
+                assert!(
+                    h.query_by_label(&format!("Spell Pierce (#4) — {other}'s graveyard"))
+                        .is_none()
+                );
+                click(
+                    h,
+                    Role::RadioButton,
+                    &format!("Lightning Bolt (#2) — {seat}'s graveyard"),
+                );
+                click(h, Role::Button, "Confirm trigger target");
+            },
+            false,
+        );
+        case.decisions.extend([
+            Decision {
+                actor,
+                action: Action::Pass,
+            },
+            Decision {
+                actor: opponent,
+                action: Action::Pass,
+            },
+            Decision {
+                actor,
+                action: Action::TapLand {
+                    source: ObjectId(7),
+                    mana: Mana::Red,
+                },
+            },
+            Decision {
+                actor,
+                action: Action::Cast {
+                    spell: bolt,
+                    target: Target::Player(opponent),
+                    payment: red,
+                },
+            },
+        ]);
+        let other = match opponent {
+            Player::One => "Player 1",
+            Player::Two => "Player 2",
+        };
+        exercise_case(
+            "Snapcaster Mage mana flashback",
+            &case,
+            &defs,
+            case.decisions.len() - 1,
+            |game, actor| {
+                assert!(game.observe(actor).mana_flashback.contains(&bolt));
+                Prompt::TargetedCast(game.cast_prompt_for_payment(actor, bolt, true).unwrap())
+            },
+            |h| {
+                click(h, Role::RadioButton, other);
+                click(h, Role::Button, "Continue to payment");
+            },
+            true,
+        );
+    }
+}

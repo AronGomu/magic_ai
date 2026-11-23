@@ -237,6 +237,7 @@ fn definition<'a>(
         )
     });
     let cast_origin = permissions::require_cast_origin(defs, s, actor, spell);
+    let mana_flashback = permissions::mana_flashback(defs, s, actor, spell);
     let flashback = o.zone == Zone::Graveyard
         && o.owner == actor
         && o.is_card()
@@ -329,7 +330,7 @@ fn definition<'a>(
         } => (
             cost,
             effect,
-            (!permissions::free(s, actor, spell)).then_some(alternative),
+            (!mana_flashback && !permissions::free(s, actor, spell)).then_some(alternative),
         ),
         Definition::TargetedSpellWithAlternative {
             cost,
@@ -337,7 +338,8 @@ fn definition<'a>(
             effect,
             alternative,
         } => {
-            let alternative = (!permissions::free(s, actor, spell)
+            let alternative = (!mana_flashback
+                && !permissions::free(s, actor, spell)
                 && (!matches!(alternative, AlternativeCost::Sneak { .. })
                     || sneak_combat(s, actor).is_some()))
             .then_some(alternative);
@@ -405,7 +407,10 @@ pub(super) fn alternative_prompt(
     spell: ObjectId,
     cost: &AlternativeCost,
 ) -> Option<AlternativePrompt> {
-    if permissions::free(s, actor, spell) {
+    if permissions::free(s, actor, spell)
+        || (permissions::mana_flashback(defs, s, actor, spell)
+            && *cost != AlternativeCost::FlashbackSacrificeCreature)
+    {
         return None;
     }
     match cost {
@@ -1326,6 +1331,10 @@ pub(super) fn pay_cost_from(
         }
         ManaCost::default()
     } else if alternative.is_some() {
+        // Mana flashback itself is the alternative cost (CR 601.2b).
+        if permissions::mana_flashback(defs, s, actor, spell) {
+            return Err(Error::Payment);
+        }
         alternative_cost.ok_or(Error::Payment)?.mana_cost()
     } else {
         cost.mana_payment_cost(life_symbols)?
@@ -1664,8 +1673,13 @@ pub(super) fn move_to_stack(
     actor: Player,
     id: ObjectId,
 ) -> Result<ObjectId, Error> {
+    let flashback = permissions::mana_flashback(defs, s, actor, id);
     let object = zones::move_object(defs, s, id, Zone::Stack)?;
     s.state.objects.get_mut(&object).unwrap().controller = actor;
+    // CR 400.7g and 702.34a: only the resulting spell carries the replacement.
+    if flashback {
+        s.flashback_spells.insert(object);
+    }
     Ok(object)
 }
 

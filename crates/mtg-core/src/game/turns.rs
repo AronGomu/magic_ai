@@ -934,6 +934,7 @@ fn begin_cleanup(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
 fn finish_cleanup(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
     continuous::cleanup(s);
     s.exile_play_permissions.clear();
+    s.mana_flashback.clear();
     s.targeting_grants.clear();
     s.damage_prevention.clear();
     s.damage_replacements.clear();
