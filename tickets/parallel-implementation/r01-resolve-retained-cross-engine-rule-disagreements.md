@@ -57,6 +57,18 @@ makes the copy or declines payment. The additional Rust decline path
 and the native difference remain open for whole-card review.
 [Chain Lightning validation](../../docs/coverage/c03/chain-lightning/REPORT.md)
 
+The frozen Oracle text makes copying optional after the player pays.
+Pinned rule 118.12 treats the mana payment as a resolution cost. Rule
+608.2d places the subsequent choice during application of the effect.
+The player can therefore decline to copy after paying, with the paid
+mana still spent. The Rust pay-and-decline branch follows this reading.
+
+Pinned Forge routes the cost through the copy effect's unless payment
+without enabling the effect's optional confirmation. Pinned XMage
+calls stack-copy creation directly after successful payment. Both
+references need a separate post-payment choice, followed by fresh
+comparisons for decline, keep-target, and retargeting.
+
 ## Soporific Springs under Blood Moon
 
 Rust and pinned Forge apply Blood Moon to the prospective entrant:
