@@ -1,0 +1,12 @@
+--- a/Mage.Sets/src/mage/cards/e/EtherealForager.java
++++ b/Mage.Sets/src/mage/cards/e/EtherealForager.java
+@@ -78,7 +78,8 @@
+         if (player == null) {
+             return false;
+         }
+-        String keyString = CardUtil.getCardZoneString("delvedCards", source.getSourceId(), game, true);
++        String keyString = CardUtil.getObjectZoneString("delvedCards", source.getSourceId(), game,
++                source.getStackMomentSourceZCC(), true);
+         Cards delvedCards = (Cards) game.getState().getValue(keyString);
+         if (delvedCards == null || delvedCards.count(StaticFilters.FILTER_CARD_INSTANT_AND_SORCERY, game) < 1) {
+             return false;

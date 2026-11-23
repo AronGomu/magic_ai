@@ -119,7 +119,14 @@ The shared discrepancy remains open for disposition.
 
 Pinned XMage offers no linked cards after Forager leaves the battlefield
 in response to its attack trigger. Rust and pinned Forge retain the
-choice in both seats. The two differences remain open for disposition.
+choice in both seats. The isolated XMage correction looks up the linked
+delve cards using the source’s zone-change counter captured when the
+trigger went onto the stack. All 17 adapter tests passed. The 12 corrected
+projections exactly match the archived Rust and Forge projections, with
+changes confined to the two source-departure windows.
+
+[Correction](../../tools/ethereal-forager/xmage/linked-delve-source.patch) ·
+[Comparison verifier](../../artifacts/r01-forager-source-nrj0OY/verify.py)
 [Validation and comparison](../../docs/coverage/c03/ethereal-forager/REPORT.md)
 
 ## Registered Blood Moon entry and restoration

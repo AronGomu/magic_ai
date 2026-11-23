@@ -1,10 +1,15 @@
 #!/usr/bin/env bash
-# Run Ethereal Forager's decision windows against the unmodified pinned native engines.
+# Run Ethereal Forager's decision windows against isolated pinned native engines.
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 engine=${1:?provide forge or xmage}
 out=$(realpath -m "${2:?provide a fresh output directory}")
 class=MagicAiEtherealForagerTest
+mode=${3:-pristine}
+case "$engine:$mode" in
+    forge:pristine|xmage:pristine|xmage:corrected) ;;
+    *) printf 'Expected pristine mode, or corrected for XMage\n' >&2; exit 2 ;;
+esac
 case "$engine" in
     forge)
         module=forge-gui-desktop
@@ -69,6 +74,14 @@ mkdir "$out/projection" "$out/reports" "$scratch/source" "$scratch/java-home" "$
 cp -a --reflink=auto "$deps/m2" "$scratch/m2"
 git -C "$reference" archive "$pin" | tee >(sha256sum >"$out/archive.sha256") | tar -xf - -C "$scratch/source"
 (cd "$scratch/source" && sha256sum "${sources[@]}") >"$out/sources.sha256"
+source_manifest="$out/sources.sha256"
+if [[ $mode == corrected ]]; then
+    cp tools/ethereal-forager/xmage/linked-delve-source.patch "$out/linked-delve-source.patch"
+    sha256sum "$out/linked-delve-source.patch" >"$out/patch.sha256"
+    (cd "$scratch/source" && git apply "$out/linked-delve-source.patch")
+    source_manifest="$out/corrected-sources.sha256"
+    (cd "$scratch/source" && sha256sum "${sources[@]}") >"$source_manifest"
+fi
 adapter="$scratch/source/$module/src/test/java/${package//./\/}/$class.java"
 test ! -e "$adapter"
 install -D -m 644 "$out/adapter.java" "$adapter"
@@ -87,7 +100,7 @@ reports="$scratch/source/$module/target/surefire-reports"
 if [[ -d "$reports" ]]; then
     find "$reports" -maxdepth 1 -name 'TEST-*.xml' -exec cp -t "$out/reports" {} +
 fi
-(cd "$scratch/source" && sha256sum -c "$out/sources.sha256") >"$out/sources-check.log"
+(cd "$scratch/source" && sha256sum -c "$source_manifest") >"$out/sources-check.log"
 if (( status != 0 )); then exit "$status"; fi
 classes="$scratch/source/$module/target/test-classes/${package//./\/}"
 (cd "$classes" && find . -name "$class*.class" -print0 | sort -z | xargs -0 -r sha256sum) >"$out/classes.sha256"
