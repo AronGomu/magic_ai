@@ -63,3 +63,15 @@ same three-land cast at the configured 10,000-unit budget. It spends
 2,379 units. The original and updated probe logs and probe source
 are retained alongside the original recording. The original recording
 still verifies with its retained binary.
+
+The rebuilt runner completed and independently verified the same seed-17
+match with 1,583 checkpoints. Seat One won 2–1. The sideboard changes
+matched the original configuration. In game three, Seat One cast Ashiok
+at decision 395 and activated its −1 targeting Seat Two at decisions
+400, 459, and 527. Stern Scolding did not appear in either hand. Its
+paired-seat Generalist cast is verified in the prepared Session.
+
+The fresh recording, replay verifier log, and extracted cast witnesses
+are in `artifacts/ashiok-funding-rematch-ieYsQQ`. The funding batch passed
+14 library tests, seven modal tests, five mana tests, four red-damage
+tests, and strict runner Clippy.
