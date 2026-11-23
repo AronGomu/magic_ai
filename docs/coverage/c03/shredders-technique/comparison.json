@@ -1,0 +1,1999 @@
+{
+  "cases": {
+    "printed-creature-One": {
+      "differences": {},
+      "matches": {
+        "forge": true,
+        "xmage": true
+      },
+      "projection": {
+        "after": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Shredder's Technique"
+            ],
+            [
+              "Grizzly Bears"
+            ]
+          ],
+          "hands": [
+            [],
+            [
+              "Brainstorm"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "swamps_tapped": 3
+        },
+        "before": {
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "hands": [
+              [
+                "Shredder's Technique"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "stack_size": 0,
+            "swamps_tapped": 0
+          },
+          "sneak": false,
+          "targets": [
+            "Grizzly Bears",
+            "Ornithopter"
+          ]
+        },
+        "cast": {
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "hands": [
+              [],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "stack_size": 1,
+            "swamps_tapped": 3
+          },
+          "mana_value": 3,
+          "sneak": false,
+          "target": "Grizzly Bears"
+        }
+      }
+    },
+    "printed-creature-Two": {
+      "differences": {},
+      "matches": {
+        "forge": true,
+        "xmage": true
+      },
+      "projection": {
+        "after": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Shredder's Technique"
+            ],
+            [
+              "Grizzly Bears"
+            ]
+          ],
+          "hands": [
+            [],
+            [
+              "Brainstorm"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "swamps_tapped": 3
+        },
+        "before": {
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "hands": [
+              [
+                "Shredder's Technique"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "stack_size": 0,
+            "swamps_tapped": 0
+          },
+          "sneak": false,
+          "targets": [
+            "Grizzly Bears",
+            "Ornithopter"
+          ]
+        },
+        "cast": {
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "hands": [
+              [],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "stack_size": 1,
+            "swamps_tapped": 3
+          },
+          "mana_value": 3,
+          "sneak": false,
+          "target": "Grizzly Bears"
+        }
+      }
+    },
+    "printed-enchantment-One": {
+      "differences": {},
+      "matches": {
+        "forge": true,
+        "xmage": true
+      },
+      "projection": {
+        "after": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Shredder's Technique"
+            ],
+            [
+              "Dread of Night"
+            ]
+          ],
+          "hands": [
+            [],
+            [
+              "Brainstorm"
+            ]
+          ],
+          "life": [
+            18,
+            20
+          ],
+          "stack_size": 0,
+          "swamps_tapped": 3
+        },
+        "before": {
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "hands": [
+              [
+                "Shredder's Technique"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "stack_size": 0,
+            "swamps_tapped": 0
+          },
+          "sneak": false,
+          "targets": [
+            "Dread of Night",
+            "Ornithopter"
+          ]
+        },
+        "cast": {
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "hands": [
+              [],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "stack_size": 1,
+            "swamps_tapped": 3
+          },
+          "mana_value": 3,
+          "sneak": false,
+          "target": "Dread of Night"
+        }
+      }
+    },
+    "printed-enchantment-Two": {
+      "differences": {},
+      "matches": {
+        "forge": true,
+        "xmage": true
+      },
+      "projection": {
+        "after": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Shredder's Technique"
+            ],
+            [
+              "Dread of Night"
+            ]
+          ],
+          "hands": [
+            [],
+            [
+              "Brainstorm"
+            ]
+          ],
+          "life": [
+            18,
+            20
+          ],
+          "stack_size": 0,
+          "swamps_tapped": 3
+        },
+        "before": {
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "hands": [
+              [
+                "Shredder's Technique"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "stack_size": 0,
+            "swamps_tapped": 0
+          },
+          "sneak": false,
+          "targets": [
+            "Dread of Night",
+            "Ornithopter"
+          ]
+        },
+        "cast": {
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "hands": [
+              [],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "stack_size": 1,
+            "swamps_tapped": 3
+          },
+          "mana_value": 3,
+          "sneak": false,
+          "target": "Dread of Night"
+        }
+      }
+    },
+    "printed-graveyard-replacement-One": {
+      "differences": {},
+      "matches": {
+        "forge": true,
+        "xmage": true
+      },
+      "projection": {
+        "after": {
+          "exile": [
+            [
+              "Shredder's Technique"
+            ],
+            [
+              "Dread of Night"
+            ]
+          ],
+          "graveyards": [
+            [],
+            []
+          ],
+          "hands": [
+            [],
+            [
+              "Brainstorm"
+            ]
+          ],
+          "life": [
+            18,
+            20
+          ],
+          "stack_size": 0,
+          "swamps_tapped": 3
+        },
+        "before": {
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "hands": [
+              [
+                "Shredder's Technique"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "stack_size": 0,
+            "swamps_tapped": 0
+          },
+          "sneak": false,
+          "targets": [
+            "Dread of Night",
+            "Ornithopter",
+            "Rest in Peace"
+          ]
+        },
+        "cast": {
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "hands": [
+              [],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "stack_size": 1,
+            "swamps_tapped": 3
+          },
+          "mana_value": 3,
+          "sneak": false,
+          "target": "Dread of Night"
+        }
+      }
+    },
+    "printed-graveyard-replacement-Two": {
+      "differences": {},
+      "matches": {
+        "forge": true,
+        "xmage": true
+      },
+      "projection": {
+        "after": {
+          "exile": [
+            [
+              "Shredder's Technique"
+            ],
+            [
+              "Dread of Night"
+            ]
+          ],
+          "graveyards": [
+            [],
+            []
+          ],
+          "hands": [
+            [],
+            [
+              "Brainstorm"
+            ]
+          ],
+          "life": [
+            18,
+            20
+          ],
+          "stack_size": 0,
+          "swamps_tapped": 3
+        },
+        "before": {
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "hands": [
+              [
+                "Shredder's Technique"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "stack_size": 0,
+            "swamps_tapped": 0
+          },
+          "sneak": false,
+          "targets": [
+            "Dread of Night",
+            "Ornithopter",
+            "Rest in Peace"
+          ]
+        },
+        "cast": {
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "hands": [
+              [],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "stack_size": 1,
+            "swamps_tapped": 3
+          },
+          "mana_value": 3,
+          "sneak": false,
+          "target": "Dread of Night"
+        }
+      }
+    },
+    "printed-indestructible-One": {
+      "differences": {},
+      "matches": {
+        "forge": true,
+        "xmage": true
+      },
+      "projection": {
+        "after": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Shredder's Technique"
+            ],
+            []
+          ],
+          "hands": [
+            [],
+            [
+              "Brainstorm"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "swamps_tapped": 3
+        },
+        "before": {
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "hands": [
+              [
+                "Shredder's Technique"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "stack_size": 0,
+            "swamps_tapped": 0
+          },
+          "sneak": false,
+          "targets": [
+            "Darksteel Gargoyle",
+            "Ornithopter"
+          ]
+        },
+        "cast": {
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "hands": [
+              [],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "stack_size": 1,
+            "swamps_tapped": 3
+          },
+          "mana_value": 3,
+          "sneak": false,
+          "target": "Darksteel Gargoyle"
+        }
+      }
+    },
+    "printed-indestructible-Two": {
+      "differences": {},
+      "matches": {
+        "forge": true,
+        "xmage": true
+      },
+      "projection": {
+        "after": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Shredder's Technique"
+            ],
+            []
+          ],
+          "hands": [
+            [],
+            [
+              "Brainstorm"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "swamps_tapped": 3
+        },
+        "before": {
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "hands": [
+              [
+                "Shredder's Technique"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "stack_size": 0,
+            "swamps_tapped": 0
+          },
+          "sneak": false,
+          "targets": [
+            "Darksteel Gargoyle",
+            "Ornithopter"
+          ]
+        },
+        "cast": {
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "hands": [
+              [],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "stack_size": 1,
+            "swamps_tapped": 3
+          },
+          "mana_value": 3,
+          "sneak": false,
+          "target": "Darksteel Gargoyle"
+        }
+      }
+    },
+    "sneak-countered-One": {
+      "differences": {},
+      "matches": {
+        "forge": true,
+        "xmage": true
+      },
+      "projection": {
+        "after": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Shredder's Technique"
+            ],
+            [
+              "Counterspell"
+            ]
+          ],
+          "hands": [
+            [
+              "Ornithopter"
+            ],
+            [
+              "Brainstorm"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "swamps_tapped": 1
+        },
+        "before": {
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "hands": [
+              [
+                "Shredder's Technique"
+              ],
+              [
+                "Brainstorm",
+                "Counterspell"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "stack_size": 0,
+            "swamps_tapped": 0
+          },
+          "sneak": true,
+          "targets": [
+            "Dread of Night",
+            "Ornithopter"
+          ]
+        },
+        "cast": {
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "hands": [
+              [
+                "Ornithopter"
+              ],
+              [
+                "Brainstorm",
+                "Counterspell"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "stack_size": 1,
+            "swamps_tapped": 1
+          },
+          "mana_value": 3,
+          "sneak": true,
+          "target": "Dread of Night"
+        }
+      }
+    },
+    "sneak-countered-Two": {
+      "differences": {},
+      "matches": {
+        "forge": true,
+        "xmage": true
+      },
+      "projection": {
+        "after": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Shredder's Technique"
+            ],
+            [
+              "Counterspell"
+            ]
+          ],
+          "hands": [
+            [
+              "Ornithopter"
+            ],
+            [
+              "Brainstorm"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "swamps_tapped": 1
+        },
+        "before": {
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "hands": [
+              [
+                "Shredder's Technique"
+              ],
+              [
+                "Brainstorm",
+                "Counterspell"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "stack_size": 0,
+            "swamps_tapped": 0
+          },
+          "sneak": true,
+          "targets": [
+            "Dread of Night",
+            "Ornithopter"
+          ]
+        },
+        "cast": {
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "hands": [
+              [
+                "Ornithopter"
+              ],
+              [
+                "Brainstorm",
+                "Counterspell"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "stack_size": 1,
+            "swamps_tapped": 1
+          },
+          "mana_value": 3,
+          "sneak": true,
+          "target": "Dread of Night"
+        }
+      }
+    },
+    "sneak-creature-One": {
+      "differences": {},
+      "matches": {
+        "forge": true,
+        "xmage": true
+      },
+      "projection": {
+        "after": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Shredder's Technique"
+            ],
+            [
+              "Grizzly Bears"
+            ]
+          ],
+          "hands": [
+            [
+              "Ornithopter"
+            ],
+            [
+              "Brainstorm"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "swamps_tapped": 1
+        },
+        "before": {
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "hands": [
+              [
+                "Shredder's Technique"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "stack_size": 0,
+            "swamps_tapped": 0
+          },
+          "sneak": true,
+          "targets": [
+            "Grizzly Bears",
+            "Ornithopter"
+          ]
+        },
+        "cast": {
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "hands": [
+              [
+                "Ornithopter"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "stack_size": 1,
+            "swamps_tapped": 1
+          },
+          "mana_value": 3,
+          "sneak": true,
+          "target": "Grizzly Bears"
+        }
+      }
+    },
+    "sneak-creature-Two": {
+      "differences": {},
+      "matches": {
+        "forge": true,
+        "xmage": true
+      },
+      "projection": {
+        "after": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Shredder's Technique"
+            ],
+            [
+              "Grizzly Bears"
+            ]
+          ],
+          "hands": [
+            [
+              "Ornithopter"
+            ],
+            [
+              "Brainstorm"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "swamps_tapped": 1
+        },
+        "before": {
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "hands": [
+              [
+                "Shredder's Technique"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "stack_size": 0,
+            "swamps_tapped": 0
+          },
+          "sneak": true,
+          "targets": [
+            "Grizzly Bears",
+            "Ornithopter"
+          ]
+        },
+        "cast": {
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "hands": [
+              [
+                "Ornithopter"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "stack_size": 1,
+            "swamps_tapped": 1
+          },
+          "mana_value": 3,
+          "sneak": true,
+          "target": "Grizzly Bears"
+        }
+      }
+    },
+    "sneak-enchantment-One": {
+      "differences": {},
+      "matches": {
+        "forge": true,
+        "xmage": true
+      },
+      "projection": {
+        "after": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Shredder's Technique"
+            ],
+            [
+              "Dread of Night"
+            ]
+          ],
+          "hands": [
+            [
+              "Ornithopter"
+            ],
+            [
+              "Brainstorm"
+            ]
+          ],
+          "life": [
+            18,
+            20
+          ],
+          "stack_size": 0,
+          "swamps_tapped": 1
+        },
+        "before": {
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "hands": [
+              [
+                "Shredder's Technique"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "stack_size": 0,
+            "swamps_tapped": 0
+          },
+          "sneak": true,
+          "targets": [
+            "Dread of Night",
+            "Ornithopter"
+          ]
+        },
+        "cast": {
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "hands": [
+              [
+                "Ornithopter"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "stack_size": 1,
+            "swamps_tapped": 1
+          },
+          "mana_value": 3,
+          "sneak": true,
+          "target": "Dread of Night"
+        }
+      }
+    },
+    "sneak-enchantment-Two": {
+      "differences": {},
+      "matches": {
+        "forge": true,
+        "xmage": true
+      },
+      "projection": {
+        "after": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Shredder's Technique"
+            ],
+            [
+              "Dread of Night"
+            ]
+          ],
+          "hands": [
+            [
+              "Ornithopter"
+            ],
+            [
+              "Brainstorm"
+            ]
+          ],
+          "life": [
+            18,
+            20
+          ],
+          "stack_size": 0,
+          "swamps_tapped": 1
+        },
+        "before": {
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "hands": [
+              [
+                "Shredder's Technique"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "stack_size": 0,
+            "swamps_tapped": 0
+          },
+          "sneak": true,
+          "targets": [
+            "Dread of Night",
+            "Ornithopter"
+          ]
+        },
+        "cast": {
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "hands": [
+              [
+                "Ornithopter"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "stack_size": 1,
+            "swamps_tapped": 1
+          },
+          "mana_value": 3,
+          "sneak": true,
+          "target": "Dread of Night"
+        }
+      }
+    },
+    "sneak-return-own-target-One": {
+      "differences": {},
+      "matches": {
+        "forge": true,
+        "xmage": true
+      },
+      "projection": {
+        "after": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Shredder's Technique"
+            ],
+            []
+          ],
+          "hands": [
+            [
+              "Ornithopter"
+            ],
+            [
+              "Brainstorm"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "swamps_tapped": 1
+        },
+        "before": {
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "hands": [
+              [
+                "Shredder's Technique"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "stack_size": 0,
+            "swamps_tapped": 0
+          },
+          "sneak": true,
+          "targets": [
+            "Ornithopter"
+          ]
+        },
+        "cast": {
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "hands": [
+              [
+                "Ornithopter"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "stack_size": 1,
+            "swamps_tapped": 1
+          },
+          "mana_value": 3,
+          "sneak": true,
+          "target": "Ornithopter"
+        }
+      }
+    },
+    "sneak-return-own-target-Two": {
+      "differences": {},
+      "matches": {
+        "forge": true,
+        "xmage": true
+      },
+      "projection": {
+        "after": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Shredder's Technique"
+            ],
+            []
+          ],
+          "hands": [
+            [
+              "Ornithopter"
+            ],
+            [
+              "Brainstorm"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "swamps_tapped": 1
+        },
+        "before": {
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "hands": [
+              [
+                "Shredder's Technique"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "stack_size": 0,
+            "swamps_tapped": 0
+          },
+          "sneak": true,
+          "targets": [
+            "Ornithopter"
+          ]
+        },
+        "cast": {
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "hands": [
+              [
+                "Ornithopter"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "stack_size": 1,
+            "swamps_tapped": 1
+          },
+          "mana_value": 3,
+          "sneak": true,
+          "target": "Ornithopter"
+        }
+      }
+    },
+    "sneak-target-removed-One": {
+      "differences": {},
+      "matches": {
+        "forge": true,
+        "xmage": true
+      },
+      "projection": {
+        "after": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Shredder's Technique"
+            ],
+            [
+              "Disenchant",
+              "Dread of Night"
+            ]
+          ],
+          "hands": [
+            [
+              "Ornithopter"
+            ],
+            [
+              "Brainstorm"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "swamps_tapped": 1
+        },
+        "before": {
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "hands": [
+              [
+                "Shredder's Technique"
+              ],
+              [
+                "Brainstorm",
+                "Disenchant"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "stack_size": 0,
+            "swamps_tapped": 0
+          },
+          "sneak": true,
+          "targets": [
+            "Dread of Night",
+            "Ornithopter"
+          ]
+        },
+        "cast": {
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "hands": [
+              [
+                "Ornithopter"
+              ],
+              [
+                "Brainstorm",
+                "Disenchant"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "stack_size": 1,
+            "swamps_tapped": 1
+          },
+          "mana_value": 3,
+          "sneak": true,
+          "target": "Dread of Night"
+        }
+      }
+    },
+    "sneak-target-removed-Two": {
+      "differences": {},
+      "matches": {
+        "forge": true,
+        "xmage": true
+      },
+      "projection": {
+        "after": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Shredder's Technique"
+            ],
+            [
+              "Disenchant",
+              "Dread of Night"
+            ]
+          ],
+          "hands": [
+            [
+              "Ornithopter"
+            ],
+            [
+              "Brainstorm"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "swamps_tapped": 1
+        },
+        "before": {
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "hands": [
+              [
+                "Shredder's Technique"
+              ],
+              [
+                "Brainstorm",
+                "Disenchant"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "stack_size": 0,
+            "swamps_tapped": 0
+          },
+          "sneak": true,
+          "targets": [
+            "Dread of Night",
+            "Ornithopter"
+          ]
+        },
+        "cast": {
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "hands": [
+              [
+                "Ornithopter"
+              ],
+              [
+                "Brainstorm",
+                "Disenchant"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "stack_size": 1,
+            "swamps_tapped": 1
+          },
+          "mana_value": 3,
+          "sneak": true,
+          "target": "Dread of Night"
+        }
+      }
+    },
+    "sneak-taxed-One": {
+      "differences": {},
+      "matches": {
+        "forge": true,
+        "xmage": true
+      },
+      "projection": {
+        "after": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Shredder's Technique"
+            ],
+            [
+              "Dread of Night"
+            ]
+          ],
+          "hands": [
+            [
+              "Ornithopter"
+            ],
+            [
+              "Brainstorm"
+            ]
+          ],
+          "life": [
+            18,
+            20
+          ],
+          "stack_size": 0,
+          "swamps_tapped": 2
+        },
+        "before": {
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "hands": [
+              [
+                "Shredder's Technique"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "stack_size": 0,
+            "swamps_tapped": 0
+          },
+          "sneak": true,
+          "targets": [
+            "Dread of Night",
+            "Ornithopter"
+          ]
+        },
+        "cast": {
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "hands": [
+              [
+                "Ornithopter"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "stack_size": 1,
+            "swamps_tapped": 2
+          },
+          "mana_value": 3,
+          "sneak": true,
+          "target": "Dread of Night"
+        }
+      }
+    },
+    "sneak-taxed-Two": {
+      "differences": {},
+      "matches": {
+        "forge": true,
+        "xmage": true
+      },
+      "projection": {
+        "after": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [
+              "Shredder's Technique"
+            ],
+            [
+              "Dread of Night"
+            ]
+          ],
+          "hands": [
+            [
+              "Ornithopter"
+            ],
+            [
+              "Brainstorm"
+            ]
+          ],
+          "life": [
+            18,
+            20
+          ],
+          "stack_size": 0,
+          "swamps_tapped": 2
+        },
+        "before": {
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "hands": [
+              [
+                "Shredder's Technique"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "stack_size": 0,
+            "swamps_tapped": 0
+          },
+          "sneak": true,
+          "targets": [
+            "Dread of Night",
+            "Ornithopter"
+          ]
+        },
+        "cast": {
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyards": [
+              [],
+              []
+            ],
+            "hands": [
+              [
+                "Ornithopter"
+              ],
+              [
+                "Brainstorm"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "stack_size": 1,
+            "swamps_tapped": 2
+          },
+          "mana_value": 3,
+          "sneak": true,
+          "target": "Dread of Night"
+        }
+      }
+    }
+  },
+  "engines": {
+    "forge": {
+      "native_tests": {
+        "forge.ai.simulation.MagicAiShreddersTechniqueTest": [
+          "technique[{\"name\":\"printed-creature\",\"target\":\"Grizzly Bears\",\"end_zone\":\"Graveyard\",\"life_lost\":0}, 0](1)",
+          "technique[{\"name\":\"printed-creature\",\"target\":\"Grizzly Bears\",\"end_zone\":\"Graveyard\",\"life_lost\":0}, 1](2)",
+          "technique[{\"name\":\"printed-enchantment\",\"target\":\"Dread of Night\",\"end_zone\":\"Graveyard\",\"life_lost\":2}, 0](3)",
+          "technique[{\"name\":\"printed-enchantment\",\"target\":\"Dread of Night\",\"end_zone\":\"Graveyard\",\"life_lost\":2}, 1](4)",
+          "technique[{\"name\":\"printed-indestructible\",\"target\":\"Darksteel Gargoyle\",\"end_zone\":\"Battlefield\",\"life_lost\":0}, 0](5)",
+          "technique[{\"name\":\"printed-indestructible\",\"target\":\"Darksteel Gargoyle\",\"end_zone\":\"Battlefield\",\"life_lost\":0}, 1](6)",
+          "technique[{\"name\":\"printed-graveyard-replacement\",\"target\":\"Dread of Night\",\"rest_in_peace\":true,\"end_zone\":\"Exile\",\"life_lost\":2}, 0](7)",
+          "technique[{\"name\":\"printed-graveyard-replacement\",\"target\":\"Dread of Night\",\"rest_in_peace\":true,\"end_zone\":\"Exile\",\"life_lost\":2}, 1](8)",
+          "technique[{\"name\":\"sneak-creature\",\"sneak\":true,\"target\":\"Grizzly Bears\",\"end_zone\":\"Graveyard\",\"life_lost\":0}, 0](9)",
+          "technique[{\"name\":\"sneak-creature\",\"sneak\":true,\"target\":\"Grizzly Bears\",\"end_zone\":\"Graveyard\",\"life_lost\":0}, 1](10)",
+          "technique[{\"name\":\"sneak-enchantment\",\"sneak\":true,\"target\":\"Dread of Night\",\"end_zone\":\"Graveyard\",\"life_lost\":2}, 0](11)",
+          "technique[{\"name\":\"sneak-enchantment\",\"sneak\":true,\"target\":\"Dread of Night\",\"end_zone\":\"Graveyard\",\"life_lost\":2}, 1](12)",
+          "technique[{\"name\":\"sneak-taxed\",\"sneak\":true,\"tax\":true,\"target\":\"Dread of Night\",\"end_zone\":\"Graveyard\",\"life_lost\":2}, 0](13)",
+          "technique[{\"name\":\"sneak-taxed\",\"sneak\":true,\"tax\":true,\"target\":\"Dread of Night\",\"end_zone\":\"Graveyard\",\"life_lost\":2}, 1](14)",
+          "technique[{\"name\":\"sneak-countered\",\"sneak\":true,\"target\":\"Dread of Night\",\"response\":\"Counterspell\",\"end_zone\":\"Battlefield\",\"life_lost\":0}, 0](15)",
+          "technique[{\"name\":\"sneak-countered\",\"sneak\":true,\"target\":\"Dread of Night\",\"response\":\"Counterspell\",\"end_zone\":\"Battlefield\",\"life_lost\":0}, 1](16)",
+          "technique[{\"name\":\"sneak-target-removed\",\"sneak\":true,\"target\":\"Dread of Night\",\"response\":\"Disenchant\",\"end_zone\":\"Graveyard\",\"life_lost\":0}, 0](17)",
+          "technique[{\"name\":\"sneak-target-removed\",\"sneak\":true,\"target\":\"Dread of Night\",\"response\":\"Disenchant\",\"end_zone\":\"Graveyard\",\"life_lost\":0}, 1](18)",
+          "technique[{\"name\":\"sneak-return-own-target\",\"sneak\":true,\"own_target\":true,\"target\":\"Ornithopter\",\"end_zone\":\"Hand\",\"life_lost\":0}, 0](19)",
+          "technique[{\"name\":\"sneak-return-own-target\",\"sneak\":true,\"own_target\":true,\"target\":\"Ornithopter\",\"end_zone\":\"Hand\",\"life_lost\":0}, 1](20)"
+        ]
+      },
+      "original_discovery": [],
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0"
+    },
+    "xmage": {
+      "native_tests": {
+        "org.mage.test.cards.abilities.keywords.SneakTest": [
+          "test_SneakAndEntersTrigger_TurncoatKunoichi",
+          "test_SneakFromGraveyardAndModalDoubleFaced_NinjaTeen",
+          "test_SneakAndTokensAttackChosenDefenders_TheLastRoninsTechnique",
+          "test_SneakAndPlaneswalkerLeft_NotAttacking",
+          "test_SneakFromGraveyard_NinjaTeen",
+          "test_Sneak_AttackSamePlaneswalker",
+          "test_SneakFromGraveyardAndTransformingDoubleFaced_NinjaTeen",
+          "test_Sneak_AttackSamePlayer",
+          "test_SneakAndCopy_DoubleMajor"
+        ],
+        "org.mage.test.magicai.MagicAiShreddersTechniqueTest": [
+          "technique[printed-creature, seat=0]",
+          "technique[printed-creature, seat=1]",
+          "technique[printed-enchantment, seat=0]",
+          "technique[printed-enchantment, seat=1]",
+          "technique[printed-indestructible, seat=0]",
+          "technique[printed-indestructible, seat=1]",
+          "technique[printed-graveyard-replacement, seat=0]",
+          "technique[printed-graveyard-replacement, seat=1]",
+          "technique[sneak-creature, seat=0]",
+          "technique[sneak-creature, seat=1]",
+          "technique[sneak-enchantment, seat=0]",
+          "technique[sneak-enchantment, seat=1]",
+          "technique[sneak-taxed, seat=0]",
+          "technique[sneak-taxed, seat=1]",
+          "technique[sneak-countered, seat=0]",
+          "technique[sneak-countered, seat=1]",
+          "technique[sneak-target-removed, seat=0]",
+          "technique[sneak-target-removed, seat=1]",
+          "technique[sneak-return-own-target, seat=0]",
+          "technique[sneak-return-own-target, seat=1]"
+        ]
+      },
+      "original_discovery": [
+        "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8:Mage.Tests/src/test/java/org/mage/test/cards/abilities/keywords/SneakTest.java:11: * Sneak is a keyword that represents a static ability that functions while the spell with sneak is on the stack.",
+        "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8:Mage.Tests/src/test/java/org/mage/test/cards/abilities/keywords/SneakTest.java:46:public class SneakTest extends CardTestPlayerBase {",
+        "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8:Mage.Tests/src/test/java/org/mage/test/cards/abilities/keywords/SneakTest.java:60:        castSpell(1, PhaseStep.DECLARE_BLOCKERS, playerA, \"Foot Ninjas with Sneak\");",
+        "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8:Mage.Tests/src/test/java/org/mage/test/cards/abilities/keywords/SneakTest.java:86:        castSpell(1, PhaseStep.DECLARE_BLOCKERS, playerA, \"Foot Ninjas with Sneak\");",
+        "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8:Mage.Tests/src/test/java/org/mage/test/cards/abilities/keywords/SneakTest.java:118:        castSpell(1, PhaseStep.DECLARE_BLOCKERS, playerA, \"Foot Ninjas with Sneak\");",
+        "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8:Mage.Tests/src/test/java/org/mage/test/cards/abilities/keywords/SneakTest.java:151:        castSpell(1, PhaseStep.DECLARE_BLOCKERS, playerA, \"Foot Ninjas with Sneak\");",
+        "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8:Mage.Tests/src/test/java/org/mage/test/cards/abilities/keywords/SneakTest.java:190:        castSpell(1, PhaseStep.DECLARE_BLOCKERS, playerA, \"Hill Giant with Sneak\");",
+        "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8:Mage.Tests/src/test/java/org/mage/test/cards/abilities/keywords/SneakTest.java:225:        castSpell(1, PhaseStep.DECLARE_BLOCKERS, playerA, \"Tergrid, God of Fright with Sneak\");",
+        "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8:Mage.Tests/src/test/java/org/mage/test/cards/abilities/keywords/SneakTest.java:260:        castSpell(1, PhaseStep.DECLARE_BLOCKERS, playerA, \"Delver of Secrets with Sneak\");",
+        "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8:Mage.Tests/src/test/java/org/mage/test/cards/abilities/keywords/SneakTest.java:290:        castSpell(1, PhaseStep.DECLARE_BLOCKERS, playerA, \"Turncoat Kunoichi with Sneak\");",
+        "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8:Mage.Tests/src/test/java/org/mage/test/cards/abilities/keywords/SneakTest.java:321:        castSpell(1, PhaseStep.DECLARE_BLOCKERS, playerA, \"The Last Ronin's Technique with Sneak\");"
+      ],
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8"
+    }
+  },
+  "matching_windows": {
+    "forge": 20,
+    "xmage": 20
+  }
+}

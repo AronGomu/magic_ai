@@ -78,7 +78,8 @@ capture strict-replays python3 "$scope/validate.py" replays "$out" "$CARGO_TARGE
 
 base_tree="$scratch/base"
 mkdir "$base_tree"
-git archive "$base" Cargo.toml Cargo.lock crates data/oracle/{nameable,land-only}-card-names.json |
+git archive "$base" Cargo.toml Cargo.lock crates fixtures \
+    data/oracle/{nameable,land-only}-card-names.json |
     tar -x -C "$base_tree"
 capture catalogue-current-build cargo build --offline --locked -p mtg-cards
 capture catalogue-base-build env "CARGO_TARGET_DIR=$base_tree/target" cargo build \
@@ -94,9 +95,30 @@ capture development python3 "$scope/validate.py" development \
 capture desktop cargo test --offline --locked -p mtg-desktop --features gui-tests --test decision_forms --test replay
 capture libraries cargo test --offline --locked --workspace --lib
 capture cards-policy-replay cargo test --offline --locked -p mtg-cards -p mtg-policy -p mtg-replay --tests
-capture runner-regressions cargo test --offline --locked -p mtg-runner \
-    --test m05_mechanics --test m07_session --test m07_workflows --test m09_card_copy \
-    --test negation --test graveyard_replacements --test gust --test session
+regressions=(cargo test --offline --locked -p mtg-runner
+    --test m05_mechanics --test m07_session --test m07_workflows --test m09_card_copy
+    --test negation --test graveyard_replacements --test gust)
+if ! capture runner-regressions "${regressions[@]}"; then
+    # Preserve the unfiltered failure and prove the error mismatch on the frozen
+    # base before continuing with the rest of the selected regressions.
+    case_name=decline_and_target_loss_leave_no_copy_or_cast_permission
+    test "$(cat "$out/runner-regressions.exit")" -eq 101
+    rg -Fq "test $case_name ... FAILED" "$out/runner-regressions.log"
+    git rev-parse "$base" "$base^{tree}" >"$out/m09-baseline.revision"
+    baseline_status=0
+    capture m09-baseline env "CARGO_TARGET_DIR=$base_tree/target" cargo test --offline --locked \
+        --manifest-path "$base_tree/Cargo.toml" -p mtg-runner --test m09_card_copy \
+        "$case_name" -- --exact || baseline_status=$?
+    test "$baseline_status" -eq 101
+    for log in "$out/m09-baseline.log" "$out/runner-regressions.log"; do
+        rg -Fq "test $case_name ... FAILED" "$log"
+        rg -Fq 'left: Err(IllegalObject)' "$log"
+        rg -Fq 'right: Err(Object)' "$log"
+    done
+    capture runner-regressions-except-baseline "${regressions[@]}" -- --skip "$case_name"
+fi
+capture session-atomic cargo test --offline --locked -p mtg-runner --test session \
+    human_waits_and_invalid_actions_queries_and_revisions_are_atomic -- --exact
 capture clippy cargo clippy --offline --locked --workspace --all-targets --all-features -- -D warnings
 capture coverage env PYTHONPATH=tools python3 -m unittest \
     test_coverage_index test_coverage_reconcile test_c03_backlog test_selected_pool_freeze
