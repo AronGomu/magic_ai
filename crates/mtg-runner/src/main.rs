@@ -36,6 +36,20 @@ fn match_gauntlet(
 fn run() -> Result<(), String> {
     let args: Vec<String> = env::args().skip(1).collect();
     match args.as_slice() {
+        [command, config, rest @ ..] if command == "match-preflight" && rest.len() <= 1 => {
+            use mtg_runner::session::{Control, Session};
+            let config = serde_json::from_str(&read(config)?).map_err(|e| e.to_string())?;
+            let definitions = mtg_cards::turn_scenario_definitions();
+            let controls = [Control::Bot; 2];
+            if let [catalog] = rest {
+                let catalog = serde_json::from_str(&read(catalog)?).map_err(|e| e.to_string())?;
+                Session::new(config, &catalog, &definitions, controls)?;
+                println!("Qualified match configuration accepted");
+            } else {
+                Session::development(config, &definitions, controls)?;
+                println!("Development match configuration accepted");
+            }
+        }
         [command] if command == "deck-definitions" => {
             let definitions = mtg_cards::turn_scenario_definitions();
             for (name, definition) in definitions.iter() {
@@ -144,7 +158,7 @@ fn run() -> Result<(), String> {
             let recording:Recording=serde_json::from_str(&read(path)?).map_err(|e|e.to_string())?;
             mtg_replay::verify(&recording)?;println!("Replay verified");
         }
-        _=>return Err("usage: mtg-runner deck-definitions | import DECK | validate DECK CATALOG | scenario INPUT OUTPUT | verify RECORDING | rules-scenario INPUT OUTPUT | rules-verify RECORDING | controlled-self-play INPUT OUTPUT | seeded-self-play INPUT SEED OUTPUT | controlled-match CONFIG OUTPUT | match-verify RECORDING [CATALOG] | gauntlet CONFIG DIRECTORY WORKERS WATCHDOG_MS | match-gauntlet CONFIG DIRECTORY WORKERS WATCHDOG_MS | qualified-match-gauntlet CONFIG CATALOG DIRECTORY WORKERS WATCHDOG_MS | cancel-gauntlet DIRECTORY".into()),
+        _=>return Err("usage: mtg-runner deck-definitions | match-preflight CONFIG [CATALOG] | import DECK | validate DECK CATALOG | scenario INPUT OUTPUT | verify RECORDING | rules-scenario INPUT OUTPUT | rules-verify RECORDING | controlled-self-play INPUT OUTPUT | seeded-self-play INPUT SEED OUTPUT | controlled-match CONFIG OUTPUT | match-verify RECORDING [CATALOG] | gauntlet CONFIG DIRECTORY WORKERS WATCHDOG_MS | match-gauntlet CONFIG DIRECTORY WORKERS WATCHDOG_MS | qualified-match-gauntlet CONFIG CATALOG DIRECTORY WORKERS WATCHDOG_MS | cancel-gauntlet DIRECTORY".into()),
     }
     Ok(())
 }
