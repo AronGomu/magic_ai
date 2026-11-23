@@ -981,3 +981,6 @@ mod ruination;
 
 #[path = "selected_basics_tests.rs"]
 mod selected_basics;
+
+#[path = "cycling_lands_tests.rs"]
+mod cycling_lands;

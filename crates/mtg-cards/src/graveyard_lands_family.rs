@@ -528,6 +528,74 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                 },
             );
         }
+        let thicket = "Tranquil Thicket";
+        defs.insert(
+            thicket.into(),
+            Definition::TappedManaLand {
+                ability: ManaAbility {
+                    choices: vec![Mana::Green],
+                    amount: 1,
+                    cost: ManaActivationCost::Tap,
+                    damage_controller: 0,
+                },
+            },
+        );
+        for (name, types) in [
+            ("Xander's Lounge", [Island, Swamp, Mountain].into()),
+            ("Zagoth Triome", [Swamp, Forest, Island].into()),
+            ("Sheltered Thicket", [Mountain, Forest].into()),
+        ] {
+            defs.insert(
+                name.into(),
+                Definition::TriggeredLand {
+                    types,
+                    enters_tapped: true,
+                    enter_triggers: vec![],
+                    enters_tapped_unless: None,
+                    untapped_triggers: vec![],
+                },
+            );
+        }
+        for (name, cost) in [
+            (
+                thicket,
+                ManaCost {
+                    required: [0, 0, 0, 0, 1, 0],
+                    ..Default::default()
+                },
+            ),
+            (
+                "Sheltered Thicket",
+                ManaCost {
+                    generic: 2,
+                    ..Default::default()
+                },
+            ),
+            (
+                "Xander's Lounge",
+                ManaCost {
+                    generic: 3,
+                    ..Default::default()
+                },
+            ),
+            (
+                "Zagoth Triome",
+                ManaCost {
+                    generic: 3,
+                    ..Default::default()
+                },
+            ),
+        ] {
+            defs.set_channel_ability(
+                name,
+                ChannelAbility {
+                    cost,
+                    legendary_creature_discount: false,
+                    effect: ChannelEffect::Untargeted(vec![Instruction::Draw { count: 1 }]),
+                },
+            )
+            .expect("registered cycling land");
+        }
         defs.insert(
             "Mystic Sanctuary".into(),
             Definition::TriggeredLand {

@@ -1392,7 +1392,11 @@ impl Form {
                     ),
                     ("Activate", &p.targeted_ability_sources, Query::Activation),
                     ("Activate", &p.tap_ability_sources, Query::TapActivation),
-                    ("Channel", &p.channel_sources, Query::ChannelActivation),
+                    (
+                        "Activate from hand",
+                        &p.channel_sources,
+                        Query::ChannelActivation,
+                    ),
                     ("Ninjutsu", &p.ninjutsu_sources, Query::Ninjutsu),
                     (
                         "Activate",
@@ -1838,7 +1842,7 @@ impl Form {
                 )
             }
             Prompt::ChannelActivation(p) => {
-                ui.heading(format!("Channel {}", name(&names, p.source)));
+                ui.heading(format!("Activate {}", name(&names, p.source)));
                 let chosen = if let Some(targets) = &p.targets {
                     target(ui, &mut self.target, targets, &names);
                     self.target.filter(|t| targets.contains(t)).map(Some)
