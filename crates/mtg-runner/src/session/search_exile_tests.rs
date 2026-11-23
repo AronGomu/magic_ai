@@ -559,6 +559,7 @@ fn opposition_agent_controls_only_the_library_stage_of_an_own_library_named_sear
                         object("Lightning Bolt", searcher, Library),
                         object("Forest", searcher, Library),
                         object("Island", searcher, Library),
+                        object("Swamp", searcher, Battlefield),
                     ],
                 }),
                 opening: None,
@@ -567,14 +568,10 @@ fn opposition_agent_controls_only_the_library_stage_of_an_own_library_named_sear
                 assertions: vec![],
             },
         );
-        g.act(Action::CastPaid {
-            spell: Id(2),
-            target: Target::Object(Id(3)),
-            payment: CastPayment::Phyrexian {
-                life_symbols: [0, 0, 1, 0, 0],
-                payment: [0; 6],
-            },
-        });
+        g.act(staged(
+            cast(2, Target::Object(Id(3)), [0, 0, 1, 0, 0, 0]),
+            vec![use_mana(8, Mana::Black)],
+        ));
         g.pair();
         let Some(Prompt::Resolution(ResolutionPrompt::SearchNameAndExile {
             scope,

@@ -13,9 +13,8 @@ decision.
 The split follows the search and control boundaries in the frozen rules
 701.23 and 724. The pinned XMage search implementation visits the graveyard,
 hand and library in sequence. Forge's Agent rule grants permission on finds
-moving out of the library. This is a source review. The combined Rust case
-still needs fresh native execution to compare decision and resolution
-checkpoints.
+moving out of the library. The [native comparison](NATIVE_COMBINED_SEARCH.md) records the executed
+decision and resolution boundaries.
 
 Both seat orientations verify separate private prompts, atomic rejection
 of cross-zone and wrong-actor choices, scoped hand visibility, exact
@@ -28,6 +27,6 @@ shared build lock. Set `SEARCH_EXILE_EVIDENCE_DIR` to an existing directory
 for the replay recordings.
 
 The older XMage original-case translations are covered in
-[XMage originals](XMAGE_ORIGINALS.md). Authored Forge comparisons, independent
+[XMage originals](XMAGE_ORIGINALS.md). Independent
 whole-card review, desktop acceptance, production admission, and A01
 campaign qualification remain open.
