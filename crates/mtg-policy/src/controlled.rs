@@ -358,6 +358,7 @@ pub struct ControlledPolicy {
     land_effects: std::collections::BTreeMap<String, Effect>,
     graveyard_sweep_taps: std::collections::BTreeSet<String>,
     legendary: std::collections::BTreeSet<String>,
+    mana_producing_spells: std::collections::BTreeMap<String, (Mana, u16)>,
     nonbasic_damage: std::collections::BTreeMap<String, u16>,
     artifact_sweeps: std::collections::BTreeSet<String>,
     life_cost_creature_sweeps: std::collections::BTreeSet<String>,
@@ -681,12 +682,65 @@ impl ControlledPolicy {
         self.loyalty_abilities.get(&current.name)?.get(index)
     }
 
+    fn useful_mana_spell(
+        &self,
+        view: &View,
+        production: (Mana, u16),
+        budget: &mut WorkBudget,
+    ) -> Result<bool, String> {
+        let actor = view.state.actor;
+        if !view.stack.is_empty()
+            || !view.turn.as_ref().is_some_and(|turn| {
+                turn.active == actor
+                    && matches!(turn.step, Step::PrecombatMain | Step::PostcombatMain)
+            })
+        {
+            return Ok(false);
+        }
+        // Only count the promised mana. The cast itself can consume the
+        // current pool, and the host still has to find its legal funding.
+        let mut produced = [0; 6];
+        produced[production.0.index()] = production.1;
+        let current = view.mana[actor.index()];
+        for card in &view.state.own_hand {
+            budget.spend(1)?;
+            if !self.staged_casts.contains(&card.card) {
+                continue;
+            }
+            let Some(types) = self.types.get(&card.card) else {
+                continue;
+            };
+            let creature = types.contains(&CardType::Creature);
+            if !creature && !types.contains(&CardType::Planeswalker) {
+                continue;
+            }
+            let Some(base) = self.costs.get(&card.card) else {
+                continue;
+            };
+            budget.spend(view.named_card_restrictions.len() as u64)?;
+            let cost = view
+                .spell_cost_modifiers
+                .for_cast_origin(card.zone)
+                .for_spell_type(creature)
+                .spell_cost(&card.card, base, &view.named_card_restrictions)
+                .map_err(|error| error.to_string())?;
+            budget.spend(if cost.has_hybrid() { 2048 } else { 12 })?;
+            if cost.mana_payment(current).is_none() && cost.mana_payment(produced).is_some() {
+                return Ok(true);
+            }
+        }
+        Ok(false)
+    }
+
     fn useful_untargeted(
         &self,
         view: &View,
         name: &str,
         budget: &mut WorkBudget,
     ) -> Result<bool, String> {
+        if let Some(&production) = self.mana_producing_spells.get(name) {
+            return self.useful_mana_spell(view, production, budget);
+        }
         if self.artifact_sweeps.contains(name) {
             return Ok(Self::opposing_artifact_threshold(view, budget)?.is_some());
         }
@@ -1142,6 +1196,18 @@ impl ControlledPolicy {
                 .keys()
                 .filter(|name| definitions.is_legendary(name))
                 .cloned()
+                .collect(),
+            mana_producing_spells: definitions
+                .iter()
+                .filter_map(|(name, definition)| {
+                    let Definition::Spell { instructions, .. } = definition else {
+                        return None;
+                    };
+                    let [Instruction::AddMana { mana, amount }] = instructions.as_slice() else {
+                        return None;
+                    };
+                    Some((name.clone(), (*mana, *amount)))
+                })
                 .collect(),
             nonbasic_damage: definitions
                 .iter()

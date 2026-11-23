@@ -15,7 +15,7 @@ with complete definitions. The frozen admission inventory records zero
 accepted variants.
 
 Validation logs and strict recordings are under `artifacts/dark-ritual-5UmRUu`.
-A dedicated bot sequencing check, live desktop acceptance, independent review,
+Live desktop acceptance, independent review,
 and production qualification remain open.
 
 ## Native reproduction
@@ -60,3 +60,22 @@ env -u DISPLAY -u WAYLAND_DISPLAY -u WAYLAND_SOCKET -u XAUTHORITY \
   flock "$(git rev-parse --git-common-dir)/magic-ai-serial-build.lock" \
   cargo test --locked --offline -p mtg-desktop --features gui-tests --test decision_forms
 ```
+
+## Generalist sequencing
+
+The Generalist uses public mana-cost modifiers and its own hand to look
+for a creature or planeswalker it could pay for with the output of a
+fixed-mana spell. It considers the sequence in its own main phase with
+an empty stack. The normal funding planner must still find a legal way
+to cast Dark Ritual, and the follow-up uses a separate legal cast after
+Ritual resolves.
+
+Both seats funded Ritual from Swamp and used all three black mana to
+cast Barrowgoyf. Without a follow-up, both held Ritual. Eight strict
+recordings, policy unit tests, and strict Clippy passed. Logs and
+recordings are under `artifacts/dark-ritual-generalist-m9MSnr`.
+
+The policy is a bounded heuristic. It does not plan chains of mana
+spells, anticipate a response, or account for taxes that change after
+Ritual is cast. Live desktop acceptance and production qualification remain
+open.

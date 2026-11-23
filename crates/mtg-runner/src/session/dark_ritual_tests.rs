@@ -67,3 +67,60 @@ fn dark_ritual_uses_the_stack_and_funds_creatures_in_both_seats() {
         }
     }
 }
+
+#[test]
+fn generalist_uses_dark_ritual_for_a_payable_follow_up_in_both_seats() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    for caster in [Player::One, Player::Two] {
+        for follow_up in [false, true] {
+            let mut objects = vec![
+                object("Dark Ritual", caster, Hand),
+                object("Swamp", caster, Battlefield),
+            ];
+            if follow_up {
+                objects.push(object("Barrowgoyf", caster, Hand));
+            }
+            let mut session = Fixture::new(
+                &defs,
+                &format!("dark-ritual-{caster:?}-generalist-{follow_up}"),
+                caster,
+                [20; 2],
+                objects,
+            );
+            if follow_up {
+                session.bot(&staged(
+                    Action::CastSpell {
+                        spell: Id(1),
+                        payment: [0, 0, 1, 0, 0, 0],
+                    },
+                    vec![use_mana(2, Mana::Black)],
+                ));
+                session.pair();
+                session.bot(&Action::CastCreature {
+                    spell: Id(3),
+                    payment: [0, 0, 3, 0, 0, 0],
+                });
+                session.pair();
+                let view = session.view(caster);
+                assert!(
+                    view.state
+                        .public_objects
+                        .iter()
+                        .any(|card| card.card == "Barrowgoyf" && card.zone == Battlefield)
+                );
+                assert_eq!(view.mana[caster.index()], [0; 6]);
+            } else {
+                session.bot(&Action::Pass);
+                assert!(
+                    session
+                        .view(caster)
+                        .state
+                        .own_hand
+                        .iter()
+                        .any(|card| card.card == "Dark Ritual")
+                );
+            }
+            session.replay_to("DARK_RITUAL_EVIDENCE_DIR");
+        }
+    }
+}
