@@ -12,14 +12,20 @@ ROOT = Path(__file__).resolve().parents[1]
 FROZEN = ROOT / "data/selected-pool/frozen"
 
 
+def definition_names(card):
+    yield card["name"]
+    # Split spells have a combined deck definition. Other multi-face cards
+    # may be registered under their front face.
+    if card["faces"] and card["oracle_definition"]["layout"] != "split":
+        yield card["faces"][0]["name"]
+
+
 def audit(pool, admission, registered):
     matrix = pool["matrix"]
     selected = set(pool["selected_card_ids"])
     supported = {
         identity for identity in selected
-        if registered.intersection(
-            [matrix[identity]["name"], *(face["name"] for face in matrix[identity]["faces"])]
-        )
+        if registered.intersection(definition_names(matrix[identity]))
     }
     variants = pool["variants"]
     if variants.keys() != admission.keys():

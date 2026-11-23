@@ -7,13 +7,17 @@ class DefinitionGapAuditTests(unittest.TestCase):
     def test_front_face_registration_counts_and_sideboard_gaps_remain_visible(self):
         pool = {
             "matrix": {
-                "split": {"name": "Front // Back", "faces": [{"name": "Front"}, {"name": "Back"}]},
+                "transform": {
+                    "name": "Front // Back",
+                    "faces": [{"name": "Front"}, {"name": "Back"}],
+                    "oracle_definition": {"layout": "transform"},
+                },
                 "side": {"name": "Side", "faces": []},
             },
-            "selected_card_ids": ["split", "side"],
+            "selected_card_ids": ["transform", "side"],
             "variants": {
-                "complete": {"main": {"split": 1}, "sideboard": {}},
-                "gap": {"main": {"split": 1}, "sideboard": {"side": 1}},
+                "complete": {"main": {"transform": 1}, "sideboard": {}},
+                "gap": {"main": {"transform": 1}, "sideboard": {"side": 1}},
             },
         }
         admission = {
@@ -27,6 +31,10 @@ class DefinitionGapAuditTests(unittest.TestCase):
         self.assertEqual(result["single_definition_gaps"], [
             {"identity": "side", "name": "Side", "variants": ["gap"]},
         ])
+        self.assertEqual(audit(pool, admission, {"Back"})["definition_complete_variants"], 0)
+        pool["matrix"]["transform"]["oracle_definition"]["layout"] = "split"
+        self.assertEqual(audit(pool, admission, {"Front"})["definition_complete_variants"], 0)
+        self.assertEqual(audit(pool, admission, {"Front // Back"})["definition_complete_variants"], 1)
 
         admission["gap"]["resolved"] = pool["variants"]["complete"]
         with self.assertRaisesRegex(ValueError, "differs from the admission inventory"):
