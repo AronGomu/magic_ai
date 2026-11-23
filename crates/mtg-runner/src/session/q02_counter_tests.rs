@@ -130,6 +130,8 @@ mod powder_keg;
 mod preordain;
 #[path = "prismari_charm_tests.rs"]
 mod prismari_charm;
+#[path = "prismatic_vista_tests.rs"]
+mod prismatic_vista;
 #[path = "pyroclasm_tests.rs"]
 mod pyroclasm;
 #[path = "red_elemental_blast_tests.rs"]

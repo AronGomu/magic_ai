@@ -30,6 +30,7 @@ impl LandCountPolicy {
                             | Definition::CreatureLand { .. }
                             | Definition::TriggeredLand { .. }
                             | Definition::FetchLand { .. }
+                            | Definition::BasicFetchLand
                             | Definition::ActivatedLand { .. }
                     )
                     .then_some(name.clone())

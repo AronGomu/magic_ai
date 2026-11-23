@@ -314,6 +314,7 @@ impl Definition {
                 | Self::CreatureLand { .. }
                 | Self::TriggeredLand { .. }
                 | Self::FetchLand { .. }
+                | Self::BasicFetchLand
                 | Self::ActivatedLand { .. }
         )
     }
@@ -429,6 +430,7 @@ pub(super) fn card_types(def: &Definition) -> BTreeSet<CardType> {
         | Definition::TypedLand { .. }
         | Definition::TriggeredLand { .. }
         | Definition::FetchLand { .. }
+        | Definition::BasicFetchLand
         | Definition::ActivatedLand { .. } => [CardType::Land].into(),
         Definition::CreatureLand { .. } => [CardType::Creature, CardType::Land].into(),
         Definition::Instant { .. } | Definition::AlternativeInstant { .. } => {

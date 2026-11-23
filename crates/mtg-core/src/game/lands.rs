@@ -317,25 +317,29 @@ pub(super) fn activate(
     Ok(())
 }
 
-pub(super) fn fetch_types<'a>(
+pub(super) fn fetch_definition<'a>(
     defs: &'a Definitions,
     s: &Snapshot,
     actor: Player,
     source: ObjectId,
-) -> Result<&'a BTreeSet<BasicLandType>, Error> {
+) -> Result<&'a Definition, Error> {
     if s.turn.is_none() {
         return Err(Error::Timing);
     }
     tap_source(defs, s, actor, source)?;
     let object = &s.state.objects[&source];
-    let Definition::FetchLand { types } = &defs[&object.card] else {
+    let definition = &defs[&object.card];
+    if !matches!(
+        definition,
+        Definition::FetchLand { .. } | Definition::BasicFetchLand
+    ) {
         return Err(Error::IllegalObject);
-    };
+    }
     prohibitions::check_nonmana_activation(defs, s, source)?;
     if !life::can_pay(defs, s, actor, 1) {
         return Err(Error::Payment);
     }
-    Ok(types)
+    Ok(definition)
 }
 
 /// Fetchland activation pays costs now; its independent stack ability resolves
@@ -346,13 +350,14 @@ pub(super) fn fetch(
     actor: Player,
     source: ObjectId,
 ) -> Result<(), Error> {
-    let types = fetch_types(defs, s, actor, source)?;
-    let instructions = vec![
-        Instruction::SearchLand {
+    let search = match fetch_definition(defs, s, actor, source)? {
+        Definition::FetchLand { types } => Instruction::SearchLand {
             types: types.clone(),
         },
-        Instruction::Shuffle,
-    ];
+        Definition::BasicFetchLand => Instruction::SearchBasicLand,
+        _ => unreachable!(),
+    };
+    let instructions = vec![search, Instruction::Shuffle];
     let source_card = s.state.objects[&source].card.clone();
     let ability_id = ObjectId(s.state.next_id);
     s.state.next_id = s.state.next_id.checked_add(1).ok_or(Error::Capacity)?;
@@ -383,6 +388,24 @@ pub(super) fn matches_current(
         return requested.iter().any(|t| value.has_basic_land_type(*t));
     }
     matches_types(&defs[&state.objects[&id].card], requested)
+}
+pub(super) fn matches_search(
+    defs: &Definitions,
+    state: &State,
+    id: ObjectId,
+    types: &BTreeSet<BasicLandType>,
+    basic_only: bool,
+) -> bool {
+    if !basic_only {
+        return matches_current(defs, state, id, types);
+    }
+    if let Some(value) = continuous::current(defs, state, id) {
+        return value.types.contains(&CardType::Land) && value.supertypes.contains("Basic");
+    }
+    matches!(
+        state.faces(&state.objects[&id]).definition(defs),
+        Definition::BasicLand { .. }
+    )
 }
 pub(super) fn matches_types(def: &Definition, requested: &BTreeSet<BasicLandType>) -> bool {
     match def {

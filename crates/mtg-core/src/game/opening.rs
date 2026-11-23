@@ -148,6 +148,7 @@ impl<'a> Game<'a> {
                         | Definition::CreatureLand { .. }
                         | Definition::TriggeredLand { .. }
                         | Definition::FetchLand { .. }
+                        | Definition::BasicFetchLand
                         | Definition::ActivatedLand { .. }
                         | Definition::Instant { .. }
                         | Definition::AlternativeInstant { .. }

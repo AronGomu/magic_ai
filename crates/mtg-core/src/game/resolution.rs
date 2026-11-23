@@ -353,6 +353,7 @@ pub enum Instruction {
     SearchLand {
         types: BTreeSet<BasicLandType>,
     },
+    SearchBasicLand,
     DestroyPermanent {
         target: ObjectId,
     },
@@ -959,6 +960,8 @@ enum Pending {
     },
     SearchLand {
         types: BTreeSet<BasicLandType>,
+        #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+        basic_only: bool,
         // An explicit searcher also means this search owns its subsequent
         // shuffle. Older fetch abilities carry a separate Shuffle instruction.
         #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -1450,7 +1453,11 @@ impl<'a> Game<'a> {
                 }
             }
             Pending::MaySearchLand { .. } => ResolutionPrompt::MaySearchLand { actor },
-            Pending::SearchLand { types, searcher } => {
+            Pending::SearchLand {
+                types,
+                basic_only,
+                searcher,
+            } => {
                 let player = searcher.unwrap_or(r.spell.controller);
                 let window = self.snapshot.turn.as_ref().ok_or(Error::Timing)?.libraries
                     [player.index()]
@@ -1465,11 +1472,12 @@ impl<'a> Game<'a> {
                     cards: window
                         .clone()
                         .filter(|id| {
-                            lands::matches_current(
+                            lands::matches_search(
                                 self.definitions,
                                 &self.snapshot.state,
                                 **id,
                                 types,
+                                *basic_only,
                             )
                         })
                         .map(public)
@@ -2735,7 +2743,12 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                 (!s.turn.as_ref().ok_or(Error::Timing)?.libraries[actor.index()].is_empty())
                     .then_some(Pending::MayRevealTopToCounterSpell { spell })
             }
-            Some(Instruction::SearchLand { types }) => {
+            Some(instruction @ (Instruction::SearchLand { .. } | Instruction::SearchBasicLand)) => {
+                let (types, basic_only) = match instruction {
+                    Instruction::SearchLand { types } => (types, false),
+                    Instruction::SearchBasicLand => (BTreeSet::new(), true),
+                    _ => unreachable!(),
+                };
                 if library_search::limit(defs, s, actor) == 0 {
                     None
                 } else {
@@ -2743,6 +2756,7 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                         library_search::chooser(defs, s, actor);
                     Some(Pending::SearchLand {
                         types,
+                        basic_only,
                         searcher: None,
                     })
                 }
@@ -3353,19 +3367,27 @@ pub(super) fn choose(
             r.search_chooser = chooser;
             r.pending = Some(Pending::SearchLand {
                 types,
+                basic_only: false,
                 searcher: Some(player),
             });
             return Ok(());
         }
         (Pending::MaySearchLand { .. }, ResolutionChoice::MaySearchLand { search: false }) => {}
-        (Pending::SearchLand { types, searcher }, ResolutionChoice::SearchLand { card }) => {
+        (
+            Pending::SearchLand {
+                types,
+                basic_only,
+                searcher,
+            },
+            ResolutionChoice::SearchLand { card },
+        ) => {
             let searcher = *searcher;
             if let Some(id) = card {
                 let player = searcher.unwrap_or(r.spell.controller);
                 let limit = library_search::limit(defs, s, player);
                 let library = &s.turn.as_ref().ok_or(Error::Timing)?.libraries[player.index()];
                 if !library.iter().take(limit).any(|candidate| candidate == id)
-                    || !lands::matches_current(defs, &s.state, *id, types)
+                    || !lands::matches_search(defs, &s.state, *id, types, *basic_only)
                 {
                     return Err(Error::Choice);
                 }

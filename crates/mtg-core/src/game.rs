@@ -656,6 +656,7 @@ pub enum Definition {
     FetchLand {
         types: BTreeSet<BasicLandType>,
     },
+    BasicFetchLand,
     /// A nonbasic land with intrinsic mana from its basic land types.
     TypedLand {
         types: BTreeSet<BasicLandType>,
@@ -1724,6 +1725,7 @@ impl<'a> Game<'a> {
                         | Definition::CreatureLand { .. }
                         | Definition::TriggeredLand { .. }
                         | Definition::FetchLand { .. }
+                        | Definition::BasicFetchLand
                         | Definition::ActivatedLand { .. }
                         | Definition::CreatureFixture { .. }
                         | Definition::Creature { .. }
@@ -2075,8 +2077,9 @@ impl<'a> Game<'a> {
                 prompt.tap_ability_sources.push(*id);
             }
             match &self.definitions[&object.card] {
-                Definition::FetchLand { .. }
-                    if lands::fetch_types(self.definitions, &self.snapshot, actor, *id).is_ok() =>
+                Definition::FetchLand { .. } | Definition::BasicFetchLand
+                    if lands::fetch_definition(self.definitions, &self.snapshot, actor, *id)
+                        .is_ok() =>
                 {
                     prompt.fetch_sources.push(*id);
                 }

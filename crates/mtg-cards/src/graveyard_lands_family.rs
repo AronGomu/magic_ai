@@ -472,6 +472,7 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         );
 
+        defs.insert("Prismatic Vista".into(), Definition::BasicFetchLand);
         for (name, types) in [
             ("Flooded Strand", [Plains, Island]),
             ("Polluted Delta", [Island, Swamp]),
