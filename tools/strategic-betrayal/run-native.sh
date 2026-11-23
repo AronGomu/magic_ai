@@ -5,6 +5,11 @@ cd "$(git rev-parse --show-toplevel)"
 engine=${1:?provide forge or xmage}
 out=$(realpath -m "${2:?provide a fresh output directory}")
 suite=MagicAiStrategicBetrayalTest
+mode=${3:-pristine}
+case "$engine:$mode" in
+    forge:pristine|xmage:pristine|xmage:corrected) ;;
+    *) exit 2 ;;
+esac
 case "$engine" in
     forge)
         module=forge-gui-desktop
@@ -21,6 +26,8 @@ case "$engine" in
         package=org.mage.test.magicai
         sources=(
             Mage.Sets/src/mage/cards/s/StrategicBetrayal.java
+            Mage.Sets/src/mage/cards/m/MurktideRegent.java
+            Mage/src/main/java/mage/abilities/AbilityImpl.java
             Mage.Sets/src/mage/cards/v/VeilOfSummer.java
             Mage/src/main/java/mage/target/common/TargetOpponent.java
             Mage/src/main/java/mage/target/common/TargetControlledCreaturePermanent.java
@@ -78,6 +85,15 @@ tar -xf "$scratch/source.tar" -C "$scratch/source"
 adapter="$scratch/source/$module/src/test/java/${package//./\/}/$suite.java"
 test ! -e "$adapter"
 install -D -m 644 "$out/adapter.java" "$adapter"
+source_manifest="$out/sources.sha256"
+if [[ "$mode" == corrected ]]; then
+    patch="$out/graveyard-departure-lookback.patch"
+    cp "$scope/xmage/graveyard-departure-lookback.patch" "$patch"
+    sha256sum "$patch" >"$out/patch.sha256"
+    (cd "$scratch/source" && git apply "$patch")
+    source_manifest="$out/corrected-sources.sha256"
+    (cd "$scratch/source" && sha256sum "${sources[@]}") >"$source_manifest"
+fi
 
 maven="$deps/toolchains/apache-maven-3.9.11/bin/mvn"
 java -version >"$out/java.version" 2>&1
@@ -94,7 +110,7 @@ reports="$scratch/source/$module/target/surefire-reports"
 if [[ -d "$reports" ]]; then
     find "$reports" -maxdepth 1 -name 'TEST-*.xml' -exec cp -t "$out/reports" {} +
 fi
-(cd "$scratch/source" && sha256sum -c "$out/sources.sha256") >"$out/sources-check.log"
+(cd "$scratch/source" && sha256sum -c "$source_manifest") >"$out/sources-check.log"
 if (( status != 0 )); then exit "$status"; fi
 classes="$scratch/source/$module/target/test-classes/${package//./\/}"
 (cd "$classes" && find . -name "$suite*.class" -print0 | sort -z | xargs -0 -r sha256sum) >"$out/classes.sha256"

@@ -344,3 +344,20 @@ XMage were the two false cast offers. Local evidence is under
 `artifacts/r01-discard-source-preview-0lgxsD/`.
 
 [Archived comparison](../../docs/coverage/c03/bitter-triumph/comparison.json)
+
+## Strategic Betrayal and Murktide Regent’s graveyard departure trigger
+
+The pinned XMage build misses Regent’s trigger when Strategic Betrayal
+exiles Regent and Ponder in the same move. The first isolated probe
+enabled Regent’s lookback flag and reproduced the omission. The shared
+event classifier also needed to recognize graveyard departures as
+lookback events under rule 603.10a.
+
+With both changes, XMage stacks one Regent trigger for Ponder in each
+seat. All 16 headless tests and projections matched archived Rust and
+Forge. Only the two simultaneous-departure projections changed from
+pristine XMage. This comparison covers Strategic Betrayal’s authored
+windows.
+
+[Correction](../../tools/strategic-betrayal/xmage/graveyard-departure-lookback.patch) ·
+[Comparison verifier](../../artifacts/r01-betrayal-trigger-MUfp4E/verify.py)
