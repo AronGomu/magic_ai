@@ -93,6 +93,19 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                 }],
             },
         );
+        defs.insert(
+            "Enlightened Tutor".into(),
+            Definition::Spell {
+                cost: ManaCost {
+                    required: [1, 0, 0, 0, 0, 0],
+                    ..Default::default()
+                },
+                timing: SpellTiming::Instant,
+                instructions: vec![Instruction::SearchLibraryForTypesShuffleTop {
+                    types: [CardType::Artifact, CardType::Enchantment].into(),
+                }],
+            },
+        );
         let ashiok = "Ashiok, Dream Render";
         defs.insert(
             ashiok.into(),
