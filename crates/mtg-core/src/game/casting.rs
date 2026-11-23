@@ -901,7 +901,8 @@ fn mode_targets(
 
 fn modal_target_count(effect: &Effect) -> TargetCount {
     match effect {
-        Effect::SurveilThenDraw { .. }
+        Effect::DrawThenDiscard { .. }
+        | Effect::SurveilThenDraw { .. }
         | Effect::LookKeepOneAndGraveyard { .. }
         | Effect::DamageEachCreatureAndPlaneswalker { .. }
         | Effect::DestroyArtifactsWithManaValueAtMost { .. }
@@ -1088,6 +1089,10 @@ pub(super) fn mode_instructions(effect: &Effect, targets: &[Target]) -> Option<V
             count: *count,
             choice: LookChoice::KeepOneAndGraveyard,
         }],
+        (Effect::DrawThenDiscard { draw, discard }, []) => vec![
+            Instruction::Draw { count: *draw },
+            Instruction::DiscardFromOwnHand { count: *discard },
+        ],
         (Effect::SurveilThenDraw { surveil, draw }, []) => vec![
             Instruction::Look {
                 count: *surveil,

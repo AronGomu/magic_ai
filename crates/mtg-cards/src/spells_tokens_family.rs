@@ -123,6 +123,24 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         );
         defs.insert(
+            "Izzet Charm".into(),
+            Definition::ModalSpell {
+                cost: ManaCost {
+                    required: [0, 1, 0, 1, 0, 0],
+                    ..Default::default()
+                },
+                timing: SpellTiming::Instant,
+                modes: vec![
+                    Effect::CounterNoncreatureUnlessPay { amount: 2 },
+                    Effect::DamageCreature { amount: 2 },
+                    Effect::DrawThenDiscard {
+                        draw: 2,
+                        discard: 2,
+                    },
+                ],
+            },
+        );
+        defs.insert(
             "Minor Misstep".into(),
             Definition::TargetedSpell {
                 cost: ManaCost {

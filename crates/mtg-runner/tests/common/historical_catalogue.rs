@@ -40,6 +40,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Pest Control",
         "Chart a Course",
         "Minor Misstep",
+        "Izzet Charm",
         "Wastes",
         "Snow-Covered Wastes",
         "Snow-Covered Plains",

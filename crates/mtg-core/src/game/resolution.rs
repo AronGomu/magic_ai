@@ -63,6 +63,9 @@ pub enum Instruction {
     },
     /// Give all current creatures -X/-X until cleanup.
     ReduceCreatureStatsByXUntilEndOfTurn,
+    DiscardFromOwnHand {
+        count: usize,
+    },
     DiscardUnlessAttacked,
     DiscardHand {
         player: Player,
@@ -2193,6 +2196,13 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                 (!attacked && !hand(s, actor).is_empty()).then_some(Pending::DiscardHand {
                     player: actor,
                     count: 1,
+                })
+            }
+            Some(Instruction::DiscardFromOwnHand { count }) => {
+                let count = count.min(hand(s, actor).len());
+                (count > 0).then_some(Pending::DiscardHand {
+                    player: actor,
+                    count,
                 })
             }
             Some(Instruction::DiscardHand { player, count }) => {

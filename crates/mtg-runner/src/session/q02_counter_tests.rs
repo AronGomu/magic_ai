@@ -990,3 +990,6 @@ mod pest_control;
 
 #[path = "chart_a_course_tests.rs"]
 mod chart_a_course;
+
+#[path = "izzet_charm_tests.rs"]
+mod izzet_charm;

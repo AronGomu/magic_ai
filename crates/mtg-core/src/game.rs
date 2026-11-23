@@ -324,6 +324,10 @@ pub enum Effect {
         maximum_targets: usize,
     },
     /// An untargeted modal effect.
+    DrawThenDiscard {
+        draw: usize,
+        discard: usize,
+    },
     SurveilThenDraw {
         surveil: usize,
         draw: usize,
@@ -3038,7 +3042,8 @@ impl<'a> Game<'a> {
                                             u32::from(amount),
                                         )?;
                                     }
-                                    Effect::SurveilThenDraw { .. }
+                                    Effect::DrawThenDiscard { .. }
+                                    | Effect::SurveilThenDraw { .. }
                                     | Effect::LookKeepOneAndGraveyard { .. }
                                     | Effect::DamageEachCreatureAndPlaneswalker { .. }
                                     | Effect::DestroyArtifactsWithManaValueAtMost { .. }
@@ -3675,6 +3680,7 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
         | Effect::DestroyCreatureByControllerGraveyardSize
         | Effect::TargetOpponentDiscard { .. }
         | Effect::RevealOpponentHandDiscardNoncreatureNonland
+        | Effect::DrawThenDiscard { .. }
         | Effect::SurveilThenDraw { .. }
         | Effect::LookKeepOneAndGraveyard { .. }
         | Effect::DamageEachCreatureAndPlaneswalker { .. }
