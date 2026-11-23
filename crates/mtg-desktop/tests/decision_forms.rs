@@ -8006,3 +8006,113 @@ fn lilianas_defeat_form_shows_only_black_targets_and_opens_payment() {
         );
     }
 }
+
+#[test]
+fn stern_scolding_form_locks_the_creature_spell_target_in_both_seats() {
+    let mut defs = mtg_cards::turn_scenario_definitions();
+    let creature = "4/2 stack creature";
+    defs.insert(
+        creature.into(),
+        Definition::Creature {
+            cost: ManaCost::default(),
+            stats: Stats::Fixed {
+                power: 4,
+                toughness: 2,
+            },
+            additional_types: Default::default(),
+            keywords: Default::default(),
+            abilities: Default::default(),
+        },
+    );
+    for caster in [Player::One, Player::Two] {
+        let opponent = caster.opponent();
+        let setup = Setup {
+            active: opponent,
+            life: [20; 2],
+            objects: [
+                ("Stern Scolding", caster, Zone::Hand),
+                ("Island", caster, Zone::Battlefield),
+                (creature, opponent, Zone::Hand),
+                ("Delver of Secrets", opponent, Zone::Battlefield),
+            ]
+            .into_iter()
+            .map(|(card, owner, zone)| SetupObject {
+                card: card.into(),
+                owner,
+                zone,
+            })
+            .collect(),
+        };
+        let mut decisions = vec![
+            Decision {
+                actor: opponent,
+                action: Action::CastCreature {
+                    spell: ObjectId(3),
+                    payment: [0; 6],
+                },
+            },
+            Decision {
+                actor: opponent,
+                action: Action::Pass,
+            },
+            Decision {
+                actor: caster,
+                action: Action::TapLand {
+                    source: ObjectId(2),
+                    mana: Mana::Blue,
+                },
+            },
+        ];
+        let mut game = Game::with_turns(&defs, &setup).unwrap();
+        for decision in &decisions {
+            game.act(decision.actor, &decision.action).unwrap();
+        }
+        let target = game.observe(caster).stack.last().unwrap().object;
+        decisions.push(Decision {
+            actor: caster,
+            action: Action::Cast {
+                spell: ObjectId(1),
+                target: Target::Object(target),
+                payment: [0, 1, 0, 0, 0, 0],
+            },
+        });
+        let case = Case {
+            schema: 5,
+            name: "stern-scolding-form".into(),
+            source: Source {
+                engine: "project-original".into(),
+                revision: "C03 Stern Scolding forms v1".into(),
+                file: file!().into(),
+                method: "stern_scolding_form_locks_the_creature_spell_target_in_both_seats".into(),
+                license: "project".into(),
+            },
+            flow: Flow::Turns,
+            setup: Some(setup),
+            opening: None,
+            random_outcomes: vec![],
+            decisions,
+            assertions: vec![],
+        };
+        exercise_case(
+            &case.name,
+            &case,
+            &defs,
+            3,
+            |game, actor| {
+                Prompt::TargetedCast(
+                    game.cast_prompt_for_payment(actor, ObjectId(1), true)
+                        .unwrap(),
+                )
+            },
+            |h| {
+                assert!(
+                    h.query_by_role_and_label(Role::RadioButton, "Delver of Secrets")
+                        .is_none()
+                );
+                click(h, Role::RadioButton, creature);
+                click(h, Role::Button, "Continue to payment");
+            },
+            true,
+        );
+    }
+}

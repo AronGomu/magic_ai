@@ -36,3 +36,25 @@ transaction and verifies that its decision is preserved in replay.
 The 2/4 branch still exercises human submission. Both tests and all
 eight strict recordings passed after the funding planner update.
 Evidence is under `artifacts/stern-scolding-generalist-VpgOkZ`.
+
+## Original and desktop evidence
+
+Pinned XMage passed the unchanged
+`PrototypeTest.testStackToughnessPrototyped`. The test counters Blitz
+Automaton cast for its prototype cost as a 3/2, although the normal
+spell is a 6/4. The exact Rust translation still requires Prototype
+casting and the prototype characteristics on the stack. The native
+result and source checksums are under
+`artifacts/stern-scolding-original-LfAM3f`.
+
+The desktop form test selects a fixture-local 4/2 creature spell in both
+seats, excludes a battlefield Delver from the target menu, and carries
+the selected stack identity into the payment query. The engine applies
+the resulting cast using blue mana in the pool. All 71 decision-form
+tests passed. The in-memory egui harness used app-local AccessKit events
+with display and compositor environment variables unset. Logs are under
+`artifacts/stern-scolding-form-J5w8Ep`.
+
+These runs cover one native original and the offscreen form.
+Paired native comparisons, live installed-client acceptance,
+independent review, and production qualification remain open.
