@@ -162,6 +162,8 @@ public class MagicAiBarrowgoyfTest extends AITest {
             settle(game);
             if (!window.get("name").getAsString().equals("short-library")) {
                 assertEquals(millDecisions, List.of(window.get("mill").getAsBoolean()));
+            } else if ("corrected".equals(System.getProperty(IO + "mode"))) {
+                assertTrue(millDecisions.isEmpty());
             }
         }
         if (window.has("recovery")) {

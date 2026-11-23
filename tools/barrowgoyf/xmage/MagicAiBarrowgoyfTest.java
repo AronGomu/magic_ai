@@ -113,7 +113,10 @@ public class MagicAiBarrowgoyfTest extends CardTestPlayerBase {
         if (blocked) {
             block(1, b, "Grizzly Bears", BARROW);
         } else {
-            setChoice(a, window.get("mill").getAsBoolean());
+            boolean shortLibrary = window.get("name").getAsString().equals("short-library");
+            if (!shortLibrary || !"corrected".equals(System.getProperty(IO + "mode"))) {
+                setChoice(a, window.get("mill").getAsBoolean());
+            }
             if (window.has("recovery")) {
                 setChoice(a, window.get("recovery").getAsString());
             } else if (window.get("name").getAsString().equals("decline-recovery")) {

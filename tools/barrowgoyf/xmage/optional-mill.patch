@@ -1,0 +1,25 @@
+--- a/Mage/src/main/java/mage/abilities/TriggeredAbilityImpl.java
++++ b/Mage/src/main/java/mage/abilities/TriggeredAbilityImpl.java
+@@ -264,6 +264,9 @@
+             MageObject object = game.getObject(getSourceId());
+             Player player = game.getPlayer(this.getControllerId());
+             if (player == null || object == null
++                    || (getEffects().size() == 1
++                        && getEffects().get(0) instanceof MillThenPutInHandEffect
++                        && !((MillThenPutInHandEffect) getEffects().get(0)).canMillFullAmount(game, this, player))
+                     || (doOnlyOnceEachTurn && checkUsedAlready(game))
+                     || !player.chooseUse(
+                     getEffects().getOutcome(this),
+--- a/Mage/src/main/java/mage/abilities/effects/common/MillThenPutInHandEffect.java
++++ b/Mage/src/main/java/mage/abilities/effects/common/MillThenPutInHandEffect.java
+@@ -104,6 +104,10 @@
+         return new MillThenPutInHandEffect(this);
+     }
+ 
++    public boolean canMillFullAmount(Game game, Ability source, Player player) {
++        return amount.calculate(game, source, this) <= player.getLibrary().size();
++    }
++
+     @Override
+     public boolean apply(Game game, Ability source) {
+         Player player = game.getPlayer(source.getControllerId());

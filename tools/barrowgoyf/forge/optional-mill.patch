@@ -1,0 +1,16 @@
+--- a/forge-game/src/main/java/forge/game/trigger/WrappedAbility.java
++++ b/forge-game/src/main/java/forge/game/trigger/WrappedAbility.java
+@@ -428,6 +428,13 @@
+             if (!decider.isInGame()) {
+                 decider = SpellAbilityEffect.getNewChooser(sa, decider);
+             }
++            if (sa.getApi() == ApiType.Mill && "You".equals(sa.getParam("Defined"))
++                    && decider.equals(sa.getActivatingPlayer()) && sa.hasParam("NumCards")
++                    && forge.game.ability.AbilityUtils.calculateAmount(
++                            sa.getHostCard(), sa.getParam("NumCards"), sa)
++                    > decider.getZone(forge.game.zone.ZoneType.Library).size()) {
++                return;
++            }
+             if (!decider.getController().confirmTrigger(this)) {
+                 return;
+             }

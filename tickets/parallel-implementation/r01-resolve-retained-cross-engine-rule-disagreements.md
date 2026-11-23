@@ -134,8 +134,7 @@ Rust leaves Swamp in the library and the creature at 2/3. Both pinned
 references mill Swamp, leaving an empty library and a 3/4. An exact check
 against the archived raw projections confirmed those are the only
 post-resolution differences in all four comparisons. The Rust result is
-the rules expectation for these windows. Reference correction and fresh
-native regression execution remain open.
+the rules expectation for these windows.
 
 At Forge pin `75a77f431f`, the card script puts the choice on the
 damage trigger. Its mill effect therefore runs without the `Optional`
@@ -144,6 +143,18 @@ parameter that enables the library-size check. At XMage pin
 after trigger confirmation. Its `optional` field controls the later
 recovery choice. Both paths reach milling without checking the optional
 mill's full amount against the remaining library.
+
+The ticket-local corrected runs check the full amount before offering
+the trigger choice. Forge and XMage each passed 14 paired-seat adapter
+windows and four unchanged upstream tests. Both matched all current Rust
+projections. Only the two short-library projections changed from each
+pristine reference. The corrected adapters check that no optional mill
+prompt appears in those windows. The pinned trees and archived raw
+evidence were preserved.
+
+[Corrected runner and patches](../../tools/barrowgoyf/) ·
+Local comparison and failed attempts under
+`artifacts/r01-corrected-optional-mill-P81iRF/`.
 
 [Archived comparison](../../docs/coverage/c03/barrowgoyf/comparison.json) ·
 [Pinned rules](../../data/rules/MagicCompRules-20261106.txt#L3420)
