@@ -36,7 +36,16 @@ Command leaves both creatures under one controller. Rust reports no
 exchange or energy gain. Both reference engines grant energy, and Forge
 also sacrifices the target after payment is declined. The report traces
 the difference to the pinned exchange paths and records the CR 701.12b
-interpretation. Reconciliation remains open.
+interpretation. The isolated Forge correction returns before recording
+an exchange between permanents with the same controller. The isolated
+XMage correction stops Stormdrake’s follow-up before awarding energy or
+offering payment. Forge passed 28 tests and XMage passed 31. Each corrected
+engine matched all 28 archived Rust projections, and only the two
+same-controller windows changed in either engine.
+
+[Forge correction](../../tools/volatile-stormdrake/forge/same-controller-exchange.patch) ·
+[XMage correction](../../tools/volatile-stormdrake/xmage/same-controller-exchange.patch) ·
+[Comparison verifier](../../artifacts/r01-stormdrake-exchange-pPqtov/verify.py)
 [Validation report](../../docs/coverage/c03/volatile-stormdrake/REPORT.md) ·
 [Exact comparison](../../docs/coverage/c03/volatile-stormdrake/comparison.json)
 
