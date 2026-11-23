@@ -57,6 +57,16 @@ The pinned XMage build omits the legal cast from its ordinary action
 menu. The comparison and reproduction are in the
 [Murktide Regent report](../../docs/coverage/c03/murktide-regent/REPORT.md).
 
+The isolated XMage correction computes special mana capacity from the
+adjusted cost during the playability check. The corrected adapter requires
+the ordinary action list to offer the taxed cast and submits payment using
+two Islands and six graveyard cards. All 15 XMage tests passed. All 10
+projections matched archived Rust and Forge, with changes confined to
+the two generic-tax windows.
+
+[Correction](../../tools/murktide-regent/xmage/delve-adjusted-cost.patch) ·
+[Comparison verifier](../../artifacts/r01-delved-tax-ZbY2Ov/verify.py)
+
 ## Chain Lightning copy after payment
 
 Rust offers a separate opportunity to decline the copy after paying
