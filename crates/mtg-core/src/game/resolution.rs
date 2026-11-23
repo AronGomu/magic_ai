@@ -153,6 +153,9 @@ pub enum Instruction {
         counter: crate::CounterKind,
     },
     DestroyNonbasicLands,
+    DestroyNonlandsWithManaValueAtMost {
+        maximum: u32,
+    },
     DestroyPermanentsOfType {
         card_type: CardType,
     },
@@ -2876,6 +2879,22 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
             }
             Some(Instruction::DestroyArtifactsAndEnchantments { life_per_destroyed }) => {
                 destruction::artifacts_and_enchantments(defs, s, actor, life_per_destroyed)?;
+                None
+            }
+            Some(Instruction::DestroyNonlandsWithManaValueAtMost { maximum }) => {
+                let ids = s
+                    .state
+                    .objects
+                    .values()
+                    .filter(|object| {
+                        object.zone == Zone::Battlefield
+                            && !continuous::types(defs, &s.state, object.id)
+                                .contains(&CardType::Land)
+                            && s.mana_value(defs, object) <= maximum
+                    })
+                    .map(|object| object.id)
+                    .collect::<Vec<_>>();
+                destruction::destroy(defs, s, &ids)?;
                 None
             }
             Some(Instruction::DestroyNonbasicLands) => {

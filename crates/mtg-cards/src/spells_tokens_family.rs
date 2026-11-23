@@ -648,6 +648,29 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         );
         defs.insert(
+            "Pest Control".into(),
+            Definition::Spell {
+                cost: ManaCost {
+                    required: [1, 0, 1, 0, 0, 0],
+                    ..Default::default()
+                },
+                timing: SpellTiming::Sorcery,
+                instructions: vec![Instruction::DestroyNonlandsWithManaValueAtMost { maximum: 1 }],
+            },
+        );
+        defs.set_channel_ability(
+            "Pest Control",
+            ChannelAbility {
+                cost: ManaCost {
+                    generic: 2,
+                    ..Default::default()
+                },
+                legendary_creature_discount: false,
+                effect: ChannelEffect::Untargeted(vec![Instruction::Draw { count: 1 }]),
+            },
+        )
+        .expect("registered cycling sorcery");
+        defs.insert(
             "Supreme Verdict".into(),
             Definition::Spell {
                 cost: ManaCost {

@@ -984,3 +984,6 @@ mod selected_basics;
 
 #[path = "cycling_lands_tests.rs"]
 mod cycling_lands;
+
+#[path = "pest_control_tests.rs"]
+mod pest_control;
