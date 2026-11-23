@@ -7926,3 +7926,83 @@ fn snapcaster_mage_uses_public_graveyard_targets_and_staged_cast_in_both_seats()
         );
     }
 }
+
+#[test]
+fn lilianas_defeat_form_shows_only_black_targets_and_opens_payment() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    for caster in [Player::One, Player::Two] {
+        let opponent = caster.opponent();
+        let case = Case {
+            schema: 5,
+            name: "lilianas-defeat-form".into(),
+            source: Source {
+                engine: "project-original".into(),
+                revision: "C03 Liliana's Defeat forms v1".into(),
+                file: file!().into(),
+                method: "lilianas_defeat_form_shows_only_black_targets_and_opens_payment".into(),
+                license: "project".into(),
+            },
+            flow: Flow::Turns,
+            setup: Some(Setup {
+                active: caster,
+                life: [20; 2],
+                objects: [
+                    ("Liliana's Defeat", caster, Zone::Hand),
+                    ("Swamp", caster, Zone::Battlefield),
+                    ("Orcish Bowmasters", opponent, Zone::Battlefield),
+                    ("Kaito, Bane of Nightmares", opponent, Zone::Battlefield),
+                    ("Delver of Secrets", opponent, Zone::Battlefield),
+                ]
+                .into_iter()
+                .map(|(card, owner, zone)| SetupObject {
+                    card: card.into(),
+                    owner,
+                    zone,
+                })
+                .collect(),
+            }),
+            opening: None,
+            random_outcomes: vec![],
+            decisions: vec![
+                Decision {
+                    actor: caster,
+                    action: Action::TapLand {
+                        source: ObjectId(2),
+                        mana: Mana::Black,
+                    },
+                },
+                Decision {
+                    actor: caster,
+                    action: Action::Cast {
+                        spell: ObjectId(1),
+                        target: Target::Object(ObjectId(4)),
+                        payment: [0, 0, 1, 0, 0, 0],
+                    },
+                },
+            ],
+            assertions: vec![],
+        };
+        exercise_case(
+            &case.name,
+            &case,
+            &defs,
+            1,
+            |game, actor| {
+                Prompt::TargetedCast(
+                    game.cast_prompt_for_payment(actor, ObjectId(1), true)
+                        .unwrap(),
+                )
+            },
+            |h| {
+                h.get_by_role_and_label(Role::RadioButton, "Orcish Bowmasters");
+                assert!(
+                    h.query_by_role_and_label(Role::RadioButton, "Delver of Secrets")
+                        .is_none()
+                );
+                click(h, Role::RadioButton, "Kaito, Bane of Nightmares");
+                click(h, Role::Button, "Continue to payment");
+            },
+            true,
+        );
+    }
+}

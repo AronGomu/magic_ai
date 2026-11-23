@@ -77,3 +77,24 @@ The corrected adapter passed at the same revision. All tests ran headlessly
 under the shared Git build lock. The native probes cover the ordinary
 resolution branches. The Rust response-time color-change case still has
 only local rules evidence.
+
+## Desktop decision form
+
+The in-memory egui harness uses AccessKit events to select the registered
+black Kaito planeswalker in either caster seat. It verifies the legal black
+creature is visible and the blue Delver is absent from the target menu. The
+form opens a mana-payment query for exactly the chosen target. The harness
+checks that query against the engine and applies the cast from a pool funded
+by Swamp. The separate Session test covers staging the Swamp activation.
+
+The harness used no display, compositor workspace, pointer movement, or
+global input. The first run used a staged wrapper where the shared test
+helper expects an unwrapped cast. That failure is retained under
+`artifacts/lilianas-defeat-form-I8sdtZ`.
+
+```sh
+env -u DISPLAY -u WAYLAND_DISPLAY -u WAYLAND_SOCKET -u XAUTHORITY \
+  -u DBUS_SESSION_BUS_ADDRESS -u SWAYSOCK -u HYPRLAND_INSTANCE_SIGNATURE \
+  flock "$(git rev-parse --git-common-dir)/magic-ai-serial-build.lock" \
+  cargo test --locked --offline -p mtg-desktop --features gui-tests --test decision_forms
+```
