@@ -7,6 +7,13 @@ use mtg_replay::rules::{self, Case, Decision, Expected, Flow, Source};
 
 const CITY: &str = "City of Traitors";
 
+fn write_projection(actor: Player, case: &str, row: serde_json::Value) {
+    if let Some(dir) = std::env::var_os("MAGIC_CITY_PROJECTIONS") {
+        let path = std::path::PathBuf::from(dir).join(format!("{case}-{actor:?}.json"));
+        std::fs::write(path, serde_json::to_vec(&row).unwrap()).unwrap();
+    }
+}
+
 #[test]
 fn city_taps_for_two_before_its_land_play_trigger_resolves() {
     let defs = mtg_cards::turn_scenario_definitions();
@@ -63,6 +70,16 @@ fn city_taps_for_two_before_its_land_play_trigger_resolves() {
                 .any(|o| o.card == CITY && o.zone == Zone::Graveyard && o.id != Id(1))
         );
         assert_eq!(view.mana[actor.index()][Mana::Colorless.index()], 2);
+        write_projection(
+            actor,
+            "response",
+            serde_json::json!({
+                "triggers": 1,
+                "red": view.mana[actor.index()][Mana::Red.index()],
+                "colorless": view.mana[actor.index()][Mana::Colorless.index()],
+                "sacrificed": view.state.public_objects.iter().any(|o| o.card == CITY && o.zone == Zone::Graveyard),
+            }),
+        );
         let case = Case {
             schema: 5,
             flow: Flow::Turns,
@@ -214,6 +231,17 @@ fn blood_moon_suppresses_citys_land_play_trigger_and_changes_its_mana() {
         assert_eq!(
             game.observe(actor).mana[actor.index()][Mana::Red.index()],
             1
+        );
+        let view = game.observe(actor);
+        write_projection(
+            actor,
+            "moon",
+            serde_json::json!({
+                "triggers": view.stack.len(),
+                "red": view.mana[actor.index()][Mana::Red.index()],
+                "colorless": view.mana[actor.index()][Mana::Colorless.index()],
+                "sacrificed": view.state.public_objects.iter().any(|o| o.card == CITY && o.zone == Zone::Graveyard),
+            }),
         );
     }
 }

@@ -1338,8 +1338,16 @@ playing another land from playing City itself, an opponent’s land play,
 and putting a land onto the battlefield through Flooded Strand. All three
 City tests, 19 basic-land regressions, nine registration tests, and four
 coverage-index tests passed. The historical P02B digest stayed fixed
-after excluding City from its historical fixture. Native comparisons and
-whole-card review remain open. A follow-up passed all four City tests,
-including deterministic replay through the sacrifice in both seats and
-Blood Moon suppressing the land-play trigger while granting red mana.
-[Rust tests](../../crates/mtg-runner/tests/city_of_traitors.rs)
+after excluding City from its historical fixture. A follow-up passed all
+four City tests, including deterministic replay through the sacrifice in
+both seats and Blood Moon suppressing the land-play trigger while granting
+red mana. [Rust tests](../../crates/mtg-runner/tests/city_of_traitors.rs)
+
+Unmodified pinned Forge and XMage each passed four headless tests. Both
+matched Rust on trigger count, mana produced in response, and sacrifice
+outcome in both seats, with and without Blood Moon. The native runs cover
+these two gameplay windows. Fetch entry, an opponent’s land play, and
+playing City itself have Rust evidence. Whole-card review, live client
+acceptance, and production admission remain open.
+[Native runner](../../tools/city-of-traitors/run-native.sh) ·
+[Comparison](../../artifacts/city-native-RqGJYe/comparison.log)
