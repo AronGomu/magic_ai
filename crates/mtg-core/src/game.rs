@@ -341,6 +341,9 @@ pub enum Effect {
     CounterNoncreatureAndExile,
     /// The spell's mana value cannot exceed its controller's graveyard size.
     CounterSpellByControllerGraveyardSize,
+    CounterSpellWithManaValue {
+        value: u32,
+    },
     CounterCreatureSpellByStats {
         maximum: i32,
     },
@@ -3263,6 +3266,7 @@ impl<'a> Game<'a> {
                                     | Effect::CounterAbility
                                     | Effect::CounterNoncreatureAndExile
                                     | Effect::CounterSpellByControllerGraveyardSize
+                                    | Effect::CounterSpellWithManaValue { .. }
                                     | Effect::CounterCreatureSpellByStats { .. }
                                     | Effect::CounterSpellOfColor { .. }
                                     | Effect::CounterIfColor { .. } => {
@@ -3750,11 +3754,16 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
         | Effect::CounterNoncreatureAndExile
         | Effect::CounterNoncreatureUnlessPay { .. }
         | Effect::CounterIfColor { .. }
+        | Effect::CounterSpellWithManaValue { .. }
         | Effect::CounterCreatureSpellByStats { .. }
         | Effect::CounterSpellOfColor { .. } => {
             matches!(target, Target::Object(id)
             if s.stack.iter().any(|spell| spell.object == id && !spell.kind.is_ability())
                 && match effect {
+                    Effect::CounterSpellWithManaValue { value } => {
+                        s.state.objects.get(&id).is_some_and(|object|
+                            s.mana_value(definitions, object) == *value)
+                    }
                     Effect::CounterCreatureSpellByStats { maximum } => {
                         characteristics::creature_spell_stats(definitions, &s.state, id)
                             .is_some_and(|(power, toughness)| power <= *maximum || toughness <= *maximum)

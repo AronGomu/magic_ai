@@ -122,6 +122,16 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                 },
             },
         );
+        defs.insert(
+            "Spell Snare".into(),
+            Definition::Instant {
+                cost: ManaCost {
+                    required: [0, 1, 0, 0, 0, 0],
+                    ..Default::default()
+                },
+                effect: Effect::CounterSpellWithManaValue { value: 2 },
+            },
+        );
         let ashiok = "Ashiok, Dream Render";
         defs.insert(
             ashiok.into(),

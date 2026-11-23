@@ -960,3 +960,6 @@ mod personal_tutor;
 
 #[path = "unmask_tests.rs"]
 mod unmask;
+
+#[path = "spell_snare_tests.rs"]
+mod spell_snare;
