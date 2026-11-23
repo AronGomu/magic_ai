@@ -26,7 +26,7 @@ def audit(pool, admission, registered):
         raise ValueError("frozen roster and admission contain different variants")
 
     histogram = Counter()
-    final_gaps = defaultdict(list)
+    gap_groups = defaultdict(list)
     for key, variant in sorted(variants.items()):
         members = variant["main"].keys() | variant["sideboard"].keys()
         if not members <= selected:
@@ -35,9 +35,16 @@ def audit(pool, admission, registered):
             raise ValueError(f"variant {key} differs from the admission inventory")
         missing = members - supported
         histogram[len(missing)] += 1
-        if len(missing) == 1:
-            identity, = missing
-            final_gaps[identity].append(key)
+        if missing:
+            gap_groups[tuple(sorted(missing))].append(key)
+
+    groups = sorted(
+        gap_groups.items(),
+        key=lambda item: (
+            len(item[0]), -len(item[1]),
+            sorted(matrix[identity]["name"] for identity in item[0]), item[0],
+        ),
+    )
 
     return {
         "selected_identities": len(selected),
@@ -47,10 +54,18 @@ def audit(pool, admission, registered):
         "frozen_admission_accepted_variants": sum(row["play_accepted"] for row in admission.values()),
         "variants_by_missing_definition_count": dict(sorted(histogram.items())),
         "single_definition_gaps": [
-            {"identity": identity, "name": matrix[identity]["name"], "variants": keys}
-            for identity, keys in sorted(
-                final_gaps.items(), key=lambda item: (-len(item[1]), matrix[item[0]]["name"], item[0])
-            )
+            {"identity": identities[0], "name": matrix[identities[0]]["name"], "variants": keys}
+            for identities, keys in groups if len(identities) == 1
+        ],
+        "multi_definition_gap_groups": [
+            {
+                "missing": [
+                    {"identity": identity, "name": matrix[identity]["name"]}
+                    for identity in sorted(identities, key=lambda key: (matrix[key]["name"], key))
+                ],
+                "variants": keys,
+            }
+            for identities, keys in groups if len(identities) > 1
         ],
     }
 

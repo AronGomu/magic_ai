@@ -31,3 +31,36 @@ class DefinitionGapAuditTests(unittest.TestCase):
         admission["gap"]["resolved"] = pool["variants"]["complete"]
         with self.assertRaisesRegex(ValueError, "differs from the admission inventory"):
             audit(pool, admission, {"Front"})
+
+
+    def test_shared_missing_sets_group_variants_across_main_and_sideboard(self):
+        variants = {
+            "z": {"main": {"b": 4}, "sideboard": {"a": 1}},
+            "a": {"main": {"a": 2}, "sideboard": {"b": 3}},
+            "b": {"main": {"a": 4}, "sideboard": {}},
+        }
+        pool = {
+            "matrix": {
+                "a": {"name": "Second", "faces": []},
+                "b": {"name": "First", "faces": []},
+            },
+            "selected_card_ids": ["a", "b"],
+            "variants": variants,
+        }
+        admission = {
+            key: {"resolved": deck, "play_accepted": False}
+            for key, deck in variants.items()
+        }
+        result = audit(pool, admission, set())
+        self.assertEqual(result["multi_definition_gap_groups"], [{
+            "missing": [
+                {"identity": "b", "name": "First"},
+                {"identity": "a", "name": "Second"},
+            ],
+            "variants": ["a", "z"],
+        }])
+        result = audit(pool, admission, {"First"})
+        self.assertEqual(result["multi_definition_gap_groups"], [])
+        self.assertEqual(result["single_definition_gaps"], [
+            {"identity": "a", "name": "Second", "variants": ["a", "b", "z"]},
+        ])
