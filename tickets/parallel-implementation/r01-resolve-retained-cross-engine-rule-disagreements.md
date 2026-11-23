@@ -121,3 +121,21 @@ the authored comparisons. The pinned-reference disposition remains open
 under CR 305.7 and 614.12.
 [Validation](../../docs/coverage/c03/blood-moon/REPORT.md) ·
 [Exact differences](../../docs/coverage/c03/blood-moon/comparison.json)
+
+## Barrowgoyf optional mill with one card left
+
+The archived Forge, XMage and Rust projections agree before damage and
+through trigger placement in both seat orders. The choice is optional and
+requires milling two cards. The pinned comprehensive rule 701.17b bars
+choosing to mill more cards than remain in the library. Its partial-mill
+instruction applies to mandatory milling.
+
+Rust leaves Swamp in the library and the creature at 2/3. Both pinned
+references mill Swamp, leaving an empty library and a 3/4. An exact check
+against the archived raw projections confirmed those are the only
+post-resolution differences in all four comparisons. The Rust result is
+the rules expectation for these windows. Reference correction and fresh
+native regression execution remain open.
+
+[Archived comparison](../../docs/coverage/c03/barrowgoyf/comparison.json) ·
+[Pinned rules](../../data/rules/MagicCompRules-20261106.txt#L3420)
