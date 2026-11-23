@@ -123,6 +123,46 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         );
         defs.insert(
+            "Elemental Eruption".into(),
+            Definition::StormSpell {
+                cost: ManaCost {
+                    generic: 4,
+                    required: [0, 0, 0, 2, 0, 0],
+                    ..Default::default()
+                },
+                timing: SpellTiming::Sorcery,
+                instructions: vec![Instruction::CreateTokens {
+                    token: "Dragon Elemental".into(),
+                    count: 1,
+                }],
+            },
+        );
+        defs.insert(
+            "Dragon Elemental".into(),
+            Definition::TokenCreature {
+                additional_types: Default::default(),
+                stats: Stats::Fixed {
+                    power: 4,
+                    toughness: 4,
+                },
+                colors: [Color::Red].into(),
+                subtypes: ["Dragon".into(), "Elemental".into()].into(),
+                keywords: [Keyword::Flying].into(),
+                abilities: CreatureAbilities {
+                    cast_triggers: vec![CastTrigger {
+                        filter: CastFilter::NoncreatureSpell,
+                        ability: CastAbility::Instructions {
+                            instructions: vec![Instruction::BoostSourceUntilEndOfTurn {
+                                power: 1,
+                                toughness: 1,
+                            }],
+                        },
+                    }],
+                    ..Default::default()
+                },
+            },
+        );
+        defs.insert(
             "Empty the Warrens".into(),
             Definition::StormSpell {
                 cost: ManaCost {

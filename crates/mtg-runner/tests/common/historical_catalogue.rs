@@ -72,6 +72,8 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Empty the Warrens",
         "Grapeshot",
         "Tendrils of Agony",
+        "Elemental Eruption",
+        "Dragon Elemental",
         "Witch-Blessed Meadow",
         "Thalia, Guardian of Thraben",
         "Wastes",
