@@ -11,6 +11,7 @@ import forge.game.cost.Cost;
 import forge.game.cost.CostPayment;
 import forge.game.phase.PhaseType;
 import forge.game.player.Player;
+import forge.game.player.PlayerActionConfirmMode;
 import forge.game.spellability.SpellAbility;
 import forge.game.zone.ZoneType;
 import forge.util.collect.FCollectionView;
@@ -19,6 +20,8 @@ import org.testng.annotations.Test;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
+import java.util.Map;
 import java.util.stream.Stream;
 
 import static org.testng.Assert.*;
@@ -192,7 +195,8 @@ public class MagicAiChainLightningTest extends AITest {
             }
             int index = trace.payments.size();
             trace.payments.add(row);
-            boolean pay = trace.name.equals("lethal-permanent") || (trace.name.equals("chain") && index < 2);
+            boolean pay = trace.name.equals("lethal-permanent") || (trace.name.equals("chain") && index < 2)
+                    || (trace.name.equals("decline") && "corrected".equals(System.getProperty("magicai.chainlightning.mode")));
             if (!pay) {
                 return false;
             }
@@ -201,6 +205,17 @@ public class MagicAiChainLightningTest extends AITest {
             assertTrue(new CostPayment(cost, ability).payComputerCosts(new AiCostDecision(payer, ability, true)));
             assertEquals(tappedMountains(payer) - before, 2L);
             return true;
+        }
+
+        @Override
+        public boolean confirmAction(SpellAbility ability, PlayerActionConfirmMode mode,
+                                     String message, List<String> options, Card cardToShow,
+                                     Map<String, Object> params) {
+            if (CHAIN.equals(ability.getHostCard().getName())
+                    && ability.getApi() == forge.game.ability.ApiType.CopySpellAbility) {
+                return !trace.name.equals("decline");
+            }
+            return super.confirmAction(ability, mode, message, options, cardToShow, params);
         }
 
         @Override

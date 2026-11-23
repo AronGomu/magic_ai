@@ -5,6 +5,11 @@ cd "$(git rev-parse --show-toplevel)"
 engine=${1:?provide forge or xmage}
 out=$(realpath -m "${2:?provide a fresh output directory}")
 class=MagicAiChainLightningTest
+mode=${3:-pristine}
+case "$mode" in
+    pristine|corrected) ;;
+    *) printf 'Expected pristine or corrected mode\n' >&2; exit 2 ;;
+esac
 case "$engine" in
     forge)
         module=forge-gui-desktop
@@ -71,6 +76,14 @@ git -C "$reference" archive "$pin" >"$scratch/source.tar"
 sha256sum <"$scratch/source.tar" >"$out/archive.sha256"
 tar -xf "$scratch/source.tar" -C "$scratch/source"
 (cd "$scratch/source" && sha256sum "${sources[@]}") >"$out/sources.sha256"
+source_manifest="$out/sources.sha256"
+if [[ $mode == corrected ]]; then
+    cp "tools/chain-lightning/$engine/optional-copy.patch" "$out/optional-copy.patch"
+    sha256sum "$out/optional-copy.patch" >"$out/patch.sha256"
+    (cd "$scratch/source" && git apply --unidiff-zero "$out/optional-copy.patch")
+    source_manifest="$out/corrected-sources.sha256"
+    (cd "$scratch/source" && sha256sum "${sources[@]}") >"$source_manifest"
+fi
 adapter="$scratch/source/$module/src/test/java/${package//./\/}/$class.java"
 test ! -e "$adapter"
 install -D -m 644 "$out/adapter.java" "$adapter"
@@ -84,13 +97,14 @@ status=0
     "$maven" -B -ntp -o "-Dmaven.repo.local=$scratch/m2" -pl "$module" -am \
         "-Dtest=$class" -Dsurefire.failIfNoSpecifiedTests=false \
         -Djava.awt.headless=true "-Duser.home=$scratch/java-home" "-Djava.io.tmpdir=$scratch/java-tmp" \
-        "-Dmagicai.chainlightning.input=$out/input.json" "-Dmagicai.chainlightning.output=$out/projection" test
+        "-Dmagicai.chainlightning.input=$out/input.json" "-Dmagicai.chainlightning.output=$out/projection" \
+        "-Dmagicai.chainlightning.mode=$mode" test
 ) >"$out/adapter.log" 2>&1 || status=$?
 reports="$scratch/source/$module/target/surefire-reports"
 if [[ -d "$reports" ]]; then
     find "$reports" -maxdepth 1 -name 'TEST-*.xml' -exec cp -t "$out/reports" {} +
 fi
-(cd "$scratch/source" && sha256sum -c "$out/sources.sha256") >"$out/sources-check.log"
+(cd "$scratch/source" && sha256sum -c "$source_manifest") >"$out/sources-check.log"
 if (( status != 0 )); then exit "$status"; fi
 test -s "$(find "$out/reports" -name "TEST-*.$class.xml" -print -quit)"
 classes="$scratch/source/$module/target/test-classes/${package//./\/}"

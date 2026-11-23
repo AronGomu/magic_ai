@@ -1,0 +1,5 @@
+--- a/Mage.Sets/src/mage/cards/c/ChainLightning.java
++++ b/Mage.Sets/src/mage/cards/c/ChainLightning.java
+@@ -80 +80 @@
+-                        if (spell != null) {
++                        if (spell != null && affectedPlayer.chooseUse(Outcome.Copy, "Copy the spell?", source, game)) {

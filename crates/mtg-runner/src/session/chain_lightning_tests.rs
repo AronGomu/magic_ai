@@ -254,7 +254,15 @@ fn native_windows_use_actual_session_actions_in_both_seats() {
                 g.pair();
                 payments.push(payment_checkpoint(&g, a, b, spell, bear));
                 if w.name == "decline" {
-                    g.act(pay_mana(None));
+                    if std::env::var_os("CHAIN_LIGHTNING_PAID_DECLINE").is_some() {
+                        g.act(staged(pay_mana(Some(TWO_RED)), mountains(&g, b)));
+                        copy_prompt(&g, b, spell);
+                        g.act(Action::Resolve {
+                            choice: ResolutionChoice::DeclineCopy,
+                        });
+                    } else {
+                        g.act(pay_mana(None));
+                    }
                 } else {
                     let funding = mountains(&g, b);
                     let pay = pay_mana(Some(TWO_RED));

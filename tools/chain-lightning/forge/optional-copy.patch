@@ -1,0 +1,5 @@
+--- a/forge-gui/res/cardsfolder/c/chain_lightning.txt
++++ b/forge-gui/res/cardsfolder/c/chain_lightning.txt
+@@ -5 +5 @@
+-SVar:DBCopy1:DB$ CopySpellAbility | Defined$ Parent | Controller$ TargetedOrController | UnlessPayer$ TargetedOrController | UnlessCost$ R R | UnlessSwitched$ True | MayChooseTarget$ True | AILogic$ Always | StackDescription$ None
++SVar:DBCopy1:DB$ CopySpellAbility | Defined$ Parent | Controller$ TargetedOrController | UnlessPayer$ TargetedOrController | UnlessCost$ R R | UnlessSwitched$ True | Optional$ True | MayChooseTarget$ True | AILogic$ Always | StackDescription$ None

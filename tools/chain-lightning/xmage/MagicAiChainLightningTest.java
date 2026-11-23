@@ -230,7 +230,13 @@ public class MagicAiChainLightningTest extends CardTestPlayerBase {
                 }
                 int index = trace.payments.size();
                 trace.payments.add(row);
-                return trace.name.equals("lethal-permanent") || (trace.name.equals("chain") && index < 2);
+                return trace.name.equals("lethal-permanent") || (trace.name.equals("chain") && index < 2)
+                        || (trace.name.equals("decline") && "corrected".equals(System.getProperty("magicai.chainlightning.mode")));
+            }
+            if ("Copy the spell?".equals(message) && outcome == Outcome.Copy
+                    && game.getStack().getSpell(source.getSourceId()) != null
+                    && CHAIN.equals(game.getStack().getSpell(source.getSourceId()).getName())) {
+                return !trace.name.equals("decline");
             }
             if (message != null && message.startsWith("Change this ") && source.getSourceObject(game) != null
                     && CHAIN.equals(source.getSourceObject(game).getName())) {

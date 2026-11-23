@@ -66,8 +66,14 @@ mana still spent. The Rust pay-and-decline branch follows this reading.
 Pinned Forge routes the cost through the copy effect's unless payment
 without enabling the effect's optional confirmation. Pinned XMage
 calls stack-copy creation directly after successful payment. Both
-references need a separate post-payment choice, followed by fresh
-comparisons for decline, keep-target, and retargeting.
+references needed a separate post-payment choice.
+
+Isolated corrected Forge and XMage copies now match all eight Rust
+projections each. In both paid-decline seat orders, the payer taps two
+Mountains, no copy appears, and the original resolves. Keeping and
+changing targets still match the archived traces. Four Rust tests passed
+with the corrected comparison inputs. The local evidence is under
+`artifacts/r01-chain-optional-copy-OZCWtA/`.
 
 ## Soporific Springs under Blood Moon
 
