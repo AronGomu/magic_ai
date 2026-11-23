@@ -126,6 +126,18 @@ Rust and pinned Forge offer the Adventure. The discrepancy remains
 open for disposition.
 [Validation and comparison](../../docs/coverage/c03/bilbo/REPORT.md)
 
+The isolated XMage eligibility probe includes a card whose Adventure face
+is an instant or sorcery and registers Bilbo’s exile effect for that cast.
+The adapter exercised the Petty Theft cast and the Counterspell response in
+both seats. All 58 tests passed, and 20 of 22 projections matched Rust.
+The two remaining cases differ only in exile permission. XMage moves the
+successfully resolving Adventure directly to its dedicated exile zone, so
+Bilbo’s graveyard replacement never gets a competing choice. This probe
+also leaves native filtering of the ineligible creature face to verify.
+
+[Eligibility patch](../../tools/bilbo/xmage/adventure-eligibility.patch) ·
+[Exact comparison](../../artifacts/r01-bilbo-adventure-CHqCXM/comparison.json)
+
 ## Steam Vents under Blood Moon
 
 The Steam Vents comparison reproduces the Soporific Springs discrepancy

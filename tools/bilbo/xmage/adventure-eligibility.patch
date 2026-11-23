@@ -1,0 +1,30 @@
+--- a/Mage.Sets/src/mage/cards/b/BilboThiefInTheNight.java
++++ b/Mage.Sets/src/mage/cards/b/BilboThiefInTheNight.java
+@@ -12,6 +12,7 @@
+ import mage.cards.Card;
+ import mage.cards.CardImpl;
+ import mage.cards.CardSetInfo;
++import mage.cards.AdventureCard;
+ import mage.constants.CardType;
+ import mage.constants.Outcome;
+ import mage.constants.SubType;
+@@ -71,7 +72,9 @@
+         filter.add(Predicates.or(
+             CardType.ARTIFACT.getPredicate(),
+             CardType.INSTANT.getPredicate(),
+-            CardType.SORCERY.getPredicate()
++            CardType.SORCERY.getPredicate(),
++            (card, game) -> card instanceof AdventureCard
++                    && ((AdventureCard) card).getSpellCard().isInstantOrSorcery(game)
+         ));
+     }
+ 
+@@ -112,7 +115,7 @@
+         if (card == null) {
+             return false;
+         }
+-        if (card.isInstantOrSorcery(game)) {
++        if (card.isInstantOrSorcery(game) || card instanceof AdventureCard) {
+             ContinuousEffect exileEffect = new ThatSpellGraveyardExileReplacementEffect(true);
+             exileEffect.setTargetPointer(new FixedTarget(card, game));
+             game.addEffect(exileEffect, source);

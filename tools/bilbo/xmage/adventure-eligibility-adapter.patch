@@ -1,0 +1,24 @@
+--- a/Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiBilboTest.java
++++ b/Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiBilboTest.java
+@@ -163,16 +163,16 @@
+         if (cardName.equals("Pyroclasm") || adventure) addCard(Zone.BATTLEFIELD, b, "Grizzly Bears");
+ 
+         attack(1, a, BILBO);
+-        // The pinned Bilbo filter checks graveyard card types before it presents
+-        // an optional choice. Retain the unmodified engine's Adventure result.
+-        if (!adventure && !window.has("decline")) {
++        if (!window.has("decline")) {
+             setChoice(a, cardName);
++            if (adventure) addTarget(a, "Grizzly Bears");
+             if (cardName.equals("Lightning Bolt") && !window.has("cage")) addTarget(a, b);
+         }
+-        if (window.has("counter") && !adventure) {
++        if (window.has("counter")) {
+             addCard(Zone.HAND, b, "Counterspell");
+             addCard(Zone.BATTLEFIELD, b, "Island", 2);
+-            castSpell(1, ATTACK, b, "Counterspell", cardName, cardName);
++            String spellName = adventure ? ADVENTURE : cardName;
++            castSpell(1, ATTACK, b, "Counterspell", spellName, spellName);
+         }
+         setStopAt(1, PhaseStep.DECLARE_BLOCKERS);
+         setStrictChooseMode(true);
