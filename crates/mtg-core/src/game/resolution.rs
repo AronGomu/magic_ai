@@ -152,6 +152,7 @@ pub enum Instruction {
     ChooseExiledForFreePlay {
         counter: crate::CounterKind,
     },
+    DestroyNonbasicLands,
     DestroyPermanentsOfType {
         card_type: CardType,
     },
@@ -2875,6 +2876,20 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
             }
             Some(Instruction::DestroyArtifactsAndEnchantments { life_per_destroyed }) => {
                 destruction::artifacts_and_enchantments(defs, s, actor, life_per_destroyed)?;
+                None
+            }
+            Some(Instruction::DestroyNonbasicLands) => {
+                let lands = s
+                    .state
+                    .objects
+                    .values()
+                    .filter(|land| {
+                        land.zone == Zone::Battlefield
+                            && continuous::nonbasic(defs, &s.state, land.id)
+                    })
+                    .map(|land| land.id)
+                    .collect::<Vec<_>>();
+                destruction::destroy(defs, s, &lands)?;
                 None
             }
             Some(Instruction::DestroyPermanentsOfType { card_type }) => {

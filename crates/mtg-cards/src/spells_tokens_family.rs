@@ -636,6 +636,18 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         );
         defs.insert(
+            "Ruination".into(),
+            Definition::Spell {
+                cost: ManaCost {
+                    required: [0, 0, 0, 1, 0, 0],
+                    generic: 3,
+                    ..Default::default()
+                },
+                timing: SpellTiming::Sorcery,
+                instructions: vec![Instruction::DestroyNonbasicLands],
+            },
+        );
+        defs.insert(
             "Supreme Verdict".into(),
             Definition::Spell {
                 cost: ManaCost {

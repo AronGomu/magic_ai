@@ -27,6 +27,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Swan Song",
         "Ashes to Ashes",
         "Supreme Verdict",
+        "Ruination",
         "Bird Token",
         "Blue Elemental Blast",
         "Brotherhood's End",

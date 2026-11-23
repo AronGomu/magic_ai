@@ -975,3 +975,6 @@ mod ashes_to_ashes;
 
 #[path = "supreme_verdict_tests.rs"]
 mod supreme_verdict;
+
+#[path = "ruination_tests.rs"]
+mod ruination;
