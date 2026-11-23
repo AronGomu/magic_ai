@@ -233,3 +233,18 @@ callbacks. No other decision or game-state field changed.
 [Corrected runner](../../tools/wail-of-the-forgotten/run-native.sh).
 Local comparison and build evidence are under
 `artifacts/r01-private-dig-aSMqAR/`.
+
+## Bitter Triumph preliminary cast offer
+
+At two life with no other card in hand, neither additional payment is
+available. In both seat orders XMage lists the cast, then rejects the
+attempt. The archived native projections contain zero payment options
+and identical initial and settled states. Rust and Forge omit the cast
+from the outset.
+
+An exact archive comparison confirmed that `cast_offered` is the only
+difference in either seat order. The tested commit path agrees on
+rejecting the action without mutation. The preliminary-choice
+discrepancy remains open for correction and native regression.
+
+[Archived comparison](../../docs/coverage/c03/bitter-triumph/comparison.json)
