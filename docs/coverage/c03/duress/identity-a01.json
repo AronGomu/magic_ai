@@ -1,0 +1,184 @@
+{
+  "affected_variants": 113,
+  "base_commit": "eabe911567a3b4c9a17ebc8211fb08c93550768a",
+  "clause": {
+    "ability_kind": "spell_resolution_instruction",
+    "exception_review": null,
+    "face": 0,
+    "oracle_text": "Target opponent reveals their hand. You choose a noncreature, nonland card from it. That player discards that card.",
+    "paragraph_id": "f40eaa83b50ede4ae3e3350218cf3da991975363ef1d0336e2dc11a93b1d6c05",
+    "quoted_nested_effects": [],
+    "review_status": "reviewed_inventory_not_qualification",
+    "reviewed_families": [
+      "definitions-and-characteristics",
+      "zones-library-and-decisions"
+    ]
+  },
+  "compiled_catalogues_sha256": {
+    "base": "961636cd320257a007364ef5240623870903cb3077134683782ca0b64ad4bc1f",
+    "current": "7338083a37089dd1289dbb8fd0b5fcd92545704f682d46a472d5cb089f5b8e3d"
+  },
+  "compiled_counts": {
+    "base": 195,
+    "current": 196
+  },
+  "copies_by_zone": {
+    "main": 62,
+    "sideboard": 107
+  },
+  "definition_complete_variants": {
+    "base": 330,
+    "current": 332
+  },
+  "face": {
+    "cmc": 1.0,
+    "color_identity": [
+      "B"
+    ],
+    "colors": [
+      "B"
+    ],
+    "keywords": [],
+    "layout": "normal",
+    "mana_cost": "{B}",
+    "name": "Duress",
+    "oracle_text": "Target opponent reveals their hand. You choose a noncreature, nonland card from it. That player discards that card.",
+    "type_line": "Sorcery"
+  },
+  "frozen_variants": 1595,
+  "identity": "33d405ea-7a9a-4970-b70f-9c05d90dd6f0",
+  "inputs_sha256": {
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "data/selected-pool/frozen/admission.json": "056efdecf57ca03e52dfefb4100c77df070197c1ffe5d8540df2a7646c74b19b",
+    "data/selected-pool/frozen/pool.json": "1518509729c55dcf65edba97e3452e55fbb26f9305b3bf1642ac38888907bf13",
+    "data/selected-pool/frozen/reviewed-oracle-paragraphs.json": "75a40e51df319cd4cc2fb7499eb7da407b46a570b2522afd64a3b5d0a095cc9a",
+    "docs/coverage/c03/backlog.json": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b",
+    "fixtures/duress/windows.json": "33c20e8bba695363a52f7c34bad463a9f9f3493222a2f3964b39b2220fb2764c",
+    "tickets/parallel-implementation/selected/card-33d405ea-7a9a-4970-b70f-9c05d90dd6f0.md": "d1890655c4e909108b3041f1e2e8f756496a49a72113c2ffff744179c93a1a9c"
+  },
+  "missing_definition_histograms": {
+    "base": {
+      "0": 330,
+      "1": 18,
+      "2": 13,
+      "3": 5,
+      "5": 1,
+      "6": 4,
+      "7": 15,
+      "8": 58,
+      "9": 76,
+      "10": 119,
+      "11": 94,
+      "12": 102,
+      "13": 71,
+      "14": 67,
+      "15": 48,
+      "16": 44,
+      "17": 43,
+      "18": 34,
+      "19": 31,
+      "20": 39,
+      "21": 31,
+      "22": 75,
+      "23": 100,
+      "24": 80,
+      "25": 63,
+      "26": 21,
+      "27": 11,
+      "30": 1,
+      "56": 1
+    },
+    "current": {
+      "0": 332,
+      "1": 17,
+      "2": 12,
+      "3": 5,
+      "5": 1,
+      "6": 4,
+      "7": 15,
+      "8": 58,
+      "9": 77,
+      "10": 134,
+      "11": 114,
+      "12": 90,
+      "13": 57,
+      "14": 61,
+      "15": 46,
+      "16": 42,
+      "17": 43,
+      "18": 34,
+      "19": 31,
+      "20": 41,
+      "21": 31,
+      "22": 78,
+      "23": 97,
+      "24": 83,
+      "25": 59,
+      "26": 20,
+      "27": 11,
+      "30": 1,
+      "56": 1
+    }
+  },
+  "new_definition_complete_variants": {
+    "9be8c788733f84c5a3db60e69e83674431b05f5c630a92d8f386dfd0e8aac3c7": {
+      "archetypes": [
+        "Hogaak Tempo"
+      ],
+      "development_deck_slots_validated": 2,
+      "development_fixture_sha256": "7d33f6bcd736f5f9b05ee175881f3d5708ab54f10600ea2c606817c91d34d3c8",
+      "duress_copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "play_accepted": false
+    },
+    "f721356e0ba1b671c671292104a5cefb17b7966494d707f4610317c58dd7e63f": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "development_deck_slots_validated": 2,
+      "development_fixture_sha256": "a1918f1a6394bd775249af98bdd52ad6abf0879b1bd9a3569f5a6b83c5d11037",
+      "duress_copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "play_accepted": false
+    }
+  },
+  "oracle_source_binding": {
+    "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "object_sha256": "3f0068cf4ae4763842f9858b51d338dae867f3f37a198c99fdb3c1a86f6ec786",
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "uri": "https://api.scryfall.com/cards/34c3a894-ee75-4db9-a69f-711bb3cc150a"
+  },
+  "owner_ticket": "tickets/parallel-implementation/selected/card-33d405ea-7a9a-4970-b70f-9c05d90dd6f0.md",
+  "qualification_granted": false,
+  "rules_paragraphs_sha256": {
+    "101.3": "1fbfe9f57a6a47cd5ca44cebeaeb93ed2c472cf59c14dc718913a3efbefc3f5f",
+    "115.1a": "df411e629794d1c56c50f0bdf2cb6838844513f818e0ea444e1122a2568c4a9a",
+    "115.5": "91f45c3822f647d476e1738b98b49e18aa92a1d0639b3f642ebdd882b825c27f",
+    "202.3": "022c6c08fa56cc251e7993edbccd91343ae1db9f446e375fac785f3e201947c3",
+    "307.1": "d476073b3ea516d800daaad6729a146d2eb2d4a01dd767bfc7e2c370dfe2d725",
+    "400.7": "cecd4e29bd49598e6b268456385ca119beff77fc43dac8121de5fcdeb5024e98",
+    "601.2c": "2e68e453a443fd2bc4ac361f48a844d572a04ff0f7113b5c11220293e848bec4",
+    "601.2f": "0e5bab9baa20723de7bca986f8aad67092fb5cb90121850d21971bc7c6ec7df8",
+    "601.2g": "2e1360bd5e7e13b76ca1eb35e53e1958252a84074b0d270c0d7c697834e5c24e",
+    "601.2h": "2e288961acdbc8a8f9b787d9b9b45585aa0d0abec6c496033750f078cf76727f",
+    "608.2b": "86d54f6f6f03d52decaea9892ce74f682fcfa43a93e612930b3a2564a3c4c542",
+    "608.2d": "1d394b507870c30a05e10ce269fa35e735f9b14797fb97cdb6db3d8b185dc504",
+    "614.1a": "ca07410f64122ff201f66199c6564534ebce6d09ed63d6a0e73c78995ce96fc4",
+    "701.20a": "54005920ff25d2714a76adfe7ca7bcb14c57188312f646fa73b19d1b6354487d",
+    "701.20b": "33d53526b4d14af05c9302b5e3e12245ee97bf18bc095f4477daf560a24f3333",
+    "701.9a": "153d9397b0a136ac57f61150856cc33570d2e57942b73b847583946900671f8c",
+    "701.9b": "4d06dc715167a31791e0b9e9c7d71aa552b1158b7fb44ebdc2dbcd301af1759e",
+    "702.11c": "a025898e99882fc3b3ab9b0ce03186c39439a10dc2eff71118bcaaa7585b9015",
+    "716.4": "d6cd2463cc2e528d4fdeb1717d34d7b7af6892844c35fc2ae4f95876eebe7132"
+  },
+  "selected_definitions": {
+    "base": 149,
+    "current": 150
+  },
+  "selected_identities": 745
+}

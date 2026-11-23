@@ -1,0 +1,52 @@
+{
+  "forge": {
+    "authored_windows": 14,
+    "differences": {},
+    "exact_matches": [
+      "countered-One",
+      "countered-Two",
+      "discard-exiled-One",
+      "discard-exiled-Two",
+      "empty-hand-One",
+      "empty-hand-Two",
+      "mixed-hand-One",
+      "mixed-hand-Two",
+      "no-eligible-card-One",
+      "no-eligible-card-Two",
+      "single-eligible-One",
+      "single-eligible-Two",
+      "target-gains-hexproof-One",
+      "target-gains-hexproof-Two"
+    ],
+    "pin": "75a77f431f84c32dda05c43a44980acbaef872f0",
+    "unchanged_originals_passed": [
+      "forge.ai.FlatMonteCarloStormTest#aTutorFindsManaWhenThereIsNoneAndNoFinisherYet"
+    ]
+  },
+  "xmage": {
+    "authored_windows": 14,
+    "differences": {},
+    "exact_matches": [
+      "countered-One",
+      "countered-Two",
+      "discard-exiled-One",
+      "discard-exiled-Two",
+      "empty-hand-One",
+      "empty-hand-Two",
+      "mixed-hand-One",
+      "mixed-hand-Two",
+      "no-eligible-card-One",
+      "no-eligible-card-Two",
+      "single-eligible-One",
+      "single-eligible-Two",
+      "target-gains-hexproof-One",
+      "target-gains-hexproof-Two"
+    ],
+    "pin": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+    "unchanged_originals_passed": [
+      "org.mage.test.cards.single.emn.NephaliaAcademyTest#testDeclineReplacementEffectBySpell",
+      "org.mage.test.cards.single.emn.NephaliaAcademyTest#testReplacementEffectBySpell",
+      "org.mage.test.cards.single.emn.NephaliaAcademyTest#testShouldNotApplyToOwnDiscardSpell"
+    ]
+  }
+}

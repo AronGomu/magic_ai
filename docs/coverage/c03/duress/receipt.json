@@ -1,0 +1,390 @@
+{
+  "authored_windows_sha256": "33c20e8bba695363a52f7c34bad463a9f9f3493222a2f3964b39b2220fb2764c",
+  "base_revision": "eabe911567a3b4c9a17ebc8211fb08c93550768a",
+  "byte_identical_stock_rerun": {
+    "projections_sha256": {
+      "countered-One.json": "2552897ddf6087e8e17cff1b55de8c56399167e5dcd7451ea2455fb9ee606904",
+      "countered-Two.json": "2552897ddf6087e8e17cff1b55de8c56399167e5dcd7451ea2455fb9ee606904",
+      "discard-exiled-One.json": "fb2f4e4d508b3c934d792bccfb843c1737d3400505e5785351cb59d625f3e725",
+      "discard-exiled-Two.json": "fb2f4e4d508b3c934d792bccfb843c1737d3400505e5785351cb59d625f3e725",
+      "empty-hand-One.json": "be39bdb7102e7e8420816ecf91f440b6d67053f67054491e07a9b7a1cf6bd927",
+      "empty-hand-Two.json": "be39bdb7102e7e8420816ecf91f440b6d67053f67054491e07a9b7a1cf6bd927",
+      "mixed-hand-One.json": "e0a30600b3d4c915431391393806686ff4fcf53b96bb162d9c1dbb2b22a36b12",
+      "mixed-hand-Two.json": "e0a30600b3d4c915431391393806686ff4fcf53b96bb162d9c1dbb2b22a36b12",
+      "no-eligible-card-One.json": "8220c12f702460b3bbd4c5fbf150207e39a2c79f6e575d202f408fa7de32a92d",
+      "no-eligible-card-Two.json": "8220c12f702460b3bbd4c5fbf150207e39a2c79f6e575d202f408fa7de32a92d",
+      "single-eligible-One.json": "2282d7c650a36550bc070a373d2d0fd0600d08b7f6939fd29e3c225154c60850",
+      "single-eligible-Two.json": "2282d7c650a36550bc070a373d2d0fd0600d08b7f6939fd29e3c225154c60850",
+      "target-gains-hexproof-One.json": "a22d6c7890e0223b62b325061b148d54e6fbed734ee7302fdbe7798eb9fb5578",
+      "target-gains-hexproof-Two.json": "a22d6c7890e0223b62b325061b148d54e6fbed734ee7302fdbe7798eb9fb5578"
+    },
+    "recordings_sha256": {
+      "bot-hit-One.json": "fa68ef9d3c506c6e536da00e21c6a0a5630541daf723596ffe5acfa3cc9006c9",
+      "bot-hit-Two.json": "165a3fe9ca75963aeb4b38423685131ab0b3e13acbf9ee1594ec592f2850c9bc",
+      "bot-miss-One.json": "8665c85b5bef544768d0b0a77ec8258e82485390641d95f3606c930ecc77ceda",
+      "bot-miss-Two.json": "b1f73cd38084472944af97f8adbaf5a56122a7b1c4f29583764179d603a551e7",
+      "countered-One.json": "14413530a09f99b93d0c1338bdf89a755cc0b0c7ece5592878cdf5a60c3e8011",
+      "countered-Two.json": "555225d53b5a225a74b29ceb8950a1bb0c3c55bd184996f3f1f114bb2b0d3b52",
+      "discard-exiled-One.json": "876665d2a5d296b3e5bb15669e7ecc2a84a5b45a5e1de76191a667b8d1d82d68",
+      "discard-exiled-Two.json": "ef089c26065b47816648b8f2658f193b3c2be1f218fe69edd8f54b2e543b9b72",
+      "empty-hand-One.json": "f54b5baf7ba5964757cf2f6aff5190c9e31603e575a476d7e52b8c938677a8ba",
+      "empty-hand-Two.json": "e2fcb20059a1bf47e6968dda4cdc3728ffa920f8e30d743d4a065f6f3b4c2d10",
+      "mixed-hand-One.json": "44cdc1c00b46fe32ba548df82708afe77f5e6978f05c76669fd6e47b642dfe25",
+      "mixed-hand-Two.json": "45791ccafd69e428104ab52eda534876594878a8cf89f58421f2d4180fbf1664",
+      "no-eligible-card-One.json": "36d853655255c309822c93dac30391729c5f41be9be97b28a5a3c8c6f92628e2",
+      "no-eligible-card-Two.json": "30e93b0505a1f1a5b29976f29712211ac72ede6e79a18ebc251e2640331a1888",
+      "single-eligible-One.json": "02c725be61a4f3071425d055df3fcbfd3d0cf61250c41ddebc880152703e05dd",
+      "single-eligible-Two.json": "9f7bf7ce82b0121a15dad4a450d7265bf48bda94194398792a9c731807a69577",
+      "target-gains-hexproof-One.json": "fe341ba63bf679e5bdf465a8de49ad34047ade007ebbc9d16b8a73f2d8ca49a1",
+      "target-gains-hexproof-Two.json": "dbd3992a0dc93492d54989e4c8f58d4649e64cc394f008c07597a26568d6833f"
+    }
+  },
+  "checks": {
+    "binaries": {
+      "command": "cargo build --offline --locked -p mtg-runner -p mtg-desktop --bins",
+      "exit": 0,
+      "log_sha256": "d61ee8b1364c7bc10562c0a05c25ca7b39934c15b441f7545613f0368fe3d27e"
+    },
+    "cards-policy-replay": {
+      "command": "cargo test --offline --locked -p mtg-cards -p mtg-policy -p mtg-replay --tests",
+      "exit": 0,
+      "log_sha256": "198b12a660072b428d1c94a79f88f8dd5f8ebffc157af9be01b78bbc66698c7a",
+      "tests": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 273
+      }
+    },
+    "catalogue-base-build": {
+      "command": "env CARGO_TARGET_DIR=/var/tmp/duress-rust.US0IKs/base/target cargo build --offline --locked --manifest-path /var/tmp/duress-rust.US0IKs/base/Cargo.toml -p mtg-cards",
+      "exit": 0,
+      "log_sha256": "0f0cb55b9ce2bf6426c082b9b4f105606a6808c3530c6bba09690c4471352e9e"
+    },
+    "catalogue-current-build": {
+      "command": "cargo build --offline --locked -p mtg-cards",
+      "exit": 0,
+      "log_sha256": "af1d2cf35aacaf94dd1c8a40bb1eb81981171b00ae7b6668106f5acb3a38e60c"
+    },
+    "clippy": {
+      "command": "cargo clippy --offline --locked --workspace --all-targets --all-features -- -D warnings",
+      "exit": 0,
+      "log_sha256": "184d0fa0ec41da2d8006cadd94d60824cf3a49227327f6e2ff8ba4acecf3c6be"
+    },
+    "coverage": {
+      "command": "env PYTHONPATH=/home/aron/.t3/worktrees/Magic_AI/t3-eb711843-cb02c80e6d794aa9/tools python3 -m unittest test_coverage_index test_coverage_reconcile test_c03_backlog test_selected_pool_freeze",
+      "exit": 0,
+      "log_sha256": "236d6e10255b33035f5a8b83325e4ff9fdf3379f113d03f4ba280b5b1fa32c41",
+      "tests": {
+        "passed": 35
+      }
+    },
+    "desktop": {
+      "command": "cargo test --offline --locked -p mtg-desktop --features gui-tests --test decision_forms --test replay",
+      "exit": 0,
+      "log_sha256": "932ba8ebba3058c9836a1a85143bb5fa429d158bdf2128de574a5597ad2fc50a",
+      "tests": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 74
+      }
+    },
+    "focused": {
+      "command": "focused /var/tmp/duress-validation.gRoZOK/rust-final",
+      "exit": 0,
+      "log_sha256": "5efa3c579da09958c414fd3a242fe83f27bda1a448582b724796810849465262",
+      "tests": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 3
+      }
+    },
+    "formatting": {
+      "command": "cargo fmt --all -- --check",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "frozen-diff": {
+      "command": "git diff --exit-code eabe911567a3b4c9a17ebc8211fb08c93550768a -- data docs/coverage docs/baselines docs/r01 tickets/parallel-implementation/selected :\\(exclude\\)docs/coverage/c03/duress/\\*\\*",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "frozen-pool": {
+      "command": "python3 tools/freeze_selected_pool.py --verify data/selected-pool/frozen",
+      "exit": 0,
+      "log_sha256": "bdc8cd9729634c8da227111217797615486d5b283bbf364115396f9b884b20d7"
+    },
+    "generated-c03": {
+      "command": "python3 tools/generate_c03_backlog.py --verify",
+      "exit": 0,
+      "log_sha256": "9a34e4f2ece79c2c6a8fe4970351347b55f08998541645baf53afee2b3753367"
+    },
+    "historical-replays": {
+      "command": "cargo test --offline --locked -p mtg-runner --test bowmasters --test devour --test gust --test mill_watchers --test pashalik --test radiation --test supplier",
+      "exit": 0,
+      "log_sha256": "6caf566c216e8e54730f23d276e656d3d07e54c6b358375662e2e38b536b3549",
+      "tests": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 27
+      }
+    },
+    "identity": {
+      "command": "python3 tools/duress/validate.py identity /var/tmp/duress-validation.gRoZOK/rust-final /home/aron/Projects/Magic_AI/target/debug/mtg-desktop",
+      "exit": 0,
+      "log_sha256": "d08611ce8905083c2de06b2ff66a1adc612a360d1357909e7f6dae7302faf52e"
+    },
+    "libraries": {
+      "command": "cargo test --offline --locked --workspace --lib",
+      "exit": 0,
+      "log_sha256": "fa13cb4b79af3c57778bdf3202d5bcf40c803017fc5cb670993462cc853861d7",
+      "tests": {
+        "failed": 0,
+        "ignored": 8,
+        "passed": 759
+      }
+    },
+    "preserved-coverage": {
+      "command": "python3 tools/verify_coverage_reconcile.py --mode historical",
+      "exit": 0,
+      "log_sha256": "6aefc63ed127804265f4444669ff14ccc35f6e932d7b0cfa1207b4414165ecdb"
+    },
+    "repeat": {
+      "command": "focused /var/tmp/duress-validation.gRoZOK/rust-final/repeat",
+      "exit": 0,
+      "log_sha256": "3b8fd2105920fafa4bba8d29b9c406b300452ae803de76b561fc7aef12be8175",
+      "tests": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 3
+      }
+    },
+    "replay-readers": {
+      "command": "python3 tools/duress/validate.py replays /var/tmp/duress-validation.gRoZOK/rust-final /home/aron/Projects/Magic_AI/target/debug",
+      "exit": 0,
+      "log_sha256": "2843de7fdb9933e9a39d876ab83bb548d931639d8c030faa7103806b6086f40c"
+    },
+    "thoughtseize": {
+      "command": "cargo test --offline --locked -p mtg-runner --test thoughtseize --test graveyard_replacements",
+      "exit": 0,
+      "log_sha256": "8e6f137a64509336edccbabe76796027ecb380cb564df5579425cd3586c01f39",
+      "tests": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 14
+      }
+    }
+  },
+  "date_utc": "2026-11-23",
+  "development_variant_preflight": {
+    "9be8c788733f84c5a3db60e69e83674431b05f5c630a92d8f386dfd0e8aac3c7": {
+      "archetypes": [
+        "Hogaak Tempo"
+      ],
+      "development_deck_slots_validated": 2,
+      "development_fixture_sha256": "7d33f6bcd736f5f9b05ee175881f3d5708ab54f10600ea2c606817c91d34d3c8",
+      "duress_copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "play_accepted": false
+    },
+    "f721356e0ba1b671c671292104a5cefb17b7966494d707f4610317c58dd7e63f": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "development_deck_slots_validated": 2,
+      "development_fixture_sha256": "a1918f1a6394bd775249af98bdd52ad6abf0879b1bd9a3569f5a6b83c5d11037",
+      "duress_copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "play_accepted": false
+    }
+  },
+  "evidence_sha256": {
+    "comparison.json": "390b0080f61d65161aaf6bd6cb35997d9f9e6bb535f4206323f1582a4a36f2a9",
+    "identity-a01.json": "a931e7ea818f9db00fd59054f570eae088c4151d73852cff9ae05347fc099e3e",
+    "raw.tar.gz": "1cdc4ddf4b324d0f29a574997a55f8cf398cd3bde697eeee863f40cb50f8cd91"
+  },
+  "focus_isolation": {
+    "cargo_and_maven_lock": "Git-common magic-ai-serial-build.lock",
+    "display": "Headless command-line workers and Maven; host X11 and Wayland endpoints cleared",
+    "input": "Application-local AccessKit actions for synthetic form input",
+    "native_processes": "Offline Maven, isolated source archive, local repository and Java home",
+    "workspace": "Private runtime, temporary and XDG directories; in-memory egui for form checks"
+  },
+  "forge": {
+    "adapter_sha256": "a011627b9f1d2a71764c76638bc85ca556e1a11476683a6d3674e4dfbde70c08",
+    "archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+    "authored_windows": 14,
+    "build_lock": [
+      "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+      "Queued:2026-11-23T11:02:47Z",
+      "Acquired:2026-11-23T11:09:07Z",
+      "Released:2026-11-23T11:09:43Z"
+    ],
+    "compiled_adapter_classes_sha256": {
+      "./MagicAiDuressTest$1.class": "3d5fd9bdeafb6502f78dd3fe76c03070bc7c06e2784883c6cdee8b700c74821e",
+      "./MagicAiDuressTest.class": "16c687950dd011e6c34a1c3a7e7c389971cd501ef15ebbb91d9c73a5158e5e2b"
+    },
+    "differences": {},
+    "exact_matches": [
+      "countered-One",
+      "countered-Two",
+      "discard-exiled-One",
+      "discard-exiled-Two",
+      "empty-hand-One",
+      "empty-hand-Two",
+      "mixed-hand-One",
+      "mixed-hand-Two",
+      "no-eligible-card-One",
+      "no-eligible-card-Two",
+      "single-eligible-One",
+      "single-eligible-Two",
+      "target-gains-hexproof-One",
+      "target-gains-hexproof-Two"
+    ],
+    "java": [
+      "openjdk version \"27\" 2026-09-15",
+      "OpenJDK Runtime Environment (build 27)",
+      "OpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)"
+    ],
+    "log_sha256": "ebfaad408467231879287370e2f4467198492e16ef1a5c41e593679115d68e68",
+    "maven": [
+      "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "Maven home: /home/aron/Projects/Magic_AI/.tmp/toolchains/apache-maven-3.9.11",
+      "Java version: 27, vendor: Arch Linux, runtime: /usr/lib/jvm/java-27-openjdk",
+      "Default locale: en, platform encoding: UTF-8",
+      "OS name: \"linux\", version: \"7.2.15-1-omarchy\", arch: \"amd64\", family: \"unix\""
+    ],
+    "pin": "75a77f431f84c32dda05c43a44980acbaef872f0",
+    "reports_sha256": {
+      "TEST-TestSuite.xml": "35e4062f3a618d2e0065afa4b9f63ea9532533d7c80d036a8a92d15c49abe4ae"
+    },
+    "source_inputs_sha256": {
+      "forge-game/src/main/java/forge/game/ability/effects/DiscardEffect.java": "faa1cebe024f33906e8273a583928869cc7f84cd9503c9e379949de55207841c",
+      "forge-gui-desktop/src/test/java/forge/ai/FlatMonteCarloStormTest.java": "bbe977249525b173ded328f9ad4fde0f4378b36b0208096eb876cd3bc46e8d0e",
+      "forge-gui/res/cardsfolder/d/dauthi_voidwalker.txt": "3a279d9b39763b07548769d42b7edc0352a386c95ef06524fc50ad20298043d5",
+      "forge-gui/res/cardsfolder/d/duress.txt": "c999309ca1959e9487104382991b8493419137a7b0a1a449b72b6e146eb5af2e",
+      "forge-gui/res/cardsfolder/l/lazotep_plating.txt": "084155d6bd4e8cc59314f6405de9e6da95cd5cd04a28d59c9fdfa3269c5da27f"
+    },
+    "sources_verified": true,
+    "unchanged_originals_passed": [
+      "forge.ai.FlatMonteCarloStormTest#aTutorFindsManaWhenThereIsNoneAndNoFinisherYet"
+    ]
+  },
+  "frozen_rules_sha256": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+  "identity": "33d405ea-7a9a-4970-b70f-9c05d90dd6f0",
+  "implementation_revision": "6311ff7ae3027262bc1713706b0ba6e08c14ca1a",
+  "implementation_tree": "9d9e51aa08a9bc70a58f09c4a7da03a9dc6d4cae",
+  "oracle_source_binding": {
+    "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "object_sha256": "3f0068cf4ae4763842f9858b51d338dae867f3f37a198c99fdb3c1a86f6ec786",
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "uri": "https://api.scryfall.com/cards/34c3a894-ee75-4db9-a69f-711bb3cc150a"
+  },
+  "original_test_disposition": {
+    "forge": "One unchanged Storm tutor test passed; Duress is an option in a broader AI test. Four source inventory hits are retained.",
+    "xmage": "Three unchanged Nephalia Academy tests passed. Two use Duress. Their Rust translation depends on the optional discard-to-library replacement."
+  },
+  "qualification": {
+    "a01_complete": false,
+    "live_desktop_acceptance_complete": false,
+    "production_deck_admission": false,
+    "whole_card_review_complete": false
+  },
+  "rust_binaries_sha256": {
+    "mtg-desktop": "b1af839cb919025f21123be2c0b3dd47cf561773b701bd154d06273dcffdc8a5",
+    "mtg-desktop-worker": "cd229edfe5bbe53bdbe5a194da6ae7933a4e21e5e57da3e5e6a921147f7df6c6",
+    "mtg-runner": "afdbf5c675136c42f655754cadd7f5951302675af4918dcc880d2586c0e0a161"
+  },
+  "rust_build_lock": [
+    "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+    "Queued:2026-11-23T10:56:10Z",
+    "Acquired:2026-11-23T10:56:10Z",
+    "Released:2026-11-23T11:02:47Z"
+  ],
+  "strict_replay": {
+    "checkpoints_verified": 96,
+    "desktop_inspections_verified": 18,
+    "desktop_perspectives_verified": 192,
+    "engine_source_hash": "68bad6bce5eedcf4cf7a606119534a38c7778ce8cf0c548337c5d616e0378cd2",
+    "recordings_verified": 18,
+    "stock_definitions_content_hash": "b7edf945f34f20faa7355c0cce059f8f94ea613fe29e0b7006bbbb0a303d36e1",
+    "tampered_payloads_rejected_by_both_readers": [
+      "altered-second-seat-reveal",
+      "declined-mandatory-choice",
+      "ineligible-discard",
+      "self-target",
+      "short-payment"
+    ]
+  },
+  "toolchain": {
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)"
+  },
+  "xmage": {
+    "adapter_sha256": "d5764456258ed527eb5a0a11adab85a73642901de54666dde6722a20e47d1ff5",
+    "archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+    "authored_windows": 14,
+    "build_lock": [
+      "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+      "Queued:2026-11-23T11:09:43Z",
+      "Acquired:2026-11-23T11:11:45Z",
+      "Released:2026-11-23T11:13:10Z"
+    ],
+    "compiled_adapter_classes_sha256": {
+      "./MagicAiDuressTest$TracePlayer.class": "9ab483d25e142d156a4a495ca95a25013cdc0ee41e005124695733ac95c72c3d",
+      "./MagicAiDuressTest.class": "f9150c2947651bf6cdf6d617b3c3f1d9b257390ef3b6d44c683069546d44e996"
+    },
+    "differences": {},
+    "exact_matches": [
+      "countered-One",
+      "countered-Two",
+      "discard-exiled-One",
+      "discard-exiled-Two",
+      "empty-hand-One",
+      "empty-hand-Two",
+      "mixed-hand-One",
+      "mixed-hand-Two",
+      "no-eligible-card-One",
+      "no-eligible-card-Two",
+      "single-eligible-One",
+      "single-eligible-Two",
+      "target-gains-hexproof-One",
+      "target-gains-hexproof-Two"
+    ],
+    "java": [
+      "openjdk version \"27\" 2026-09-15",
+      "OpenJDK Runtime Environment (build 27)",
+      "OpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)"
+    ],
+    "log_sha256": "2f29211c2955572410eb608cc389a60039e2621dc460026841e6bc8a3e72f4e7",
+    "maven": [
+      "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "Maven home: /home/aron/Projects/Magic_AI/.tmp/toolchains/apache-maven-3.9.11",
+      "Java version: 27, vendor: Arch Linux, runtime: /usr/lib/jvm/java-27-openjdk",
+      "Default locale: en, platform encoding: UTF-8",
+      "OS name: \"linux\", version: \"7.2.15-1-omarchy\", arch: \"amd64\", family: \"unix\""
+    ],
+    "pin": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+    "reports_sha256": {
+      "TEST-org.mage.test.cards.single.emn.NephaliaAcademyTest.xml": "75dd67a2b3c4f128d769e903d2685244d4fddfd3f207751c81c0b1f4890fd0b5",
+      "TEST-org.mage.test.magicai.MagicAiDuressTest.xml": "14ee9ee19fe5b7b25560af612a0b12911cdf3df93bf61d283417f9baed3bc69c"
+    },
+    "source_inputs_sha256": {
+      "Mage.Sets/src/mage/cards/d/DauthiVoidwalker.java": "ca45d16c88d171b70dbd710b75c3abae2d4b9dd79aa282496ae1a8e70557e295",
+      "Mage.Sets/src/mage/cards/d/Duress.java": "fc47f5e491e94cd32143ce416aa1ea89be9012ec6aa15400733b471a944d1513",
+      "Mage.Sets/src/mage/cards/l/LazotepPlating.java": "5064925c16c4beea099fbb92cd857ffab42fea4eb7e77b6e7e78790cc46d70a8",
+      "Mage.Sets/src/mage/cards/n/NephaliaAcademy.java": "f40916ba01eae85469a5f0783142c701f656d168e6496b4082e5d64e9d726e51",
+      "Mage.Tests/src/test/java/org/mage/test/cards/single/emn/NephaliaAcademyTest.java": "d0ea7e6ebb285484671f9c8b7e471c116a6f0e5eb6993dbc0ddd5ba832482abb",
+      "Mage/src/main/java/mage/abilities/effects/common/discard/DiscardCardYouChooseTargetEffect.java": "ee3872ce6e44f3605b5b71fa77669461c11e8312bd1fbb0a486c5730c463de3d"
+    },
+    "sources_verified": true,
+    "unchanged_originals_passed": [
+      "org.mage.test.cards.single.emn.NephaliaAcademyTest#testDeclineReplacementEffectBySpell",
+      "org.mage.test.cards.single.emn.NephaliaAcademyTest#testReplacementEffectBySpell",
+      "org.mage.test.cards.single.emn.NephaliaAcademyTest#testShouldNotApplyToOwnDiscardSpell"
+    ]
+  }
+}

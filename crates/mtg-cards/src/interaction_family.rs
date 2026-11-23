@@ -23,6 +23,17 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
         );
         defs.set_flashback_sacrifice("Cabal Therapy")
             .expect("targeted sorcery supports flashback");
+        defs.insert(
+            "Duress".into(),
+            Definition::TargetedSpell {
+                cost: ManaCost {
+                    required: [0, 0, 1, 0, 0, 0],
+                    ..Default::default()
+                },
+                timing: SpellTiming::Sorcery,
+                effect: Effect::RevealOpponentHandDiscardNoncreatureNonland,
+            },
+        );
         let fish = "Fish Token";
         defs.insert(
             fish.into(),
