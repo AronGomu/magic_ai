@@ -22,12 +22,17 @@ exec 9>>"$lock"
 flock -x 9
 date -u +Acquired:%FT%TZ >>"$out/build-lock.log"
 scratch=$(mktemp -d /var/tmp/plague-rust.XXXXXX)
+locked=1
+release_build_lock() {
+    flock -u 9
+    date -u +Released:%FT%TZ >>"$out/build-lock.log"
+    locked=0
+}
 cleanup() {
     local status=$?
     printf '%s\n' "$status" >"$out/exit"
     rm -rf -- "$scratch"
-    flock -u 9
-    date -u +Released:%FT%TZ >>"$out/build-lock.log"
+    if (( locked )); then release_build_lock; fi
 }
 trap cleanup EXIT
 
@@ -71,6 +76,8 @@ RS
 }
 
 capture formatting cargo fmt --all -- --check
+# In-memory egui and application-local AccessKit events; no window or global input.
+capture desktop cargo test --offline --locked -p mtg-desktop --features gui-tests --test decision_forms --test replay
 capture focused focused "$out"
 capture repeat focused "$out/repeat"
 for collection in recordings companions projections; do
@@ -79,7 +86,8 @@ done >"$out/determinism.log"
 
 capture binaries cargo build --offline --locked -p mtg-runner -p mtg-desktop --bins
 (cd "$CARGO_TARGET_DIR/debug" && sha256sum mtg-runner mtg-desktop mtg-desktop-worker) >"$out/binaries.sha256"
-capture replay-readers python3 "$scope/verify-replays.py" "$out" "$CARGO_TARGET_DIR/debug"
+mkdir "$scratch/bin"
+cp "$CARGO_TARGET_DIR"/debug/{mtg-runner,mtg-desktop,mtg-desktop-worker} "$scratch/bin/"
 
 base_tree="$scratch/base"
 mkdir "$base_tree"
@@ -92,13 +100,14 @@ capture catalogue-base catalogue "$base_tree/target" "$scratch/base-catalogue" "
 capture identity python3 "$scope/audit.py" identity \
     "$out/base-catalogue.txt" "$out/current-catalogue.txt" "$out/identity-a01.json"
 
-# In-memory egui and application-local AccessKit events; no window or global input.
-capture desktop cargo test --offline --locked -p mtg-desktop --features gui-tests --test decision_forms --test replay
 capture libraries cargo test --offline --locked --workspace --lib
 capture cards-policy-replay cargo test --offline --locked -p mtg-cards -p mtg-policy -p mtg-replay --tests
 capture historical-replays cargo test --offline --locked -p mtg-runner \
     --test bowmasters --test devour --test gust --test mill_watchers --test pashalik --test radiation --test supplier
 capture clippy cargo clippy --offline --locked --workspace --all-targets --all-features -- -D warnings
+release_build_lock
+
+capture replay-readers python3 "$scope/verify-replays.py" "$out" "$scratch/bin"
 capture coverage env PYTHONPATH="$root/tools" python3 -m unittest \
     test_coverage_index test_coverage_reconcile test_c03_backlog test_selected_pool_freeze
 capture frozen-pool python3 tools/freeze_selected_pool.py --verify data/selected-pool/frozen

@@ -190,7 +190,12 @@ public class MagicAiPlagueEngineerTest extends CardTestPlayerBase {
             removeAllCardsFromLibrary(actor);
             addCard(Zone.LIBRARY, actor, "Forest", 2);
             window.getAsJsonArray("battlefield").get(index).getAsJsonArray()
-                    .forEach(card -> addCard(Zone.BATTLEFIELD, actor, card.getAsString()));
+                    .forEach(card -> {
+                        String name = card.getAsString();
+                        addCard(Zone.BATTLEFIELD, actor, name);
+                        // The shared window opens in main. XMage also runs the active seat's upkeep.
+                        if (actor == first && name.equals("Delver of Secrets")) setChoice(first, "No");
+                    });
             window.getAsJsonArray("hands").get(index).getAsJsonArray()
                     .forEach(card -> addCard(Zone.HAND, actor, card.getAsString()));
         }
