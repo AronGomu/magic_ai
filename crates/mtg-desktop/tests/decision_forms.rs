@@ -8119,6 +8119,16 @@ fn stern_scolding_form_locks_the_creature_spell_target_in_both_seats() {
 
 #[test]
 fn dark_ritual_form_funds_the_cast_then_mana_appears_only_after_resolution() {
+    exercise_ritual_form("Dark Ritual", 0, 0, 3);
+}
+
+#[test]
+fn cabal_ritual_form_funds_both_symbols_and_resolves_threshold() {
+    exercise_ritual_form("Cabal Ritual", 1, 6, 3);
+    exercise_ritual_form("Cabal Ritual", 1, 7, 5);
+}
+
+fn exercise_ritual_form(ritual: &str, generic: u16, graveyard_count: usize, expected: u16) {
     use mtg_runner::session::Query;
 
     let defs = mtg_cards::turn_scenario_definitions();
@@ -8129,17 +8139,34 @@ fn dark_ritual_form_funds_the_cast_then_mana_appears_only_after_resolution() {
     let session = Session::development(config, &defs, [Control::Human; 2]).unwrap();
 
     for actor in [Player::One, Player::Two] {
+        let mut objects = vec![
+            SetupObject {
+                card: ritual.into(),
+                owner: actor,
+                zone: Zone::Hand,
+            },
+            SetupObject {
+                card: "Swamp".into(),
+                owner: actor,
+                zone: Zone::Battlefield,
+            },
+        ];
+        if generic > 0 {
+            objects.push(SetupObject {
+                card: "Island".into(),
+                owner: actor,
+                zone: Zone::Battlefield,
+            });
+        }
+        objects.extend((0..graveyard_count).map(|_| SetupObject {
+            card: "Island".into(),
+            owner: actor,
+            zone: Zone::Graveyard,
+        }));
         let setup = Setup {
             active: actor,
             life: [20; 2],
-            objects: [("Dark Ritual", Zone::Hand), ("Swamp", Zone::Battlefield)]
-                .into_iter()
-                .map(|(card, zone)| SetupObject {
-                    card: card.into(),
-                    owner: actor,
-                    zone,
-                })
-                .collect(),
+            objects,
         };
         let mut game = Game::with_turns(&defs, &setup).unwrap();
         let before = game.snapshot().clone();
@@ -8187,7 +8214,7 @@ fn dark_ritual_form_funds_the_cast_then_mana_appears_only_after_resolution() {
             h.run();
         };
         h.run();
-        press(&mut h, "Cast: Dark Ritual");
+        press(&mut h, &format!("Cast: {ritual}"));
         let Some(Intent::Query(Query::SpellCast(spell))) = h.state_mut().0.output.take() else {
             panic!("expected the untargeted cast query");
         };
@@ -8197,7 +8224,11 @@ fn dark_ritual_form_funds_the_cast_then_mana_appears_only_after_resolution() {
         );
         h.run();
 
-        for (label, expected_black) in [("Cast spell", 0), ("Swamp (#2): Add Black", 1)] {
+        let mut steps = vec![("Cast spell", 0, 0), ("Swamp (#2): Add Black", 1, 0)];
+        if generic > 0 {
+            steps.push(("Island (#3): Add Blue", 1, 1));
+        }
+        for (label, expected_black, expected_blue) in steps {
             press(&mut h, label);
             let (state, draft) = h.state_mut();
             let Some(Intent::Query(Query::ManaPayment { action, abilities })) = state.output.take()
@@ -8215,7 +8246,9 @@ fn dark_ritual_form_funds_the_cast_then_mana_appears_only_after_resolution() {
                 .mana_payment_prompt(actor, &action, &abilities)
                 .unwrap();
             assert_eq!(payment.cost.required, [0, 0, 1, 0, 0, 0]);
+            assert_eq!(payment.cost.generic, generic);
             assert_eq!(payment.available[2], expected_black);
+            assert_eq!(payment.available[1], expected_blue);
             state.prompt = Prompt::ManaPayment(payment);
             state.form.reset_payment();
             *draft = Some((*action, abilities));
@@ -8235,6 +8268,6 @@ fn dark_ritual_form_funds_the_cast_then_mana_appears_only_after_resolution() {
         game.act(actor.opponent(), &Action::Pass).unwrap();
         let resolved = game.observe(actor);
         assert!(resolved.stack.is_empty());
-        assert_eq!(resolved.mana[actor.index()], [0, 0, 3, 0, 0, 0]);
+        assert_eq!(resolved.mana[actor.index()], [0, 0, expected, 0, 0, 0]);
     }
 }

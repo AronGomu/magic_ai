@@ -26,8 +26,8 @@ under `artifacts/cabal-ritual-EbRS8e`, alongside the initial compiler
 failure that identified the continuous evaluator's exhaustive condition
 match. The corrected run is under `artifacts/cabal-ritual-OaHVxb`.
 
-Pinned native comparisons, desktop acceptance,
-independent review, and production qualification remain open.
+Native response-time comparisons, live desktop acceptance, independent
+review, and production qualification remain open.
 
 ## Generalist sequencing
 
@@ -45,3 +45,33 @@ logs and recordings are under `artifacts/cabal-ritual-generalist-EfzCkw`.
 
 This heuristic considers a single follow-up. It does not forecast a
 response that changes the graveyard or plan chains of mana spells.
+
+## Desktop staged payment
+
+The in-memory desktop form opens Cabal Ritual from priority, stages
+Swamp and Island, and confirms the fixed `{1}{B}` payment. The preview
+leaves the game untouched. The committed pool is empty while the spell
+is on the stack, then shows three or five black mana at the six- and
+seven-card boundaries in both seats.
+
+All 73 decision-form tests passed with display and compositor variables
+unset and app-local AccessKit input. The full log is under
+`artifacts/cabal-ritual-form-a9EexJ`. The same test helper continues to
+exercise Dark Ritual.
+
+## Native reproduction
+
+```sh
+tools/run-pinned-native-probe.sh cabal-ritual forge artifacts/cabal-ritual-forge
+tools/run-pinned-native-probe.sh cabal-ritual xmage artifacts/cabal-ritual-xmage
+python3 tools/cabal-ritual/compare.py \
+  artifacts/cabal-ritual-generalist-EfzCkw artifacts/cabal-ritual-forge artifacts/cabal-ritual-xmage
+```
+
+Pinned Forge and XMage matched the four Rust outcomes. Both seats
+produced three black mana at six graveyard cards and five at seven,
+even with seven opposing graveyard cards in every case. Both suites
+ran headlessly and verified their pinned sources afterward. Logs,
+JUnit reports, and the comparison are under
+`artifacts/cabal-ritual-native-9NVTKY`. The Bauble and Crypt response
+cases remain verified only in Rust.

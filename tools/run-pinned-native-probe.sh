@@ -34,6 +34,14 @@ case "$scenario" in
             sources=(forge-gui/res/cardsfolder/{d/dark_ritual,c/counterspell,n/nethergoyf}.txt)
         fi
         ;;
+    cabal-ritual)
+        class=MagicAiCabalRitualTest
+        if [[ "$engine" == xmage ]]; then
+            sources=(Mage.Sets/src/mage/cards/c/CabalRitual.java)
+        else
+            sources=(forge-gui/res/cardsfolder/c/cabal_ritual.txt)
+        fi
+        ;;
     *) printf 'Unknown probe: %s\n' "$scenario" >&2; exit 2 ;;
 esac
 common=$(git rev-parse --path-format=absolute --git-common-dir)
