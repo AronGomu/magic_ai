@@ -33,6 +33,7 @@ def audit(pool, admission, registered):
 
     histogram = Counter()
     gap_groups = defaultdict(list)
+    affected_variants = defaultdict(Counter)
     for key, variant in sorted(variants.items()):
         members = variant["main"].keys() | variant["sideboard"].keys()
         if not members <= selected:
@@ -43,6 +44,8 @@ def audit(pool, admission, registered):
         histogram[len(missing)] += 1
         if missing:
             gap_groups[tuple(sorted(missing))].append(key)
+            for identity in missing:
+                affected_variants[identity][len(missing)] += 1
 
     groups = sorted(
         gap_groups.items(),
@@ -59,6 +62,19 @@ def audit(pool, admission, registered):
         "definition_complete_variants": histogram[0],
         "frozen_admission_accepted_variants": sum(row["play_accepted"] for row in admission.values()),
         "variants_by_missing_definition_count": dict(sorted(histogram.items())),
+        "missing_definition_impact": [
+            {
+                "identity": identity,
+                "name": matrix[identity]["name"],
+                "affected_variants": sum(counts.values()),
+                "variants_completed_by_definition": counts[1],
+                "variants_by_missing_definition_count": dict(sorted(counts.items())),
+            }
+            for identity, counts in sorted(
+                affected_variants.items(),
+                key=lambda item: (-sum(item[1].values()), matrix[item[0]]["name"], item[0]),
+            )
+        ],
         "single_definition_gaps": [
             {"identity": identities[0], "name": matrix[identities[0]]["name"], "variants": keys}
             for identities, keys in groups if len(identities) == 1

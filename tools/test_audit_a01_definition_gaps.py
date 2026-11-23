@@ -60,6 +60,14 @@ class DefinitionGapAuditTests(unittest.TestCase):
             for key, deck in variants.items()
         }
         result = audit(pool, admission, set())
+        self.assertEqual(result["missing_definition_impact"], [
+            {"identity": "a", "name": "Second", "affected_variants": 3,
+             "variants_completed_by_definition": 1,
+             "variants_by_missing_definition_count": {1: 1, 2: 2}},
+            {"identity": "b", "name": "First", "affected_variants": 2,
+             "variants_completed_by_definition": 0,
+             "variants_by_missing_definition_count": {2: 2}},
+        ])
         self.assertEqual(result["multi_definition_gap_groups"], [{
             "missing": [
                 {"identity": "b", "name": "First"},
