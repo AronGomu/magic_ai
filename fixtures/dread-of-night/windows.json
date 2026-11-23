@@ -1,0 +1,56 @@
+[
+  {
+    "name": "stack-and-restore",
+    "battlefield": [
+      ["Swamp", "Swamp", "Plains", "Plains", "Plains", "Plains", "Dragon's Eye Sentry", "Isamaru, Hound of Konda", "Child of Night"],
+      ["Plains", "Isamaru, Hound of Konda", "Spirit of the Labyrinth", "Grizzly Bears", "Ornithopter"]
+    ],
+    "hands": [["Dread of Night", "Dread of Night", "Disenchant", "Disenchant"], []],
+    "casts": [
+      {"spell": "Dread of Night", "mana": ["Swamp"]},
+      {"spell": "Dread of Night", "mana": ["Swamp"]},
+      {"spell": "Disenchant", "mana": ["Plains", "Plains"], "target": {"card": "Dread of Night"}},
+      {"spell": "Disenchant", "mana": ["Plains", "Plains"], "target": {"card": "Dread of Night"}}
+    ]
+  },
+  {
+    "name": "later-entrants-and-recast",
+    "battlefield": [
+      ["Swamp", "Swamp", "Plains", "Plains", "Plains", "Island", "Zulaport Cutthroat"],
+      []
+    ],
+    "hands": [["Dread of Night", "Isamaru, Hound of Konda", "Boomerang Basics", "Raise the Alarm"], []],
+    "casts": [
+      {"spell": "Dread of Night", "mana": ["Swamp"]},
+      {"spell": "Isamaru, Hound of Konda", "mana": ["Plains"]},
+      {"spell": "Raise the Alarm", "mana": ["Plains", "Plains"], "triggers": 2},
+      {"spell": "Boomerang Basics", "mana": ["Island"], "target": {"card": "Dread of Night"}},
+      {"spell": "Dread of Night", "mana": ["Swamp"]}
+    ]
+  },
+  {
+    "name": "countered",
+    "battlefield": [["Swamp", "Swamp", "Plains", "Isamaru, Hound of Konda"], ["Island", "Island", "Swamp", "Spirit of the Labyrinth"]],
+    "hands": [["Dread of Night", "Dread of Night"], ["Counterspell", "Dread of Night"]],
+    "casts": [
+      {"spell": "Dread of Night", "mana": ["Swamp"], "hold": true},
+      {"spell": "Counterspell", "player": 1, "mana": ["Island", "Island"], "target": {"card": "Dread of Night", "zone": "Stack"}}
+    ]
+  },
+  {
+    "name": "current-color-and-type",
+    "companions": true,
+    "battlefield": [
+      ["Swamp", "Island", "Island", "Plains", "Plains", "Plains", "Plains", "Plains", "Plains", "Darksteel Myr", "Ornithopter"],
+      ["Gladecover Scout", "Grizzly Bears", "Watchwolf", "Torpor Orb"]
+    ],
+    "hands": [["Dread of Night", "Painter's Servant", "Ensoul Artifact", "Disenchant", "Disenchant"], []],
+    "casts": [
+      {"spell": "Dread of Night", "mana": ["Swamp"]},
+      {"spell": "Painter's Servant", "mana": ["Plains", "Plains"]},
+      {"spell": "Ensoul Artifact", "mana": ["Island", "Island"], "target": {"card": "Torpor Orb", "player": 1}},
+      {"spell": "Disenchant", "mana": ["Plains", "Plains"], "target": {"card": "Ensoul Artifact"}},
+      {"spell": "Disenchant", "mana": ["Plains", "Plains"], "target": {"card": "Painter's Servant"}}
+    ]
+  }
+]

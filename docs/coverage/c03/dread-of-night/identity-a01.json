@@ -1,0 +1,261 @@
+{
+  "affected_variants": {
+    "2c156ebffdc9180b2be541b7a813363983e2f961492824af33220cd56b329331": {
+      "archetypes": [
+        "Hogaak Tempo"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "play_accepted": false,
+      "remaining_after": [],
+      "remaining_before": [
+        "b431a73b-cf4c-4154-810f-82b7c6099e66"
+      ]
+    },
+    "3f4e43a4d2065939f3c77e99359c225928b85f378db7cc53d231a157a2a3c48e": {
+      "archetypes": [
+        "Hogaak Tempo"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "play_accepted": false,
+      "remaining_after": [],
+      "remaining_before": [
+        "b431a73b-cf4c-4154-810f-82b7c6099e66"
+      ]
+    },
+    "6be7eecb03fec656af3b46a4fdeeb86ac0820dcf47d876a99d718210cee9f8e3": {
+      "archetypes": [
+        "Hogaak Tempo"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "play_accepted": false,
+      "remaining_after": [
+        "fd74f8eb-0253-42dd-8277-186d4934da38"
+      ],
+      "remaining_before": [
+        "b431a73b-cf4c-4154-810f-82b7c6099e66",
+        "fd74f8eb-0253-42dd-8277-186d4934da38"
+      ]
+    },
+    "c20ba7378d9904879c7c54fc7fcf64911582a23dab9460b7aa27039e9b9144c0": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "play_accepted": false,
+      "remaining_after": [],
+      "remaining_before": [
+        "b431a73b-cf4c-4154-810f-82b7c6099e66"
+      ]
+    }
+  },
+  "base_commit": "4add8a7645388ea93583684c84469721d145c92f",
+  "clause": {
+    "ability_kind": "static_or_continuous_effect",
+    "exception_review": null,
+    "face": 0,
+    "oracle_text": "White creatures get -1/-1.",
+    "paragraph_id": "c304ee289d659637c93a3f80e8f9be8fd2a9c9a385b441a8211527101ad52aa6",
+    "quoted_nested_effects": [],
+    "review_status": "reviewed_inventory_not_qualification",
+    "reviewed_families": [
+      "continuous-replacement-and-prohibition",
+      "definitions-and-characteristics"
+    ]
+  },
+  "compiled_catalogues_sha256": {
+    "base": "a6910d28482e397f3db7fac08311df9ad759b1b88f678be86cc3740233f43db8",
+    "current": "e363c010d24320fb87d7a3f6e31cf0c2f568c05fb6d8f6067232892b2becc8eb"
+  },
+  "compiled_counts": {
+    "base": 193,
+    "current": 194
+  },
+  "copies_by_zone": {
+    "main": 0,
+    "sideboard": 6
+  },
+  "definition_complete_variants": {
+    "base": 325,
+    "current": 328
+  },
+  "face": {
+    "cmc": 1.0,
+    "color_identity": [
+      "B"
+    ],
+    "colors": [
+      "B"
+    ],
+    "keywords": [],
+    "layout": "normal",
+    "mana_cost": "{B}",
+    "name": "Dread of Night",
+    "oracle_text": "White creatures get -1/-1.",
+    "type_line": "Enchantment"
+  },
+  "frozen_variants": 1595,
+  "identity": "b431a73b-cf4c-4154-810f-82b7c6099e66",
+  "inputs_sha256": {
+    "crates/mtg-cards/src/bilbo_family.rs": "7d7f3f30abb6edc44efdebce33d626626b2943ab75765d513ce6a6d8598d7ce9",
+    "crates/mtg-cards/src/brazen_borrower_family.rs": "43502a6311afa6cdbb8bb1dc50b4e0bd104453485db420648552d0eaac6bf6e5",
+    "crates/mtg-cards/src/cantrip_family.rs": "f25a5a151c79bf512a1265dc7bdfd0c3e8b313b1ca33d86fa9efe0bd5fad1f4c",
+    "crates/mtg-cards/src/chandra_family.rs": "b3443bcf3847a30a28252fed800d22bce3b5aba2d9edb4628168702758f89fe8",
+    "crates/mtg-cards/src/combat_family.rs": "ce105966a7c111df507fbe416a5ddb4ba3b5b2ad87a79ee853795d905648faca",
+    "crates/mtg-cards/src/damage_family.rs": "a01c25997d0f7f33f91046591e08186aada58810607b53b315d1301fc8592c3a",
+    "crates/mtg-cards/src/dauthi.rs": "f65ae55e9daf737bc9b8b5422df87297c35f495af72933a854ec20d5f9d7fa6e",
+    "crates/mtg-cards/src/delver_family.rs": "f3284d147209af50523dd0211c5748fcac5fb77b4b9a99b73081b453b3217361",
+    "crates/mtg-cards/src/devour.rs": "79b52b5f709445c95c58cb6c8cfb59616138cebfd04f0dc8ba092e1c806b60a8",
+    "crates/mtg-cards/src/engineered_explosives_family.rs": "40271b8d7936f2eb90a7a1cba3063a159b73463bdaf6f26f3877c3b90eb0972e",
+    "crates/mtg-cards/src/ethereal_forager_family.rs": "255c29c22bcbbbdb2a1699be332f6d32752a2d3a7d055e857daff025ec01dcdd",
+    "crates/mtg-cards/src/graveyard_lands_family.rs": "ba3a4ecc289ae0f970b439e56e1680033397438beb531c73c366bb914fe97e2a",
+    "crates/mtg-cards/src/gust.rs": "8ec7e44eac501d221a84987b14dec38b70d1ee3a762fe957f088c7d0e28bd0ec",
+    "crates/mtg-cards/src/interaction_family.rs": "13848000db14350e78eb2a75de8f0738ae91c4e35715a2ec11bd1f361b6250e6",
+    "crates/mtg-cards/src/kaito_family.rs": "4be6a3c550d286514373d63fc6f4f3f6eec3beee3fc628ecb4cb33ca5955490e",
+    "crates/mtg-cards/src/lib.rs": "919a3c7f6a9fd86b9e4fa7f7af6fefb806a65652de66a698ebf376b6f60741bb",
+    "crates/mtg-cards/src/mill_watchers.rs": "2bcbfa262120df542f3147bc20aad476419648140f3b1f9ce04238363b72a234",
+    "crates/mtg-cards/src/soul_guide_lantern_family.rs": "2b2d73985025feb001a50443ba8d3af14506cf87cee5538f80c5a1e1769a2c48",
+    "crates/mtg-cards/src/spells_tokens_family.rs": "2d56ec2e24ce4df44743f168f87995b076e1b73792aa29b240ce25c5f37f834d",
+    "crates/mtg-cards/src/tamiyo_family.rs": "861a1b02c07519be75ac56164799cd565d9a94e134e5d9717285abbb6a254e5f",
+    "data/card-matrix.json": "931ac221c271346c716d2b3dca30941e58a0cc63d3e9ce372561c89615997d78",
+    "data/card-mechanic-reviews.json": "665ce1729a11533be5894afc52684442cd2d971958bb0dbebd150cb659168c23",
+    "data/oracle/bulk-catalog.json": "786ae95c0491fc5f7ca4fbe1bef71e4c94419bdd0c1504e70d5c1344dc6bef32",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "data/selected-pool/frozen/admission.json": "056efdecf57ca03e52dfefb4100c77df070197c1ffe5d8540df2a7646c74b19b",
+    "data/selected-pool/frozen/pool.json": "1518509729c55dcf65edba97e3452e55fbb26f9305b3bf1642ac38888907bf13",
+    "data/selected-pool/frozen/reviewed-oracle-paragraphs.json": "75a40e51df319cd4cc2fb7499eb7da407b46a570b2522afd64a3b5d0a095cc9a",
+    "docs/GRILL_2026_11_14_rust_mtg/legacy-scope/provisional-card-names.txt": "4598b6dddaaef569171064c81b7fb5174bd98d89e04d25bb0871a5d881d5b138",
+    "docs/coverage/c03/backlog.json": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b",
+    "fixtures/dread-of-night/windows.json": "2d292185e2cc0965865f1f726111497fb23c7c8c88f6d95949515cc8250cc093",
+    "tickets/parallel-implementation/selected/card-b431a73b-cf4c-4154-810f-82b7c6099e66.md": "4974888d130acfd7d3058f3256740ecad949b1cc9ab6540bacc895f0046ae79c"
+  },
+  "missing_definition_histograms": {
+    "base": {
+      "0": 325,
+      "1": 22,
+      "2": 14,
+      "3": 5,
+      "5": 1,
+      "6": 4,
+      "7": 15,
+      "8": 58,
+      "9": 76,
+      "10": 119,
+      "11": 94,
+      "12": 102,
+      "13": 71,
+      "14": 67,
+      "15": 48,
+      "16": 44,
+      "17": 43,
+      "18": 34,
+      "19": 31,
+      "20": 39,
+      "21": 31,
+      "22": 75,
+      "23": 100,
+      "24": 80,
+      "25": 63,
+      "26": 21,
+      "27": 11,
+      "30": 1,
+      "56": 1
+    },
+    "current": {
+      "0": 328,
+      "1": 20,
+      "2": 13,
+      "3": 5,
+      "5": 1,
+      "6": 4,
+      "7": 15,
+      "8": 58,
+      "9": 76,
+      "10": 119,
+      "11": 94,
+      "12": 102,
+      "13": 71,
+      "14": 67,
+      "15": 48,
+      "16": 44,
+      "17": 43,
+      "18": 34,
+      "19": 31,
+      "20": 39,
+      "21": 31,
+      "22": 75,
+      "23": 100,
+      "24": 80,
+      "25": 63,
+      "26": 21,
+      "27": 11,
+      "30": 1,
+      "56": 1
+    }
+  },
+  "new_definition_complete_variants": {
+    "2c156ebffdc9180b2be541b7a813363983e2f961492824af33220cd56b329331": [
+      "Hogaak Tempo"
+    ],
+    "3f4e43a4d2065939f3c77e99359c225928b85f378db7cc53d231a157a2a3c48e": [
+      "Hogaak Tempo"
+    ],
+    "c20ba7378d9904879c7c54fc7fcf64911582a23dab9460b7aa27039e9b9144c0": [
+      "Dimir Tempo"
+    ]
+  },
+  "oracle_source_binding": {
+    "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "object_sha256": "5eeda317354ba914a18701c6af3b4115769fb4c8dec1e79ee5f88efc555979d7",
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "uri": "https://api.scryfall.com/cards/a4105fb4-ab13-4a34-810b-1d294c5a6eee"
+  },
+  "owner_ticket": "tickets/parallel-implementation/selected/card-b431a73b-cf4c-4154-810f-82b7c6099e66.md",
+  "qualification_granted": false,
+  "rules_paragraphs_sha256": {
+    "105.3": "a198e28ada0ae6bfed21ae5ea21ebfa4a118620415b980f9e8f1e75dd7747e95",
+    "109.2": "e1a6a1c75087e3ee5a76a2f94f3588421f2bd26030340aeca4bfedddc251a112",
+    "115.10a": "c963ef9651ebb7449bf9a5b01d73560a01eaffa65666fee6a2676bb9af6ad31d",
+    "117.1a": "b73e2f586678e67a16702af4db195e7ad1dd4360a0f5663a660cbd6ac1ddc1c4",
+    "117.3b": "a21fd5f28fc19103832b1796b72dbf7f82ce31562a5af9769582927a2eae3377",
+    "202.2": "ef2f47cef8e31df05da1cb5300a92de79ae74fc00b625a771b04c301f3647856",
+    "202.2c": "1f4d8ba2bc445a20b5c619bd620828292b6e0b6160bef15f506d5b6ffd196b55",
+    "202.2f": "cab6fdef40a6ebdf24e3ddb3c70a69f0f3f5c6e47f751f6432c9270108634e2c",
+    "202.3": "022c6c08fa56cc251e7993edbccd91343ae1db9f446e375fac785f3e201947c3",
+    "303.1": "465180aa943c24ef5936870307a346174214af8bd4b383880ddb8dcbdd56e134",
+    "400.7": "cecd4e29bd49598e6b268456385ca119beff77fc43dac8121de5fcdeb5024e98",
+    "603.10a": "49d6075d53022b378e3ddda24df27e85c82955487c4d255a791c45db800ad5fb",
+    "604.1": "b2492eccea17a2bff2de977258c013e20942fe167021c5ada9c5a26f994a561d",
+    "611.3a": "987b63118f7f6cd61d8ab0284eb115ec3345449ca5409e561b3467ab50a0df14",
+    "611.3b": "1607ec73232b8652647581ed3cfcb6abfbd68793d3ad2c42d4f5bb06419f335a",
+    "613.1d": "a35adc2c8389013ba540687337d2dacf287d5328957c3951a39964c09cb7bf03",
+    "613.1e": "1f57be86d442cc1838fce55d194425aca55e0862ff5d259791ec233315bef316",
+    "613.4b": "b11fe04161c70ac803a7b1232799bc5fa90ccd3b6554d77ed4bc7b901d81ffc8",
+    "613.4c": "69a916fddbf924278f8e8b9b542b09786e037633ea5a8f3d64ac25c0974a77e3",
+    "700.4": "053de209767946ac39ca1fc038cfcc745c8c30c9cf140f12279b22266a45ed43",
+    "701.8b": "80000eb5677ca762c01f7d67aff35bb3b4037a2057a7172a138ad1da7ce9e041",
+    "702.11b": "3020195e04ad0b9fe3616ae2774bbd84ba00cde61a25b1545893ae2e1b1e9395",
+    "702.12b": "3c72b30ca93aaaeda1592032e9e16fdae6d266f09237da5c8d9593311e48243c",
+    "704.3": "af9d4c6d9584be2f1672b07a71c2e76d8acde30a005567a7b74c2f21295fc1ae",
+    "704.5d": "652b9cd8a669f1b2f1eca1c4ee495a2f4af756afcb89fe105ac99182332cf36b",
+    "704.5f": "452a1331ed845686e664d5dc0b2263998a302a931e4a954698c661fafc7d8bee"
+  },
+  "selected_definitions": {
+    "base": 147,
+    "current": 148
+  },
+  "selected_identities": 745
+}

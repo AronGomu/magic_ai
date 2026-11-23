@@ -23,6 +23,13 @@ Execution lane: Integration. Status: proposed; implementation and qualification 
 
 ## Validation receipts
 
+Dread of Night supplies the last definition for two Hogaak Tempo variants
+and one Dimir Tempo variant from base `4add8a76`. The compiled catalogue
+covers 148 of 745 selected identities and brings the definition-complete
+roster to 328 of 1,595 variants. Whole-card review, production admission,
+and campaign qualification remain open.
+[Dread of Night validation](../../docs/coverage/c03/dread-of-night/REPORT.md)
+
 Silent Gravestone supplies the last definition for three frozen Hogaak Tempo
 variants from base `b754cd49`. The compiled catalogue covers 146 of 745
 selected identities and brings the definition-complete roster to 321 of 1,595

@@ -1,0 +1,726 @@
+{
+  "archived_attempts": {
+    "coverage-first": "The first coverage audit lacked the pinned XMage originals in the linked worktree. All coverage and freeze checks passed after supplying that prerequisite at the same revision.",
+    "forge-first": "Forge kept the same hand-to-stack timestamp. The final adapter checks the public zone transition and stack-to-resolution timestamp.",
+    "rust-first": "The assertion expected death triggers on the stack earlier than the required trigger-order decision."
+  },
+  "base_commit": "4add8a7645388ea93583684c84469721d145c92f",
+  "comparison_sha256": "5c22aa336c248a3a376c194db46e672f80d9ad3576ec66f9d92a416791f1f4db",
+  "definition_complete_variants": {
+    "base": 325,
+    "current": 328
+  },
+  "development_preflight": {
+    "2c156ebffdc9180b2be541b7a813363983e2f961492824af33220cd56b329331": {
+      "development_deck_slots_validated": 2,
+      "exit": 0,
+      "fixture_sha256": "f80e487292025e612aa95990c02711eefa1c3b6dd14a32654b20e0c39e5db7f2",
+      "production_play_accepted": false
+    },
+    "3f4e43a4d2065939f3c77e99359c225928b85f378db7cc53d231a157a2a3c48e": {
+      "development_deck_slots_validated": 2,
+      "exit": 0,
+      "fixture_sha256": "1db26fcf38e43d64a8c218a8171b1f49ad6fe702901b9598b26af022a3bd5fe7",
+      "production_play_accepted": false
+    },
+    "c20ba7378d9904879c7c54fc7fcf64911582a23dab9460b7aa27039e9b9144c0": {
+      "development_deck_slots_validated": 2,
+      "exit": 0,
+      "fixture_sha256": "08349e75484df948457d31004e029b9d1df6e255bf07343af27dbec3ff38295c",
+      "production_play_accepted": false
+    }
+  },
+  "focus_isolation": {
+    "cleared_host_endpoints": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XAUTHORITY",
+      "DBUS_SESSION_BUS_ADDRESS",
+      "SWAYSOCK",
+      "HYPRLAND_INSTANCE_SIGNATURE",
+      "AT_SPI_BUS_ADDRESS"
+    ],
+    "desktop_input": "Application-local AccessKit events only",
+    "desktop_surface": "Headless CLI and worker; in-memory egui form harness",
+    "global_input_sent": false,
+    "host_focus_changed": false,
+    "host_workspace_changed": false,
+    "native_surface": "Headless JVMs with private git archives and copied offline Maven cache",
+    "policy": "docs/TEST_FOCUS_POLICY.md",
+    "private_runtime": "Short scratch TMPDIR plus private XDG paths for all builds and tests"
+  },
+  "frozen_pool_verification": "Verified reviewed selected-pool freeze; parent acceptance pending",
+  "generated_c03_verification": {
+    "cards": 745,
+    "deck_gates": 20,
+    "generated_files": 846,
+    "mechanics": 8,
+    "new_cards": 712,
+    "objects": 67,
+    "qualification_granted": false,
+    "reused_card_owners": 33,
+    "variants": 1595
+  },
+  "historical_coverage_verification": {
+    "candidate_identities": 1309,
+    "changed_card": "7fd61a18-6e4f-40c5-aa00-3d101ec1ec82",
+    "completed_original_translations": 7,
+    "exact_in_both": 314,
+    "full_goal_complete": false,
+    "historical_sources_verified": 94,
+    "metadata_only_references": 119,
+    "native_scenarios": 329,
+    "other_candidate_rows_preserved": 1308,
+    "retained_discrepancies": 15,
+    "reviewed_cards": 68,
+    "runtime_unchanged": null,
+    "verification_mode": "historical",
+    "whole_card_or_deck_certified": false
+  },
+  "identity": "b431a73b-cf4c-4154-810f-82b7c6099e66",
+  "identity_audit_sha256": "a30affe989033878ddff6ce9e84328b923e96b262957f96cada8e5b8121a2b0f",
+  "implementation_commit": "93584a5f6be5d5510dc9afefc49101b5cf958a86",
+  "implementation_tree": "066513188b5f6b437294a0437a96a8170c78f326",
+  "inputs_sha256": {
+    "AGENTS.md": "4ede388d7f9e4f1454fbfdd351ecb94495abdf971eb2eb890db5e18f9f09244e",
+    "Cargo.lock": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+    "Cargo.toml": "df706dadda9738d0d886d6a3e609bd9ffd8223a53f879a7be615f014a7c79dc2",
+    "crates/mtg-cards/src/interaction_family.rs": "13848000db14350e78eb2a75de8f0738ae91c4e35715a2ec11bd1f361b6250e6",
+    "crates/mtg-core/src/game/continuous.rs": "6ef822d5f8005623e9c814363bb0fc3a8d465872f1ccaa347bb33be397535aed",
+    "crates/mtg-core/src/game/layers.rs": "9603f508fc48ec1d5c19f987be26ac7929ee22c995688922a2bd2ee46e276efc",
+    "crates/mtg-core/src/game/legends.rs": "7e02b0523b084cd2c956f1da275fe536b7a0033e011e966d8433508e3788a548",
+    "crates/mtg-core/src/game/zones.rs": "e7740464a37edebd3da09896cb2e91c7e423ec0280a662b6d7d32f48c69fbd4c",
+    "crates/mtg-runner/src/session/dread_of_night_tests.rs": "6ebd9d0d2b1929845e6a01dbbc71190a8ba0c32ef558c541f07ee01583f4e59f",
+    "crates/mtg-runner/tests/common/historical_catalogue.rs": "7e7e1024e2ae5331ef241275a026929943b8c5dd24da878dd8328fe24680586e",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "docs/TEST_FOCUS_POLICY.md": "6cf3d0780991f04245a79d79ffa92f09088e029f62f7121d95fa2ada1cd68d15",
+    "fixtures/dread-of-night/windows.json": "2d292185e2cc0965865f1f726111497fb23c7c8c88f6d95949515cc8250cc093",
+    "tools/dread-of-night/audit.py": "ae7b7faf7b6f3154c27a85e1e0beb205f39b180f59a8414e784949d9c3778de5",
+    "tools/dread-of-night/run-rust.sh": "81609b607355fcb39af2ed131ff082e77995d4e7567a61d92e9bc6cfbcb32d8c",
+    "tools/dread-of-night/verify-replays.py": "a278dee423de0f442a3077e6317ba01ee9f121318cfb1853ac5e5d58ea18f1a2",
+    "tools/test_coverage_index.py": "97a835f503b6386b49cb6286aae78d5f28e96e7dd5e11b4cad2abc4914672574"
+  },
+  "native": {
+    "forge": {
+      "adapter_classes": [
+        "d890f1e10dc2a2d6f14f80fe3ad47196a2485073e21c47d70ebea212b4c59ab4  ./MagicAiDreadOfNightTest$1.class",
+        "4357dd346519be41ca0b4560620cd1c2f2368a73a2e305c777def3a28b3212c7  ./MagicAiDreadOfNightTest.class"
+      ],
+      "adapter_sha256": "4151414da8e72eb05708bb0ba6b60fbafb04f708423d728f4a01bd8a561e13c0",
+      "authored_windows": 8,
+      "build_lock": [
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+        "Queued:2026-11-23T09:50:49Z",
+        "Acquired:2026-11-23T09:59:01Z",
+        "Released:2026-11-23T09:59:38Z"
+      ],
+      "direct_original_hits": 0,
+      "exact_projections": 8,
+      "fixture_sha256": "2d292185e2cc0965865f1f726111497fb23c7c8c88f6d95949515cc8250cc093",
+      "java": [
+        "openjdk version \"27\" 2026-09-15",
+        "OpenJDK Runtime Environment (build 27)",
+        "OpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)"
+      ],
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "pin": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "pinned_source_files": [
+        "6e497d64fb7e5a57be441aacecebd575119b021975cda4c2a0c80ac81fb94a95  forge-gui/res/cardsfolder/d/dread_of_night.txt",
+        "405b790c6d9625750d6bb00ab89487022811ac936dbbe41db2000449dd9bbae5  forge-gui/res/cardsfolder/e/ensoul_artifact.txt",
+        "11b2d43aeba3109de2ac873372c2a0085368a2445187262a9da7925a29b6d1c1  forge-gui/res/cardsfolder/p/painters_servant.txt",
+        "71b7a65c2f4ee5030301d9b5aa9b30b68a422fa7c37d8885f226dacb0e56a191  forge-gui/res/cardsfolder/r/raise_the_alarm.txt",
+        "b7fb7dba8c134c83b9ebce02a6ea682fe342bb163a85bf89716d2a8cff65d074  forge-game/src/main/java/forge/game/staticability/StaticAbilityContinuous.java",
+        "bc1014a6520d662165c29dfb0600b59d81b5c68c6edb3a550cd5f467418d8a58  forge-gui-desktop/src/test/java/forge/game/trigger/MandatoryLoopTest.java"
+      ],
+      "related_original_hits": 9,
+      "runner_sha256": "8d786a279784f08377adfa867658afca0075e3aa7b0229b85fbc5979a03e01d2",
+      "source_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "unchanged_originals_passed": [
+        "forge.game.trigger.MandatoryLoopTest#endlessMandatoryTriggersDrawTheGame"
+      ]
+    },
+    "xmage": {
+      "adapter_classes": [
+        "87ffe159a05c31b7abc0f71f9c50376baf4530e7953bff6d7dc19b63b36cfd58  ./MagicAiDreadOfNightTest$Observer.class",
+        "82df126f3f9fc2f4660e201c050cdc5d23017ab19f5a7cbe71306fe21f3a584b  ./MagicAiDreadOfNightTest.class"
+      ],
+      "adapter_sha256": "09118d9166c8cbbfddf49b80f6563187aed4b51e1e3949b142dbf7e8a4f74f80",
+      "authored_windows": 8,
+      "build_lock": [
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+        "Queued:2026-11-23T09:50:49Z",
+        "Acquired:2026-11-23T09:59:38Z",
+        "Released:2026-11-23T10:01:09Z"
+      ],
+      "direct_original_hits": 0,
+      "exact_projections": 8,
+      "fixture_sha256": "2d292185e2cc0965865f1f726111497fb23c7c8c88f6d95949515cc8250cc093",
+      "java": [
+        "openjdk version \"27\" 2026-09-15",
+        "OpenJDK Runtime Environment (build 27)",
+        "OpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)"
+      ],
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "pin": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "pinned_source_files": [
+        "bb8b1f8df30a716b02258ce9254ded5b651e5cd878b4f4edbaed40fde14be75c  Mage.Sets/src/mage/cards/d/DreadOfNight.java",
+        "7b8b01155e56e1e6d407f3696022f4b8e35780cabc6452b732e8b2a951068e84  Mage.Sets/src/mage/cards/e/EnsoulArtifact.java",
+        "cf344dca324b35db506e8e84920796832b7ea7d5ead0ae5b6be7f1aa2720d5a1  Mage.Sets/src/mage/cards/p/PaintersServant.java",
+        "3a55914fa3ef50019064de489fc46c697af201893fa249e4ff3068d3c64c32e4  Mage.Sets/src/mage/cards/r/RaiseTheAlarm.java",
+        "207759bf847022c212e713d520d0899243c37ef89c90c19473082c0ddd03099e  Mage/src/main/java/mage/abilities/effects/common/continuous/BoostAllEffect.java",
+        "f1eb9467540569e20a10ddaa72be89a97e5889bc8bfe4757d4a269b6704cf9d3  Mage.Tests/src/test/java/org/mage/test/cards/continuous/LayerTests.java",
+        "c2e6fa104cbda6615de41b96c7c874b12654cf468b9e2b34cdded3189449ba70  Mage.Tests/src/test/java/org/mage/test/cards/continuous/PaintersServantTest.java",
+        "9dbccf3abe2ff9e6a432179645699e419e6405f105bd737e530dedef658d762d  Mage.Tests/src/test/java/org/mage/test/cards/abilities/keywords/ConstellationTest.java"
+      ],
+      "related_original_hits": 149,
+      "runner_sha256": "8d786a279784f08377adfa867658afca0075e3aa7b0229b85fbc5979a03e01d2",
+      "source_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "unchanged_originals_passed": [
+        "org.mage.test.cards.abilities.keywords.ConstellationTest#test_DaxosGotBoostAndWithPTLose",
+        "org.mage.test.cards.continuous.LayerTests#testUrborgWithAnimateLandAndOvinize",
+        "org.mage.test.cards.continuous.PaintersServantTest#testColorOverwrite",
+        "org.mage.test.cards.continuous.PaintersServantTest#testColorReset",
+        "org.mage.test.cards.continuous.PaintersServantTest#testColorSet"
+      ]
+    }
+  },
+  "original_applicability": {
+    "forge": "The selected original exercises a static -1/-1 followed by mandatory death-trigger scheduling. Other hits exercise different cards or AI behavior.",
+    "paired_authored_projection_scope": "Turn-one cast payment and target count, stack and public battlefield characteristics, death trigger stack, graveyards, and life totals. The post-cleanup and marked-damage replacement scenarios were exercised in Rust.",
+    "xmage": "The retained originals cover static -1/-1, the active color layer, color overwrite and restoration, and type and base-stat changes. Other hits exercise different decisions or mechanics."
+  },
+  "qualification_granted": false,
+  "raw_evidence_sha256": "d5d2be264edf214e269f2810a3414c63594423b787d562a8cf028db3d2b8769d",
+  "remaining": [
+    "Independent whole-card review and live desktop acceptance",
+    "Production play admission for the three definition-complete variants",
+    "Complete A01 paired matches, sideboarding, worker-count parity, and resume equivalence"
+  ],
+  "rust": {
+    "binaries": [
+      "588b9accb524d11a4f7f910976ab422dac7ee96d191d82c8cf42c3742fb3f7c9  mtg-runner",
+      "72d036da6a31a6ca6a8e629782d77704350619220c6152620b6c36631875c3d3  mtg-desktop",
+      "fa7eea941dba8897ad0afbdcb6aac6622672a1366bd110f1fb548e4e2aa213fb  mtg-desktop-worker"
+    ],
+    "build_lock": [
+      "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+      "Queued:2026-11-23T09:50:49Z",
+      "Acquired:2026-11-23T09:50:49Z",
+      "Released:2026-11-23T09:59:01Z"
+    ],
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "checks": {
+      "binaries": {
+        "command": "cargo build --offline --locked -p mtg-runner -p mtg-desktop --bins",
+        "exit": 0,
+        "log_sha256": "ca517c0272f4ec86e29b1b5d1b724b21500000ff1f96022681304442b855a087",
+        "raw_run": "rust"
+      },
+      "cards-policy-replay": {
+        "cargo_test_runs": [
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 7
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 9
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 5
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 9
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 9
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 8
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 10
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 5
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 5
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 9
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 9
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 5
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 5
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 5
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 6
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 8
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 2
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 1
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 7
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 7
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 5
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 11
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 2
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 6
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 6
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 6
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 2
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 6
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 2
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 7
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 5
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 10
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 1
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 1
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 1
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 2
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 26
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 1
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 2
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 1
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 2
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 1
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 3
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 1
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 16
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 4
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 1
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 6
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 1
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 2
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 1
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 1
+          }
+        ],
+        "command": "cargo test --offline --locked -p mtg-cards -p mtg-policy -p mtg-replay --tests",
+        "exit": 0,
+        "log_sha256": "6e79972cb955965312378f1313de7a9b81ad7f3510bd52d42ae9293dcbf09f8e",
+        "raw_run": "rust"
+      },
+      "catalogue-base": {
+        "command": "catalogue /var/tmp/dread-rust.vx0qdy/base/target /var/tmp/dread-rust.vx0qdy/base-catalogue /var/tmp/dread-validation.sYlCYn/rust/base-catalogue.txt",
+        "exit": 0,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "raw_run": "rust"
+      },
+      "catalogue-base-build": {
+        "command": "env CARGO_TARGET_DIR=/var/tmp/dread-rust.vx0qdy/base/target cargo build --offline --locked --manifest-path /var/tmp/dread-rust.vx0qdy/base/Cargo.toml -p mtg-cards",
+        "exit": 0,
+        "log_sha256": "d3f146b85fa0be9449c0c23119f95a1f842ca6d7bef587fed3ba27dff7e46a64",
+        "raw_run": "rust"
+      },
+      "catalogue-current": {
+        "command": "catalogue /home/aron/.t3/worktrees/Magic_AI/t3-06e03adf-f11643dc356d28b7/target /var/tmp/dread-rust.vx0qdy/current-catalogue /var/tmp/dread-validation.sYlCYn/rust/current-catalogue.txt",
+        "exit": 0,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "raw_run": "rust"
+      },
+      "catalogue-current-build": {
+        "command": "cargo build --offline --locked -p mtg-cards",
+        "exit": 0,
+        "log_sha256": "af1d2cf35aacaf94dd1c8a40bb1eb81981171b00ae7b6668106f5acb3a38e60c",
+        "raw_run": "rust"
+      },
+      "clippy": {
+        "command": "cargo clippy --offline --locked --workspace --all-targets --all-features -- -D warnings",
+        "exit": 0,
+        "log_sha256": "8d92d00e0bde466bf009ae631447bfa9f315d79d441ea018ab61d012cfd3adb9",
+        "raw_run": "rust"
+      },
+      "coverage": {
+        "command": "env PYTHONPATH=/home/aron/.t3/worktrees/Magic_AI/t3-06e03adf-f11643dc356d28b7/tools python3 -m unittest test_coverage_index test_coverage_reconcile test_c03_backlog test_selected_pool_freeze",
+        "exit": 0,
+        "log_sha256": "adde3da5b50aff32f8f4e8386e690a212a4073d5cbfc179e77ef8e5256dcd174",
+        "python_tests_passed": 35,
+        "raw_run": "coverage-retry"
+      },
+      "desktop": {
+        "cargo_test_runs": [
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 61
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 11
+          }
+        ],
+        "command": "cargo test --offline --locked -p mtg-desktop --features gui-tests --test decision_forms --test replay",
+        "exit": 0,
+        "log_sha256": "fce6199a0d6b228759253e39bf07f9c843141de9a88ef8742ffe399c3f3a3921",
+        "raw_run": "rust"
+      },
+      "development": {
+        "command": "python3 tools/dread-of-night/audit.py development /var/tmp/dread-validation.sYlCYn/rust /home/aron/.t3/worktrees/Magic_AI/t3-06e03adf-f11643dc356d28b7/target/debug/mtg-desktop",
+        "exit": 0,
+        "log_sha256": "fbb9f446b1af58ae55ff2a398587778bfa2408a7c0078a908f8091e98272ec5a",
+        "raw_run": "rust"
+      },
+      "focused": {
+        "cargo_test_runs": [
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 3
+          }
+        ],
+        "command": "focused /var/tmp/dread-validation.sYlCYn/rust",
+        "exit": 0,
+        "log_sha256": "e5993466097c2a5d5b75efd6ff95330b0025e43a0695b8e6f4ad6789387d94aa",
+        "raw_run": "rust"
+      },
+      "formatting": {
+        "command": "cargo fmt --all -- --check",
+        "exit": 0,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "raw_run": "rust"
+      },
+      "frozen-diff": {
+        "command": "git diff --exit-code 4add8a7645388ea93583684c84469721d145c92f -- data docs/coverage docs/baselines docs/r01 tickets/parallel-implementation/selected :\\(exclude\\)docs/coverage/c03/dread-of-night/\\*\\*",
+        "exit": 0,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "raw_run": "coverage-retry"
+      },
+      "frozen-pool": {
+        "command": "python3 tools/freeze_selected_pool.py --verify data/selected-pool/frozen",
+        "exit": 0,
+        "log_sha256": "bdc8cd9729634c8da227111217797615486d5b283bbf364115396f9b884b20d7",
+        "raw_run": "coverage-retry"
+      },
+      "generated-c03": {
+        "command": "python3 tools/generate_c03_backlog.py --verify",
+        "exit": 0,
+        "log_sha256": "9a34e4f2ece79c2c6a8fe4970351347b55f08998541645baf53afee2b3753367",
+        "raw_run": "coverage-retry"
+      },
+      "historical-replays": {
+        "cargo_test_runs": [
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 3
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 3
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 3
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 4
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 4
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 3
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 7
+          }
+        ],
+        "command": "cargo test --offline --locked -p mtg-runner --test bowmasters --test devour --test gust --test mill_watchers --test pashalik --test radiation --test supplier",
+        "exit": 0,
+        "log_sha256": "78b46c2d2eb943458b5cca4e22dab029db7688d4011db961021fa90261ddc294",
+        "raw_run": "rust"
+      },
+      "identity": {
+        "command": "python3 tools/dread-of-night/audit.py identity /var/tmp/dread-validation.sYlCYn/rust/base-catalogue.txt /var/tmp/dread-validation.sYlCYn/rust/current-catalogue.txt /var/tmp/dread-validation.sYlCYn/rust/identity-a01.json",
+        "exit": 0,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "raw_run": "rust"
+      },
+      "libraries": {
+        "cargo_test_runs": [
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 7
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 353
+          },
+          {
+            "failed": 0,
+            "ignored": 8,
+            "passed": 7
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 10
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 26
+          },
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 345
+          }
+        ],
+        "command": "cargo test --offline --locked --workspace --lib",
+        "exit": 0,
+        "log_sha256": "45d47671daf2e67855d26d032d37e7a84fc22934c487586abc360c0d421e341d",
+        "raw_run": "rust"
+      },
+      "preserved-coverage": {
+        "command": "python3 tools/verify_coverage_reconcile.py --mode historical",
+        "exit": 0,
+        "log_sha256": "6aefc63ed127804265f4444669ff14ccc35f6e932d7b0cfa1207b4414165ecdb",
+        "raw_run": "coverage-retry"
+      },
+      "repeat": {
+        "cargo_test_runs": [
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 3
+          }
+        ],
+        "command": "focused /var/tmp/dread-validation.sYlCYn/rust/repeat",
+        "exit": 0,
+        "log_sha256": "548f4271f9cbaa766982f45a72c6cd9a838d0b10854d09ad291871bdd11a2551",
+        "raw_run": "rust"
+      },
+      "replay-readers": {
+        "command": "python3 tools/dread-of-night/verify-replays.py /var/tmp/dread-validation.sYlCYn/rust /home/aron/.t3/worktrees/Magic_AI/t3-06e03adf-f11643dc356d28b7/target/debug",
+        "exit": 0,
+        "log_sha256": "e63246009f8422dd3f2eda57b01a14f9a81f4c6f8943796130f544890ff17cb3",
+        "raw_run": "rust"
+      }
+    },
+    "deterministic_recordings_and_projections": true,
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+    "strict_replays": {
+      "companion_checkpoints_verified_in_process": 32,
+      "companion_definitions_content_hashes": [
+        "110eee363e1a3729503cfb535892a96ec21868cc9beb8cf103a6e282f918c260"
+      ],
+      "companion_recordings_verified_in_process": 2,
+      "desktop_inspections_verified": 10,
+      "desktop_perspectives_verified": 272,
+      "engine_source_hash": "3b516b2cb34d1cfbf33b4f58dd34f8c45d0c8763aad8fc4658d351b29c3bbab5",
+      "runner_checkpoints_verified": 136,
+      "runner_recordings_verified": 10,
+      "stock_definitions_content_hash": "83674097761ccf380abcd21212dea9edf1a6742adc4a2f68b1d7c43b2c281c1e",
+      "tampered_payloads_rejected_by_both_readers": [
+        "wrong-black-payment",
+        "stale-source-target",
+        "wrong-second-seat-restored-stats"
+      ]
+    }
+  },
+  "schema": 1,
+  "selected_definitions": {
+    "base": 147,
+    "current": 148
+  }
+}

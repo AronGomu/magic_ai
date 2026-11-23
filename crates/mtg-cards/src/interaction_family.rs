@@ -127,6 +127,27 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             }],
         )
         .expect("valid nonbasic land subtype effect");
+        let dread = "Dread of Night";
+        defs.insert(
+            dread.into(),
+            Definition::Enchantment {
+                cost: ManaCost {
+                    required: [0, 0, 1, 0, 0, 0],
+                    ..Default::default()
+                },
+                static_abilities: Default::default(),
+                enter_triggers: vec![],
+                cast_triggers: vec![],
+            },
+        );
+        defs.set_continuous_effects(
+            dread,
+            vec![StaticEffect {
+                selection: Selection::CreaturesOfAnyColor([Color::White].into()),
+                changes: vec![Change::ModifyStats(-1, -1)],
+            }],
+        )
+        .expect("valid white creature stat modifier");
         let harbinger = "Harbinger of the Seas";
         defs.insert(
             harbinger.into(),
