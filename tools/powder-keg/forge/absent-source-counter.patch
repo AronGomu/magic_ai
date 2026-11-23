@@ -1,0 +1,18 @@
+--- a/forge-game/src/main/java/forge/game/trigger/WrappedAbility.java
++++ b/forge-game/src/main/java/forge/game/trigger/WrappedAbility.java
+@@ -428,6 +428,15 @@
+             if (!decider.isInGame()) {
+                 decider = SpellAbilityEffect.getNewChooser(sa, decider);
+             }
++            if (sa.getApi() == ApiType.PutCounter && "Self".equals(sa.getParam("Defined"))
++                    && "Battlefield".equals(regtrig.getParam("TriggerZones")) && sa.getSubAbility() == null) {
++                final Card source = sa.getHostCard();
++                final Card current = game.getCardState(source, null);
++                if (current == null || !source.equalsWithGameTimestamp(current)
++                        || !current.isInZone(forge.game.zone.ZoneType.Battlefield)) {
++                    return;
++                }
++            }
+             if (!decider.getController().confirmTrigger(this)) {
+                 return;
+             }

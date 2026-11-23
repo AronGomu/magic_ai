@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run authored windows against an unmodified archive of each pinned engine.
+# Run authored windows against an isolated archive of each pinned engine.
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 engine=${1:?provide forge or xmage}
@@ -8,8 +8,8 @@ scope=tools/powder-keg
 class=MagicAiPowderKegTest
 mode=${3:-decline}
 case "$mode" in
-    decline|accept-absent) ;;
-    *) printf 'Expected decline or accept-absent mode\n' >&2; exit 2 ;;
+    decline|accept-absent|corrected) ;;
+    *) printf 'Expected decline, accept-absent, or corrected mode\n' >&2; exit 2 ;;
 esac
 originals=()
 case "$engine" in
@@ -28,6 +28,7 @@ case "$engine" in
         sources=(
             Mage.Sets/src/mage/cards/p/PowderKeg.java
             Mage/src/main/java/mage/abilities/{TriggeredAbilityImpl.java,costs/common/SacrificeSourceCost.java,effects/common/DestroyAllEffect.java}
+            Mage/src/main/java/mage/abilities/effects/common/counter/AddCountersSourceEffect.java
             Mage/src/main/java/mage/filter/predicate/mageobject/ManaValueEqualToCountersSourceCountPredicate.java
             Mage.Tests/src/test/java/org/mage/test/cards/single/{soi/NightSideCMCTest.java,mh2/DauthiVoidwalkerTest.java}
         )
@@ -84,6 +85,14 @@ git -C "$reference" archive "$pin" >"$scratch/source.tar"
 sha256sum <"$scratch/source.tar" >"$out/archive.sha256"
 tar -xf "$scratch/source.tar" -C "$scratch/source"
 (cd "$scratch/source" && sha256sum "${sources[@]}") >"$out/sources.sha256"
+source_manifest="$out/sources.sha256"
+if [[ $mode == corrected ]]; then
+    cp "$scope/$engine/absent-source-counter.patch" "$out/absent-source-counter.patch"
+    sha256sum "$out/absent-source-counter.patch" >"$out/patch.sha256"
+    (cd "$scratch/source" && git apply "$out/absent-source-counter.patch")
+    source_manifest="$out/corrected-sources.sha256"
+    (cd "$scratch/source" && sha256sum "${sources[@]}") >"$source_manifest"
+fi
 adapter="$scratch/source/$module/src/test/java/${package//./\/}/$class.java"
 test ! -e "$adapter"
 install -D -m 644 "$out/adapter.java" "$adapter"
@@ -104,7 +113,7 @@ reports="$scratch/source/$module/target/surefire-reports"
 if [[ -d "$reports" ]]; then
     find "$reports" -maxdepth 1 -name 'TEST-*.xml' -exec cp -t "$out/reports" {} +
 fi
-(cd "$scratch/source" && sha256sum -c "$out/sources.sha256") >"$out/sources-check.log"
+(cd "$scratch/source" && sha256sum -c "$source_manifest") >"$out/sources-check.log"
 if (( status != 0 )); then exit "$status"; fi
 classes="$scratch/source/$module/target/test-classes/${package//./\/}"
 (cd "$classes" && find . -name "$class*.class" -print0 | sort -z | xargs -0 -r sha256sum) >"$out/classes.sha256"

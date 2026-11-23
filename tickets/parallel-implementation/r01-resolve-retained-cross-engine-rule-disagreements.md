@@ -175,10 +175,16 @@ The headless `accept-absent` probe also accepted the extra prompt in both
 seat orders on each pristine reference. All 40 native projections
 matched the archived decline runs after changing only the recorded
 answer in the four affected projections. Accepting therefore has no
-observable game-state effect in these windows. The extra prompt remains
-a difference in the decision trace, and the exact prompt-parity gate
-remains open. Local logs and projections are under
+observable game-state effect in these windows. Local logs and projections are under
 `artifacts/r01-keg-accept-absent-MrkGn3/`.
+
+The corrected reference copies skip the choice when a sole optional
+counter effect requires its original battlefield source and that object
+is gone. Forge and XMage matched all 20 archived Rust projections each,
+including the absence of the prompt in both seat orders. Forge passed 20
+tests and XMage passed 22, including its two unchanged upstream tests.
+Local logs and the exact comparison are under
+`artifacts/r01-keg-corrected-9UrWp0/`.
 
 [Archived comparison](../../docs/coverage/c03/powder-keg/comparison.json) ·
 [Pinned rules](../../data/rules/MagicCompRules-20261106.txt#L2805)
