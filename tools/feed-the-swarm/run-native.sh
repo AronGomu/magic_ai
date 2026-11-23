@@ -1,10 +1,15 @@
 #!/usr/bin/env bash
-# Run the paired windows against unmodified sources at the frozen native pin.
+# Run the paired windows against isolated sources at the frozen native pin.
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 engine=${1:?provide forge or xmage}
 out=$(realpath -m "${2:?provide a fresh output directory}")
 class=MagicAiFeedTheSwarmTest
+mode=${3:-pristine}
+case "$engine:$mode" in
+    forge:pristine|xmage:pristine|xmage:corrected) ;;
+    *) exit 2 ;;
+esac
 case "$engine" in
     forge)
         module=forge-gui-desktop
@@ -75,6 +80,17 @@ tar -xf "$scratch/source.tar" -C "$scratch/source"
 adapter="$scratch/source/$module/src/test/java/${package//./\/}/$class.java"
 test ! -e "$adapter"
 install -D -m 644 "$out/adapter.java" "$adapter"
+source_manifest="$out/sources.sha256"
+corrected=false
+if [[ "$mode" == corrected ]]; then
+    corrected=true
+    patch="$out/destroy-before-life-loss.patch"
+    cp "tools/feed-the-swarm/xmage/destroy-before-life-loss.patch" "$patch"
+    sha256sum "$patch" >"$out/patch.sha256"
+    (cd "$scratch/source" && git apply "$patch")
+    source_manifest="$out/corrected-sources.sha256"
+    (cd "$scratch/source" && sha256sum "${sources[@]}") >"$source_manifest"
+fi
 
 maven="$deps/toolchains/apache-maven-3.9.11/bin/mvn"
 java -version >"$out/java.version" 2>&1
@@ -85,14 +101,14 @@ status=0
     "$maven" -B -ntp -o "-Dmaven.repo.local=$scratch/m2" -pl "$module" -am \
         "-Dtest=$selectors" -Dsurefire.failIfNoSpecifiedTests=false -Djava.awt.headless=true \
         "-Duser.home=$scratch/java-home" "-Djava.io.tmpdir=$scratch/java-tmp" \
-        "-Dmagicai.swarm.input=$out/input.json" "-Dmagicai.swarm.output=$out/projection" \
+        "-Dmagicai.swarm.corrected=$corrected" "-Dmagicai.swarm.input=$out/input.json" "-Dmagicai.swarm.output=$out/projection" \
         test
 ) >"$out/adapter.log" 2>&1 || status=$?
 reports="$scratch/source/$module/target/surefire-reports"
 if [[ -d "$reports" ]]; then
     find "$reports" -maxdepth 1 -name 'TEST-*.xml' -exec cp -t "$out/reports" {} +
 fi
-(cd "$scratch/source" && sha256sum -c "$out/sources.sha256") >"$out/sources-check.log"
+(cd "$scratch/source" && sha256sum -c "$source_manifest") >"$out/sources-check.log"
 if (( status != 0 )); then exit "$status"; fi
 classes="$scratch/source/$module/target/test-classes/${package//./\/}"
 (cd "$classes" && find . -name "$class*.class" -print0 | sort -z | xargs -0 -r sha256sum) >"$out/classes.sha256"

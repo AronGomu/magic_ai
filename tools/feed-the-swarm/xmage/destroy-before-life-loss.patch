@@ -1,0 +1,11 @@
+--- a/Mage.Sets/src/mage/cards/f/FeedTheSwarm.java
++++ b/Mage.Sets/src/mage/cards/f/FeedTheSwarm.java
+@@ -75,6 +75,7 @@
+             return false;
+         }
+-        player.loseLife(permanent.getManaValue(), game, source, false);
++        int manaValue = permanent.getManaValue();
+         permanent.destroy(source, game, false);
++        player.loseLife(manaValue, game, source, false);
+         return true;
+     }

@@ -13,10 +13,13 @@ import mage.constants.CardType;
 import mage.constants.PhaseStep;
 import mage.constants.RangeOfInfluence;
 import mage.constants.Zone;
+import mage.constants.WatcherScope;
 import mage.game.Game;
+import mage.game.events.GameEvent;
 import mage.game.permanent.Permanent;
 import mage.game.stack.Spell;
 import mage.target.Target;
+import mage.watchers.Watcher;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
@@ -68,6 +71,24 @@ public class MagicAiFeedTheSwarmTest extends CardTestPlayerBase {
                     for (int seat = 0; seat < 2; seat++) rows.add(new Object[] {row.get("name").getAsString(), row, seat});
                 });
         return rows;
+    }
+
+    public static final class LifeLossTrace extends Watcher {
+        private final UUID caster;
+        private final UUID target;
+        private final List<Zone> targetZones = new ArrayList<>();
+
+        LifeLossTrace(UUID caster, UUID target) {
+            super(WatcherScope.GAME);
+            this.caster = caster;
+            this.target = target;
+        }
+
+        @Override public void watch(GameEvent event, Game game) {
+            if (event.getType() == GameEvent.EventType.LOST_LIFE && caster.equals(event.getPlayerId())) {
+                targetZones.add(game.getState().getZone(target));
+            }
+        }
     }
 
     private class Observer extends TestPlayer {
@@ -163,6 +184,7 @@ public class MagicAiFeedTheSwarmTest extends CardTestPlayerBase {
                     .filter(card -> card.getControllerId().equals(opponent.getId()) && field("target").equals(card.getName()))
                     .findFirst().orElseThrow(AssertionError::new);
             targetId = target.getId();
+            game.getState().addWatcher(new LifeLossTrace(caster.getId(), targetId));
             targetStamp = target.getZoneChangeCounter(game);
             assertEquals(window.get("mana_value").getAsInt(), target.getManaValue());
         });
@@ -214,6 +236,16 @@ public class MagicAiFeedTheSwarmTest extends CardTestPlayerBase {
         assertEquals(20 - window.get("life_loss").getAsInt(), end.getAsJsonArray("life").get(0).getAsInt());
         assertEquals("Battlefield".equals(field("destination")), end.get("same_target").getAsBoolean());
         assertEquals("regeneration".equals(field("name")), end.get("target_tapped").getAsBoolean());
+        List<Zone> observedZones = currentGame.getState().getWatcher(LifeLossTrace.class).targetZones;
+        if (window.get("life_loss").getAsInt() == 0) {
+            assertTrue(observedZones.isEmpty());
+        } else {
+            Zone expectedZone = Boolean.getBoolean(IO + "corrected")
+                    ? currentGame.getState().getZone(targetId) : Zone.BATTLEFIELD;
+            assertEquals(Arrays.asList(expectedZone), observedZones);
+        }
+        System.out.println("MagicAI life-loss target zone " + field("name") + "-" + (seat == 0 ? "One" : "Two")
+                + " " + observedZones);
         result.add("final", end);
         Files.write(Paths.get(System.getProperty(IO + "output"),
                 field("name") + (seat == 0 ? "-One.json" : "-Two.json")), JSON.toJson(result).getBytes(StandardCharsets.UTF_8));
