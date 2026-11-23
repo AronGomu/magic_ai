@@ -457,16 +457,29 @@ fn search(
                 .map_or(&prompt.cost, |reserve| &reserve.total)
                 .clone()
         };
-        if budget
-            .spend(if cost.has_hybrid() { 1024 } else { 6 })
-            .is_err()
-        {
-            break;
-        }
-        if prompt.delve.is_none()
-            && !escape_needs_cards
-            && let Some(payment) = cost.mana_payment(prompt.available)
-        {
+        let pooled = prompt.available.into_iter().map(u64::from).sum::<u64>();
+        let needed = u64::from(cost.generic)
+            + cost
+                .required
+                .into_iter()
+                .chain(cost.hybrid)
+                .chain(cost.phyrexian)
+                .map(u64::from)
+                .sum::<u64>();
+        // The ordinary allocation pays every symbol with mana. A partial
+        // pool cannot succeed, so reserve the matching budget for real candidates.
+        let payment = if prompt.delve.is_none() && !escape_needs_cards && pooled >= needed {
+            if budget
+                .spend(if cost.has_hybrid() { 1024 } else { 6 })
+                .is_err()
+            {
+                break;
+            }
+            cost.mana_payment(prompt.available)
+        } else {
+            None
+        };
+        if let Some(payment) = payment {
             let payment = reservation.map_or(payment, |reserve| reserve.activation_payment);
             let mut action = action.clone();
             if let Some(cards) = escape_exiles {
@@ -496,20 +509,12 @@ fn search(
             (source.cost == ManaActivationCost::Tap || escape_needs_cards)
                 && source.damage_controller == 0
         };
-        let potential = prompt.available.into_iter().map(u64::from).sum::<u64>()
+        let potential = pooled
             + prompt
                 .mana_sources
                 .iter()
                 .filter(usable)
                 .map(|source| u64::from(source.amount))
-                .sum::<u64>();
-        let needed = u64::from(cost.generic)
-            + cost
-                .required
-                .into_iter()
-                .chain(cost.hybrid)
-                .chain(cost.phyrexian)
-                .map(u64::from)
                 .sum::<u64>();
         if potential < needed {
             continue;

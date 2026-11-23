@@ -162,3 +162,41 @@ fn ashiok_blocks_opposing_fetch_but_allows_a_search_caused_by_its_controller() {
         channel.replay_to("ASHIOK_EVIDENCE_DIR");
     }
 }
+
+#[test]
+fn generalist_funds_ashiok_with_three_untapped_lands() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    for caster in [Player::One, Player::Two] {
+        let mut objects = vec![
+            object(ASHIOK, caster, Hand),
+            object("Swamp", caster, Battlefield),
+            object("Underground Sea", caster, Battlefield),
+            object("Island", caster, Battlefield),
+        ];
+        for owner in [caster, caster.opponent()] {
+            objects.extend((0..56).map(|_| object("Island", owner, Library)));
+        }
+        let mut session = Fixture::new(
+            &defs,
+            &format!("ashiok-{caster:?}-generalist-funding"),
+            caster,
+            [20; 2],
+            objects,
+        );
+        session.0.controls[caster.index()] = Control::Bot;
+        session.0.advance().unwrap();
+        let view = session.view(caster);
+        assert_eq!(
+            view.stack.len(),
+            1,
+            "expected an Ashiok cast for {caster:?}"
+        );
+        assert_eq!(view.stack[0].controller, caster);
+        assert!(
+            view.state
+                .public_objects
+                .iter()
+                .any(|card| card.card == ASHIOK && card.zone == Stack)
+        );
+    }
+}

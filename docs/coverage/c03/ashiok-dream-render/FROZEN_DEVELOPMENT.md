@@ -43,3 +43,23 @@ done
 All processes ran headlessly. This uses the explicit development admission
 path. Production admission, manual client acceptance, and qualified
 campaign verification remain open.
+
+## Funding follow-up
+
+Stern Scolding did not appear in either seat's hand in the original
+recording. Ashiok did. At decision 395 of game three, Seat One held
+Ashiok and had three usable lands in an empty-stack main phase. The
+recorded Generalist passed at the configured 10,000 work units. A
+reconstruction from the recording found the staged cast at 20,000.
+
+The funding planner now avoids charging for hybrid matching before the
+pool can cover all mana symbols. Full candidate pools still use the
+same exact allocation and validation. A paired-seat regression uses
+three untapped lands and populated libraries, then confirms the
+ordinary Generalist casts Ashiok through Session.
+
+At the reconstructed checkpoint, the updated planner produces the
+same three-land cast at the configured 10,000-unit budget. It spends
+2,379 units. The original and updated probe logs and probe source
+are retained alongside the original recording. The original recording
+still verifies with its retained binary.
