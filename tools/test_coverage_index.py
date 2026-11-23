@@ -32,11 +32,11 @@ class CoverageIndexTests(unittest.TestCase):
     def test_definition_membership_review_and_qualification_are_independent(self):
         report = build()
         self.assertEqual(report, build())
-        self.assertEqual(report['counts']['turn_definitions'], 199)
+        self.assertEqual(report['counts']['turn_definitions'], 200)
         # Pin the exact live catalogue membership, independently of historical receipts.
         registered = sorted(r['name'] for r in report['cards'] if r['definition_registered'])
         self.assertEqual(hashlib.sha256(json.dumps(registered, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest(),
-                         '4071d386dbf4b0279ecc7cbc485385e84748896c84af07d44c448beaa37c3d6a')
+                         '09119e368ca5e2a6b94e12cb79c955d1017bdb589a788d828c2bbd0a843e5052')
         for module in ('damage_family', 'cantrip_family', 'graveyard_lands_family',
                        'spells_tokens_family', 'interaction_family', 'combat_family',
                        'delver_family', 'brazen_borrower_family', 'chandra_family', 'bilbo_family',
@@ -61,6 +61,11 @@ class CoverageIndexTests(unittest.TestCase):
         self.assertEqual(technique['oracle_id'], 'd92714c0-4e22-47f9-a4d4-405894e734d0')
         self.assertEqual(technique['bulk_oracle_matches'], [technique['oracle_id']])
         self.assertFalse(technique['whole_card_or_deck_certified'])
+        snapcaster = cards['Snapcaster Mage']
+        self.assertTrue(snapcaster['definition_registered'])
+        self.assertEqual(snapcaster['oracle_id'], '2bb2eda7-3b38-4c56-870f-c3218a1056f5')
+        self.assertEqual(snapcaster['bulk_oracle_matches'], [snapcaster['oracle_id']])
+        self.assertFalse(snapcaster['whole_card_or_deck_certified'])
         therapy = cards['Cabal Therapy']
         self.assertTrue(therapy['definition_registered'])
         self.assertEqual(therapy['bulk_oracle_matches'], ['018107d1-ebf7-4657-bc91-c8374af55cc5'])

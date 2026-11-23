@@ -42,12 +42,32 @@ pub(super) fn require_cast_origin(
         (object.zone == Zone::Exile && s.adventure_permissions.get(&card) == Some(&actor))
             || has_play_origin(s, actor, object)
             || from_own_graveyard(defs, s, actor, object)
+            || mana_flashback(defs, s, actor, card)
             || graveyard_cast::permits(defs, s, actor, card, None)?
     };
     if !permitted {
         return Err(Error::IllegalObject);
     }
     prohibitions::check_cast(defs, s, object.zone)
+}
+
+/// Ordinary priority casts can use the granted alternative cost. Casts offered
+/// by a resolving effect use that effect's independent permission.
+pub(super) fn mana_flashback(
+    defs: &Definitions,
+    s: &Snapshot,
+    actor: Player,
+    card: ObjectId,
+) -> bool {
+    s.resolving.is_none()
+        && s.mana_flashback.contains(&card)
+        && s.state.objects.get(&card).is_some_and(|object| {
+            object.zone == Zone::Graveyard
+                && object.owner == actor
+                && object.is_card()
+                && s.state.faces(object).definition(defs).mana_cost().is_some()
+                && characteristics::is_instant_or_sorcery(defs, &s.state, card)
+        })
 }
 
 pub(super) fn from_own_graveyard(

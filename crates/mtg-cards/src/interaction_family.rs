@@ -10,6 +10,29 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
         std::sync::OnceLock::new();
     FAMILY.get_or_init(|| {
         let mut defs = Definitions::default();
+        let snapcaster = "Snapcaster Mage";
+        defs.insert(
+            snapcaster.into(),
+            Definition::Creature {
+                additional_types: Default::default(),
+                cost: ManaCost {
+                    generic: 1,
+                    required: [0, 1, 0, 0, 0, 0],
+                    ..Default::default()
+                },
+                stats: Stats::Fixed {
+                    power: 2,
+                    toughness: 1,
+                },
+                keywords: [Keyword::Flash].into(),
+                abilities: CreatureAbilities {
+                    enter_triggers: vec![EntryTrigger::Targeted(Effect::GrantManaFlashback)],
+                    ..Default::default()
+                },
+            },
+        );
+        defs.set_creature_subtypes(snapcaster, ["Human".into(), "Wizard".into()])
+            .expect("Snapcaster Mage is a creature");
         defs.insert(
             "Cabal Therapy".into(),
             Definition::TargetedSpell {

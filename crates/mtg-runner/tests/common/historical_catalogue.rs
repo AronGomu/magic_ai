@@ -18,6 +18,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Chandra, Chill of Compliance",
         "Consider",
         "Shredder's Technique",
+        "Snapcaster Mage",
         "Counterbalance",
         "Cursed Totem",
         "Dark Matter Manipulator",

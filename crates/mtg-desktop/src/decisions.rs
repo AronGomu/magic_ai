@@ -1420,6 +1420,20 @@ impl Form {
                             } else {
                                 group
                             }
+                        } else if matches!(
+                            query,
+                            Query::TargetedCast(_)
+                                | Query::SpellCast(_)
+                                | Query::Modal(_)
+                                | Query::TieredCast(_)
+                                | Query::SplitCast(_)
+                                | Query::DividedDamage(_)
+                        ) && frame
+                            .game
+                            .as_ref()
+                            .is_some_and(|view| view.mana_flashback.contains(id))
+                        {
+                            "Flashback"
                         } else {
                             group
                         };
@@ -2417,13 +2431,18 @@ impl Form {
                 )
             }
             Prompt::TriggerTarget(p) => {
-                ui.heading("Triggered ability target");
+                let effect = match &p.ability.kind {
+                    SpellKind::PendingTargetedTrigger { effect, .. } => Some(effect),
+                    _ => None,
+                };
+                ui.heading(if effect == Some(&Effect::GrantManaFlashback) {
+                    "Choose a card to give flashback"
+                } else {
+                    "Triggered ability target"
+                });
                 if matches!(
-                    p.ability.kind,
-                    SpellKind::PendingTargetedTrigger {
-                        effect: Effect::ExileGraveyardCard,
-                        ..
-                    }
+                    effect,
+                    Some(Effect::ExileGraveyardCard | Effect::GrantManaFlashback)
                 ) {
                     for object in frame.game.iter().flat_map(|g| &g.state.public_objects) {
                         let choice = Target::Object(object.id);

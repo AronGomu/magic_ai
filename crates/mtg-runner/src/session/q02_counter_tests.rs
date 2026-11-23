@@ -144,6 +144,8 @@ mod shredders_technique;
 mod silent_gravestone;
 #[path = "sink_into_stupor_tests.rs"]
 mod sink_into_stupor;
+#[path = "snapcaster_mage_tests.rs"]
+mod snapcaster_mage;
 #[path = "snuff_out_tests.rs"]
 mod snuff_out;
 #[path = "soul_guide_lantern_tests.rs"]

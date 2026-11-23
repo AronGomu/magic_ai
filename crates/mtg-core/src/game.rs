@@ -280,6 +280,7 @@ pub enum Effect {
         amount: u32,
     },
     ReturnGraveyardSpell,
+    GrantManaFlashback,
     ReturnOwnGraveyardSpellWithMana {
         color: Color,
     },
@@ -975,6 +976,8 @@ pub struct Snapshot {
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     spell_graveyard_exile: BTreeMap<ObjectId, SpellGraveyardExile>,
     #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
+    mana_flashback: BTreeSet<ObjectId>,
+    #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
     flashback_spells: BTreeSet<ObjectId>,
     /// Creatures that have not been controlled since their controller's most recent turn began.
     #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
@@ -1012,6 +1015,9 @@ pub struct Snapshot {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct View {
+    /// Public graveyard cards granted flashback equal to their mana cost this turn.
+    #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
+    pub mana_flashback: BTreeSet<ObjectId>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub attack_debuffs: Vec<AttackDebuff>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
@@ -1771,6 +1777,7 @@ impl<'a> Game<'a> {
                 exile_play_permissions: vec![],
                 adventure_permissions: Default::default(),
                 spell_graveyard_exile: Default::default(),
+                mana_flashback: Default::default(),
                 flashback_spells: Default::default(),
                 named_card: None,
                 tap_unready: BTreeSet::new(),
@@ -1825,6 +1832,7 @@ impl<'a> Game<'a> {
             })
             .collect();
         View {
+            mana_flashback: self.snapshot.mana_flashback.clone(),
             attack_debuffs: self.snapshot.attack_debuffs.clone(),
             emblems: self.snapshot.emblems.clone(),
             damage_prevention: self.snapshot.damage_prevention.clone(),
@@ -2816,6 +2824,12 @@ impl<'a> Game<'a> {
                                             );
                                         }
                                     }
+                                    Effect::GrantManaFlashback => {
+                                        let Target::Object(id) = target else {
+                                            unreachable!()
+                                        };
+                                        s.mana_flashback.insert(id);
+                                    }
                                     Effect::ReturnGraveyardSpell
                                     | Effect::ReturnOwnGraveyardSpellWithMana { .. } => {
                                         let Target::Object(id) = target else {
@@ -3365,7 +3379,8 @@ fn spell_target(
                     && s.state.objects[&id].controller != source.controller
             }
             (
-                Effect::ReturnOwnGraveyardSpellWithMana { .. }
+                Effect::GrantManaFlashback
+                | Effect::ReturnOwnGraveyardSpellWithMana { .. }
                 | Effect::MayPutOwnGraveyardSpellOnLibraryTop,
                 Target::Object(id),
             ) => {
@@ -3516,7 +3531,8 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
         Effect::ReturnLegendaryCreature => matches!(target, Target::Object(id)
             if creature_stats(definitions, &s.state, id).is_some()
             && s.state.objects.get(&id).is_some_and(|o| continuous::current(definitions,&s.state,id).map(|v|v.supertypes.contains("Legendary")).unwrap_or_else(||definitions.is_legendary(&o.card)))),
-        Effect::ReturnGraveyardSpell
+        Effect::GrantManaFlashback
+        | Effect::ReturnGraveyardSpell
         | Effect::ReturnOwnGraveyardSpellWithMana { .. }
         | Effect::MayPutOwnGraveyardSpellOnLibraryTop => {
             matches!(target, Target::Object(id) if s.state.objects.get(&id).is_some_and(|o| {
