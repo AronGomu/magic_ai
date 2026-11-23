@@ -158,7 +158,7 @@ preserve the adapter failures when it did not recognize the chooser labels.
 The Steam Vents comparison reproduces the Soporific Springs discrepancy
 in both seats. Pinned XMage still offers the two-life payment. Rust and
 pinned Forge enter Steam Vents untapped as a Mountain without that choice.
-The shared discrepancy remains open for disposition.
+The shared correction is recorded under Registered Blood Moon entry and restoration below.
 [Validation and comparison](../../docs/coverage/c03/steam-vents/REPORT.md)
 
 ## Ethereal Forager after source departure
@@ -188,8 +188,22 @@ Sanctuary untapped under Blood Moon and omit its trigger.
 
 The six XMage differences are confined to the first entry checkpoints.
 Subtypes, ability restoration and fresh entry after removal agree in
-the authored comparisons. The pinned-reference disposition remains open
-under CR 305.7 and 614.12.
+the authored comparisons. The isolated XMage correction projects the
+entering land through the existing type-changing effects before checking
+whether it still has the printed entry replacement under CR 305.7 and
+614.12. All eight authored projections now match Rust and Forge, with
+changes confined to the six entry differences. The upstream regression
+suite passed nine cases after two obsolete tapped-entry assertions were
+updated in the isolated copy. Its pre-existing Madblind Mountain skip
+remains. The first run and its setup crash are preserved separately.
+
+[Correction](../../tools/blood-moon/xmage/prospective-land-entry.patch) ·
+[Comparison verifier](../../artifacts/r01-moon-entry-SFvbCQ/verify.py)
+
+The Harbinger runner uses the same correction. All six paired-seat
+projections now match Rust and Forge, including both timestamp orders
+with Blood Moon. All 15 executed XMage tests passed, with the same
+Madblind Mountain skip. [Harbinger comparison verifier](../../artifacts/r01-harbinger-entry-tVitrk/verify.py)
 [Validation](../../docs/coverage/c03/blood-moon/REPORT.md) ·
 [Exact differences](../../docs/coverage/c03/blood-moon/comparison.json)
 

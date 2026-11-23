@@ -1,0 +1,48 @@
+--- a/Mage/src/main/java/mage/abilities/effects/EntersBattlefieldEffect.java
++++ b/Mage/src/main/java/mage/abilities/effects/EntersBattlefieldEffect.java
+@@ -10,6 +10,7 @@
+ import mage.game.Game;
+ import mage.game.events.GameEvent;
+ import mage.game.events.GameEvent.EventType;
++import mage.game.permanent.Permanent;
+ import mage.game.stack.Spell;
+ import mage.game.stack.StackObject;
+ import mage.players.Player;
+@@ -84,7 +85,26 @@
+     @Override
+     public boolean applies(GameEvent event, Ability source, Game game) {
+         return event.getTargetId().equals(source.getSourceId())
++                && hasProspectiveLandAbility(event, source, game)
+                 && (condition == null || condition.apply(game, source));
++    }
++
++    private boolean hasProspectiveLandAbility(GameEvent event, Ability source, Game game) {
++        Permanent entrant = game.getPermanentEntering(event.getTargetId());
++        if (entrant == null || !entrant.isLand(game)) {
++            return true;
++        }
++
++        // Rule 614.12 uses the continuous effects already applying on the
++        // battlefield to determine which abilities an entering land would have.
++        Game preview = game.createSimulationForPlayableCalc();
++        Permanent prospective = entrant.copy();
++        preview.getPermanentsEntering().remove(prospective.getId());
++        preview.getBattlefield().addPermanent(prospective);
++        preview.setZone(prospective.getId(), Zone.BATTLEFIELD);
++        preview.applyEffects();
++        return prospective.getAbilities(preview).stream()
++                .anyMatch(ability -> ability.getId().equals(source.getId()));
+     }
+
+     @Override
+--- a/Mage/src/main/java/mage/game/GameImpl.java
++++ b/Mage/src/main/java/mage/game/GameImpl.java
+@@ -237,7 +237,7 @@
+         this.mulligan = game.mulligan.copy();
+
+         this.attackOption = game.attackOption;
+-        this.gameOptions = game.gameOptions.copy();
++        this.gameOptions = game.getOptions().copy();
+         this.startMessage = game.startMessage;
+
+         this.scopeRelevant = game.scopeRelevant;
