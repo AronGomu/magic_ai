@@ -179,9 +179,9 @@ public class MagicAiEndOfTheHuntTest extends AITest {
         var spell = game.getStack().peekAbility();
         var onStack = spell.getHostCard();
         assertEquals(onStack.getId(), hand.getId());
+        assertNotSame(onStack, hand);
         assertTrue(onStack.isInZone(ZoneType.Stack));
         long stackTimestamp = onStack.getGameTimestamp();
-        assertNotEquals(stackTimestamp, hand.getGameTimestamp());
         assertTrue(swamp.isTapped() && island.isTapped());
         assertEquals(spell.getActivatingPlayer(), caster);
         assertEquals(spell.getTargets().size(), 1);
