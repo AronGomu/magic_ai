@@ -40,6 +40,8 @@ mod dark_matter_manipulator;
 mod daze_windows;
 #[path = "delver_tests.rs"]
 mod delver;
+#[path = "dismember_tests.rs"]
+mod dismember;
 #[path = "dread_of_night_tests.rs"]
 mod dread_of_night;
 #[path = "drown_in_the_loch_tests.rs"]

@@ -291,6 +291,22 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         );
         defs.insert(
+            "Dismember".into(),
+            Definition::TargetedSpell {
+                cost: ManaCost {
+                    generic: 1,
+                    phyrexian: [0, 0, 2, 0, 0],
+                    ..Default::default()
+                },
+                timing: SpellTiming::Instant,
+                effect: Effect::ChangeCharacteristics {
+                    target_type: Some(CardType::Creature),
+                    changes: vec![layers::Change::ModifyStats(-5, -5)],
+                    duration: continuous::Duration::UntilCleanup,
+                },
+            },
+        );
+        defs.insert(
             "Hurkyl's Recall".into(),
             Definition::TargetedSpell {
                 cost: ManaCost {
