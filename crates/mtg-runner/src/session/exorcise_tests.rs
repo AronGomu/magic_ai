@@ -46,3 +46,47 @@ fn exorcise_checks_each_target_domain_in_both_seats() {
         }
     }
 }
+
+#[test]
+fn exorcise_rechecks_power_after_dismember() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    for actor in [Player::One, Player::Two] {
+        let opponent = actor.opponent();
+        let mut game = Fixture::new(
+            &defs,
+            &format!("exorcise-power-recheck-{actor:?}"),
+            actor,
+            [20; 2],
+            vec![
+                object("Exorcise", actor, Hand),
+                object("Plains", actor, Battlefield),
+                object("Plains", actor, Battlefield),
+                object("Hogaak, Arisen Necropolis", opponent, Battlefield),
+                object("Dismember", opponent, Hand),
+                object("Swamp", opponent, Battlefield),
+                object("Swamp", opponent, Battlefield),
+                object("Swamp", opponent, Battlefield),
+            ],
+        );
+        let target = Target::Object(Id(4));
+        game.act(staged(
+            cast(1, target, [2, 0, 0, 0, 0, 0]),
+            vec![use_mana(2, Mana::White), use_mana(3, Mana::White)],
+        ));
+        game.pass();
+        game.act(staged(
+            cast(5, target, [0, 0, 3, 0, 0, 0]),
+            (6..=8)
+                .map(|source| use_mana(source, Mana::Black))
+                .collect(),
+        ));
+        game.pair();
+        assert_eq!(game.view(actor).characteristics[&Id(4)].stats, Some((3, 3)));
+        game.pair();
+        let view = game.view(actor);
+        assert!(view.stack.is_empty());
+        assert_eq!(public(&view, "Exorcise", Graveyard), 1);
+        assert_eq!(public(&view, "Hogaak, Arisen Necropolis", Battlefield), 1);
+        game.replay_to("EXORCISE_EVIDENCE_DIR");
+    }
+}
