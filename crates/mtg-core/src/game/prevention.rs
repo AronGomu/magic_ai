@@ -77,6 +77,8 @@ pub(super) struct Source {
     lifelink: bool,
     deathtouch: bool,
     unpreventable: bool,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    counters: BTreeMap<crate::CounterKind, u16>,
 }
 impl Source {
     pub(super) fn object(defs: &Definitions, s: &Snapshot, id: ObjectId) -> Self {
@@ -85,6 +87,7 @@ impl Source {
             object: id,
             qualities: targeting::SourceQualities::object(defs, &s.state, id),
             controller: object.controller,
+            counters: object.counters.clone(),
             lifelink: combat::has_keyword(defs, &s.state, id, Keyword::Lifelink),
             deathtouch: combat::has_keyword(defs, &s.state, id, Keyword::Deathtouch),
             unpreventable: object.zone == Zone::Battlefield
@@ -96,6 +99,10 @@ impl Source {
                     }),
         }
     }
+    pub(super) fn counter_count(&self, kind: crate::CounterKind) -> u16 {
+        self.counters.get(&kind).copied().unwrap_or(0)
+    }
+
     pub(super) fn spell(defs: &Definitions, s: &Snapshot, spell: &Spell) -> Self {
         let id = spell.kind.source().unwrap_or(spell.object);
         if s.state.objects.contains_key(&id) {
@@ -119,6 +126,7 @@ impl Source {
                 targeting::SourceQualities::card(defs, card)
             }),
             controller: spell.controller,
+            counters: BTreeMap::new(),
             lifelink: false,
             deathtouch: false,
             unpreventable: false,

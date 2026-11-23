@@ -166,6 +166,8 @@ mod snuff_out;
 mod soul_guide_lantern;
 #[path = "spell_pierce_tests.rs"]
 mod spell_pierce;
+#[path = "sphere_of_annihilation_tests.rs"]
+mod sphere_of_annihilation;
 #[path = "steam_vents_tests.rs"]
 mod steam_vents;
 #[path = "strategic_betrayal_tests.rs"]

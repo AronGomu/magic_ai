@@ -310,6 +310,7 @@ pub enum StaticAbility {
         additions: PermanentCopyAdditions,
     },
     Sunburst,
+    EnterWithCountersEqualToX(crate::CounterKind),
     EnterWithCounters {
         kind: crate::CounterKind,
         count: u16,

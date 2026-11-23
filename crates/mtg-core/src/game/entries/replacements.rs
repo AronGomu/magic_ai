@@ -323,6 +323,7 @@ fn options(
                     | StaticAbility::EnterWithCounters { .. }
                     | StaticAbility::ChooseCreatureTypeOnEntry
                     | StaticAbility::Sunburst
+                    | StaticAbility::EnterWithCountersEqualToX(_)
             )
         })
     {
@@ -554,6 +555,25 @@ fn options(
                 format!("Enter with {count} {} counters", kind.label()),
                 Change::Counters { kind, count },
             ),
+            StaticAbility::EnterWithCountersEqualToX(kind) => {
+                let Some(resolution) = s
+                    .resolving
+                    .as_ref()
+                    .filter(|r| Some(r.spell.object) == entry.source)
+                else {
+                    continue;
+                };
+                let SpellKind::VariableArtifact { x, .. } = resolution.spell.kind else {
+                    continue;
+                };
+                if x == 0 {
+                    continue;
+                }
+                (
+                    format!("Enter with {x} {} counters", kind.label()),
+                    Change::Counters { kind, count: x },
+                )
+            }
             StaticAbility::Sunburst => {
                 // CR 702.44: read the cost of the resolving spell and ignore
                 // type-changing effects when selecting the kind of counter.

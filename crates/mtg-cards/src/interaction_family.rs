@@ -589,6 +589,32 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                 ability: None,
             },
         );
+        let sphere = "Sphere of Annihilation";
+        defs.insert(
+            sphere.into(),
+            Definition::VariableArtifact {
+                cost: ManaCost {
+                    required: [0, 0, 1, 0, 0, 0],
+                    ..Default::default()
+                },
+                static_abilities: [StaticAbility::EnterWithCountersEqualToX(
+                    mtg_core::CounterKind::Void,
+                )]
+                .into(),
+            },
+        );
+        defs.set_phase_watchers(
+            sphere,
+            vec![PhaseWatcher {
+                event: PhaseEvent::Upkeep,
+                ability: PhaseAbility::Instructions(vec![
+                    Instruction::ExileSourceAndCreatureOrPlaneswalkerObjectsUpToCounters(
+                        mtg_core::CounterKind::Void,
+                    ),
+                ]),
+            }],
+        )
+        .expect("valid upkeep trigger");
         let ratchet_bomb = "Ratchet Bomb";
         defs.insert(
             ratchet_bomb.into(),

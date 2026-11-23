@@ -81,6 +81,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Powder Keg",
         "Prismatic Vista",
         "Ratchet Bomb",
+        "Sphere of Annihilation",
         "Prismari Charm",
         "Pyroclasm",
         "Red Elemental Blast",

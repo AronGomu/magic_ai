@@ -178,6 +178,7 @@ pub enum Instruction {
     },
     /// Exile the original battlefield source and the current graveyard cards in one event.
     ExileSourceAndAllGraveyards,
+    ExileSourceAndCreatureOrPlaneswalkerObjectsUpToCounters(crate::CounterKind),
     /// The affected player chooses one of their current creatures, if any,
     /// and exiles it together with the cards in their graveyard.
     ExileCreatureAndGraveyard {
@@ -2225,6 +2226,34 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                         zones::graveyard_cards(s, None).filter(|id| s.state.objects[id].is_card()),
                     )
                     .collect();
+                zones::move_batch(defs, s, &objects, Zone::Exile)?;
+                None
+            }
+            Some(Instruction::ExileSourceAndCreatureOrPlaneswalkerObjectsUpToCounters(kind)) => {
+                let spell = &s.resolving.as_ref().unwrap().spell;
+                let source = spell.kind.source();
+                let count =
+                    u32::from(prevention::Source::spell(defs, s, spell).counter_count(kind));
+                let objects = s
+                    .state
+                    .objects
+                    .values()
+                    .filter(|object| {
+                        if object.zone == Zone::Battlefield && source == Some(object.id) {
+                            return true;
+                        }
+                        if object.zone != Zone::Battlefield
+                            && !(object.zone == Zone::Graveyard && object.is_card())
+                        {
+                            return false;
+                        }
+                        let types = continuous::types(defs, &s.state, object.id);
+                        (types.contains(&CardType::Creature)
+                            || types.contains(&CardType::Planeswalker))
+                            && s.mana_value(defs, object) <= count
+                    })
+                    .map(|object| object.id)
+                    .collect::<Vec<_>>();
                 zones::move_batch(defs, s, &objects, Zone::Exile)?;
                 None
             }
