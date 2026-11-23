@@ -26,5 +26,22 @@ under `artifacts/cabal-ritual-EbRS8e`, alongside the initial compiler
 failure that identified the continuous evaluator's exhaustive condition
 match. The corrected run is under `artifacts/cabal-ritual-OaHVxb`.
 
-Pinned native comparisons, Generalist sequencing, desktop acceptance,
+Pinned native comparisons, desktop acceptance,
 independent review, and production qualification remain open.
+
+## Generalist sequencing
+
+The Generalist recognizes the same-color threshold branches from the
+registered instructions. It uses the controller's public graveyard
+count to project output and considers a follow-up creature or
+planeswalker in its own main phase. The engine still rechecks
+threshold when the spell resolves.
+
+Both seats held Cabal Ritual at six cards when the only follow-up
+cost five mana. At seven, both staged the Ritual cast and spent
+all five black mana on the fixture creature. The four sequencing
+recordings and eight rules recordings verified. The validation
+logs and recordings are under `artifacts/cabal-ritual-generalist-EfzCkw`.
+
+This heuristic considers a single follow-up. It does not forecast a
+response that changes the graveyard or plan chains of mana spells.

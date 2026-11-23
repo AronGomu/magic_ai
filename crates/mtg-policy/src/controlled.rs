@@ -358,7 +358,7 @@ pub struct ControlledPolicy {
     land_effects: std::collections::BTreeMap<String, Effect>,
     graveyard_sweep_taps: std::collections::BTreeSet<String>,
     legendary: std::collections::BTreeSet<String>,
-    mana_producing_spells: std::collections::BTreeMap<String, (Mana, u16)>,
+    mana_producing_spells: std::collections::BTreeMap<String, ManaProduction>,
     nonbasic_damage: std::collections::BTreeMap<String, u16>,
     artifact_sweeps: std::collections::BTreeSet<String>,
     life_cost_creature_sweeps: std::collections::BTreeSet<String>,
@@ -378,6 +378,89 @@ pub struct ControlledPolicy {
     creature_removal: std::collections::BTreeSet<String>,
     creature_or_planeswalker_removal: std::collections::BTreeSet<String>,
 }
+#[derive(Clone, Copy)]
+enum ManaProduction {
+    Fixed(Mana, u16),
+    GraveyardThreshold {
+        mana: Mana,
+        minimum: usize,
+        satisfied: u16,
+        otherwise: u16,
+    },
+}
+
+impl ManaProduction {
+    fn from_instructions(instructions: &[Instruction]) -> Option<Self> {
+        match instructions {
+            [Instruction::AddMana { mana, amount }] => Some(Self::Fixed(*mana, *amount)),
+            [
+                Instruction::Conditional {
+                    condition: Condition::ControllerGraveyardCards { minimum },
+                    satisfied,
+                    otherwise,
+                },
+            ] => match (satisfied.as_slice(), otherwise.as_slice()) {
+                (
+                    [
+                        Instruction::AddMana {
+                            mana,
+                            amount: satisfied,
+                        },
+                    ],
+                    [
+                        Instruction::AddMana {
+                            mana: other_mana,
+                            amount: otherwise,
+                        },
+                    ],
+                ) if mana == other_mana => Some(Self::GraveyardThreshold {
+                    mana: *mana,
+                    minimum: *minimum,
+                    satisfied: *satisfied,
+                    otherwise: *otherwise,
+                }),
+                _ => None,
+            },
+            _ => None,
+        }
+    }
+
+    fn project(self, view: &View, budget: &mut WorkBudget) -> Result<(Mana, u16), String> {
+        Ok(match self {
+            Self::Fixed(mana, amount) => (mana, amount),
+            Self::GraveyardThreshold {
+                mana,
+                minimum,
+                satisfied,
+                otherwise,
+            } => {
+                budget.spend(view.state.public_objects.len() as u64)?;
+                let count = view
+                    .state
+                    .public_objects
+                    .iter()
+                    .filter(|card| {
+                        card.zone == mtg_core::Zone::Graveyard
+                            && card.owner == view.state.actor
+                            && !card.token
+                            && !card.spell_copy
+                            && !card.card_copy
+                    })
+                    .take(minimum)
+                    .count();
+                (
+                    mana,
+                    if count == minimum {
+                        satisfied
+                    } else {
+                        otherwise
+                    },
+                )
+            }
+        })
+    }
+}
+
 #[derive(Clone, Copy)]
 enum CounterKind {
     Spell,
@@ -685,7 +768,7 @@ impl ControlledPolicy {
     fn useful_mana_spell(
         &self,
         view: &View,
-        production: (Mana, u16),
+        production: ManaProduction,
         budget: &mut WorkBudget,
     ) -> Result<bool, String> {
         let actor = view.state.actor;
@@ -700,7 +783,8 @@ impl ControlledPolicy {
         // Only count the promised mana. The cast itself can consume the
         // current pool, and the host still has to find its legal funding.
         let mut produced = [0; 6];
-        produced[production.0.index()] = production.1;
+        let (mana, amount) = production.project(view, budget)?;
+        produced[mana.index()] = amount;
         let current = view.mana[actor.index()];
         for card in &view.state.own_hand {
             budget.spend(1)?;
@@ -1203,10 +1287,8 @@ impl ControlledPolicy {
                     let Definition::Spell { instructions, .. } = definition else {
                         return None;
                     };
-                    let [Instruction::AddMana { mana, amount }] = instructions.as_slice() else {
-                        return None;
-                    };
-                    Some((name.clone(), (*mana, *amount)))
+                    ManaProduction::from_instructions(instructions)
+                        .map(|production| (name.clone(), production))
                 })
                 .collect(),
             nonbasic_damage: definitions

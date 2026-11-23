@@ -61,3 +61,78 @@ fn cabal_ritual_rechecks_threshold_on_resolution_in_both_seats() {
         }
     }
 }
+
+#[test]
+fn generalist_uses_cabal_ritual_for_a_payable_threshold_follow_up() {
+    let mut defs = mtg_cards::turn_scenario_definitions();
+    let creature = "Five-mana creature fixture";
+    defs.insert(
+        creature.into(),
+        Definition::Creature {
+            cost: ManaCost {
+                generic: 4,
+                required: [0, 0, 1, 0, 0, 0],
+                ..Default::default()
+            },
+            stats: Stats::Fixed {
+                power: 4,
+                toughness: 4,
+            },
+            additional_types: Default::default(),
+            keywords: Default::default(),
+            abilities: Default::default(),
+        },
+    );
+    for caster in [Player::One, Player::Two] {
+        for count in [6, 7] {
+            let mut objects = vec![
+                object("Cabal Ritual", caster, Hand),
+                object("Swamp", caster, Battlefield),
+                object("Island", caster, Battlefield),
+                object(creature, caster, Hand),
+            ];
+            objects.extend((0..count).map(|_| object("Island", caster, Graveyard)));
+            let mut session = Fixture::new(
+                &defs,
+                &format!("cabal-ritual-{caster:?}-generalist-{count}"),
+                caster,
+                [20; 2],
+                objects,
+            );
+            if count == 7 {
+                session.bot(&staged(
+                    Action::CastSpell {
+                        spell: Id(1),
+                        payment: [0, 1, 1, 0, 0, 0],
+                    },
+                    vec![use_mana(2, Mana::Black), use_mana(3, Mana::Blue)],
+                ));
+                session.pair();
+                session.bot(&Action::CastCreature {
+                    spell: Id(4),
+                    payment: [0, 0, 5, 0, 0, 0],
+                });
+                session.pair();
+                let view = session.view(caster);
+                assert!(
+                    view.state
+                        .public_objects
+                        .iter()
+                        .any(|card| card.card == creature && card.zone == Battlefield)
+                );
+                assert_eq!(view.mana[caster.index()], [0; 6]);
+            } else {
+                session.bot(&Action::Pass);
+                assert!(
+                    session
+                        .view(caster)
+                        .state
+                        .own_hand
+                        .iter()
+                        .any(|card| card.card == "Cabal Ritual")
+                );
+            }
+            session.replay_to("CABAL_RITUAL_EVIDENCE_DIR");
+        }
+    }
+}
