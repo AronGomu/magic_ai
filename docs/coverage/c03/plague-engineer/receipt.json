@@ -1,0 +1,253 @@
+{
+  "base_commit": "631a1715128c1fbb76a505650432ef8789637388",
+  "comparison_sha256": "f69abcebb9144f0702c5f1ac00e02928058ec553460df8dee44bc6f31eb82a33",
+  "freeze_audit": {
+    "combined_development_preflight": "awaiting integration of Once Upon a Time",
+    "frozen_files_changed": false,
+    "identity_a01_sha256": "cbff4c428bc48c95f9820a7bdf2b40a59925c4d116458763d3264bfed0512de2",
+    "production_admission_granted": false,
+    "whole_card_qualification_granted": false
+  },
+  "handoff_source_commit": "f091287a97084cc2be1eb96c5c3346922aeb0006",
+  "isolation": {
+    "build_lock": "git common dir/magic-ai-serial-build.lock",
+    "display": "headless with host display, compositor and session endpoints unset",
+    "input": "application-local AccessKit events; Session actions and reference harness scripts",
+    "live_desktop_acceptance": "pending",
+    "policy": "docs/TEST_FOCUS_POLICY.md",
+    "workspace": "private XDG runtime and temp directories; in-memory egui and headless test JVMs"
+  },
+  "raw_archive_sha256": "a77068df333e8ac94fd7bec6276ab864180af75c6f4a4ccd76da538d4899754d",
+  "reference_engines": {
+    "forge": {
+      "adapter_sha256": "e6bc01e603dadf4c7b4189606bd94b1d6e2f2f3c48a7a0e2490871ad0b860aef",
+      "build_lock_timestamps": [
+        "Queued:2026-11-23T11:49:39Z",
+        "Acquired:2026-11-23T11:57:22Z",
+        "Released:2026-11-23T11:58:02Z"
+      ],
+      "build_log": "forge-verified/adapter.log",
+      "compiled_classes_sha256_file": "forge-verified/classes.sha256",
+      "direct_original_inventory": "forge-verified/direct-originals.log",
+      "java_version": "openjdk version \"27\" 2026-09-15",
+      "maven_version": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "pin": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "project_revision": "8df81fdb724cde5186f6087d98eb35f9f1a150e5",
+      "source_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "sources_sha256_file": "forge-verified/sources.sha256",
+      "test_selectors": "MagicAiPlagueEngineerTest",
+      "tests_passed": 8
+    },
+    "xmage": {
+      "adapter_sha256": "33aacf5eb13440e414641c6897933aa692b738f667a1d7f9056a914508a84db5",
+      "build_lock_timestamps": [
+        "Queued:2026-11-23T12:05:12Z",
+        "Acquired:2026-11-23T12:08:16Z",
+        "Released:2026-11-23T12:09:43Z"
+      ],
+      "build_log": "xmage-comparison/adapter.log",
+      "compiled_classes_sha256_file": "xmage-comparison/classes.sha256",
+      "direct_original_inventory": "xmage-comparison/direct-originals.log",
+      "java_version": "openjdk version \"27\" 2026-09-15",
+      "maven_version": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "pin": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "project_revision": "f091287a97084cc2be1eb96c5c3346922aeb0006",
+      "source_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "sources_sha256_file": "xmage-comparison/sources.sha256",
+      "test_selectors": "MagicAiPlagueEngineerTest,PlagueEngineerTest#test_Standard,DeathtouchTest#simpleDeathtouchDuringCombat",
+      "tests_passed": 10
+    }
+  },
+  "retained_failures": {
+    "desktop_accessibility": "The offscreen form detected a missing accessible name; the dropdown now uses its field label.",
+    "draft_fixture_expectations": "Corrected Tamiyo to Moonfolk Wizard and modeled Unable to Scream as adding Toy.",
+    "source_manifest_guard": "Reports the same 11 omissions on the base and implementation; the new creature-type source is included.",
+    "xmage_setup": "The draft omitted an optional Delver of Secrets upkeep choice before the main-phase window; the adapter now declines it explicitly and waits for Engineer to enter before the removal cast."
+  },
+  "rust": {
+    "build_lock_timestamps": [
+      "Queued:2026-11-23T11:49:39Z",
+      "Acquired:2026-11-23T11:51:02Z",
+      "Released:2026-11-23T11:57:22Z"
+    ],
+    "cargo_version": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "checks": {
+      "binaries": {
+        "command": "cargo build --offline --locked -p mtg-runner -p mtg-desktop --bins",
+        "exit": 0,
+        "log": "rust-verified/binaries.log",
+        "sha256": "af1d2cf35aacaf94dd1c8a40bb1eb81981171b00ae7b6668106f5acb3a38e60c"
+      },
+      "cards-policy-replay": {
+        "command": "cargo test --offline --locked -p mtg-cards -p mtg-policy -p mtg-replay --tests",
+        "exit": 0,
+        "ignored": 0,
+        "log": "rust-verified/cards-policy-replay.log",
+        "passed": 273,
+        "sha256": "a4c9ceb288f3926d8f0f32b74d7ef5065ac1167d8d5cb1fd357724c1d612019b"
+      },
+      "catalogue-base": {
+        "command": "catalogue /var/tmp/plague-rust.EPYDDu/base/target /var/tmp/plague-rust.EPYDDu/base-catalogue /var/tmp/plague-engineer.KeOL2I/rust-verified/base-catalogue.txt",
+        "exit": 0,
+        "log": "rust-verified/catalogue-base.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "catalogue-base-build": {
+        "command": "env CARGO_TARGET_DIR=/var/tmp/plague-rust.EPYDDu/base/target cargo build --offline --locked --manifest-path /var/tmp/plague-rust.EPYDDu/base/Cargo.toml -p mtg-cards",
+        "exit": 0,
+        "log": "rust-verified/catalogue-base-build.log",
+        "sha256": "2f3e7138beded37104d0c8183b699032425e56bc802ab390449c9a1523da7c05"
+      },
+      "catalogue-current": {
+        "command": "catalogue /var/tmp/plague-engineer.KeOL2I/target /var/tmp/plague-rust.EPYDDu/current-catalogue /var/tmp/plague-engineer.KeOL2I/rust-verified/current-catalogue.txt",
+        "exit": 0,
+        "log": "rust-verified/catalogue-current.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "catalogue-current-build": {
+        "command": "cargo build --offline --locked -p mtg-cards",
+        "exit": 0,
+        "log": "rust-verified/catalogue-current-build.log",
+        "sha256": "af1d2cf35aacaf94dd1c8a40bb1eb81981171b00ae7b6668106f5acb3a38e60c"
+      },
+      "clippy": {
+        "command": "cargo clippy --offline --locked --workspace --all-targets --all-features -- -D warnings",
+        "exit": 0,
+        "log": "rust-verified/clippy.log",
+        "sha256": "f6dc2b5c79f72d956f93cc204f0aa57bf2a94786c4b2dff39db012e4722aeed8"
+      },
+      "coverage": {
+        "command": "env PYTHONPATH=/home/aron/.t3/worktrees/Magic_AI/t3-483cfe22-fd522fad7e880cc7/tools python3 -m unittest test_coverage_index test_coverage_reconcile test_c03_backlog test_selected_pool_freeze",
+        "exit": 0,
+        "log": "rust-verified/coverage.log",
+        "sha256": "5daddad311ccef252cb9303cb2b8f18320abc7a2e921a4268fa4ca64459edf01"
+      },
+      "desktop": {
+        "command": "cargo test --offline --locked -p mtg-desktop --features gui-tests --test decision_forms --test replay",
+        "exit": 0,
+        "ignored": 0,
+        "log": "rust-verified/desktop.log",
+        "passed": 76,
+        "sha256": "6b4e43a7588bc591e6c82fa6229179e4601fd3b89139fb2d65f7e29c0c9a1fae"
+      },
+      "focused": {
+        "command": "focused /var/tmp/plague-engineer.KeOL2I/rust-verified",
+        "exit": 0,
+        "ignored": 0,
+        "log": "rust-verified/focused.log",
+        "passed": 4,
+        "sha256": "8d25aed3ac5b17313c7bc897e54c9d85b0ce92044b1cd73f4a1eed31b37e86e9"
+      },
+      "formatting": {
+        "command": "cargo fmt --all -- --check",
+        "exit": 0,
+        "log": "rust-verified/formatting.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "frozen-diff": {
+        "command": "git diff --exit-code 631a1715128c1fbb76a505650432ef8789637388 -- data docs/coverage docs/baselines docs/r01 tickets/parallel-implementation/selected :\\(exclude\\)docs/coverage/c03/plague-engineer/\\*\\*",
+        "exit": 0,
+        "log": "rust-verified/frozen-diff.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "frozen-pool": {
+        "command": "python3 tools/freeze_selected_pool.py --verify data/selected-pool/frozen",
+        "exit": 0,
+        "log": "rust-verified/frozen-pool.log",
+        "sha256": "bdc8cd9729634c8da227111217797615486d5b283bbf364115396f9b884b20d7"
+      },
+      "generated-c03": {
+        "command": "python3 tools/generate_c03_backlog.py --verify",
+        "exit": 0,
+        "log": "rust-verified/generated-c03.log",
+        "sha256": "9a34e4f2ece79c2c6a8fe4970351347b55f08998541645baf53afee2b3753367"
+      },
+      "historical-replays": {
+        "command": "cargo test --offline --locked -p mtg-runner --test bowmasters --test devour --test gust --test mill_watchers --test pashalik --test radiation --test supplier",
+        "exit": 0,
+        "ignored": 0,
+        "log": "rust-verified/historical-replays.log",
+        "passed": 27,
+        "sha256": "5e8329963eb241115065af02d32c34b8a8051e60440e5db1d67655725187a093"
+      },
+      "identity": {
+        "command": "python3 tools/plague-engineer/audit.py identity /var/tmp/plague-engineer.KeOL2I/rust-verified/base-catalogue.txt /var/tmp/plague-engineer.KeOL2I/rust-verified/current-catalogue.txt /var/tmp/plague-engineer.KeOL2I/rust-verified/identity-a01.json",
+        "exit": 0,
+        "log": "rust-verified/identity.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "libraries": {
+        "command": "cargo test --offline --locked --workspace --lib",
+        "exit": 0,
+        "ignored": 8,
+        "log": "rust-verified/libraries.log",
+        "passed": 771,
+        "sha256": "06d4faca68622eb2fc7872b452b67c2bc87132c44c989bec040bd0d3c0153e0d"
+      },
+      "preserved-coverage": {
+        "command": "python3 tools/verify_coverage_reconcile.py --mode historical",
+        "exit": 0,
+        "log": "rust-verified/preserved-coverage.log",
+        "sha256": "6aefc63ed127804265f4444669ff14ccc35f6e932d7b0cfa1207b4414165ecdb"
+      },
+      "repeat": {
+        "command": "focused /var/tmp/plague-engineer.KeOL2I/rust-verified/repeat",
+        "exit": 0,
+        "ignored": 0,
+        "log": "rust-verified/repeat.log",
+        "passed": 4,
+        "sha256": "b11f251bc81441b273ae6f855b0d504571b653c773d6abe23ca9d8df295b650f"
+      },
+      "replay-readers": {
+        "command": "python3 tools/plague-engineer/verify-replays.py /var/tmp/plague-engineer.KeOL2I/rust-verified /var/tmp/plague-rust.EPYDDu/bin",
+        "exit": 0,
+        "log": "rust-verified/replay-readers.log",
+        "sha256": "a6877449e9513704062d96854a553951760561839d0c8e42b4dc295ad9b7868b"
+      }
+    },
+    "compiled_binaries_sha256_file": "rust-verified/binaries.sha256",
+    "determinism": {
+      "byte_identical": true,
+      "collections": [
+        "recordings",
+        "companions",
+        "projections"
+      ]
+    },
+    "replay_receipt_sha256": "2030de5508f0d99df24acc15e97ce54943fd9954422a7df3334ac98f41c851fa",
+    "rustc_version": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)"
+  },
+  "source_files_sha256": {
+    "crates/mtg-cards/src/combat_family.rs": "2ba151d7f0aed44ee73fc26bdffb76cb5cf9dcc268ef375bf26f230758941ae3",
+    "crates/mtg-cards/tests/family_registration.rs": "ab03363bb3e8b0e783ce2dccf78f964b0836bc434589261b0767890c131fa00a",
+    "crates/mtg-core/src/game.rs": "f9a6f4df4029aad519902b0a0e1ed1e5cbf254ec2b3173dbd5f3d7889c21035d",
+    "crates/mtg-core/src/game/continuous.rs": "e817e83441592d90f49127729c467f3ead84a6d2bd0839acfdc0e55112846f5c",
+    "crates/mtg-core/src/game/creature_types.rs": "c111195d2658faf8afeadb40f2e60297d17a56f29345f2a9688f8de695fb9b38",
+    "crates/mtg-core/src/game/entries/replacements.rs": "83e1a61e273b23771ea56b6d602a8c98608d415dc40a4c704741e6005a371871",
+    "crates/mtg-core/src/game/entries/tests.rs": "1a4f3124d48a1cbbc6e31d5bffbeff954446a4629db04a011c326121bce56797",
+    "crates/mtg-core/src/game/layers.rs": "9d17936236f581d8f2367945e3666ea81aa7b1e780bcdf50cbfc5fdebf6bb4be",
+    "crates/mtg-core/src/game/permanent_copy.rs": "7450f90ad522458e9b7b7da860b60517cd00352f68a744ae4c7c7188812745f2",
+    "crates/mtg-core/src/game/resolution.rs": "4fe40fb3c191c2a7d2559a643d8009cd760bde3c1ba3d26a7a07038e16c57022",
+    "crates/mtg-core/src/game/triggers.rs": "27149613e5c9356a25c4ffa6e64241a1b1047003630c3cbfc5048a81fc7dfb25",
+    "crates/mtg-core/src/game/zones.rs": "7c56f19576a77b9aee8a4ac5d461f2a513b066aed9ea0de1adfeeb27baf8639a",
+    "crates/mtg-core/src/lib.rs": "15ffa0323811c49880f963ea4be29f600e41fcad1527ae9b0a53cda2669f0981",
+    "crates/mtg-desktop/src/decisions.rs": "b55f34e8134b0f6058173b17e47aeb3184642ba51f0c30bc572161f3edbcb963",
+    "crates/mtg-desktop/src/ui.rs": "530e9b4ce0066a9c572edf282d8179f09dad6a43623afff14a3788c5f9104784",
+    "crates/mtg-desktop/tests/decision_forms.rs": "5c9b346ddb7fad42d7940509bf03198d9525fb7333458960290c9ee2a7ab61c9",
+    "crates/mtg-policy/src/controlled.rs": "fab6894671c45955e7b31c1e3d2dc1ccf944edfdc68fdae1a7e2dceb124ec4e5",
+    "crates/mtg-replay/src/rules.rs": "32237306446098374bddfebbb96af63a0dc71e99fb2eda81a2619c7befacddba",
+    "crates/mtg-runner/src/session/plague_engineer_tests.rs": "47d50733bc48ff92ebdaabb5688ec3148d3773061683f1d9c59f346d1bf651f2",
+    "crates/mtg-runner/src/session/q02_counter_tests.rs": "041f4623581bd4042f70e8e01fbb03fc7a235994d05cde9ba0658e9cf44c073e",
+    "crates/mtg-runner/tests/common/historical_catalogue.rs": "686ff10e08c535913b7f634d7e2e6964c6d866d2ad31d2cf61b667661425c7f9",
+    "fixtures/plague-engineer/windows.json": "47497bf63224542516eb430a64f9b9f3b1b7eaf2893926d6984ded35e72139d8",
+    "tools/plague-engineer/audit.py": "3df8d0148ae329d0900c5628861de8538b2156184b7eceff13a92bf841bb147c",
+    "tools/plague-engineer/forge/MagicAiPlagueEngineerTest.java": "e6bc01e603dadf4c7b4189606bd94b1d6e2f2f3c48a7a0e2490871ad0b860aef",
+    "tools/plague-engineer/run-native.sh": "22f972bd89db8b7b4f7dd6ca9ab0151745b4bbeb7f714d24f0830392b23560dc",
+    "tools/plague-engineer/run-rust.sh": "4d972b02dd78d2404963bfe34db6a4b15edeaee61291b4cc6d9a11c0010bdf37",
+    "tools/plague-engineer/verify-replays.py": "6cd312f43a2735beb8ef5aeef5ffa587dfb64421aeed67602af7f3607c8bdd86",
+    "tools/plague-engineer/xmage/MagicAiPlagueEngineerTest.java": "33aacf5eb13440e414641c6897933aa692b738f667a1d7f9056a914508a84db5",
+    "tools/test_coverage_index.py": "0b2aef53af94bbbd7ed5df7dfb2e97b55b3c4e75874d50d9a078ab1901033fd8"
+  },
+  "validated_project_tree": "d2a77da97214a36ce7445e48f273eebfb08aa6b5",
+  "validated_rust_commit": "8df81fdb724cde5186f6087d98eb35f9f1a150e5"
+}

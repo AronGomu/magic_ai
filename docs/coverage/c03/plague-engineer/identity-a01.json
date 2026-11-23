@@ -1,0 +1,628 @@
+{
+  "affected_variants": {
+    "2a9a5f7466090d09cb2d46235f447d5cd20d9b692e2359c6a1bd38884827744c": {
+      "archetypes": [
+        "Death and Taxes (Yorion) - Black/White"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "play_accepted": false,
+      "remaining_after": [
+        "032b8a0d-491a-4a12-ab9f-689010054d5b",
+        "0355249a-8e4e-41db-9cea-1b901faffbe6",
+        "0540eaca-0e03-4831-955a-192ae2b87d35",
+        "181965fb-e685-4b1f-9bd6-3a33bed933b2",
+        "21efa6f2-3e7c-4576-b5a3-0b75b2843442",
+        "358789f9-7d87-411d-919e-d597da665cbd",
+        "50330e48-db74-4c5f-a0bc-f9a8607e8f31",
+        "5b7f6cc3-8d4e-42e5-a908-7ebe3bccaf1e",
+        "5d86a59a-ba1f-45f7-b829-dca6f9f3e624",
+        "6284ef01-d17d-4584-aecb-1b841ae638e5",
+        "64132f93-66ac-4794-8c07-a88f9ed0e22b",
+        "652e87af-7cf0-407f-9fb7-1a630fb8dd47",
+        "6edd2a36-3d65-4bf9-bd82-b6d03a7e8fea",
+        "810d3afe-c644-444f-a4d9-88b323f0b581",
+        "9b7f1d05-707c-4ed3-9f0e-8ced1232c2ee",
+        "b23a3d30-6b8e-4aad-890f-db0c3af43ace",
+        "c5782f70-05c6-4df9-812d-7ecbe2dbaaff",
+        "d521a329-a53a-4962-810a-2abed80df260",
+        "d90af00a-d322-4265-9954-7b1e80702e18",
+        "dcb9c2a7-ae54-4ddc-a567-640bf4bf4366",
+        "e15504a7-2b67-4185-b916-172145f10b19",
+        "e3559565-0512-4525-addb-bf27903bcd13",
+        "fc148e1e-dff0-448e-9f16-625341754356"
+      ],
+      "remaining_before": [
+        "032b8a0d-491a-4a12-ab9f-689010054d5b",
+        "0355249a-8e4e-41db-9cea-1b901faffbe6",
+        "0540eaca-0e03-4831-955a-192ae2b87d35",
+        "181965fb-e685-4b1f-9bd6-3a33bed933b2",
+        "21efa6f2-3e7c-4576-b5a3-0b75b2843442",
+        "358789f9-7d87-411d-919e-d597da665cbd",
+        "50330e48-db74-4c5f-a0bc-f9a8607e8f31",
+        "5b7f6cc3-8d4e-42e5-a908-7ebe3bccaf1e",
+        "5d86a59a-ba1f-45f7-b829-dca6f9f3e624",
+        "6284ef01-d17d-4584-aecb-1b841ae638e5",
+        "64132f93-66ac-4794-8c07-a88f9ed0e22b",
+        "652e87af-7cf0-407f-9fb7-1a630fb8dd47",
+        "6edd2a36-3d65-4bf9-bd82-b6d03a7e8fea",
+        "810d3afe-c644-444f-a4d9-88b323f0b581",
+        "9b7f1d05-707c-4ed3-9f0e-8ced1232c2ee",
+        "b23a3d30-6b8e-4aad-890f-db0c3af43ace",
+        "c5782f70-05c6-4df9-812d-7ecbe2dbaaff",
+        "d521a329-a53a-4962-810a-2abed80df260",
+        "d90af00a-d322-4265-9954-7b1e80702e18",
+        "dcb9c2a7-ae54-4ddc-a567-640bf4bf4366",
+        "df130616-8efe-42ed-a7f0-b58bef3f11c4",
+        "e15504a7-2b67-4185-b916-172145f10b19",
+        "e3559565-0512-4525-addb-bf27903bcd13",
+        "fc148e1e-dff0-448e-9f16-625341754356"
+      ],
+      "remaining_card_names": [
+        "Aether Vial",
+        "Canoptek Scarab Swarm",
+        "Cloak and Dagger, Entwined",
+        "Deafening Silence",
+        "Flickerwisp",
+        "Lich's Relic",
+        "Lion Sash",
+        "Meteor Sword",
+        "Night Nurse, Healer of Heroes",
+        "Overlord of the Balemurk",
+        "Phelia, Exuberant Shepherd",
+        "Pre-War Formalwear",
+        "Prismatic Vista",
+        "Recruiter of the Guard",
+        "Sanctifier en-Vec",
+        "Skyclave Apparition",
+        "Solitude",
+        "Stoneforge Mystic",
+        "Thalia, Guardian of Thraben",
+        "White Orchid Phantom",
+        "Witch Enchanter // Witch-Blessed Meadow",
+        "Wrath of the Skies",
+        "Yorion, Sky Nomad"
+      ]
+    },
+    "96bb75369fcb154b357b0238d09ece2e61f0dc1066e3607fccd59cfbbf207da7": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "play_accepted": false,
+      "remaining_after": [
+        "48390b8d-db41-48a5-9bac-316660ab7252",
+        "fd74f8eb-0253-42dd-8277-186d4934da38"
+      ],
+      "remaining_before": [
+        "48390b8d-db41-48a5-9bac-316660ab7252",
+        "df130616-8efe-42ed-a7f0-b58bef3f11c4",
+        "fd74f8eb-0253-42dd-8277-186d4934da38"
+      ],
+      "remaining_card_names": [
+        "Dismember",
+        "Mystical Dispute"
+      ]
+    },
+    "b88510e52efc663a6d24f8d6d3997d14c03bdc4814bd85af115dbb8c612ed29d": {
+      "archetypes": [
+        "Hogaak Tempo"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "play_accepted": false,
+      "remaining_after": [
+        "d00ade82-caab-43c6-9756-6e9e6edfc519"
+      ],
+      "remaining_before": [
+        "d00ade82-caab-43c6-9756-6e9e6edfc519",
+        "df130616-8efe-42ed-a7f0-b58bef3f11c4"
+      ],
+      "remaining_card_names": [
+        "Once Upon a Time"
+      ]
+    },
+    "bf717b42c6feaae7927ff83d164ba8db76055663bfcf2c63621654463443b91b": {
+      "archetypes": [
+        "Death and Taxes (Yorion) - Black/White"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "play_accepted": false,
+      "remaining_after": [
+        "032b8a0d-491a-4a12-ab9f-689010054d5b",
+        "0355249a-8e4e-41db-9cea-1b901faffbe6",
+        "181965fb-e685-4b1f-9bd6-3a33bed933b2",
+        "21efa6f2-3e7c-4576-b5a3-0b75b2843442",
+        "2e467fab-e808-44d3-99bf-e3621baeb7cb",
+        "358789f9-7d87-411d-919e-d597da665cbd",
+        "50330e48-db74-4c5f-a0bc-f9a8607e8f31",
+        "5b7f6cc3-8d4e-42e5-a908-7ebe3bccaf1e",
+        "5d86a59a-ba1f-45f7-b829-dca6f9f3e624",
+        "64132f93-66ac-4794-8c07-a88f9ed0e22b",
+        "652e87af-7cf0-407f-9fb7-1a630fb8dd47",
+        "6edd2a36-3d65-4bf9-bd82-b6d03a7e8fea",
+        "727f3201-1cfc-4ab2-9dfe-be4f7251f42f",
+        "8a76a9b9-3127-45fe-b20f-a8f643276281",
+        "9b7f1d05-707c-4ed3-9f0e-8ced1232c2ee",
+        "b23a3d30-6b8e-4aad-890f-db0c3af43ace",
+        "c5782f70-05c6-4df9-812d-7ecbe2dbaaff",
+        "d521a329-a53a-4962-810a-2abed80df260",
+        "d90af00a-d322-4265-9954-7b1e80702e18",
+        "dcb9c2a7-ae54-4ddc-a567-640bf4bf4366",
+        "e15504a7-2b67-4185-b916-172145f10b19",
+        "fc148e1e-dff0-448e-9f16-625341754356"
+      ],
+      "remaining_before": [
+        "032b8a0d-491a-4a12-ab9f-689010054d5b",
+        "0355249a-8e4e-41db-9cea-1b901faffbe6",
+        "181965fb-e685-4b1f-9bd6-3a33bed933b2",
+        "21efa6f2-3e7c-4576-b5a3-0b75b2843442",
+        "2e467fab-e808-44d3-99bf-e3621baeb7cb",
+        "358789f9-7d87-411d-919e-d597da665cbd",
+        "50330e48-db74-4c5f-a0bc-f9a8607e8f31",
+        "5b7f6cc3-8d4e-42e5-a908-7ebe3bccaf1e",
+        "5d86a59a-ba1f-45f7-b829-dca6f9f3e624",
+        "64132f93-66ac-4794-8c07-a88f9ed0e22b",
+        "652e87af-7cf0-407f-9fb7-1a630fb8dd47",
+        "6edd2a36-3d65-4bf9-bd82-b6d03a7e8fea",
+        "727f3201-1cfc-4ab2-9dfe-be4f7251f42f",
+        "8a76a9b9-3127-45fe-b20f-a8f643276281",
+        "9b7f1d05-707c-4ed3-9f0e-8ced1232c2ee",
+        "b23a3d30-6b8e-4aad-890f-db0c3af43ace",
+        "c5782f70-05c6-4df9-812d-7ecbe2dbaaff",
+        "d521a329-a53a-4962-810a-2abed80df260",
+        "d90af00a-d322-4265-9954-7b1e80702e18",
+        "dcb9c2a7-ae54-4ddc-a567-640bf4bf4366",
+        "df130616-8efe-42ed-a7f0-b58bef3f11c4",
+        "e15504a7-2b67-4185-b916-172145f10b19",
+        "fc148e1e-dff0-448e-9f16-625341754356"
+      ],
+      "remaining_card_names": [
+        "Aether Vial",
+        "Boggart Trawler // Boggart Bog",
+        "Canoptek Scarab Swarm",
+        "Cloak and Dagger, Entwined",
+        "Containment Priest",
+        "Erode",
+        "Flickerwisp",
+        "Lion Sash",
+        "Meteor Sword",
+        "Overlord of the Balemurk",
+        "Phelia, Exuberant Shepherd",
+        "Pre-War Formalwear",
+        "Prismatic Vista",
+        "Recruiter of the Guard",
+        "Skyclave Apparition",
+        "Solitude",
+        "Stoneforge Mystic",
+        "Thalia, Guardian of Thraben",
+        "White Orchid Phantom",
+        "Witch Enchanter // Witch-Blessed Meadow",
+        "Wrath of the Skies",
+        "Yorion, Sky Nomad"
+      ]
+    },
+    "d4d439ac68086c49087047046bad466541712bd0138576172e418cd83cae8641": {
+      "archetypes": [
+        "Hogaak Tempo"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "play_accepted": false,
+      "remaining_after": [
+        "d00ade82-caab-43c6-9756-6e9e6edfc519"
+      ],
+      "remaining_before": [
+        "d00ade82-caab-43c6-9756-6e9e6edfc519",
+        "df130616-8efe-42ed-a7f0-b58bef3f11c4"
+      ],
+      "remaining_card_names": [
+        "Once Upon a Time"
+      ]
+    },
+    "d7c9070310ed3b6ee58e5e37f7296db1ff991da1d51d321e5c1b2b1469f8288a": {
+      "archetypes": [
+        "Death and Taxes (Yorion) - Black/White"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "play_accepted": false,
+      "remaining_after": [
+        "032b8a0d-491a-4a12-ab9f-689010054d5b",
+        "0355249a-8e4e-41db-9cea-1b901faffbe6",
+        "0540eaca-0e03-4831-955a-192ae2b87d35",
+        "181965fb-e685-4b1f-9bd6-3a33bed933b2",
+        "21efa6f2-3e7c-4576-b5a3-0b75b2843442",
+        "358789f9-7d87-411d-919e-d597da665cbd",
+        "50330e48-db74-4c5f-a0bc-f9a8607e8f31",
+        "5b7f6cc3-8d4e-42e5-a908-7ebe3bccaf1e",
+        "5d86a59a-ba1f-45f7-b829-dca6f9f3e624",
+        "64132f93-66ac-4794-8c07-a88f9ed0e22b",
+        "652e87af-7cf0-407f-9fb7-1a630fb8dd47",
+        "6edd2a36-3d65-4bf9-bd82-b6d03a7e8fea",
+        "b23a3d30-6b8e-4aad-890f-db0c3af43ace",
+        "c5782f70-05c6-4df9-812d-7ecbe2dbaaff",
+        "c7d8beb6-472c-4758-9876-e8cbf98f4f72",
+        "cb70a360-898e-443a-b053-38e35ea2baa2",
+        "d521a329-a53a-4962-810a-2abed80df260",
+        "d683d985-9888-4d21-8b5f-69e69ce4a03b",
+        "d90af00a-d322-4265-9954-7b1e80702e18",
+        "dcb9c2a7-ae54-4ddc-a567-640bf4bf4366",
+        "e15504a7-2b67-4185-b916-172145f10b19",
+        "fc148e1e-dff0-448e-9f16-625341754356"
+      ],
+      "remaining_before": [
+        "032b8a0d-491a-4a12-ab9f-689010054d5b",
+        "0355249a-8e4e-41db-9cea-1b901faffbe6",
+        "0540eaca-0e03-4831-955a-192ae2b87d35",
+        "181965fb-e685-4b1f-9bd6-3a33bed933b2",
+        "21efa6f2-3e7c-4576-b5a3-0b75b2843442",
+        "358789f9-7d87-411d-919e-d597da665cbd",
+        "50330e48-db74-4c5f-a0bc-f9a8607e8f31",
+        "5b7f6cc3-8d4e-42e5-a908-7ebe3bccaf1e",
+        "5d86a59a-ba1f-45f7-b829-dca6f9f3e624",
+        "64132f93-66ac-4794-8c07-a88f9ed0e22b",
+        "652e87af-7cf0-407f-9fb7-1a630fb8dd47",
+        "6edd2a36-3d65-4bf9-bd82-b6d03a7e8fea",
+        "b23a3d30-6b8e-4aad-890f-db0c3af43ace",
+        "c5782f70-05c6-4df9-812d-7ecbe2dbaaff",
+        "c7d8beb6-472c-4758-9876-e8cbf98f4f72",
+        "cb70a360-898e-443a-b053-38e35ea2baa2",
+        "d521a329-a53a-4962-810a-2abed80df260",
+        "d683d985-9888-4d21-8b5f-69e69ce4a03b",
+        "d90af00a-d322-4265-9954-7b1e80702e18",
+        "dcb9c2a7-ae54-4ddc-a567-640bf4bf4366",
+        "df130616-8efe-42ed-a7f0-b58bef3f11c4",
+        "e15504a7-2b67-4185-b916-172145f10b19",
+        "fc148e1e-dff0-448e-9f16-625341754356"
+      ],
+      "remaining_card_names": [
+        "Aether Vial",
+        "Canoptek Scarab Swarm",
+        "Cloak and Dagger, Entwined",
+        "Emperor of Bones",
+        "Faerie Macabre",
+        "Flickerwisp",
+        "Lich's Relic",
+        "Lion Sash",
+        "Meteor Sword",
+        "Overlord of the Balemurk",
+        "Path to Exile",
+        "Phelia, Exuberant Shepherd",
+        "Pre-War Formalwear",
+        "Prismatic Vista",
+        "Recruiter of the Guard",
+        "Skyclave Apparition",
+        "Solitude",
+        "Stoneforge Mystic",
+        "White Orchid Phantom",
+        "Witch Enchanter // Witch-Blessed Meadow",
+        "Wrath of the Skies",
+        "Yorion, Sky Nomad"
+      ]
+    },
+    "f7f1dbd0118f7b0eac8decccba8d12080aec168ffd307e3c1adca6a9fdf2dfea": {
+      "archetypes": [
+        "Hogaak Tempo"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "play_accepted": false,
+      "remaining_after": [
+        "d00ade82-caab-43c6-9756-6e9e6edfc519"
+      ],
+      "remaining_before": [
+        "d00ade82-caab-43c6-9756-6e9e6edfc519",
+        "df130616-8efe-42ed-a7f0-b58bef3f11c4"
+      ],
+      "remaining_card_names": [
+        "Once Upon a Time"
+      ]
+    }
+  },
+  "base_commit": "631a1715128c1fbb76a505650432ef8789637388",
+  "clauses": {
+    "0232496a7056de1f2c38d84ceebefc14646e6dbbe5a8c9e7850d03ae087d3ef6": {
+      "ability_kind": "static_or_continuous_effect",
+      "exception_review": null,
+      "face": 0,
+      "oracle_text": "Creatures of the chosen type your opponents control get -1/-1.",
+      "paragraph_id": "0232496a7056de1f2c38d84ceebefc14646e6dbbe5a8c9e7850d03ae087d3ef6",
+      "quoted_nested_effects": [],
+      "review_status": "reviewed_inventory_not_qualification",
+      "reviewed_families": [
+        "continuous-replacement-and-prohibition",
+        "definitions-and-characteristics"
+      ]
+    },
+    "344d4bec5f4050f7acd8e796cc64a31760610909ba3070b1b70f36a77aeb7afc": {
+      "ability_kind": "keyword_ability_expansion_bound_to_rules",
+      "exception_review": null,
+      "face": 0,
+      "oracle_text": "Deathtouch",
+      "paragraph_id": "344d4bec5f4050f7acd8e796cc64a31760610909ba3070b1b70f36a77aeb7afc",
+      "quoted_nested_effects": [],
+      "review_status": "reviewed_inventory_not_qualification",
+      "reviewed_families": [
+        "combat-life-damage-and-counters",
+        "definitions-and-characteristics"
+      ]
+    },
+    "89940baa95748966f50dcbfbb9c6e7e5a69742972082fddf97ef3346a452d931": {
+      "ability_kind": "replacement_or_entry_choice",
+      "exception_review": null,
+      "face": 0,
+      "oracle_text": "As this creature enters, choose a creature type.",
+      "paragraph_id": "89940baa95748966f50dcbfbb9c6e7e5a69742972082fddf97ef3346a452d931",
+      "quoted_nested_effects": [],
+      "review_status": "reviewed_inventory_not_qualification",
+      "reviewed_families": [
+        "definitions-and-characteristics",
+        "zones-library-and-decisions"
+      ]
+    }
+  },
+  "compiled_catalogues_sha256": {
+    "base": "5e2b51ee33bea1fd1cd29edec7402052fd54421a824f3d3016e88d3dd27fbf95",
+    "current": "4ffe0e45aa9310ab33221392c92d6ad9a31476740efb96ddf248671a50115394"
+  },
+  "compiled_counts": {
+    "base": 197,
+    "current": 198
+  },
+  "copies_by_zone": {
+    "main": 0,
+    "sideboard": 10
+  },
+  "definition_complete_variants": {
+    "base": 334,
+    "current": 334
+  },
+  "face": {
+    "cmc": 3.0,
+    "color_identity": [
+      "B"
+    ],
+    "colors": [
+      "B"
+    ],
+    "keywords": [
+      "Deathtouch"
+    ],
+    "layout": "normal",
+    "mana_cost": "{2}{B}",
+    "name": "Plague Engineer",
+    "oracle_text": "Deathtouch\nAs this creature enters, choose a creature type.\nCreatures of the chosen type your opponents control get -1/-1.",
+    "power": "2",
+    "toughness": "2",
+    "type_line": "Creature \u2014 Phyrexian Carrier"
+  },
+  "frozen_keyword_rule_bindings": {
+    "Deathtouch": {
+      "fallback": "Exact Oracle text and reviewed family primitives; source ability-word labels do not define separate rules",
+      "headings": []
+    }
+  },
+  "frozen_variants": 1595,
+  "identity": "df130616-8efe-42ed-a7f0-b58bef3f11c4",
+  "inputs_sha256": {
+    "crates/mtg-cards/src/bilbo_family.rs": "7d7f3f30abb6edc44efdebce33d626626b2943ab75765d513ce6a6d8598d7ce9",
+    "crates/mtg-cards/src/brazen_borrower_family.rs": "43502a6311afa6cdbb8bb1dc50b4e0bd104453485db420648552d0eaac6bf6e5",
+    "crates/mtg-cards/src/cantrip_family.rs": "f25a5a151c79bf512a1265dc7bdfd0c3e8b313b1ca33d86fa9efe0bd5fad1f4c",
+    "crates/mtg-cards/src/chandra_family.rs": "b3443bcf3847a30a28252fed800d22bce3b5aba2d9edb4628168702758f89fe8",
+    "crates/mtg-cards/src/combat_family.rs": "2ba151d7f0aed44ee73fc26bdffb76cb5cf9dcc268ef375bf26f230758941ae3",
+    "crates/mtg-cards/src/damage_family.rs": "a01c25997d0f7f33f91046591e08186aada58810607b53b315d1301fc8592c3a",
+    "crates/mtg-cards/src/dauthi.rs": "f65ae55e9daf737bc9b8b5422df87297c35f495af72933a854ec20d5f9d7fa6e",
+    "crates/mtg-cards/src/delver_family.rs": "f3284d147209af50523dd0211c5748fcac5fb77b4b9a99b73081b453b3217361",
+    "crates/mtg-cards/src/devour.rs": "79b52b5f709445c95c58cb6c8cfb59616138cebfd04f0dc8ba092e1c806b60a8",
+    "crates/mtg-cards/src/engineered_explosives_family.rs": "40271b8d7936f2eb90a7a1cba3063a159b73463bdaf6f26f3877c3b90eb0972e",
+    "crates/mtg-cards/src/ethereal_forager_family.rs": "255c29c22bcbbbdb2a1699be332f6d32752a2d3a7d055e857daff025ec01dcdd",
+    "crates/mtg-cards/src/graveyard_lands_family.rs": "ba3a4ecc289ae0f970b439e56e1680033397438beb531c73c366bb914fe97e2a",
+    "crates/mtg-cards/src/gust.rs": "8ec7e44eac501d221a84987b14dec38b70d1ee3a762fe957f088c7d0e28bd0ec",
+    "crates/mtg-cards/src/interaction_family.rs": "a7abf4750e0437199692104cab7c209d45224426a11cdce67f364911f0338737",
+    "crates/mtg-cards/src/kaito_family.rs": "4be6a3c550d286514373d63fc6f4f3f6eec3beee3fc628ecb4cb33ca5955490e",
+    "crates/mtg-cards/src/lib.rs": "919a3c7f6a9fd86b9e4fa7f7af6fefb806a65652de66a698ebf376b6f60741bb",
+    "crates/mtg-cards/src/mill_watchers.rs": "2bcbfa262120df542f3147bc20aad476419648140f3b1f9ce04238363b72a234",
+    "crates/mtg-cards/src/soul_guide_lantern_family.rs": "2b2d73985025feb001a50443ba8d3af14506cf87cee5538f80c5a1e1769a2c48",
+    "crates/mtg-cards/src/spells_tokens_family.rs": "42d5968888cd7c0b035dc81a337887434e6b8e7e715b1bc85960ee233e9b030e",
+    "crates/mtg-cards/src/tamiyo_family.rs": "861a1b02c07519be75ac56164799cd565d9a94e134e5d9717285abbb6a254e5f",
+    "data/card-matrix.json": "931ac221c271346c716d2b3dca30941e58a0cc63d3e9ce372561c89615997d78",
+    "data/card-mechanic-reviews.json": "665ce1729a11533be5894afc52684442cd2d971958bb0dbebd150cb659168c23",
+    "data/oracle/bulk-catalog.json": "786ae95c0491fc5f7ca4fbe1bef71e4c94419bdd0c1504e70d5c1344dc6bef32",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "data/selected-pool/frozen/admission.json": "056efdecf57ca03e52dfefb4100c77df070197c1ffe5d8540df2a7646c74b19b",
+    "data/selected-pool/frozen/pool.json": "1518509729c55dcf65edba97e3452e55fbb26f9305b3bf1642ac38888907bf13",
+    "data/selected-pool/frozen/reviewed-oracle-paragraphs.json": "75a40e51df319cd4cc2fb7499eb7da407b46a570b2522afd64a3b5d0a095cc9a",
+    "docs/GRILL_2026_11_14_rust_mtg/legacy-scope/provisional-card-names.txt": "4598b6dddaaef569171064c81b7fb5174bd98d89e04d25bb0871a5d881d5b138",
+    "docs/coverage/c03/backlog.json": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b",
+    "fixtures/plague-engineer/windows.json": "47497bf63224542516eb430a64f9b9f3b1b7eaf2893926d6984ded35e72139d8",
+    "tickets/parallel-implementation/selected/card-df130616-8efe-42ed-a7f0-b58bef3f11c4.md": "bd52fd13d9f579c81528a45d983512767da9d6769365802c11df4c21fbc0d502"
+  },
+  "missing_definition_histograms": {
+    "base": {
+      "0": 334,
+      "1": 15,
+      "2": 12,
+      "3": 5,
+      "5": 1,
+      "6": 4,
+      "7": 15,
+      "8": 58,
+      "9": 77,
+      "10": 134,
+      "11": 114,
+      "12": 90,
+      "13": 57,
+      "14": 61,
+      "15": 46,
+      "16": 42,
+      "17": 43,
+      "18": 34,
+      "19": 31,
+      "20": 41,
+      "21": 31,
+      "22": 78,
+      "23": 97,
+      "24": 83,
+      "25": 59,
+      "26": 20,
+      "27": 11,
+      "30": 1,
+      "56": 1
+    },
+    "current": {
+      "0": 334,
+      "1": 18,
+      "2": 10,
+      "3": 4,
+      "5": 1,
+      "6": 4,
+      "7": 15,
+      "8": 58,
+      "9": 77,
+      "10": 134,
+      "11": 114,
+      "12": 90,
+      "13": 57,
+      "14": 61,
+      "15": 46,
+      "16": 42,
+      "17": 43,
+      "18": 34,
+      "19": 31,
+      "20": 41,
+      "21": 31,
+      "22": 80,
+      "23": 96,
+      "24": 82,
+      "25": 59,
+      "26": 20,
+      "27": 11,
+      "30": 1,
+      "56": 1
+    }
+  },
+  "oracle_source_binding": {
+    "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "object_sha256": "8113caf5087a0f7a9c0367c0281496a9ac864a722b8e7a6337743eb95f8233c9",
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "uri": "https://api.scryfall.com/cards/8f32b0e9-5eb2-4b26-8c06-5d4561f0295d"
+  },
+  "owner_ticket": "tickets/parallel-implementation/selected/card-df130616-8efe-42ed-a7f0-b58bef3f11c4.md",
+  "projected_with_once_upon_a_time": {
+    "definition_complete_variants": 339,
+    "identity": "d00ade82-caab-43c6-9756-6e9e6edfc519",
+    "jointly_completed_variants": {
+      "b88510e52efc663a6d24f8d6d3997d14c03bdc4814bd85af115dbb8c612ed29d": {
+        "archetypes": [
+          "Hogaak Tempo"
+        ],
+        "copies": {
+          "main": 0,
+          "sideboard": 2
+        },
+        "deck_sizes": {
+          "main": 60,
+          "sideboard": 15
+        }
+      },
+      "d4d439ac68086c49087047046bad466541712bd0138576172e418cd83cae8641": {
+        "archetypes": [
+          "Hogaak Tempo"
+        ],
+        "copies": {
+          "main": 0,
+          "sideboard": 2
+        },
+        "deck_sizes": {
+          "main": 60,
+          "sideboard": 15
+        }
+      },
+      "f7f1dbd0118f7b0eac8decccba8d12080aec168ffd307e3c1adca6a9fdf2dfea": {
+        "archetypes": [
+          "Hogaak Tempo"
+        ],
+        "copies": {
+          "main": 0,
+          "sideboard": 2
+        },
+        "deck_sizes": {
+          "main": 60,
+          "sideboard": 15
+        }
+      }
+    }
+  },
+  "qualification_granted": false,
+  "rules_paragraphs_sha256": {
+    "101.4": "2499eb6c37e702a6a77b170349756b8828f26e879b31d9764f9504cf2cae57ca",
+    "107.1b": "38de2d2f600560c50481817077612b9bdb8390508ff019378aae5eee1f250338",
+    "109.2": "e1a6a1c75087e3ee5a76a2f94f3588421f2bd26030340aeca4bfedddc251a112",
+    "109.5": "dd0562cfb8a971a40de86bf6d8d1a093f156d02a65b95fce995c4166e5ae3c8f",
+    "115.10a": "c963ef9651ebb7449bf9a5b01d73560a01eaffa65666fee6a2676bb9af6ad31d",
+    "117.3b": "a21fd5f28fc19103832b1796b72dbf7f82ce31562a5af9769582927a2eae3377",
+    "202.2": "ef2f47cef8e31df05da1cb5300a92de79ae74fc00b625a771b04c301f3647856",
+    "202.3": "022c6c08fa56cc251e7993edbccd91343ae1db9f446e375fac785f3e201947c3",
+    "205.3e": "bdef92c9718ca6e59871130662844839c9ea2e3d24a49846015508fd77ee93ff",
+    "205.3m": "830d5a9168354cdd9465c0b0d789a6fab90638d7787a3896f2c5d2718fa3e9aa",
+    "302.1": "8f1cb7e141db38134f5a18f36a56b9d70404b08087dece3d218d53f3f052d5e5",
+    "302.2": "8b1b3b93cfa3f77721ff8e71379640abd44a3d7153b5c6465a47126a24efe706",
+    "400.7": "cecd4e29bd49598e6b268456385ca119beff77fc43dac8121de5fcdeb5024e98",
+    "601.2f": "0e5bab9baa20723de7bca986f8aad67092fb5cb90121850d21971bc7c6ec7df8",
+    "601.2h": "2e288961acdbc8a8f9b787d9b9b45585aa0d0abec6c496033750f078cf76727f",
+    "603.6d": "e4da88667c59df56d87a8b428788b700f4052f459547be6b4482c242c21db7de",
+    "607.2d": "9653ac47fb6bf8924fbcad5c55aeb9ae087afe2bbed9171a0be6b995e7121712",
+    "607.5a": "77bcf1da81d8a95023ff04c365a36e286453bcad543c2e2c89818e87c5dcc4c1",
+    "611.3a": "987b63118f7f6cd61d8ab0284eb115ec3345449ca5409e561b3467ab50a0df14",
+    "611.3b": "1607ec73232b8652647581ed3cfcb6abfbd68793d3ad2c42d4f5bb06419f335a",
+    "611.3c": "7ec2b1720d716aa45735212422a90a34b6f72b701576404e008cdfa83cb25109",
+    "613.1b": "cf41cbcd56355ad378a62bf6150a560dd5f7d81031dde1761df3eed228c2959d",
+    "613.1d": "a35adc2c8389013ba540687337d2dacf287d5328957c3951a39964c09cb7bf03",
+    "613.1f": "5989d9ab6130f2aaebc881d62143c33697d5475e811b27946283769b49858044",
+    "613.4b": "b11fe04161c70ac803a7b1232799bc5fa90ccd3b6554d77ed4bc7b901d81ffc8",
+    "613.4c": "69a916fddbf924278f8e8b9b542b09786e037633ea5a8f3d64ac25c0974a77e3",
+    "614.12": "cc739285bc1258828527fe3c9a2a621e24cb216fdc8e5d86f7aee934a907bbdb",
+    "614.12a": "ee3dc0335cbf9edccf60aed2ebdfc9a2a2ba6ea0fb2a7ccebb2bf8a627c2c7b7",
+    "614.1c": "e0973850575b6f0cf67e23c4c665fceffc50dc847de16f5406702359f7c6b7df",
+    "616.1b": "b6f48e33177f0c65e55e381c45151a47df5946279e217356bfdbb5dbd572076b",
+    "616.1c": "ee997c79f4a1dce2ac069f5aaebe3b618030d1ca8c3c959522b89f83061402d7",
+    "616.1e": "021980b779444767fe724eba727c13e46ca086185a21f29213f318c2e5528ccb",
+    "616.1f": "fc1c5aa9123c379348be3910b61c00e59ec544ce96eca84737f906246cd430d7",
+    "701.6a": "c3142ba4935a36de94b31ae34bc1ac09ce9ef8c4f0f0e7f51076dfa29ce9737d",
+    "702.2a": "b9b526346c87a87b378c7437d64a07e9ed31ec908d94d52ba2eaebadcc190797",
+    "702.2b": "a0a66f6d81c2f3cd2ef9b94a1da8b0901715005c620a4cc9b1efddc603a8e5f0",
+    "702.2c": "6c18497127ff16f76092433db9a4acae802a92e1833f7481807dcc6da52c69f7",
+    "702.2d": "0a67a4b25bd98530a43e177810309318d7f9b4bc72d315d3d121ac64bc323aa2",
+    "702.2e": "63db8c9056e8e0ef2706a6a5cdb7e02afa73e8ebde379c072bcd42da42c73a84",
+    "704.3": "af9d4c6d9584be2f1672b07a71c2e76d8acde30a005567a7b74c2f21295fc1ae",
+    "704.5f": "452a1331ed845686e664d5dc0b2263998a302a931e4a954698c661fafc7d8bee",
+    "704.5g": "540e8e18f0d07b6aac029eaab5a723b1710087fab9f7da0d76c1f7b834cccb97",
+    "704.5h": "a3bc2a9efe9ccdefc25761e2d485177e2c3ff2d7a5e0e7550762b6679a7e996d",
+    "707.5": "33bde85332f6fcbeb5d20ef7cfc14fadb545a1e4b0579aa7a9a043a990612cd9",
+    "707.6": "ada4206322c689e73a2b206187f357415f394828d06cd09b9c1cf71dde44236d"
+  },
+  "selected_definitions": {
+    "base": 151,
+    "current": 152
+  },
+  "selected_identities": 745
+}
