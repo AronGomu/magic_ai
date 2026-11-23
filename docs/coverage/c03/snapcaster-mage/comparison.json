@@ -1,0 +1,2688 @@
+{
+  "forge_announcement_probes": {
+    "casting-prohibition-One": {
+      "announcement_accepted": false,
+      "preliminary_offer": true
+    },
+    "casting-prohibition-Two": {
+      "announcement_accepted": false,
+      "preliminary_offer": true
+    }
+  },
+  "native": {
+    "forge": {
+      "authored_cases": 22,
+      "project_head": "102983ad4ee054614263b24a24fe0ba42ab6ce17",
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "unchanged_upstream_cases": [
+        {
+          "class": "forge.ai.MagicStackIllegalTargetTest",
+          "method": "cabalTherapyFlashbackGoesBackToTheGraveyard",
+          "status": "passed"
+        }
+      ],
+      "windows": {
+        "bounced-flashback-One": {
+          "differences": {},
+          "native": {
+            "chosen": "Lightning Bolt",
+            "exile": [
+              [
+                "Lightning Bolt"
+              ],
+              []
+            ],
+            "flashback_cast": {
+              "mana_paid": 1,
+              "mana_value": 1
+            },
+            "graveyards": [
+              [
+                "Grizzly Bears",
+                "Island",
+                "Ponder"
+              ],
+              [
+                "Sink into Stupor",
+                "Spell Pierce"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "offer": true,
+            "target_candidates": [
+              "Lightning Bolt",
+              "Ponder"
+            ]
+          }
+        },
+        "bounced-flashback-Two": {
+          "differences": {},
+          "native": {
+            "chosen": "Lightning Bolt",
+            "exile": [
+              [
+                "Lightning Bolt"
+              ],
+              []
+            ],
+            "flashback_cast": {
+              "mana_paid": 1,
+              "mana_value": 1
+            },
+            "graveyards": [
+              [
+                "Grizzly Bears",
+                "Island",
+                "Ponder"
+              ],
+              [
+                "Sink into Stupor",
+                "Spell Pierce"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "offer": true,
+            "target_candidates": [
+              "Lightning Bolt",
+              "Ponder"
+            ]
+          }
+        },
+        "casting-prohibition-One": {
+          "differences": {},
+          "native": {
+            "chosen": "Lightning Bolt",
+            "exile": [
+              [],
+              []
+            ],
+            "flashback_cast": null,
+            "graveyards": [
+              [
+                "Grizzly Bears",
+                "Island",
+                "Lightning Bolt",
+                "Ponder"
+              ],
+              [
+                "Spell Pierce"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "offer": false,
+            "target_candidates": [
+              "Lightning Bolt",
+              "Ponder"
+            ]
+          }
+        },
+        "casting-prohibition-Two": {
+          "differences": {},
+          "native": {
+            "chosen": "Lightning Bolt",
+            "exile": [
+              [],
+              []
+            ],
+            "flashback_cast": null,
+            "graveyards": [
+              [
+                "Grizzly Bears",
+                "Island",
+                "Lightning Bolt",
+                "Ponder"
+              ],
+              [
+                "Spell Pierce"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "offer": false,
+            "target_candidates": [
+              "Lightning Bolt",
+              "Ponder"
+            ]
+          }
+        },
+        "cost-increase-One": {
+          "differences": {},
+          "native": {
+            "chosen": "Lightning Bolt",
+            "exile": [
+              [
+                "Lightning Bolt"
+              ],
+              []
+            ],
+            "flashback_cast": {
+              "mana_paid": 2,
+              "mana_value": 1
+            },
+            "graveyards": [
+              [
+                "Grizzly Bears",
+                "Island",
+                "Ponder"
+              ],
+              [
+                "Spell Pierce"
+              ]
+            ],
+            "life": [
+              20,
+              17
+            ],
+            "offer": true,
+            "target_candidates": [
+              "Lightning Bolt",
+              "Ponder"
+            ]
+          }
+        },
+        "cost-increase-Two": {
+          "differences": {},
+          "native": {
+            "chosen": "Lightning Bolt",
+            "exile": [
+              [
+                "Lightning Bolt"
+              ],
+              []
+            ],
+            "flashback_cast": {
+              "mana_paid": 2,
+              "mana_value": 1
+            },
+            "graveyards": [
+              [
+                "Grizzly Bears",
+                "Island",
+                "Ponder"
+              ],
+              [
+                "Spell Pierce"
+              ]
+            ],
+            "life": [
+              20,
+              17
+            ],
+            "offer": true,
+            "target_candidates": [
+              "Lightning Bolt",
+              "Ponder"
+            ]
+          }
+        },
+        "countered-flashback-One": {
+          "differences": {},
+          "native": {
+            "chosen": "Lightning Bolt",
+            "exile": [
+              [
+                "Lightning Bolt"
+              ],
+              []
+            ],
+            "flashback_cast": {
+              "mana_paid": 1,
+              "mana_value": 1
+            },
+            "graveyards": [
+              [
+                "Grizzly Bears",
+                "Island",
+                "Ponder"
+              ],
+              [
+                "Counterspell",
+                "Spell Pierce"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "offer": true,
+            "target_candidates": [
+              "Lightning Bolt",
+              "Ponder"
+            ]
+          }
+        },
+        "countered-flashback-Two": {
+          "differences": {},
+          "native": {
+            "chosen": "Lightning Bolt",
+            "exile": [
+              [
+                "Lightning Bolt"
+              ],
+              []
+            ],
+            "flashback_cast": {
+              "mana_paid": 1,
+              "mana_value": 1
+            },
+            "graveyards": [
+              [
+                "Grizzly Bears",
+                "Island",
+                "Ponder"
+              ],
+              [
+                "Counterspell",
+                "Spell Pierce"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "offer": true,
+            "target_candidates": [
+              "Lightning Bolt",
+              "Ponder"
+            ]
+          }
+        },
+        "entry-suppression-One": {
+          "differences": {},
+          "native": {
+            "chosen": null,
+            "exile": [
+              [],
+              []
+            ],
+            "flashback_cast": null,
+            "graveyards": [
+              [
+                "Grizzly Bears",
+                "Island",
+                "Lightning Bolt",
+                "Ponder"
+              ],
+              [
+                "Spell Pierce"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "offer": false,
+            "target_candidates": []
+          }
+        },
+        "entry-suppression-Two": {
+          "differences": {},
+          "native": {
+            "chosen": null,
+            "exile": [
+              [],
+              []
+            ],
+            "flashback_cast": null,
+            "graveyards": [
+              [
+                "Grizzly Bears",
+                "Island",
+                "Lightning Bolt",
+                "Ponder"
+              ],
+              [
+                "Spell Pierce"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "offer": false,
+            "target_candidates": []
+          }
+        },
+        "exiled-trigger-target-One": {
+          "differences": {},
+          "native": {
+            "chosen": "Lightning Bolt",
+            "exile": [
+              [
+                "Grizzly Bears",
+                "Island",
+                "Lightning Bolt",
+                "Ponder"
+              ],
+              []
+            ],
+            "flashback_cast": null,
+            "graveyards": [
+              [],
+              [
+                "Spell Pierce",
+                "Tormod's Crypt"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "offer": false,
+            "target_candidates": [
+              "Lightning Bolt",
+              "Ponder"
+            ]
+          }
+        },
+        "exiled-trigger-target-Two": {
+          "differences": {},
+          "native": {
+            "chosen": "Lightning Bolt",
+            "exile": [
+              [
+                "Grizzly Bears",
+                "Island",
+                "Lightning Bolt",
+                "Ponder"
+              ],
+              []
+            ],
+            "flashback_cast": null,
+            "graveyards": [
+              [],
+              [
+                "Spell Pierce",
+                "Tormod's Crypt"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "offer": false,
+            "target_candidates": [
+              "Lightning Bolt",
+              "Ponder"
+            ]
+          }
+        },
+        "expires-at-cleanup-One": {
+          "differences": {},
+          "native": {
+            "after_cleanup_offer": false,
+            "chosen": "Lightning Bolt",
+            "exile": [
+              [],
+              []
+            ],
+            "flashback_cast": null,
+            "graveyards": [
+              [
+                "Grizzly Bears",
+                "Island",
+                "Lightning Bolt",
+                "Ponder"
+              ],
+              [
+                "Spell Pierce"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "offer": true,
+            "target_candidates": [
+              "Lightning Bolt",
+              "Ponder"
+            ]
+          }
+        },
+        "expires-at-cleanup-Two": {
+          "differences": {},
+          "native": {
+            "after_cleanup_offer": false,
+            "chosen": "Lightning Bolt",
+            "exile": [
+              [],
+              []
+            ],
+            "flashback_cast": null,
+            "graveyards": [
+              [
+                "Grizzly Bears",
+                "Island",
+                "Lightning Bolt",
+                "Ponder"
+              ],
+              [
+                "Spell Pierce"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "offer": true,
+            "target_candidates": [
+              "Lightning Bolt",
+              "Ponder"
+            ]
+          }
+        },
+        "no-legal-target-One": {
+          "differences": {},
+          "native": {
+            "chosen": null,
+            "exile": [
+              [],
+              []
+            ],
+            "flashback_cast": null,
+            "graveyards": [
+              [
+                "Grizzly Bears",
+                "Island"
+              ],
+              [
+                "Spell Pierce"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "offer": false,
+            "target_candidates": []
+          }
+        },
+        "no-legal-target-Two": {
+          "differences": {},
+          "native": {
+            "chosen": null,
+            "exile": [
+              [],
+              []
+            ],
+            "flashback_cast": null,
+            "graveyards": [
+              [
+                "Grizzly Bears",
+                "Island"
+              ],
+              [
+                "Spell Pierce"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "offer": false,
+            "target_candidates": []
+          }
+        },
+        "opponent-turn-instant-One": {
+          "differences": {},
+          "native": {
+            "chosen": "Lightning Bolt",
+            "exile": [
+              [
+                "Lightning Bolt"
+              ],
+              []
+            ],
+            "flashback_cast": {
+              "mana_paid": 1,
+              "mana_value": 1
+            },
+            "graveyards": [
+              [
+                "Grizzly Bears",
+                "Island",
+                "Ponder"
+              ],
+              [
+                "Spell Pierce"
+              ]
+            ],
+            "life": [
+              20,
+              17
+            ],
+            "offer": true,
+            "target_candidates": [
+              "Lightning Bolt",
+              "Ponder"
+            ]
+          }
+        },
+        "opponent-turn-instant-Two": {
+          "differences": {},
+          "native": {
+            "chosen": "Lightning Bolt",
+            "exile": [
+              [
+                "Lightning Bolt"
+              ],
+              []
+            ],
+            "flashback_cast": {
+              "mana_paid": 1,
+              "mana_value": 1
+            },
+            "graveyards": [
+              [
+                "Grizzly Bears",
+                "Island",
+                "Ponder"
+              ],
+              [
+                "Spell Pierce"
+              ]
+            ],
+            "life": [
+              20,
+              17
+            ],
+            "offer": true,
+            "target_candidates": [
+              "Lightning Bolt",
+              "Ponder"
+            ]
+          }
+        },
+        "sorcery-timing-One": {
+          "differences": {},
+          "native": {
+            "chosen": "Time Walk",
+            "exile": [
+              [],
+              []
+            ],
+            "flashback_cast": null,
+            "graveyards": [
+              [
+                "Grizzly Bears",
+                "Island",
+                "Ponder",
+                "Time Walk"
+              ],
+              [
+                "Spell Pierce"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "offer": false,
+            "target_candidates": [
+              "Ponder",
+              "Time Walk"
+            ]
+          }
+        },
+        "sorcery-timing-Two": {
+          "differences": {},
+          "native": {
+            "chosen": "Time Walk",
+            "exile": [
+              [],
+              []
+            ],
+            "flashback_cast": null,
+            "graveyards": [
+              [
+                "Grizzly Bears",
+                "Island",
+                "Ponder",
+                "Time Walk"
+              ],
+              [
+                "Spell Pierce"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "offer": false,
+            "target_candidates": [
+              "Ponder",
+              "Time Walk"
+            ]
+          }
+        },
+        "targeting-prohibition-One": {
+          "differences": {},
+          "native": {
+            "chosen": null,
+            "exile": [
+              [],
+              []
+            ],
+            "flashback_cast": null,
+            "graveyards": [
+              [
+                "Grizzly Bears",
+                "Island",
+                "Lightning Bolt",
+                "Ponder"
+              ],
+              [
+                "Spell Pierce"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "offer": false,
+            "target_candidates": []
+          }
+        },
+        "targeting-prohibition-Two": {
+          "differences": {},
+          "native": {
+            "chosen": null,
+            "exile": [
+              [],
+              []
+            ],
+            "flashback_cast": null,
+            "graveyards": [
+              [
+                "Grizzly Bears",
+                "Island",
+                "Lightning Bolt",
+                "Ponder"
+              ],
+              [
+                "Spell Pierce"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "offer": false,
+            "target_candidates": []
+          }
+        }
+      }
+    },
+    "xmage": {
+      "authored_cases": 22,
+      "project_head": "59cf756528c79f02b8e05f0374fbb8f2c3c58b2d",
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "unchanged_upstream_cases": [
+        {
+          "class": "org.mage.test.cards.abilities.keywords.FlashbackTest",
+          "method": "firecatBlitzFlashback",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.abilities.keywords.FlashbackTest",
+          "method": "testFlashbackWithConverge",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.abilities.keywords.FlashbackTest",
+          "method": "testSnapcasterMageSpellWithAlternateCost",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.abilities.keywords.FlashbackTest",
+          "method": "battleScreechFlashback",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.abilities.keywords.FlashbackTest",
+          "method": "testUnburialRites",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.abilities.keywords.FlashbackTest",
+          "method": "testAltarsReap",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.abilities.keywords.FlashbackTest",
+          "method": "testSnapcasterMageWithIcefallRegent",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.abilities.keywords.FlashbackTest",
+          "method": "testFlashbackReturnToHandAndCastAgain",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.abilities.keywords.FlashbackTest",
+          "method": "testReduceMixedFlashbackCosts",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.abilities.keywords.FlashbackTest",
+          "method": "testCombinedFlashbackCosts",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.abilities.keywords.FlashbackTest",
+          "method": "testSnapcasterMageWithRepeal",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.abilities.keywords.FlashbackTest",
+          "method": "testSnapcasterMageWithBuyback",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.abilities.keywords.FlashbackTest",
+          "method": "testSnapcasterMageWithFracturingGust",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.abilities.keywords.FlashbackTest",
+          "method": "testFlashbackAncestralVision",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.abilities.keywords.FlashbackTest",
+          "method": "dreadReturnFlashback",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.abilities.keywords.FlashbackTest",
+          "method": "testNormalWildHunger",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.abilities.keywords.FlashbackTest",
+          "method": "testSnapcasterMageWithBlaze",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.abilities.keywords.FlashbackTest",
+          "method": "test_SplitCards_EachPartMustGainFlashback",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.abilities.keywords.FlashbackTest",
+          "method": "testConflagrate",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.abilities.keywords.KickerWithFlashbackTest",
+          "method": "test_SimpleFlashback",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.abilities.keywords.KickerWithFlashbackTest",
+          "method": "test_KickerWithFlashback",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.abilities.keywords.KickerWithFlashbackTest",
+          "method": "test_SimpleKicker",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.abilities.keywords.SpectacleTest",
+          "method": "SnapcasterMageWithSpectacle",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.abilities.keywords.SpectacleTest",
+          "method": "testWithoutSpectacleTriggerAfterDamage",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.abilities.keywords.SpectacleTest",
+          "method": "testWithoutSpectacleBasic",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.abilities.keywords.SpectacleTest",
+          "method": "testWithSpectacle",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.abilities.keywords.SpectacleTest",
+          "method": "testRafterDemonCopyClone",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.conditional.TragicSlipTest",
+          "method": "testCreatureDiedBefore",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.conditional.TragicSlipTest",
+          "method": "testCreatureDiedAfter",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.conditional.TragicSlipTest",
+          "method": "testNoCreatureDied",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.conditional.TragicSlipTest",
+          "method": "testPlayedWithFlashbackAgain",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.cost.modaldoublefaced.ModalDoubleFacedCardsTest",
+          "method": "test_ExileAndReturnToBattlefield_AsLand",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.cost.modaldoublefaced.ModalDoubleFacedCardsTest",
+          "method": "test_Copy_TokenFromPermanent_MainSide",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.cost.modaldoublefaced.ModalDoubleFacedCardsTest",
+          "method": "test_Single_Moonmist_MustTransformAllDFC",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.cost.modaldoublefaced.ModalDoubleFacedCardsTest",
+          "method": "test_Playable_AsLand",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.cost.modaldoublefaced.ModalDoubleFacedCardsTest",
+          "method": "test_ManaValue_MDFC_OtherZones",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.cost.modaldoublefaced.ModalDoubleFacedCardsTest",
+          "method": "test_Cascade_CosimaGodOfTheVoyage",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.cost.modaldoublefaced.ModalDoubleFacedCardsTest",
+          "method": "test_PlayFromNonHand_LibraryByBolassCitadel",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.cost.modaldoublefaced.ModalDoubleFacedCardsTest",
+          "method": "test_ChooseName_AsCreature",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.cost.modaldoublefaced.ModalDoubleFacedCardsTest",
+          "method": "test_PlayFromNonHand_GraveyardByYawgmothsAgenda",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.cost.modaldoublefaced.ModalDoubleFacedCardsTest",
+          "method": "test_ExileAndReturnToBattlefield_AsCreature",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.cost.modaldoublefaced.ModalDoubleFacedCardsTest",
+          "method": "test_SramsExpertise_CosimaGodOfTheVoyage",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.cost.modaldoublefaced.ModalDoubleFacedCardsTest",
+          "method": "test_Battlefield_MustHaveAbilitiesFromOneSideOnly",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.cost.modaldoublefaced.ModalDoubleFacedCardsTest",
+          "method": "test_CostModification",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.cost.modaldoublefaced.ModalDoubleFacedCardsTest",
+          "method": "test_Copy_TokenFromPermanent_SecondSide",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.cost.modaldoublefaced.ModalDoubleFacedCardsTest",
+          "method": "test_ManaValue_MDFC_OnStack_FrontSide",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.cost.modaldoublefaced.ModalDoubleFacedCardsTest",
+          "method": "test_Copy_AsSpell_Backside",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.cost.modaldoublefaced.ModalDoubleFacedCardsTest",
+          "method": "test_Single_GlasspoolMimic_NormalPlay",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.cost.modaldoublefaced.ModalDoubleFacedCardsTest",
+          "method": "test_Single_HostageTaker_CastFromExile",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.cost.modaldoublefaced.ModalDoubleFacedCardsTest",
+          "method": "test_Cascade_ValkiGodOfLies",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.cost.modaldoublefaced.ModalDoubleFacedCardsTest",
+          "method": "test_PlayFromNonHand_SecondSideAsLand_CrucibleOfWorlds",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.cost.modaldoublefaced.ModalDoubleFacedCardsTest",
+          "method": "test_Copy_AsSpell",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.cost.modaldoublefaced.ModalDoubleFacedCardsTest",
+          "method": "test_Copy_AsCloneFromPermanent",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.cost.modaldoublefaced.ModalDoubleFacedCardsTest",
+          "method": "test_ChooseName_AsLand",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.cost.modaldoublefaced.ModalDoubleFacedCardsTest",
+          "method": "test_Characteristics",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.cost.modaldoublefaced.ModalDoubleFacedCardsTest",
+          "method": "test_Copy_AsCloneFromCard_ZamWesell",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.cost.modaldoublefaced.ModalDoubleFacedCardsTest",
+          "method": "test_Single_GlasspoolMimic_PutToHand",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.cost.modaldoublefaced.ModalDoubleFacedCardsTest",
+          "method": "test_SramsExpertise_ValkiGodOfLies",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.cost.modaldoublefaced.ModalDoubleFacedCardsTest",
+          "method": "test_PlayFromNonHand_GraveyardByFlashback",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.cost.modaldoublefaced.ModalDoubleFacedCardsTest",
+          "method": "test_ManaValue_MDFC_FrontFace",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.cost.modaldoublefaced.ModalDoubleFacedCardsTest",
+          "method": "test_DoubleLands_IgnoreDefaultAbilities",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.cost.modaldoublefaced.ModalDoubleFacedCardsTest",
+          "method": "test_ExileAsSecondSideAndReturnAsMainSide",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.cost.modaldoublefaced.ModalDoubleFacedCardsTest",
+          "method": "test_ManaValue_MDFC_TargetingWithManaValueFilter_BackSide",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.cost.modaldoublefaced.ModalDoubleFacedCardsTest",
+          "method": "test_Zones_AfterCast_1",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.cost.modaldoublefaced.ModalDoubleFacedCardsTest",
+          "method": "test_Zones_AfterCast_2",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.cost.modaldoublefaced.ModalDoubleFacedCardsTest",
+          "method": "test_ManaValue_MDFC_InHand",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.cost.modaldoublefaced.ModalDoubleFacedCardsTest",
+          "method": "test_ManaValue_MDFC_BackFace",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.cost.modaldoublefaced.ModalDoubleFacedCardsTest",
+          "method": "test_PlayFromNonHand_SecondSideAsLand_ByRadhaHeartOfKeld",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.cost.modaldoublefaced.ModalDoubleFacedCardsTest",
+          "method": "test_Copy_AsCloneFromCard_ValkiGodOfLies",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.cost.modaldoublefaced.ModalDoubleFacedCardsTest",
+          "method": "test_Graveyard_MustApplyCardTypes",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.cost.modaldoublefaced.ModalDoubleFacedCardsTest",
+          "method": "test_ETB_OnlySideCardsCanAddAbilitiesToGame",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.cost.modaldoublefaced.ModalDoubleFacedCardsTest",
+          "method": "test_ETB_OnlyActualSideCardCanRaiseTriggers",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.cost.modaldoublefaced.ModalDoubleFacedCardsTest",
+          "method": "test_Playable_AsCreature",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.cost.modaldoublefaced.ModalDoubleFacedCardsTest",
+          "method": "test_Zones_AfterExile",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.cost.modaldoublefaced.ModalDoubleFacedCardsTest",
+          "method": "test_Single_MalakirRebirth",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.cost.modaldoublefaced.ModalDoubleFacedCardsTest",
+          "method": "test_FindMovedPermanentByCard",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.cost.modaldoublefaced.ModalDoubleFacedCardsTest",
+          "method": "test_Copy_TokenFromCard_MustIgnoreSecondSide",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.cost.modaldoublefaced.ModalDoubleFacedCardsTest",
+          "method": "test_ManaValue_MDFC_TargetingWithManaValueFilter_FrontSide",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.cost.modaldoublefaced.ModalDoubleFacedCardsTest",
+          "method": "test_ManaValue_MDFC_OnStack_BackSide",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.single.m21.SeeTheTruthTest",
+          "method": "copyOnStack",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.single.m21.SeeTheTruthTest",
+          "method": "castFromGraveyard",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.single.m21.SeeTheTruthTest",
+          "method": "castFromHand",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.single.m21.SeeTheTruthTest",
+          "method": "castCopyFromExile",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.split.CastSplitCardsWithFlashbackTest",
+          "method": "test_Flashback_SplitRight",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.split.CastSplitCardsWithFlashbackTest",
+          "method": "test_Flashback_SplitLeft_ZCCChanged",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.split.CastSplitCardsWithFlashbackTest",
+          "method": "test_Flashback_SplitLeft",
+          "status": "passed"
+        },
+        {
+          "class": "org.mage.test.cards.split.CastSplitCardsWithFlashbackTest",
+          "method": "test_Flashback_Simple",
+          "status": "passed"
+        }
+      ],
+      "windows": {
+        "bounced-flashback-One": {
+          "differences": {},
+          "native": {
+            "chosen": "Lightning Bolt",
+            "exile": [
+              [
+                "Lightning Bolt"
+              ],
+              []
+            ],
+            "flashback_cast": {
+              "mana_paid": 1,
+              "mana_value": 1
+            },
+            "graveyards": [
+              [
+                "Grizzly Bears",
+                "Island",
+                "Ponder"
+              ],
+              [
+                "Sink into Stupor",
+                "Spell Pierce"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "offer": true,
+            "target_candidates": [
+              "Lightning Bolt",
+              "Ponder"
+            ]
+          }
+        },
+        "bounced-flashback-Two": {
+          "differences": {},
+          "native": {
+            "chosen": "Lightning Bolt",
+            "exile": [
+              [
+                "Lightning Bolt"
+              ],
+              []
+            ],
+            "flashback_cast": {
+              "mana_paid": 1,
+              "mana_value": 1
+            },
+            "graveyards": [
+              [
+                "Grizzly Bears",
+                "Island",
+                "Ponder"
+              ],
+              [
+                "Sink into Stupor",
+                "Spell Pierce"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "offer": true,
+            "target_candidates": [
+              "Lightning Bolt",
+              "Ponder"
+            ]
+          }
+        },
+        "casting-prohibition-One": {
+          "differences": {},
+          "native": {
+            "chosen": "Lightning Bolt",
+            "exile": [
+              [],
+              []
+            ],
+            "flashback_cast": null,
+            "graveyards": [
+              [
+                "Grizzly Bears",
+                "Island",
+                "Lightning Bolt",
+                "Ponder"
+              ],
+              [
+                "Spell Pierce"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "offer": false,
+            "target_candidates": [
+              "Lightning Bolt",
+              "Ponder"
+            ]
+          }
+        },
+        "casting-prohibition-Two": {
+          "differences": {},
+          "native": {
+            "chosen": "Lightning Bolt",
+            "exile": [
+              [],
+              []
+            ],
+            "flashback_cast": null,
+            "graveyards": [
+              [
+                "Grizzly Bears",
+                "Island",
+                "Lightning Bolt",
+                "Ponder"
+              ],
+              [
+                "Spell Pierce"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "offer": false,
+            "target_candidates": [
+              "Lightning Bolt",
+              "Ponder"
+            ]
+          }
+        },
+        "cost-increase-One": {
+          "differences": {},
+          "native": {
+            "chosen": "Lightning Bolt",
+            "exile": [
+              [
+                "Lightning Bolt"
+              ],
+              []
+            ],
+            "flashback_cast": {
+              "mana_paid": 2,
+              "mana_value": 1
+            },
+            "graveyards": [
+              [
+                "Grizzly Bears",
+                "Island",
+                "Ponder"
+              ],
+              [
+                "Spell Pierce"
+              ]
+            ],
+            "life": [
+              20,
+              17
+            ],
+            "offer": true,
+            "target_candidates": [
+              "Lightning Bolt",
+              "Ponder"
+            ]
+          }
+        },
+        "cost-increase-Two": {
+          "differences": {},
+          "native": {
+            "chosen": "Lightning Bolt",
+            "exile": [
+              [
+                "Lightning Bolt"
+              ],
+              []
+            ],
+            "flashback_cast": {
+              "mana_paid": 2,
+              "mana_value": 1
+            },
+            "graveyards": [
+              [
+                "Grizzly Bears",
+                "Island",
+                "Ponder"
+              ],
+              [
+                "Spell Pierce"
+              ]
+            ],
+            "life": [
+              20,
+              17
+            ],
+            "offer": true,
+            "target_candidates": [
+              "Lightning Bolt",
+              "Ponder"
+            ]
+          }
+        },
+        "countered-flashback-One": {
+          "differences": {},
+          "native": {
+            "chosen": "Lightning Bolt",
+            "exile": [
+              [
+                "Lightning Bolt"
+              ],
+              []
+            ],
+            "flashback_cast": {
+              "mana_paid": 1,
+              "mana_value": 1
+            },
+            "graveyards": [
+              [
+                "Grizzly Bears",
+                "Island",
+                "Ponder"
+              ],
+              [
+                "Counterspell",
+                "Spell Pierce"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "offer": true,
+            "target_candidates": [
+              "Lightning Bolt",
+              "Ponder"
+            ]
+          }
+        },
+        "countered-flashback-Two": {
+          "differences": {},
+          "native": {
+            "chosen": "Lightning Bolt",
+            "exile": [
+              [
+                "Lightning Bolt"
+              ],
+              []
+            ],
+            "flashback_cast": {
+              "mana_paid": 1,
+              "mana_value": 1
+            },
+            "graveyards": [
+              [
+                "Grizzly Bears",
+                "Island",
+                "Ponder"
+              ],
+              [
+                "Counterspell",
+                "Spell Pierce"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "offer": true,
+            "target_candidates": [
+              "Lightning Bolt",
+              "Ponder"
+            ]
+          }
+        },
+        "entry-suppression-One": {
+          "differences": {},
+          "native": {
+            "chosen": null,
+            "exile": [
+              [],
+              []
+            ],
+            "flashback_cast": null,
+            "graveyards": [
+              [
+                "Grizzly Bears",
+                "Island",
+                "Lightning Bolt",
+                "Ponder"
+              ],
+              [
+                "Spell Pierce"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "offer": false,
+            "target_candidates": []
+          }
+        },
+        "entry-suppression-Two": {
+          "differences": {},
+          "native": {
+            "chosen": null,
+            "exile": [
+              [],
+              []
+            ],
+            "flashback_cast": null,
+            "graveyards": [
+              [
+                "Grizzly Bears",
+                "Island",
+                "Lightning Bolt",
+                "Ponder"
+              ],
+              [
+                "Spell Pierce"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "offer": false,
+            "target_candidates": []
+          }
+        },
+        "exiled-trigger-target-One": {
+          "differences": {},
+          "native": {
+            "chosen": "Lightning Bolt",
+            "exile": [
+              [
+                "Grizzly Bears",
+                "Island",
+                "Lightning Bolt",
+                "Ponder"
+              ],
+              []
+            ],
+            "flashback_cast": null,
+            "graveyards": [
+              [],
+              [
+                "Spell Pierce",
+                "Tormod's Crypt"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "offer": false,
+            "target_candidates": [
+              "Lightning Bolt",
+              "Ponder"
+            ]
+          }
+        },
+        "exiled-trigger-target-Two": {
+          "differences": {},
+          "native": {
+            "chosen": "Lightning Bolt",
+            "exile": [
+              [
+                "Grizzly Bears",
+                "Island",
+                "Lightning Bolt",
+                "Ponder"
+              ],
+              []
+            ],
+            "flashback_cast": null,
+            "graveyards": [
+              [],
+              [
+                "Spell Pierce",
+                "Tormod's Crypt"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "offer": false,
+            "target_candidates": [
+              "Lightning Bolt",
+              "Ponder"
+            ]
+          }
+        },
+        "expires-at-cleanup-One": {
+          "differences": {},
+          "native": {
+            "after_cleanup_offer": false,
+            "chosen": "Lightning Bolt",
+            "exile": [
+              [],
+              []
+            ],
+            "flashback_cast": null,
+            "graveyards": [
+              [
+                "Grizzly Bears",
+                "Island",
+                "Lightning Bolt",
+                "Ponder"
+              ],
+              [
+                "Spell Pierce"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "offer": true,
+            "target_candidates": [
+              "Lightning Bolt",
+              "Ponder"
+            ]
+          }
+        },
+        "expires-at-cleanup-Two": {
+          "differences": {},
+          "native": {
+            "after_cleanup_offer": false,
+            "chosen": "Lightning Bolt",
+            "exile": [
+              [],
+              []
+            ],
+            "flashback_cast": null,
+            "graveyards": [
+              [
+                "Grizzly Bears",
+                "Island",
+                "Lightning Bolt",
+                "Ponder"
+              ],
+              [
+                "Spell Pierce"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "offer": true,
+            "target_candidates": [
+              "Lightning Bolt",
+              "Ponder"
+            ]
+          }
+        },
+        "no-legal-target-One": {
+          "differences": {},
+          "native": {
+            "chosen": null,
+            "exile": [
+              [],
+              []
+            ],
+            "flashback_cast": null,
+            "graveyards": [
+              [
+                "Grizzly Bears",
+                "Island"
+              ],
+              [
+                "Spell Pierce"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "offer": false,
+            "target_candidates": []
+          }
+        },
+        "no-legal-target-Two": {
+          "differences": {},
+          "native": {
+            "chosen": null,
+            "exile": [
+              [],
+              []
+            ],
+            "flashback_cast": null,
+            "graveyards": [
+              [
+                "Grizzly Bears",
+                "Island"
+              ],
+              [
+                "Spell Pierce"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "offer": false,
+            "target_candidates": []
+          }
+        },
+        "opponent-turn-instant-One": {
+          "differences": {},
+          "native": {
+            "chosen": "Lightning Bolt",
+            "exile": [
+              [
+                "Lightning Bolt"
+              ],
+              []
+            ],
+            "flashback_cast": {
+              "mana_paid": 1,
+              "mana_value": 1
+            },
+            "graveyards": [
+              [
+                "Grizzly Bears",
+                "Island",
+                "Ponder"
+              ],
+              [
+                "Spell Pierce"
+              ]
+            ],
+            "life": [
+              20,
+              17
+            ],
+            "offer": true,
+            "target_candidates": [
+              "Lightning Bolt",
+              "Ponder"
+            ]
+          }
+        },
+        "opponent-turn-instant-Two": {
+          "differences": {},
+          "native": {
+            "chosen": "Lightning Bolt",
+            "exile": [
+              [
+                "Lightning Bolt"
+              ],
+              []
+            ],
+            "flashback_cast": {
+              "mana_paid": 1,
+              "mana_value": 1
+            },
+            "graveyards": [
+              [
+                "Grizzly Bears",
+                "Island",
+                "Ponder"
+              ],
+              [
+                "Spell Pierce"
+              ]
+            ],
+            "life": [
+              20,
+              17
+            ],
+            "offer": true,
+            "target_candidates": [
+              "Lightning Bolt",
+              "Ponder"
+            ]
+          }
+        },
+        "sorcery-timing-One": {
+          "differences": {},
+          "native": {
+            "chosen": "Time Walk",
+            "exile": [
+              [],
+              []
+            ],
+            "flashback_cast": null,
+            "graveyards": [
+              [
+                "Grizzly Bears",
+                "Island",
+                "Ponder",
+                "Time Walk"
+              ],
+              [
+                "Spell Pierce"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "offer": false,
+            "target_candidates": [
+              "Ponder",
+              "Time Walk"
+            ]
+          }
+        },
+        "sorcery-timing-Two": {
+          "differences": {},
+          "native": {
+            "chosen": "Time Walk",
+            "exile": [
+              [],
+              []
+            ],
+            "flashback_cast": null,
+            "graveyards": [
+              [
+                "Grizzly Bears",
+                "Island",
+                "Ponder",
+                "Time Walk"
+              ],
+              [
+                "Spell Pierce"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "offer": false,
+            "target_candidates": [
+              "Ponder",
+              "Time Walk"
+            ]
+          }
+        },
+        "targeting-prohibition-One": {
+          "differences": {},
+          "native": {
+            "chosen": null,
+            "exile": [
+              [],
+              []
+            ],
+            "flashback_cast": null,
+            "graveyards": [
+              [
+                "Grizzly Bears",
+                "Island",
+                "Lightning Bolt",
+                "Ponder"
+              ],
+              [
+                "Spell Pierce"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "offer": false,
+            "target_candidates": []
+          }
+        },
+        "targeting-prohibition-Two": {
+          "differences": {},
+          "native": {
+            "chosen": null,
+            "exile": [
+              [],
+              []
+            ],
+            "flashback_cast": null,
+            "graveyards": [
+              [
+                "Grizzly Bears",
+                "Island",
+                "Lightning Bolt",
+                "Ponder"
+              ],
+              [
+                "Spell Pierce"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "offer": false,
+            "target_candidates": []
+          }
+        }
+      }
+    }
+  },
+  "rust": {
+    "bounced-flashback-One": {
+      "chosen": "Lightning Bolt",
+      "exile": [
+        [
+          "Lightning Bolt"
+        ],
+        []
+      ],
+      "flashback_cast": {
+        "mana_paid": 1,
+        "mana_value": 1
+      },
+      "graveyards": [
+        [
+          "Grizzly Bears",
+          "Island",
+          "Ponder"
+        ],
+        [
+          "Sink into Stupor",
+          "Spell Pierce"
+        ]
+      ],
+      "life": [
+        20,
+        20
+      ],
+      "offer": true,
+      "target_candidates": [
+        "Lightning Bolt",
+        "Ponder"
+      ]
+    },
+    "bounced-flashback-Two": {
+      "chosen": "Lightning Bolt",
+      "exile": [
+        [
+          "Lightning Bolt"
+        ],
+        []
+      ],
+      "flashback_cast": {
+        "mana_paid": 1,
+        "mana_value": 1
+      },
+      "graveyards": [
+        [
+          "Grizzly Bears",
+          "Island",
+          "Ponder"
+        ],
+        [
+          "Sink into Stupor",
+          "Spell Pierce"
+        ]
+      ],
+      "life": [
+        20,
+        20
+      ],
+      "offer": true,
+      "target_candidates": [
+        "Lightning Bolt",
+        "Ponder"
+      ]
+    },
+    "casting-prohibition-One": {
+      "chosen": "Lightning Bolt",
+      "exile": [
+        [],
+        []
+      ],
+      "flashback_cast": null,
+      "graveyards": [
+        [
+          "Grizzly Bears",
+          "Island",
+          "Lightning Bolt",
+          "Ponder"
+        ],
+        [
+          "Spell Pierce"
+        ]
+      ],
+      "life": [
+        20,
+        20
+      ],
+      "offer": false,
+      "target_candidates": [
+        "Lightning Bolt",
+        "Ponder"
+      ]
+    },
+    "casting-prohibition-Two": {
+      "chosen": "Lightning Bolt",
+      "exile": [
+        [],
+        []
+      ],
+      "flashback_cast": null,
+      "graveyards": [
+        [
+          "Grizzly Bears",
+          "Island",
+          "Lightning Bolt",
+          "Ponder"
+        ],
+        [
+          "Spell Pierce"
+        ]
+      ],
+      "life": [
+        20,
+        20
+      ],
+      "offer": false,
+      "target_candidates": [
+        "Lightning Bolt",
+        "Ponder"
+      ]
+    },
+    "cost-increase-One": {
+      "chosen": "Lightning Bolt",
+      "exile": [
+        [
+          "Lightning Bolt"
+        ],
+        []
+      ],
+      "flashback_cast": {
+        "mana_paid": 2,
+        "mana_value": 1
+      },
+      "graveyards": [
+        [
+          "Grizzly Bears",
+          "Island",
+          "Ponder"
+        ],
+        [
+          "Spell Pierce"
+        ]
+      ],
+      "life": [
+        20,
+        17
+      ],
+      "offer": true,
+      "target_candidates": [
+        "Lightning Bolt",
+        "Ponder"
+      ]
+    },
+    "cost-increase-Two": {
+      "chosen": "Lightning Bolt",
+      "exile": [
+        [
+          "Lightning Bolt"
+        ],
+        []
+      ],
+      "flashback_cast": {
+        "mana_paid": 2,
+        "mana_value": 1
+      },
+      "graveyards": [
+        [
+          "Grizzly Bears",
+          "Island",
+          "Ponder"
+        ],
+        [
+          "Spell Pierce"
+        ]
+      ],
+      "life": [
+        20,
+        17
+      ],
+      "offer": true,
+      "target_candidates": [
+        "Lightning Bolt",
+        "Ponder"
+      ]
+    },
+    "countered-flashback-One": {
+      "chosen": "Lightning Bolt",
+      "exile": [
+        [
+          "Lightning Bolt"
+        ],
+        []
+      ],
+      "flashback_cast": {
+        "mana_paid": 1,
+        "mana_value": 1
+      },
+      "graveyards": [
+        [
+          "Grizzly Bears",
+          "Island",
+          "Ponder"
+        ],
+        [
+          "Counterspell",
+          "Spell Pierce"
+        ]
+      ],
+      "life": [
+        20,
+        20
+      ],
+      "offer": true,
+      "target_candidates": [
+        "Lightning Bolt",
+        "Ponder"
+      ]
+    },
+    "countered-flashback-Two": {
+      "chosen": "Lightning Bolt",
+      "exile": [
+        [
+          "Lightning Bolt"
+        ],
+        []
+      ],
+      "flashback_cast": {
+        "mana_paid": 1,
+        "mana_value": 1
+      },
+      "graveyards": [
+        [
+          "Grizzly Bears",
+          "Island",
+          "Ponder"
+        ],
+        [
+          "Counterspell",
+          "Spell Pierce"
+        ]
+      ],
+      "life": [
+        20,
+        20
+      ],
+      "offer": true,
+      "target_candidates": [
+        "Lightning Bolt",
+        "Ponder"
+      ]
+    },
+    "entry-suppression-One": {
+      "chosen": null,
+      "exile": [
+        [],
+        []
+      ],
+      "flashback_cast": null,
+      "graveyards": [
+        [
+          "Grizzly Bears",
+          "Island",
+          "Lightning Bolt",
+          "Ponder"
+        ],
+        [
+          "Spell Pierce"
+        ]
+      ],
+      "life": [
+        20,
+        20
+      ],
+      "offer": false,
+      "target_candidates": []
+    },
+    "entry-suppression-Two": {
+      "chosen": null,
+      "exile": [
+        [],
+        []
+      ],
+      "flashback_cast": null,
+      "graveyards": [
+        [
+          "Grizzly Bears",
+          "Island",
+          "Lightning Bolt",
+          "Ponder"
+        ],
+        [
+          "Spell Pierce"
+        ]
+      ],
+      "life": [
+        20,
+        20
+      ],
+      "offer": false,
+      "target_candidates": []
+    },
+    "exiled-trigger-target-One": {
+      "chosen": "Lightning Bolt",
+      "exile": [
+        [
+          "Grizzly Bears",
+          "Island",
+          "Lightning Bolt",
+          "Ponder"
+        ],
+        []
+      ],
+      "flashback_cast": null,
+      "graveyards": [
+        [],
+        [
+          "Spell Pierce",
+          "Tormod's Crypt"
+        ]
+      ],
+      "life": [
+        20,
+        20
+      ],
+      "offer": false,
+      "target_candidates": [
+        "Lightning Bolt",
+        "Ponder"
+      ]
+    },
+    "exiled-trigger-target-Two": {
+      "chosen": "Lightning Bolt",
+      "exile": [
+        [
+          "Grizzly Bears",
+          "Island",
+          "Lightning Bolt",
+          "Ponder"
+        ],
+        []
+      ],
+      "flashback_cast": null,
+      "graveyards": [
+        [],
+        [
+          "Spell Pierce",
+          "Tormod's Crypt"
+        ]
+      ],
+      "life": [
+        20,
+        20
+      ],
+      "offer": false,
+      "target_candidates": [
+        "Lightning Bolt",
+        "Ponder"
+      ]
+    },
+    "expires-at-cleanup-One": {
+      "after_cleanup_offer": false,
+      "chosen": "Lightning Bolt",
+      "exile": [
+        [],
+        []
+      ],
+      "flashback_cast": null,
+      "graveyards": [
+        [
+          "Grizzly Bears",
+          "Island",
+          "Lightning Bolt",
+          "Ponder"
+        ],
+        [
+          "Spell Pierce"
+        ]
+      ],
+      "life": [
+        20,
+        20
+      ],
+      "offer": true,
+      "target_candidates": [
+        "Lightning Bolt",
+        "Ponder"
+      ]
+    },
+    "expires-at-cleanup-Two": {
+      "after_cleanup_offer": false,
+      "chosen": "Lightning Bolt",
+      "exile": [
+        [],
+        []
+      ],
+      "flashback_cast": null,
+      "graveyards": [
+        [
+          "Grizzly Bears",
+          "Island",
+          "Lightning Bolt",
+          "Ponder"
+        ],
+        [
+          "Spell Pierce"
+        ]
+      ],
+      "life": [
+        20,
+        20
+      ],
+      "offer": true,
+      "target_candidates": [
+        "Lightning Bolt",
+        "Ponder"
+      ]
+    },
+    "no-legal-target-One": {
+      "chosen": null,
+      "exile": [
+        [],
+        []
+      ],
+      "flashback_cast": null,
+      "graveyards": [
+        [
+          "Grizzly Bears",
+          "Island"
+        ],
+        [
+          "Spell Pierce"
+        ]
+      ],
+      "life": [
+        20,
+        20
+      ],
+      "offer": false,
+      "target_candidates": []
+    },
+    "no-legal-target-Two": {
+      "chosen": null,
+      "exile": [
+        [],
+        []
+      ],
+      "flashback_cast": null,
+      "graveyards": [
+        [
+          "Grizzly Bears",
+          "Island"
+        ],
+        [
+          "Spell Pierce"
+        ]
+      ],
+      "life": [
+        20,
+        20
+      ],
+      "offer": false,
+      "target_candidates": []
+    },
+    "opponent-turn-instant-One": {
+      "chosen": "Lightning Bolt",
+      "exile": [
+        [
+          "Lightning Bolt"
+        ],
+        []
+      ],
+      "flashback_cast": {
+        "mana_paid": 1,
+        "mana_value": 1
+      },
+      "graveyards": [
+        [
+          "Grizzly Bears",
+          "Island",
+          "Ponder"
+        ],
+        [
+          "Spell Pierce"
+        ]
+      ],
+      "life": [
+        20,
+        17
+      ],
+      "offer": true,
+      "target_candidates": [
+        "Lightning Bolt",
+        "Ponder"
+      ]
+    },
+    "opponent-turn-instant-Two": {
+      "chosen": "Lightning Bolt",
+      "exile": [
+        [
+          "Lightning Bolt"
+        ],
+        []
+      ],
+      "flashback_cast": {
+        "mana_paid": 1,
+        "mana_value": 1
+      },
+      "graveyards": [
+        [
+          "Grizzly Bears",
+          "Island",
+          "Ponder"
+        ],
+        [
+          "Spell Pierce"
+        ]
+      ],
+      "life": [
+        20,
+        17
+      ],
+      "offer": true,
+      "target_candidates": [
+        "Lightning Bolt",
+        "Ponder"
+      ]
+    },
+    "sorcery-timing-One": {
+      "chosen": "Time Walk",
+      "exile": [
+        [],
+        []
+      ],
+      "flashback_cast": null,
+      "graveyards": [
+        [
+          "Grizzly Bears",
+          "Island",
+          "Ponder",
+          "Time Walk"
+        ],
+        [
+          "Spell Pierce"
+        ]
+      ],
+      "life": [
+        20,
+        20
+      ],
+      "offer": false,
+      "target_candidates": [
+        "Ponder",
+        "Time Walk"
+      ]
+    },
+    "sorcery-timing-Two": {
+      "chosen": "Time Walk",
+      "exile": [
+        [],
+        []
+      ],
+      "flashback_cast": null,
+      "graveyards": [
+        [
+          "Grizzly Bears",
+          "Island",
+          "Ponder",
+          "Time Walk"
+        ],
+        [
+          "Spell Pierce"
+        ]
+      ],
+      "life": [
+        20,
+        20
+      ],
+      "offer": false,
+      "target_candidates": [
+        "Ponder",
+        "Time Walk"
+      ]
+    },
+    "targeting-prohibition-One": {
+      "chosen": null,
+      "exile": [
+        [],
+        []
+      ],
+      "flashback_cast": null,
+      "graveyards": [
+        [
+          "Grizzly Bears",
+          "Island",
+          "Lightning Bolt",
+          "Ponder"
+        ],
+        [
+          "Spell Pierce"
+        ]
+      ],
+      "life": [
+        20,
+        20
+      ],
+      "offer": false,
+      "target_candidates": []
+    },
+    "targeting-prohibition-Two": {
+      "chosen": null,
+      "exile": [
+        [],
+        []
+      ],
+      "flashback_cast": null,
+      "graveyards": [
+        [
+          "Grizzly Bears",
+          "Island",
+          "Lightning Bolt",
+          "Ponder"
+        ],
+        [
+          "Spell Pierce"
+        ]
+      ],
+      "life": [
+        20,
+        20
+      ],
+      "offer": false,
+      "target_candidates": []
+    }
+  },
+  "xmage_target_probes": {
+    "bounced-flashback-One": {
+      "accepted": [
+        "Lightning Bolt",
+        "Ponder"
+      ],
+      "enumerated": [
+        "Lightning Bolt",
+        "Ponder"
+      ]
+    },
+    "bounced-flashback-Two": {
+      "accepted": [
+        "Lightning Bolt",
+        "Ponder"
+      ],
+      "enumerated": [
+        "Lightning Bolt",
+        "Ponder"
+      ]
+    },
+    "casting-prohibition-One": {
+      "accepted": [
+        "Lightning Bolt",
+        "Ponder"
+      ],
+      "enumerated": [
+        "Lightning Bolt",
+        "Ponder"
+      ]
+    },
+    "casting-prohibition-Two": {
+      "accepted": [
+        "Lightning Bolt",
+        "Ponder"
+      ],
+      "enumerated": [
+        "Lightning Bolt",
+        "Ponder"
+      ]
+    },
+    "cost-increase-One": {
+      "accepted": [
+        "Lightning Bolt",
+        "Ponder"
+      ],
+      "enumerated": [
+        "Lightning Bolt",
+        "Ponder"
+      ]
+    },
+    "cost-increase-Two": {
+      "accepted": [
+        "Lightning Bolt",
+        "Ponder"
+      ],
+      "enumerated": [
+        "Lightning Bolt",
+        "Ponder"
+      ]
+    },
+    "countered-flashback-One": {
+      "accepted": [
+        "Lightning Bolt",
+        "Ponder"
+      ],
+      "enumerated": [
+        "Lightning Bolt",
+        "Ponder"
+      ]
+    },
+    "countered-flashback-Two": {
+      "accepted": [
+        "Lightning Bolt",
+        "Ponder"
+      ],
+      "enumerated": [
+        "Lightning Bolt",
+        "Ponder"
+      ]
+    },
+    "entry-suppression-One": {},
+    "entry-suppression-Two": {},
+    "exiled-trigger-target-One": {
+      "accepted": [
+        "Lightning Bolt",
+        "Ponder"
+      ],
+      "enumerated": [
+        "Lightning Bolt",
+        "Ponder"
+      ]
+    },
+    "exiled-trigger-target-Two": {
+      "accepted": [
+        "Lightning Bolt",
+        "Ponder"
+      ],
+      "enumerated": [
+        "Lightning Bolt",
+        "Ponder"
+      ]
+    },
+    "expires-at-cleanup-One": {
+      "accepted": [
+        "Lightning Bolt",
+        "Ponder"
+      ],
+      "enumerated": [
+        "Lightning Bolt",
+        "Ponder"
+      ]
+    },
+    "expires-at-cleanup-Two": {
+      "accepted": [
+        "Lightning Bolt",
+        "Ponder"
+      ],
+      "enumerated": [
+        "Lightning Bolt",
+        "Ponder"
+      ]
+    },
+    "no-legal-target-One": {},
+    "no-legal-target-Two": {},
+    "opponent-turn-instant-One": {
+      "accepted": [
+        "Lightning Bolt",
+        "Ponder"
+      ],
+      "enumerated": [
+        "Lightning Bolt",
+        "Ponder"
+      ]
+    },
+    "opponent-turn-instant-Two": {
+      "accepted": [
+        "Lightning Bolt",
+        "Ponder"
+      ],
+      "enumerated": [
+        "Lightning Bolt",
+        "Ponder"
+      ]
+    },
+    "sorcery-timing-One": {
+      "accepted": [
+        "Ponder",
+        "Time Walk"
+      ],
+      "enumerated": [
+        "Ponder",
+        "Time Walk"
+      ]
+    },
+    "sorcery-timing-Two": {
+      "accepted": [
+        "Ponder",
+        "Time Walk"
+      ],
+      "enumerated": [
+        "Ponder",
+        "Time Walk"
+      ]
+    },
+    "targeting-prohibition-One": {
+      "accepted": [],
+      "enumerated": [
+        "Lightning Bolt",
+        "Ponder"
+      ]
+    },
+    "targeting-prohibition-Two": {
+      "accepted": [],
+      "enumerated": [
+        "Lightning Bolt",
+        "Ponder"
+      ]
+    }
+  }
+}

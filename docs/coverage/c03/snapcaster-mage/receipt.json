@@ -1,0 +1,317 @@
+{
+  "artifacts_sha256": {
+    "REPORT.md": "45c57765f1fe65c40715956e327f690c4c1796a78d792ce866de045d12e9bb23",
+    "comparison.json": "cbf040505da9af098679a43f11e46d026442af91328a05b787dc21a8e42c957e",
+    "identity-a01.json": "f4d950f7068ace8e8dc767583b650e31ef85d54db2b45df938e5b28ccafb6f28",
+    "raw.tar.gz": "4082e72d3c95e167f938b9eb441e5b8a8a0dd7aab7861cb466cf2176228279ad",
+    "replays.json": "71ce6d56c5839883d4b6d5af589e8346daffebec09be8bfd60a3469ec753ca54"
+  },
+  "base": "3c773af7512392436f969fd44ef090dfe55ec88b",
+  "comparison_tool_commit": "102983ad4ee054614263b24a24fe0ba42ab6ce17",
+  "comparison_tool_sha256": "1ccc388d7ad2341235ffe9a17fc15b3dcbd7d390afc6baae903667255b5b87e3",
+  "determinism": {
+    "companion_recordings": 2,
+    "negative_replays_rejected_in_both_readers": [
+      "illegal-trigger-target-One",
+      "leaked-opponent-hand-One",
+      "illegal-trigger-target-Two",
+      "leaked-opponent-hand-Two"
+    ],
+    "rust_recordings_and_projections_byte_identical": true,
+    "stock_recordings": 38,
+    "strict_stock_checkpoints": 398,
+    "strict_stock_permitted_views": 796
+  },
+  "development_admission": {
+    "fixture_sha256": "7d1dbaf9a4df7cdcb8fdb9505c696f1f97aaec85fe9d34ad0243860f147abafb",
+    "production_play_accepted": false,
+    "validated_deck_slots": 2,
+    "variant": "076ba6f3fa5d0edd9f8b9e4464d84ed2414eff9b5cee4de4084cdbb8afea3034"
+  },
+  "isolation": {
+    "display_and_input": "No desktop window, host input, or workspace switch. Desktop form uses an in-memory egui context with application-local AccessKit events. Replay CLI and development worker use headless JSON and IPC.",
+    "policy": "docs/TEST_FOCUS_POLICY.md",
+    "process_isolation": "Native headless JVMs and Rust processes used fresh private runtime paths and cleared host display, session and activation channels.",
+    "serial_build_lock": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock"
+  },
+  "native_comparison_exit": 0,
+  "preservation": {
+    "generated_a01_dependency_block_matches_base": true,
+    "generated_c03_log": "rust-final2/generated-c03.log",
+    "historical_coverages_log": "rust-final2/historical-coverage.log",
+    "protected_paths_match_base": true
+  },
+  "reference_checks": {
+    "forge": {
+      "adapter_sha256": "5425519771bd66ede9340ac43d64b175ccaf3a76d4f4d02678849fdc109a5f15",
+      "archive_directory": "forge-final3",
+      "build_command": "/home/aron/Projects/Magic_AI/.tmp/toolchains/apache-maven-3.9.11/bin/mvn -B -ntp -o -Dmaven.repo.local=/var/tmp/snapcaster-forge.ezZJHj/m2 -pl forge-gui-desktop -am -Dtest=MagicAiSnapcasterMageTest\\,MagicStackIllegalTargetTest#cabalTherapyFlashbackGoesBackToTheGraveyard -Dsurefire.failIfNoSpecifiedTests=false -Djava.awt.headless=true -Duser.home=/var/tmp/snapcaster-forge.ezZJHj/java-home -Djava.io.tmpdir=/var/tmp/snapcaster-forge.ezZJHj/tmp -Dmagicai.snapcaster.input=/var/tmp/snapcaster-validation.APJoCE/forge-final3/input.json -Dmagicai.snapcaster.output=/var/tmp/snapcaster-validation.APJoCE/forge-final3/projection test",
+      "exit": 0,
+      "inputs_sha256": "2e474b767e8e4731794bbf04dbe6af67eb7d83171694b63d0eb5b32481c5e26c",
+      "java": "openjdk version \"27\" 2026-09-15\nOpenJDK Runtime Environment (build 27)\nOpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)",
+      "native_source_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78  -",
+      "pin": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "projection_matches": 22,
+      "reports_sha256": {
+        "TEST-TestSuite.xml": "80f80aadd2df5e33910d588112e5f61d5600f7d5ec2ba82fda2a5158de5080e2"
+      },
+      "source": {
+        "commit": "102983ad4ee054614263b24a24fe0ba42ab6ce17",
+        "tree": "456be48b06246a0a3dcf6dbb3213247b042b0e57"
+      },
+      "test_selectors": "MagicAiSnapcasterMageTest,MagicStackIllegalTargetTest#cabalTherapyFlashbackGoesBackToTheGraveyard",
+      "upstream_status": {
+        "passed": 1
+      }
+    },
+    "xmage": {
+      "adapter_sha256": "18338492fe3268b8330522cbf1c52d3d5a10520e65236934f2ab4bd853f94a09",
+      "archive_directory": "xmage-final1",
+      "build_command": "/home/aron/Projects/Magic_AI/.tmp/toolchains/apache-maven-3.9.11/bin/mvn -B -ntp -o -Dmaven.repo.local=/var/tmp/snapcaster-xmage.UddFMM/m2 -pl Mage.Tests -am -Dtest=MagicAiSnapcasterMageTest\\,FlashbackTest\\,KickerWithFlashbackTest\\,CastSplitCardsWithFlashbackTest\\,SpectacleTest\\,TragicSlipTest\\,ModalDoubleFacedCardsTest\\,SeeTheTruthTest -Dsurefire.failIfNoSpecifiedTests=false -Djava.awt.headless=true -Duser.home=/var/tmp/snapcaster-xmage.UddFMM/java-home -Djava.io.tmpdir=/var/tmp/snapcaster-xmage.UddFMM/tmp -Dmagicai.snapcaster.input=/var/tmp/snapcaster-validation.APJoCE/xmage-final1/input.json -Dmagicai.snapcaster.output=/var/tmp/snapcaster-validation.APJoCE/xmage-final1/projection test",
+      "exit": 0,
+      "inputs_sha256": "2e474b767e8e4731794bbf04dbe6af67eb7d83171694b63d0eb5b32481c5e26c",
+      "java": "openjdk version \"27\" 2026-09-15\nOpenJDK Runtime Environment (build 27)\nOpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)",
+      "native_source_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d  -",
+      "pin": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "projection_matches": 22,
+      "reports_sha256": {
+        "TEST-org.mage.test.cards.abilities.keywords.FlashbackTest.xml": "96fbc8eb22a558aa981c097c2d2d6bb9b2153c56b4b5787a7df4cddba0270167",
+        "TEST-org.mage.test.cards.abilities.keywords.KickerWithFlashbackTest.xml": "43d65f06b1287b1139034e8a8ed919178fb6113b0d6a805eaa79da261ca12f8b",
+        "TEST-org.mage.test.cards.abilities.keywords.SpectacleTest.xml": "77a5445618ab9458ac7d2a81a63d38d4b9d132db8cf3bd63a86799dabaedbe67",
+        "TEST-org.mage.test.cards.conditional.TragicSlipTest.xml": "f1b05088e4f9570483afe84922f7f20be9a54f38b4cd55826fa9a468abc44da2",
+        "TEST-org.mage.test.cards.cost.modaldoublefaced.ModalDoubleFacedCardsTest.xml": "525fbf677db2620fa5c5020f1207e7658ba2babde588c027cd9731d5d3b01630",
+        "TEST-org.mage.test.cards.single.m21.SeeTheTruthTest.xml": "a1ecea4c8ba943fc9d5804c3f2c48f420225dea904832431feb1567022047a7c",
+        "TEST-org.mage.test.cards.split.CastSplitCardsWithFlashbackTest.xml": "15a454e7eca598a9868932e1b720e278d37a6a68ed8d5aea6a01e254e8716d5b",
+        "TEST-org.mage.test.magicai.MagicAiSnapcasterMageTest.xml": "f5214b1063e6b9036d7aaea2ffdc6feacade76b81731cd19453ac5fafe1eda3d"
+      },
+      "source": {
+        "commit": "59cf756528c79f02b8e05f0374fbb8f2c3c58b2d",
+        "tree": "c3184d9dd9425310e85e01b3e1260a3c437db342"
+      },
+      "test_selectors": "MagicAiSnapcasterMageTest,FlashbackTest,KickerWithFlashbackTest,CastSplitCardsWithFlashbackTest,SpectacleTest,TragicSlipTest,ModalDoubleFacedCardsTest,SeeTheTruthTest",
+      "upstream_status": {
+        "passed": 87
+      }
+    }
+  },
+  "remaining_gates": [
+    {
+      "gate": "C03",
+      "missing": "Independent whole-card review and consumer-specific translations described in REPORT.md.",
+      "owner": "Card and integration reviewers"
+    },
+    {
+      "gate": "P03",
+      "missing": "Live human session evidence.",
+      "owner": "Live client and human acceptance"
+    },
+    {
+      "gate": "A01 and B02",
+      "missing": "Production admission and full paired campaigns with sideboarding, worker-count parity and resume equivalence.",
+      "owner": "Roster integration and match campaigns"
+    }
+  ],
+  "retained_attempts": [
+    {
+      "cause": "The fixture subtracted one from Session revision zero while testing a stale query.",
+      "path": "rust-focused-attempt1.log"
+    },
+    {
+      "cause": "A fixture used the resolution prompt name in place of the response variant.",
+      "path": "rust-focused-attempt3.log"
+    },
+    {
+      "cause": "A stock replay reader rejected an opt-in catalogue. The corrected check verifies that fixture in its companion catalogue and checks explicit stock rejection.",
+      "path": "rust-final1/strict-replays.log"
+    },
+    {
+      "cause": "The native source list pointed to the wrong directory for MagicStack.java.",
+      "path": "forge-attempt1"
+    },
+    {
+      "cause": "The adapter initially compared a mutable card alias and then checked a timestamp that Forge retains for casts to the stack.",
+      "path": "forge-attempt2"
+    },
+    {
+      "cause": "Capturing the timestamp earlier confirmed that Forge retains it during the stack move. The corrected check uses distinct card instances and the post-stack timestamp.",
+      "path": "forge-final1"
+    },
+    {
+      "cause": "Forge omitted JSON nulls and listed flashback under Cage. The checked casting transaction rejects that candidate before payment.",
+      "path": "comparison-attempt1.json"
+    },
+    {
+      "cause": "The first projection captured XMage preliminary target enumeration. The retained probes distinguish enumeration from target submission.",
+      "path": "xmage-attempt1"
+    }
+  ],
+  "rust_artifacts_sha256": {
+    "mtg-desktop": "64d79d3a6eda84922dd54cd614ed82dc76ebb9022a9d48e86525a605f44d679e",
+    "mtg-desktop-worker": "42e45f607b9133d4edf526461b0701bda8ea0b9366656483ba40796f2780d7f3",
+    "mtg-runner": "c621b10f12dee8109a9d138d48e9e014fc3a18ad9ac11cab7c4d39be120ce689"
+  },
+  "rust_checks": {
+    "binaries": {
+      "command": "cargo build --offline --locked -p mtg-runner -p mtg-desktop --bins",
+      "exit": 0,
+      "raw_log": "rust-final2/binaries.log"
+    },
+    "cards-policy-replay": {
+      "command": "cargo test --offline --locked -p mtg-cards -p mtg-policy -p mtg-replay --tests",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "passed": 273,
+      "raw_log": "rust-final2/cards-policy-replay.log"
+    },
+    "catalogue-base": {
+      "command": "catalogue /var/tmp/snapcaster-rust.zEYApA/base/target /var/tmp/snapcaster-rust.zEYApA/base-catalogue /var/tmp/snapcaster-validation.APJoCE/rust-final2/base-catalogue.txt",
+      "exit": 0,
+      "raw_log": "rust-final2/catalogue-base.log"
+    },
+    "catalogue-base-build": {
+      "command": "env CARGO_TARGET_DIR=/var/tmp/snapcaster-rust.zEYApA/base/target cargo build --offline --locked --manifest-path /var/tmp/snapcaster-rust.zEYApA/base/Cargo.toml -p mtg-cards",
+      "exit": 0,
+      "raw_log": "rust-final2/catalogue-base-build.log"
+    },
+    "catalogue-current": {
+      "command": "catalogue /var/tmp/snapcaster-validation.APJoCE/target /var/tmp/snapcaster-rust.zEYApA/current-catalogue /var/tmp/snapcaster-validation.APJoCE/rust-final2/current-catalogue.txt",
+      "exit": 0,
+      "raw_log": "rust-final2/catalogue-current.log"
+    },
+    "catalogue-current-build": {
+      "command": "cargo build --offline --locked -p mtg-cards",
+      "exit": 0,
+      "raw_log": "rust-final2/catalogue-current-build.log"
+    },
+    "clippy": {
+      "command": "cargo clippy --offline --locked --workspace --all-targets --all-features -- -D warnings",
+      "exit": 0,
+      "raw_log": "rust-final2/clippy.log"
+    },
+    "coverage": {
+      "command": "env PYTHONPATH=tools python3 -m unittest test_coverage_index test_coverage_reconcile test_c03_backlog test_selected_pool_freeze",
+      "exit": 0,
+      "failed": 0,
+      "passed": 35,
+      "raw_log": "rust-final2/coverage.log"
+    },
+    "desktop": {
+      "command": "cargo test --offline --locked -p mtg-desktop --features gui-tests --test decision_forms --test replay",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "passed": 80,
+      "raw_log": "rust-final2/desktop.log"
+    },
+    "development": {
+      "command": "python3 tools/snapcaster-mage/validate.py development /var/tmp/snapcaster-validation.APJoCE/rust-final2 /var/tmp/snapcaster-validation.APJoCE/target/debug/mtg-desktop /var/tmp/snapcaster-validation.APJoCE/rust-final2/development.json",
+      "exit": 0,
+      "raw_log": "rust-final2/development.log"
+    },
+    "focused": {
+      "command": "focused /var/tmp/snapcaster-validation.APJoCE/rust-final2",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "passed": 6,
+      "raw_log": "rust-final2/focused.log"
+    },
+    "formatting": {
+      "command": "cargo fmt --all -- --check",
+      "exit": 0,
+      "raw_log": "rust-final2/formatting.log"
+    },
+    "frozen-diff": {
+      "command": "git diff --exit-code 3c773af7512392436f969fd44ef090dfe55ec88b -- data docs/coverage docs/baselines docs/r01 tickets/parallel-implementation/selected :\\(exclude\\)docs/coverage/c03/snapcaster-mage/\\*\\*",
+      "exit": 0,
+      "raw_log": "rust-final2/frozen-diff.log"
+    },
+    "frozen-pool": {
+      "command": "python3 tools/freeze_selected_pool.py --verify data/selected-pool/frozen",
+      "exit": 0,
+      "raw_log": "rust-final2/frozen-pool.log"
+    },
+    "generated-c03": {
+      "command": "python3 tools/generate_c03_backlog.py --verify",
+      "exit": 0,
+      "raw_log": "rust-final2/generated-c03.log"
+    },
+    "historical-coverage": {
+      "command": "python3 tools/verify_coverage_reconcile.py --mode historical",
+      "exit": 0,
+      "raw_log": "rust-final2/historical-coverage.log"
+    },
+    "libraries": {
+      "command": "cargo test --offline --locked --workspace --lib",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 8,
+      "passed": 798,
+      "raw_log": "rust-final2/libraries.log"
+    },
+    "repeat": {
+      "command": "focused /var/tmp/snapcaster-validation.APJoCE/rust-final2/repeat",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "passed": 6,
+      "raw_log": "rust-final2/repeat.log"
+    },
+    "roster": {
+      "command": "python3 tools/snapcaster-mage/validate.py roster /var/tmp/snapcaster-validation.APJoCE/rust-final2/base-catalogue.txt /var/tmp/snapcaster-validation.APJoCE/rust-final2/current-catalogue.txt /var/tmp/snapcaster-validation.APJoCE/rust-final2/identity-a01.json",
+      "exit": 0,
+      "raw_log": "rust-final2/roster.log"
+    },
+    "runner-regressions": {
+      "command": "cargo test --offline --locked -p mtg-runner --test m05_mechanics --test m07_session --test m07_workflows --test m09_card_copy --test negation --test graveyard_replacements --test gust",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "passed": 32,
+      "raw_log": "rust-final2/runner-regressions.log"
+    },
+    "session-atomic": {
+      "command": "cargo test --offline --locked -p mtg-runner --test session human_waits_and_invalid_actions_queries_and_revisions_are_atomic -- --exact",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "passed": 1,
+      "raw_log": "rust-final2/session-atomic.log"
+    },
+    "strict-replays": {
+      "command": "python3 tools/snapcaster-mage/validate.py replays /var/tmp/snapcaster-validation.APJoCE/rust-final2 /var/tmp/snapcaster-validation.APJoCE/target/debug /var/tmp/snapcaster-validation.APJoCE/rust-final2/replays.json",
+      "exit": 0,
+      "raw_log": "rust-final2/strict-replays.log"
+    }
+  },
+  "rust_source": {
+    "commit": "257bcb51dbcb696a40d0b7e4cbb9ed40988ac044",
+    "tree": "d5d9e9cacd5f53fde49ab3c81f2d3d1bbd44c68f"
+  },
+  "rust_toolchain": {
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)"
+  },
+  "source_changes_sha256": {
+    "crates/mtg-cards/src/interaction_family.rs": "a173c6feaa598967c88d285cdcdba502f19d1ff3f228972180b224e360598bbe",
+    "crates/mtg-cards/tests/family_registration.rs": "f7955a65d20539d58a3e5ed431ad401b9820760f7d43eaed6beca1f696b7be55",
+    "crates/mtg-core/src/game.rs": "6204eee2339edd2c5fb5bd54d241b7f7ddecea632253b3b4e1d8973e6b2ffeed",
+    "crates/mtg-core/src/game/casting.rs": "3d9b81a82276bc8cced343fad9951887c39d601b5a17730f58ca15c3d2dec60d",
+    "crates/mtg-core/src/game/permissions.rs": "62fff09fee290d429b7320af627b0d7793a38ed4bb63c106f083b0db0189a956",
+    "crates/mtg-core/src/game/turns.rs": "7b0306d84bb9007750913f50c65b235ba44febdb01bfb252caa3724e17ed9996",
+    "crates/mtg-core/src/game/zones.rs": "2e4a1311894e4761918583e6312e426d50ff3218982adb0902eb370dbebab804",
+    "crates/mtg-desktop/src/decisions.rs": "07d7937563fc9713d4ce1e437ab5d75df26f879edd0fcfd0824a5fcb31408d8d",
+    "crates/mtg-desktop/tests/decision_forms.rs": "a9a0a314ef4e29fa8413d64b1e2df01cdbe242f99c33eacdaa24645d74eb4534",
+    "crates/mtg-runner/src/session/q02_counter_tests.rs": "d0d4318dfc015d4e716df32b866ae4d5efab55fe07bafcc5a5c6ce021184dfea",
+    "crates/mtg-runner/src/session/snapcaster_mage_tests.rs": "ce0dcc4a13c8a05dfb8eec707ad892da65cfcfa1b8e67c85ef92d05cbc9b0003",
+    "crates/mtg-runner/tests/common/historical_catalogue.rs": "9c76782857c3cbc1831e08fbfba5f53339c7fec1acb5493430f968b2312f2d29",
+    "fixtures/snapcaster-mage/windows.json": "2e474b767e8e4731794bbf04dbe6af67eb7d83171694b63d0eb5b32481c5e26c",
+    "tools/snapcaster-mage/forge/MagicAiSnapcasterMageTest.java": "ddab1c369c1d71c276607430252911e16131436b73ed2642dd87ae879791564b",
+    "tools/snapcaster-mage/run-native.sh": "89316ceb7a6d254d13181413594b523ffc2b2c641f752388d6eced1062c08e05",
+    "tools/snapcaster-mage/run-rust.sh": "7cc951528c6abab3647760884cd1355874cf98533dbedae42089b9a7a72dc2de",
+    "tools/snapcaster-mage/validate.py": "912e8575c7e28ac80d1420d46b4282da50f0a79ce1340a50a6653e47c3351d24",
+    "tools/snapcaster-mage/xmage/MagicAiSnapcasterMageTest.java": "18338492fe3268b8330522cbf1c52d3d5a10520e65236934f2ab4bd853f94a09",
+    "tools/test_coverage_index.py": "a6b4ee01258e6a55eff2b138da1fe3628949081a3d63b3cc6989722e29d3f2ad"
+  }
+}

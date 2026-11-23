@@ -23,6 +23,15 @@ Execution lane: Integration. Status: proposed; implementation and qualification 
 
 ## Validation receipts
 
+Snapcaster Mage supplies the final sideboard definition for one frozen Dimir
+Tempo variant from base `3c773af7`. The compiled catalogue covers 157 of 745
+selected identities and brings the roster to 344 of 1,595 variants with
+complete main-deck and sideboard definitions. A second Dimir Tempo variant
+still needs the separately assigned Baleful Strix. The completed variant
+passed development preflight in both deck slots. Whole-card review,
+production admission, and campaign qualification remain open.
+[Snapcaster Mage validation](../../docs/coverage/c03/snapcaster-mage/REPORT.md)
+
 Once Upon a Time supplies the last definition for two frozen Hogaak Tempo
 variants on base `631a1715`. Three more now need only Plague Engineer. The
 compiled catalogue covers 152 of 745 selected identities and brings the roster
