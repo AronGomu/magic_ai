@@ -1,0 +1,41 @@
+{
+  "forge": {
+    "authored_windows": 8,
+    "differences": {},
+    "exact_matches": [
+      "countered-One",
+      "countered-Two",
+      "cumulative-One",
+      "cumulative-Two",
+      "original-elf-One",
+      "original-elf-Two",
+      "shrink-and-restore-One",
+      "shrink-and-restore-Two"
+    ],
+    "native_project_revision": "8df81fdb724cde5186f6087d98eb35f9f1a150e5",
+    "pin": "75a77f431f84c32dda05c43a44980acbaef872f0",
+    "rust_project_revision": "8df81fdb724cde5186f6087d98eb35f9f1a150e5",
+    "unchanged_originals_passed": []
+  },
+  "xmage": {
+    "authored_windows": 8,
+    "differences": {},
+    "exact_matches": [
+      "countered-One",
+      "countered-Two",
+      "cumulative-One",
+      "cumulative-Two",
+      "original-elf-One",
+      "original-elf-Two",
+      "shrink-and-restore-One",
+      "shrink-and-restore-Two"
+    ],
+    "native_project_revision": "f091287a97084cc2be1eb96c5c3346922aeb0006",
+    "pin": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+    "rust_project_revision": "8df81fdb724cde5186f6087d98eb35f9f1a150e5",
+    "unchanged_originals_passed": [
+      "org.mage.test.cards.abilities.keywords.DeathtouchTest#simpleDeathtouchDuringCombat",
+      "org.mage.test.cards.single.mh1.PlagueEngineerTest#test_Standard"
+    ]
+  }
+}

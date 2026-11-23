@@ -1192,29 +1192,7 @@ impl<'a> Game<'a> {
         if r.actor() != actor {
             return Err(Error::Priority);
         }
-        let public = |id: &ObjectId| {
-            let o = &self.snapshot.state.objects[id];
-            PublicObject {
-                added_subtypes: o.added_subtypes.clone(),
-                counters: o.counters.clone(),
-                chosen_name: o.chosen_name.clone(),
-                class_level: o.class_level,
-                token: o.token,
-                spell_copy: o.spell_copy,
-                card_copy: o.card_copy,
-                attached_to: o.attached_to,
-                id: *id,
-                uncopied_face: o.uncopied_face.clone(),
-                copies_back_face: o.copies_back_face,
-                permanent_copy: o.permanent_copy,
-                exiled_with: o.exiled_with,
-                card: o.card.clone(),
-                owner: o.owner,
-                controller: o.controller,
-                zone: o.zone,
-                tapped: o.tapped,
-            }
-        };
+        let public = |id: &ObjectId| PublicObject::from(&self.snapshot.state.objects[id]);
         Ok(Some(match r.pending.as_ref().ok_or(Error::Choice)? {
             Pending::ChooseManaColor => ResolutionPrompt::ChooseManaColor { actor },
             Pending::SiegeCast { .. } => return Ok(None),

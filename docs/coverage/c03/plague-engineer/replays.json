@@ -1,0 +1,18 @@
+{
+  "companion_checkpoints_verified_in_process": 10,
+  "companion_definitions_content_hashes": [
+    "56864b709849656fce8cadd67e87822f6d6d11da06544da6a9e058e9f80d1fc3"
+  ],
+  "companion_recordings_verified_in_process": 2,
+  "desktop_inspections_verified": 12,
+  "desktop_perspectives_verified": 616,
+  "engine_source_hash": "864549d0aa16aad988599260025d27be07a1d428be6ae42379ef663e2d45d7a0",
+  "runner_checkpoints_verified": 308,
+  "runner_recordings_verified": 12,
+  "stock_definitions_content_hash": "2f29b923e18adb6a7d2df1321db3595a0c3521bc14366850621935015bf6fe70",
+  "tampered_payloads_rejected_by_both_readers": [
+    "illegal-creature-type",
+    "wrong-second-seat-chosen-type",
+    "wrong-second-seat-restored-stats"
+  ]
+}

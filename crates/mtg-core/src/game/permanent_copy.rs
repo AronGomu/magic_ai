@@ -116,6 +116,9 @@ pub(super) fn resolve(
         template_id,
         PermanentCopyEffect::Ability { source, ability },
     );
-    copy.apply(s.state.objects.get_mut(&source).unwrap());
+    let object = s.state.objects.get_mut(&source).unwrap();
+    copy.apply(object);
+    // The newly acquired linked abilities have never made a choice (CR 607.5a).
+    object.chosen_creature_type = None;
     continuous::record_permanent_copy(defs, &mut s.state, source)
 }

@@ -768,6 +768,9 @@ fn modification_labels(object: &PublicObject) -> Vec<String> {
         .iter()
         .map(|(kind, count)| format!("{} counters: {count}", kind.label()))
         .collect();
+    if let Some(creature_type) = &object.chosen_creature_type {
+        labels.push(format!("Chosen creature type: {creature_type}"));
+    }
     if !object.added_subtypes.is_empty() {
         labels.push(format!(
             "Additional creature types: {}",
@@ -1090,6 +1093,7 @@ fn action_label(action: &Action) -> &'static str {
         Action::ChooseReplacement { .. } => "chose a replacement effect",
         Action::ChooseEntryCopy { template: Some(_) } => "chose a permanent to copy",
         Action::ChooseEntryCopy { template: None } => "declined to copy a permanent",
+        Action::ChooseCreatureType { .. } => "chose a creature type",
         Action::ConfirmReplacement { accept: true, .. } => "accepted a replacement effect",
         Action::ConfirmReplacement { accept: false, .. } => "declined a replacement effect",
         Action::AllocateDamageShield { .. } => "allocated damage prevention",

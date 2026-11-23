@@ -1,5 +1,6 @@
 use super::*;
 use Player::{One as A, Two as B};
+use continuous::{Selection, StaticEffect};
 
 fn watcher(types: BTreeSet<CardType>, controller: EntryController, another: bool) -> Definition {
     Definition::Creature {
@@ -1025,5 +1026,168 @@ fn simultaneously_entering_artifact_suppresses_both_seats_even_if_the_next_sba_r
             );
             assert_eq!(g.snapshot.waiting_triggers, waiting);
         }
+    }
+}
+
+fn subtype_choice_definitions() -> Definitions {
+    let mut engineer = watcher(Default::default(), EntryController::Any, true);
+    let Definition::Creature {
+        stats, abilities, ..
+    } = &mut engineer
+    else {
+        unreachable!();
+    };
+    *stats = Stats::Fixed {
+        power: 2,
+        toughness: 2,
+    };
+    *abilities = CreatureAbilities {
+        static_abilities: [StaticAbility::ChooseCreatureTypeOnEntry].into(),
+        ..Default::default()
+    };
+    let mut defs = Definitions::from([("Engineer".into(), engineer)]);
+    defs.set_creature_subtypes("Engineer", ["Carrier".into()])
+        .unwrap();
+    defs.set_continuous_effects(
+        "Engineer",
+        vec![StaticEffect {
+            selection: Selection::OpposingCreaturesOfChosenType,
+            changes: vec![layers::Change::ModifyStats(-1, -1)],
+        }],
+    )
+    .unwrap();
+    defs
+}
+
+#[test]
+fn simultaneous_creature_type_choices_commit_only_after_apnap_planning() {
+    let defs = subtype_choice_definitions();
+    let mut g = game(
+        &defs,
+        &[
+            ("Engineer", B, Zone::Graveyard),
+            ("Engineer", A, Zone::Graveyard),
+        ],
+    );
+    let ids = [ObjectId(1), ObjectId(2)];
+    let mut journal = vec![];
+    let pre_entry = g.snapshot.state.clone();
+    for (actor, index, choice) in [(A, 1, "Carrier"), (B, 0, "Elf")] {
+        g.snapshot.zone_decisions = journal.clone().into();
+        let Err(Error::ReplacementRequired(prompt)) = enter_batch(&defs, &mut g.snapshot, &ids)
+        else {
+            panic!("expected an as-enters type choice");
+        };
+        assert_eq!(prompt.actor, actor);
+        assert_eq!(prompt.effects[0].id.source, ids[index]);
+        assert_eq!(
+            prompt.event,
+            ReplacementEvent::EntryCreatureType {
+                creature_type_entry: index
+            }
+        );
+        assert_eq!(g.snapshot.state, pre_entry);
+        journal.push(zones::Decision::CreatureType {
+            prompt: *prompt,
+            creature_type: choice.into(),
+        });
+    }
+    // The actual transaction stores the same journal in its pending snapshot.
+    let serialized = serde_json::to_vec(&journal).unwrap();
+    assert_eq!(
+        serde_json::from_slice::<Vec<zones::Decision>>(&serialized).unwrap(),
+        journal
+    );
+    g.snapshot.zone_decisions = journal.into();
+    let entered = enter_batch(&defs, &mut g.snapshot, &ids).unwrap();
+    for (id, who, choice, size) in [(entered[0], B, "Elf", 1), (entered[1], A, "Carrier", 2)] {
+        let object = &g.snapshot.state.objects[&id];
+        assert_eq!(object.controller, who);
+        assert_eq!(object.chosen_creature_type.as_deref(), Some(choice));
+        assert_eq!(
+            continuous::current(&defs, &g.snapshot.state, id)
+                .unwrap()
+                .stats,
+            Some((size, size))
+        );
+    }
+}
+
+#[test]
+fn creature_type_choice_follows_entry_control_and_projected_abilities() {
+    let mut defs = subtype_choice_definitions();
+    for (name, static_abilities) in [
+        (
+            "Claim",
+            [StaticAbility::ControlOpponentCreatureEntry].into(),
+        ),
+        ("Silence", Default::default()),
+    ] {
+        defs.insert(
+            name.into(),
+            Definition::Enchantment {
+                cost: ManaCost::default(),
+                static_abilities,
+                enter_triggers: vec![],
+                cast_triggers: vec![],
+            },
+        );
+    }
+    defs.set_continuous_effects(
+        "Silence",
+        vec![StaticEffect {
+            selection: Selection::CreaturesYouControl,
+            changes: vec![layers::Change::RemoveAbilities],
+        }],
+    )
+    .unwrap();
+    for suppress in [false, true] {
+        let mut objects = vec![("Engineer", A, Zone::Hand), ("Claim", B, Zone::Battlefield)];
+        if suppress {
+            objects.push(("Silence", B, Zone::Battlefield));
+        }
+        let mut g = game(&defs, &objects);
+        g.act(
+            A,
+            &Action::CastCreature {
+                spell: ObjectId(1),
+                payment: [0; 6],
+            },
+        )
+        .unwrap();
+        g.act(A, &Action::Pass).unwrap();
+        g.act(B, &Action::Pass).unwrap();
+        if suppress {
+            assert!(g.replacement_prompt(B).unwrap().is_none());
+        } else {
+            let pending = g.replacement_prompt(B).unwrap().unwrap();
+            assert!(matches!(
+                pending.event,
+                ReplacementEvent::EntryCreatureType { .. }
+            ));
+            assert_eq!(g.replacement_prompt(A), Err(Error::Priority));
+            g.act(
+                B,
+                &Action::ChooseCreatureType {
+                    creature_type: "Elf".into(),
+                },
+            )
+            .unwrap();
+        }
+        let view = g.observe(B);
+        let actual = view
+            .state
+            .public_objects
+            .iter()
+            .find(|o| o.card == "Engineer")
+            .unwrap();
+        assert_eq!(
+            (actual.zone, actual.owner, actual.controller),
+            (Zone::Battlefield, A, B)
+        );
+        assert_eq!(
+            actual.chosen_creature_type.as_deref(),
+            (!suppress).then_some("Elf")
+        );
     }
 }

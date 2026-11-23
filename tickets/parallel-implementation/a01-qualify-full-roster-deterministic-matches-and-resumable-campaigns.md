@@ -381,6 +381,12 @@ Arisen Necropolis. Card qualification, production admission, and campaign
 validation remain open.
 [Dark Matter Manipulator validation](../../docs/coverage/c03/dark-matter-manipulator/REPORT.md)
 
+On base `631a1715`, Plague Engineer raises compiled coverage to 152 of 745
+selected identities. The total with complete definitions is 334 of 1,595
+variants. Three Hogaak Tempo variants now need only Once Upon a Time.
+Production admission and campaign qualification remain open.
+[Plague Engineer validation](../../docs/coverage/c03/plague-engineer/REPORT.md)
+
 <!-- C03 generated dependencies: begin -->
 ## C03 discovered release prerequisites
 

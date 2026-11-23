@@ -107,6 +107,7 @@ pub struct Form {
     replacement: Option<ReplacementId>,
     shield_amounts: Vec<u32>,
     card_name: String,
+    creature_type: String,
     selected: Vec<ObjectId>,
     convoking: Vec<ObjectId>,
     order: Option<Vec<ObjectId>>,
@@ -2165,6 +2166,41 @@ impl Form {
                 cast_form.finish(ui, "Cast divided damage", cost, action)
             }
             Prompt::Replacement(p) => {
+                if matches!(p.event, ReplacementEvent::EntryCreatureType { .. }) {
+                    ui.heading("Choose a creature type");
+                    if let [option] = p.effects.as_slice() {
+                        ui.label(format!(
+                            "{} is entering the battlefield",
+                            option.source_card
+                        ));
+                    }
+                    let label = ui.label("Creature type");
+                    ui.text_edit_singleline(&mut self.creature_type)
+                        .labelled_by(label.id);
+                    let query = self.creature_type.trim().to_ascii_lowercase();
+                    egui::ComboBox::from_id_salt("entry-creature-types")
+                        .selected_text("Browse creature types")
+                        .show_ui(ui, |ui| {
+                            for &name in CREATURE_TYPES
+                                .iter()
+                                .filter(|name| name.to_ascii_lowercase().contains(&query))
+                            {
+                                ui.selectable_value(&mut self.creature_type, name.into(), name);
+                            }
+                        })
+                        .response
+                        .labelled_by(label.id);
+                    let choice = CREATURE_TYPES
+                        .iter()
+                        .find(|name| name.eq_ignore_ascii_case(self.creature_type.trim()));
+                    return submit(
+                        ui,
+                        "Confirm creature type",
+                        choice.map(|name| Action::ChooseCreatureType {
+                            creature_type: (*name).into(),
+                        }),
+                    );
+                }
                 if let ReplacementEvent::EntryCopy {
                     entry_copy,
                     entry_object,
@@ -2243,7 +2279,9 @@ impl Form {
                             ui.label(damage_label(&names, damage));
                         }
                     }
-                    ReplacementEvent::DamageShield { .. } | ReplacementEvent::EntryCopy { .. } => {
+                    ReplacementEvent::DamageShield { .. }
+                    | ReplacementEvent::EntryCopy { .. }
+                    | ReplacementEvent::EntryCreatureType { .. } => {
                         unreachable!()
                     }
                     ReplacementEvent::EntryLife { .. } => {}

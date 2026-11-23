@@ -117,6 +117,9 @@ pub enum ReplacementEvent {
         #[serde(default, skip_serializing_if = "Option::is_none")]
         maximum_mana_value: Option<u32>,
     },
+    EntryCreatureType {
+        creature_type_entry: usize,
+    },
     EntryLife {
         entry_life: u16,
         entry_index: usize,
@@ -271,6 +274,38 @@ fn accepts_entry_copy(prompt: &ReplacementPrompt, template: Option<ObjectId>) ->
         if template.is_none_or(|id| entry_copy.contains(&id)))
 }
 
+pub(super) fn choose_creature_type(
+    s: &mut Snapshot,
+    actor: Player,
+    entry_index: usize,
+    option: ReplacementOption,
+) -> Result<String, Error> {
+    let prompt = ReplacementPrompt {
+        actor,
+        event: ReplacementEvent::EntryCreatureType {
+            creature_type_entry: entry_index,
+        },
+        effects: vec![option],
+        cost: None,
+        confirm: false,
+    };
+    match s.zone_decisions.pop_front() {
+        Some(Decision::CreatureType {
+            prompt: previous,
+            creature_type,
+        }) if previous == prompt && accepts_creature_type(&prompt, &creature_type) => {
+            Ok(creature_type)
+        }
+        Some(_) => Err(Error::Choice),
+        None => Err(Error::ReplacementRequired(Box::new(prompt))),
+    }
+}
+
+fn accepts_creature_type(prompt: &ReplacementPrompt, creature_type: &str) -> bool {
+    matches!(prompt.event, ReplacementEvent::EntryCreatureType { .. })
+        && CREATURE_TYPES.binary_search(&creature_type).is_ok()
+}
+
 /// Static replacement sources are evaluated with current abilities.
 pub(super) fn static_replacements<'a>(
     defs: &'a Definitions,
@@ -318,6 +353,11 @@ pub(super) enum Decision {
         prompt: ReplacementPrompt,
         amounts: Vec<u32>,
     },
+    // Match the required choice field before EntryCopy's optional template.
+    CreatureType {
+        prompt: ReplacementPrompt,
+        creature_type: String,
+    },
     EntryCopy {
         prompt: ReplacementPrompt,
         template: Option<ObjectId>,
@@ -361,7 +401,9 @@ pub(super) fn act(game: &mut Game<'_>, actor: Player, action: &Action) -> Result
                 if p.prompt.confirm
                     || matches!(
                         p.prompt.event,
-                        ReplacementEvent::DamageShield { .. } | ReplacementEvent::EntryCopy { .. }
+                        ReplacementEvent::DamageShield { .. }
+                            | ReplacementEvent::EntryCopy { .. }
+                            | ReplacementEvent::EntryCreatureType { .. }
                     )
                     || !p.prompt.effects.iter().any(|e| e.id == *effect)
                 {
@@ -417,6 +459,20 @@ pub(super) fn act(game: &mut Game<'_>, actor: Player, action: &Action) -> Result
                 });
                 (&*p.before, p.actor, &*p.action, decisions)
             }
+            (Some(p), None, Action::ChooseCreatureType { creature_type }) => {
+                if actor != p.prompt.actor {
+                    return Err(Error::Priority);
+                }
+                if !accepts_creature_type(&p.prompt, creature_type) {
+                    return Err(Error::Choice);
+                }
+                let mut decisions = p.decisions.clone();
+                decisions.push(Decision::CreatureType {
+                    prompt: p.prompt.clone(),
+                    creature_type: creature_type.clone(),
+                });
+                (&*p.before, p.actor, &*p.action, decisions)
+            }
             (
                 None,
                 Some(p),
@@ -442,6 +498,7 @@ pub(super) fn act(game: &mut Game<'_>, actor: Player, action: &Action) -> Result
                 Action::ChooseReplacement { .. }
                 | Action::ConfirmReplacement { .. }
                 | Action::ChooseEntryCopy { .. }
+                | Action::ChooseCreatureType { .. }
                 | Action::AllocateDamageShield { .. }
                 | Action::Resolve {
                     choice: ResolutionChoice::Devour { .. },

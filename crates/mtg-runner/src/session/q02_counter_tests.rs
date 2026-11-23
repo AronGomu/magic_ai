@@ -112,6 +112,8 @@ mod null_rod;
 mod once_upon_a_time;
 #[path = "pithing_needle_tests.rs"]
 mod pithing_needle;
+#[path = "plague_engineer_tests.rs"]
+mod plague_engineer;
 #[path = "powder_keg_tests.rs"]
 mod powder_keg;
 #[path = "preordain_tests.rs"]
