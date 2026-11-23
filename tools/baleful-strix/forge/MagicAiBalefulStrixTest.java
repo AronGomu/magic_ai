@@ -179,10 +179,11 @@ public class MagicAiBalefulStrixTest extends AITest {
                 default -> null;
             };
             settle(game);
-            long handStamp = strix.getGameTimestamp();
             var spell = play(game, caster, strix, null);
             long stackStamp = spell.getHostCard().getGameTimestamp();
-            assertNotEquals(handStamp, stackStamp);
+            // Forge copies the card for the stack while preserving its timestamp.
+            assertNotSame(spell.getHostCard(), strix);
+            assertTrue(spell.getHostCard().isInZone(ZoneType.Stack));
             assertEquals(spell.getHostCard().getId(), strix.getId());
             assertSame(spell.getActivatingPlayer(), caster);
             assertTrue(spell.getTargets().isEmpty());
