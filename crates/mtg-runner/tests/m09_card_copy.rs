@@ -644,7 +644,7 @@ fn decline_and_target_loss_leave_no_copy_or_cast_permission() {
             target: Target::Player(B),
             payment: FREE,
         },
-        Error::Object,
+        Error::IllegalObject,
     );
 
     script.apply(targeted(Id(3), Target::Object(Id(2))));
