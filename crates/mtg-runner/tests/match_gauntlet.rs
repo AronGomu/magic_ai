@@ -324,7 +324,7 @@ fn qualified_campaign_rejects_every_invalid_registered_pool_before_starting() {
 }
 
 #[test]
-fn campaign_watchdog_covers_a_worker_that_does_not_read_its_request() {
+fn campaign_can_timeout_and_cancel_a_worker_that_does_not_read_its_request() {
     use std::os::unix::fs::PermissionsExt;
 
     let tmp = Temp::new();
@@ -337,7 +337,7 @@ fn campaign_watchdog_covers_a_worker_that_does_not_read_its_request() {
         .when_seen_any
         .insert("x".repeat(2 * 1024 * 1024));
     let report =
-        gauntlet::run_matches(c, &dir, &executable, 1, Duration::from_millis(100)).unwrap();
+        gauntlet::run_matches(c.clone(), &dir, &executable, 1, Duration::from_millis(100)).unwrap();
     assert_accounted(&report);
     assert_eq!(report.technical_failures, 2);
     assert!(files(&dir.join("receipts")).is_empty());
@@ -351,6 +351,23 @@ fn campaign_watchdog_covers_a_worker_that_does_not_read_its_request() {
             "external watchdog expired; no game result"
         );
     }
+
+    let dir = tmp.0.join("cancelled-delivery");
+    thread::scope(|scope| {
+        let run = scope.spawn(|| gauntlet::run_matches(c, &dir, &executable, 1, WATCHDOG));
+        let attempt = dir.join("attempts/2-One-0.json");
+        wait_for(|| attempt.is_file());
+        gauntlet::cancel(&dir).unwrap();
+        let report = run.join().unwrap().unwrap();
+        assert_accounted(&report);
+        assert!(report.cancelled);
+        assert_eq!(report.cancelled_jobs, 1);
+        assert_eq!(report.unstarted, 1);
+        assert_eq!(report.technical_failures, 0);
+        assert_eq!(read(&attempt)["status"], "cancelled");
+        assert!(files(&dir.join("receipts")).is_empty());
+        assert!(files(&dir.join("recordings")).is_empty());
+    });
 }
 
 #[test]
