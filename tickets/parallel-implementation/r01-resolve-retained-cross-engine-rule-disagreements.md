@@ -169,8 +169,16 @@ and XMage record a decline for the scripted response to the extra prompt.
 The archived raw projections match exactly after accounting for the
 single `upkeep.0.choice` field in each of the four comparisons. Cast,
 activation, and final state all agree. This supports gameplay-state
-parity for the tested decline path. Exact prompt parity and the native
-outcome of attempting to accept remain unverified.
+parity for the tested decline path.
+
+The headless `accept-absent` probe also accepted the extra prompt in both
+seat orders on each pristine reference. All 40 native projections
+matched the archived decline runs after changing only the recorded
+answer in the four affected projections. Accepting therefore has no
+observable game-state effect in these windows. The extra prompt remains
+a difference in the decision trace, and the exact prompt-parity gate
+remains open. Local logs and projections are under
+`artifacts/r01-keg-accept-absent-MrkGn3/`.
 
 [Archived comparison](../../docs/coverage/c03/powder-keg/comparison.json) ·
 [Pinned rules](../../data/rules/MagicCompRules-20261106.txt#L2805)

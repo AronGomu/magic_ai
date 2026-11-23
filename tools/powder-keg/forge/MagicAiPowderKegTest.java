@@ -156,7 +156,9 @@ public class MagicAiPowderKegTest extends AITest {
                 assertEquals(phase.getPhase(), PhaseType.UPKEEP);
                 assertSame(phase.getPlayerTurn(), owner);
                 assertFalse(wrapper.isMandatory());
-                boolean put = plans.get(upkeep.size()).getAsString().equals("put");
+                String plan = plans.get(upkeep.size()).getAsString();
+                boolean put = plan.equals("put") || (plan.equals("activate")
+                        && "accept-absent".equals(System.getProperty(IO + "mode")));
                 choices.add(put);
                 return put;
             }

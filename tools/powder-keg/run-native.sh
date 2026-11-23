@@ -6,6 +6,11 @@ engine=${1:?provide forge or xmage}
 out=$(realpath -m "${2:?provide a fresh output directory}")
 scope=tools/powder-keg
 class=MagicAiPowderKegTest
+mode=${3:-decline}
+case "$mode" in
+    decline|accept-absent) ;;
+    *) printf 'Expected decline or accept-absent mode\n' >&2; exit 2 ;;
+esac
 originals=()
 case "$engine" in
     forge)
@@ -92,7 +97,8 @@ status=0
     "$maven" -B -ntp -o "-Dmaven.repo.local=$scratch/m2" -pl "$module" -am \
         "-Dtest=$selectors" -Dsurefire.failIfNoSpecifiedTests=false -Djava.awt.headless=true \
         "-Duser.home=$scratch/java-home" "-Djava.io.tmpdir=$TMPDIR" \
-        "-Dmagicai.keg.input=$out/input.json" "-Dmagicai.keg.output=$out/projection" test
+        "-Dmagicai.keg.input=$out/input.json" "-Dmagicai.keg.output=$out/projection" \
+        "-Dmagicai.keg.mode=$mode" test
 ) >"$out/adapter.log" 2>&1 || status=$?
 reports="$scratch/source/$module/target/surefire-reports"
 if [[ -d "$reports" ]]; then

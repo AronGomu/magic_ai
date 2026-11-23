@@ -106,7 +106,9 @@ public class MagicAiPowderKegTest extends CardTestPlayerBase {
             assertEquals(upkeep.size(), index + 1);
             JsonObject state = upkeep.get(index).getAsJsonObject();
             assertFalse(state.has("choice"));
-            boolean put = plans.get(index).getAsString().equals("put");
+            String plan = plans.get(index).getAsString();
+            boolean put = plan.equals("put") || (plan.equals("activate")
+                    && "accept-absent".equals(System.getProperty(IO + "mode")));
             state.addProperty("choice", put);
             return put;
         }
