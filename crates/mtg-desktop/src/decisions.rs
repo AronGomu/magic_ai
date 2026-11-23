@@ -2482,6 +2482,12 @@ fn cast_payment_cost(
 
 fn effect_name(effect: &Effect) -> String {
     match effect {
+        Effect::CounterSpellByControllerGraveyardSize => {
+            "Counter target spell with mana value up to the number of cards in its controller's graveyard".into()
+        }
+        Effect::DestroyCreatureByControllerGraveyardSize => {
+            "Destroy target creature with mana value up to the number of cards in its controller's graveyard".into()
+        }
         Effect::CounterSpellOfColor { color } => format!("Counter target {color:?} spell"),
         Effect::DestroyPermanentOfColor { color } => format!("Destroy target {color:?} permanent"),
         Effect::CounterIfColor { color } => format!("Counter a {color:?} spell"),

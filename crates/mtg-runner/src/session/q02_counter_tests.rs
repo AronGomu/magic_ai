@@ -36,6 +36,8 @@ mod dark_matter_manipulator;
 mod daze_windows;
 #[path = "delver_tests.rs"]
 mod delver;
+#[path = "drown_in_the_loch_tests.rs"]
+mod drown_in_the_loch;
 #[path = "dryad_arbor_tests.rs"]
 mod dryad_arbor;
 #[path = "engineered_explosives_tests.rs"]

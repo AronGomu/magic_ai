@@ -78,6 +78,10 @@ pub(super) struct Source {
     is_ability: bool,
 }
 impl Source {
+    pub(super) fn spell_object(&self) -> Option<ObjectId> {
+        self.object.filter(|_| !self.is_ability)
+    }
+
     pub(super) fn card(defs: &Definitions, controller: Player, card: &str) -> Self {
         Self {
             controller,

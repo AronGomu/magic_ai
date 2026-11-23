@@ -251,6 +251,8 @@ pub enum Effect {
         maximum: u32,
         revolt_maximum: u32,
     },
+    /// The creature's mana value cannot exceed its controller's graveyard size.
+    DestroyCreatureByControllerGraveyardSize,
     /// Destroy a permanent with any of these current types, optionally limited by mana value.
     DestroyPermanentWithTypes {
         types: BTreeSet<CardType>,
@@ -314,6 +316,8 @@ pub enum Effect {
     },
     Counter,
     CounterNoncreatureAndExile,
+    /// The spell's mana value cannot exceed its controller's graveyard size.
+    CounterSpellByControllerGraveyardSize,
     /// Spell of this color required at announcement and again at resolution.
     CounterSpellOfColor {
         color: Color,
@@ -2895,6 +2899,7 @@ impl<'a> Game<'a> {
                                     | Effect::DestroyPermanentOfColor { .. }
                                     | Effect::DestroyIfColor { .. }
                                     | Effect::DestroyNonOutlawCreature
+                                    | Effect::DestroyCreatureByControllerGraveyardSize
                                     | Effect::DestroyPermanentWithTypes { .. }
                                     | Effect::DestroyCreatureByManaValue { .. } => {
                                         let Target::Object(id) = target else {
@@ -3060,6 +3065,7 @@ impl<'a> Game<'a> {
                                     | Effect::CounterTriggeredOrColorless
                                     | Effect::CounterAbility
                                     | Effect::CounterNoncreatureAndExile
+                                    | Effect::CounterSpellByControllerGraveyardSize
                                     | Effect::CounterSpellOfColor { .. }
                                     | Effect::CounterIfColor { .. } => {
                                         counter_target(self.definitions, s, target, &effect)?;
@@ -3300,6 +3306,35 @@ fn spell_target(
                 damageable::is_type(definitions, &s.state, id, CardType::Creature)
                     && s.state.objects[&id].controller != source.controller
             }
+            (Effect::CounterSpellByControllerGraveyardSize, Target::Object(id)) => {
+                source.spell_object() != Some(id)
+                    && s.stack
+                        .iter()
+                        .find(|spell| spell.object == id && !spell.kind.is_ability())
+                        .is_some_and(|spell| {
+                            within_controller_graveyard_size(
+                                definitions,
+                                s,
+                                source,
+                                &s.state.objects[&id],
+                                spell.controller,
+                            )
+                        })
+            }
+            (Effect::DestroyCreatureByControllerGraveyardSize, Target::Object(id)) => {
+                s.state.objects.get(&id).is_some_and(|creature| {
+                    creature.zone == Zone::Battlefield
+                        && continuous::types(definitions, &s.state, id)
+                            .contains(&CardType::Creature)
+                        && within_controller_graveyard_size(
+                            definitions,
+                            s,
+                            source,
+                            creature,
+                            creature.controller,
+                        )
+                })
+            }
             (
                 Effect::ReturnOpponentNonlandPermanent
                 | Effect::ReturnOpponentNonlandPermanentWithGift { .. }
@@ -3318,6 +3353,22 @@ fn spell_target(
             }
             _ => effect_target(definitions, s, effect, target),
         }
+}
+fn within_controller_graveyard_size(
+    definitions: &Definitions,
+    s: &Snapshot,
+    source: &targeting::Source,
+    target: &crate::Object,
+    controller: Player,
+) -> bool {
+    let value = s.mana_value(definitions, target) as usize;
+    // CR 601.2a: a card being cast has already left its graveyard by target selection.
+    let announcing = source.spell_object();
+    characteristics::graveyard_cards(&s.state, Some(controller))
+        .filter(|card| announcing != Some(card.id))
+        .take(value)
+        .count()
+        == value
 }
 fn nonland_permanent(defs: &Definitions, s: &Snapshot, id: ObjectId) -> bool {
     s.state.objects.get(&id).is_some_and(|o| {
@@ -3350,6 +3401,8 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
         | Effect::ReturnOpponentCreature
         | Effect::ReturnOpponentSpellOrNonlandPermanent
         | Effect::TargetOpponentExilesCreatureAndGraveyard
+        | Effect::CounterSpellByControllerGraveyardSize
+        | Effect::DestroyCreatureByControllerGraveyardSize
         | Effect::TargetOpponentDiscard { .. }
         | Effect::SurveilThenDraw { .. }
         | Effect::LookKeepOneAndGraveyard { .. }

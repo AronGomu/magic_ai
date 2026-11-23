@@ -473,6 +473,60 @@ impl ControlledPolicy {
         effect: &Effect,
         budget: &mut WorkBudget,
     ) -> Result<Vec<Target>, String> {
+        if matches!(
+            effect,
+            Effect::CounterSpellByControllerGraveyardSize
+                | Effect::DestroyCreatureByControllerGraveyardSize
+        ) {
+            let opponent = view.state.actor.opponent();
+            budget.spend(view.state.public_objects.len() as u64)?;
+            let limit = view
+                .state
+                .public_objects
+                .iter()
+                .filter(|object| {
+                    object.zone == mtg_core::Zone::Graveyard
+                        && object.owner == opponent
+                        && !object.token
+                        && !object.spell_copy
+                        && !object.card_copy
+                })
+                .count();
+            let within_limit = |id| {
+                view.mana_values
+                    .get(&id)
+                    .is_some_and(|value| *value as usize <= limit)
+            };
+            return Ok(
+                if *effect == Effect::CounterSpellByControllerGraveyardSize {
+                    budget.spend(view.stack.len() as u64)?;
+                    view.stack
+                        .iter()
+                        .filter(|spell| {
+                            spell.controller == opponent
+                                && !spell.kind.is_ability()
+                                && !view.uncounterable_players.contains(&opponent)
+                                && !view.uncounterable_spells.contains(&spell.object)
+                                && within_limit(spell.object)
+                        })
+                        .map(|spell| Target::Object(spell.object))
+                        .collect()
+                } else {
+                    budget.spend(view.characteristics.len() as u64)?;
+                    view.characteristics
+                        .iter()
+                        .filter(|(id, object)| {
+                            object.zone == mtg_core::Zone::Battlefield
+                                && object.controller == opponent
+                                && object.types.contains(&CardType::Creature)
+                                && !object.abilities.contains("Indestructible")
+                                && within_limit(**id)
+                        })
+                        .map(|(&id, _)| Target::Object(id))
+                        .collect()
+                },
+            );
+        }
         if matches!(effect, Effect::TargetOpponentDiscard { .. }) {
             return Ok(vec![Target::Player(view.state.actor.opponent())]);
         }
