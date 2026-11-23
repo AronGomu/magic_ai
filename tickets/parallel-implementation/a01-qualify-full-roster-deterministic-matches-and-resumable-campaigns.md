@@ -1362,3 +1362,14 @@ Fireblast, Fury, Lava Dart, and Price of Freedom. Native comparisons
 and whole-card qualification remain open.
 [Rust regression](../../crates/mtg-runner/tests/guttersnipe.rs) ·
 [Compiled audit](../../artifacts/guttersnipe-integration-WuW2Zt/gaps.json)
+
+Price of Freedom now uses the shared destruction, optional private search,
+tapped entry, and draw paths. Both seats exercised legal opposing artifact
+and basic land targets, rejection of a friendly target, private basic-only
+selection, and declining the search. The caster draws after the search
+decision. The compiled roster covers 243 of 745 selected identities, with
+361 of 1,595 variants definition-complete. The affected variant still needs
+Fireblast, Fury, and Lava Dart. Lesson subtype interactions, native
+comparisons, replay evidence, and whole-card review remain open.
+[Rust regression](../../crates/mtg-runner/tests/price_of_freedom.rs) ·
+[Compiled audit](../../artifacts/price-of-freedom-JMb6UR/gaps.json)

@@ -5,6 +5,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Plague Engineer",
         "City of Traitors",
         "Guttersnipe",
+        "Price of Freedom",
         "Clue Token",
         "Baleful Strix",
         "Barrowgoyf",

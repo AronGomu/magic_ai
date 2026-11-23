@@ -1015,6 +1015,20 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
         )
         .expect("registered cycling sorcery");
         defs.insert(
+            "Price of Freedom".into(),
+            Definition::ModalSpell {
+                cost: ManaCost {
+                    generic: 1,
+                    required: [0, 0, 0, 1, 0, 0],
+                    ..Default::default()
+                },
+                timing: SpellTiming::Sorcery,
+                modes: vec![
+                    Effect::DestroyOpponentArtifactOrLandThenMaySearchBasicLandTappedAndDraw,
+                ],
+            },
+        );
+        defs.insert(
             "Abrupt Decay".into(),
             Definition::Instant {
                 cost: ManaCost {

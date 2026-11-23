@@ -403,6 +403,7 @@ pub enum Effect {
     /// Its controller may search for a land with any basic land type.
     DestroyOpponentPermanentThenMaySearchBasicLand,
     DestroyCreatureOrPlaneswalkerThenMaySearchBasicLandTapped,
+    DestroyOpponentArtifactOrLandThenMaySearchBasicLandTappedAndDraw,
     DestroyOpponentPermanentThenMaySearchLand,
     DamageCreature {
         amount: u16,
@@ -3117,6 +3118,20 @@ impl<'a> Game<'a> {
                                     | Effect::EachOpponentSacrifices { .. } => {
                                         unreachable!("untargeted mode")
                                     }
+                                    Effect::DestroyOpponentArtifactOrLandThenMaySearchBasicLandTappedAndDraw => {
+                                        let Target::Object(id) = target else { unreachable!() };
+                                        let player = s.state.objects[&id].controller;
+                                        return resolution::begin(
+                                            self.definitions,
+                                            s,
+                                            resolving_spell,
+                                            vec![
+                                                Instruction::DestroyPermanent { target: id },
+                                                Instruction::MaySearchBasicLand { player, tapped: true },
+                                                Instruction::Draw { count: 1 },
+                                            ],
+                                        );
+                                    }
                                     Effect::DestroyOpponentPermanentThenMaySearchBasicLand
                                     | Effect::DestroyCreatureOrPlaneswalkerThenMaySearchBasicLandTapped => {
                                         let Target::Object(id) = target else { unreachable!() };
@@ -3676,6 +3691,16 @@ fn spell_target(
                     && (destruction::artifact_or_enchantment(definitions, &s.state, id)
                         || continuous::nonbasic(definitions, &s.state, id))
             }),
+            (
+                Effect::DestroyOpponentArtifactOrLandThenMaySearchBasicLandTappedAndDraw,
+                Target::Object(id),
+            ) => s.state.objects.get(&id).is_some_and(|object| {
+                object.zone == Zone::Battlefield
+                    && object.controller != source.controller
+                    && continuous::types(definitions, &s.state, id)
+                        .iter()
+                        .any(|kind| matches!(kind, CardType::Artifact | CardType::Land))
+            }),
             (Effect::DestroyOpponentPermanentAndLoseLife { types }, Target::Object(id)) => {
                 s.state.objects.get(&id).is_some_and(|o| {
                     o.zone == Zone::Battlefield
@@ -3806,6 +3831,7 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
         Effect::Enchant
         | Effect::DestroyOpponentPermanentThenMaySearchBasicLand
         | Effect::DestroyOpponentPermanentThenMaySearchLand
+        | Effect::DestroyOpponentArtifactOrLandThenMaySearchBasicLandTappedAndDraw
         | Effect::DestroyOpponentPermanentAndLoseLife { .. }
         | Effect::ExchangeControlForEnergy { .. }
         | Effect::ReturnOpponentNonlandPermanent
