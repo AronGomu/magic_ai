@@ -23,6 +23,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Enlightened Tutor",
         "Unmask",
         "Spell Snare",
+        "Thought Scour",
         "Blue Elemental Blast",
         "Brotherhood's End",
         "Brazen Borrower",

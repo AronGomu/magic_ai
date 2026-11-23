@@ -963,3 +963,6 @@ mod unmask;
 
 #[path = "spell_snare_tests.rs"]
 mod spell_snare;
+
+#[path = "thought_scour_tests.rs"]
+mod thought_scour;
