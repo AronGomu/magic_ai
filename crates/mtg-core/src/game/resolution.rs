@@ -63,6 +63,7 @@ pub enum Instruction {
     },
     /// Give all current creatures -X/-X until cleanup.
     ReduceCreatureStatsByXUntilEndOfTurn,
+    DiscardUnlessAttacked,
     DiscardHand {
         player: Player,
         count: usize,
@@ -2183,6 +2184,16 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                     continuous::add_emblem_anthem(&mut s.state, actor, "Ninja")?;
                 }
                 None
+            }
+            Some(Instruction::DiscardUnlessAttacked) => {
+                let attacked = actor == s.active
+                    && s.turn
+                        .as_ref()
+                        .is_some_and(|turn| turn.attacked_this_turn == Some(true));
+                (!attacked && !hand(s, actor).is_empty()).then_some(Pending::DiscardHand {
+                    player: actor,
+                    count: 1,
+                })
             }
             Some(Instruction::DiscardHand { player, count }) => {
                 let count = count.min(hand(s, player).len());

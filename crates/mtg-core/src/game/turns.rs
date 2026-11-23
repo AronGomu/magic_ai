@@ -364,6 +364,8 @@ pub(super) struct TurnState {
     /// Enable event tracking for catalogues with a life-loss-history consumer.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub life_lost_this_turn: Option<[bool; 2]>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub attacked_this_turn: Option<bool>,
     pub spells_cast: [u32; 2],
     pub number: u32,
     pub step: Step,
@@ -425,6 +427,7 @@ impl Game<'_> {
             draws_this_draw_step: [0; 2],
             draws_this_turn: [0; 2],
             life_lost_this_turn: definitions.tracks_life_loss().then_some([false; 2]),
+            attacked_this_turn: definitions.tracks_attacks().then_some(false),
             spells_cast: [0; 2],
             number: 1,
             step: Step::PrecombatMain,
@@ -967,6 +970,9 @@ fn finish_cleanup(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
     s.passes = 0;
     turn.number = turn.number.checked_add(1).ok_or(Error::Capacity)?;
     turn.lands_played = 0;
+    if let Some(attacked) = &mut turn.attacked_this_turn {
+        *attacked = false;
+    }
     turn.spells_cast = [0; 2];
     turn.draws_this_turn = [0; 2];
     if let Some(losses) = &mut turn.life_lost_this_turn {

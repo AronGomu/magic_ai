@@ -20,6 +20,15 @@ pub fn cantrip_family() -> &'static DefinitionFamily {
                     ],
                 ),
                 (
+                    "Chart a Course",
+                    1,
+                    SpellTiming::Sorcery,
+                    vec![
+                        Instruction::Draw { count: 2 },
+                        Instruction::DiscardUnlessAttacked,
+                    ],
+                ),
+                (
                     "Consider",
                     0,
                     SpellTiming::Instant,

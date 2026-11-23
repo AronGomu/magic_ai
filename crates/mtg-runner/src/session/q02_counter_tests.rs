@@ -987,3 +987,6 @@ mod cycling_lands;
 
 #[path = "pest_control_tests.rs"]
 mod pest_control;
+
+#[path = "chart_a_course_tests.rs"]
+mod chart_a_course;

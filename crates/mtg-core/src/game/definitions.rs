@@ -99,6 +99,13 @@ impl Definitions {
         })
     }
 
+    pub(super) fn tracks_attacks(&self) -> bool {
+        self.cards.values().any(|definition| {
+            matches!(definition, Definition::Spell { instructions, .. }
+                if instructions.contains(&Instruction::DiscardUnlessAttacked))
+        })
+    }
+
     pub(super) fn tracks_life_loss(&self) -> bool {
         self.loyalty_abilities.values().flatten().any(|ability| {
             ability

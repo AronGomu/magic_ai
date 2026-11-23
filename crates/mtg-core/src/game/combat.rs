@@ -287,6 +287,9 @@ pub(super) fn declare_attacks(
         .collect();
     let turn = s.turn.as_mut().unwrap();
     turn.combat.attackers_were_declared = !chosen.is_empty();
+    if let Some(attacked) = &mut turn.attacked_this_turn {
+        *attacked |= !chosen.is_empty();
+    }
     turn.combat.attackers = declared;
     turn.pending = None;
     s.state.priority = s.active;
