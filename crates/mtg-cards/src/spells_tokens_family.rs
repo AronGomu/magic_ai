@@ -108,6 +108,18 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         );
         defs.insert(
+            "End of the Hunt".into(),
+            Definition::TargetedSpell {
+                cost: ManaCost {
+                    required: [0, 0, 1, 0, 0, 0],
+                    generic: 1,
+                    ..Default::default()
+                },
+                timing: SpellTiming::Sorcery,
+                effect: Effect::TargetOpponentExilesGreatestManaValuePermanent,
+            },
+        );
+        defs.insert(
             "Sheoldred's Edict".into(),
             Definition::ModalSpell {
                 cost: ManaCost {

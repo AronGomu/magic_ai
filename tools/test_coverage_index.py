@@ -32,11 +32,11 @@ class CoverageIndexTests(unittest.TestCase):
     def test_definition_membership_review_and_qualification_are_independent(self):
         report = build()
         self.assertEqual(report, build())
-        self.assertEqual(report['counts']['turn_definitions'], 197)
+        self.assertEqual(report['counts']['turn_definitions'], 198)
         # Pin the exact live catalogue membership, independently of historical receipts.
         registered = sorted(r['name'] for r in report['cards'] if r['definition_registered'])
         self.assertEqual(hashlib.sha256(json.dumps(registered, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest(),
-                         '8e1c31ec133a33c4230d38a648ace870ab8107f9b0124c2f58e25539f6e7fb3e')
+                         '16381e8a29add06003f74399243277b474951d2334af8762a27d002ebc362ecc')
         for module in ('damage_family', 'cantrip_family', 'graveyard_lands_family',
                        'spells_tokens_family', 'interaction_family', 'combat_family',
                        'delver_family', 'brazen_borrower_family', 'chandra_family', 'bilbo_family',
@@ -46,6 +46,11 @@ class CoverageIndexTests(unittest.TestCase):
 
         self.assertEqual(report['counts']['reviews'], 68)
         cards = {r['name']: r for r in report['cards']}
+        hunt = cards['End of the Hunt']
+        self.assertTrue(hunt['definition_registered'])
+        self.assertEqual(hunt['oracle_id'], '74b8182e-54be-444a-97b1-84fc5fd3c290')
+        self.assertEqual(hunt['bulk_oracle_matches'], [hunt['oracle_id']])
+        self.assertFalse(hunt['whole_card_or_deck_certified'])
         consider = cards['Consider']
         self.assertTrue(consider['definition_registered'])
         self.assertEqual(consider['oracle_id'], '4c9bcba6-87b5-4fb3-97ee-6fe5b739337d')

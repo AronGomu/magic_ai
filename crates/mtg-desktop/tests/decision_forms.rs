@@ -1736,6 +1736,119 @@ fn betrayal_form_requires_one_creature_from_the_targeted_opponent() {
 }
 
 #[test]
+fn hunt_form_accepts_only_one_of_the_tied_highest_value_permanents() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    for caster in [Player::One, Player::Two] {
+        let opponent = caster.opponent();
+        let case = Case {
+            schema: 5,
+            flow: Flow::Turns,
+            name: "End of the Hunt exile form".into(),
+            source: Source {
+                engine: "project-original".into(),
+                revision: "End of the Hunt form v1".into(),
+                file: file!().into(),
+                method: format!("{caster:?}"),
+                license: "project".into(),
+            },
+            setup: Some(Setup {
+                active: caster,
+                life: [20; 2],
+                objects: [
+                    ("End of the Hunt", caster, Zone::Hand),
+                    ("Swamp", caster, Zone::Battlefield),
+                    ("Island", caster, Zone::Battlefield),
+                    ("Murktide Regent", caster, Zone::Battlefield),
+                    ("Glowing One", opponent, Zone::Battlefield),
+                    ("Chandra, Chill of Compliance", opponent, Zone::Battlefield),
+                    ("Grizzly Bears", opponent, Zone::Battlefield),
+                    ("Preordain", opponent, Zone::Graveyard),
+                ]
+                .map(|(card, owner, zone)| SetupObject {
+                    card: card.into(),
+                    owner,
+                    zone,
+                })
+                .into(),
+            }),
+            opening: None,
+            random_outcomes: vec![],
+            decisions: vec![
+                Decision {
+                    actor: caster,
+                    action: Action::PayWithManaAbilities {
+                        action: Box::new(Action::Cast {
+                            spell: ObjectId(1),
+                            target: Target::Player(opponent),
+                            payment: [0, 1, 1, 0, 0, 0],
+                        }),
+                        abilities: vec![
+                            ManaUse {
+                                source: ObjectId(2),
+                                mana: Mana::Black,
+                            },
+                            ManaUse {
+                                source: ObjectId(3),
+                                mana: Mana::Blue,
+                            },
+                        ],
+                    },
+                },
+                Decision {
+                    actor: caster,
+                    action: Action::Pass,
+                },
+                Decision {
+                    actor: opponent,
+                    action: Action::Pass,
+                },
+                Decision {
+                    actor: opponent,
+                    action: Action::Resolve {
+                        choice: ResolutionChoice::ExilePermanent {
+                            permanent: ObjectId(6),
+                        },
+                    },
+                },
+            ],
+            assertions: vec![],
+        };
+        exercise_case(
+            &case.name,
+            &case,
+            &defs,
+            3,
+            |game, actor| {
+                assert_eq!(actor, opponent);
+                assert!(game.resolution_prompt(caster).is_err());
+                Prompt::Resolution(game.resolution_prompt(actor).unwrap().unwrap())
+            },
+            |h| {
+                h.get_by_label(
+                    "Choose a creature or planeswalker with the greatest mana value to exile",
+                );
+                assert!(
+                    h.get_by_role_and_label(Role::Button, "Exile")
+                        .accesskit_node()
+                        .is_disabled()
+                );
+                for excluded in [
+                    "Murktide Regent (#4)",
+                    "Grizzly Bears (#7)",
+                    "Preordain (#8)",
+                ] {
+                    assert!(h.query_by_label(excluded).is_none());
+                }
+                click(h, Role::RadioButton, "Glowing One (#5)");
+                click(h, Role::RadioButton, "Chandra, Chill of Compliance (#6)");
+                click(h, Role::Button, "Exile");
+            },
+            true,
+        );
+    }
+}
+
+#[test]
 fn mystic_sanctuary_forms_announce_a_target_then_offer_both_resolution_choices() {
     let defs = mtg_cards::turn_scenario_definitions();
     for owner in [Player::One, Player::Two] {

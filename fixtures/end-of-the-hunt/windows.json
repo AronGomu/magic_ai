@@ -1,0 +1,70 @@
+[
+  {
+    "name": "planeswalker-over-creature",
+    "battlefield": ["Kaito, Bane of Nightmares", "Grizzly Bears"],
+    "candidates": ["Kaito, Bane of Nightmares"],
+    "selected": "Kaito, Bane of Nightmares"
+  },
+  {
+    "name": "tie-choose-planeswalker",
+    "battlefield": ["Glowing One", "Chandra, Chill of Compliance", "Grizzly Bears"],
+    "candidates": ["Chandra, Chill of Compliance", "Glowing One"],
+    "selected": "Chandra, Chill of Compliance"
+  },
+  {
+    "name": "tie-choose-creature",
+    "battlefield": ["Glowing One", "Chandra, Chill of Compliance", "Grizzly Bears"],
+    "candidates": ["Chandra, Chill of Compliance", "Glowing One"],
+    "selected": "Glowing One"
+  },
+  {
+    "name": "direct-exile-skips-death",
+    "battlefield": ["Guardian Automaton", "Chandra, Chill of Compliance"],
+    "candidates": ["Guardian Automaton"],
+    "selected": "Guardian Automaton"
+  },
+  {
+    "name": "indestructible",
+    "battlefield": ["Darksteel Gargoyle", "Grizzly Bears"],
+    "candidates": ["Darksteel Gargoyle"],
+    "selected": "Darksteel Gargoyle"
+  },
+  {
+    "name": "token-only",
+    "battlefield": ["Fish Token"],
+    "candidates": ["Fish Token"],
+    "selected": "Fish Token"
+  },
+  {
+    "name": "land-creature-at-zero",
+    "battlefield": ["Dryad Arbor", "Fish Token", "Null Rod"],
+    "candidates": ["Dryad Arbor", "Fish Token"],
+    "selected": "Dryad Arbor"
+  },
+  {
+    "name": "no-creature-or-planeswalker",
+    "battlefield": ["Forest", "Null Rod"],
+    "candidates": [],
+    "selected": null
+  },
+  {
+    "name": "recompute-after-removal",
+    "battlefield": ["Murktide Regent", "Grizzly Bears"],
+    "response": "Lightning Bolt",
+    "candidates": ["Grizzly Bears"],
+    "selected": "Grizzly Bears"
+  },
+  {
+    "name": "opponent-gains-hexproof",
+    "battlefield": ["Grizzly Bears"],
+    "response": "Veil of Summer",
+    "candidates": [],
+    "selected": null
+  },
+  {
+    "name": "higher-enchantment-and-spell-routing",
+    "battlefield": ["Leyline of the Void", "Chandra, Chill of Compliance", "Grizzly Bears"],
+    "candidates": ["Chandra, Chill of Compliance"],
+    "selected": "Chandra, Chill of Compliance"
+  }
+]

@@ -430,10 +430,14 @@ pub(super) fn alternative_prompt(
             .then_some(AlternativePrompt::PayLife { life: *life })
         }
         AlternativeCost::SacrificeNontokenCreature { color } => {
-            let candidates: Vec<_> =
-                resolution::sacrifice_candidates(defs, s, actor, SacrificeFilter::NontokenCreature)
-                    .filter(|&id| continuous::colors(defs, &s.state, id).contains(color))
-                    .collect();
+            let candidates: Vec<_> = resolution::permanent_choice_candidates(
+                defs,
+                s,
+                actor,
+                SacrificeFilter::NontokenCreature,
+            )
+            .filter(|&id| continuous::colors(defs, &s.state, id).contains(color))
+            .collect();
             (!candidates.is_empty()).then_some(AlternativePrompt::SacrificeNontokenCreature {
                 color: *color,
                 candidates,

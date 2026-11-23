@@ -32,6 +32,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Drown in the Loch",
         "Dryad Arbor",
         "Duress",
+        "End of the Hunt",
         "Eon Hub",
         "Engineered Explosives",
         "Ethereal Forager",
