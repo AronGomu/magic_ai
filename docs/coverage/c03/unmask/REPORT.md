@@ -20,3 +20,9 @@ Four strict recordings and the validation logs are under
 `artifacts/unmask-zuQDFT`. Pinned native comparisons, companion
 interactions, independent review, live desktop acceptance, and
 production qualification remain open.
+
+The ordinary Generalist used the pitch path in both seats, targeted
+the opponent, and selected the revealed Orcish Bowmasters. The
+paired-seat sequencing recordings verify the exact cast and discard
+decisions. Both Unmask Session tests passed, with six strict replays
+retained under `artifacts/unmask-generalist-hA3sZl`.

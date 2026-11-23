@@ -95,3 +95,34 @@ fn unmask_pays_by_pitch_or_mana_and_can_discard_a_creature() {
         }
     }
 }
+
+#[test]
+fn generalist_pitches_for_unmask_and_targets_the_opponents_hand() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    for caster in [Player::One, Player::Two] {
+        let opponent = caster.opponent();
+        let mut session = Fixture::new(
+            &defs,
+            &format!("unmask-{caster:?}-generalist"),
+            caster,
+            [20; 2],
+            vec![
+                object("Unmask", caster, Hand),
+                object("Dark Ritual", caster, Hand),
+                object("Orcish Bowmasters", opponent, Hand),
+                object("Island", opponent, Hand),
+            ],
+        );
+        session.bot(&Action::CastAlternative {
+            spell: Id(1),
+            target: Target::Player(opponent),
+            alternative: AlternativePayment::ExileCard { card: Id(2) },
+        });
+        session.pair();
+        session.bot(&Action::Resolve {
+            choice: ResolutionChoice::Discard { card: Some(Id(3)) },
+        });
+        assert_eq!(session.view(caster).state.life, [20; 2]);
+        session.replay_to("UNMASK_EVIDENCE_DIR");
+    }
+}
