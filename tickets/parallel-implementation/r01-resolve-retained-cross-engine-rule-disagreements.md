@@ -394,3 +394,19 @@ Ink-Treader skip.
 
 [Correction](../../tools/feed-the-swarm/xmage/destroy-before-life-loss.patch) ·
 [Event comparison](../../artifacts/r01-swarm-order-1KSLUb/comparison.json)
+
+## Silent Gravestone graveyard target offers
+
+XMage previously listed protected graveyard cards in its preliminary
+menus, then rejected them at submission. The corrected reference checks
+the graveyard targeting restriction while constructing the candidate
+list, even before the relevant spell or ability is on the stack.
+Non-targeting choices still bypass the targeting check.
+
+All 12 authored XMage projections and both unchanged Relic originals
+passed. The 12 state projections match pristine XMage, Rust, and Forge.
+The raw candidate lists now match Rust throughout, closing the ten
+differences in both seat orders while preserving the empty cases.
+
+[Correction](../../tools/silent-gravestone/xmage/graveyard-target-offers.patch) ·
+[Comparison verifier](../../artifacts/r01-gravestone-targets-KGGU1V/verify.py)

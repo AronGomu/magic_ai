@@ -1,0 +1,23 @@
+--- a/Mage/src/main/java/mage/target/Target.java
++++ b/Mage/src/main/java/mage/target/Target.java
+@@ -147,4 +147,11 @@
+                     }
+
++                    if (game.getState().getZone(targetId) == mage.constants.Zone.GRAVEYARD
++                            && game.getContinuousEffects().preventedByRuleModification(
++                                    new mage.game.events.TargetEvent(targetId, source.getSourceId(), sourceControllerId),
++                                    source, game, true)) {
++                        return false;
++                    }
++
+                     // target allow non-protected
+                     if (targetPlayer != null) {
+--- a/Mage/src/main/java/mage/abilities/effects/common/CantBeTargetedCardsGraveyardsEffect.java
++++ b/Mage/src/main/java/mage/abilities/effects/common/CantBeTargetedCardsGraveyardsEffect.java
+@@ -40,5 +40,5 @@
+         Card targetCard = game.getCard(event.getTargetId());
+         StackObject stackObject = game.getStack().getStackObject(event.getSourceId());
+-        if (targetCard != null && stackObject != null) {
++        if (targetCard != null && (stackObject != null || getValue("targetAbility") instanceof Ability)) {
+             Zone zone = game.getState().getZone(targetCard.getId());
+             if (zone == Zone.GRAVEYARD) {
