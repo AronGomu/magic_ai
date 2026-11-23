@@ -51,6 +51,8 @@ pub struct SpellCostModifiers {
     noncreature_increase: u64,
     #[serde(default, skip_serializing_if = "zero")]
     outside_hand_reduction: u64,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    any_color: bool,
 }
 
 /// The X choices before funding, limited by casting permission and cost capacity.
@@ -90,6 +92,11 @@ impl XCost {
 }
 
 impl SpellCostModifiers {
+    fn with_any_color(mut self, any_color: bool) -> Self {
+        self.any_color = any_color;
+        self
+    }
+
     pub(super) fn with_generic_reduction(mut self, amount: u16) -> Self {
         self.reduce += u64::from(amount);
         self
@@ -101,6 +108,7 @@ impl SpellCostModifiers {
             && !self.has_required_increase()
             && self.noncreature_increase == 0
             && self.outside_hand_reduction == 0
+            && !self.any_color
     }
 
     pub(super) fn generic(self, base: u64) -> Result<u16, Error> {
@@ -134,6 +142,7 @@ impl SpellCostModifiers {
         let mut cost = base.clone();
         cost.generic = self.generic(u64::from(base.generic) + u64::from(additional))?;
         self.apply_required(&mut cost.required)?;
+        cost.any_color |= self.any_color;
         Ok(cost)
     }
 
@@ -166,6 +175,7 @@ impl SpellCostModifiers {
         let generic = u64::from(base.generic) + u64::from(additional.generic) * u64::from(times);
         cost.generic = self.generic(generic)?;
         self.apply_required(&mut cost.required)?;
+        cost.any_color |= self.any_color;
         Ok(cost)
     }
 
@@ -338,7 +348,8 @@ pub(super) fn for_alternate_characteristics(
     let origin = s.state.objects.get(&card).ok_or(Error::Object)?.zone;
     let modifiers = modifiers(defs, s, actor)
         .for_cast_origin(origin)
-        .with_named_tax(face.name(), &named::restrictions(defs, s));
+        .with_named_tax(face.name(), &named::restrictions(defs, s))
+        .with_any_color(permissions::can_spend_any_color(s, actor, card));
     select_spell_type(defs, s, actor, card, Some(face), modifiers)
 }
 
@@ -364,7 +375,8 @@ pub(super) fn for_spell_from_zone(
     let name = current.as_ref().map_or(object.card.as_str(), |v| &v.name);
     let modifiers = modifiers(defs, s, actor)
         .for_cast_origin(origin)
-        .with_named_tax(name, &named::restrictions(defs, s));
+        .with_named_tax(name, &named::restrictions(defs, s))
+        .with_any_color(permissions::can_spend_any_color(s, actor, spell));
     select_spell_type(defs, s, actor, spell, None, modifiers)
 }
 

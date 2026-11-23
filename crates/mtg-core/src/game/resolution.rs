@@ -1347,7 +1347,7 @@ impl<'a> Game<'a> {
             } => ResolutionPrompt::RevealHandDiscardNonland {
                 actor,
                 player: *player,
-                cards: revealed_hand(&self.snapshot)
+                cards: revealed_hand(self.definitions, &self.snapshot, actor)
                     .into_iter()
                     .filter(|card| card.owner == *player)
                     .collect(),
@@ -1879,7 +1879,27 @@ fn hand(s: &Snapshot, actor: Player) -> Vec<ObjectId> {
         .map(|o| o.id)
         .collect()
 }
-pub(super) fn revealed_hand(s: &Snapshot) -> Vec<PublicObject> {
+pub(super) fn revealed_hand(
+    defs: &Definitions,
+    s: &Snapshot,
+    observer: Player,
+) -> Vec<PublicObject> {
+    let controlled_player = s.resolving.as_ref().and_then(|resolution| {
+        if resolution.search_chooser != Some(observer) {
+            return None;
+        }
+        let searcher = match resolution.pending.as_ref()? {
+            Pending::SearchLand { searcher, .. } => searcher.unwrap_or(resolution.spell.controller),
+            Pending::SearchLibrary => resolution.spell.controller,
+            Pending::SearchNameAndExile { player, .. }
+                if *player == resolution.spell.controller =>
+            {
+                *player
+            }
+            _ => return None,
+        };
+        (library_search::exile_beneficiary(defs, s, searcher) == Some(observer)).then_some(searcher)
+    });
     let revealed_player = match s.resolving.as_ref().and_then(|r| r.pending.as_ref()) {
         Some(Pending::RevealHandDiscardNonland { player, .. }) => Some(*player),
         _ => None,
@@ -1890,7 +1910,9 @@ pub(super) fn revealed_hand(s: &Snapshot) -> Vec<PublicObject> {
         .values()
         .filter(|object| {
             object.zone == Zone::Hand
-                && (revealed_player == Some(object.owner) || revealed.contains(&object.id))
+                && (revealed_player == Some(object.owner)
+                    || controlled_player == Some(object.owner)
+                    || revealed.contains(&object.id))
         })
         .map(PublicObject::from)
         .collect()
@@ -3828,6 +3850,7 @@ mod nonbasic_damage_tests {
                         phyrexian: [0; 5],
                         required: [0; 6],
                         generic: 0,
+                        any_color: false,
                     },
                     timing: SpellTiming::Instant,
                     instructions: vec![Instruction::DamageEachPlayerForNonbasicLands {

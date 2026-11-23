@@ -1,5 +1,8 @@
 # Opposition Agent search-exile groundwork
 
+For the subsequent printed-card registration and any-color spending, see the
+[Opposition Agent validation report](REPORT.md).
+
 Base revision `1222e3fa`. Frozen Oracle identity
 `1f438b8f-fe23-4f3b-ab2e-f6c33676c462`.
 

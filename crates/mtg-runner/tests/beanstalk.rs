@@ -83,6 +83,7 @@ fn mana_value_uses_printed_cost_including_colorless_and_wide_sums() {
             phyrexian: [0; 5],
             required: [u16::MAX; 6],
             generic: u16::MAX,
+            any_color: false,
         },
         enter_triggers: vec![],
         cast_triggers: vec![],
@@ -98,6 +99,7 @@ fn cast_threshold_and_current_controller_determine_trigger_not_spell_type() {
             for bean_controller in [A, B] {
                 let mut defs = mtg_cards::turn_scenario_definitions();
                 let cost = ManaCost {
+                    any_color: false,
                     hybrid: [0; 10],
                     phyrexian: [0; 5],
                     required: [0; 6],

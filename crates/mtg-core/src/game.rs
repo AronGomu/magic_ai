@@ -179,6 +179,9 @@ pub struct ManaCost {
     /// non-Phyrexian required mana. Hybrid Phyrexian symbols are not modeled.
     #[serde(default, skip_serializing_if = "phyrexian::no_symbols")]
     pub phyrexian: [u16; 5],
+    /// A spending permission for this total, separate from its printed symbols.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub any_color: bool,
 }
 impl ManaCost {
     pub fn is_zero(&self) -> bool {
@@ -1894,7 +1897,7 @@ impl<'a> Game<'a> {
                 .permanent_left_battlefield_this_turn,
             named_card_restrictions: named::restrictions(self.definitions, &self.snapshot),
             spell_cost_modifiers: spell_costs::modifiers(self.definitions, &self.snapshot, actor),
-            revealed_hand: resolution::revealed_hand(&self.snapshot),
+            revealed_hand: resolution::revealed_hand(self.definitions, &self.snapshot, actor),
             delayed_triggers: self.snapshot.delayed_triggers.clone(),
             state: self.snapshot.state.observe(actor),
             mana: self.snapshot.mana,
@@ -3796,6 +3799,7 @@ mod tests {
                         phyrexian: [0; 5],
                         required: [0, 0, 0, 1, 0, 0],
                         generic: 0,
+                        any_color: false,
                     },
                     effect: Effect::Damage { amount: 3 },
                 },
@@ -3971,6 +3975,7 @@ mod tests {
             phyrexian: [0; 5],
             generic: 2,
             required: [0, 1, 0, 0, 0, 0],
+            any_color: false,
         };
         assert!(validate_payment(&cost, &[1, 1, 0, 1, 0, 0], &[1, 2, 0, 1, 0, 0]).is_ok());
         assert_eq!(
@@ -4069,6 +4074,7 @@ mod tests {
             }
             for generic in 0..5 {
                 let cost = ManaCost {
+                    any_color: false,
                     hybrid: [0; 10],
                     phyrexian: [0; 5],
                     required: [0, 1, 0, 1, 0, 0],

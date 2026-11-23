@@ -55,7 +55,8 @@ fn printed_symbol_has_color_and_mana_value_but_is_distinct_from_black() {
             hybrid: [0; 10],
             phyrexian: [0; 5],
             generic: 0,
-            required: [0, 0, 1, 0, 0, 0]
+            required: [0, 0, 1, 0, 0, 0],
+            any_color: false,
         }
     );
     assert!(!cost().is_zero());
@@ -171,6 +172,7 @@ fn mixed_symbols_reserve_ordinary_mana_and_can_free_mana_for_generic_costs() {
     // Enumerate the small oracle independently of the greedy feasibility helper.
     for generic in 0..=3 {
         let cost = ManaCost {
+            any_color: false,
             hybrid: [0; 10],
             generic,
             required: [0, 0, 1, 0, 0, 0],
@@ -228,6 +230,7 @@ fn maximum_symbol_counts_do_not_overflow_or_enumerate_combinations() {
         required: [u16::MAX; 6],
         generic: u16::MAX,
         phyrexian: [u16::MAX; 5],
+        any_color: false,
     };
     assert!(cost.minimum_life_payment([u16::MAX; 6], i32::MAX).is_none()); // no mana for generic
     let cost = ManaCost { generic: 0, ..cost };
@@ -300,4 +303,27 @@ fn alternative_cost_replaces_printed_phyrexian_cost_without_changing_characteris
             .count(),
         1
     );
+}
+
+#[test]
+fn any_color_spending_preserves_colorless_and_counts_hybrid_and_phyrexian() {
+    let cost = ManaCost {
+        required: [0, 1, 0, 0, 0, 1],
+        hybrid: [1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        phyrexian: [0, 0, 1, 0, 0],
+        generic: 1,
+        any_color: true,
+    };
+    assert_eq!(
+        cost.mana_payment([0, 0, 0, 4, 0, 1]),
+        Some([0, 0, 0, 4, 0, 1])
+    );
+    assert!(cost.mana_payment([0, 0, 0, 5, 0, 0]).is_none());
+    let pool = [0, 0, 0, 3, 0, 1];
+    let payment = cost.minimum_life_payment(pool, 2).unwrap();
+    assert_eq!(payment.life_symbols, [0, 0, 1, 0, 0]);
+    assert_eq!(payment.payment, pool);
+    assert!(cost.minimum_life_payment(pool, 1).is_none());
+    let exact = cost.mana_payment_cost(payment.life_symbols).unwrap();
+    assert!(exact.validate_mana_payment(payment.payment, pool).is_ok());
 }

@@ -90,9 +90,12 @@ pub(super) fn cast(
     let free = permissions::free(s, actor, id);
     let base = permissions::mana_cost(s, actor, id, definition.mana_cost().unwrap())
         .mana_payment_cost([0; 5])?;
+    let any_color = permissions::can_spend_any_color(s, actor, id);
     let origin = s.state.objects[&id].zone;
     let spell = casting::move_to_stack(defs, s, actor, id)?;
-    let total = spell_costs::for_spell_from_zone(defs, s, actor, spell, origin)?.apply(&base)?;
+    let mut total =
+        spell_costs::for_spell_from_zone(defs, s, actor, spell, origin)?.apply(&base)?;
+    total.any_color |= any_color;
     let scope = mana_payment::Scope::for_spell(defs, s, spell);
     let cant_spend_mana = has(definition, StaticAbility::CantSpendManaToCast);
     let zero_cost = cant_spend_mana && total.is_zero();

@@ -51,6 +51,7 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                         phyrexian: [0; 5],
                         required: [0, 0, 0, 1, 0, 0],
                         generic: 0,
+                        any_color: false,
                     },
                     effect: Effect::Damage { amount: 3 },
                 },

@@ -1254,9 +1254,12 @@ fn pay_discard_or_life(
     };
     let without_mana_cost = permissions::free(s, actor, card);
     let base = permissions::mana_cost(s, actor, card, printed);
+    let any_color = permissions::can_spend_any_color(s, actor, card);
     let origin = s.state.objects[&card].zone;
     let spell = move_to_stack(defs, s, actor, card)?;
-    let total = spell_costs::for_spell_from_zone(defs, s, actor, spell, origin)?.apply(&base)?;
+    let mut total =
+        spell_costs::for_spell_from_zone(defs, s, actor, spell, origin)?.apply(&base)?;
+    total.any_color |= any_color;
     let scope = mana_payment::Scope::for_spell(defs, s, spell);
     let life_paid = discard.is_none().then_some(life);
     scope
@@ -1868,6 +1871,7 @@ mod tests {
                         phyrexian: [0; 5],
                         required: [0, 1, 0, 0, 0, 0],
                         generic: 1,
+                        any_color: false,
                     },
                     effect: Effect::CounterUnlessPay { amount: 1 },
                     alternative: AlternativeCost::ReturnLand {
@@ -1949,6 +1953,7 @@ mod compound_cost_tests {
             phyrexian: [0; 5],
             required: [0, 1, 0, 0, 0, 0],
             generic: 0,
+            any_color: false,
         };
         let defs = Definitions::from([
             (

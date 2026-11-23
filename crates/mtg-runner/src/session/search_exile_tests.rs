@@ -1,28 +1,12 @@
-//! Exercise the search-exile rule before registering its printed consumer.
+//! Printed Opposition Agent through contested searches, payment, and replay.
 use super::*;
 
-const EXILER: &str = "Search Exiler Fixture";
+const EXILER: &str = "Opposition Agent";
 const TUTOR: &str = "Search To Top Fixture";
 
 #[test]
 fn search_exile_transfers_private_search_and_grants_paid_play_until_the_card_leaves() {
     let mut defs = mtg_cards::turn_scenario_definitions();
-    defs.insert(
-        EXILER.into(),
-        Definition::Creature {
-            cost: ManaCost::default(),
-            additional_types: Default::default(),
-            stats: Stats::Fixed {
-                power: 3,
-                toughness: 2,
-            },
-            keywords: Default::default(),
-            abilities: CreatureAbilities {
-                static_abilities: [StaticAbility::ExileCardsFoundInOpponentsLibrarySearches].into(),
-                ..Default::default()
-            },
-        },
-    );
     defs.insert(
         TUTOR.into(),
         Definition::Spell {
@@ -40,7 +24,7 @@ fn search_exile_transfers_private_search_and_grants_paid_play_until_the_card_lea
                 searcher,
                 [20; 2],
                 vec![
-                    object(EXILER, finder, Battlefield),
+                    object(EXILER, finder, Hand),
                     object(
                         if fetch { "Flooded Strand" } else { TUTOR },
                         searcher,
@@ -51,10 +35,13 @@ fn search_exile_transfers_private_search_and_grants_paid_play_until_the_card_lea
                         searcher,
                         Library,
                     ),
-                    object("Mountain", finder, Battlefield),
+                    object("Island", finder, Battlefield),
                     object("Forest", finder, Library),
                     object("Mountain", searcher, Battlefield),
                     object("Lightning Bolt", searcher, Hand),
+                    object("Swamp", finder, Battlefield),
+                    object("Mountain", finder, Battlefield),
+                    object("Mountain", finder, Battlefield),
                 ],
             );
             if fetch {
@@ -65,7 +52,39 @@ fn search_exile_transfers_private_search_and_grants_paid_play_until_the_card_lea
                     payment: [0; 6],
                 });
             }
+            let search = g.top(searcher);
+            g.pass();
+            g.act(staged(
+                Action::CastCreature {
+                    spell: Id(1),
+                    payment: [0, 0, 1, 2, 0, 0],
+                },
+                vec![
+                    use_mana(8, Mana::Black),
+                    use_mana(9, Mana::Red),
+                    use_mana(10, Mana::Red),
+                ],
+            ));
             g.pair();
+            assert_eq!(g.top(finder), search);
+            let agent = g
+                .view(finder)
+                .state
+                .public_objects
+                .iter()
+                .find(|card| card.card == EXILER && card.zone == Battlefield)
+                .unwrap()
+                .id;
+            g.pair();
+            assert_eq!(
+                g.view(finder)
+                    .revealed_hand
+                    .iter()
+                    .map(|card| card.id)
+                    .collect::<Vec<_>>(),
+                [Id(7)]
+            );
+            assert!(g.view(searcher).revealed_hand.is_empty());
             let prompt = g.0.observe(finder).unwrap().prompt;
             assert!(g.0.observe(searcher).unwrap().prompt.is_none());
             let choice = match prompt {
@@ -93,6 +112,7 @@ fn search_exile_transfers_private_search_and_grants_paid_play_until_the_card_lea
             g.act(Action::Resolve { choice });
 
             let view = g.view(finder);
+            assert!(view.revealed_hand.is_empty());
             let (&exiled, &beneficiary) = view.found_card_play_permissions.iter().next().unwrap();
             assert_eq!(beneficiary, finder);
             assert_ne!(exiled, Id(3));
@@ -102,11 +122,11 @@ fn search_exile_transfers_private_search_and_grants_paid_play_until_the_card_lea
                 })
             );
             g.act(staged(
-                cast(7, Target::Object(Id(1)), [0, 0, 0, 1, 0, 0]),
+                cast(7, Target::Object(agent), [0, 0, 0, 1, 0, 0]),
                 vec![use_mana(6, Mana::Red)],
             ));
             g.pair();
-            assert!(!g.view(finder).characteristics.contains_key(&Id(1)));
+            assert!(!g.view(finder).characteristics.contains_key(&agent));
 
             for _ in 0..40 {
                 let actor = g.game().decision_actor().unwrap();
@@ -139,10 +159,11 @@ fn search_exile_transfers_private_search_and_grants_paid_play_until_the_card_lea
                 let spell = || Action::Cast {
                     spell: exiled,
                     target: Target::Player(searcher),
-                    payment: [0, 0, 0, 1, 0, 0],
+                    payment: [0, 1, 0, 0, 0, 0],
                 };
                 let prompt = g.query_cast(finder, exiled);
                 assert_eq!(prompt.cost.required, [0, 0, 0, 1, 0, 0]);
+                assert!(prompt.cost.any_color);
                 g.reject(
                     finder,
                     g.0.revision,
@@ -152,7 +173,7 @@ fn search_exile_transfers_private_search_and_grants_paid_play_until_the_card_lea
                         payment: [0; 6],
                     },
                 );
-                g.act(staged(spell(), vec![use_mana(4, Mana::Red)]));
+                g.act(staged(spell(), vec![use_mana(4, Mana::Blue)]));
                 g.pair();
                 assert_eq!(g.view(finder).state.life[searcher.index()], 17);
             }

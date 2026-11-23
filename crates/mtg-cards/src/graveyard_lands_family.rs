@@ -358,6 +358,7 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                     required: [1, 0, 0, 0, 0, 0],
                     generic: 1,
                     phyrexian: [0; 5],
+                    any_color: false,
                 },
                 mtg_core::game::ReplacementPlayer::Any,
                 true,
@@ -372,6 +373,7 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                     required: [0, 0, 2, 0, 0, 0],
                     generic: 2,
                     phyrexian: [0; 5],
+                    any_color: false,
                 },
                 mtg_core::game::ReplacementPlayer::Opponent,
                 false,
@@ -412,6 +414,7 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                     phyrexian: [0; 5],
                     required: [1, 0, 0, 0, 0, 0],
                     generic: 0,
+                    any_color: false,
                 },
                 stats: Stats::Fixed {
                     power: 2,

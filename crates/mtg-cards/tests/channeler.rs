@@ -475,6 +475,7 @@ fn resolved_instant_enters_graveyard_before_lethal_damage_sbas() {
                 phyrexian: [0; 5],
                 required: [0, 0, 0, 1, 0, 0],
                 generic: 0,
+                any_color: false,
             },
             effect: Effect::Damage { amount: 2 },
         },

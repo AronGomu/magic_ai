@@ -40,6 +40,7 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                     phyrexian: [0; 5],
                     required: [0, 0, 0, 1, 0, 0],
                     generic: 0,
+                    any_color: false,
                 },
                 effect: mtg_core::game::Effect::DamageToCreatureOrPlaneswalker {
                     amount: mtg_core::game::DamageAmount::Conditional {
@@ -60,6 +61,7 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                     phyrexian: [0; 5],
                     required: [1, 0, 0, 0, 0, 0],
                     generic: 0,
+                    any_color: false,
                 },
                 effect: mtg_core::game::Effect::ExileCreatureAndGainLife,
             },
@@ -80,6 +82,7 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                     phyrexian: [0; 5],
                     required: [0, 1, 0, 0, 0, 0],
                     generic: 0,
+                    any_color: false,
                 },
                 effect: mtg_core::game::Effect::CounterAbility,
             },
@@ -92,6 +95,7 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                     phyrexian: [0; 5],
                     required: [0, 2, 0, 0, 0, 0],
                     generic: 0,
+                    any_color: false,
                 },
                 effect: mtg_core::game::Effect::Counter,
             },
@@ -128,6 +132,7 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                     phyrexian: [0; 5],
                     required: [0, 1, 0, 0, 0, 0],
                     generic: 0,
+                    any_color: false,
                 },
                 timing: SpellTiming::Instant,
                 effect: mtg_core::game::Effect::CounterTriggeredOrColorless,
@@ -136,6 +141,7 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                     phyrexian: [0; 5],
                     required: [0; 6],
                     generic: 1,
+                    any_color: false,
                 },
             },
         );
@@ -147,6 +153,7 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                     phyrexian: [0; 5],
                     required: [0, 0, 0, 2, 0, 0],
                     generic: 4,
+                    any_color: false,
                 },
                 timing: SpellTiming::Instant,
                 amount: 4,
@@ -165,6 +172,7 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                     phyrexian: [0; 5],
                     required: [0, 0, 0, 1, 0, 0],
                     generic: 1,
+                    any_color: false,
                 },
                 timing: SpellTiming::Instant,
                 instructions: vec![Instruction::DamageEachPlayerForNonbasicLands {
@@ -181,6 +189,7 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                     phyrexian: [0; 5],
                     required: [0, 0, 0, 1, 0, 0],
                     generic: 0,
+                    any_color: false,
                 },
                 stats: Stats::Fixed {
                     power: 1,
@@ -402,6 +411,7 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                     additional_types: Default::default(),
                     abilities: Default::default(),
                     cost: ManaCost {
+                        any_color: false,
                         hybrid: [0; 10],
                         phyrexian: [0; 5],
                         generic,

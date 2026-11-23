@@ -40,6 +40,7 @@ fn definitions() -> Definitions {
                 phyrexian: [0; 5],
                 required: [0; 6],
                 generic: 0,
+                any_color: false,
             },
             timing: SpellTiming::Instant,
             instructions: vec![Instruction::CreateToken {
@@ -56,6 +57,7 @@ fn definitions() -> Definitions {
                 phyrexian: [0; 5],
                 required: [0; 6],
                 generic: 0,
+                any_color: false,
             },
             effect: Effect::Counter,
         },

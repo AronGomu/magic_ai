@@ -149,12 +149,14 @@ mod tests {
             phyrexian: [0; 5],
             required: [0, 1, 0, 0, 0, 0],
             generic: 1,
+            any_color: false,
         };
         let extra = ManaCost {
             hybrid: [0; 10],
             phyrexian: [0; 5],
             required: [0, 1, 0, 0, 0, 0],
             generic: 2,
+            any_color: false,
         };
         assert_eq!(
             total_cost(&base, &extra, 2).unwrap(),
@@ -162,7 +164,8 @@ mod tests {
                 hybrid: [0; 10],
                 phyrexian: [0; 5],
                 required: [0, 3, 0, 0, 0, 0],
-                generic: 5
+                generic: 5,
+                any_color: false,
             }
         );
         let no_modifiers = SpellCostModifiers::default();

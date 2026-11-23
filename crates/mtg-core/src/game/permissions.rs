@@ -109,6 +109,10 @@ pub(super) fn require_adventure_origin(
     }
 }
 
+pub(super) fn can_spend_any_color(s: &Snapshot, actor: Player, card: ObjectId) -> bool {
+    s.found_card_play_permissions.get(&card) == Some(&actor)
+}
+
 pub(super) fn has_play_origin(s: &Snapshot, actor: Player, object: &crate::Object) -> bool {
     match object.zone {
         Zone::Hand => object.owner == actor,

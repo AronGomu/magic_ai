@@ -43,6 +43,9 @@ fn mana_label(p: &ManaPrompt, mana: Mana) -> String {
 }
 
 fn show_mana_cost(ui: &mut Ui, label: &str, cost: &ManaCost) {
+    if cost.any_color {
+        ui.label("Mana of any color can pay colored symbols.");
+    }
     ui.label(format!(
         "{label}: {} generic · W {} U {} B {} R {} G {} C {}",
         cost.generic,

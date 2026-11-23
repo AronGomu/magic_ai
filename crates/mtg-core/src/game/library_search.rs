@@ -86,10 +86,21 @@ pub(super) fn exile_beneficiary(
     searcher: Player,
 ) -> Option<Player> {
     let opponent = searcher.opponent();
-    continuous::battlefield_static_abilities(defs, &s.state)
-        .any(|(source, _, ability)| {
-            source.controller == opponent
-                && ability == StaticAbility::ExileCardsFoundInOpponentsLibrarySearches
+    s.state
+        .objects
+        .values()
+        .any(|source| {
+            source.zone == Zone::Battlefield
+                && source.controller == opponent
+                && s.state
+                    .faces(source)
+                    .definition(defs)
+                    .static_abilities()
+                    .is_some_and(|abilities| {
+                        abilities
+                            .contains(&StaticAbility::ExileCardsFoundInOpponentsLibrarySearches)
+                    })
+                && continuous::printed_abilities(defs, &s.state, source.id)
         })
         .then_some(opponent)
 }

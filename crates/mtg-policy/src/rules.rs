@@ -323,6 +323,7 @@ mod tests {
                         phyrexian: [0; 5],
                         required: [0, 0, 0, 1, 0, 0],
                         generic: 0,
+                        any_color: false,
                     },
                     effect: Effect::Damage { amount: 3 },
                 },
@@ -455,6 +456,7 @@ mod tests {
                 phyrexian: [0; 5],
                 required: [0, 1, 0, 1, 0, 0],
                 generic: 2,
+                any_color: false,
             },
             available: [1, 1, 0, 1, 0, 3],
         };

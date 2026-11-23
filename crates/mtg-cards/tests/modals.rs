@@ -205,6 +205,7 @@ fn indestructible_prevents_destroy_and_lethal_damage_but_not_targeting() {
                 phyrexian: [0; 5],
                 required: [0, 1, 0, 0, 0, 0],
                 generic: 0,
+                any_color: false,
             },
             stats: Stats::Fixed {
                 power: 2,

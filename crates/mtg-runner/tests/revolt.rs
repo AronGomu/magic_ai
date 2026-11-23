@@ -18,6 +18,7 @@ fn definitions(value: u16, indestructible: bool) -> Definitions {
                 phyrexian: [0; 5],
                 generic: value,
                 required: [0; 6],
+                any_color: false,
             },
             stats: Stats::Fixed {
                 power: 2,

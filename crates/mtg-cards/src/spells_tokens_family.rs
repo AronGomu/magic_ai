@@ -13,6 +13,7 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                     phyrexian: [0; 5],
                     required: [0, 0, 0, 1, 0, 0],
                     generic: 1,
+                    any_color: false,
                 },
                 timing: mtg_core::game::SpellTiming::Instant,
                 modes: vec![
@@ -29,6 +30,7 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                 name.into(),
                 Definition::ModalSpell {
                     cost: ManaCost {
+                        any_color: false,
                         hybrid: [0; 10],
                         phyrexian: [0; 5],
                         required,
@@ -252,6 +254,7 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                     phyrexian: [0; 5],
                     required: [0, 2, 0, 0, 0, 0],
                     generic: 3,
+                    any_color: false,
                 },
                 effect: mtg_core::game::Effect::Counter,
                 alternative: mtg_core::game::AlternativeCost::PayLifeAndExile {
@@ -268,6 +271,7 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                     phyrexian: [0; 5],
                     required: [0, 2, 0, 0, 0, 0],
                     generic: 1,
+                    any_color: false,
                 },
                 effect: mtg_core::game::Effect::CounterNoncreatureAndExile,
                 alternative: mtg_core::game::AlternativeCost::ExileOnOpponentsTurn {
@@ -283,6 +287,7 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                     phyrexian: [0; 5],
                     required: [0, 1, 0, 0, 0, 0],
                     generic: 1,
+                    any_color: false,
                 },
                 effect: mtg_core::game::Effect::CounterUnlessPay { amount: 1 },
                 alternative: mtg_core::game::AlternativeCost::ReturnLand {
@@ -493,6 +498,7 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                     phyrexian: [0; 5],
                     required: [0, 1, 0, 0, 0, 0],
                     generic: 0,
+                    any_color: false,
                 },
                 timing: SpellTiming::Sorcery,
                 effect: mtg_core::game::Effect::ReturnNonlandPermanentAndDrawIfControlled,
@@ -553,6 +559,7 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                     phyrexian: [0; 5],
                     required: [0, 1, 0, 0, 0, 0],
                     generic: 0,
+                    any_color: false,
                 },
                 enter_triggers: vec![otter_trigger.clone()],
                 levels: vec![
@@ -562,6 +569,7 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                             phyrexian: [0; 5],
                             required: [0, 1, 0, 0, 0, 0],
                             generic: 3,
+                            any_color: false,
                         },
                         on_gain: Some(mtg_core::game::Effect::ReturnGraveyardSpell),
                         cast_triggers: vec![],
@@ -572,6 +580,7 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                             phyrexian: [0; 5],
                             required: [0, 1, 0, 0, 0, 0],
                             generic: 5,
+                            any_color: false,
                         },
                         on_gain: None,
                         cast_triggers: vec![mtg_core::game::CastTrigger {
@@ -592,12 +601,14 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                     phyrexian: [0; 5],
                     generic: 1,
                     required: [0, 0, 0, 1, 0, 0],
+                    any_color: false,
                 },
                 equip_cost: ManaCost {
                     hybrid: [0; 10],
                     phyrexian: [0; 5],
                     generic: 1,
                     required: [0, 0, 0, 1, 0, 0],
+                    any_color: false,
                 },
                 power: 1,
                 toughness: 1,
@@ -621,6 +632,7 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                     phyrexian: [0; 5],
                     required: [0, 1, 0, 0, 0, 0],
                     generic: 1,
+                    any_color: false,
                 },
                 timing: SpellTiming::Sorcery,
                 instructions: vec![Instruction::Conditional {

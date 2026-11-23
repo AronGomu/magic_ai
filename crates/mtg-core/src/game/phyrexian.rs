@@ -34,6 +34,15 @@ impl ManaCost {
                 .ok_or(Error::Capacity)?;
         }
         result.phyrexian = [0; 5];
+        if result.any_color {
+            let mut colored = result.required[..5].iter().copied().chain(result.hybrid);
+            result.generic = colored
+                .try_fold(result.generic, u16::checked_add)
+                .ok_or(Error::Capacity)?;
+            result.required[..5].fill(0);
+            result.hybrid.fill(0);
+            result.any_color = false;
+        }
         Ok(result)
     }
 
@@ -42,6 +51,41 @@ impl ManaCost {
     /// Policies may choose this witness; every other legal allocation remains
     /// available to humans and is independently validated by casting.
     pub fn minimum_life_payment(&self, available: [u16; 6], life: i32) -> Option<PhyrexianPayment> {
+        if self.any_color {
+            let colorless = self.required[Mana::Colorless.index()];
+            if available[Mana::Colorless.index()] < colorless {
+                return None;
+            }
+            let available_total: u32 = available.into_iter().map(u32::from).sum();
+            let required_total = u32::from(self.generic)
+                + self
+                    .required
+                    .into_iter()
+                    .chain(self.hybrid)
+                    .chain(self.phyrexian)
+                    .map(u32::from)
+                    .sum::<u32>();
+            let mut shortfall = required_total.saturating_sub(available_total);
+            if i64::from(shortfall) * 2 > i64::from(life) {
+                return None;
+            }
+            let life_symbols = self.phyrexian.map(|symbols| {
+                let paid = shortfall.min(u32::from(symbols)) as u16;
+                shortfall -= u32::from(paid);
+                paid
+            });
+            if shortfall != 0 {
+                return None;
+            }
+            let payment = self
+                .mana_payment_cost(life_symbols)
+                .ok()?
+                .mana_payment(available)?;
+            return Some(PhyrexianPayment {
+                life_symbols,
+                payment,
+            });
+        }
         if self.has_hybrid() {
             return payments::allocate(self, available, life);
         }

@@ -161,6 +161,33 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             }],
         )
         .expect("valid nonbasic land subtype effect");
+        let agent = "Opposition Agent";
+        defs.insert(
+            agent.into(),
+            Definition::Creature {
+                additional_types: Default::default(),
+                cost: ManaCost {
+                    generic: 2,
+                    required: [0, 0, 1, 0, 0, 0],
+                    ..Default::default()
+                },
+                stats: Stats::Fixed {
+                    power: 3,
+                    toughness: 2,
+                },
+                keywords: Default::default(),
+                abilities: CreatureAbilities {
+                    static_abilities: [
+                        StaticAbility::Flash,
+                        StaticAbility::ExileCardsFoundInOpponentsLibrarySearches,
+                    ]
+                    .into(),
+                    ..Default::default()
+                },
+            },
+        );
+        defs.set_creature_subtypes(agent, ["Human".into(), "Rogue".into()])
+            .unwrap();
         let dress_down = "Dress Down";
         defs.insert(
             dress_down.into(),
@@ -727,6 +754,7 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                     phyrexian: [0; 5],
                     required: [0; 6],
                     generic: 2,
+                    any_color: false,
                 },
                 static_abilities: [mtg_core::game::StaticAbility::SuppressCreatureEntryTriggers]
                     .into(),
@@ -742,6 +770,7 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                     phyrexian: [0; 5],
                     required: [0, 1, 0, 0, 0, 0],
                     generic: 1,
+                    any_color: false,
                 },
                 stats: Stats::Fixed {
                     power: 3,
@@ -857,6 +886,7 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                     phyrexian: [0; 5],
                     required: [1, 0, 0, 0, 0, 0],
                     generic: 1,
+                    any_color: false,
                 },
                 stats: Stats::Fixed {
                     power: 1,
@@ -903,6 +933,7 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                     phyrexian: [0; 5],
                     required: [0; 6],
                     generic: 2,
+                    any_color: false,
                 },
                 mana_ability: None,
                 enter_triggers: vec![],
@@ -1087,6 +1118,7 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                     phyrexian: [0; 5],
                     required: [0, 0, 1, 0, 0, 0],
                     generic: 0,
+                    any_color: false,
                 },
                 timing: SpellTiming::Instant,
                 effect: mtg_core::game::Effect::DestroyCreatureByManaValue {
@@ -1103,6 +1135,7 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                     phyrexian: [0; 5],
                     required: [0, 0, 1, 0, 0, 0],
                     generic: 0,
+                    any_color: false,
                 },
                 timing: SpellTiming::Sorcery,
                 effect: mtg_core::game::Effect::RevealHandDiscardNonland { life_loss: 2 },
@@ -1143,6 +1176,7 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                     phyrexian: [0; 5],
                     required: [0, 0, 0, 0, 1, 0],
                     generic: 1,
+                    any_color: false,
                 },
                 enter_triggers: vec![mtg_core::game::TriggeredAbility {
                     instructions: vec![Instruction::Draw { count: 1 }],
@@ -1164,6 +1198,7 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                     phyrexian: [0; 5],
                     required: [0, 0, 0, 0, 1, 0],
                     generic: 0,
+                    any_color: false,
                 },
                 stats: Stats::Fixed {
                     power: 1,
@@ -1208,6 +1243,7 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                     phyrexian: [0; 5],
                     required: [1, 0, 0, 0, 0, 0],
                     generic: 1,
+                    any_color: false,
                 },
                 timing: SpellTiming::Instant,
                 instructions: vec![Instruction::CreateTokens {

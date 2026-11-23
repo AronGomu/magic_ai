@@ -131,6 +131,7 @@ mod tests {
                         phyrexian: [0; 5],
                         generic: u16::MAX,
                         required: [0; 6],
+                        any_color: false,
                     },
                     effect: Effect::Damage { amount: 1 },
                 },

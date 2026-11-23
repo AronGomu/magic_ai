@@ -236,6 +236,7 @@ fn abilities_are_not_spell_targets_and_multicolored_blue_cards_are_eligible() {
                 phyrexian: [0; 5],
                 required: [1, 1, 0, 0, 0, 0],
                 generic: 0,
+                any_color: false,
             },
             stats: Stats::Fixed {
                 power: 2,
