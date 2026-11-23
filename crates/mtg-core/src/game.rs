@@ -133,6 +133,7 @@ pub use combat::{
     Attack, AttackPrompt, Block, BlockPrompt, Combat, DamageAssignment, DamagePortion,
     DamagePrompt, DamageSource, Keyword,
 };
+pub use named_search::NamedSearchScope;
 pub use opening::{OpeningPrompt, OpeningSetup, OpeningStage, OpeningView};
 pub use resolution::{
     Instruction, LookChoice, ModeCopyTarget, ResolutionChoice, ResolutionPrompt, ResolutionView,

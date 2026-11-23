@@ -528,3 +528,122 @@ fn xmage_original_donate_keeps_the_exile_permission_with_the_original_controller
         }
     }
 }
+
+#[test]
+fn opposition_agent_controls_only_the_library_stage_of_an_own_library_named_search() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    for searcher in [Player::One, Player::Two] {
+        let agent = searcher.opponent();
+        let name = format!("opposition-agent-named-search-{searcher:?}");
+        let mut g = Fixture::from_case(
+            &defs,
+            rules::Case {
+                schema: 5,
+                flow: rules::Flow::Turns,
+                source: rules::Source {
+                    engine: "project-original".into(),
+                    revision: "C03 Opposition Agent combined search v1".into(),
+                    file: file!().into(),
+                    method: name.clone(),
+                    license: "project".into(),
+                },
+                name,
+                setup: Some(Setup {
+                    active: searcher,
+                    life: [20; 2],
+                    objects: vec![
+                        object(EXILER, agent, Battlefield),
+                        object("Surgical Extraction", searcher, Hand),
+                        object("Lightning Bolt", searcher, Graveyard),
+                        object("Lightning Bolt", searcher, Hand),
+                        object("Lightning Bolt", searcher, Library),
+                        object("Forest", searcher, Library),
+                        object("Island", searcher, Library),
+                    ],
+                }),
+                opening: None,
+                random_outcomes: vec![0],
+                decisions: vec![],
+                assertions: vec![],
+            },
+        );
+        g.act(Action::CastPaid {
+            spell: Id(2),
+            target: Target::Object(Id(3)),
+            payment: CastPayment::Phyrexian {
+                life_symbols: [0, 0, 1, 0, 0],
+                payment: [0; 6],
+            },
+        });
+        g.pair();
+        let Some(Prompt::Resolution(ResolutionPrompt::SearchNameAndExile {
+            scope,
+            cards,
+            candidates,
+            ..
+        })) = g.0.observe(searcher).unwrap().prompt
+        else {
+            panic!("expected the caster's own hand and graveyard search");
+        };
+        assert_eq!(scope, NamedSearchScope::HandAndGraveyard);
+        assert_eq!(candidates, [Id(3), Id(4)]);
+        assert_eq!(
+            cards.iter().map(|card| card.id).collect::<Vec<_>>(),
+            [Id(3), Id(4)]
+        );
+        assert!(g.0.observe(agent).unwrap().prompt.is_none());
+        assert!(g.view(agent).revealed_hand.is_empty());
+        let exile = |cards| Action::Resolve {
+            choice: ResolutionChoice::ExileNamed { cards },
+        };
+        g.reject(searcher, g.0.revision, exile(vec![Id(5)]));
+        g.act(exile(vec![Id(3)]));
+        assert!(g.game().recorded_random_outcomes().is_empty());
+
+        let Some(Prompt::Resolution(ResolutionPrompt::SearchNameAndExile {
+            scope,
+            cards,
+            candidates,
+            ..
+        })) = g.0.observe(agent).unwrap().prompt
+        else {
+            panic!("expected Agent's controlled library search");
+        };
+        assert_eq!(scope, NamedSearchScope::Library);
+        assert_eq!(candidates, [Id(5)]);
+        assert_eq!(
+            cards.iter().map(|card| card.id).collect::<Vec<_>>(),
+            [Id(5), Id(6), Id(7)]
+        );
+        assert_eq!(
+            g.view(agent)
+                .revealed_hand
+                .iter()
+                .map(|card| card.id)
+                .collect::<Vec<_>>(),
+            [Id(4)]
+        );
+        assert!(g.0.observe(searcher).unwrap().prompt.is_none());
+        g.reject(agent, g.0.revision, exile(vec![Id(4)]));
+        g.reject(searcher, g.0.revision, exile(vec![Id(5)]));
+        g.act(exile(vec![Id(5)]));
+        assert_eq!(g.game().recorded_random_outcomes(), [0]);
+
+        let view = g.view(agent);
+        assert!(view.revealed_hand.is_empty());
+        assert_eq!(view.found_card_play_permissions.len(), 1);
+        let (&permitted, &beneficiary) =
+            view.found_card_play_permissions.first_key_value().unwrap();
+        assert_eq!(beneficiary, agent);
+        let exiled = view
+            .state
+            .public_objects
+            .iter()
+            .filter(|card| card.zone == Exile)
+            .collect::<Vec<_>>();
+        assert_eq!(exiled.len(), 2);
+        assert_ne!(exiled[0].id, permitted);
+        assert_eq!(exiled[1].id, permitted);
+        g.replay_to("SEARCH_EXILE_EVIDENCE_DIR");
+    }
+}

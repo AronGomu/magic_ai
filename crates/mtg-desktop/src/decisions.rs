@@ -3246,10 +3246,19 @@ impl Form {
                 name: card_name,
                 cards,
                 candidates,
+                scope,
                 ..
             } => {
-                ui.heading(format!("Search {}'s cards", player(*owner)));
-                ui.label(format!("Exile any number of cards named {card_name}, including zero. Then shuffle that player's library."));
+                use mtg_core::game::NamedSearchScope;
+                let zone = match scope {
+                    NamedSearchScope::All => "cards",
+                    NamedSearchScope::HandAndGraveyard => "hand and graveyard",
+                    NamedSearchScope::Library => "library",
+                };
+                ui.heading(format!("Search {}'s {zone}", player(*owner)));
+                ui.label(format!(
+                    "Exile any number of cards named {card_name}, including zero."
+                ));
                 self.selected.retain(|id| candidates.contains(id));
                 for card in cards {
                     let label = format!("{} — {:?}", card.card, card.zone);

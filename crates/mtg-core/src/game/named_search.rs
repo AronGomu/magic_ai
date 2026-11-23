@@ -2,13 +2,32 @@
 //! Search visibility belongs in the caster-only resolution prompt, not View.
 use super::*;
 
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub enum NamedSearchScope {
+    #[default]
+    All,
+    HandAndGraveyard,
+    Library,
+}
+
+impl NamedSearchScope {
+    pub(super) fn is_all(&self) -> bool {
+        *self == Self::All
+    }
+}
+
 pub(super) fn legal_target(defs: &Definitions, s: &Snapshot, target: Target) -> bool {
     matches!(target, Target::Object(id) if s.state.objects.get(&id).is_some_and(|o|
         o.zone == Zone::Graveyard && !o.token && !o.spell_copy && !o.card_copy
         && !matches!(defs[&o.card], Definition::BasicLand { .. })))
 }
 
-pub(super) fn cards(s: &Snapshot, player: Player, limit: usize) -> Vec<ObjectId> {
+pub(super) fn cards(
+    s: &Snapshot,
+    player: Player,
+    limit: usize,
+    scope: NamedSearchScope,
+) -> Vec<ObjectId> {
     let library: BTreeSet<_> = s
         .turn
         .iter()
@@ -19,7 +38,15 @@ pub(super) fn cards(s: &Snapshot, player: Player, limit: usize) -> Vec<ObjectId>
         .values()
         .filter(|o| {
             o.owner == player
-                && (matches!(o.zone, Zone::Graveyard | Zone::Hand) || library.contains(&o.id))
+                && match scope {
+                    NamedSearchScope::All => {
+                        matches!(o.zone, Zone::Graveyard | Zone::Hand) || library.contains(&o.id)
+                    }
+                    NamedSearchScope::HandAndGraveyard => {
+                        matches!(o.zone, Zone::Graveyard | Zone::Hand)
+                    }
+                    NamedSearchScope::Library => library.contains(&o.id),
+                }
                 && !o.token
                 && !o.spell_copy
                 && !o.card_copy
@@ -42,17 +69,29 @@ pub(super) fn matching<'a>(
     })
 }
 
+pub(super) struct NamedSearch<'a> {
+    pub player: Player,
+    pub name: &'a str,
+    pub limit: usize,
+    pub scope: NamedSearchScope,
+}
+
 pub(super) fn choose(
     defs: &Definitions,
     s: &mut Snapshot,
-    player: Player,
-    name: &str,
+    search: NamedSearch<'_>,
     selection: &[ObjectId],
-    limit: usize,
     beneficiary: Option<Player>,
 ) -> Result<(), Error> {
+    let NamedSearch {
+        player,
+        name,
+        limit,
+        scope,
+    } = search;
     let selected: BTreeSet<_> = selection.iter().copied().collect();
-    let candidates: BTreeSet<_> = matching(defs, s, name, &cards(s, player, limit)).collect();
+    let candidates: BTreeSet<_> =
+        matching(defs, s, name, &cards(s, player, limit, scope)).collect();
     if selected.len() != selection.len() || !selected.is_subset(&candidates) {
         return Err(Error::Choice);
     }
@@ -76,7 +115,10 @@ pub(super) fn choose(
         }
     }
     // Mandatory even when zero cards were selected, including an empty search.
-    resolution::shuffle_library(s, player)
+    if scope != NamedSearchScope::HandAndGraveyard {
+        resolution::shuffle_library(s, player)?;
+    }
+    Ok(())
 }
 
 #[cfg(test)]

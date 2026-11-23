@@ -635,7 +635,9 @@ pub enum ResolutionPrompt {
         actor: Player,
         player: Player,
         name: String,
-        /// All searched cards, including nonmatching cards; caster only.
+        #[serde(default, skip_serializing_if = "NamedSearchScope::is_all")]
+        scope: NamedSearchScope,
+        /// All searched cards, including nonmatching cards; current chooser only.
         cards: Vec<PublicObject>,
         candidates: Vec<ObjectId>,
     },
@@ -901,6 +903,8 @@ enum Pending {
     SearchNameAndExile {
         player: Player,
         name: String,
+        #[serde(default, skip_serializing_if = "NamedSearchScope::is_all")]
+        scope: NamedSearchScope,
     },
     NameCard {
         source: ObjectId,
@@ -1313,14 +1317,19 @@ impl<'a> Game<'a> {
                 amount: *amount,
                 armies: armies.clone(),
             },
-            Pending::SearchNameAndExile { player, name } => {
+            Pending::SearchNameAndExile {
+                player,
+                name,
+                scope,
+            } => {
                 let limit =
                     library_search::limit(self.definitions, &self.snapshot, r.spell.controller);
-                let cards = named_search::cards(&self.snapshot, *player, limit);
+                let cards = named_search::cards(&self.snapshot, *player, limit, *scope);
                 ResolutionPrompt::SearchNameAndExile {
                     actor,
                     player: *player,
                     name: name.clone(),
+                    scope: *scope,
                     candidates: named_search::matching(
                         self.definitions,
                         &self.snapshot,
@@ -1931,11 +1940,11 @@ pub(super) fn revealed_hand(
             Pending::SearchLibrary | Pending::SearchLibraryForTypes { .. } => {
                 resolution.spell.controller
             }
-            Pending::SearchNameAndExile { player, .. }
-                if *player == resolution.spell.controller =>
-            {
-                *player
-            }
+            Pending::SearchNameAndExile {
+                player,
+                scope: NamedSearchScope::Library,
+                ..
+            } if *player == resolution.spell.controller => *player,
             _ => return None,
         };
         (library_search::exile_beneficiary(defs, s, searcher) == Some(observer)).then_some(searcher)
@@ -2405,11 +2414,23 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
             }
             Some(Instruction::SearchNameAndExile { player, name }) => {
                 s.turn.as_ref().ok_or(Error::Timing)?;
-                if library_search::limit(defs, s, actor) != 0 {
-                    s.resolving.as_mut().unwrap().search_chooser =
-                        library_search::chooser_for_library(defs, s, actor, player);
+                let limit = library_search::limit(defs, s, actor);
+                let mut scope = NamedSearchScope::All;
+                if limit != 0 {
+                    if player == actor
+                        && library_search::exile_beneficiary(defs, s, player).is_some()
+                    {
+                        scope = NamedSearchScope::HandAndGraveyard;
+                    } else {
+                        s.resolving.as_mut().unwrap().search_chooser =
+                            library_search::chooser_for_library(defs, s, actor, player);
+                    }
                 }
-                Some(Pending::SearchNameAndExile { player, name })
+                Some(Pending::SearchNameAndExile {
+                    player,
+                    name,
+                    scope,
+                })
             }
             Some(Instruction::EnterPermanent) => {
                 let spell = &s.resolving.as_ref().unwrap().spell;
@@ -3226,13 +3247,49 @@ pub(super) fn choose(
             let (subtype, amount) = (subtype.clone(), *amount);
             amass::apply(defs, s, actor, *army, &subtype, amount)?;
         }
-        (Pending::SearchNameAndExile { player, name }, ResolutionChoice::ExileNamed { cards }) => {
-            let (player, name) = (*player, name.clone());
-            let limit = library_search::limit(defs, s, r.spell.controller);
-            let beneficiary = (player == r.spell.controller)
-                .then(|| library_search::exile_beneficiary(defs, s, player))
-                .flatten();
-            named_search::choose(defs, s, player, &name, cards, limit, beneficiary)?;
+        (
+            Pending::SearchNameAndExile {
+                player,
+                name,
+                scope,
+            },
+            ResolutionChoice::ExileNamed { cards },
+        ) => {
+            let (player, name, scope) = (*player, name.clone(), *scope);
+            let searcher = r.spell.controller;
+            let limit = library_search::limit(defs, s, searcher);
+            let beneficiary = if scope == NamedSearchScope::Library {
+                library_search::exile_beneficiary(defs, s, player)
+            } else {
+                None
+            };
+            named_search::choose(
+                defs,
+                s,
+                named_search::NamedSearch {
+                    player,
+                    name: &name,
+                    limit,
+                    scope,
+                },
+                cards,
+                beneficiary,
+            )?;
+            if scope == NamedSearchScope::HandAndGraveyard {
+                if library_search::limit(defs, s, searcher) == 0 {
+                    shuffle_library(s, player)?;
+                } else {
+                    let chooser = library_search::chooser(defs, s, searcher);
+                    let r = s.resolving.as_mut().unwrap();
+                    r.search_chooser = chooser;
+                    r.pending = Some(Pending::SearchNameAndExile {
+                        player,
+                        name,
+                        scope: NamedSearchScope::Library,
+                    });
+                    return Ok(());
+                }
+            }
         }
         (Pending::NameCard { source }, ResolutionChoice::NameCard { name }) => {
             if !defs.can_name_card(name) {
