@@ -80,6 +80,19 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                 }],
             },
         );
+        defs.insert(
+            "Personal Tutor".into(),
+            Definition::Spell {
+                cost: ManaCost {
+                    required: [0, 1, 0, 0, 0, 0],
+                    ..Default::default()
+                },
+                timing: SpellTiming::Sorcery,
+                instructions: vec![Instruction::SearchLibraryForTypesShuffleTop {
+                    types: [CardType::Sorcery].into(),
+                }],
+            },
+        );
         let ashiok = "Ashiok, Dream Render";
         defs.insert(
             ashiok.into(),

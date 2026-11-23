@@ -19,6 +19,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Ashiok, Dream Render",
         "Dark Ritual",
         "Cabal Ritual",
+        "Personal Tutor",
         "Blue Elemental Blast",
         "Brotherhood's End",
         "Brazen Borrower",

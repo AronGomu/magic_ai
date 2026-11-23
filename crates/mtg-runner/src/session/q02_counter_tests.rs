@@ -954,3 +954,6 @@ mod dark_ritual;
 
 #[path = "cabal_ritual_tests.rs"]
 mod cabal_ritual;
+
+#[path = "personal_tutor_tests.rs"]
+mod personal_tutor;
