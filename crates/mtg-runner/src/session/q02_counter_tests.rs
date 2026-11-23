@@ -1014,3 +1014,6 @@ mod abrupt_decay;
 
 #[path = "artifact_lands_tests.rs"]
 mod artifact_lands;
+
+#[path = "elvish_visionary_tests.rs"]
+mod elvish_visionary;

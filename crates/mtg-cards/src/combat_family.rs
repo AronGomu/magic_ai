@@ -101,6 +101,30 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         );
         defs.insert("Island".into(), Definition::BasicLand { mana: Mana::Blue });
+        defs.insert(
+            "Elvish Visionary".into(),
+            Definition::Creature {
+                additional_types: Default::default(),
+                cost: ManaCost {
+                    required: [0, 0, 0, 0, 1, 0],
+                    generic: 1,
+                    ..Default::default()
+                },
+                stats: Stats::Fixed {
+                    power: 1,
+                    toughness: 1,
+                },
+                keywords: Default::default(),
+                abilities: CreatureAbilities {
+                    enter_triggers: vec![EntryTrigger::Instructions(vec![Instruction::Draw {
+                        count: 1,
+                    }])],
+                    ..Default::default()
+                },
+            },
+        );
+        defs.set_creature_subtypes("Elvish Visionary", ["Elf".into(), "Shaman".into()])
+            .expect("registered creature");
         let strix = "Baleful Strix";
         defs.insert(
             strix.into(),

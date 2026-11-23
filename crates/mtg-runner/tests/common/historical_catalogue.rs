@@ -51,6 +51,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Vault of Whispers",
         "Seat of the Synod",
         "Great Furnace",
+        "Elvish Visionary",
         "Wastes",
         "Snow-Covered Wastes",
         "Snow-Covered Plains",
