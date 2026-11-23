@@ -1,0 +1,1483 @@
+{
+  "forge": {
+    "archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78  -",
+    "authored_windows": 16,
+    "differences": {},
+    "matched_windows": {
+      "empty-One": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "targets": 0
+        },
+        "final": {
+          "caster_exile": {},
+          "graveyards": [
+            [
+              "Consider"
+            ],
+            []
+          ],
+          "hands": [
+            [],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "libraries": [
+            [],
+            [
+              "Swamp",
+              "Plains"
+            ]
+          ],
+          "opponent_won": true,
+          "stack_size": 0
+        },
+        "surveil": null
+      },
+      "empty-Two": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "targets": 0
+        },
+        "final": {
+          "caster_exile": {},
+          "graveyards": [
+            [
+              "Consider"
+            ],
+            []
+          ],
+          "hands": [
+            [],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "libraries": [
+            [],
+            [
+              "Swamp",
+              "Plains"
+            ]
+          ],
+          "opponent_won": true,
+          "stack_size": 0
+        },
+        "surveil": null
+      },
+      "empty-redirect-draw-One": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "targets": 0
+        },
+        "final": {
+          "caster_exile": {},
+          "graveyards": [
+            [
+              "Consider"
+            ],
+            []
+          ],
+          "hands": [
+            [],
+            [
+              "Lightning Bolt",
+              "Swamp"
+            ]
+          ],
+          "libraries": [
+            [],
+            [
+              "Plains"
+            ]
+          ],
+          "opponent_won": false,
+          "stack_size": 0
+        },
+        "surveil": null
+      },
+      "empty-redirect-draw-Two": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "targets": 0
+        },
+        "final": {
+          "caster_exile": {},
+          "graveyards": [
+            [
+              "Consider"
+            ],
+            []
+          ],
+          "hands": [
+            [],
+            [
+              "Lightning Bolt",
+              "Swamp"
+            ]
+          ],
+          "libraries": [
+            [],
+            [
+              "Plains"
+            ]
+          ],
+          "opponent_won": false,
+          "stack_size": 0
+        },
+        "surveil": null
+      },
+      "graveyard-One": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "targets": 0
+        },
+        "final": {
+          "caster_exile": {},
+          "graveyards": [
+            [
+              "Ponder",
+              "Consider"
+            ],
+            []
+          ],
+          "hands": [
+            [
+              "Forest"
+            ],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "libraries": [
+            [
+              "Mountain"
+            ],
+            [
+              "Swamp",
+              "Plains"
+            ]
+          ],
+          "opponent_won": false,
+          "stack_size": 0
+        },
+        "surveil": {
+          "graveyard": [
+            "Ponder"
+          ],
+          "looked": [
+            "Ponder"
+          ],
+          "top": []
+        }
+      },
+      "graveyard-Two": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "targets": 0
+        },
+        "final": {
+          "caster_exile": {},
+          "graveyards": [
+            [
+              "Ponder",
+              "Consider"
+            ],
+            []
+          ],
+          "hands": [
+            [
+              "Forest"
+            ],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "libraries": [
+            [
+              "Mountain"
+            ],
+            [
+              "Swamp",
+              "Plains"
+            ]
+          ],
+          "opponent_won": false,
+          "stack_size": 0
+        },
+        "surveil": {
+          "graveyard": [
+            "Ponder"
+          ],
+          "looked": [
+            "Ponder"
+          ],
+          "top": []
+        }
+      },
+      "graveyard-exile-One": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "targets": 0
+        },
+        "final": {
+          "caster_exile": {
+            "Consider": 1,
+            "Ponder": 1
+          },
+          "graveyards": [
+            [],
+            []
+          ],
+          "hands": [
+            [
+              "Forest"
+            ],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "libraries": [
+            [
+              "Mountain"
+            ],
+            [
+              "Swamp",
+              "Plains"
+            ]
+          ],
+          "opponent_won": false,
+          "stack_size": 0
+        },
+        "surveil": {
+          "graveyard": [
+            "Ponder"
+          ],
+          "looked": [
+            "Ponder"
+          ],
+          "top": []
+        }
+      },
+      "graveyard-exile-Two": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "targets": 0
+        },
+        "final": {
+          "caster_exile": {
+            "Consider": 1,
+            "Ponder": 1
+          },
+          "graveyards": [
+            [],
+            []
+          ],
+          "hands": [
+            [
+              "Forest"
+            ],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "libraries": [
+            [
+              "Mountain"
+            ],
+            [
+              "Swamp",
+              "Plains"
+            ]
+          ],
+          "opponent_won": false,
+          "stack_size": 0
+        },
+        "surveil": {
+          "graveyard": [
+            "Ponder"
+          ],
+          "looked": [
+            "Ponder"
+          ],
+          "top": []
+        }
+      },
+      "keep-One": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "targets": 0
+        },
+        "final": {
+          "caster_exile": {},
+          "graveyards": [
+            [
+              "Consider"
+            ],
+            []
+          ],
+          "hands": [
+            [
+              "Forest"
+            ],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "libraries": [
+            [
+              "Ponder",
+              "Mountain"
+            ],
+            [
+              "Swamp",
+              "Plains"
+            ]
+          ],
+          "opponent_won": false,
+          "stack_size": 0
+        },
+        "surveil": {
+          "graveyard": [],
+          "looked": [
+            "Forest"
+          ],
+          "top": [
+            "Forest"
+          ]
+        }
+      },
+      "keep-Two": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "targets": 0
+        },
+        "final": {
+          "caster_exile": {},
+          "graveyards": [
+            [
+              "Consider"
+            ],
+            []
+          ],
+          "hands": [
+            [
+              "Forest"
+            ],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "libraries": [
+            [
+              "Ponder",
+              "Mountain"
+            ],
+            [
+              "Swamp",
+              "Plains"
+            ]
+          ],
+          "opponent_won": false,
+          "stack_size": 0
+        },
+        "surveil": {
+          "graveyard": [],
+          "looked": [
+            "Forest"
+          ],
+          "top": [
+            "Forest"
+          ]
+        }
+      },
+      "redirect-draw-One": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "targets": 0
+        },
+        "final": {
+          "caster_exile": {},
+          "graveyards": [
+            [
+              "Ponder",
+              "Consider"
+            ],
+            []
+          ],
+          "hands": [
+            [],
+            [
+              "Lightning Bolt",
+              "Swamp"
+            ]
+          ],
+          "libraries": [
+            [
+              "Forest",
+              "Mountain"
+            ],
+            [
+              "Plains"
+            ]
+          ],
+          "opponent_won": false,
+          "stack_size": 0
+        },
+        "surveil": {
+          "graveyard": [
+            "Ponder"
+          ],
+          "looked": [
+            "Ponder"
+          ],
+          "top": []
+        }
+      },
+      "redirect-draw-Two": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "targets": 0
+        },
+        "final": {
+          "caster_exile": {},
+          "graveyards": [
+            [
+              "Ponder",
+              "Consider"
+            ],
+            []
+          ],
+          "hands": [
+            [],
+            [
+              "Lightning Bolt",
+              "Swamp"
+            ]
+          ],
+          "libraries": [
+            [
+              "Forest",
+              "Mountain"
+            ],
+            [
+              "Plains"
+            ]
+          ],
+          "opponent_won": false,
+          "stack_size": 0
+        },
+        "surveil": {
+          "graveyard": [
+            "Ponder"
+          ],
+          "looked": [
+            "Ponder"
+          ],
+          "top": []
+        }
+      },
+      "singleton-graveyard-One": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "targets": 0
+        },
+        "final": {
+          "caster_exile": {},
+          "graveyards": [
+            [
+              "Ponder",
+              "Consider"
+            ],
+            []
+          ],
+          "hands": [
+            [],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "libraries": [
+            [],
+            [
+              "Swamp",
+              "Plains"
+            ]
+          ],
+          "opponent_won": true,
+          "stack_size": 0
+        },
+        "surveil": {
+          "graveyard": [
+            "Ponder"
+          ],
+          "looked": [
+            "Ponder"
+          ],
+          "top": []
+        }
+      },
+      "singleton-graveyard-Two": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "targets": 0
+        },
+        "final": {
+          "caster_exile": {},
+          "graveyards": [
+            [
+              "Ponder",
+              "Consider"
+            ],
+            []
+          ],
+          "hands": [
+            [],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "libraries": [
+            [],
+            [
+              "Swamp",
+              "Plains"
+            ]
+          ],
+          "opponent_won": true,
+          "stack_size": 0
+        },
+        "surveil": {
+          "graveyard": [
+            "Ponder"
+          ],
+          "looked": [
+            "Ponder"
+          ],
+          "top": []
+        }
+      },
+      "singleton-keep-One": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "targets": 0
+        },
+        "final": {
+          "caster_exile": {},
+          "graveyards": [
+            [
+              "Consider"
+            ],
+            []
+          ],
+          "hands": [
+            [
+              "Ponder"
+            ],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "libraries": [
+            [],
+            [
+              "Swamp",
+              "Plains"
+            ]
+          ],
+          "opponent_won": false,
+          "stack_size": 0
+        },
+        "surveil": {
+          "graveyard": [],
+          "looked": [
+            "Ponder"
+          ],
+          "top": [
+            "Ponder"
+          ]
+        }
+      },
+      "singleton-keep-Two": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "targets": 0
+        },
+        "final": {
+          "caster_exile": {},
+          "graveyards": [
+            [
+              "Consider"
+            ],
+            []
+          ],
+          "hands": [
+            [
+              "Ponder"
+            ],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "libraries": [
+            [],
+            [
+              "Swamp",
+              "Plains"
+            ]
+          ],
+          "opponent_won": false,
+          "stack_size": 0
+        },
+        "surveil": {
+          "graveyard": [],
+          "looked": [
+            "Ponder"
+          ],
+          "top": [
+            "Ponder"
+          ]
+        }
+      }
+    },
+    "originals_passed": [
+      "forge.ai.FlatMonteCarloStrategyTest#instantSurveilIsAcceptedAtOpponentsEndStepWithoutRandomChance"
+    ],
+    "project_commit": "0bf3a107567d57f8410342dbdded8dcf920f4249",
+    "project_tree": "f9f58901b56c8d6d8512285a57fc1db86cb16cdb",
+    "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+    "terminal_cleanup": {}
+  },
+  "xmage": {
+    "archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d  -",
+    "authored_windows": 16,
+    "differences": {},
+    "matched_windows": {
+      "empty-One": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "targets": 0
+        },
+        "final": {
+          "caster_exile": {},
+          "graveyards": [
+            [
+              "Consider"
+            ],
+            []
+          ],
+          "hands": [
+            [],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "libraries": [
+            [],
+            [
+              "Swamp",
+              "Plains"
+            ]
+          ],
+          "opponent_won": true,
+          "stack_size": 0
+        },
+        "surveil": null
+      },
+      "empty-Two": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "targets": 0
+        },
+        "final": {
+          "caster_exile": {},
+          "graveyards": [
+            [
+              "Consider"
+            ],
+            []
+          ],
+          "hands": [
+            [],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "libraries": [
+            [],
+            [
+              "Swamp",
+              "Plains"
+            ]
+          ],
+          "opponent_won": true,
+          "stack_size": 0
+        },
+        "surveil": null
+      },
+      "empty-redirect-draw-One": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "targets": 0
+        },
+        "final": {
+          "caster_exile": {},
+          "graveyards": [
+            [
+              "Consider"
+            ],
+            []
+          ],
+          "hands": [
+            [],
+            [
+              "Lightning Bolt",
+              "Swamp"
+            ]
+          ],
+          "libraries": [
+            [],
+            [
+              "Plains"
+            ]
+          ],
+          "opponent_won": false,
+          "stack_size": 0
+        },
+        "surveil": null
+      },
+      "empty-redirect-draw-Two": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "targets": 0
+        },
+        "final": {
+          "caster_exile": {},
+          "graveyards": [
+            [
+              "Consider"
+            ],
+            []
+          ],
+          "hands": [
+            [],
+            [
+              "Lightning Bolt",
+              "Swamp"
+            ]
+          ],
+          "libraries": [
+            [],
+            [
+              "Plains"
+            ]
+          ],
+          "opponent_won": false,
+          "stack_size": 0
+        },
+        "surveil": null
+      },
+      "graveyard-One": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "targets": 0
+        },
+        "final": {
+          "caster_exile": {},
+          "graveyards": [
+            [
+              "Ponder",
+              "Consider"
+            ],
+            []
+          ],
+          "hands": [
+            [
+              "Forest"
+            ],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "libraries": [
+            [
+              "Mountain"
+            ],
+            [
+              "Swamp",
+              "Plains"
+            ]
+          ],
+          "opponent_won": false,
+          "stack_size": 0
+        },
+        "surveil": {
+          "graveyard": [
+            "Ponder"
+          ],
+          "looked": [
+            "Ponder"
+          ],
+          "top": []
+        }
+      },
+      "graveyard-Two": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "targets": 0
+        },
+        "final": {
+          "caster_exile": {},
+          "graveyards": [
+            [
+              "Ponder",
+              "Consider"
+            ],
+            []
+          ],
+          "hands": [
+            [
+              "Forest"
+            ],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "libraries": [
+            [
+              "Mountain"
+            ],
+            [
+              "Swamp",
+              "Plains"
+            ]
+          ],
+          "opponent_won": false,
+          "stack_size": 0
+        },
+        "surveil": {
+          "graveyard": [
+            "Ponder"
+          ],
+          "looked": [
+            "Ponder"
+          ],
+          "top": []
+        }
+      },
+      "graveyard-exile-One": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "targets": 0
+        },
+        "final": {
+          "caster_exile": {
+            "Consider": 1,
+            "Ponder": 1
+          },
+          "graveyards": [
+            [],
+            []
+          ],
+          "hands": [
+            [
+              "Forest"
+            ],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "libraries": [
+            [
+              "Mountain"
+            ],
+            [
+              "Swamp",
+              "Plains"
+            ]
+          ],
+          "opponent_won": false,
+          "stack_size": 0
+        },
+        "surveil": {
+          "graveyard": [
+            "Ponder"
+          ],
+          "looked": [
+            "Ponder"
+          ],
+          "top": []
+        }
+      },
+      "graveyard-exile-Two": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "targets": 0
+        },
+        "final": {
+          "caster_exile": {
+            "Consider": 1,
+            "Ponder": 1
+          },
+          "graveyards": [
+            [],
+            []
+          ],
+          "hands": [
+            [
+              "Forest"
+            ],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "libraries": [
+            [
+              "Mountain"
+            ],
+            [
+              "Swamp",
+              "Plains"
+            ]
+          ],
+          "opponent_won": false,
+          "stack_size": 0
+        },
+        "surveil": {
+          "graveyard": [
+            "Ponder"
+          ],
+          "looked": [
+            "Ponder"
+          ],
+          "top": []
+        }
+      },
+      "keep-One": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "targets": 0
+        },
+        "final": {
+          "caster_exile": {},
+          "graveyards": [
+            [
+              "Consider"
+            ],
+            []
+          ],
+          "hands": [
+            [
+              "Forest"
+            ],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "libraries": [
+            [
+              "Ponder",
+              "Mountain"
+            ],
+            [
+              "Swamp",
+              "Plains"
+            ]
+          ],
+          "opponent_won": false,
+          "stack_size": 0
+        },
+        "surveil": {
+          "graveyard": [],
+          "looked": [
+            "Forest"
+          ],
+          "top": [
+            "Forest"
+          ]
+        }
+      },
+      "keep-Two": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "targets": 0
+        },
+        "final": {
+          "caster_exile": {},
+          "graveyards": [
+            [
+              "Consider"
+            ],
+            []
+          ],
+          "hands": [
+            [
+              "Forest"
+            ],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "libraries": [
+            [
+              "Ponder",
+              "Mountain"
+            ],
+            [
+              "Swamp",
+              "Plains"
+            ]
+          ],
+          "opponent_won": false,
+          "stack_size": 0
+        },
+        "surveil": {
+          "graveyard": [],
+          "looked": [
+            "Forest"
+          ],
+          "top": [
+            "Forest"
+          ]
+        }
+      },
+      "redirect-draw-One": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "targets": 0
+        },
+        "final": {
+          "caster_exile": {},
+          "graveyards": [
+            [
+              "Ponder",
+              "Consider"
+            ],
+            []
+          ],
+          "hands": [
+            [],
+            [
+              "Lightning Bolt",
+              "Swamp"
+            ]
+          ],
+          "libraries": [
+            [
+              "Forest",
+              "Mountain"
+            ],
+            [
+              "Plains"
+            ]
+          ],
+          "opponent_won": false,
+          "stack_size": 0
+        },
+        "surveil": {
+          "graveyard": [
+            "Ponder"
+          ],
+          "looked": [
+            "Ponder"
+          ],
+          "top": []
+        }
+      },
+      "redirect-draw-Two": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "targets": 0
+        },
+        "final": {
+          "caster_exile": {},
+          "graveyards": [
+            [
+              "Ponder",
+              "Consider"
+            ],
+            []
+          ],
+          "hands": [
+            [],
+            [
+              "Lightning Bolt",
+              "Swamp"
+            ]
+          ],
+          "libraries": [
+            [
+              "Forest",
+              "Mountain"
+            ],
+            [
+              "Plains"
+            ]
+          ],
+          "opponent_won": false,
+          "stack_size": 0
+        },
+        "surveil": {
+          "graveyard": [
+            "Ponder"
+          ],
+          "looked": [
+            "Ponder"
+          ],
+          "top": []
+        }
+      },
+      "singleton-graveyard-One": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "targets": 0
+        },
+        "final": {
+          "caster_exile": {},
+          "graveyards": [
+            [
+              "Ponder",
+              "Consider"
+            ],
+            []
+          ],
+          "hands": [
+            [],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "libraries": [
+            [],
+            [
+              "Swamp",
+              "Plains"
+            ]
+          ],
+          "opponent_won": true,
+          "stack_size": 0
+        },
+        "surveil": {
+          "graveyard": [
+            "Ponder"
+          ],
+          "looked": [
+            "Ponder"
+          ],
+          "top": []
+        }
+      },
+      "singleton-graveyard-Two": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "targets": 0
+        },
+        "final": {
+          "caster_exile": {},
+          "graveyards": [
+            [
+              "Ponder",
+              "Consider"
+            ],
+            []
+          ],
+          "hands": [
+            [],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "libraries": [
+            [],
+            [
+              "Swamp",
+              "Plains"
+            ]
+          ],
+          "opponent_won": true,
+          "stack_size": 0
+        },
+        "surveil": {
+          "graveyard": [
+            "Ponder"
+          ],
+          "looked": [
+            "Ponder"
+          ],
+          "top": []
+        }
+      },
+      "singleton-keep-One": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "targets": 0
+        },
+        "final": {
+          "caster_exile": {},
+          "graveyards": [
+            [
+              "Consider"
+            ],
+            []
+          ],
+          "hands": [
+            [
+              "Ponder"
+            ],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "libraries": [
+            [],
+            [
+              "Swamp",
+              "Plains"
+            ]
+          ],
+          "opponent_won": false,
+          "stack_size": 0
+        },
+        "surveil": {
+          "graveyard": [],
+          "looked": [
+            "Ponder"
+          ],
+          "top": [
+            "Ponder"
+          ]
+        }
+      },
+      "singleton-keep-Two": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "targets": 0
+        },
+        "final": {
+          "caster_exile": {},
+          "graveyards": [
+            [
+              "Consider"
+            ],
+            []
+          ],
+          "hands": [
+            [
+              "Ponder"
+            ],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "libraries": [
+            [],
+            [
+              "Swamp",
+              "Plains"
+            ]
+          ],
+          "opponent_won": false,
+          "stack_size": 0
+        },
+        "surveil": {
+          "graveyard": [],
+          "looked": [
+            "Ponder"
+          ],
+          "top": [
+            "Ponder"
+          ]
+        }
+      }
+    },
+    "originals_passed": [
+      "org.mage.test.cards.abilities.oneshot.library.SurveilTest#Surveil2_TopTop",
+      "org.mage.test.cards.abilities.oneshot.library.SurveilTest#Surveil2_TopTop_otherorder",
+      "org.mage.test.cards.abilities.oneshot.library.SurveilTest#Surveil2_TopYard",
+      "org.mage.test.cards.abilities.oneshot.library.SurveilTest#Surveil2_YardTop",
+      "org.mage.test.cards.abilities.oneshot.library.SurveilTest#Surveil2_YardYard",
+      "org.mage.test.cards.abilities.oneshot.library.SurveilTest#SurveilX_one_Yard",
+      "org.mage.test.cards.abilities.oneshot.library.SurveilTest#SurveilX_two_Yard",
+      "org.mage.test.cards.single.clb.NeeraWildMageTest#TestNeeraWildMage",
+      "org.mage.test.cards.single.grn.DarkbladeAgentTest#test_OpponentSurveilled",
+      "org.mage.test.cards.single.grn.DarkbladeAgentTest#test_Surveilled",
+      "org.mage.test.cards.single.m12.GrandAbolisherTest#test_MakeSureItWorksFromBattlefieldOnly",
+      "org.mage.test.cards.single.mkc.EyeOfDuskmantleTest#test_MandatoryAdditionalCost",
+      "org.mage.test.cards.single.mkc.EyeOfDuskmantleTest#test_NotSurveilled",
+      "org.mage.test.cards.single.mkc.EyeOfDuskmantleTest#test_PlayLandAndCastSpell_Surveilled",
+      "org.mage.test.cards.single.mkc.EyeOfDuskmantleTest#test_SurveilLeftOnTop_ThenDiscarded",
+      "org.mage.test.cards.single.mkc.EyeOfDuskmantleTest#test_SurveilledOnPreviousTurn",
+      "org.mage.test.cards.single.mkc.EyeOfDuskmantleTest#test_Surveilled_NewObjectInGraveyard",
+      "org.mage.test.cards.single.mkc.EyeOfDuskmantleTest#test_X_IsZero",
+      "org.mage.test.cards.single.yeoe.ValMaroonedSurveyorTest#test_Surveil"
+    ],
+    "project_commit": "0bf3a107567d57f8410342dbdded8dcf920f4249",
+    "project_tree": "f9f58901b56c8d6d8512285a57fc1db86cb16cdb",
+    "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+    "terminal_cleanup": {
+      "empty-One": {
+        "after_loss": {
+          "caster_exile": {},
+          "graveyards": [
+            [],
+            []
+          ],
+          "hands": [
+            [],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "libraries": [
+            [],
+            [
+              "Swamp",
+              "Plains"
+            ]
+          ],
+          "opponent_won": true,
+          "stack_size": 0
+        },
+        "before_loss": {
+          "caster_left": true,
+          "empty_draw": true,
+          "graveyard_before_loss": [
+            "Consider"
+          ],
+          "stack_size_before_loss": 0
+        }
+      },
+      "empty-Two": {
+        "after_loss": {
+          "caster_exile": {},
+          "graveyards": [
+            [],
+            []
+          ],
+          "hands": [
+            [],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "libraries": [
+            [],
+            [
+              "Swamp",
+              "Plains"
+            ]
+          ],
+          "opponent_won": true,
+          "stack_size": 0
+        },
+        "before_loss": {
+          "caster_left": true,
+          "empty_draw": true,
+          "graveyard_before_loss": [
+            "Consider"
+          ],
+          "stack_size_before_loss": 0
+        }
+      },
+      "singleton-graveyard-One": {
+        "after_loss": {
+          "caster_exile": {},
+          "graveyards": [
+            [],
+            []
+          ],
+          "hands": [
+            [],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "libraries": [
+            [],
+            [
+              "Swamp",
+              "Plains"
+            ]
+          ],
+          "opponent_won": true,
+          "stack_size": 0
+        },
+        "before_loss": {
+          "caster_left": true,
+          "empty_draw": true,
+          "graveyard_before_loss": [
+            "Ponder",
+            "Consider"
+          ],
+          "stack_size_before_loss": 0
+        }
+      },
+      "singleton-graveyard-Two": {
+        "after_loss": {
+          "caster_exile": {},
+          "graveyards": [
+            [],
+            []
+          ],
+          "hands": [
+            [],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "libraries": [
+            [],
+            [
+              "Swamp",
+              "Plains"
+            ]
+          ],
+          "opponent_won": true,
+          "stack_size": 0
+        },
+        "before_loss": {
+          "caster_left": true,
+          "empty_draw": true,
+          "graveyard_before_loss": [
+            "Ponder",
+            "Consider"
+          ],
+          "stack_size_before_loss": 0
+        }
+      }
+    }
+  }
+}

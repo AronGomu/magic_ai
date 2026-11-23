@@ -1,0 +1,15 @@
+{
+  "checkpoints": 136,
+  "definitions_content_hash": "036b0a5288fbc66fa79c7839e3d3509d888b74238c0e9c930e3064cd28dbd3d3",
+  "desktop_explicit_inspections": 26,
+  "desktop_perspectives": 272,
+  "engine_source_hash": "cbb8cc67ed646d154414e54713e428c22d62b52a6d673a643d0488ec09ff5933",
+  "private_surveil_choices": 20,
+  "recordings": 26,
+  "rejected_by_both_cli_readers": [
+    "altered-opponent-observation-One",
+    "altered-opponent-observation-Two",
+    "outside-look-One",
+    "outside-look-Two"
+  ]
+}

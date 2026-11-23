@@ -1,0 +1,214 @@
+{
+  "affected_variants": 149,
+  "base_commit": "ef090b3da2436e54d6936c792f92feac72f97d40",
+  "clauses": [
+    {
+      "ability_kind": "spell_resolution_instruction",
+      "exception_review": null,
+      "face": 0,
+      "oracle_text": "Draw a card.",
+      "paragraph_id": "d401a9f9c403b4cb8a137097388ce735cef7c3bac714baab5a15bdd67d24c1d3",
+      "quoted_nested_effects": [],
+      "review_status": "reviewed_inventory_not_qualification",
+      "reviewed_families": [
+        "definitions-and-characteristics",
+        "zones-library-and-decisions"
+      ]
+    },
+    {
+      "ability_kind": "keyword_ability_expansion_bound_to_rules",
+      "exception_review": null,
+      "face": 0,
+      "oracle_text": "Surveil 1. (Look at the top card of your library. You may put it into your graveyard.)",
+      "paragraph_id": "a85b0bef3b0142a6f2a868ebcf74d917178b16045423bb30f3228e67166c9e31",
+      "quoted_nested_effects": [],
+      "review_status": "reviewed_inventory_not_qualification",
+      "reviewed_families": [
+        "definitions-and-characteristics",
+        "zones-library-and-decisions"
+      ]
+    }
+  ],
+  "compiled_catalogues_sha256": {
+    "base": "e88488ca266ad70897c03c8a65276a9e81b7039b136222970d1dc9f464c1f8f0",
+    "current": "1e3aff92fcc45ba5f1f1a938757ffc3d4ca71477e9971370631a4b0dc10a1146"
+  },
+  "compiled_definitions": {
+    "base": 198,
+    "current": 199
+  },
+  "definition_complete_variants": {
+    "base": 336,
+    "current": 337
+  },
+  "face": {
+    "cmc": 1.0,
+    "color_identity": [
+      "U"
+    ],
+    "colors": [
+      "U"
+    ],
+    "keywords": [
+      "Surveil"
+    ],
+    "layout": "normal",
+    "mana_cost": "{U}",
+    "name": "Consider",
+    "oracle_text": "Surveil 1. (Look at the top card of your library. You may put it into your graveyard.)\nDraw a card.",
+    "type_line": "Instant"
+  },
+  "frozen_variants": 1595,
+  "identity": "4c9bcba6-87b5-4fb3-97ee-6fe5b739337d",
+  "inputs_sha256": {
+    "crates/mtg-cards/src/bilbo_family.rs": "7d7f3f30abb6edc44efdebce33d626626b2943ab75765d513ce6a6d8598d7ce9",
+    "crates/mtg-cards/src/brazen_borrower_family.rs": "43502a6311afa6cdbb8bb1dc50b4e0bd104453485db420648552d0eaac6bf6e5",
+    "crates/mtg-cards/src/cantrip_family.rs": "21023f9554a214d8caca872d4cac4ac0c748268126e7c0226ef003a191084e5d",
+    "crates/mtg-cards/src/chandra_family.rs": "b3443bcf3847a30a28252fed800d22bce3b5aba2d9edb4628168702758f89fe8",
+    "crates/mtg-cards/src/combat_family.rs": "ce105966a7c111df507fbe416a5ddb4ba3b5b2ad87a79ee853795d905648faca",
+    "crates/mtg-cards/src/damage_family.rs": "a01c25997d0f7f33f91046591e08186aada58810607b53b315d1301fc8592c3a",
+    "crates/mtg-cards/src/dauthi.rs": "f65ae55e9daf737bc9b8b5422df87297c35f495af72933a854ec20d5f9d7fa6e",
+    "crates/mtg-cards/src/delver_family.rs": "f3284d147209af50523dd0211c5748fcac5fb77b4b9a99b73081b453b3217361",
+    "crates/mtg-cards/src/devour.rs": "79b52b5f709445c95c58cb6c8cfb59616138cebfd04f0dc8ba092e1c806b60a8",
+    "crates/mtg-cards/src/engineered_explosives_family.rs": "40271b8d7936f2eb90a7a1cba3063a159b73463bdaf6f26f3877c3b90eb0972e",
+    "crates/mtg-cards/src/ethereal_forager_family.rs": "255c29c22bcbbbdb2a1699be332f6d32752a2d3a7d055e857daff025ec01dcdd",
+    "crates/mtg-cards/src/graveyard_lands_family.rs": "ba3a4ecc289ae0f970b439e56e1680033397438beb531c73c366bb914fe97e2a",
+    "crates/mtg-cards/src/gust.rs": "8ec7e44eac501d221a84987b14dec38b70d1ee3a762fe957f088c7d0e28bd0ec",
+    "crates/mtg-cards/src/interaction_family.rs": "a7abf4750e0437199692104cab7c209d45224426a11cdce67f364911f0338737",
+    "crates/mtg-cards/src/kaito_family.rs": "4be6a3c550d286514373d63fc6f4f3f6eec3beee3fc628ecb4cb33ca5955490e",
+    "crates/mtg-cards/src/lib.rs": "919a3c7f6a9fd86b9e4fa7f7af6fefb806a65652de66a698ebf376b6f60741bb",
+    "crates/mtg-cards/src/mill_watchers.rs": "2bcbfa262120df542f3147bc20aad476419648140f3b1f9ce04238363b72a234",
+    "crates/mtg-cards/src/soul_guide_lantern_family.rs": "2b2d73985025feb001a50443ba8d3af14506cf87cee5538f80c5a1e1769a2c48",
+    "crates/mtg-cards/src/spells_tokens_family.rs": "4dad3f9f975eddd688a3c5ad62acc3f232b199cf6f4b161c1dbc2c5e5c26683b",
+    "crates/mtg-cards/src/tamiyo_family.rs": "861a1b02c07519be75ac56164799cd565d9a94e134e5d9717285abbb6a254e5f",
+    "data/card-matrix.json": "931ac221c271346c716d2b3dca30941e58a0cc63d3e9ce372561c89615997d78",
+    "data/card-mechanic-reviews.json": "665ce1729a11533be5894afc52684442cd2d971958bb0dbebd150cb659168c23",
+    "data/oracle/bulk-catalog.json": "786ae95c0491fc5f7ca4fbe1bef71e4c94419bdd0c1504e70d5c1344dc6bef32",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "data/selected-pool/frozen/admission.json": "056efdecf57ca03e52dfefb4100c77df070197c1ffe5d8540df2a7646c74b19b",
+    "data/selected-pool/frozen/pool.json": "1518509729c55dcf65edba97e3452e55fbb26f9305b3bf1642ac38888907bf13",
+    "data/selected-pool/frozen/reviewed-oracle-paragraphs.json": "75a40e51df319cd4cc2fb7499eb7da407b46a570b2522afd64a3b5d0a095cc9a",
+    "docs/GRILL_2026_11_14_rust_mtg/legacy-scope/provisional-card-names.txt": "4598b6dddaaef569171064c81b7fb5174bd98d89e04d25bb0871a5d881d5b138",
+    "docs/coverage/c03/backlog.json": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b",
+    "fixtures/consider/windows.json": "a99e97270420bb93ee244d95a4ef6cd3d139395d560649720382d6bf6f88abea",
+    "tickets/parallel-implementation/selected/card-4c9bcba6-87b5-4fb3-97ee-6fe5b739337d.md": "c341a8b4494f40d1ea08df1ea2d382862350f8c99cd4ab5031d668887137291b"
+  },
+  "missing_definition_histograms": {
+    "base": {
+      "0": 336,
+      "1": 16,
+      "2": 9,
+      "3": 5,
+      "5": 1,
+      "6": 4,
+      "7": 15,
+      "8": 58,
+      "9": 77,
+      "10": 134,
+      "11": 114,
+      "12": 90,
+      "13": 59,
+      "14": 63,
+      "15": 46,
+      "16": 41,
+      "17": 44,
+      "18": 31,
+      "19": 33,
+      "20": 45,
+      "21": 42,
+      "22": 80,
+      "23": 91,
+      "24": 72,
+      "25": 57,
+      "26": 19,
+      "27": 11,
+      "29": 1,
+      "56": 1
+    },
+    "current": {
+      "0": 337,
+      "1": 15,
+      "2": 9,
+      "3": 5,
+      "5": 1,
+      "6": 4,
+      "7": 15,
+      "8": 70,
+      "9": 96,
+      "10": 153,
+      "11": 93,
+      "12": 76,
+      "13": 50,
+      "14": 59,
+      "15": 44,
+      "16": 41,
+      "17": 44,
+      "18": 31,
+      "19": 35,
+      "20": 44,
+      "21": 41,
+      "22": 80,
+      "23": 91,
+      "24": 72,
+      "25": 57,
+      "26": 19,
+      "27": 11,
+      "29": 1,
+      "56": 1
+    }
+  },
+  "new_definition_complete_variants": {
+    "9e134e0b405cc7f1200ea9e50cbc23ec56c2bed23e7001d96c84ebb2555087e9": {
+      "archetypes": [
+        "Hogaak Tempo"
+      ],
+      "copies": {
+        "main": 3,
+        "sideboard": 0
+      },
+      "missing_after": [],
+      "missing_before": [
+        "4c9bcba6-87b5-4fb3-97ee-6fe5b739337d"
+      ],
+      "production_play_accepted": false
+    }
+  },
+  "oracle_source_binding": {
+    "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "object_sha256": "926012e9367eb2f6c8e572f89102c206391efee8b5e87d85b350447c25079d75",
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "uri": "https://api.scryfall.com/cards/4f28e706-c488-4525-ad8a-977a5fa77f80"
+  },
+  "owner_ticket": "tickets/parallel-implementation/selected/card-4c9bcba6-87b5-4fb3-97ee-6fe5b739337d.md",
+  "qualification_granted": false,
+  "rules_paragraphs_sha256": {
+    "107.4a": "c89a5af8830f4ae0fbe1c3a945881ba13a924d9542506c77f76241ab528b64a5",
+    "115.10a": "c963ef9651ebb7449bf9a5b01d73560a01eaffa65666fee6a2676bb9af6ad31d",
+    "117.1a": "b73e2f586678e67a16702af4db195e7ad1dd4360a0f5663a660cbd6ac1ddc1c4",
+    "121.1": "f8a9df581b26b977082794a3c6c858893b9acd7127d18d0ea49bc3b44a07e088",
+    "121.6a": "f10962584ae92f113b140a748b9b3d6cb711351bb6ef0225bbc3d8a0d7e63109",
+    "202.3": "022c6c08fa56cc251e7993edbccd91343ae1db9f446e375fac785f3e201947c3",
+    "304.1": "015f19bc1064bb92a6309edf250ac74ad02754aa7d32cec3049023cab759940f",
+    "304.2": "9dc5aeb3656b581c87e123b08325a969beb64a5e9fde3db46f460d4540d29877",
+    "400.2": "23a4963187fe469bef1e8c42f0378cacb96d26109b538dd0da680a9d44ee736c",
+    "400.7": "cecd4e29bd49598e6b268456385ca119beff77fc43dac8121de5fcdeb5024e98",
+    "401.2": "8cf7aad150075b26fd13d09a34e8c5bbd2d97aa868f1192483a7766fa63b8490",
+    "608.2c": "44f2057e47f7054f6c4561dbee417fc1df2b984260409fc6564c9dd073551678",
+    "608.2n": "ae9d5b939cbe5569a44fbed371cda067b46f2d278549b77dd04b91dad3f5f16e",
+    "609.3": "c63f2a7f102716539c3471b86fa901f32865293c140ff431a3a3828d8bd59d08",
+    "614.6": "75c176bf99c671a8a80bea37c2515e057ac786c7fa0dc72781cda5b908922149",
+    "701.17a": "5ebf61fa3fb77ea38c285c347dd89c17bf4e6dca3bd937911463a44a8825c19c",
+    "701.25a": "335754b1bfac9e021ed10a0087dffe1443566aa1ef989eafb919e14b8ba2ea61",
+    "701.25b": "534d5e3a89f129f80eaa4167154533dc4f805c783c676f1bac8bdec2bb00bc17",
+    "701.25c": "fbdf41827c22ba5cfa6d5f8b42735ee93ea0c7f21dfb8683ed564bb3c094b55e",
+    "701.25d": "d2900218f663c7c1f3320db4209a5cae9dde66981b5641f5e26f8b8a9a3b4b19",
+    "704.5b": "189a248e4c1299bc738828e7069b508793ad6501757aa1c91f004299d5fc68c9"
+  },
+  "selected_definitions": {
+    "base": 152,
+    "current": 153
+  },
+  "selected_identities": 745
+}

@@ -342,12 +342,13 @@ impl DecisionPolicy for GeneralistPolicy {
                     .iter()
                     .partition(|o| !recoverable.contains(&o.id) && self.land(&o.card) == need);
                 let draw = match view.stack.last().map(|spell| &spell.kind) {
-                    Some(SpellKind::ModalInstructions { instructions, .. }) => {
-                        match instructions.last() {
-                            Some(Instruction::Draw { count }) => *count,
-                            _ => 0,
-                        }
-                    }
+                    Some(
+                        SpellKind::Instructions { instructions, .. }
+                        | SpellKind::ModalInstructions { instructions, .. },
+                    ) => match instructions.last() {
+                        Some(Instruction::Draw { count }) => *count,
+                        _ => 0,
+                    },
                     Some(SpellKind::Ability { instructions, .. })
                         if instructions.last()
                             == Some(&Instruction::DrawForOpponentsWhoLostLifeThisTurn) =>
