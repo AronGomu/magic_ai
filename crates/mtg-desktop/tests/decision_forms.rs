@@ -1230,6 +1230,134 @@ fn edict_forms_offer_all_three_modes_without_target_inputs() {
     );
 }
 
+#[test]
+fn drown_in_the_loch_offers_the_two_modes_and_only_their_eligible_targets() {
+    use mtg_runner::session::Query;
+
+    let defs = mtg_cards::turn_scenario_definitions();
+    let config = serde_json::from_str(include_str!(
+        "../../../fixtures/matches/forest-creatures.json"
+    ))
+    .unwrap();
+    let session = Session::development(config, &defs, [Control::Human; 2]).unwrap();
+    for caster in [Player::One, Player::Two] {
+        let opponent = caster.opponent();
+        let objects = [
+            ("Drown in the Loch", caster, Zone::Hand),
+            ("Island", caster, Zone::Battlefield),
+            ("Swamp", caster, Zone::Battlefield),
+            ("Lightning Bolt", opponent, Zone::Hand),
+            ("Mountain", opponent, Zone::Battlefield),
+            ("Delver of Secrets", opponent, Zone::Battlefield),
+            ("Grizzly Bears", opponent, Zone::Battlefield),
+            ("Forest", opponent, Zone::Graveyard),
+        ]
+        .into_iter()
+        .map(|(card, owner, zone)| SetupObject {
+            card: card.into(),
+            owner,
+            zone,
+        })
+        .collect();
+        let mut game = Game::with_turns(
+            &defs,
+            &Setup {
+                active: opponent,
+                life: [20; 2],
+                objects,
+            },
+        )
+        .unwrap();
+        game.act(
+            opponent,
+            &Action::PayWithManaAbilities {
+                action: Box::new(Action::Cast {
+                    spell: ObjectId(4),
+                    target: Target::Player(caster),
+                    payment: [0, 0, 0, 1, 0, 0],
+                }),
+                abilities: vec![ManaUse {
+                    source: ObjectId(5),
+                    mana: Mana::Red,
+                }],
+            },
+        )
+        .unwrap();
+        game.act(opponent, &Action::Pass).unwrap();
+        let spell = ObjectId(1);
+        let bolt = game.observe(caster).stack[0].object;
+        for (mode, verb, kind, card, target) in [
+            (0, "Counter", "spell", "Lightning Bolt", bolt),
+            (1, "Destroy", "creature", "Delver of Secrets", ObjectId(6)),
+        ] {
+            let mut menu = staged_modal_panel(
+                &game,
+                &session,
+                caster,
+                Prompt::Modal(game.modal_prompt_for_payment(caster, spell, true).unwrap()),
+            );
+            let label = format!(
+                "{verb} target {kind} with mana value up to the number of cards in its controller's graveyard"
+            );
+            click(&mut menu, Role::Button, &label);
+            assert!(matches!(menu.state().output,
+                Some(Intent::Query(Query::ModeCast { spell: selected, mode: chosen }))
+                    if selected == spell && chosen == mode));
+            let cast = game
+                .mode_cast_prompt_for_payment(caster, spell, mode, true)
+                .unwrap();
+            let mut targets =
+                staged_modal_panel(&game, &session, caster, Prompt::ModeCast { mode, cast });
+            targets.run();
+            assert!(
+                targets
+                    .query_by_role_and_label(Role::RadioButton, "Grizzly Bears")
+                    .is_none()
+            );
+            click(&mut targets, Role::RadioButton, card);
+            click(&mut targets, Role::Button, "Continue to payment");
+            assert!(matches!(&targets.state().output,
+            Some(Intent::Query(Query::ManaPayment { action, abilities }))
+                if abilities.is_empty() && **action == Action::CastMode {
+                    spell, mode, target: Target::Object(target), payment: [0; 6],
+                }));
+        }
+    }
+}
+
+fn staged_modal_panel(
+    game: &Game<'_>,
+    session: &Session<'_>,
+    actor: Player,
+    prompt: Prompt,
+) -> Harness<'static, FormState> {
+    Harness::builder()
+        .with_size([600.0, 850.0])
+        .with_context_setup(configure)
+        .build_ui_state(
+            |ui, state: &mut FormState| {
+                if let Some(intent) = state.form.show_staged(ui, &state.frame, &state.prompt) {
+                    state.output = Some(intent);
+                }
+            },
+            FormState {
+                form: Form::default(),
+                frame: Frame {
+                    revision: 0,
+                    status: Status::Decision {
+                        actor,
+                        control: Control::Human,
+                    },
+                    match_view: session.observe(actor).unwrap().match_view,
+                    game: Some(game.observe(actor)),
+                    prompt: Some(prompt.clone()),
+                },
+                prompt,
+                output: None,
+            },
+        )
+}
+
 fn untargeted_modal_form(card: &str, labels: &[&str]) {
     use mtg_runner::session::Query;
 
@@ -1254,35 +1382,7 @@ fn untargeted_modal_form(card: &str, labels: &[&str]) {
         )
         .unwrap();
         let spell = ObjectId(1);
-        let panel = |prompt: Prompt| {
-            Harness::builder()
-                .with_size([600.0, 850.0])
-                .with_context_setup(configure)
-                .build_ui_state(
-                    |ui, state: &mut FormState| {
-                        if let Some(intent) =
-                            state.form.show_staged(ui, &state.frame, &state.prompt)
-                        {
-                            state.output = Some(intent);
-                        }
-                    },
-                    FormState {
-                        form: Form::default(),
-                        frame: Frame {
-                            revision: 0,
-                            status: Status::Decision {
-                                actor,
-                                control: Control::Human,
-                            },
-                            match_view: session.observe(actor).unwrap().match_view,
-                            game: Some(game.observe(actor)),
-                            prompt: Some(prompt.clone()),
-                        },
-                        prompt,
-                        output: None,
-                    },
-                )
-        };
+        let panel = |prompt| staged_modal_panel(&game, &session, actor, prompt);
         for (mode, label) in labels.iter().enumerate() {
             let mut menu = panel(Prompt::Modal(
                 game.modal_prompt_for_payment(actor, spell, true).unwrap(),

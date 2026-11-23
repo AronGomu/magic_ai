@@ -1,0 +1,255 @@
+{
+  "affected_variants": {
+    "3023c5c9bb59b984ca2a52984b5e97f6bb043fceab57e67fe1ba60e3cce1fea0": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_after": [],
+      "remaining_before": [
+        "0f264e5b-264e-4e97-9a8d-8ae1d6a286ce"
+      ]
+    },
+    "c0e449bd80e2f4bb80929048e569986fdac310d3d90e0365d17f65cdb9cb2e37": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_after": [],
+      "remaining_before": [
+        "0f264e5b-264e-4e97-9a8d-8ae1d6a286ce"
+      ]
+    }
+  },
+  "base_commit": "4add8a7645388ea93583684c84469721d145c92f",
+  "clauses": [
+    {
+      "ability_kind": "spell_resolution_instruction",
+      "exception_review": null,
+      "face": 0,
+      "oracle_text": "Choose one \u2014",
+      "paragraph_id": "d8f104740f0de272d0d204669c940c6c2383c0f2f3ddd4b64022db31145cfaa9",
+      "quoted_nested_effects": [],
+      "review_status": "reviewed_inventory_not_qualification",
+      "reviewed_families": [
+        "definitions-and-characteristics",
+        "zones-library-and-decisions"
+      ]
+    },
+    {
+      "ability_kind": "spell_resolution_instruction",
+      "exception_review": null,
+      "face": 0,
+      "oracle_text": "\u2022 Counter target spell with mana value less than or equal to the number of cards in its controller's graveyard.",
+      "paragraph_id": "87535a50c82fd90aa158004c4d8220a1820042a5ef1e80a894a7dab91690a35a",
+      "quoted_nested_effects": [],
+      "review_status": "reviewed_inventory_not_qualification",
+      "reviewed_families": [
+        "combat-life-damage-and-counters",
+        "continuous-replacement-and-prohibition",
+        "costs-permissions-and-mana",
+        "definitions-and-characteristics",
+        "zones-library-and-decisions"
+      ]
+    },
+    {
+      "ability_kind": "spell_resolution_instruction",
+      "exception_review": null,
+      "face": 0,
+      "oracle_text": "\u2022 Destroy target creature with mana value less than or equal to the number of cards in its controller's graveyard.",
+      "paragraph_id": "b26f56f9df12fc95ecbf0ead147ae860b8470bd7f0f73d0f9f303a6f7894e7d3",
+      "quoted_nested_effects": [],
+      "review_status": "reviewed_inventory_not_qualification",
+      "reviewed_families": [
+        "continuous-replacement-and-prohibition",
+        "costs-permissions-and-mana",
+        "definitions-and-characteristics",
+        "zones-library-and-decisions"
+      ]
+    }
+  ],
+  "compiled_catalogues_sha256": {
+    "base": "a6910d28482e397f3db7fac08311df9ad759b1b88f678be86cc3740233f43db8",
+    "current": "4993674b0e848a6f05f76d69cb0d50560e1ea7ac46839098bab6133161f224ce"
+  },
+  "compiled_counts": {
+    "base": 193,
+    "current": 194
+  },
+  "copies_by_zone": {
+    "main": 2,
+    "sideboard": 0
+  },
+  "definition_complete_variants": {
+    "base": 325,
+    "current": 327
+  },
+  "face": {
+    "cmc": 2.0,
+    "color_identity": [
+      "B",
+      "U"
+    ],
+    "colors": [
+      "B",
+      "U"
+    ],
+    "keywords": [],
+    "layout": "normal",
+    "mana_cost": "{U}{B}",
+    "name": "Drown in the Loch",
+    "oracle_text": "Choose one \u2014\n\u2022 Counter target spell with mana value less than or equal to the number of cards in its controller's graveyard.\n\u2022 Destroy target creature with mana value less than or equal to the number of cards in its controller's graveyard.",
+    "type_line": "Instant"
+  },
+  "frozen_variants": 1595,
+  "identity": "0f264e5b-264e-4e97-9a8d-8ae1d6a286ce",
+  "inputs_sha256": {
+    "crates/mtg-cards/src/bilbo_family.rs": "7d7f3f30abb6edc44efdebce33d626626b2943ab75765d513ce6a6d8598d7ce9",
+    "crates/mtg-cards/src/brazen_borrower_family.rs": "43502a6311afa6cdbb8bb1dc50b4e0bd104453485db420648552d0eaac6bf6e5",
+    "crates/mtg-cards/src/cantrip_family.rs": "f25a5a151c79bf512a1265dc7bdfd0c3e8b313b1ca33d86fa9efe0bd5fad1f4c",
+    "crates/mtg-cards/src/chandra_family.rs": "b3443bcf3847a30a28252fed800d22bce3b5aba2d9edb4628168702758f89fe8",
+    "crates/mtg-cards/src/combat_family.rs": "ce105966a7c111df507fbe416a5ddb4ba3b5b2ad87a79ee853795d905648faca",
+    "crates/mtg-cards/src/damage_family.rs": "a01c25997d0f7f33f91046591e08186aada58810607b53b315d1301fc8592c3a",
+    "crates/mtg-cards/src/dauthi.rs": "f65ae55e9daf737bc9b8b5422df87297c35f495af72933a854ec20d5f9d7fa6e",
+    "crates/mtg-cards/src/delver_family.rs": "f3284d147209af50523dd0211c5748fcac5fb77b4b9a99b73081b453b3217361",
+    "crates/mtg-cards/src/devour.rs": "79b52b5f709445c95c58cb6c8cfb59616138cebfd04f0dc8ba092e1c806b60a8",
+    "crates/mtg-cards/src/engineered_explosives_family.rs": "40271b8d7936f2eb90a7a1cba3063a159b73463bdaf6f26f3877c3b90eb0972e",
+    "crates/mtg-cards/src/ethereal_forager_family.rs": "255c29c22bcbbbdb2a1699be332f6d32752a2d3a7d055e857daff025ec01dcdd",
+    "crates/mtg-cards/src/graveyard_lands_family.rs": "ba3a4ecc289ae0f970b439e56e1680033397438beb531c73c366bb914fe97e2a",
+    "crates/mtg-cards/src/gust.rs": "8ec7e44eac501d221a84987b14dec38b70d1ee3a762fe957f088c7d0e28bd0ec",
+    "crates/mtg-cards/src/interaction_family.rs": "def1c92bd86e05b527b1f600f3e8d0e037df00fea0ef4431cde76411ef6ffbed",
+    "crates/mtg-cards/src/kaito_family.rs": "4be6a3c550d286514373d63fc6f4f3f6eec3beee3fc628ecb4cb33ca5955490e",
+    "crates/mtg-cards/src/lib.rs": "919a3c7f6a9fd86b9e4fa7f7af6fefb806a65652de66a698ebf376b6f60741bb",
+    "crates/mtg-cards/src/mill_watchers.rs": "2bcbfa262120df542f3147bc20aad476419648140f3b1f9ce04238363b72a234",
+    "crates/mtg-cards/src/soul_guide_lantern_family.rs": "2b2d73985025feb001a50443ba8d3af14506cf87cee5538f80c5a1e1769a2c48",
+    "crates/mtg-cards/src/spells_tokens_family.rs": "a3aea5ed970d805d42c40d738cec809b5791ecdef16e7c9880d9ffd4f7139fa2",
+    "crates/mtg-cards/src/tamiyo_family.rs": "861a1b02c07519be75ac56164799cd565d9a94e134e5d9717285abbb6a254e5f",
+    "data/card-matrix.json": "931ac221c271346c716d2b3dca30941e58a0cc63d3e9ce372561c89615997d78",
+    "data/card-mechanic-reviews.json": "665ce1729a11533be5894afc52684442cd2d971958bb0dbebd150cb659168c23",
+    "data/oracle/bulk-catalog.json": "786ae95c0491fc5f7ca4fbe1bef71e4c94419bdd0c1504e70d5c1344dc6bef32",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "data/selected-pool/frozen/admission.json": "056efdecf57ca03e52dfefb4100c77df070197c1ffe5d8540df2a7646c74b19b",
+    "data/selected-pool/frozen/pool.json": "1518509729c55dcf65edba97e3452e55fbb26f9305b3bf1642ac38888907bf13",
+    "data/selected-pool/frozen/reviewed-oracle-paragraphs.json": "75a40e51df319cd4cc2fb7499eb7da407b46a570b2522afd64a3b5d0a095cc9a",
+    "docs/GRILL_2026_11_14_rust_mtg/legacy-scope/provisional-card-names.txt": "4598b6dddaaef569171064c81b7fb5174bd98d89e04d25bb0871a5d881d5b138",
+    "docs/coverage/c03/backlog.json": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b",
+    "fixtures/drown-in-the-loch/windows.json": "23d6cc795f02a99b195c9e01783d1a8516f2ef2cb19a19ba12b9e12263c08972",
+    "tickets/parallel-implementation/selected/card-0f264e5b-264e-4e97-9a8d-8ae1d6a286ce.md": "c54dc010581ef4ac7ce2a37356190e678b0748640bf64c955b034168df9ef6ee"
+  },
+  "missing_definition_histograms": {
+    "base": {
+      "0": 325,
+      "1": 22,
+      "2": 14,
+      "3": 5,
+      "5": 1,
+      "6": 4,
+      "7": 15,
+      "8": 58,
+      "9": 76,
+      "10": 119,
+      "11": 94,
+      "12": 102,
+      "13": 71,
+      "14": 67,
+      "15": 48,
+      "16": 44,
+      "17": 43,
+      "18": 34,
+      "19": 31,
+      "20": 39,
+      "21": 31,
+      "22": 75,
+      "23": 100,
+      "24": 80,
+      "25": 63,
+      "26": 21,
+      "27": 11,
+      "30": 1,
+      "56": 1
+    },
+    "current": {
+      "0": 327,
+      "1": 20,
+      "2": 14,
+      "3": 5,
+      "5": 1,
+      "6": 4,
+      "7": 15,
+      "8": 58,
+      "9": 76,
+      "10": 119,
+      "11": 94,
+      "12": 102,
+      "13": 71,
+      "14": 67,
+      "15": 48,
+      "16": 44,
+      "17": 43,
+      "18": 34,
+      "19": 31,
+      "20": 39,
+      "21": 31,
+      "22": 75,
+      "23": 100,
+      "24": 80,
+      "25": 63,
+      "26": 21,
+      "27": 11,
+      "30": 1,
+      "56": 1
+    }
+  },
+  "new_definition_complete_variants": {
+    "3023c5c9bb59b984ca2a52984b5e97f6bb043fceab57e67fe1ba60e3cce1fea0": [
+      "Hogaak Tempo"
+    ],
+    "c0e449bd80e2f4bb80929048e569986fdac310d3d90e0365d17f65cdb9cb2e37": [
+      "Hogaak Tempo"
+    ]
+  },
+  "oracle_source_binding": {
+    "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "object_sha256": "0dd80779a45a93f89709b4727b462441560bae292f72817edd3afead0900fbda",
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "uri": "https://api.scryfall.com/cards/eb7b9762-740b-4c1c-a411-20dbf023aea5"
+  },
+  "owner_ticket": "tickets/parallel-implementation/selected/card-0f264e5b-264e-4e97-9a8d-8ae1d6a286ce.md",
+  "qualification_granted": false,
+  "rules_paragraphs_sha256": {
+    "110.2": "eda2bdd4a118c93e172bc11ef399fe06d6b171be8337f81dead2578905316454",
+    "111.6": "4202d61acea16783d14be81d91a0ca9747d41ef71fc5dee7fbb5da96e804042f",
+    "112.2": "4ea0a329f19aa7444b925de763eafeb33cc146bc63c9bb84df555629467c6596",
+    "115.5": "91f45c3822f647d476e1738b98b49e18aa92a1d0639b3f642ebdd882b825c27f",
+    "117.1a": "b73e2f586678e67a16702af4db195e7ad1dd4360a0f5663a660cbd6ac1ddc1c4",
+    "202.3a": "e83b2c2897acce77ba3447d316e4bfa3fa249a8b195f0484b48b93e06aa6ff67",
+    "202.3b": "df047bbe1b8de995c6031afb7985f90cfc10101c59dc0ee9e12edaccbcfc7732",
+    "202.3d": "02dca66ea7ff03f9c84fd542b8c2f84aab61d53af88335598a19bede1b63569a",
+    "202.3e": "20a5360757711758fc4ee25a6b41bfb03ead2b8f979b69bb1550571356d5a9b5",
+    "400.3": "16c56515612de5e8c2dec35fe556c3c60296c21cabdefaf8f0dc3a2f02a4da1b",
+    "400.7": "cecd4e29bd49598e6b268456385ca119beff77fc43dac8121de5fcdeb5024e98",
+    "601.2a": "794572517487b69d9a61c04e331719c8dab511b88efbcc763585786a4535aa6b",
+    "601.2b": "b29d06932bab059464552b9ff28166320206bd0def60de3639b155e1798308b2",
+    "601.2c": "2e68e453a443fd2bc4ac361f48a844d572a04ff0f7113b5c11220293e848bec4",
+    "601.2e": "5018bdf165a44b908061d10b22018f6e9d5772fa60fbcd97dbc22f428cceec1e",
+    "601.2f": "0e5bab9baa20723de7bca986f8aad67092fb5cb90121850d21971bc7c6ec7df8",
+    "601.2g": "2e1360bd5e7e13b76ca1eb35e53e1958252a84074b0d270c0d7c697834e5c24e",
+    "601.2h": "2e288961acdbc8a8f9b787d9b9b45585aa0d0abec6c496033750f078cf76727f",
+    "608.2b": "86d54f6f6f03d52decaea9892ce74f682fcfa43a93e612930b3a2564a3c4c542",
+    "700.2a": "049e3399de4078090f40e014d2c47ecbe0c7a173516552a5f163caa464b9690b",
+    "701.6a": "c3142ba4935a36de94b31ae34bc1ac09ce9ef8c4f0f0e7f51076dfa29ce9737d",
+    "701.8a": "8b1e29d305c15856a6bacedfe2ea33dcaa949fddad656aee3ab38a16131d7b0f",
+    "701.8c": "55e13d2c518ef47679dfc17c55bffaca3aed23e718b2bdcf42d936f5d1f3a7f1",
+    "702.12b": "3c72b30ca93aaaeda1592032e9e16fdae6d266f09237da5c8d9593311e48243c",
+    "707.10": "960c6d6e54af22cf24c8b9d5bb0f00811c76589d3a6ef828d015fe31ccc42c14"
+  },
+  "selected_definitions": {
+    "base": 147,
+    "current": 148
+  },
+  "selected_identities": 745
+}

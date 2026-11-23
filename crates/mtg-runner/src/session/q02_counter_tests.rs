@@ -38,6 +38,8 @@ mod daze_windows;
 mod delver;
 #[path = "dread_of_night_tests.rs"]
 mod dread_of_night;
+#[path = "drown_in_the_loch_tests.rs"]
+mod drown_in_the_loch;
 #[path = "dryad_arbor_tests.rs"]
 mod dryad_arbor;
 #[path = "engineered_explosives_tests.rs"]

@@ -1,0 +1,105 @@
+[
+  {
+    "name": "neither-mode-legal",
+    "graveyards": [2, 0],
+    "opponent_permanents": ["Delver of Secrets", "Null Rod"],
+    "lead": "Lightning Bolt",
+    "candidates": [[], []],
+    "caster_life": 17
+  },
+  {
+    "name": "both-modes-counter-at-equality",
+    "graveyards": [0, 1],
+    "opponent_permanents": ["Delver of Secrets", "Grizzly Bears", "Null Rod"],
+    "lead": "Lightning Bolt",
+    "candidates": [["Lightning Bolt"], ["Delver of Secrets"]],
+    "mode": 0,
+    "target": "Lightning Bolt",
+    "target_zone": "Graveyard",
+    "caster_life": 20
+  },
+  {
+    "name": "destroy-at-zero",
+    "graveyards": [0, 0],
+    "opponent_permanents": ["Ornithopter", "Delver of Secrets", "Tormod's Crypt"],
+    "candidates": [[], ["Ornithopter"]],
+    "mode": 1,
+    "target": "Ornithopter",
+    "target_zone": "Graveyard",
+    "caster_life": 20
+  },
+  {
+    "name": "destroy-own-creature",
+    "graveyards": [2, 0],
+    "caster_permanents": ["Grizzly Bears"],
+    "opponent_permanents": ["Delver of Secrets"],
+    "candidates": [[], ["Grizzly Bears"]],
+    "mode": 1,
+    "target": "Grizzly Bears",
+    "target_zone": "Graveyard",
+    "caster_life": 20
+  },
+  {
+    "name": "counter-loses-graveyard",
+    "graveyards": [0, 1],
+    "opponent_permanents": ["Tormod's Crypt"],
+    "lead": "Lightning Bolt",
+    "candidates": [["Lightning Bolt"], []],
+    "mode": 0,
+    "target": "Lightning Bolt",
+    "target_zone": "Graveyard",
+    "crypt_response": true,
+    "caster_life": 17
+  },
+  {
+    "name": "destroy-loses-graveyard",
+    "graveyards": [0, 1],
+    "opponent_permanents": ["Delver of Secrets", "Tormod's Crypt"],
+    "candidates": [[], ["Delver of Secrets"]],
+    "mode": 1,
+    "target": "Delver of Secrets",
+    "target_zone": "Battlefield",
+    "crypt_response": true,
+    "caster_life": 20
+  },
+  {
+    "name": "counter-x-at-equality",
+    "graveyards": [0, 2],
+    "lead": "Engineered Explosives",
+    "x": 2,
+    "candidates": [["Engineered Explosives"], []],
+    "mode": 0,
+    "target": "Engineered Explosives",
+    "target_zone": "Graveyard",
+    "caster_life": 20
+  },
+  {
+    "name": "stack-x-too-large",
+    "graveyards": [0, 1],
+    "lead": "Engineered Explosives",
+    "x": 2,
+    "candidates": [[], []],
+    "caster_life": 20
+  },
+  {
+    "name": "uncounterable-spell-is-legal-target",
+    "graveyards": [0, 1],
+    "opponent_permanents": ["Hexing Squelcher"],
+    "lead": "Lightning Bolt",
+    "candidates": [["Lightning Bolt"], []],
+    "mode": 0,
+    "target": "Lightning Bolt",
+    "target_zone": "Graveyard",
+    "caster_life": 17
+  },
+  {
+    "name": "indestructible-creature-is-legal-target",
+    "graveyards": [0, 7],
+    "opponent_permanents": ["Darksteel Gargoyle"],
+    "candidates": [[], ["Darksteel Gargoyle"]],
+    "mode": 1,
+    "target": "Darksteel Gargoyle",
+    "target_zone": "Battlefield",
+    "caster_life": 20
+  }
+]

@@ -1,0 +1,62 @@
+{
+  "forge": {
+    "authored_windows": 20,
+    "differences": {},
+    "exact_matches": [
+      "both-modes-counter-at-equality-One",
+      "both-modes-counter-at-equality-Two",
+      "counter-loses-graveyard-One",
+      "counter-loses-graveyard-Two",
+      "counter-x-at-equality-One",
+      "counter-x-at-equality-Two",
+      "destroy-at-zero-One",
+      "destroy-at-zero-Two",
+      "destroy-loses-graveyard-One",
+      "destroy-loses-graveyard-Two",
+      "destroy-own-creature-One",
+      "destroy-own-creature-Two",
+      "indestructible-creature-is-legal-target-One",
+      "indestructible-creature-is-legal-target-Two",
+      "neither-mode-legal-One",
+      "neither-mode-legal-Two",
+      "stack-x-too-large-One",
+      "stack-x-too-large-Two",
+      "uncounterable-spell-is-legal-target-One",
+      "uncounterable-spell-is-legal-target-Two"
+    ],
+    "pin": "75a77f431f84c32dda05c43a44980acbaef872f0",
+    "unchanged_originals_passed": [
+      "forge.ai.simulation.SpellAbilityPickerSimulationTest#testModalSpellNoTargetsForAnyModes"
+    ]
+  },
+  "xmage": {
+    "authored_windows": 20,
+    "differences": {},
+    "exact_matches": [
+      "both-modes-counter-at-equality-One",
+      "both-modes-counter-at-equality-Two",
+      "counter-loses-graveyard-One",
+      "counter-loses-graveyard-Two",
+      "counter-x-at-equality-One",
+      "counter-x-at-equality-Two",
+      "destroy-at-zero-One",
+      "destroy-at-zero-Two",
+      "destroy-loses-graveyard-One",
+      "destroy-loses-graveyard-Two",
+      "destroy-own-creature-One",
+      "destroy-own-creature-Two",
+      "indestructible-creature-is-legal-target-One",
+      "indestructible-creature-is-legal-target-Two",
+      "neither-mode-legal-One",
+      "neither-mode-legal-Two",
+      "stack-x-too-large-One",
+      "stack-x-too-large-Two",
+      "uncounterable-spell-is-legal-target-One",
+      "uncounterable-spell-is-legal-target-Two"
+    ],
+    "pin": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+    "unchanged_originals_passed": [
+      "org.mage.test.cards.single.soi.NightSideCMCTest#insectileAbberationEngeeredExplosivesSunburstIs1Test"
+    ]
+  }
+}

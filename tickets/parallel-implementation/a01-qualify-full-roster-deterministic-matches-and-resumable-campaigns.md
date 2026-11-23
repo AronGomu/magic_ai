@@ -44,6 +44,13 @@ selected identities and brings the definition-complete roster to 322 of
 campaign qualification remain open.
 [Powder Keg validation](../../docs/coverage/c03/powder-keg/REPORT.md)
 
+Drown in the Loch supplies the last definition for two frozen Hogaak Tempo
+main decks from base `4add8a76`. The compiled catalogue covers 148 of 745
+selected identities and brings the definition-complete roster to 327 of
+1,595 variants. Whole-card review, production admission, and campaign
+qualification remain open.
+[Drown in the Loch validation](../../docs/coverage/c03/drown-in-the-loch/REPORT.md)
+
 Reverent Silence supplies the last definition for eleven frozen Hogaak Tempo
 variants from base `9ffe615f`. The compiled catalogue covers 145 of 745
 selected identities and brings the definition-complete roster to 318 of 1,595

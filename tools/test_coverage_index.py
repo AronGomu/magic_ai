@@ -32,11 +32,11 @@ class CoverageIndexTests(unittest.TestCase):
     def test_definition_membership_review_and_qualification_are_independent(self):
         report = build()
         self.assertEqual(report, build())
-        self.assertEqual(report['counts']['turn_definitions'], 191)
+        self.assertEqual(report['counts']['turn_definitions'], 192)
         # Pin the exact live catalogue membership, independently of historical receipts.
         registered = sorted(r['name'] for r in report['cards'] if r['definition_registered'])
         self.assertEqual(hashlib.sha256(json.dumps(registered, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest(),
-                          'aef14eec1b50674a098cedc0f8044905389697a1863fc82995d2bbb6601db66e')
+                         'b7eb8659aeaafa9ef4b4c043090b6f02eae26dcfb81f5abc6a064d30c87af684')
         for module in ('damage_family', 'cantrip_family', 'graveyard_lands_family',
                        'spells_tokens_family', 'interaction_family', 'combat_family',
                        'delver_family', 'brazen_borrower_family', 'chandra_family', 'bilbo_family',
@@ -160,6 +160,10 @@ class CoverageIndexTests(unittest.TestCase):
         self.assertTrue(dread['definition_registered'])
         self.assertEqual(dread['bulk_oracle_matches'], ['b431a73b-cf4c-4154-810f-82b7c6099e66'])
         self.assertFalse(dread['whole_card_or_deck_certified'])
+        drown = cards['Drown in the Loch']
+        self.assertTrue(drown['definition_registered'])
+        self.assertEqual(drown['bulk_oracle_matches'], ['0f264e5b-264e-4e97-9a8d-8ae1d6a286ce'])
+        self.assertFalse(drown['whole_card_or_deck_certified'])
         lantern = cards['Soul-Guide Lantern']
         self.assertTrue(lantern['definition_registered'])
         self.assertEqual(lantern['oracle_id'], '1b5e6560-ff2e-4475-96cb-63f64c8a86db')

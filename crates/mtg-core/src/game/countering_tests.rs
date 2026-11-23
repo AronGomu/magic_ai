@@ -223,6 +223,50 @@ fn current_stack_controller_not_owner_or_underlying_card_controller() {
     assert!(g.snapshot.stack.is_empty());
 }
 #[test]
+fn graveyard_limit_uses_the_live_stack_controller_in_both_checks() {
+    let effect = Effect::CounterSpellByControllerGraveyardSize;
+    let mut defs = definitions(effect.clone());
+    defs.insert(
+        "damage".into(),
+        Definition::Instant {
+            cost: ManaCost {
+                generic: 1,
+                ..Default::default()
+            },
+            effect: Effect::Damage { amount: 3 },
+        },
+    );
+    let mut g = game(&defs);
+    g.snapshot.mana[A.index()][Mana::Colorless.index()] = 1;
+    g.snapshot
+        .state
+        .insert("grant".into(), B, Zone::Graveyard)
+        .unwrap();
+    g.act(
+        A,
+        &Action::Cast {
+            spell: ObjectId(1),
+            target: Target::Player(B),
+            payment: [0, 0, 0, 0, 0, 1],
+        },
+    )
+    .unwrap();
+    let target = g.snapshot.stack[0].object;
+    let source = targeting::Source::spell(&defs, &g.snapshot, B, ObjectId(2));
+    let candidate = |s: &Snapshot| spell_target(&defs, s, &source, &effect, Target::Object(target));
+    assert!(!candidate(&g.snapshot));
+    g.snapshot.stack[0].controller = B;
+    assert!(candidate(&g.snapshot));
+    cast_counter(&mut g, target);
+
+    g.snapshot.stack[0].controller = A;
+    pass_pair(&mut g);
+    assert_eq!(g.snapshot.stack[0].object, target);
+    pass_pair(&mut g);
+    assert_eq!(g.snapshot.state.life, [20, 17]);
+}
+
+#[test]
 fn abilities_are_not_spells_even_for_protected_controller() {
     let defs = definitions(Effect::CounterAbility);
     let mut g = game(&defs);

@@ -127,6 +127,20 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         );
         defs.insert(
+            "Drown in the Loch".into(),
+            Definition::ModalSpell {
+                cost: ManaCost {
+                    required: [0, 1, 1, 0, 0, 0],
+                    ..Default::default()
+                },
+                timing: SpellTiming::Instant,
+                modes: vec![
+                    Effect::CounterSpellByControllerGraveyardSize,
+                    Effect::DestroyCreatureByControllerGraveyardSize,
+                ],
+            },
+        );
+        defs.insert(
             "Prismari Charm".into(),
             Definition::ModalSpell {
                 cost: ManaCost {

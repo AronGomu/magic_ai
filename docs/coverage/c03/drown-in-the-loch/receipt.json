@@ -1,0 +1,349 @@
+{
+  "authored_windows_sha256": "23d6cc795f02a99b195c9e01783d1a8516f2ef2cb19a19ba12b9e12263c08972",
+  "base_revision": "4add8a7645388ea93583684c84469721d145c92f",
+  "byte_identical_stock_rerun": {
+    "projections": 20,
+    "recordings": 26
+  },
+  "checks": {
+    "binaries": {
+      "command": "cargo build --offline --locked -p mtg-runner -p mtg-desktop --bins",
+      "exit": 0,
+      "log_sha256": "55d8aa8ab159be112c968ce1056721be91e93363ccb22722d35965c8f75e7f13"
+    },
+    "cards-policy-replay": {
+      "command": "cargo test --offline --locked -p mtg-cards -p mtg-policy -p mtg-replay --tests",
+      "exit": 0,
+      "log_sha256": "c6588dfb831d7413d79c4c6ddc25b8aee56eb170e2c6a68c7000011f8c03f644",
+      "tests": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 273
+      }
+    },
+    "catalogue-base": {
+      "command": "catalogue /var/tmp/drown-rust.fJi16t/base/target /var/tmp/drown-rust.fJi16t/base-catalogue /var/tmp/drown.r3XeEa/rust-final/base-catalogue.txt",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "catalogue-base-build": {
+      "command": "env CARGO_TARGET_DIR=/var/tmp/drown-rust.fJi16t/base/target cargo build --offline --locked --manifest-path /var/tmp/drown-rust.fJi16t/base/Cargo.toml -p mtg-cards",
+      "exit": 0,
+      "log_sha256": "d7d2efead09dbc039d821efbbcb6c165d90c3d5c7ff61722e655ce7416f8e342"
+    },
+    "catalogue-current": {
+      "command": "catalogue /var/tmp/drown.r3XeEa/target /var/tmp/drown-rust.fJi16t/current-catalogue /var/tmp/drown.r3XeEa/rust-final/current-catalogue.txt",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "catalogue-current-build": {
+      "command": "cargo build --offline --locked -p mtg-cards",
+      "exit": 0,
+      "log_sha256": "af1d2cf35aacaf94dd1c8a40bb1eb81981171b00ae7b6668106f5acb3a38e60c"
+    },
+    "clippy": {
+      "command": "cargo clippy --offline --locked --workspace --all-targets --all-features -- -D warnings",
+      "exit": 0,
+      "log_sha256": "edfe91f54783ada8b56103e8375648175c32a301a5c6464da12649ef30ee302a"
+    },
+    "coverage": {
+      "command": "env PYTHONPATH=/home/aron/.t3/worktrees/Magic_AI/t3-799b501e-48054bb2b82b0699/tools python3 -m unittest test_coverage_index test_coverage_reconcile test_c03_backlog test_selected_pool_freeze",
+      "exit": 0,
+      "log_sha256": "1b5463aff6d4c5aa0383b98a15f1d68d3865d5bedc6822cb0b095c78877e406f"
+    },
+    "desktop": {
+      "command": "cargo test --offline --locked -p mtg-desktop --features gui-tests --test decision_forms --test replay",
+      "exit": 0,
+      "log_sha256": "afb25ad8c384c4bc21bf810237d33dfda157d3ea60340267289b2714eccf14e4",
+      "tests": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 73
+      }
+    },
+    "development": {
+      "command": "python3 tools/drown-in-the-loch/validate.py preflight /var/tmp/drown.r3XeEa/rust-final /var/tmp/drown.r3XeEa/target/debug/mtg-desktop",
+      "exit": 0,
+      "log_sha256": "f49d27051ce9a9dd02a999820c968ea38b7a4a8ba6030ad5493f133907e12072"
+    },
+    "focused": {
+      "command": "focused /var/tmp/drown.r3XeEa/rust-final",
+      "exit": 0,
+      "log_sha256": "d69be231bf6bc95bf8b9a31a7d6e210c460ece7b7b141aae28603509c21d17f1",
+      "tests": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 7
+      }
+    },
+    "formatting": {
+      "command": "cargo fmt --all -- --check",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "frozen-diff": {
+      "command": "git diff --exit-code 4add8a7645388ea93583684c84469721d145c92f -- data docs/coverage docs/baselines docs/r01 tickets/parallel-implementation/selected :\\(exclude\\)docs/coverage/c03/drown-in-the-loch/\\*\\*",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "frozen-pool": {
+      "command": "python3 tools/freeze_selected_pool.py --verify data/selected-pool/frozen",
+      "exit": 0,
+      "log_sha256": "bdc8cd9729634c8da227111217797615486d5b283bbf364115396f9b884b20d7"
+    },
+    "generated-c03": {
+      "command": "python3 tools/generate_c03_backlog.py --verify",
+      "exit": 0,
+      "log_sha256": "9a34e4f2ece79c2c6a8fe4970351347b55f08998541645baf53afee2b3753367"
+    },
+    "historical-replays": {
+      "command": "cargo test --offline --locked -p mtg-runner --test bowmasters --test devour --test gust --test mill_watchers --test pashalik --test radiation --test supplier",
+      "exit": 0,
+      "log_sha256": "74e26931fdc5e57d7452af72f420bd995893cbc17a13682fd829f9ceab1678d0",
+      "tests": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 27
+      }
+    },
+    "identity": {
+      "command": "python3 tools/drown-in-the-loch/validate.py identity /var/tmp/drown.r3XeEa/rust-final/base-catalogue.txt /var/tmp/drown.r3XeEa/rust-final/current-catalogue.txt /var/tmp/drown.r3XeEa/rust-final/identity-a01.json",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "libraries": {
+      "command": "cargo test --offline --locked --workspace --lib",
+      "exit": 0,
+      "log_sha256": "ab914cf49b585dd594eec683b8565df78cb5f469cae80e12f7494923cffca11c",
+      "tests": {
+        "failed": 0,
+        "ignored": 8,
+        "passed": 753
+      }
+    },
+    "preserved-coverage": {
+      "command": "python3 tools/verify_coverage_reconcile.py --mode historical",
+      "exit": 0,
+      "log_sha256": "6aefc63ed127804265f4444669ff14ccc35f6e932d7b0cfa1207b4414165ecdb"
+    },
+    "repeat": {
+      "command": "focused /var/tmp/drown.r3XeEa/rust-final/repeat",
+      "exit": 0,
+      "log_sha256": "ae7afc95974a2fb804651bf1533141f1d8ae36a561f56844af08262cd93f1272",
+      "tests": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 7
+      }
+    },
+    "replay-readers": {
+      "command": "python3 tools/drown-in-the-loch/validate.py replays /var/tmp/drown.r3XeEa/rust-final /var/tmp/drown.r3XeEa/target/debug",
+      "exit": 0,
+      "log_sha256": "2184380ed8a7e825498d0149fc2e774d218f83e4fd2ca2a84aa7a676de40fd1a"
+    }
+  },
+  "custom_definition_replays_verified_in_session": 10,
+  "date_utc": "2026-11-23",
+  "development_variant_preflight": {
+    "3023c5c9bb59b984ca2a52984b5e97f6bb043fceab57e67fe1ba60e3cce1fea0": {
+      "development_deck_slots_validated": 2,
+      "fixture_sha256": "5ba47ae695d881f7841fb863dd76f71e7f7b389a08aa61c797f81530ab454cdd",
+      "production_play_accepted": false
+    },
+    "c0e449bd80e2f4bb80929048e569986fdac310d3d90e0365d17f65cdb9cb2e37": {
+      "development_deck_slots_validated": 2,
+      "fixture_sha256": "3d61b166d120a2fc69989d2ba192867c97ed26dfc22c5762fd2c9bc3c65f8ad2",
+      "production_play_accepted": false
+    }
+  },
+  "evidence_sha256": {
+    "REPORT.md": "9b2203de8d58ce867b2070d6c3b7c6b541ddfdeab2428a38ea365425c379d242",
+    "comparison.json": "de62721e059007acde791a6e05b0a0789b26640ad24309ad26d9178796ef4dbb",
+    "identity-a01.json": "59da8c846864dd654f034cf0d2490783881f0a967f76f496772194fcc3cfe263",
+    "raw.tar.gz": "4f20ac5e9021e6aeffdb6511b2c98ae334ad7bbafec84f0b43fae8469980b931"
+  },
+  "focus_isolation": {
+    "desktop": "In-memory egui with application-local AccessKit events, isolated runtime directories, and no host display or session sockets",
+    "native": "Headless JVMs in private archives and runtime directories",
+    "worker_and_readers": "Headless processes with private IPC and runtime directories"
+  },
+  "forge": {
+    "adapter_class_hashes_sha256": "4f25ad2d1a1ed134fbae54a22895db1ddbfe0432b94fbf63780a526bcbb1c311",
+    "build_lock": {
+      "Acquired": "2026-11-23T10:32:49Z",
+      "Queued": "2026-11-23T10:25:43Z",
+      "Released": "2026-11-23T10:33:26Z",
+      "location": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock"
+    },
+    "comparison": {
+      "authored_windows": 20,
+      "differences": {},
+      "exact_matches": [
+        "both-modes-counter-at-equality-One",
+        "both-modes-counter-at-equality-Two",
+        "counter-loses-graveyard-One",
+        "counter-loses-graveyard-Two",
+        "counter-x-at-equality-One",
+        "counter-x-at-equality-Two",
+        "destroy-at-zero-One",
+        "destroy-at-zero-Two",
+        "destroy-loses-graveyard-One",
+        "destroy-loses-graveyard-Two",
+        "destroy-own-creature-One",
+        "destroy-own-creature-Two",
+        "indestructible-creature-is-legal-target-One",
+        "indestructible-creature-is-legal-target-Two",
+        "neither-mode-legal-One",
+        "neither-mode-legal-Two",
+        "stack-x-too-large-One",
+        "stack-x-too-large-Two",
+        "uncounterable-spell-is-legal-target-One",
+        "uncounterable-spell-is-legal-target-Two"
+      ],
+      "pin": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "unchanged_originals_passed": [
+        "forge.ai.simulation.SpellAbilityPickerSimulationTest#testModalSpellNoTargetsForAnyModes"
+      ]
+    },
+    "exit": 0,
+    "inputs_sha256": "cc2624198f28eb80c38d127268544c6485e02c943f440d9857754dc04989392d",
+    "junit_reports": {
+      "TEST-TestSuite.xml": "3d9198d0d629f6683366ad0877f803b76af38ac0ee9d440bd9f0404fa5851398"
+    },
+    "native_source_hashes": {
+      "forge-game/src/main/java/forge/game/spellability/SpellAbility.java": "a77a302cc46677c8c19ad0fd359df020ff591babdfa0b86f4f8b086242bea519",
+      "forge-gui-desktop/src/test/java/forge/ai/simulation/SpellAbilityPickerSimulationTest.java": "b886c35c1cfdc7519a465389bac244fc8e53cf5e3613b2dfd9cf0e0feeacbc1e",
+      "forge-gui/res/cardsfolder/d/delver_of_secrets_insectile_aberration.txt": "f2b6dee32bcf9b9864b99856ec92a224992b746464bbbfb40e69dbd6567ac753",
+      "forge-gui/res/cardsfolder/d/drown_in_the_loch.txt": "43e268e90e9eda2a3ed2e388b3f1d0db94686ac8132fb164076f653a369da2de",
+      "forge-gui/res/cardsfolder/e/engineered_explosives.txt": "3b90c0bd7532fd7d38ec445eb150112f1a68182defb7aa138f5d764e1e83cdf0",
+      "forge-gui/res/cardsfolder/h/hexing_squelcher.txt": "4c3a71207a42d4a01b687ffb15d73ed93582176336042ef94b53d2e54bdf6791",
+      "forge-gui/res/cardsfolder/t/tormods_crypt.txt": "c3aace5bb9f743e347e79c557d947cf13c56bcdf72fe63420f6eef714d5542c0"
+    },
+    "project_revision": "b162f9516d002f22e1e9a770c83020a6fdecdfef",
+    "project_tree": "de8a378a43f22e243a95f36a403b7d177144b936",
+    "source_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+    "source_revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+    "toolchain": {
+      "java.version": [
+        "openjdk version \"27\" 2026-09-15",
+        "OpenJDK Runtime Environment (build 27)"
+      ],
+      "maven.version": [
+        "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+        "Maven home: /home/aron/Projects/Magic_AI/.tmp/toolchains/apache-maven-3.9.11"
+      ]
+    }
+  },
+  "frozen_rulebook_sha256": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+  "identity": "0f264e5b-264e-4e97-9a8d-8ae1d6a286ce",
+  "implementation_revision": "b162f9516d002f22e1e9a770c83020a6fdecdfef",
+  "implementation_tree": "de8a378a43f22e243a95f36a403b7d177144b936",
+  "oracle_source_binding": {
+    "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "object_sha256": "0dd80779a45a93f89709b4727b462441560bae292f72817edd3afead0900fbda",
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "uri": "https://api.scryfall.com/cards/eb7b9762-740b-4c1c-a411-20dbf023aea5"
+  },
+  "qualification": {
+    "a01_complete": false,
+    "live_desktop_acceptance_complete": false,
+    "production_deck_admission": false,
+    "whole_card_review_complete": false
+  },
+  "rust_binaries_sha256": {
+    "mtg-desktop": "462c0a8271b9ed3b68b387e7c4992cb6648ff887505ce764309ce04aa39b89c9",
+    "mtg-desktop-worker": "646376041dd712b5a7e6e741c568d2a4a62e55328647e0c8cc018e6098b47243",
+    "mtg-runner": "fab816871936920b16d0879d291a1e8546011010ce2c0b80e1a21668f9c588c3"
+  },
+  "rust_build_exit": 0,
+  "rust_build_lock": {
+    "Acquired": "2026-11-23T10:25:07Z",
+    "Queued": "2026-11-23T10:25:07Z",
+    "Released": "2026-11-23T10:32:49Z",
+    "location": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock"
+  },
+  "strict_replay": {
+    "checkpoints_verified": 160,
+    "desktop_inspections_verified": 26,
+    "desktop_perspectives_verified": 320,
+    "engine_source_hash": "a3e3176d493bdd914805a7635db7f2705d35f7736e584c0d9a2d656e2f57d464",
+    "recordings_verified": 26,
+    "stock_definitions_content_hash": "9f26bcc15478cff58dbd996d7c26971743f5702a64821d1223a68a0700f97b51",
+    "tampered_payloads_rejected_by_both_readers": [
+      "changed-graveyard-target",
+      "changed-mode",
+      "short-payment"
+    ]
+  },
+  "toolchain": {
+    "cargo.version": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "rustc.version": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)"
+  },
+  "xmage": {
+    "adapter_class_hashes_sha256": "1379263714c0e8b2bf7d0570c0329eb03d17e7495e655f23d5ab0e33d8959e11",
+    "build_lock": {
+      "Acquired": "2026-11-23T10:33:26Z",
+      "Queued": "2026-11-23T10:25:43Z",
+      "Released": "2026-11-23T10:34:58Z",
+      "location": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock"
+    },
+    "comparison": {
+      "authored_windows": 20,
+      "differences": {},
+      "exact_matches": [
+        "both-modes-counter-at-equality-One",
+        "both-modes-counter-at-equality-Two",
+        "counter-loses-graveyard-One",
+        "counter-loses-graveyard-Two",
+        "counter-x-at-equality-One",
+        "counter-x-at-equality-Two",
+        "destroy-at-zero-One",
+        "destroy-at-zero-Two",
+        "destroy-loses-graveyard-One",
+        "destroy-loses-graveyard-Two",
+        "destroy-own-creature-One",
+        "destroy-own-creature-Two",
+        "indestructible-creature-is-legal-target-One",
+        "indestructible-creature-is-legal-target-Two",
+        "neither-mode-legal-One",
+        "neither-mode-legal-Two",
+        "stack-x-too-large-One",
+        "stack-x-too-large-Two",
+        "uncounterable-spell-is-legal-target-One",
+        "uncounterable-spell-is-legal-target-Two"
+      ],
+      "pin": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "unchanged_originals_passed": [
+        "org.mage.test.cards.single.soi.NightSideCMCTest#insectileAbberationEngeeredExplosivesSunburstIs1Test"
+      ]
+    },
+    "exit": 0,
+    "inputs_sha256": "2333f8f200965181d0f8a53f567c4a960020f524d2891e340b8be7f7f5fb65aa",
+    "junit_reports": {
+      "TEST-org.mage.test.cards.single.soi.NightSideCMCTest.xml": "0f8956ece437f43fedb8c65b9ace4bd83a93c382b6618430120d81123980fd52",
+      "TEST-org.mage.test.magicai.MagicAiDrownInTheLochTest.xml": "782b416430a85bb42adc8ea3b989f3c6d288b154b4c206a0575df98f4a01583c"
+    },
+    "native_source_hashes": {
+      "Mage.Sets/src/mage/cards/d/DelverOfSecrets.java": "bbc458f30793cc0f4b06e690284a2f2e3318a83ca1592d8b0bdaf1e8815fd0c0",
+      "Mage.Sets/src/mage/cards/d/DrownInTheLoch.java": "4b8d04fa8f7c48a04196dfa997233700ac53e8d5aa62162419e8a884e9e9fb43",
+      "Mage.Sets/src/mage/cards/e/EngineeredExplosives.java": "7b0f950e25103061c6f5216ca13de30621005bab6ac3dc81339bf3f3e4f15cdf",
+      "Mage.Sets/src/mage/cards/h/HexingSquelcher.java": "016bc9744a2be31fa79e09e7fa51b1516c154f1169a3da2b66081cf12bb9882d",
+      "Mage.Sets/src/mage/cards/t/TormodsCrypt.java": "670b7edd334a74d23067afc46909222db4ed2c3b53c6ffffc5e80de94de53eaf",
+      "Mage.Tests/src/test/java/org/mage/test/cards/single/soi/NightSideCMCTest.java": "04a6154914566df57ef5657a704d45da19ab78227bce3407350cf87553daa361"
+    },
+    "project_revision": "b162f9516d002f22e1e9a770c83020a6fdecdfef",
+    "project_tree": "de8a378a43f22e243a95f36a403b7d177144b936",
+    "source_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+    "source_revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+    "toolchain": {
+      "java.version": [
+        "openjdk version \"27\" 2026-09-15",
+        "OpenJDK Runtime Environment (build 27)"
+      ],
+      "maven.version": [
+        "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+        "Maven home: /home/aron/Projects/Magic_AI/.tmp/toolchains/apache-maven-3.9.11"
+      ]
+    }
+  }
+}
