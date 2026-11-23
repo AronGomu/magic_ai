@@ -18,6 +18,52 @@ pub(super) fn uses_special_payment(definition: &Definition) -> bool {
     has(definition, StaticAbility::Delve) || has(definition, StaticAbility::CantSpendManaToCast)
 }
 
+pub(super) fn evoke(definition: &Definition) -> Option<AlternativeCost> {
+    definition
+        .static_abilities()?
+        .iter()
+        .find_map(|ability| match ability {
+            StaticAbility::EvokeExileColor(color) => Some(AlternativeCost::PayLifeAndExile {
+                life: 0,
+                color: *color,
+            }),
+            _ => None,
+        })
+}
+
+pub(super) fn cast_evoked(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    actor: Player,
+    spell: ObjectId,
+    payment: &CastPayment,
+) -> Result<(), Error> {
+    let definition = turns::creature_definition(defs, s, actor, spell)?;
+    let alternative = evoke(definition).ok_or(Error::Payment)?;
+    if !matches!(
+        payment,
+        CastPayment::Alternative(AlternativePayment::ExileCard { .. })
+            | CastPayment::AlternativeAndMana {
+                alternative: AlternativePayment::ExileCard { .. },
+                ..
+            }
+    ) || !continuous::printed_abilities(defs, &s.state, spell)
+    {
+        return Err(Error::Payment);
+    }
+    let choice = casting::pay_cost(
+        defs,
+        s,
+        actor,
+        spell,
+        definition.mana_cost().unwrap(),
+        Some(&alternative),
+        payment,
+    )?;
+    let object = casting::move_to_stack(defs, s, actor, spell)?;
+    turns::finish_creature_cast(defs, s, actor, object, choice)
+}
+
 pub(super) fn offer(
     defs: &Definitions,
     s: &Snapshot,
@@ -27,6 +73,17 @@ pub(super) fn offer(
 ) -> Result<(), Error> {
     let actor = prompt.actor;
     let cost = &prompt.cost;
+    if let Some(alternative) = evoke(definition)
+        && continuous::printed_abilities(defs, &s.state, prompt.spell)
+        && let Some(choice) =
+            casting::alternative_prompt(defs, s, actor, prompt.spell, &alternative)
+    {
+        let cost = spell_costs::for_spell(defs, s, actor, prompt.spell)?
+            .apply(&alternative.mana_cost())?;
+        if staged || can_pay(&cost, &prompt.available) {
+            prompt.alternative = Some(AlternativeCastOption { choice, cost });
+        }
+    }
     let has_delve = prompt.x.is_none() && cost.generic > 0 && has(definition, StaticAbility::Delve);
     prompt.delve = has_delve.then(|| delve::candidates(defs, s, actor, prompt.spell));
     if has(definition, StaticAbility::CantSpendManaToCast) {
@@ -56,6 +113,7 @@ pub(super) fn offer(
         prompt.available = [0; 6];
         prompt.convoke = Some(convoke);
     } else if !staged
+        && prompt.alternative.is_none()
         && !prompt.delve.as_ref().map_or_else(
             || can_pay(cost, &prompt.available),
             |delve| can_pay(&delve.minimum_cost(cost), &prompt.available),

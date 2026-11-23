@@ -1788,6 +1788,16 @@ pub(super) fn announce(
         Action::CastSpell { spell, payment } => {
             resolution::cast(defs, s, actor, *spell, None, &CastPayment::Mana(*payment))
         }
+        Action::CastSpellPaid { spell, payment }
+            if s.state.objects.get(spell).is_some_and(|object| {
+                matches!(
+                    s.state.faces(object).definition(defs),
+                    Definition::Creature { .. }
+                )
+            }) =>
+        {
+            creature_payment::cast_evoked(defs, s, actor, *spell, payment)
+        }
         Action::CastSpellPaid { spell, payment } => {
             resolution::cast(defs, s, actor, *spell, None, payment)
         }

@@ -225,6 +225,7 @@ pub enum StaticAbility {
     },
     Convoke,
     Delve,
+    EvokeExileColor(Color),
     CantSpendManaToCast,
     CastFromOwnGraveyard,
     /// Cast from your graveyard by paying mana and exiling other cards that

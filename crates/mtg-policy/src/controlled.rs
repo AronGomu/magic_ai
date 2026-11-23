@@ -2225,6 +2225,23 @@ impl ControlledPolicy {
                         exile,
                         payment,
                     }
+                } else if let Some(alternative) = p.alternative.as_ref().filter(|alternative| {
+                    alternative.choice == AlternativePrompt::WithoutManaCost
+                        || p.cost.mana_payment(p.available).is_none()
+                }) {
+                    let choice = first_alternative_payment(&alternative.choice)?;
+                    let payment = if alternative.cost.is_zero() {
+                        CastPayment::Alternative(choice)
+                    } else {
+                        CastPayment::AlternativeAndMana {
+                            alternative: choice,
+                            payment: allocate(&alternative.cost, p.available, budget)?,
+                        }
+                    };
+                    Action::CastSpellPaid {
+                        spell: p.spell,
+                        payment,
+                    }
                 } else if matches!(prompt, Prompt::CreatureCast(_)) {
                     let mut cast = Action::CastCreature {
                         spell: p.spell,
@@ -2260,23 +2277,6 @@ impl ControlledPolicy {
                             .unwrap();
                     }
                     cast
-                } else if let Some(alternative) = p.alternative.as_ref().filter(|alternative| {
-                    alternative.choice == AlternativePrompt::WithoutManaCost
-                        || p.cost.mana_payment(p.available).is_none()
-                }) {
-                    let choice = first_alternative_payment(&alternative.choice)?;
-                    let payment = if alternative.cost.is_zero() {
-                        CastPayment::Alternative(choice)
-                    } else {
-                        CastPayment::AlternativeAndMana {
-                            alternative: choice,
-                            payment: allocate(&alternative.cost, p.available, budget)?,
-                        }
-                    };
-                    Action::CastSpellPaid {
-                        spell: p.spell,
-                        payment,
-                    }
                 } else {
                     Action::CastSpell {
                         spell: p.spell,

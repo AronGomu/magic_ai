@@ -8,6 +8,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Price of Freedom",
         "Lava Dart",
         "Fireblast",
+        "Fury",
         "Clue Token",
         "Baleful Strix",
         "Barrowgoyf",

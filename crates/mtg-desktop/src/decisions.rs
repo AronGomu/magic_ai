@@ -1824,22 +1824,7 @@ impl Form {
                     }),
                 )
             }
-            Prompt::CreatureCast(p) if p.x.is_none() => {
-                ui.heading(format!("Cast {}", name(&names, p.spell)));
-                announce_payment(
-                    ui,
-                    match cast_form {
-                        CastForm::DuringResolution(label) => label,
-                        _ => "Cast spell",
-                    },
-                    &p.cost,
-                    Some(Action::CastCreature {
-                        spell: p.spell,
-                        payment: [0; 6],
-                    }),
-                )
-            }
-            Prompt::SpellCast(p) if p.alternative.is_some() => {
+            Prompt::CreatureCast(p) | Prompt::SpellCast(p) if p.alternative.is_some() => {
                 let alternative = p.alternative.as_ref()?;
                 ui.heading(format!("Cast {}", name(&names, p.spell)));
                 let mana_payable = matches!(cast_form, CastForm::Pooled)
@@ -1854,6 +1839,12 @@ impl Form {
                 );
                 let cost = cast_payment_cost(&p.cost, &alternative.cost, payment.as_ref());
                 let action = payment.map(|payment| match payment {
+                    CastPayment::Mana(payment) if matches!(prompt, Prompt::CreatureCast(_)) => {
+                        Action::CastCreature {
+                            spell: p.spell,
+                            payment,
+                        }
+                    }
                     CastPayment::Mana(payment) => Action::CastSpell {
                         spell: p.spell,
                         payment,
@@ -1864,6 +1855,21 @@ impl Form {
                     },
                 });
                 cast_form.finish(ui, "Cast spell", cost, action)
+            }
+            Prompt::CreatureCast(p) if p.x.is_none() => {
+                ui.heading(format!("Cast {}", name(&names, p.spell)));
+                announce_payment(
+                    ui,
+                    match cast_form {
+                        CastForm::DuringResolution(label) => label,
+                        _ => "Cast spell",
+                    },
+                    &p.cost,
+                    Some(Action::CastCreature {
+                        spell: p.spell,
+                        payment: [0; 6],
+                    }),
+                )
             }
             Prompt::CreatureCast(p) | Prompt::SpellCast(p) => {
                 let title = p.adventure.clone().unwrap_or_else(|| name(&names, p.spell));

@@ -1409,3 +1409,21 @@ regressions and all-feature workspace compilation passed. Fury still
 needs evoke, registration, and its card-specific acceptance evidence.
 The shared trigger also needs divided retargeting coverage for ability
 copies. [Engine regression](../../crates/mtg-runner/tests/divided_entry_trigger.rs)
+
+Fury now supports the normal creature cast and evoke by exiling a red
+card from hand. Both seats verified the payment, both orders of the
+damage and sacrifice triggers, damage after Fury leaves, and Torpor Orb
+suppressing both triggers. The definition has double strike and both
+printed creature subtypes. The Generalist and desktop can submit evoke
+through the shared cast payment. All-feature workspace compilation,
+four focused runner tests, nine registration checks, and four
+source-index checks passed.
+
+The compiled roster covers 246 of 745 selected identities. Fury made
+variant `84bf1a4d75eb…` definition-complete. All 362 complete variants
+passed development preflight with their full main decks and sideboards
+in both deck slots. Native comparison, Fury-specific replay and live
+client evidence, and independent whole-card review remain open.
+[Rust regression](../../crates/mtg-runner/tests/fury.rs) ·
+[Roster audit](../../artifacts/fury-integration-gVS8kv/gaps.json) ·
+[Development preflight](../../artifacts/fury-integration-gVS8kv/preflight.json)

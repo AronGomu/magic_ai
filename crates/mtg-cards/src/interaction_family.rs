@@ -34,6 +34,31 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
         defs.set_creature_subtypes(snapcaster, ["Human".into(), "Wizard".into()])
             .expect("Snapcaster Mage is a creature");
         defs.insert(
+            "Fury".into(),
+            Definition::Creature {
+                additional_types: Default::default(),
+                cost: ManaCost {
+                    generic: 3,
+                    required: [0, 0, 0, 2, 0, 0],
+                    ..Default::default()
+                },
+                stats: Stats::Fixed {
+                    power: 3,
+                    toughness: 3,
+                },
+                keywords: [Keyword::DoubleStrike].into(),
+                abilities: CreatureAbilities {
+                    static_abilities: [StaticAbility::EvokeExileColor(Color::Red)].into(),
+                    enter_triggers: vec![EntryTrigger::Targeted(
+                        Effect::DivideDamageAmongCreaturesAndPlaneswalkers { amount: 4 },
+                    )],
+                    ..Default::default()
+                },
+            },
+        );
+        defs.set_creature_subtypes("Fury", ["Elemental".into(), "Incarnation".into()])
+            .unwrap();
+        defs.insert(
             "Fireblast".into(),
             Definition::AlternativeInstant {
                 cost: ManaCost {

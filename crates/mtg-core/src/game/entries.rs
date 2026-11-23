@@ -402,6 +402,22 @@ fn commit_entries(
     zones::move_batch(defs, s, &sacrifices, Zone::Graveyard)?;
     let mut moved = Vec::with_capacity(entries.len());
     let mut entered = Vec::with_capacity(entries.len());
+    let evoked_spell = s
+        .resolving
+        .as_ref()
+        .map(|r| &r.spell)
+        .filter(|spell| {
+            matches!(spell.kind, SpellKind::Creature)
+                && matches!(
+                    &spell.cost_choice,
+                    Some(CastCostChoice::Alternative {
+                        payment: AlternativePayment::ExileCard { .. },
+                        ..
+                    })
+                )
+        })
+        .map(|spell| spell.object);
+    let mut evoked = None;
     let mut attacks = vec![];
     let mut exiled_card = false;
     for entry in entries {
@@ -420,6 +436,9 @@ fn commit_entries(
                 .insert(entry.face.clone(), entry.owner, Zone::Battlefield)
                 .map_err(|_| Error::Capacity)?,
         };
+        if evoked_spell.is_some() && evoked_spell == entry.source {
+            evoked = Some(id);
+        }
         entry.apply(&mut s.state, id);
         if let Some(source) = entry.source {
             delve::link_to_permanent(defs, s, source, id);
@@ -452,7 +471,7 @@ fn commit_entries(
     if let Some(modification) = modification {
         modification.install(&mut s.state, &entered)?;
     }
-    detect_batch(defs, s, &entered, &attacks)?;
+    detect_batch(defs, s, &entered, &attacks, evoked)?;
     if exiled_card {
         triggers::card_exiled(defs, s)?;
     }
@@ -465,7 +484,7 @@ pub(super) fn detect_entry(
     s: &mut Snapshot,
     entered: ObjectId,
 ) -> Result<(), Error> {
-    detect_batch(defs, s, &[entered], &[])
+    detect_batch(defs, s, &[entered], &[], None)
 }
 
 /// CR 603.2d: each effect adds to the number of times the original ability
@@ -516,6 +535,7 @@ fn detect_batch(
     s: &mut Snapshot,
     entered: &[ObjectId],
     attacks: &[(ObjectId, Target)],
+    evoked: Option<ObjectId>,
 ) -> Result<(), Error> {
     continuous::refresh(defs, s)?;
     for &(id, destination) in attacks {
@@ -545,6 +565,11 @@ fn detect_batch(
             | Definition::TokenCreature { abilities, .. } => abilities.enter_triggers.clone(),
             _ => vec![],
         };
+        if evoked == Some(*id) && creature_payment::evoke(definition).is_some() {
+            own.push(EntryTrigger::Instructions(vec![
+                Instruction::SacrificeSource,
+            ]));
+        }
         if let Definition::TriggeredLand {
             untapped_triggers, ..
         } = definition
