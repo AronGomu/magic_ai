@@ -1437,3 +1437,19 @@ Native comparison, live client evidence, and independent whole-card
 review remain open.
 [Standalone verification](../../artifacts/fury-replay-sFieQy/standalone.log) ·
 [Recording digests](../../artifacts/fury-replay-sFieQy/recordings.sha256)
+
+The exact frozen Izzet list completed a seed-1 development match against
+the existing frozen Hogaak Tempo list in each seat order. Hogaak won 2–0
+in both. The standalone verifier accepted both recordings. The audit
+matched both registered pools to the freeze and confirmed both seats’
+post-board submissions in each match, including Izzet’s additions of
+Fury, Fireblast, and Price of Freedom.
+
+Izzet cast Guttersnipe in both games in each order. Fury, Fireblast,
+and Lava Dart reached hand after sideboarding and were uncast. Price of
+Freedom was boarded in and did not reach hand. This evidence covers one
+development seed and its paired seats. Production admission and campaign
+qualification remain open.
+[Match log](../../artifacts/fury-variant-match-TSqP2K/match.log) ·
+[Decision witnesses](../../artifacts/fury-variant-match-TSqP2K/witnesses.jsonl) ·
+[Recording digests](../../artifacts/fury-variant-match-TSqP2K/matches.sha256)
