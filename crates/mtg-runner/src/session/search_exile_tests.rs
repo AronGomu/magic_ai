@@ -182,3 +182,180 @@ fn search_exile_transfers_private_search_and_grants_paid_play_until_the_card_lea
         }
     }
 }
+
+#[test]
+fn xmage_original_replacement_effect_uses_mystical_tutor_and_off_color_bolt() {
+    let mut defs = mtg_cards::turn_scenario_definitions();
+    defs.insert(
+        "Mystical Tutor".into(),
+        Definition::Spell {
+            cost: ManaCost {
+                required: [0, 1, 0, 0, 0, 0],
+                ..Default::default()
+            },
+            timing: SpellTiming::Instant,
+            instructions: vec![Instruction::SearchLibraryForTypesShuffleTop {
+                types: [CardType::Instant, CardType::Sorcery].into(),
+            }],
+        },
+    );
+    for agent in [Player::One, Player::Two] {
+        let searcher = agent.opponent();
+        let mut g = Fixture::from_case(
+            &defs,
+            rules::Case {
+                schema: 5,
+                flow: rules::Flow::BeginningTurns,
+                name: format!("opposition-agent-xmage-replacement-effect-{agent:?}"),
+                source: rules::Source {
+                    engine: "XMage".into(),
+                    revision: "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8".into(),
+                    file: "Mage.Tests/src/test/java/org/mage/test/cards/single/cmr/OppositionAgentTest.java".into(),
+                    method: "test_ReplacementEffect".into(),
+                    license: "MIT".into(),
+                },
+                setup: Some(Setup {
+                    active: agent,
+                    life: [20; 2],
+                    objects: vec![
+                        object(EXILER, agent, Battlefield),
+                        object("Lightning Bolt", searcher, Library),
+                        object("Mystical Tutor", searcher, Hand),
+                        object("Island", searcher, Battlefield),
+                        object("Island", agent, Battlefield),
+                    ],
+                }),
+                opening: None,
+                random_outcomes: vec![],
+                decisions: vec![],
+                assertions: vec![],
+            },
+        );
+        assert_eq!(g.view(agent).turn.unwrap().step, Step::Upkeep);
+        g.pass();
+        g.act(staged(
+            Action::CastSpell {
+                spell: Id(3),
+                payment: [0, 1, 0, 0, 0, 0],
+            },
+            vec![use_mana(4, Mana::Blue)],
+        ));
+        g.pair();
+        let Some(Prompt::Resolution(ResolutionPrompt::SearchLibrary {
+            cards,
+            seen,
+            may_decline,
+            ..
+        })) = g.0.observe(agent).unwrap().prompt
+        else {
+            panic!("expected controlled Mystical Tutor search");
+        };
+        assert!(may_decline);
+        assert_eq!((cards[0].id, seen[0].id), (Id(2), Id(2)));
+        g.act(Action::Resolve {
+            choice: ResolutionChoice::SearchLibrary { card: Some(Id(2)) },
+        });
+        for _ in 0..4 {
+            if g.view(agent).turn.unwrap().step == Step::PrecombatMain {
+                break;
+            }
+            g.pass();
+        }
+        assert_eq!(g.view(agent).turn.unwrap().step, Step::PrecombatMain);
+        let view = g.view(agent);
+        let (&bolt, _) = view.found_card_play_permissions.first_key_value().unwrap();
+        assert!(view.state.public_objects.iter().any(|card| {
+            card.card == "Lightning Bolt" && card.zone == Exile && card.id == bolt
+        }));
+        g.act(staged(
+            cast(bolt.0, Target::Player(searcher), [0, 1, 0, 0, 0, 0]),
+            vec![use_mana(5, Mana::Blue)],
+        ));
+        g.pair();
+        g.pair();
+        let view = g.view(agent);
+        assert_eq!(view.turn.unwrap().step, Step::BeginningCombat);
+        assert_eq!(view.state.life[searcher.index()], 17);
+        assert_eq!(
+            view.state
+                .public_objects
+                .iter()
+                .filter(|card| card.card == "Island" && card.tapped)
+                .count(),
+            2
+        );
+        assert_eq!(
+            view.state
+                .public_objects
+                .iter()
+                .filter(|card| card.zone == Graveyard && card.owner == searcher)
+                .count(),
+            2
+        );
+        let live = g.0.game.as_ref().unwrap();
+        let recording = live.log.finish_prepared(&live.game, &defs).unwrap();
+        rules::verify(&recording, &defs).unwrap();
+        if let Some(dir) = std::env::var_os("SEARCH_EXILE_EVIDENCE_DIR") {
+            let path = std::path::PathBuf::from(dir).join(format!("{}.json", recording.case.name));
+            std::fs::write(path, serde_json::to_vec(&recording).unwrap()).unwrap();
+        }
+    }
+}
+
+#[test]
+fn typed_tutor_exposes_its_private_window_and_rejects_ineligible_cards() {
+    let mut defs = mtg_cards::turn_scenario_definitions();
+    defs.insert(
+        TUTOR.into(),
+        Definition::Spell {
+            cost: ManaCost::default(),
+            timing: SpellTiming::Sorcery,
+            instructions: vec![Instruction::SearchLibraryForTypesShuffleTop {
+                types: [CardType::Instant, CardType::Sorcery].into(),
+            }],
+        },
+    );
+    let actor = Player::One;
+    let mut g = Fixture::new(
+        &defs,
+        "typed-tutor-reveal",
+        actor,
+        [20; 2],
+        vec![
+            object(TUTOR, actor, Hand),
+            object("Island", actor, Library),
+            object("Lightning Bolt", actor, Library),
+        ],
+    );
+    g.act(Action::CastSpell {
+        spell: Id(1),
+        payment: [0; 6],
+    });
+    g.pair();
+    let Some(Prompt::Resolution(ResolutionPrompt::SearchLibrary {
+        cards,
+        seen,
+        may_decline,
+        ..
+    })) = g.0.observe(actor).unwrap().prompt
+    else {
+        panic!("expected typed library search");
+    };
+    assert!(may_decline);
+    assert_eq!(
+        cards.iter().map(|card| card.id).collect::<Vec<_>>(),
+        [Id(3)]
+    );
+    assert_eq!(
+        seen.iter().map(|card| card.id).collect::<Vec<_>>(),
+        [Id(2), Id(3)]
+    );
+    assert!(g.0.observe(actor.opponent()).unwrap().prompt.is_none());
+    let choose = |id| Action::Resolve {
+        choice: ResolutionChoice::SearchLibrary { card: Some(Id(id)) },
+    };
+    g.reject(actor, g.0.revision, choose(2));
+    g.act(choose(3));
+    assert_eq!(g.view(actor.opponent()).revealed_cards, ["Lightning Bolt"]);
+    g.replay_to("SEARCH_EXILE_EVIDENCE_DIR");
+}

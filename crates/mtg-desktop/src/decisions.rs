@@ -3482,8 +3482,24 @@ impl Form {
                     cards: self.selected.clone(),
                 })
             }
-            ResolutionPrompt::SearchLibrary { cards, .. } => {
-                ui.heading("Search privately, shuffle, put chosen card on top");
+            ResolutionPrompt::SearchLibrary {
+                cards,
+                seen,
+                may_decline,
+                ..
+            } => {
+                ui.heading("Search library");
+                if !seen.is_empty() {
+                    ui.label("Cards seen");
+                    for card in seen {
+                        ui.label(&card.card);
+                    }
+                }
+                if *may_decline && ui.button("Find no card").clicked() {
+                    return Some(Intent::Submit(Response::Game(Action::Resolve {
+                        choice: ResolutionChoice::SearchLibrary { card: None },
+                    })));
+                }
                 let targets: Vec<_> = cards.iter().map(|c| Target::Object(c.id)).collect();
                 target(ui, &mut self.target, &targets, names);
                 self.target.and_then(|t| {

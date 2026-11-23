@@ -68,6 +68,9 @@ pub enum Instruction {
         count: usize,
     },
     SearchLibraryShuffleTop,
+    SearchLibraryForTypesShuffleTop {
+        types: BTreeSet<CardType>,
+    },
     /// Check public cast history on resolution, not when this spell was cast.
     DrawIfOpponentCastColorsThisTurn {
         colors: BTreeSet<Color>,
@@ -569,6 +572,10 @@ pub enum ResolutionPrompt {
     SearchLibrary {
         actor: Player,
         cards: Vec<PublicObject>,
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        seen: Vec<PublicObject>,
+        #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+        may_decline: bool,
     },
     Devour(DevourPrompt),
     SacrificePermanent {
@@ -851,6 +858,9 @@ enum Pending {
         count: usize,
     },
     SearchLibrary,
+    SearchLibraryForTypes {
+        types: BTreeSet<CardType>,
+    },
     SiegeCast {
         card: ObjectId,
         back_face: String,
@@ -1018,9 +1028,11 @@ impl Resolution {
                 .search_chooser
                 .or(*searcher)
                 .unwrap_or(self.spell.controller),
-            Some(Pending::SearchLibrary | Pending::SearchNameAndExile { .. }) => {
-                self.search_chooser.unwrap_or(self.spell.controller)
-            }
+            Some(
+                Pending::SearchLibrary
+                | Pending::SearchLibraryForTypes { .. }
+                | Pending::SearchNameAndExile { .. },
+            ) => self.search_chooser.unwrap_or(self.spell.controller),
             _ => self.spell.controller,
         }
     }
@@ -1328,19 +1340,33 @@ impl<'a> Game<'a> {
                 count: *count,
                 cards: hand(&self.snapshot, actor).iter().map(public).collect(),
             },
-            Pending::SearchLibrary => ResolutionPrompt::SearchLibrary {
-                actor,
-                cards: self.snapshot.turn.as_ref().ok_or(Error::Timing)?.libraries
-                    [r.spell.controller.index()]
+            pending @ (Pending::SearchLibrary | Pending::SearchLibraryForTypes { .. }) => {
+                let searcher = r.spell.controller;
+                let types = top_search_types(pending);
+                let limit = library_search::limit(self.definitions, &self.snapshot, searcher);
+                let window = self.snapshot.turn.as_ref().ok_or(Error::Timing)?.libraries
+                    [searcher.index()]
                 .iter()
-                .take(library_search::limit(
-                    self.definitions,
-                    &self.snapshot,
-                    r.spell.controller,
-                ))
-                .map(public)
-                .collect(),
-            },
+                .copied()
+                .take(limit);
+                let cards = window
+                    .clone()
+                    .filter(|&id| {
+                        matches_top_search(self.definitions, &self.snapshot.state, id, types)
+                    })
+                    .map(|id| public(&id))
+                    .collect();
+                ResolutionPrompt::SearchLibrary {
+                    actor,
+                    cards,
+                    seen: if types.is_some() {
+                        window.map(|id| public(&id)).collect()
+                    } else {
+                        vec![]
+                    },
+                    may_decline: types.is_some(),
+                }
+            }
             Pending::RevealHandDiscardNonland {
                 player,
                 exclude_creatures,
@@ -1890,7 +1916,9 @@ pub(super) fn revealed_hand(
         }
         let searcher = match resolution.pending.as_ref()? {
             Pending::SearchLand { searcher, .. } => searcher.unwrap_or(resolution.spell.controller),
-            Pending::SearchLibrary => resolution.spell.controller,
+            Pending::SearchLibrary | Pending::SearchLibraryForTypes { .. } => {
+                resolution.spell.controller
+            }
             Pending::SearchNameAndExile { player, .. }
                 if *player == resolution.spell.controller =>
             {
@@ -2109,7 +2137,10 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                 let count = count.min(hand(s, player).len());
                 (count > 0).then_some(Pending::DiscardHand { player, count })
             }
-            Some(Instruction::SearchLibraryShuffleTop) => {
+            Some(
+                instruction @ (Instruction::SearchLibraryShuffleTop
+                | Instruction::SearchLibraryForTypesShuffleTop { .. }),
+            ) => {
                 if library_search::limit(defs, s, actor) == 0
                     || s.turn.as_ref().ok_or(Error::Timing)?.libraries[actor.index()].is_empty()
                 {
@@ -2118,7 +2149,12 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                 } else {
                     s.resolving.as_mut().unwrap().search_chooser =
                         library_search::chooser(defs, s, actor);
-                    Some(Pending::SearchLibrary)
+                    Some(match instruction {
+                        Instruction::SearchLibraryForTypesShuffleTop { types } => {
+                            Pending::SearchLibraryForTypes { types }
+                        }
+                        _ => Pending::SearchLibrary,
+                    })
                 }
             }
             Some(Instruction::SpellsCantBeCounteredUntilEndOfTurn) => {
@@ -3028,24 +3064,38 @@ pub(super) fn choose(
             }
             zones::move_batch(defs, s, cards, Zone::Graveyard)?;
         }
-        (Pending::SearchLibrary, ResolutionChoice::SearchLibrary { card }) => {
+        (
+            pending @ (Pending::SearchLibrary | Pending::SearchLibraryForTypes { .. }),
+            ResolutionChoice::SearchLibrary { card },
+        ) => {
             let searcher = r.spell.controller;
-            let limit = library_search::limit(defs, s, searcher);
-            let library = &mut s.turn.as_mut().ok_or(Error::Timing)?.libraries[searcher.index()];
-            let id = card.ok_or(Error::Choice)?;
-            let position = library
-                .iter()
-                .take(limit)
-                .position(|v| *v == id)
-                .ok_or(Error::Choice)?;
-            if let Some(beneficiary) = library_search::exile_beneficiary(defs, s, searcher) {
-                library_search::exile_found_card(defs, s, id, beneficiary)?;
+            let types = top_search_types(pending);
+            if let Some(id) = *card {
+                let limit = library_search::limit(defs, s, searcher);
+                let library = &s.turn.as_ref().ok_or(Error::Timing)?.libraries[searcher.index()];
+                let position = library
+                    .iter()
+                    .take(limit)
+                    .position(|v| *v == id)
+                    .ok_or(Error::Choice)?;
+                if !matches_top_search(defs, &s.state, id, types) {
+                    return Err(Error::Choice);
+                }
+                if let Some(beneficiary) = library_search::exile_beneficiary(defs, s, searcher) {
+                    library_search::exile_found_card(defs, s, id, beneficiary)?;
+                    shuffle_library(s, searcher)?;
+                } else {
+                    if types.is_some() {
+                        s.revealed_cards.push(s.state.objects[&id].card.clone());
+                    }
+                    s.turn.as_mut().unwrap().libraries[searcher.index()].remove(position);
+                    shuffle_library(s, searcher)?;
+                    s.turn.as_mut().unwrap().libraries[searcher.index()].push_front(id);
+                }
+            } else if types.is_some() {
                 shuffle_library(s, searcher)?;
             } else {
-                let library = &mut s.turn.as_mut().unwrap().libraries[searcher.index()];
-                library.remove(position);
-                shuffle_library(s, searcher)?;
-                s.turn.as_mut().unwrap().libraries[searcher.index()].push_front(id);
+                return Err(Error::Choice);
             }
         }
         (
@@ -3664,6 +3714,22 @@ pub(super) fn choose(
     } else {
         advance(defs, s)
     }
+}
+
+fn top_search_types(pending: &Pending) -> Option<&BTreeSet<CardType>> {
+    match pending {
+        Pending::SearchLibraryForTypes { types } => Some(types),
+        _ => None,
+    }
+}
+
+fn matches_top_search(
+    defs: &Definitions,
+    state: &State,
+    card: ObjectId,
+    types: Option<&BTreeSet<CardType>>,
+) -> bool {
+    types.is_none_or(|types| !types.is_disjoint(&continuous::types(defs, state, card)))
 }
 
 pub(super) fn shuffle_library(s: &mut Snapshot, actor: Player) -> Result<(), Error> {

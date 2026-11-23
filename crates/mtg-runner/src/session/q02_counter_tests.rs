@@ -267,9 +267,14 @@ impl<'a> Fixture<'a> {
 
     fn from_case_with_config(defs: &'a Definitions, case: rules::Case, config: Config) -> Self {
         let mut session = Session::development(config, defs, [Control::Human; 2]).unwrap();
-        let game =
-            Game::with_turns_and_random(defs, case.setup.as_ref().unwrap(), &case.random_outcomes)
-                .unwrap();
+        let setup = case.setup.as_ref().unwrap();
+        let game = match case.flow {
+            rules::Flow::BeginningTurns => {
+                Game::with_beginning_turns(defs, setup, &case.random_outcomes)
+            }
+            _ => Game::with_turns_and_random(defs, setup, &case.random_outcomes),
+        }
+        .unwrap();
         session.game = Some(ActiveGame {
             log: GameLog::new(case, &game).unwrap(),
             game,
