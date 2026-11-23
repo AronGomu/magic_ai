@@ -68,6 +68,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Boggart Bog",
         "Infernal Contract",
         "Sudden Impact",
+        "Weather the Storm",
         "Witch-Blessed Meadow",
         "Thalia, Guardian of Thraben",
         "Wastes",

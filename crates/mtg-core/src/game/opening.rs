@@ -156,6 +156,7 @@ impl<'a> Game<'a> {
                         | Definition::AlternativeInstant { .. }
                         | Definition::TargetedSpellWithAlternative { .. }
                         | Definition::Spell { .. }
+                        | Definition::StormSpell { .. }
                         | Definition::AlternativeSpell { .. }
                         | Definition::VariableSpell { .. }
                         | Definition::SpellWithLifeCostX { .. }

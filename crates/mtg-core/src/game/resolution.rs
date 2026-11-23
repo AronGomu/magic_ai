@@ -1797,6 +1797,7 @@ fn spell_definition<'a>(
             Ok((turns::creature_definition(defs, s, actor, id)?, None))
         }
         Definition::Spell { timing, .. }
+        | Definition::StormSpell { timing, .. }
         | Definition::AlternativeSpell { timing, .. }
         | Definition::VariableSpell { timing, .. }
         | Definition::SpellWithLifeCostX { timing, .. } => {
@@ -1887,6 +1888,7 @@ pub(super) fn cast(
         controller: actor,
         kind: match definition {
             Definition::Spell { instructions, .. }
+            | Definition::StormSpell { instructions, .. }
             | Definition::AlternativeSpell { instructions, .. }
             | Definition::VariableSpell { instructions, .. }
             | Definition::SpellWithLifeCostX { instructions, .. } => SpellKind::Instructions {
@@ -2584,13 +2586,27 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                         .cloned()
                         .map(Box::new)
                         .unwrap_or(original);
-                    stack_copy::single_target(&original.kind).ok_or(Error::Choice)?;
-                    Some(Pending::CopyTarget {
-                        original,
-                        card,
-                        remaining: count,
-                        optional_chooser: None,
-                    })
+                    if matches!(original.kind, SpellKind::Instructions { .. }) {
+                        for _ in 0..count {
+                            stack_copy::place(
+                                defs,
+                                s,
+                                actor,
+                                &original,
+                                &card,
+                                stack_copy::NewTargets::Keep,
+                            )?;
+                        }
+                        None
+                    } else {
+                        stack_copy::single_target(&original.kind).ok_or(Error::Choice)?;
+                        Some(Pending::CopyTarget {
+                            original,
+                            card,
+                            remaining: count,
+                            optional_chooser: None,
+                        })
+                    }
                 }
             }
             Some(Instruction::CopyCardAndMayCast {

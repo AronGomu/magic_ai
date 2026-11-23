@@ -66,6 +66,7 @@ pub(super) fn template<'a>(
                     | Definition::SplitSpell { .. }
                     | Definition::DividedCreatureDamage { .. }
                     | Definition::Spell { .. }
+                    | Definition::StormSpell { .. }
                     | Definition::AlternativeSpell { .. }
                     | Definition::VariableSpell { .. }
                     | Definition::SpellWithLifeCostX { .. }

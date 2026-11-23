@@ -123,6 +123,18 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         );
         defs.insert(
+            "Weather the Storm".into(),
+            Definition::StormSpell {
+                cost: ManaCost {
+                    generic: 1,
+                    required: [0, 0, 0, 0, 1, 0],
+                    ..Default::default()
+                },
+                timing: SpellTiming::Instant,
+                instructions: vec![Instruction::GainLife { amount: 3 }],
+            },
+        );
+        defs.insert(
             "Sudden Impact".into(),
             Definition::Instant {
                 cost: ManaCost {

@@ -82,3 +82,57 @@ fn infernal_contract_draws_four_and_rounds_life_loss_up() {
         }
     }
 }
+
+#[test]
+fn weather_the_storm_copies_once_for_each_prior_cast_in_both_seats() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    for actor in [Player::One, Player::Two] {
+        let opponent = actor.opponent();
+        let mut game = Fixture::new(
+            &defs,
+            &format!("weather-the-storm-{actor:?}"),
+            actor,
+            [20; 2],
+            vec![
+                object("Weather the Storm", actor, Hand),
+                object("Forest", actor, Battlefield),
+                object("Forest", actor, Battlefield),
+                object(BOLT, actor, Hand),
+                object("Mountain", actor, Battlefield),
+                object(BOLT, opponent, Hand),
+                object("Mountain", opponent, Battlefield),
+            ],
+        );
+        game.act(staged(
+            cast(4, Target::Player(opponent), RED),
+            vec![use_mana(5, Mana::Red)],
+        ));
+        game.pair();
+        game.pass();
+        game.act(staged(
+            cast(6, Target::Player(actor), RED),
+            vec![use_mana(7, Mana::Red)],
+        ));
+        game.pair();
+        game.act(staged(
+            Action::CastSpell {
+                spell: Id(1),
+                payment: [0, 0, 0, 0, 2, 0],
+            },
+            vec![use_mana(2, Mana::Green), use_mana(3, Mana::Green)],
+        ));
+        assert_eq!(game.view(actor).stack.len(), 2);
+        assert!(game.view(actor).stack[1].kind.is_ability());
+        game.pair();
+        assert_eq!(game.view(actor).stack.len(), 3);
+        for expected in [20, 23, 26] {
+            game.pair();
+            assert_eq!(game.view(actor).state.life[actor.index()], expected);
+        }
+        let view = game.view(actor);
+        assert!(view.stack.is_empty());
+        assert_eq!(view.state.life[opponent.index()], 17);
+        assert_eq!(public(&view, "Weather the Storm", Graveyard), 1);
+        game.replay_to("WEATHER_THE_STORM_EVIDENCE_DIR");
+    }
+}

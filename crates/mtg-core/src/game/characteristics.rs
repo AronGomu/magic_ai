@@ -237,6 +237,7 @@ impl Definition {
             | Self::AlternativeInstant { cost, .. }
             | Self::TargetedSpellWithAlternative { cost, .. }
             | Self::Spell { cost, .. }
+            | Self::StormSpell { cost, .. }
             | Self::AlternativeSpell { cost, .. }
             | Self::VariableSpell { cost, .. }
             | Self::SpellWithLifeCostX { cost, .. }
@@ -450,6 +451,7 @@ pub(super) fn card_types(def: &Definition) -> BTreeSet<CardType> {
         Definition::ReplicateSpell { timing, .. }
         | Definition::DividedCreatureDamage { timing, .. }
         | Definition::Spell { timing, .. }
+        | Definition::StormSpell { timing, .. }
         | Definition::AlternativeSpell { timing, .. }
         | Definition::VariableSpell { timing, .. }
         | Definition::SpellWithLifeCostX { timing, .. }

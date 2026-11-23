@@ -682,6 +682,11 @@ pub enum Definition {
         tapped_token: String,
     },
     /// A targeted instant or sorcery with one printed instance of storm.
+    StormSpell {
+        cost: ManaCost,
+        timing: SpellTiming,
+        instructions: Vec<Instruction>,
+    },
     TargetedStormSpell {
         cost: ManaCost,
         timing: SpellTiming,
@@ -2244,6 +2249,7 @@ impl<'a> Game<'a> {
                     }
                 }
                 Definition::Spell { .. }
+                | Definition::StormSpell { .. }
                 | Definition::AlternativeSpell { .. }
                 | Definition::VariableSpell { .. }
                 | Definition::SpellWithLifeCostX { .. }

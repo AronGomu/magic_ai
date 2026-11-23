@@ -539,8 +539,10 @@ pub(super) fn spell_cast(
         queue(s, source, source_card, controller, instructions)?;
     }
     let card = &s.state.objects[&spell].card;
-    if matches!(defs[card], Definition::TargetedStormSpell { .. })
-        && continuous::printed_abilities(defs, &s.state, spell)
+    if matches!(
+        defs[card],
+        Definition::TargetedStormSpell { .. } | Definition::StormSpell { .. }
+    ) && continuous::printed_abilities(defs, &s.state, spell)
     {
         let count = if let Some(turn) = &s.turn {
             // Use both seats' casts and exclude this cast. A response to the
