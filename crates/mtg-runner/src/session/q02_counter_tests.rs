@@ -939,3 +939,6 @@ fn last_life_will_is_a_human_option_but_the_bot_uses_mana_or_passes() {
     assert!(g.game().decision_actor().is_none());
     g.replay();
 }
+
+#[path = "lilianas_defeat_tests.rs"]
+mod lilianas_defeat;

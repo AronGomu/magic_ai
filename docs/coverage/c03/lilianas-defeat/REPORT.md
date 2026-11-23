@@ -28,6 +28,23 @@ The two affected variants are
 `8141c6e9b460ab75919d51b2249ead6462917196ddd04c4745d9efb69dab4d1f`.
 Frozen admission still records zero accepted variants.
 
-Paired-seat Session and replay artifacts, pinned native comparisons,
-independent review, installed-client checks, production admission, and
-campaign qualification remain open.
+The Session test uses the registered sorcery and a fixture-local Liliana
+planeswalker. It casts from both seats with staged Swamp mana, rejects an
+off-color creature, blue funding, and the wrong seat without mutation,
+and checks the resulting graveyard and life totals for both viewers.
+Four strict recordings verified and reproduced byte for byte on rerun.
+
+```sh
+mkdir -p artifacts/lilianas-defeat-replays
+LILIANAS_DEFEAT_EVIDENCE_DIR="$PWD/artifacts/lilianas-defeat-replays" \
+  flock "$(git rev-parse --git-common-dir)/magic-ai-serial-build.lock" \
+  cargo test --locked --offline -p mtg-runner --lib lilianas_defeat
+```
+
+The recordings, checksums, and passing log are under
+`artifacts/lilianas-defeat-session-grXrDM`. The initial compile failure
+from reading the card name directly from a stack entry is preserved under
+`artifacts/lilianas-defeat-session-mVHSqt`.
+
+Pinned native comparisons, independent review, installed-client checks,
+production admission, and campaign qualification remain open.
