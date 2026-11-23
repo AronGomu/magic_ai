@@ -978,3 +978,6 @@ mod supreme_verdict;
 
 #[path = "ruination_tests.rs"]
 mod ruination;
+
+#[path = "selected_basics_tests.rs"]
+mod selected_basics;

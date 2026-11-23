@@ -427,10 +427,19 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
         defs.mark_legendary("Isamaru, Hound of Konda")
             .expect("Isamaru is a permanent");
 
+        defs.insert(
+            "Wastes".into(),
+            Definition::BasicLand {
+                mana: Mana::Colorless,
+            },
+        );
         for (name, mana) in [
             ("Snow-Covered Island", Mana::Blue),
             ("Snow-Covered Mountain", Mana::Red),
             ("Snow-Covered Swamp", Mana::Black),
+            ("Snow-Covered Plains", Mana::White),
+            ("Snow-Covered Forest", Mana::Green),
+            ("Snow-Covered Wastes", Mana::Colorless),
         ] {
             defs.insert(name.into(), Definition::BasicLand { mana });
             defs.mark_snow(name).expect("registered Snow basic");
