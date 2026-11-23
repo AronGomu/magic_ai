@@ -29,5 +29,8 @@ variants with complete definitions, up by three. Frozen production
 admission still records zero accepted variants. The validation logs,
 recordings, and roster audit are under `artifacts/ashiok-dream-render-hzO2sC`.
 
+The [frozen-pool development run](FROZEN_DEVELOPMENT.md) records worker
+startup for all three exact variants and a verified three-game match.
+
 Pinned native comparisons, desktop acceptance, independent review,
 production admission, and campaign qualification remain open.
