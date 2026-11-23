@@ -129,3 +129,45 @@ fn reanimate_uses_graveyard_mana_value_and_caster_control() {
         }
     }
 }
+
+#[test]
+fn reanimate_does_not_charge_life_when_its_target_is_exiled_in_response() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    for caster in [Player::One, Player::Two] {
+        let opponent = caster.opponent();
+        let mut game = Fixture::new(
+            &defs,
+            &format!("reanimate-crypt-response-{caster:?}"),
+            caster,
+            [20; 2],
+            vec![
+                object("Reanimate", caster, Hand),
+                object("Swamp", caster, Battlefield),
+                object("Baleful Strix", opponent, Graveyard),
+                object("Tormod's Crypt", opponent, Battlefield),
+                object("Island", caster, Library),
+            ],
+        );
+        game.act(staged(
+            cast(1, Target::Object(Id(3)), [0, 0, 1, 0, 0, 0]),
+            vec![use_mana(2, Mana::Black)],
+        ));
+        game.pass();
+        game.act(Action::ActivateArtifact {
+            source: Id(4),
+            target: opponent,
+        });
+        game.pair();
+        let view = game.view(caster);
+        assert_eq!(view.stack.len(), 1);
+        assert_eq!(public(&view, "Baleful Strix", Exile), 1);
+        game.pair();
+        let view = game.view(caster);
+        assert!(view.stack.is_empty());
+        assert_eq!(public(&view, "Reanimate", Graveyard), 1);
+        assert_eq!(public(&view, "Baleful Strix", Exile), 1);
+        assert_eq!(view.state.life, [20; 2]);
+        assert_eq!(view.state.library_sizes[caster.index()], 1);
+        game.replay_to("REANIMATE_EVIDENCE_DIR");
+    }
+}
