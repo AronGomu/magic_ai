@@ -584,6 +584,7 @@ impl Game<'_> {
             let options = mode_targets(self.definitions, &self.snapshot, &source, effect);
             if options.count.minimum <= options.count.maximum
                 && options.candidates.len() >= options.count.minimum
+                && mode_targets_available(effect, &options.candidates)
             {
                 if can_choose_more {
                     targets.insert(index, options);
@@ -908,6 +909,10 @@ fn modal_target_count(effect: &Effect) -> TargetCount {
             minimum: 0,
             maximum: 0,
         },
+        Effect::GiveControlOfPermanent => TargetCount {
+            minimum: 2,
+            maximum: 2,
+        },
         Effect::DamageEachTarget {
             maximum_targets, ..
         } => TargetCount {
@@ -916,6 +921,24 @@ fn modal_target_count(effect: &Effect) -> TargetCount {
         },
         _ => TargetCount::default(),
     }
+}
+
+fn mode_targets_available(effect: &Effect, candidates: &[Target]) -> bool {
+    !matches!(effect, Effect::GiveControlOfPermanent)
+        || (candidates
+            .iter()
+            .any(|target| matches!(target, Target::Player(_)))
+            && candidates
+                .iter()
+                .any(|target| matches!(target, Target::Object(_))))
+}
+
+pub(super) fn mode_target_shape(effect: &Effect, targets: &[Target]) -> bool {
+    !matches!(effect, Effect::GiveControlOfPermanent)
+        || matches!(
+            targets,
+            [Target::Player(_), Target::Object(_)] | [Target::Object(_), Target::Player(_)]
+        )
 }
 
 fn cast_modes<'a>(
@@ -943,6 +966,7 @@ fn cast_modes<'a>(
         let effect = effects.get(index).ok_or(Error::Mode)?;
         let mut seen = BTreeSet::new();
         if !modal_target_count(effect).allows(targets.len())
+            || !mode_target_shape(effect, targets)
             || targets.iter().any(|&target| {
                 !seen.insert(target) || !spell_target(defs, s, &source, effect, target)
             })
@@ -968,6 +992,13 @@ fn cast_modes<'a>(
             targets,
         } = modes.pop().unwrap();
         match effect {
+            Effect::GiveControlOfPermanent => SpellKind::Modes {
+                modes: vec![AnnouncedMode {
+                    index: mode,
+                    effect,
+                    targets,
+                }],
+            },
             Effect::DamageEachTarget { amount, .. } => SpellKind::ModalDamage {
                 mode,
                 targets,
@@ -1018,6 +1049,17 @@ fn cast_modes<'a>(
 
 pub(super) fn mode_instructions(effect: &Effect, targets: &[Target]) -> Option<Vec<Instruction>> {
     Some(match (effect, targets) {
+        (
+            Effect::GiveControlOfPermanent,
+            [Target::Player(player), Target::Object(permanent)]
+            | [Target::Object(permanent), Target::Player(player)],
+        ) => {
+            vec![Instruction::GiveControl {
+                player: *player,
+                permanent: *permanent,
+            }]
+        }
+        (Effect::GiveControlOfPermanent, _) => vec![],
         (Effect::ReturnNonlandPermanent, [Target::Object(target)]) => {
             vec![Instruction::ReturnPermanentToHand { target: *target }]
         }

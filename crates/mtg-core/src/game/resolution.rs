@@ -174,6 +174,10 @@ pub enum Instruction {
     Mill {
         count: usize,
     },
+    GiveControl {
+        player: Player,
+        permanent: ObjectId,
+    },
     SacrificeSource,
     ExileAllGraveyards,
     ReturnOwnedArtifacts {
@@ -1654,7 +1658,15 @@ impl<'a> Game<'a> {
                                 );
                                 mode.targets.iter().map(move |&original| ModeCopyTarget {
                                     original,
-                                    candidates: candidates.clone(),
+                                    candidates: candidates
+                                        .iter()
+                                        .copied()
+                                        .filter(|candidate| {
+                                            !matches!(mode.effect, Effect::GiveControlOfPermanent)
+                                                || std::mem::discriminant(candidate)
+                                                    == std::mem::discriminant(&original)
+                                        })
+                                        .collect(),
                                 })
                             })
                             .collect(),
@@ -2265,6 +2277,13 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                     .map(|object| object.id)
                     .collect::<Vec<_>>();
                 zones::move_batch(defs, s, &artifacts, Zone::Hand)?;
+                None
+            }
+            Some(Instruction::GiveControl { player, permanent }) => {
+                let source = s.resolving.as_ref().unwrap().spell.object;
+                if !control::gain_from(s, permanent, player, source) {
+                    return Err(Error::Capacity);
+                }
                 None
             }
             Some(Instruction::SacrificeSource) => {

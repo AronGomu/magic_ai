@@ -183,8 +183,7 @@ fn search_exile_transfers_private_search_and_grants_paid_play_until_the_card_lea
     }
 }
 
-#[test]
-fn xmage_original_replacement_effect_uses_mystical_tutor_and_off_color_bolt() {
+fn original_definitions() -> Definitions {
     let mut defs = mtg_cards::turn_scenario_definitions();
     defs.insert(
         "Mystical Tutor".into(),
@@ -199,6 +198,24 @@ fn xmage_original_replacement_effect_uses_mystical_tutor_and_off_color_bolt() {
             }],
         },
     );
+    defs.insert(
+        "Donate".into(),
+        Definition::ModalSpell {
+            cost: ManaCost {
+                generic: 2,
+                required: [0, 1, 0, 0, 0, 0],
+                ..Default::default()
+            },
+            timing: SpellTiming::Sorcery,
+            modes: vec![Effect::GiveControlOfPermanent],
+        },
+    );
+    defs
+}
+
+#[test]
+fn xmage_original_replacement_effect_uses_mystical_tutor_and_off_color_bolt() {
+    let defs = original_definitions();
     for agent in [Player::One, Player::Two] {
         let searcher = agent.opponent();
         let mut g = Fixture::from_case(
@@ -358,4 +375,156 @@ fn typed_tutor_exposes_its_private_window_and_rejects_ineligible_cards() {
     g.act(choose(3));
     assert_eq!(g.view(actor.opponent()).revealed_cards, ["Lightning Bolt"]);
     g.replay_to("SEARCH_EXILE_EVIDENCE_DIR");
+}
+
+fn original_advance_to(g: &mut Fixture<'_>, step: Step) {
+    for _ in 0..40 {
+        let actor = g.game().decision_actor().unwrap();
+        if g.view(actor).turn.unwrap().step == step {
+            return;
+        }
+        match g.0.observe(actor).unwrap().prompt.unwrap() {
+            Prompt::Priority(_) => g.pass(),
+            Prompt::Turn(TurnPrompt::Attackers(_)) => {
+                g.act(Action::DeclareAttackers { attackers: vec![] });
+            }
+            prompt => panic!("unexpected original checkpoint prompt: {prompt:?}"),
+        }
+    }
+    panic!("did not reach {step:?}");
+}
+
+#[test]
+fn xmage_original_donate_keeps_the_exile_permission_with_the_original_controller() {
+    let defs = original_definitions();
+    for agent in [Player::One, Player::Two] {
+        let searcher = agent.opponent();
+        let mut g = Fixture::from_case(
+            &defs,
+            rules::Case {
+                schema: 5,
+                flow: rules::Flow::BeginningTurns,
+                name: format!("opposition-agent-xmage-donate-{agent:?}"),
+                source: rules::Source {
+                    engine: "XMage".into(),
+                    revision: "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8".into(),
+                    file: "Mage.Tests/src/test/java/org/mage/test/cards/single/cmr/OppositionAgentTest.java".into(),
+                    method: "test_DonateAgentAfter".into(),
+                    license: "MIT".into(),
+                },
+                setup: Some(Setup {
+                    active: agent,
+                    life: [20; 2],
+                    objects: [
+                        object(EXILER, agent, Battlefield),
+                        object("Donate", agent, Hand),
+                        object("Lightning Bolt", searcher, Library),
+                        object("Mystical Tutor", searcher, Hand),
+                        object("Island", searcher, Battlefield),
+                        object("Island", searcher, Battlefield),
+                    ].into_iter().chain((0..4).map(|_| object("Tropical Island", agent, Battlefield))).collect(),
+                }),
+                opening: None,
+                random_outcomes: vec![],
+                decisions: vec![],
+                assertions: vec![],
+            },
+        );
+        assert_eq!(g.view(agent).turn.unwrap().step, Step::Upkeep);
+        g.pass();
+        g.act(staged(
+            Action::CastSpell {
+                spell: Id(4),
+                payment: [0, 1, 0, 0, 0, 0],
+            },
+            vec![use_mana(5, Mana::Blue)],
+        ));
+        g.pair();
+        g.act(Action::Resolve {
+            choice: ResolutionChoice::SearchLibrary { card: Some(Id(3)) },
+        });
+        original_advance_to(&mut g, Step::PrecombatMain);
+        let view = g.view(agent);
+        let (&bolt, &beneficiary) = view.found_card_play_permissions.first_key_value().unwrap();
+        assert_eq!(beneficiary, agent);
+        let donate = |targets| {
+            staged(
+                Action::CastModeWithTargets {
+                    spell: Id(2),
+                    mode: 0,
+                    targets,
+                    payment: [0, 3, 0, 0, 0, 0],
+                },
+                (7..=9).map(|land| use_mana(land, Mana::Blue)).collect(),
+            )
+        };
+        g.reject(
+            agent,
+            g.0.revision,
+            donate(vec![Target::Player(agent), Target::Player(searcher)]),
+        );
+        g.reject(
+            agent,
+            g.0.revision,
+            donate(vec![Target::Player(searcher), Target::Object(Id(6))]),
+        );
+        g.act(donate(vec![
+            Target::Player(searcher),
+            Target::Object(Id(1)),
+        ]));
+        g.pair();
+        original_advance_to(&mut g, Step::PostcombatMain);
+        let view = g.view(agent);
+        assert_eq!(view.characteristics[&Id(1)].controller, searcher);
+        assert_eq!(view.found_card_play_permissions.get(&bolt), Some(&agent));
+        assert!(
+            g.game()
+                .priority_prompt_for_payment(agent, true)
+                .unwrap()
+                .spells
+                .contains(&bolt)
+        );
+        g.pass();
+        assert!(
+            !g.game()
+                .priority_prompt_for_payment(searcher, true)
+                .unwrap()
+                .spells
+                .contains(&bolt)
+        );
+        original_advance_to(&mut g, Step::End);
+        g.act(staged(
+            cast(bolt.0, Target::Player(searcher), [0, 1, 0, 0, 0, 0]),
+            vec![use_mana(10, Mana::Blue)],
+        ));
+        g.pair();
+        let view = g.view(agent);
+        assert_eq!(view.state.life[searcher.index()], 17);
+        for (card, count) in [("Island", 1), ("Tropical Island", 4)] {
+            assert_eq!(
+                view.state
+                    .public_objects
+                    .iter()
+                    .filter(|o| o.card == card && o.tapped)
+                    .count(),
+                count
+            );
+        }
+        assert_eq!(
+            view.state
+                .public_objects
+                .iter()
+                .filter(|card| card.zone == Graveyard && card.owner == searcher)
+                .count(),
+            2
+        );
+        assert!(view.found_card_play_permissions.is_empty());
+        let live = g.0.game.as_ref().unwrap();
+        let recording = live.log.finish_prepared(&live.game, &defs).unwrap();
+        rules::verify(&recording, &defs).unwrap();
+        if let Some(dir) = std::env::var_os("SEARCH_EXILE_EVIDENCE_DIR") {
+            let path = std::path::PathBuf::from(dir).join(format!("{}.json", recording.case.name));
+            std::fs::write(path, serde_json::to_vec(&recording).unwrap()).unwrap();
+        }
+    }
 }

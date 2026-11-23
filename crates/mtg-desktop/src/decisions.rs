@@ -2576,6 +2576,7 @@ fn cast_payment_cost(
 
 fn effect_name(effect: &Effect) -> String {
     match effect {
+        Effect::GiveControlOfPermanent => "Give a permanent you control to a target player".into(),
         Effect::CounterSpellByControllerGraveyardSize => {
             "Counter target spell with mana value up to the number of cards in its controller's graveyard".into()
         }

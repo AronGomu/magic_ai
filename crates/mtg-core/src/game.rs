@@ -241,6 +241,7 @@ pub enum Effect {
     },
     /// A targeted source ability; control changes preserve battlefield identity.
     GainControlOfSource,
+    GiveControlOfPermanent,
     /// Gain control of a battlefield permanent indefinitely. Any listed type qualifies.
     GainControlOfPermanent {
         types: BTreeSet<CardType>,
@@ -2811,6 +2812,9 @@ impl<'a> Game<'a> {
                                             link,
                                         )?;
                                     }
+                                    Effect::GiveControlOfPermanent => {
+                                        unreachable!("resolved through the paired targets")
+                                    }
                                     Effect::GainControlOfSource => {
                                         let Target::Player(player) = target else {
                                             unreachable!()
@@ -3412,6 +3416,11 @@ fn spell_target(
                 | Effect::RevealOpponentHandDiscardNoncreatureNonland,
                 Target::Player(player),
             ) => player != source.controller,
+            (Effect::GiveControlOfPermanent, Target::Object(id)) => {
+                s.state.objects.get(&id).is_some_and(|o| {
+                    o.zone == Zone::Battlefield && o.controller == source.controller
+                })
+            }
             (Effect::CopyPermanentToSource { .. }, Target::Object(target)) => {
                 source
                     .object
@@ -3581,7 +3590,8 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
             matches!(target, Target::Object(id)
             if s.state.objects.get(&id).is_some_and(|o| o.zone == Zone::Graveyard && o.is_card()))
         }
-        Effect::TargetPlayerDiscard { .. }
+        Effect::GiveControlOfPermanent
+        | Effect::TargetPlayerDiscard { .. }
         | Effect::TargetPlayerSacrifices { .. }
         | Effect::LookAndDelayedDraw { .. }
         | Effect::LookAtRandomHandCardAndDelayedDraw { .. }

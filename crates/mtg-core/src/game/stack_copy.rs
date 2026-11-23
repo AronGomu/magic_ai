@@ -235,6 +235,9 @@ pub(super) fn place(
                         return Err(Error::Target);
                     }
                 }
+                if !casting::mode_target_shape(&mode.effect, &mode.targets) {
+                    return Err(Error::Target);
+                }
             }
         }
         (

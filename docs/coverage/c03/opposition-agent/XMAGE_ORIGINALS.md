@@ -29,8 +29,25 @@ Run `cargo test --locked --offline -p mtg-runner --lib search_exile`
 under the shared build lock. Set `SEARCH_EXILE_EVIDENCE_DIR` to an existing
 directory to export the strict recordings.
 
-The Donate original still needs a Rust translation with both printed
-targets and its precise control-transfer assertions. The other class uses
-Buried Alive and additional control-during-resolution cases. Fresh Forge
-comparisons, combined-zone search boundaries, independent whole-card review,
-live desktop acceptance, production admission, and A01 campaigns remain open.
+## Donate translation
+
+Project base revision `0f688cc0`. The printed Donate companion uses a
+player target and a permanent target controlled by the caster. The target
+pair is validated at announcement. The transfer resolves only while both
+targets remain legal. The permanent retains its battlefield identity and
+owner.
+
+The Rust recording of `OppositionAgentTest.test_DonateAgentAfter`
+reproduces the first-turn upkeep tutor, the precombat Donate, both
+postcombat permission checks, and the end-step Bolt in both seats.
+Donate changes Agent's controller while the exiled Bolt remains playable
+only by the original search controller. The target finishes at 17 life,
+with one Island and all four Tropical Islands tapped and both the
+searcher's spell cards in their graveyard. The Rust recording stops after
+the Bolt resolves in the end step. XMage stops at cleanup, which the
+Rust engine advances through without a separate decision in this case.
+
+The other class uses Buried Alive and additional control-during-resolution
+cases. Fresh Forge comparisons, combined-zone search boundaries, independent
+whole-card review, live desktop acceptance, production admission, and A01
+campaigns remain open.
