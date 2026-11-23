@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check definition-complete frozen deck pools with the compiled development runner."""
+"""Check definition-complete frozen deck pools with the compiled runner."""
 
 import argparse
 import hashlib
@@ -19,7 +19,11 @@ def digest(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("runner", type=Path)
-    runner = parser.parse_args().runner.resolve()
+    parser.add_argument("--catalogue", type=Path, help="catalogue for qualified match preflight")
+    args = parser.parse_args()
+    runner = args.runner.resolve()
+    catalogue = args.catalogue.resolve() if args.catalogue else None
+    catalogue_hash = digest(catalogue) if catalogue else None
     pool_path = FROZEN / "pool.json"
     admission_path = FROZEN / "admission.json"
     input_paths = (pool_path, admission_path)
@@ -57,8 +61,10 @@ def main():
             }
             data = (json.dumps(config, sort_keys=True) + "\n").encode()
             config_path.write_bytes(data)
-            process = subprocess.run([runner, "match-preflight", config_path],
-                                     capture_output=True, text=True)
+            command = [runner, "match-preflight", config_path]
+            if catalogue:
+                command.append(catalogue)
+            process = subprocess.run(command, capture_output=True, text=True)
             results[identity] = {
                 "exit": process.returncode,
                 "message": (process.stdout + process.stderr).strip(),
@@ -70,13 +76,17 @@ def main():
         digest(path) != input_hashes[str(path.relative_to(ROOT))] for path in input_paths
     ):
         raise ValueError("Runner or frozen inventory changed during preflight")
+    if catalogue and digest(catalogue) != catalogue_hash:
+        raise ValueError("Admission catalogue changed during preflight")
     report = {
-        "mode": "development",
+        "mode": "qualified" if catalogue else "development",
         "runner_sha256": runner_hash,
         "input_sha256": input_hashes,
         "definition_complete_variants": len(results),
         "variants": results,
     }
+    if catalogue:
+        report["catalogue_sha256"] = catalogue_hash
     print(json.dumps(report, indent=2))
     return int(any(row["exit"] != 0 for row in results.values()))
 
