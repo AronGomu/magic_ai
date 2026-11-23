@@ -993,3 +993,6 @@ mod chart_a_course;
 
 #[path = "izzet_charm_tests.rs"]
 mod izzet_charm;
+
+#[path = "rip_apart_tests.rs"]
+mod rip_apart;

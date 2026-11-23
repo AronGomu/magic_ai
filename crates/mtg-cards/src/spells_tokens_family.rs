@@ -123,6 +123,22 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         );
         defs.insert(
+            "Rip Apart".into(),
+            Definition::ModalSpell {
+                cost: ManaCost {
+                    required: [1, 0, 0, 1, 0, 0],
+                    ..Default::default()
+                },
+                timing: SpellTiming::Sorcery,
+                modes: vec![
+                    Effect::DamageToCreatureOrPlaneswalker {
+                        amount: DamageAmount::Fixed(3),
+                    },
+                    Effect::DestroyArtifactOrEnchantment,
+                ],
+            },
+        );
+        defs.insert(
             "Izzet Charm".into(),
             Definition::ModalSpell {
                 cost: ManaCost {
