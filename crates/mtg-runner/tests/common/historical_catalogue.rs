@@ -37,6 +37,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Mystical Dispute",
         "Sudden Edict",
         "Dread of Night",
+        "Dress Down",
         "Drown in the Loch",
         "Dryad Arbor",
         "Duress",

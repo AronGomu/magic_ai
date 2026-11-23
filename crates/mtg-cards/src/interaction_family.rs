@@ -161,6 +161,43 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             }],
         )
         .expect("valid nonbasic land subtype effect");
+        let dress_down = "Dress Down";
+        defs.insert(
+            dress_down.into(),
+            Definition::Enchantment {
+                cost: ManaCost {
+                    generic: 1,
+                    required: [0, 1, 0, 0, 0, 0],
+                    ..Default::default()
+                },
+                static_abilities: [StaticAbility::Flash].into(),
+                enter_triggers: vec![TriggeredAbility {
+                    instructions: vec![Instruction::Draw { count: 1 }],
+                }],
+                cast_triggers: vec![],
+            },
+        );
+        defs.set_continuous_effects(
+            dress_down,
+            vec![StaticEffect {
+                selection: Selection::Matching {
+                    zone: mtg_core::Zone::Battlefield,
+                    card_type: Some(CardType::Creature),
+                    color: None,
+                    controller: None,
+                },
+                changes: vec![Change::RemoveAbilities],
+            }],
+        )
+        .expect("valid creature ability-removal effect");
+        defs.set_phase_watchers(
+            dress_down,
+            vec![PhaseWatcher {
+                event: PhaseEvent::EachEndStep,
+                ability: PhaseAbility::Instructions(vec![Instruction::SacrificeSource]),
+            }],
+        )
+        .expect("valid end-step trigger");
         let dread = "Dread of Night";
         defs.insert(
             dread.into(),

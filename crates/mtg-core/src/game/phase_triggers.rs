@@ -1,4 +1,4 @@
-//! Battlefield triggers at the beginning of their controller's upkeep/end step.
+//! Battlefield triggers at the beginning of upkeep and end steps.
 //! This two-player engine has exactly one eligible opponent for random targets.
 use super::*;
 
@@ -6,6 +6,7 @@ use super::*;
 pub enum PhaseEvent {
     Upkeep,
     EndStep,
+    EachEndStep,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -25,19 +26,20 @@ pub struct PhaseWatcher {
 }
 
 pub(super) fn detect(defs: &Definitions, s: &mut Snapshot, event: PhaseEvent) -> Result<(), Error> {
-    let detected: Vec<_> = s
-        .state
+    let active = s.active;
+    let state = &s.state;
+    let detected: Vec<_> = state
         .objects
         .values()
-        .filter(|o| {
-            o.zone == Zone::Battlefield
-                && o.controller == s.active
-                && continuous::printed_abilities(defs, &s.state, o.id)
-        })
+        .filter(|o| o.zone == Zone::Battlefield)
         .flat_map(|o| {
             defs.phase_watchers(&o.card)
                 .iter()
-                .filter(move |w| w.event == event)
+                .filter(move |w| {
+                    ((w.event == event && o.controller == active)
+                        || (event == PhaseEvent::EndStep && w.event == PhaseEvent::EachEndStep))
+                        && continuous::printed_abilities(defs, state, o.id)
+                })
                 .map(move |w| (o.id, o.card.clone(), o.controller, w.ability.clone()))
         })
         .collect();

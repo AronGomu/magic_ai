@@ -44,6 +44,8 @@ mod delver;
 mod dismember;
 #[path = "dread_of_night_tests.rs"]
 mod dread_of_night;
+#[path = "dress_down_tests.rs"]
+mod dress_down;
 #[path = "drown_in_the_loch_tests.rs"]
 mod drown_in_the_loch;
 #[path = "dryad_arbor_tests.rs"]

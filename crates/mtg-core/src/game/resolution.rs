@@ -171,6 +171,7 @@ pub enum Instruction {
     Mill {
         count: usize,
     },
+    SacrificeSource,
     ExileAllGraveyards,
     ReturnOwnedArtifacts {
         owner: Player,
@@ -2198,6 +2199,12 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                     .map(|object| object.id)
                     .collect::<Vec<_>>();
                 zones::move_batch(defs, s, &artifacts, Zone::Hand)?;
+                None
+            }
+            Some(Instruction::SacrificeSource) => {
+                if let Some(source) = s.resolving.as_ref().unwrap().spell.kind.source() {
+                    control::sacrifice(defs, s, actor, source)?;
+                }
                 None
             }
             Some(Instruction::ExileAllGraveyards) => {
