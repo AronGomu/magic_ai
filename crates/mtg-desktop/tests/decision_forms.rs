@@ -8116,3 +8116,125 @@ fn stern_scolding_form_locks_the_creature_spell_target_in_both_seats() {
         );
     }
 }
+
+#[test]
+fn dark_ritual_form_funds_the_cast_then_mana_appears_only_after_resolution() {
+    use mtg_runner::session::Query;
+
+    let defs = mtg_cards::turn_scenario_definitions();
+    let config = serde_json::from_str(include_str!(
+        "../../../fixtures/matches/forest-creatures.json"
+    ))
+    .unwrap();
+    let session = Session::development(config, &defs, [Control::Human; 2]).unwrap();
+
+    for actor in [Player::One, Player::Two] {
+        let setup = Setup {
+            active: actor,
+            life: [20; 2],
+            objects: [("Dark Ritual", Zone::Hand), ("Swamp", Zone::Battlefield)]
+                .into_iter()
+                .map(|(card, zone)| SetupObject {
+                    card: card.into(),
+                    owner: actor,
+                    zone,
+                })
+                .collect(),
+        };
+        let mut game = Game::with_turns(&defs, &setup).unwrap();
+        let before = game.snapshot().clone();
+        let frame = Frame {
+            revision: 0,
+            status: Status::Decision {
+                actor,
+                control: Control::Human,
+            },
+            match_view: session.observe(actor).unwrap().match_view,
+            game: Some(game.observe(actor)),
+            prompt: None,
+        };
+        type CastForm = (FormState, Option<(Action, Vec<ManaUse>)>);
+        let mut h = Harness::builder()
+            .with_size([600.0, 900.0])
+            .with_context_setup(configure)
+            .build_ui_state(
+                |ui, (state, funding): &mut CastForm| {
+                    let intent = match (&state.prompt, funding) {
+                        (Prompt::ManaPayment(prompt), Some((action, abilities))) => state
+                            .form
+                            .show_payment(ui, &state.frame, prompt, action, abilities),
+                        _ => state.form.show_staged(ui, &state.frame, &state.prompt),
+                    };
+                    if intent.is_some() {
+                        state.output = intent;
+                    }
+                },
+                (
+                    FormState {
+                        form: Form::default(),
+                        frame,
+                        prompt: Prompt::Priority(
+                            game.priority_prompt_for_payment(actor, true).unwrap(),
+                        ),
+                        output: None,
+                    },
+                    None,
+                ),
+            );
+        let press = |h: &mut Harness<'_, CastForm>, label: &str| {
+            h.get_by_role_and_label(Role::Button, label)
+                .click_accesskit();
+            h.run();
+        };
+        h.run();
+        press(&mut h, "Cast: Dark Ritual");
+        let Some(Intent::Query(Query::SpellCast(spell))) = h.state_mut().0.output.take() else {
+            panic!("expected the untargeted cast query");
+        };
+        h.state_mut().0.prompt = Prompt::SpellCast(
+            game.spell_cast_prompt_for_payment(actor, spell, true)
+                .unwrap(),
+        );
+        h.run();
+
+        for (label, expected_black) in [("Cast spell", 0), ("Swamp (#2): Add Black", 1)] {
+            press(&mut h, label);
+            let (state, draft) = h.state_mut();
+            let Some(Intent::Query(Query::ManaPayment { action, abilities })) = state.output.take()
+            else {
+                panic!("expected a staged payment query");
+            };
+            assert_eq!(
+                *action,
+                Action::CastSpell {
+                    spell,
+                    payment: [0; 6]
+                }
+            );
+            let payment = game
+                .mana_payment_prompt(actor, &action, &abilities)
+                .unwrap();
+            assert_eq!(payment.cost.required, [0, 0, 1, 0, 0, 0]);
+            assert_eq!(payment.available[2], expected_black);
+            state.prompt = Prompt::ManaPayment(payment);
+            state.form.reset_payment();
+            *draft = Some((*action, abilities));
+            h.run();
+        }
+
+        assert_eq!(game.snapshot(), &before);
+        press(&mut h, "Confirm payment");
+        let Some(Intent::Submit(Response::Game(action))) = h.state_mut().0.output.take() else {
+            panic!("expected a funded cast");
+        };
+        game.act(actor, &action).unwrap();
+        let on_stack = game.observe(actor);
+        assert_eq!(on_stack.stack.len(), 1);
+        assert_eq!(on_stack.mana[actor.index()], [0; 6]);
+        game.act(actor, &Action::Pass).unwrap();
+        game.act(actor.opponent(), &Action::Pass).unwrap();
+        let resolved = game.observe(actor);
+        assert!(resolved.stack.is_empty());
+        assert_eq!(resolved.mana[actor.index()], [0, 0, 3, 0, 0, 0]);
+    }
+}

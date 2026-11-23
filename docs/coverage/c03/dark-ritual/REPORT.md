@@ -15,7 +15,7 @@ with complete definitions. The frozen admission inventory records zero
 accepted variants.
 
 Validation logs and strict recordings are under `artifacts/dark-ritual-5UmRUu`.
-A dedicated bot sequencing check, desktop acceptance, independent review,
+A dedicated bot sequencing check, live desktop acceptance, independent review,
 and production qualification remain open.
 
 ## Native reproduction
@@ -39,3 +39,24 @@ The comparison and raw reports are under
 Nethergoyf before Ritual resolved. The first Forge adapter passed the
 spell's backing card to Counterspell instead of its stack ability.
 Both failing runs remain in the same directory next to the passing retries.
+
+## Desktop staged payment
+
+The in-memory desktop harness casts Dark Ritual from both seats through
+the priority form, spell announcement, staged Swamp activation, and
+payment confirmation. The preview leaves the game state untouched. After
+confirmation the spell is on the stack with the mana pool empty. After
+both players pass, the caster has three black mana.
+
+All 72 decision-form tests passed with display and compositor variables
+unset and app-local AccessKit input. The passing log is under
+`artifacts/dark-ritual-form-dDkQYo`. The first test used the wrong button
+label for a fixed-cost spell. Its output is preserved under
+`artifacts/dark-ritual-form-l1qYMt`.
+
+```sh
+env -u DISPLAY -u WAYLAND_DISPLAY -u WAYLAND_SOCKET -u XAUTHORITY \
+  -u DBUS_SESSION_BUS_ADDRESS -u SWAYSOCK -u HYPRLAND_INSTANCE_SIGNATURE \
+  flock "$(git rev-parse --git-common-dir)/magic-ai-serial-build.lock" \
+  cargo test --locked --offline -p mtg-desktop --features gui-tests --test decision_forms
+```
