@@ -143,6 +143,18 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         );
         defs.insert(
+            "Ashes to Ashes".into(),
+            Definition::ModalSpell {
+                cost: ManaCost {
+                    required: [0, 0, 2, 0, 0, 0],
+                    generic: 1,
+                    ..Default::default()
+                },
+                timing: SpellTiming::Sorcery,
+                modes: vec![Effect::ExileNonartifactCreaturesAndDamageCaster { amount: 5 }],
+            },
+        );
+        defs.insert(
             "Swan Song".into(),
             Definition::Instant {
                 cost: ManaCost {

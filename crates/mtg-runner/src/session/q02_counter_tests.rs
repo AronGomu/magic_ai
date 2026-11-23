@@ -969,3 +969,6 @@ mod thought_scour;
 
 #[path = "swan_song_tests.rs"]
 mod swan_song;
+
+#[path = "ashes_to_ashes_tests.rs"]
+mod ashes_to_ashes;

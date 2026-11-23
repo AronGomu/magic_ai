@@ -909,7 +909,8 @@ fn modal_target_count(effect: &Effect) -> TargetCount {
             minimum: 0,
             maximum: 0,
         },
-        Effect::GiveControlOfPermanent => TargetCount {
+        Effect::ExileNonartifactCreaturesAndDamageCaster { .. }
+        | Effect::GiveControlOfPermanent => TargetCount {
             minimum: 2,
             maximum: 2,
         },
@@ -992,7 +993,8 @@ fn cast_modes<'a>(
             targets,
         } = modes.pop().unwrap();
         match effect {
-            Effect::GiveControlOfPermanent => SpellKind::Modes {
+            Effect::ExileNonartifactCreaturesAndDamageCaster { .. }
+            | Effect::GiveControlOfPermanent => SpellKind::Modes {
                 modes: vec![AnnouncedMode {
                     index: mode,
                     effect,
@@ -1060,6 +1062,19 @@ pub(super) fn mode_instructions(effect: &Effect, targets: &[Target]) -> Option<V
             }]
         }
         (Effect::GiveControlOfPermanent, _) => vec![],
+        (Effect::ExileNonartifactCreaturesAndDamageCaster { amount }, targets) => {
+            let creatures = targets
+                .iter()
+                .map(|target| match target {
+                    Target::Object(id) => *id,
+                    Target::Player(_) => unreachable!("only creatures are legal targets"),
+                })
+                .collect();
+            vec![
+                Instruction::ExileObjects { objects: creatures },
+                Instruction::DamageCaster { amount: *amount },
+            ]
+        }
         (Effect::ReturnNonlandPermanent, [Target::Object(target)]) => {
             vec![Instruction::ReturnPermanentToHand { target: *target }]
         }

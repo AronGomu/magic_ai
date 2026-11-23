@@ -220,6 +220,12 @@ pub enum Instruction {
         amount: u16,
     },
     /// Damage all current creatures in a single event, with no targets (CR 120.4).
+    ExileObjects {
+        objects: Vec<ObjectId>,
+    },
+    DamageCaster {
+        amount: u16,
+    },
     DamageEachCreature {
         amount: u16,
     },
@@ -2407,6 +2413,16 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                     ],
                 };
                 artifacts::return_creatures(defs, s, link, &modification)?;
+                None
+            }
+            Some(Instruction::ExileObjects { objects }) => {
+                zones::move_batch(defs, s, &objects, Zone::Exile)?;
+                None
+            }
+            Some(Instruction::DamageCaster { amount }) => {
+                let source =
+                    prevention::Source::spell(defs, s, &s.resolving.as_ref().unwrap().spell);
+                deal_damage(defs, s, &source, Target::Player(actor), u32::from(amount))?;
                 None
             }
             Some(Instruction::Damage { target, amount }) => {

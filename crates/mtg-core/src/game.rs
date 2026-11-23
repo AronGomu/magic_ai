@@ -250,6 +250,9 @@ pub enum Effect {
     /// A targeted source ability; control changes preserve battlefield identity.
     GainControlOfSource,
     GiveControlOfPermanent,
+    ExileNonartifactCreaturesAndDamageCaster {
+        amount: u16,
+    },
     /// Gain control of a battlefield permanent indefinitely. Any listed type qualifies.
     GainControlOfPermanent {
         types: BTreeSet<CardType>,
@@ -2866,7 +2869,8 @@ impl<'a> Game<'a> {
                                             link,
                                         )?;
                                     }
-                                    Effect::GiveControlOfPermanent => {
+                                    Effect::ExileNonartifactCreaturesAndDamageCaster { .. }
+                                    | Effect::GiveControlOfPermanent => {
                                         unreachable!("resolved through the paired targets")
                                     }
                                     Effect::GainControlOfSource => {
@@ -3691,6 +3695,11 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
         Effect::ExileGraveyardCard | Effect::ExileLinkedGraveyardCard { .. } => {
             matches!(target, Target::Object(id)
             if s.state.objects.get(&id).is_some_and(|o| o.zone == Zone::Graveyard && o.is_card()))
+        }
+        Effect::ExileNonartifactCreaturesAndDamageCaster { .. } => {
+            matches!(target, Target::Object(id)
+            if damageable::is_type(definitions, &s.state, id, CardType::Creature)
+                && !damageable::is_type(definitions, &s.state, id, CardType::Artifact))
         }
         Effect::GiveControlOfPermanent
         | Effect::MillTargetThenDraw { .. }
