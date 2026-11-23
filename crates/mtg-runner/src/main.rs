@@ -36,6 +36,14 @@ fn match_gauntlet(
 fn run() -> Result<(), String> {
     let args: Vec<String> = env::args().skip(1).collect();
     match args.as_slice() {
+        [command] if command == "deck-definitions" => {
+            let definitions = mtg_cards::turn_scenario_definitions();
+            for (name, definition) in definitions.iter() {
+                if mtg_runner::matches::is_deck_definition(definition) {
+                    println!("{name}");
+                }
+            }
+        }
         [command,config,output] if command=="controlled-match"=>{
             let config:mtg_runner::matches::Config=serde_json::from_str(&read(config)?).map_err(|e|e.to_string())?;
             let definitions=mtg_cards::turn_scenario_definitions();
@@ -136,7 +144,7 @@ fn run() -> Result<(), String> {
             let recording:Recording=serde_json::from_str(&read(path)?).map_err(|e|e.to_string())?;
             mtg_replay::verify(&recording)?;println!("Replay verified");
         }
-        _=>return Err("usage: mtg-runner import DECK | validate DECK CATALOG | scenario INPUT OUTPUT | verify RECORDING | rules-scenario INPUT OUTPUT | rules-verify RECORDING | controlled-self-play INPUT OUTPUT | seeded-self-play INPUT SEED OUTPUT | controlled-match CONFIG OUTPUT | match-verify RECORDING [CATALOG] | gauntlet CONFIG DIRECTORY WORKERS WATCHDOG_MS | match-gauntlet CONFIG DIRECTORY WORKERS WATCHDOG_MS | qualified-match-gauntlet CONFIG CATALOG DIRECTORY WORKERS WATCHDOG_MS | cancel-gauntlet DIRECTORY".into()),
+        _=>return Err("usage: mtg-runner deck-definitions | import DECK | validate DECK CATALOG | scenario INPUT OUTPUT | verify RECORDING | rules-scenario INPUT OUTPUT | rules-verify RECORDING | controlled-self-play INPUT OUTPUT | seeded-self-play INPUT SEED OUTPUT | controlled-match CONFIG OUTPUT | match-verify RECORDING [CATALOG] | gauntlet CONFIG DIRECTORY WORKERS WATCHDOG_MS | match-gauntlet CONFIG DIRECTORY WORKERS WATCHDOG_MS | qualified-match-gauntlet CONFIG CATALOG DIRECTORY WORKERS WATCHDOG_MS | cancel-gauntlet DIRECTORY".into()),
     }
     Ok(())
 }

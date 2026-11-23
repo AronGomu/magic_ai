@@ -64,6 +64,19 @@ pub struct Match<'a> {
     definitions: &'a Definitions,
     state: State,
 }
+/// Whether a runtime definition can appear in a registered deck pool.
+pub fn is_deck_definition(definition: &Definition) -> bool {
+    !definition.is_token()
+        && !matches!(
+            definition,
+            Definition::CreatureFixture { .. }
+                | Definition::GraveyardFixture { .. }
+                | Definition::PlaneswalkerBackFace { .. }
+                | Definition::CreatureBackFace { .. }
+                | Definition::SplitSpellHalf { .. }
+        )
+}
+
 impl<'a> Match<'a> {
     pub fn new(
         setup: Setup,
@@ -104,19 +117,8 @@ impl<'a> Match<'a> {
                 return Err("registered partition mismatch".into());
             }
             for name in deck.main.keys().chain(deck.sideboard.keys()) {
-                match definitions.get(name) {
-                    None
-                    | Some(
-                        Definition::CreatureFixture { .. }
-                        | Definition::GraveyardFixture { .. }
-                        | Definition::PlaneswalkerBackFace { .. }
-                        | Definition::CreatureBackFace { .. }
-                        | Definition::SplitSpellHalf { .. },
-                    ) => return Err(format!("{name}: no supported game definition")),
-                    Some(definition) if definition.is_token() => {
-                        return Err(format!("{name}: no supported game definition"));
-                    }
-                    _ => {}
+                if !definitions.get(name).is_some_and(is_deck_definition) {
+                    return Err(format!("{name}: no supported game definition"));
                 }
             }
         }

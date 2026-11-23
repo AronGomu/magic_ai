@@ -80,7 +80,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--catalogue", type=Path,
-        help="one compiled definition name per line, from the runner catalogue export",
+        help="deck definition names from mtg-runner deck-definitions",
     )
     args = parser.parse_args()
     if args.catalogue:
