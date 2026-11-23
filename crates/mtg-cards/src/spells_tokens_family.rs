@@ -45,6 +45,16 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             );
         }
         defs.insert(
+            "Stern Scolding".into(),
+            Definition::Instant {
+                cost: ManaCost {
+                    required: [0, 1, 0, 0, 0, 0],
+                    ..Default::default()
+                },
+                effect: Effect::CounterCreatureSpellByStats { maximum: 2 },
+            },
+        );
+        defs.insert(
             "Liliana's Defeat".into(),
             Definition::TargetedSpell {
                 cost: ManaCost {

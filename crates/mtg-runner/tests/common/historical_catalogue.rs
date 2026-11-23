@@ -15,6 +15,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Otawara, Soaring City",
         "Opposition Agent",
         "Liliana's Defeat",
+        "Stern Scolding",
         "Blue Elemental Blast",
         "Brotherhood's End",
         "Brazen Borrower",

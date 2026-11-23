@@ -338,6 +338,9 @@ pub enum Effect {
     CounterNoncreatureAndExile,
     /// The spell's mana value cannot exceed its controller's graveyard size.
     CounterSpellByControllerGraveyardSize,
+    CounterCreatureSpellByStats {
+        maximum: i32,
+    },
     /// Spell of this color required at announcement and again at resolution.
     CounterSpellOfColor {
         color: Color,
@@ -3243,6 +3246,7 @@ impl<'a> Game<'a> {
                                     | Effect::CounterAbility
                                     | Effect::CounterNoncreatureAndExile
                                     | Effect::CounterSpellByControllerGraveyardSize
+                                    | Effect::CounterCreatureSpellByStats { .. }
                                     | Effect::CounterSpellOfColor { .. }
                                     | Effect::CounterIfColor { .. } => {
                                         counter_target(self.definitions, s, target, &effect)?;
@@ -3728,10 +3732,15 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
         | Effect::CounterNoncreatureAndExile
         | Effect::CounterNoncreatureUnlessPay { .. }
         | Effect::CounterIfColor { .. }
+        | Effect::CounterCreatureSpellByStats { .. }
         | Effect::CounterSpellOfColor { .. } => {
             matches!(target, Target::Object(id)
             if s.stack.iter().any(|spell| spell.object == id && !spell.kind.is_ability())
                 && match effect {
+                    Effect::CounterCreatureSpellByStats { maximum } => {
+                        characteristics::creature_spell_stats(definitions, &s.state, id)
+                            .is_some_and(|(power, toughness)| power <= *maximum || toughness <= *maximum)
+                    }
                     Effect::CounterSpellOfColor { color } => {
                         continuous::colors(definitions, &s.state, id).contains(color)
                     }

@@ -532,23 +532,7 @@ pub(super) fn creature_stats(
     if matches!(def, Definition::Vehicle { .. }) {
         return None;
     }
-    let stats = def.printed_stats()?;
-    let (mut power, mut toughness) = match stats {
-        Stats::Fixed { power, toughness } => (i32::from(*power), i32::from(*toughness)),
-        Stats::GraveyardCardTypes {
-            power_offset,
-            toughness_offset,
-            controller_only,
-        } => {
-            let owner = controller_only.then_some(object.controller);
-            let count = graveyard_types(defs, state, owner).len() as i32;
-            (
-                count + i32::from(*power_offset),
-                count + i32::from(*toughness_offset),
-            )
-        }
-        Stats::ExiledWithSource => linked_exile_stats(state, object),
-    };
+    let (mut power, mut toughness) = printed_stats(defs, state, object, def)?;
     if let Some(effect) = modifier(defs, state, id) {
         power += i32::from(effect.power);
         toughness += i32::from(effect.toughness);
@@ -584,6 +568,52 @@ pub(super) fn creature_stats(
         }
     }
     Some((power, toughness))
+}
+
+pub(super) fn printed_stats(
+    defs: &Definitions,
+    state: &State,
+    object: &crate::Object,
+    def: &Definition,
+) -> Option<(i32, i32)> {
+    let stats = def.printed_stats()?;
+    Some(match stats {
+        Stats::Fixed { power, toughness } => (i32::from(*power), i32::from(*toughness)),
+        Stats::GraveyardCardTypes {
+            power_offset,
+            toughness_offset,
+            controller_only,
+        } => {
+            let owner = controller_only.then_some(object.controller);
+            let count = graveyard_types(defs, state, owner).len() as i32;
+            (
+                count + i32::from(*power_offset),
+                count + i32::from(*toughness_offset),
+            )
+        }
+        Stats::ExiledWithSource => linked_exile_stats(state, object),
+    })
+}
+
+pub(super) fn creature_spell_stats(
+    defs: &Definitions,
+    state: &State,
+    id: ObjectId,
+) -> Option<(i32, i32)> {
+    let object = state
+        .objects
+        .get(&id)
+        .filter(|object| object.zone == Zone::Stack)?;
+    if let Some(value) = continuous::current(defs, state, id) {
+        return value
+            .stats
+            .filter(|_| value.types.contains(&CardType::Creature));
+    }
+    let def = state.faces(object).definition(defs);
+    if !def.card_types().contains(&CardType::Creature) {
+        return None;
+    }
+    printed_stats(defs, state, object, def)
 }
 
 pub(super) fn linked_exile_stats(state: &State, object: &crate::Object) -> (i32, i32) {

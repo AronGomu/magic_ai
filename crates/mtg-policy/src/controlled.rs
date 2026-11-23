@@ -382,6 +382,7 @@ enum CounterKind {
     Spell,
     InstantOrSorcery,
     Noncreature,
+    CreatureByStats(i32),
     Ability,
     TriggeredOrColorless,
 }
@@ -402,6 +403,15 @@ impl CounterKind {
                         .characteristics
                         .get(&spell.object)
                         .is_some_and(|c| !c.types.contains(&CardType::Creature))
+            }
+            Self::CreatureByStats(maximum) => {
+                !kind.is_ability()
+                    && view.characteristics.get(&spell.object).is_some_and(|c| {
+                        c.types.contains(&CardType::Creature)
+                            && c.stats.is_some_and(|(power, toughness)| {
+                                power <= maximum || toughness <= maximum
+                            })
+                    })
             }
             Self::Ability => kind.is_ability(),
             Self::TriggeredOrColorless => {
@@ -1291,6 +1301,9 @@ impl ControlledPolicy {
                         Effect::CounterNoncreatureAndExile
                         | Effect::CounterNoncreatureUnlessPay { .. } => {
                             Some((name.clone(), CounterKind::Noncreature))
+                        }
+                        Effect::CounterCreatureSpellByStats { maximum } => {
+                            Some((name.clone(), CounterKind::CreatureByStats(*maximum)))
                         }
                         Effect::CounterAbility => Some((name.clone(), CounterKind::Ability)),
                         Effect::CounterTriggeredOrColorless => {
