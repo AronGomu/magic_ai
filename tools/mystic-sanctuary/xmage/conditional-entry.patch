@@ -1,0 +1,21 @@
+--- a/Mage/src/main/java/mage/abilities/common/EntersBattlefieldTappedUnlessAbility.java
++++ b/Mage/src/main/java/mage/abilities/common/EntersBattlefieldTappedUnlessAbility.java
+@@ -2,7 +2,6 @@
+ package mage.abilities.common;
+
+ import mage.abilities.condition.Condition;
+-import mage.abilities.decorator.ConditionalOneShotEffect;
+ import mage.abilities.effects.common.TapSourceEffect;
+
+ /**
+@@ -16,7 +15,9 @@
+
+     public EntersBattlefieldTappedUnlessAbility(Condition condition, String conditionText) {
+         super(
+-                new ConditionalOneShotEffect(null, new TapSourceEffect(true), condition, null),
++                new TapSourceEffect(true),
++                (game, source) -> !condition.apply(game, source),
++                null,
+                 "tapped unless " + conditionText
+         );
+     }

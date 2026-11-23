@@ -115,7 +115,19 @@ for disposition.
 Both pinned engines offer a replacement-order prompt even when three other
 Islands make Sanctuary's own tapped-entry effect inapplicable. Rust applies
 Root Maze directly. All three enter Sanctuary tapped and omit its trigger.
-The prompt difference remains open for disposition.
+The isolated references now check the Island threshold when collecting
+applicable replacements, before offering a choice. Forge moves the
+condition from the tap action to the replacement definition. XMage
+checks it on the replacement rather than in its one-shot effect.
+
+All 14 tests passed in each engine. All 28 resulting projections match
+both Rust and the original reference states. The two redundant prompts
+per engine are absent. XMage’s first corrected run retained the
+obsolete scripted Root Maze answer and failed on that unused input.
+
+[Forge correction](../../tools/mystic-sanctuary/forge/conditional-entry.patch) ·
+[XMage correction](../../tools/mystic-sanctuary/xmage/conditional-entry.patch) ·
+[Comparison verifier](../../artifacts/r01-sanctuary-entry-URkJLs/verify.py)
 [Validation and comparison](../../docs/coverage/c03/mystic-sanctuary/REPORT.md)
 
 ## Bilbo and Adventure eligibility

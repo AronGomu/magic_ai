@@ -142,6 +142,8 @@ public class MagicAiMysticSanctuaryTest extends CardTestPlayerBase {
 
         @Override public int chooseReplacementEffect(Map<String, String> effects, Map<String, MageObject> objects, Game game) {
             if (effects.size() > 1) {
+                assertFalse("An inapplicable entry replacement must not be offered",
+                        Boolean.getBoolean("magicai.mystic-sanctuary.corrected"));
                 assertTrue(flag("force_tap"));
                 assertEquals(owner, getId());
                 List<String> sources = objects.values().stream().map(MageObject::getName)
@@ -206,7 +208,7 @@ public class MagicAiMysticSanctuaryTest extends CardTestPlayerBase {
         }
         if (flag("force_tap")) {
             addCard(Zone.BATTLEFIELD, b, "Root Maze");
-            setChoice(a, "Root Maze");
+            if (!Boolean.getBoolean("magicai.mystic-sanctuary.corrected")) setChoice(a, "Root Maze");
         }
         if (fetch) {
             addCard(Zone.BATTLEFIELD, a, FETCH);
