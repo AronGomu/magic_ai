@@ -1026,3 +1026,6 @@ mod artifact_spell_taxes;
 
 #[path = "tune_the_narrative_tests.rs"]
 mod tune_the_narrative;
+
+#[path = "witch_enchanter_tests.rs"]
+mod witch_enchanter;

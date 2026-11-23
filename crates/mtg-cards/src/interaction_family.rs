@@ -312,6 +312,39 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             }],
         )
         .expect("valid ward grant");
+        let witch = "Witch Enchanter";
+        defs.insert(
+            witch.into(),
+            Definition::Creature {
+                additional_types: Default::default(),
+                cost: ManaCost {
+                    generic: 3,
+                    required: [1, 0, 0, 0, 0, 0],
+                    ..Default::default()
+                },
+                stats: Stats::Fixed {
+                    power: 2,
+                    toughness: 2,
+                },
+                keywords: Default::default(),
+                abilities: CreatureAbilities {
+                    enter_triggers: vec![EntryTrigger::Targeted(
+                        Effect::DestroyOpponentArtifactOrEnchantment,
+                    )],
+                    ..Default::default()
+                },
+            },
+        );
+        defs.set_creature_subtypes(witch, ["Human".into(), "Warlock".into()])
+            .expect("registered creature");
+        defs.insert(
+            "Witch-Blessed Meadow".into(),
+            Definition::ModalLandFace {
+                front_face: witch.into(),
+                mana: Mana::White,
+                life_for_untapped: 3,
+            },
+        );
         defs.insert(
             "Sink into Stupor".into(),
             Definition::TargetedSpell {

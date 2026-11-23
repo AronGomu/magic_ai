@@ -134,7 +134,11 @@ impl Definitions {
             };
             (!matches!(
                 self.cards.get(front_face),
-                Some(Definition::TargetedSpell { .. } | Definition::Spell { .. })
+                Some(
+                    Definition::TargetedSpell { .. }
+                        | Definition::Spell { .. }
+                        | Definition::Creature { .. }
+                )
             ) || self.is_adventure_spell(front_face)
                 || !fronts.insert(front_face))
             .then_some(name.as_str())
@@ -144,7 +148,11 @@ impl Definitions {
     pub(super) fn modal_land_face(&self, front: &str) -> Option<&str> {
         if !matches!(
             self.cards.get(front),
-            Some(Definition::TargetedSpell { .. } | Definition::Spell { .. })
+            Some(
+                Definition::TargetedSpell { .. }
+                    | Definition::Spell { .. }
+                    | Definition::Creature { .. }
+            )
         ) {
             return None;
         }

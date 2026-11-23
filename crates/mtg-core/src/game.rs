@@ -390,6 +390,7 @@ pub enum Effect {
     DestroyArtifactOrEnchantmentAndGrantLife {
         amount: u16,
     },
+    DestroyOpponentArtifactOrEnchantment,
     DestroyArtifactOrEnchantment,
     DestroyCreatureOrEnchantment {
         life_if_enchantment: u16,
@@ -3203,6 +3204,7 @@ impl<'a> Game<'a> {
                                     }
                                     Effect::DestroyArtifact
                                     | Effect::DestroyArtifactOrEnchantment
+                                    | Effect::DestroyOpponentArtifactOrEnchantment
                                     | Effect::DestroyPermanentOfColor { .. }
                                     | Effect::DestroyIfColor { .. }
                                     | Effect::DestroyNonOutlawCreature
@@ -3703,6 +3705,10 @@ fn spell_target(
                     && continuous::types(definitions, &s.state, id).contains(&CardType::Creature)
                     && s.mana_value(definitions, object) <= *maximum_mana_value
             }),
+            (Effect::DestroyOpponentArtifactOrEnchantment, Target::Object(id)) => {
+                destruction::artifact_or_enchantment(definitions, &s.state, id)
+                    && s.state.objects[&id].controller != source.controller
+            }
             (Effect::DestroyCreatureByControllerGraveyardSize, Target::Object(id)) => {
                 s.state.objects.get(&id).is_some_and(|creature| {
                     creature.zone == Zone::Battlefield
@@ -3933,6 +3939,7 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
             matches!(target,Target::Object(id) if s.state.objects.get(&id).is_some_and(|o|o.zone==Zone::Battlefield && continuous::types(definitions,&s.state,o.id).contains(&CardType::Artifact)))
         }
         Effect::DestroyArtifactOrEnchantmentAndGrantLife { .. }
+        | Effect::DestroyOpponentArtifactOrEnchantment
         | Effect::DestroyArtifactOrEnchantment => matches!(target, Target::Object(id)
             if destruction::artifact_or_enchantment(definitions, &s.state, id)),
         Effect::DestroyCreatureOrEnchantment { .. } => matches!(target, Target::Object(id)

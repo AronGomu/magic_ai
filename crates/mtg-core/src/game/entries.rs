@@ -228,7 +228,9 @@ fn enter_cards(
         }
         // CR 712.11. Putting the card onto the battlefield does not play its
         // land face. The spell front remains in its zone (or leaves the stack).
-        if defs.modal_land_face(&object.card).is_some() {
+        if defs.modal_land_face(&object.card).is_some()
+            && !matches!(defs[&object.card], Definition::Creature { .. })
+        {
             if object.zone == Zone::Stack {
                 zones::move_object(defs, s, *id, Zone::Graveyard)?;
             }

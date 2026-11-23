@@ -63,6 +63,8 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Path to Exile",
         "Erode",
         "Assassin's Trophy",
+        "Witch Enchanter",
+        "Witch-Blessed Meadow",
         "Thalia, Guardian of Thraben",
         "Wastes",
         "Snow-Covered Wastes",
