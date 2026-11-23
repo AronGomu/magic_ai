@@ -421,6 +421,13 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
 
         for (name, ability) in [
             (
+                "Defense Grid",
+                StaticAbility::ModifySpellCost {
+                    player: SpellCostPlayer::Nonactive,
+                    change: GenericCostChange::Increase(3),
+                },
+            ),
+            (
                 "Sphere of Resistance",
                 StaticAbility::ModifySpellCost {
                     player: SpellCostPlayer::Any,

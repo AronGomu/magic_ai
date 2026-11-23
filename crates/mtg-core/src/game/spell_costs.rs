@@ -7,14 +7,16 @@ pub enum SpellCostPlayer {
     Any,
     Controller,
     Opponent,
+    Nonactive,
 }
 
 impl SpellCostPlayer {
-    fn applies_to(self, actor: Player, controller: Player) -> bool {
+    fn applies_to(self, actor: Player, controller: Player, active: Player) -> bool {
         match self {
             Self::Any => true,
             Self::Controller => actor == controller,
             Self::Opponent => actor != controller,
+            Self::Nonactive => actor != active,
         }
     }
 }
@@ -262,7 +264,7 @@ pub(super) fn modifiers(defs: &Definitions, s: &Snapshot, actor: Player) -> Spel
             .iter()
             .filter(|ability| match **ability {
                 StaticAbility::ModifySpellCost { player, .. } => {
-                    player.applies_to(actor, source.controller)
+                    player.applies_to(actor, source.controller, s.active)
                 }
                 StaticAbility::IncreaseNoncreatureSpellCost(_) => true,
                 _ => false,

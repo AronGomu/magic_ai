@@ -67,3 +67,47 @@ fn artifact_spell_taxes_stack_for_noncreatures_and_only_sphere_taxes_creatures()
         }
     }
 }
+
+#[test]
+fn defense_grid_taxes_only_the_nonactive_player_in_both_seats() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    for actor in [Player::One, Player::Two] {
+        let opponent = actor.opponent();
+        for off_turn in [false, true] {
+            let mut game = Fixture::new(
+                &defs,
+                &format!("defense-grid-{actor:?}-off-turn-{off_turn}"),
+                if off_turn { opponent } else { actor },
+                [20; 2],
+                vec![
+                    object("Defense Grid", actor, Battlefield),
+                    object(BOLT, actor, Hand),
+                    object("Mountain", actor, Battlefield),
+                    object("Mountain", actor, Battlefield),
+                    object("Mountain", actor, Battlefield),
+                    object("Mountain", actor, Battlefield),
+                ],
+            );
+            if off_turn {
+                game.pass();
+            }
+            let amount = if off_turn { 4 } else { 1 };
+            assert_eq!(game.query_cast(actor, Id(2)).cost.generic, amount - 1);
+            let announce = |amount| {
+                staged(
+                    cast(2, Target::Player(opponent), [0, 0, 0, amount, 0, 0]),
+                    (3..3 + u64::from(amount))
+                        .map(|id| use_mana(id, Mana::Red))
+                        .collect(),
+                )
+            };
+            if off_turn {
+                game.reject(actor, game.0.revision, announce(1));
+            }
+            game.act(announce(amount));
+            game.pair();
+            assert_eq!(game.view(actor).state.life[opponent.index()], 17);
+            game.replay_to("DEFENSE_GRID_EVIDENCE_DIR");
+        }
+    }
+}
