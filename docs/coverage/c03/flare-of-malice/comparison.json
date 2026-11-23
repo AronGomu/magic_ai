@@ -1,0 +1,70 @@
+{
+  "forge": {
+    "archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+    "authored_windows": 16,
+    "differences": {},
+    "direct_original_references": [],
+    "empty_choice_callbacks": [
+      "\"mana-empty\", seat 0",
+      "\"mana-empty\", seat 1"
+    ],
+    "matched_windows": [
+      "blocked-One",
+      "blocked-Two",
+      "mana-empty-One",
+      "mana-empty-Two",
+      "mana-planeswalker-One",
+      "mana-planeswalker-Two",
+      "sacrifice-after-bounce-One",
+      "sacrifice-after-bounce-Two",
+      "sacrifice-countered-One",
+      "sacrifice-countered-Two",
+      "sacrifice-replacement-One",
+      "sacrifice-replacement-Two",
+      "sacrifice-tie-One",
+      "sacrifice-tie-Two",
+      "sacrifice-token-One",
+      "sacrifice-token-Two"
+    ],
+    "pin": "75a77f431f84c32dda05c43a44980acbaef872f0",
+    "related_originals_passed": [
+      "forge.ai.sacrifice.AiSacrificeDecisionTest#testAiDoesNotSacrificeWhenLifeLossIsNotLethal",
+      "forge.ai.sacrifice.AiSacrificeDecisionTest#testAiSacrificesCreatureToAvoidLethalLifeLoss",
+      "forge.ai.sacrifice.AiSacrificeDecisionTest#testAiSacrificesToPillarTombsToAvoidLethalLifeLoss"
+    ]
+  },
+  "xmage": {
+    "archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+    "authored_windows": 16,
+    "differences": {},
+    "direct_original_references": [],
+    "empty_choice_callbacks": [],
+    "matched_windows": [
+      "blocked-One",
+      "blocked-Two",
+      "mana-empty-One",
+      "mana-empty-Two",
+      "mana-planeswalker-One",
+      "mana-planeswalker-Two",
+      "sacrifice-after-bounce-One",
+      "sacrifice-after-bounce-Two",
+      "sacrifice-countered-One",
+      "sacrifice-countered-Two",
+      "sacrifice-replacement-One",
+      "sacrifice-replacement-Two",
+      "sacrifice-tie-One",
+      "sacrifice-tie-Two",
+      "sacrifice-token-One",
+      "sacrifice-token-Two"
+    ],
+    "pin": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+    "related_originals_passed": [
+      "org.mage.test.cards.cost.sacrifice.SacrificeTargetCostTest#SpecialActionTest",
+      "org.mage.test.cards.cost.sacrifice.SacrificeTargetCostTest#testDoUnlessSacrificeActivated",
+      "org.mage.test.cards.cost.sacrifice.SacrificeTargetCostTest#testDoUnlessSacrificeTrigger",
+      "org.mage.test.cards.cost.sacrifice.SacrificeTargetCostTest#testSimpleCost",
+      "org.mage.test.cards.cost.sacrifice.SacrificeTargetCostTest#testSimpleCostOtherPlayerActivate",
+      "org.mage.test.serverside.AbilityPickerTest#test_RealGame_ActivatedAbilities_All"
+    ]
+  }
+}

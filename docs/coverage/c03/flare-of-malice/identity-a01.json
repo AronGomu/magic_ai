@@ -1,0 +1,164 @@
+{
+  "affected_variants": {
+    "74644dc1567aae70b69e591e28355a8ce9c181d6c74b061e2307d464ed487238": {
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "missing_after": []
+    },
+    "df44acffa05a428d6fef95f0a4b5da4f9f0aefe791be54a5d1641cbd7cb2b440": {
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "missing_after": []
+    }
+  },
+  "base_commit": "eabe911567a3b4c9a17ebc8211fb08c93550768a",
+  "clauses": [
+    {
+      "ability_kind": "spell_resolution_instruction",
+      "exception_review": null,
+      "face": 0,
+      "oracle_text": "Each opponent sacrifices a creature or planeswalker with the greatest mana value among creatures and planeswalkers they control.",
+      "paragraph_id": "82c3a24dae13c13c97f3b311c4042d9ab558f25842f8aa4d58051c3f093521bd",
+      "quoted_nested_effects": [],
+      "review_status": "reviewed_inventory_not_qualification",
+      "reviewed_families": [
+        "costs-permissions-and-mana",
+        "definitions-and-characteristics"
+      ]
+    },
+    {
+      "ability_kind": "additional_or_alternative_cost_permission",
+      "exception_review": null,
+      "face": 0,
+      "oracle_text": "You may sacrifice a nontoken black creature rather than pay this spell's mana cost.",
+      "paragraph_id": "8358b7528dd14ceaa9ccdb8a45f8e094924b4232d81561f9eb6721bdcb98b03e",
+      "quoted_nested_effects": [],
+      "review_status": "reviewed_inventory_not_qualification",
+      "reviewed_families": [
+        "costs-permissions-and-mana",
+        "definitions-and-characteristics",
+        "generated-copy-faces-and-outside"
+      ]
+    }
+  ],
+  "compiled_catalogues_sha256": {
+    "base": "961636cd320257a007364ef5240623870903cb3077134683782ca0b64ad4bc1f",
+    "current": "de6590e646bc462b715364f65a80eb0172b0d2b5692746db77f995885b1dfa26"
+  },
+  "compiled_counts": {
+    "base": 195,
+    "current": 196
+  },
+  "copies_by_zone": {
+    "main": 4,
+    "sideboard": 0
+  },
+  "definition_complete_variants": {
+    "base": 330,
+    "current": 332
+  },
+  "face": {
+    "cmc": 4.0,
+    "color_identity": [
+      "B"
+    ],
+    "colors": [
+      "B"
+    ],
+    "keywords": [],
+    "layout": "normal",
+    "mana_cost": "{2}{B}{B}",
+    "name": "Flare of Malice",
+    "oracle_text": "You may sacrifice a nontoken black creature rather than pay this spell's mana cost.\nEach opponent sacrifices a creature or planeswalker with the greatest mana value among creatures and planeswalkers they control.",
+    "type_line": "Instant"
+  },
+  "frozen_variants": 1595,
+  "identity": "4ce156f8-6b0b-41ce-9e8f-b2735c757406",
+  "inputs_sha256": {
+    "crates/mtg-cards/src/bilbo_family.rs": "7d7f3f30abb6edc44efdebce33d626626b2943ab75765d513ce6a6d8598d7ce9",
+    "crates/mtg-cards/src/brazen_borrower_family.rs": "43502a6311afa6cdbb8bb1dc50b4e0bd104453485db420648552d0eaac6bf6e5",
+    "crates/mtg-cards/src/cantrip_family.rs": "f25a5a151c79bf512a1265dc7bdfd0c3e8b313b1ca33d86fa9efe0bd5fad1f4c",
+    "crates/mtg-cards/src/chandra_family.rs": "b3443bcf3847a30a28252fed800d22bce3b5aba2d9edb4628168702758f89fe8",
+    "crates/mtg-cards/src/combat_family.rs": "ce105966a7c111df507fbe416a5ddb4ba3b5b2ad87a79ee853795d905648faca",
+    "crates/mtg-cards/src/damage_family.rs": "a01c25997d0f7f33f91046591e08186aada58810607b53b315d1301fc8592c3a",
+    "crates/mtg-cards/src/dauthi.rs": "f65ae55e9daf737bc9b8b5422df87297c35f495af72933a854ec20d5f9d7fa6e",
+    "crates/mtg-cards/src/delver_family.rs": "f3284d147209af50523dd0211c5748fcac5fb77b4b9a99b73081b453b3217361",
+    "crates/mtg-cards/src/devour.rs": "79b52b5f709445c95c58cb6c8cfb59616138cebfd04f0dc8ba092e1c806b60a8",
+    "crates/mtg-cards/src/engineered_explosives_family.rs": "40271b8d7936f2eb90a7a1cba3063a159b73463bdaf6f26f3877c3b90eb0972e",
+    "crates/mtg-cards/src/ethereal_forager_family.rs": "255c29c22bcbbbdb2a1699be332f6d32752a2d3a7d055e857daff025ec01dcdd",
+    "crates/mtg-cards/src/graveyard_lands_family.rs": "ba3a4ecc289ae0f970b439e56e1680033397438beb531c73c366bb914fe97e2a",
+    "crates/mtg-cards/src/gust.rs": "8ec7e44eac501d221a84987b14dec38b70d1ee3a762fe957f088c7d0e28bd0ec",
+    "crates/mtg-cards/src/interaction_family.rs": "13848000db14350e78eb2a75de8f0738ae91c4e35715a2ec11bd1f361b6250e6",
+    "crates/mtg-cards/src/kaito_family.rs": "4be6a3c550d286514373d63fc6f4f3f6eec3beee3fc628ecb4cb33ca5955490e",
+    "crates/mtg-cards/src/lib.rs": "919a3c7f6a9fd86b9e4fa7f7af6fefb806a65652de66a698ebf376b6f60741bb",
+    "crates/mtg-cards/src/mill_watchers.rs": "2bcbfa262120df542f3147bc20aad476419648140f3b1f9ce04238363b72a234",
+    "crates/mtg-cards/src/soul_guide_lantern_family.rs": "2b2d73985025feb001a50443ba8d3af14506cf87cee5538f80c5a1e1769a2c48",
+    "crates/mtg-cards/src/spells_tokens_family.rs": "42d5968888cd7c0b035dc81a337887434e6b8e7e715b1bc85960ee233e9b030e",
+    "crates/mtg-cards/src/tamiyo_family.rs": "861a1b02c07519be75ac56164799cd565d9a94e134e5d9717285abbb6a254e5f",
+    "data/card-matrix.json": "931ac221c271346c716d2b3dca30941e58a0cc63d3e9ce372561c89615997d78",
+    "data/card-mechanic-reviews.json": "665ce1729a11533be5894afc52684442cd2d971958bb0dbebd150cb659168c23",
+    "data/oracle/bulk-catalog.json": "786ae95c0491fc5f7ca4fbe1bef71e4c94419bdd0c1504e70d5c1344dc6bef32",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "data/selected-pool/frozen/admission.json": "056efdecf57ca03e52dfefb4100c77df070197c1ffe5d8540df2a7646c74b19b",
+    "data/selected-pool/frozen/pool.json": "1518509729c55dcf65edba97e3452e55fbb26f9305b3bf1642ac38888907bf13",
+    "data/selected-pool/frozen/reviewed-oracle-paragraphs.json": "75a40e51df319cd4cc2fb7499eb7da407b46a570b2522afd64a3b5d0a095cc9a",
+    "docs/GRILL_2026_11_14_rust_mtg/legacy-scope/provisional-card-names.txt": "4598b6dddaaef569171064c81b7fb5174bd98d89e04d25bb0871a5d881d5b138",
+    "docs/coverage/c03/backlog.json": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b",
+    "fixtures/flare-of-malice/windows.json": "614268f3e31a665e84530442283f75d4fa558d80f53d36d2a15dd54250c11197",
+    "tickets/parallel-implementation/selected/card-4ce156f8-6b0b-41ce-9e8f-b2735c757406.md": "5690878aa9cb02893f700da893a3da4c80a8ddb90cc0a43e9ce193e4d62dcaf1"
+  },
+  "new_definition_complete_variants": {
+    "74644dc1567aae70b69e591e28355a8ce9c181d6c74b061e2307d464ed487238": [
+      "Hogaak Tempo"
+    ],
+    "df44acffa05a428d6fef95f0a4b5da4f9f0aefe791be54a5d1641cbd7cb2b440": [
+      "Hogaak Tempo"
+    ]
+  },
+  "oracle_source_binding": {
+    "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "object_sha256": "8bf6c352263be7081739e84701c76119dfef86eff5fec91ede6d2a608556bc06",
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "uri": "https://api.scryfall.com/cards/19efb9ce-62eb-4cbf-b01e-979f3fd09ba6"
+  },
+  "owner_ticket": "tickets/parallel-implementation/selected/card-4ce156f8-6b0b-41ce-9e8f-b2735c757406.md",
+  "qualification_granted": false,
+  "rules_paragraphs_sha256": {
+    "110.2": "eda2bdd4a118c93e172bc11ef399fe06d6b171be8337f81dead2578905316454",
+    "111.6": "4202d61acea16783d14be81d91a0ca9747d41ef71fc5dee7fbb5da96e804042f",
+    "111.7": "0d7c419811c078a7ae2dade9a6c44b843386e26c1b8c95f599c94a85a399aa43",
+    "115.10a": "c963ef9651ebb7449bf9a5b01d73560a01eaffa65666fee6a2676bb9af6ad31d",
+    "117.1a": "b73e2f586678e67a16702af4db195e7ad1dd4360a0f5663a660cbd6ac1ddc1c4",
+    "118.9a": "7d180f17f3a2e0aefa7f632b68c648a2a736670e8d1b3f57cbdaefbff78b37e7",
+    "118.9d": "cbd13ff75327a7c370c093c9852532b3c93e22626ffa9b1a07fc1701b8d12647",
+    "202.3": "022c6c08fa56cc251e7993edbccd91343ae1db9f446e375fac785f3e201947c3",
+    "202.3a": "e83b2c2897acce77ba3447d316e4bfa3fa249a8b195f0484b48b93e06aa6ff67",
+    "202.3b": "df047bbe1b8de995c6031afb7985f90cfc10101c59dc0ee9e12edaccbcfc7732",
+    "202.3e": "20a5360757711758fc4ee25a6b41bfb03ead2b8f979b69bb1550571356d5a9b5",
+    "400.7": "cecd4e29bd49598e6b268456385ca119beff77fc43dac8121de5fcdeb5024e98",
+    "601.2a": "794572517487b69d9a61c04e331719c8dab511b88efbcc763585786a4535aa6b",
+    "601.2b": "b29d06932bab059464552b9ff28166320206bd0def60de3639b155e1798308b2",
+    "601.2f": "0e5bab9baa20723de7bca986f8aad67092fb5cb90121850d21971bc7c6ec7df8",
+    "601.2g": "2e1360bd5e7e13b76ca1eb35e53e1958252a84074b0d270c0d7c697834e5c24e",
+    "601.2h": "2e288961acdbc8a8f9b787d9b9b45585aa0d0abec6c496033750f078cf76727f",
+    "603.3": "89d0df626af0b1a067c6ceb388b2a871af176ca8edf9d1a124ae9cd2ea28c6a5",
+    "608.2c": "44f2057e47f7054f6c4561dbee417fc1df2b984260409fc6564c9dd073551678",
+    "608.2d": "1d394b507870c30a05e10ce269fa35e735f9b14797fb97cdb6db3d8b185dc504",
+    "614.6": "75c176bf99c671a8a80bea37c2515e057ac786c7fa0dc72781cda5b908922149",
+    "701.21a": "9c1c1c256c5f768a022aefdcd84e0613e00f9da047ff4c80c3aac9a3e5cc9edc",
+    "702.11b": "3020195e04ad0b9fe3616ae2774bbd84ba00cde61a25b1545893ae2e1b1e9395",
+    "702.12b": "3c72b30ca93aaaeda1592032e9e16fdae6d266f09237da5c8d9593311e48243c",
+    "707.2": "c987f80ee4a530ad8d26a002f7ad3b50991761d44af4839b71339569d8211f24"
+  },
+  "selected_definitions": {
+    "base": 149,
+    "current": 150
+  },
+  "selected_identities": 745
+}

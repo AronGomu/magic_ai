@@ -23,6 +23,13 @@ Execution lane: Integration. Status: proposed; implementation and qualification 
 
 ## Validation receipts
 
+Flare of Malice supplies the last definition for two frozen Hogaak Tempo
+variants from base `eabe9115`. The compiled catalogue covers 150 of 745
+selected identities and brings the definition-complete roster to 332 of
+1,595 variants. Whole-card review, production admission, and campaign
+qualification remain open.
+[Flare of Malice validation](../../docs/coverage/c03/flare-of-malice/REPORT.md)
+
 Dread of Night supplies the last definition for two Hogaak Tempo variants
 and one Dimir Tempo variant from base `4add8a76`. The compiled catalogue
 covers 148 of 745 selected identities and brings the definition-complete
