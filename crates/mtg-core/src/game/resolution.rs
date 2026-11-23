@@ -94,6 +94,10 @@ pub enum Instruction {
         power: i16,
     },
     AddManaOfAnyColor,
+    AddMana {
+        mana: Mana,
+        amount: u16,
+    },
     AddNoncreatureSpellMana {
         mana: Mana,
         amount: u16,
@@ -2139,6 +2143,10 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                 None
             }
             Some(Instruction::AddManaOfAnyColor) => Some(Pending::ChooseManaColor),
+            Some(Instruction::AddMana { mana, amount }) => {
+                mana_payment::add_unrestricted(s, actor, mana, amount)?;
+                None
+            }
             Some(Instruction::AddNoncreatureSpellMana { mana, amount }) => {
                 mana_payment::add_restricted(s, actor, mana, amount)?;
                 None
@@ -3104,8 +3112,7 @@ pub(super) fn choose(
     let mut next_pending = None;
     match (r.pending.as_ref().ok_or(Error::Choice)?, choice) {
         (Pending::ChooseManaColor, ResolutionChoice::ChooseManaColor { color }) => {
-            let pool = &mut s.mana[actor.index()][Mana::from(*color).index()];
-            *pool = pool.checked_add(1).ok_or(Error::Capacity)?;
+            mana_payment::add_unrestricted(s, actor, Mana::from(*color), 1)?;
         }
         (Pending::DiscardHand { count, .. }, ResolutionChoice::DiscardCards { cards }) => {
             if cards.len() != *count

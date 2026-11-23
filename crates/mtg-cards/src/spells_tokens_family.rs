@@ -44,6 +44,20 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                 },
             );
         }
+        defs.insert(
+            "Dark Ritual".into(),
+            Definition::Spell {
+                cost: ManaCost {
+                    required: [0, 0, 1, 0, 0, 0],
+                    ..Default::default()
+                },
+                timing: SpellTiming::Instant,
+                instructions: vec![Instruction::AddMana {
+                    mana: Mana::Black,
+                    amount: 3,
+                }],
+            },
+        );
         let ashiok = "Ashiok, Dream Render";
         defs.insert(
             ashiok.into(),

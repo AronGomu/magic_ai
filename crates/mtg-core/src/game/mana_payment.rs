@@ -108,6 +108,17 @@ impl Scope {
     }
 }
 
+pub(super) fn add_unrestricted(
+    s: &mut Snapshot,
+    actor: Player,
+    mana: Mana,
+    amount: u16,
+) -> Result<(), Error> {
+    let pool = &mut s.mana[actor.index()][mana.index()];
+    *pool = pool.checked_add(amount).ok_or(Error::Capacity)?;
+    Ok(())
+}
+
 pub(super) fn add_restricted(
     s: &mut Snapshot,
     actor: Player,

@@ -948,3 +948,6 @@ mod stern_scolding;
 
 #[path = "ashiok_dream_render_tests.rs"]
 mod ashiok_dream_render;
+
+#[path = "dark_ritual_tests.rs"]
+mod dark_ritual;
