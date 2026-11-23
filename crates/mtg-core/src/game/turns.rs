@@ -642,19 +642,19 @@ pub(super) fn play_land(
 ) -> Result<(), Error> {
     let object = s.state.objects.get(&id).ok_or(Error::Object)?;
     let face = land_face_for_play(defs, s, actor, object)?;
-    if face == object.card {
+    let played = if face == object.card {
         s.state.objects.get_mut(&id).unwrap().controller = actor;
-        triggers::enter_battlefield(defs, s, id)?.ok_or(Error::IllegalObject)?;
+        triggers::enter_battlefield(defs, s, id)?.ok_or(Error::IllegalObject)?
     } else {
         entries::enter_played_face(
             defs,
             s,
             entries::Entry::new(Some(id), face.into(), object.owner, actor),
-        )?;
-    }
+        )?
+    };
     s.turn.as_mut().unwrap().lands_played += 1;
     s.passes = 0;
-    Ok(())
+    triggers::land_played(defs, s, actor, played)
 }
 pub(super) fn creature_definition<'a>(
     defs: &'a Definitions,

@@ -1557,6 +1557,27 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         );
         defs.insert(
+            "City of Traitors".into(),
+            Definition::ManaLand {
+                ability: ManaAbility {
+                    choices: vec![Mana::Colorless],
+                    amount: 2,
+                    cost: ManaActivationCost::Tap,
+                    damage_controller: 0,
+                },
+            },
+        );
+        defs.set_battlefield_watchers(
+            "City of Traitors",
+            BattlefieldWatchers {
+                other_land_played: vec![TriggeredAbility {
+                    instructions: vec![Instruction::SacrificeSource],
+                }],
+                ..Default::default()
+            },
+        )
+        .unwrap();
+        defs.insert(
             "Ancient Tomb".into(),
             Definition::ManaLand {
                 ability: mtg_core::game::ManaAbility {

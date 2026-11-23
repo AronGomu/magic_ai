@@ -1326,3 +1326,17 @@ All 745 card owners, 67 nonplayable object definitions, eight residual mechanic 
 - [object-fe8478ec-2af9-472b-b104-a71521a3559f](selected/object-fe8478ec-2af9-472b-b104-a71521a3559f.md)
 - [veil-implement-and-qualify-veil-of-summer](veil-implement-and-qualify-veil-of-summer.md)
 <!-- C03 generated dependencies: end -->
+
+The compiled and source catalogue audits agree on 241 of 745 selected
+definitions after registering City of Traitors. City removes one missing
+definition from each of 245 incomplete variants. The definition-complete
+count remains 361 of 1,595. [Compiled roster audit](../../artifacts/a01-current-gaps-KeyT2p/city-gaps.json)
+
+The shared land-play trigger tests verify City’s two colorless mana before
+its sacrifice resolves in both seat orientations. They also distinguish
+playing another land from playing City itself, an opponent’s land play,
+and putting a land onto the battlefield through Flooded Strand. All three
+City tests, 19 basic-land regressions, nine registration tests, and four
+coverage-index tests passed. The historical P02B digest stayed fixed
+after excluding City from its historical fixture. Native comparisons and
+whole-card review remain open. [Rust tests](../../crates/mtg-runner/tests/city_of_traitors.rs)

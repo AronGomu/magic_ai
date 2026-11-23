@@ -577,6 +577,33 @@ pub(super) fn spell_cast(
     Ok(())
 }
 
+pub(super) fn land_played(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    actor: Player,
+    played: ObjectId,
+) -> Result<(), Error> {
+    let state = &s.state;
+    let detected: Vec<_> = state
+        .objects
+        .values()
+        .filter(|source| {
+            source.zone == Zone::Battlefield && source.controller == actor && source.id != played
+        })
+        .flat_map(|source| {
+            let name = state.faces(source).effective;
+            defs.other_land_played(name)
+                .iter()
+                .filter(move |_| continuous::printed_abilities(defs, state, source.id))
+                .map(move |ability| (source.id, source.card.clone(), ability.instructions.clone()))
+        })
+        .collect();
+    for (source, name, instructions) in detected {
+        queue(s, source, name, actor, instructions)?;
+    }
+    Ok(())
+}
+
 pub(super) fn queue(
     s: &mut Snapshot,
     source: ObjectId,

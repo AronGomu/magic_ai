@@ -11,6 +11,8 @@ pub struct BattlefieldWatchers {
     pub entry: Vec<EntryWatcher>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub draw: Vec<DrawWatcher>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub other_land_played: Vec<TriggeredAbility>,
 }
 
 // Keep the serialized form of definitions with a single sacrifice ability.
@@ -803,6 +805,12 @@ impl Definitions {
             self.battlefield_watchers.insert(name.into(), watchers);
         }
         Ok(())
+    }
+
+    pub(super) fn other_land_played(&self, name: &str) -> &[TriggeredAbility] {
+        self.battlefield_watchers
+            .get(name)
+            .map_or(&[], |watchers| &watchers.other_land_played)
     }
 
     pub(super) fn own_entry_triggers(&self, name: &str) -> &[EntryTrigger] {

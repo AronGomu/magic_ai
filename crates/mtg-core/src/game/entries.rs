@@ -84,9 +84,11 @@ pub(super) fn enter_played_face(
     defs: &Definitions,
     s: &mut Snapshot,
     entry: Entry,
-) -> Result<(), Error> {
-    commit_entries(defs, s, vec![entry], &BTreeMap::new(), None)?;
-    Ok(())
+) -> Result<ObjectId, Error> {
+    commit_entries(defs, s, vec![entry], &BTreeMap::new(), None)?
+        .into_iter()
+        .next()
+        .ok_or(Error::IllegalObject)
 }
 
 pub(super) fn enter_tapped_and_attacking(
