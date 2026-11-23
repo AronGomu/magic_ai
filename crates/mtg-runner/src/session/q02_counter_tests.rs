@@ -1002,3 +1002,6 @@ mod natures_claim;
 
 #[path = "exorcise_tests.rs"]
 mod exorcise;
+
+#[path = "unearth_tests.rs"]
+mod unearth;

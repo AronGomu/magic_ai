@@ -734,6 +734,31 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         );
         defs.insert(
+            "Unearth".into(),
+            Definition::TargetedSpell {
+                cost: ManaCost {
+                    required: [0, 0, 1, 0, 0, 0],
+                    ..Default::default()
+                },
+                timing: SpellTiming::Sorcery,
+                effect: Effect::ReturnOwnGraveyardCreatureToBattlefield {
+                    maximum_mana_value: 3,
+                },
+            },
+        );
+        defs.set_channel_ability(
+            "Unearth",
+            ChannelAbility {
+                cost: ManaCost {
+                    generic: 2,
+                    ..Default::default()
+                },
+                legendary_creature_discount: false,
+                effect: ChannelEffect::Untargeted(vec![Instruction::Draw { count: 1 }]),
+            },
+        )
+        .expect("registered cycling sorcery");
+        defs.insert(
             "Exorcise".into(),
             Definition::TargetedSpell {
                 cost: ManaCost {

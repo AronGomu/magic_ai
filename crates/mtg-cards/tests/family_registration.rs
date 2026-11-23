@@ -205,7 +205,7 @@ fn contracted_catalogues_preserve_accepted_p02b_bytes() {
 fn contracted_turn_composition_excludes_damage_fixtures_and_preserves_naming() {
     let turns = mtg_cards::turn_scenario_definitions();
     let damage = mtg_cards::damage_scenario_definitions();
-    assert_eq!(turns.len(), 251);
+    assert_eq!(turns.len(), 252);
     assert!(turns.contains_key("Veil of Summer"));
     assert!(turns["Mystic Sanctuary"].is_nonbasic_land());
     assert_eq!(
@@ -265,6 +265,7 @@ fn contracted_turn_composition_excludes_damage_fixtures_and_preserves_naming() {
         "Rip Apart",
         "Nature's Claim",
         "Exorcise",
+        "Unearth",
         "Wastes",
         "Snow-Covered Wastes",
         "Snow-Covered Plains",

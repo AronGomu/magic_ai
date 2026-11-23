@@ -303,6 +303,9 @@ pub enum Effect {
     ExchangeControlForEnergy {
         amount: u32,
     },
+    ReturnOwnGraveyardCreatureToBattlefield {
+        maximum_mana_value: u32,
+    },
     ReturnGraveyardSpell,
     GrantManaFlashback,
     ReturnOwnGraveyardSpellWithMana {
@@ -2965,6 +2968,12 @@ impl<'a> Game<'a> {
                                         };
                                         s.mana_flashback.insert(id);
                                     }
+                                    Effect::ReturnOwnGraveyardCreatureToBattlefield { .. } => {
+                                        let Target::Object(id) = target else {
+                                            unreachable!()
+                                        };
+                                        entries::enter_battlefield(self.definitions, s, id)?;
+                                    }
                                     Effect::ReturnGraveyardSpell
                                     | Effect::ReturnOwnGraveyardSpellWithMana { .. } => {
                                         let Target::Object(id) = target else {
@@ -3620,6 +3629,16 @@ fn spell_target(
                             )
                         })
             }
+            (
+                Effect::ReturnOwnGraveyardCreatureToBattlefield { maximum_mana_value },
+                Target::Object(id),
+            ) => s.state.objects.get(&id).is_some_and(|object| {
+                object.zone == Zone::Graveyard
+                    && object.owner == source.controller
+                    && object.is_card()
+                    && continuous::types(definitions, &s.state, id).contains(&CardType::Creature)
+                    && s.mana_value(definitions, object) <= *maximum_mana_value
+            }),
             (Effect::DestroyCreatureByControllerGraveyardSize, Target::Object(id)) => {
                 s.state.objects.get(&id).is_some_and(|creature| {
                     creature.zone == Zone::Battlefield
@@ -3727,6 +3746,9 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
         Effect::TapCreatureAndStun { .. } => matches!(target, Target::Object(id)
             if damageable::is_type(definitions, &s.state, id, CardType::Creature)),
         Effect::SearchGraveyardCardName => named_search::legal_target(definitions, s, target),
+        Effect::ReturnOwnGraveyardCreatureToBattlefield { .. } => {
+            matches!(target, Target::Object(_))
+        }
         Effect::ExileGraveyardCard | Effect::ExileLinkedGraveyardCard { .. } => {
             matches!(target, Target::Object(id)
             if s.state.objects.get(&id).is_some_and(|o| o.zone == Zone::Graveyard && o.is_card()))

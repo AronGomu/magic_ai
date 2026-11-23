@@ -1,0 +1,71 @@
+use super::*;
+
+#[test]
+fn unearth_reanimates_or_cycles_and_respects_cage_in_both_seats() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    for actor in [Player::One, Player::Two] {
+        let opponent = actor.opponent();
+        for (cycle, cage) in [(false, false), (false, true), (true, false)] {
+            let mut objects = vec![
+                object("Unearth", actor, Hand),
+                object("Swamp", actor, Battlefield),
+                object("Swamp", actor, Battlefield),
+                object("Baleful Strix", actor, Graveyard),
+                object("Hogaak, Arisen Necropolis", actor, Graveyard),
+                object("Grizzly Bears", opponent, Graveyard),
+                object("Island", actor, Library),
+            ];
+            if cage {
+                objects.push(object("Grafdigger's Cage", opponent, Battlefield));
+            }
+            let mut game = Fixture::new(
+                &defs,
+                &format!("unearth-{actor:?}-cycle-{cycle}-cage-{cage}"),
+                actor,
+                [20; 2],
+                objects,
+            );
+            if cycle {
+                game.act(staged(
+                    Action::ActivateChannel {
+                        source: Id(1),
+                        target: None,
+                        payment: [0, 0, 2, 0, 0, 0],
+                    },
+                    vec![use_mana(2, Mana::Black), use_mana(3, Mana::Black)],
+                ));
+            } else {
+                assert_eq!(
+                    game.query_cast(actor, Id(1)).targets,
+                    [Target::Object(Id(4))]
+                );
+                game.act(staged(
+                    cast(1, Target::Object(Id(4)), [0, 0, 1, 0, 0, 0]),
+                    vec![use_mana(2, Mana::Black)],
+                ));
+            }
+            game.pair();
+            if !cycle && !cage {
+                assert!(game.view(actor).stack[0].kind.is_ability());
+                game.pair();
+            }
+            let view = game.view(actor);
+            assert!(view.stack.is_empty());
+            assert_eq!(public(&view, "Unearth", Graveyard), 1);
+            assert_eq!(
+                public(
+                    &view,
+                    "Baleful Strix",
+                    if cycle || cage {
+                        Graveyard
+                    } else {
+                        Battlefield
+                    }
+                ),
+                1
+            );
+            assert_eq!(view.state.library_sizes[actor.index()], usize::from(cage));
+            game.replay_to("UNEARTH_EVIDENCE_DIR");
+        }
+    }
+}
