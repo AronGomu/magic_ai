@@ -108,6 +108,8 @@ mod nethergoyf;
 mod nihil_spellbomb;
 #[path = "null_rod_tests.rs"]
 mod null_rod;
+#[path = "once_upon_a_time_tests.rs"]
+mod once_upon_a_time;
 #[path = "pithing_needle_tests.rs"]
 mod pithing_needle;
 #[path = "powder_keg_tests.rs"]

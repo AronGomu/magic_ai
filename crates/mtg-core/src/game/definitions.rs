@@ -77,6 +77,21 @@ impl std::ops::Deref for Definitions {
     }
 }
 impl Definitions {
+    pub(super) fn tracks_first_spell_of_game(&self) -> bool {
+        self.cards.values().any(|definition| {
+            matches!(
+                definition,
+                Definition::AlternativeSpell {
+                    alternative: AlternativeCost::WithoutManaCostIfFirstSpell,
+                    ..
+                } | Definition::AlternativeInstant {
+                    alternative: AlternativeCost::WithoutManaCostIfFirstSpell,
+                    ..
+                }
+            )
+        })
+    }
+
     pub(super) fn tracks_life_loss(&self) -> bool {
         self.loyalty_abilities.values().flatten().any(|ability| {
             ability

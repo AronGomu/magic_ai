@@ -40,6 +40,7 @@ pub enum AlternativeCost {
         you_control: BasicLandType,
         opponent_controls: BasicLandType,
     },
+    WithoutManaCostIfFirstSpell,
     PayLifeIfLandType {
         life: u16,
         land_type: BasicLandType,
@@ -419,6 +420,10 @@ pub(super) fn alternative_prompt(
         } => (controls_land_type(defs, s, actor, *you_control)
             && controls_land_type(defs, s, actor.opponent(), *opponent_controls))
         .then_some(AlternativePrompt::WithoutManaCost),
+        AlternativeCost::WithoutManaCostIfFirstSpell => s
+            .cast_spell_this_game
+            .is_some_and(|cast| !cast[actor.index()])
+            .then_some(AlternativePrompt::WithoutManaCost),
         AlternativeCost::PayLifeIfLandType { life, land_type } => {
             (life::can_pay(defs, s, actor, u32::from(*life))
                 && controls_land_type(defs, s, actor, *land_type))
