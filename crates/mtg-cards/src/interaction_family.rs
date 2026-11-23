@@ -395,6 +395,41 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         );
         defs.insert(
+            "Stony Silence".into(),
+            Definition::Enchantment {
+                cost: ManaCost {
+                    generic: 1,
+                    required: [1, 0, 0, 0, 0, 0],
+                    ..Default::default()
+                },
+                static_abilities: [StaticAbility::CantActivateArtifactAbilities].into(),
+                enter_triggers: vec![],
+                cast_triggers: vec![],
+            },
+        );
+        defs.insert(
+            "Collector Ouphe".into(),
+            Definition::Creature {
+                additional_types: Default::default(),
+                cost: ManaCost {
+                    generic: 1,
+                    required: [0, 0, 0, 0, 1, 0],
+                    ..Default::default()
+                },
+                stats: Stats::Fixed {
+                    power: 2,
+                    toughness: 2,
+                },
+                keywords: Default::default(),
+                abilities: CreatureAbilities {
+                    static_abilities: [StaticAbility::CantActivateArtifactAbilities].into(),
+                    ..Default::default()
+                },
+            },
+        );
+        defs.set_creature_subtypes("Collector Ouphe", ["Ouphe".into()])
+            .expect("registered creature");
+        defs.insert(
             "Null Rod".into(),
             Definition::Artifact {
                 cost: ManaCost {

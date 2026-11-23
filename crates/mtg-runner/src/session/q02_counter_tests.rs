@@ -1017,3 +1017,6 @@ mod artifact_lands;
 
 #[path = "elvish_visionary_tests.rs"]
 mod elvish_visionary;
+
+#[path = "artifact_activation_locks_tests.rs"]
+mod artifact_activation_locks;
