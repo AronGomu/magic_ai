@@ -1142,7 +1142,7 @@ impl<'a> Game<'a> {
             && !permissions::free(s, actor, spell)
             && let Some(choice) = casting::alternative_prompt(defs, s, actor, spell, alternative)
         {
-            let cost = permissions::spell_cost(defs, s, actor, spell, &ManaCost::default())?;
+            let cost = permissions::spell_cost(defs, s, actor, spell, &alternative.mana_cost())?;
             (staged || can_pay(&cost, &available)).then_some(AlternativeCastOption { choice, cost })
         } else {
             None

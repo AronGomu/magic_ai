@@ -53,6 +53,7 @@ pub(super) fn template<'a>(
             Some(
                 Definition::Instant { .. }
                     | Definition::AlternativeInstant { .. }
+                    | Definition::TargetedSpellWithAlternative { .. }
                     | Definition::TargetedSpell { .. }
                     | Definition::TargetedSpellWithDiscardOrLife { .. }
                     | Definition::TargetedKickerSpell { .. }

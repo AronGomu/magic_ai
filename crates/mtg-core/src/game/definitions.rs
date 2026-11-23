@@ -87,6 +87,9 @@ impl Definitions {
                 } | Definition::AlternativeInstant {
                     alternative: AlternativeCost::WithoutManaCostIfFirstSpell,
                     ..
+                } | Definition::TargetedSpellWithAlternative {
+                    alternative: AlternativeCost::WithoutManaCostIfFirstSpell,
+                    ..
                 }
             )
         })

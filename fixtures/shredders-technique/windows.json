@@ -1,0 +1,12 @@
+[
+  {"name":"printed-creature","target":"Grizzly Bears","end_zone":"Graveyard","life_lost":0},
+  {"name":"printed-enchantment","target":"Dread of Night","end_zone":"Graveyard","life_lost":2},
+  {"name":"printed-indestructible","target":"Darksteel Gargoyle","end_zone":"Battlefield","life_lost":0},
+  {"name":"printed-graveyard-replacement","target":"Dread of Night","rest_in_peace":true,"end_zone":"Exile","life_lost":2},
+  {"name":"sneak-creature","sneak":true,"target":"Grizzly Bears","end_zone":"Graveyard","life_lost":0},
+  {"name":"sneak-enchantment","sneak":true,"target":"Dread of Night","end_zone":"Graveyard","life_lost":2},
+  {"name":"sneak-taxed","sneak":true,"tax":true,"target":"Dread of Night","end_zone":"Graveyard","life_lost":2},
+  {"name":"sneak-countered","sneak":true,"target":"Dread of Night","response":"Counterspell","end_zone":"Battlefield","life_lost":0},
+  {"name":"sneak-target-removed","sneak":true,"target":"Dread of Night","response":"Disenchant","end_zone":"Graveyard","life_lost":0},
+  {"name":"sneak-return-own-target","sneak":true,"own_target":true,"target":"Ornithopter","end_zone":"Hand","life_lost":0}
+]

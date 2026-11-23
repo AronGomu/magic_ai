@@ -53,6 +53,17 @@ pub enum AlternativeCost {
         life: u16,
         land_type: BasicLandType,
     },
+    Sneak {
+        mana: ManaCost,
+    },
+}
+impl AlternativeCost {
+    pub(super) fn mana_cost(&self) -> ManaCost {
+        match self {
+            Self::Sneak { mana } => mana.clone(),
+            _ => ManaCost::default(),
+        }
+    }
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum AlternativePayment {
@@ -63,6 +74,7 @@ pub enum AlternativePayment {
     SacrificeCreature { creature: ObjectId },
     FlashbackSacrificeCreature { creature: ObjectId },
     OpponentGainsLife,
+    Sneak { attacker: ObjectId },
 }
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub enum AdditionalPayment {
@@ -144,12 +156,17 @@ pub enum AlternativePrompt {
     OpponentGainsLife {
         life: u16,
     },
+    Sneak {
+        candidates: Vec<ObjectId>,
+        required: bool,
+    },
 }
 impl AlternativePrompt {
     pub fn required(&self) -> bool {
         matches!(
             self,
             Self::FlashbackSacrificeCreature { required: true, .. }
+                | Self::Sneak { required: true, .. }
         )
     }
 }
@@ -225,7 +242,7 @@ fn definition<'a>(
         && o.is_card()
         && defs.has_flashback_sacrifice(&o.card)
         && continuous::printed_abilities(defs, &s.state, spell);
-    let requires_alternative = flashback && cast_origin.is_err();
+    let mut requires_alternative = flashback && cast_origin.is_err();
     let name = if let Some(name) = adventure {
         permissions::require_adventure_origin(defs, s, actor, spell)?;
         name
@@ -314,6 +331,24 @@ fn definition<'a>(
             effect,
             (!permissions::free(s, actor, spell)).then_some(alternative),
         ),
+        Definition::TargetedSpellWithAlternative {
+            cost,
+            timing,
+            effect,
+            alternative,
+        } => {
+            let alternative = (!permissions::free(s, actor, spell)
+                && (!matches!(alternative, AlternativeCost::Sneak { .. })
+                    || sneak_combat(s, actor).is_some()))
+            .then_some(alternative);
+            if *timing == SpellTiming::Sorcery && !permissions::sorcery_timing(s, actor, spell) {
+                if !matches!(alternative, Some(AlternativeCost::Sneak { .. })) {
+                    return Err(Error::Timing);
+                }
+                requires_alternative = true;
+            }
+            (cost, effect, alternative)
+        }
         _ => return Err(Error::IllegalObject),
     };
     Ok(TargetedCast {
@@ -347,6 +382,20 @@ fn controls_land_type(
             && o.controller == actor
             && lands::matches_current(defs, &s.state, o.id, &types)
     })
+}
+
+// CR 702.190a. In this step priority follows the turn-based declaration of blockers.
+fn sneak_combat(s: &Snapshot, actor: Player) -> Option<&Combat> {
+    s.turn
+        .as_ref()
+        .filter(|turn| {
+            actor == s.active
+                && actor == s.state.priority
+                && s.resolving.is_none()
+                && turn.step == Step::DeclareBlockers
+                && turn.pending.is_none()
+        })
+        .map(|turn| &turn.combat)
 }
 
 pub(super) fn alternative_prompt(
@@ -449,6 +498,25 @@ pub(super) fn alternative_prompt(
         AlternativeCost::OpponentGainsLifeIfLandType { life, land_type } => {
             (controls_land_type(defs, s, actor, *land_type) && life::can_gain(defs, s))
                 .then_some(AlternativePrompt::OpponentGainsLife { life: *life })
+        }
+        AlternativeCost::Sneak { .. } => {
+            let candidates: Vec<_> = sneak_combat(s, actor)?
+                .attackers
+                .iter()
+                .filter(|&(id, attack)| {
+                    !attack.blocked
+                        && s.state
+                            .objects
+                            .get(id)
+                            .is_some_and(|o| o.zone == Zone::Battlefield && o.controller == actor)
+                        && continuous::types(defs, &s.state, *id).contains(&CardType::Creature)
+                })
+                .map(|(&id, _)| id)
+                .collect();
+            (!candidates.is_empty()).then_some(AlternativePrompt::Sneak {
+                candidates,
+                required: false,
+            })
         }
     }
 }
@@ -628,11 +696,10 @@ impl Game<'_> {
             spell_costs::for_spell(defs, s, actor, spell)?
         };
         let cost = modifiers.apply(&base)?;
-        let alternative_mana = if cast.alternative.is_some() {
-            modifiers.apply(&ManaCost::default())?
-        } else {
-            ManaCost::default()
-        };
+        let alternative_mana = cast.alternative.map_or_else(
+            || Ok(ManaCost::default()),
+            |cost| modifiers.apply(&cost.mana_cost()),
+        )?;
         let mana_payable = !cast.requires_alternative && can_pay(&cost, &available);
         // Replicate uses its dedicated action, whose supported payment is mana.
         let phyrexian = (!cast.requires_alternative
@@ -653,8 +720,10 @@ impl Game<'_> {
             .alternative
             .and_then(|c| alternative_prompt(self.definitions, s, actor, spell, c))
             .filter(|_| staged || can_pay(&alternative_mana, &available));
-        if let Some(AlternativePrompt::FlashbackSacrificeCreature { required, .. }) =
-            &mut alternative
+        if let Some(
+            AlternativePrompt::FlashbackSacrificeCreature { required, .. }
+            | AlternativePrompt::Sneak { required, .. },
+        ) = &mut alternative
         {
             *required = cast.requires_alternative;
         }
@@ -998,16 +1067,19 @@ fn cast_paid(
         return replicate::cast(defs, s, actor, spell, target, 0, mana);
     }
     let cast = definition(defs, s, actor, spell)?;
+    let alternative = match payment {
+        CastPayment::Alternative(alternative)
+        | CastPayment::AlternativeAndMana { alternative, .. } => Some(alternative),
+        _ => None,
+    };
     let flashback = matches!(
-        payment,
-        CastPayment::Alternative(AlternativePayment::FlashbackSacrificeCreature { .. })
-            | CastPayment::AlternativeAndMana {
-                alternative: AlternativePayment::FlashbackSacrificeCreature { .. },
-                ..
-            }
+        alternative,
+        Some(AlternativePayment::FlashbackSacrificeCreature { .. })
     );
-    if (cast.requires_alternative && !flashback)
+    let sneak = matches!(alternative, Some(AlternativePayment::Sneak { .. }));
+    if (cast.requires_alternative && !(flashback || sneak))
         || (flashback && cast.alternative != Some(&AlternativeCost::FlashbackSacrificeCreature))
+        || (sneak && !matches!(cast.alternative, Some(AlternativeCost::Sneak { .. })))
     {
         return Err(Error::Payment);
     }
@@ -1041,19 +1113,22 @@ fn cast_paid(
         return Err(Error::Target);
     }
     let wards = targeting::wards(defs, s, actor, [target]);
-    let (object, cost_choice) = if flashback {
-        // The spell moves before its total is locked and the creature is sacrificed.
+    let (object, cost_choice) = if flashback || sneak {
+        // Announce the spell before determining its total and moving the cost object.
+        let origin = s.state.objects[&spell].zone;
         let object = move_to_stack(defs, s, actor, spell)?;
         let choice = pay_cost_from(
             defs,
             s,
             actor,
-            (object, Zone::Graveyard),
+            (object, origin),
             cast.cost,
             cast.alternative,
             payment,
         )?;
-        s.flashback_spells.insert(object);
+        if flashback {
+            s.flashback_spells.insert(object);
+        }
         (object, choice)
     } else if let Some(life) = cast.discard_or_life {
         let (object, choice) =
@@ -1247,7 +1322,7 @@ pub(super) fn pay_cost_from(
         }
         ManaCost::default()
     } else if alternative.is_some() {
-        ManaCost::default()
+        alternative_cost.ok_or(Error::Payment)?.mana_cost()
     } else {
         cost.mana_payment_cost(life_symbols)?
     };
@@ -1285,7 +1360,8 @@ pub(super) fn pay_cost_from(
             AlternativePayment::ExileCard { .. }
             | AlternativePayment::ReturnLand { .. }
             | AlternativePayment::SacrificeCreature { .. }
-            | AlternativePayment::FlashbackSacrificeCreature { .. },
+            | AlternativePayment::FlashbackSacrificeCreature { .. }
+            | AlternativePayment::Sneak { .. },
         )
         | None => (0, None),
     };
@@ -1301,7 +1377,8 @@ pub(super) fn pay_cost_from(
                 payment @ (AlternativePayment::ExileCard { .. }
                 | AlternativePayment::ReturnLand { .. }
                 | AlternativePayment::SacrificeCreature { .. }
-                | AlternativePayment::FlashbackSacrificeCreature { .. }),
+                | AlternativePayment::FlashbackSacrificeCreature { .. }
+                | AlternativePayment::Sneak { .. }),
             ) => alternative_move(defs, s, actor, spell, alternative_cost, payment).map(Some),
             Some(
                 AlternativePayment::PayLife
@@ -1357,6 +1434,11 @@ fn alternative_move(
             if candidates.contains(land) =>
         {
             Ok((*land, ZoneCost::ReturnToHand, 0))
+        }
+        (AlternativePayment::Sneak { attacker }, AlternativePrompt::Sneak { candidates, .. })
+            if candidates.contains(attacker) =>
+        {
+            Ok((*attacker, ZoneCost::ReturnToHand, 0))
         }
         (
             AlternativePayment::SacrificeCreature { creature },
@@ -1586,6 +1668,117 @@ pub(super) fn move_to_stack(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn sneak_pays_with_a_controlled_attacker_and_follows_its_owners_destination() {
+        let actor = Player::One;
+        let owner = actor.opponent();
+        for redirect in [false, true] {
+            let mut defs = Definitions::from([
+                (
+                    "spell".into(),
+                    Definition::TargetedSpellWithAlternative {
+                        cost: ManaCost {
+                            generic: 1,
+                            ..Default::default()
+                        },
+                        timing: SpellTiming::Sorcery,
+                        effect: Effect::Damage { amount: 1 },
+                        alternative: AlternativeCost::Sneak {
+                            mana: ManaCost::default(),
+                        },
+                    },
+                ),
+                (
+                    "attacker".into(),
+                    Definition::CreatureFixture {
+                        stats: Stats::Fixed {
+                            power: 2,
+                            toughness: 2,
+                        },
+                    },
+                ),
+            ]);
+            defs.insert(
+                "replacement".into(),
+                Definition::Enchantment {
+                    cost: ManaCost::default(),
+                    static_abilities: redirect
+                        .then_some(StaticAbility::ExileInsteadOfPuttingInHand {
+                            from: HandMoveOrigin::Battlefield,
+                            player: ReplacementPlayer::Any,
+                        })
+                        .into_iter()
+                        .collect(),
+                    enter_triggers: vec![],
+                    cast_triggers: vec![],
+                },
+            );
+            let mut g = Game::with_turns(
+                &defs,
+                &Setup {
+                    active: actor,
+                    life: [20; 2],
+                    objects: [
+                        ("spell", actor, Zone::Hand),
+                        ("attacker", owner, Zone::Battlefield),
+                        ("replacement", owner, Zone::Battlefield),
+                    ]
+                    .map(|(card, owner, zone)| SetupObject {
+                        card: card.into(),
+                        owner,
+                        zone,
+                    })
+                    .into(),
+                },
+            )
+            .unwrap();
+            let attacker = ObjectId(2);
+            assert!(control::gain(&mut g.snapshot, attacker, actor));
+            let turn = g.snapshot.turn.as_mut().unwrap();
+            turn.step = Step::DeclareBlockers;
+            turn.combat.attackers.insert(
+                attacker,
+                AttackState {
+                    destination: Some(Target::Player(owner)),
+                    defending_player: Some(owner),
+                    blocked: false,
+                    blockers: BTreeSet::new(),
+                },
+            );
+            g.act(
+                actor,
+                &Action::CastAlternative {
+                    spell: ObjectId(1),
+                    target: Target::Player(owner),
+                    alternative: AlternativePayment::Sneak { attacker },
+                },
+            )
+            .unwrap();
+            let fresh = g
+                .snapshot
+                .state
+                .objects
+                .values()
+                .find(|o| o.card == "attacker")
+                .unwrap();
+            assert_ne!(fresh.id, attacker);
+            assert_eq!(fresh.owner, owner);
+            assert_eq!(fresh.zone, if redirect { Zone::Exile } else { Zone::Hand });
+            assert!(g.observe(actor).state.own_hand.is_empty());
+            assert!(
+                g.snapshot
+                    .turn
+                    .as_ref()
+                    .unwrap()
+                    .combat
+                    .attackers
+                    .is_empty()
+            );
+            assert_eq!(g.observe(actor).stack.len(), 1);
+        }
+    }
+
     #[test]
     fn alternative_return_uses_controller_for_payment_and_owner_for_destination() {
         let defs = Definitions::from([

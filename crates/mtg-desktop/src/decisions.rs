@@ -564,7 +564,13 @@ impl Form {
             let mut select = |ui: &mut Ui, candidates: &[ObjectId]| {
                 for id in candidates {
                     ui.push_id(id.0, |ui| {
-                        ui.radio_value(&mut self.alternative, Some(*id), name(names, *id))
+                        let card = name(names, *id);
+                        let label = if matches!(alternative, AlternativePrompt::Sneak { .. }) {
+                            format!("Return {card}")
+                        } else {
+                            card
+                        };
+                        ui.radio_value(&mut self.alternative, Some(*id), label)
                     });
                 }
                 self.alternative.filter(|id| candidates.contains(id))
@@ -584,6 +590,12 @@ impl Form {
                     ui.label("Return a land you control to its owner's hand");
                     AlternativePayment::ReturnLand {
                         land: select(ui, candidates)?,
+                    }
+                }
+                AlternativePrompt::Sneak { candidates, .. } => {
+                    ui.label("Sneak — Choose an unblocked attacker to return");
+                    AlternativePayment::Sneak {
+                        attacker: select(ui, candidates)?,
                     }
                 }
                 AlternativePrompt::WithoutManaCost => {
@@ -615,7 +627,11 @@ impl Form {
             if additional.is_zero() {
                 Some(CastPayment::Alternative(alternative))
             } else {
-                ui.label("Additional mana required");
+                ui.label(if matches!(alternative, AlternativePayment::Sneak { .. }) {
+                    "Mana for Sneak"
+                } else {
+                    "Additional mana required"
+                });
                 mana(self, ui, additional).map(|payment| CastPayment::AlternativeAndMana {
                     alternative,
                     payment,
@@ -841,6 +857,9 @@ impl Form {
                 }
                 AlternativePayment::ReturnLand { land } => {
                     ui.label(format!("Alternative cost: return {}", name(&names, *land)));
+                }
+                AlternativePayment::Sneak { attacker } => {
+                    ui.label(format!("Sneak cost: return {}", name(&names, *attacker)));
                 }
                 AlternativePayment::WithoutManaCost => {
                     ui.label("Alternative cost: cast without paying the mana cost");

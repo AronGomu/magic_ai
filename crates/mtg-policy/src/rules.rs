@@ -195,6 +195,11 @@ pub(crate) fn first_alternative_payment(
         AlternativePrompt::ReturnLand { candidates } => AlternativePayment::ReturnLand {
             land: *candidates.first().ok_or("no return-land candidate")?,
         },
+        AlternativePrompt::Sneak { candidates, .. } => AlternativePayment::Sneak {
+            attacker: *candidates
+                .first()
+                .ok_or("no unblocked attacker to return")?,
+        },
         AlternativePrompt::ExileCard { candidates, .. } => AlternativePayment::ExileCard {
             card: *candidates.first().ok_or("no exile candidate")?,
         },
