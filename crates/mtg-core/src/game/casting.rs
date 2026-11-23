@@ -1739,7 +1739,7 @@ mod tests {
             turn.step = Step::DeclareBlockers;
             turn.combat.attackers.insert(
                 attacker,
-                AttackState {
+                combat::AttackState {
                     destination: Some(Target::Player(owner)),
                     defending_player: Some(owner),
                     blocked: false,
