@@ -972,3 +972,6 @@ mod swan_song;
 
 #[path = "ashes_to_ashes_tests.rs"]
 mod ashes_to_ashes;
+
+#[path = "supreme_verdict_tests.rs"]
+mod supreme_verdict;

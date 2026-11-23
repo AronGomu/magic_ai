@@ -636,6 +636,22 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         );
         defs.insert(
+            "Supreme Verdict".into(),
+            Definition::Spell {
+                cost: ManaCost {
+                    required: [2, 1, 0, 0, 0, 0],
+                    generic: 1,
+                    ..Default::default()
+                },
+                timing: SpellTiming::Sorcery,
+                instructions: vec![Instruction::DestroyPermanentsOfType {
+                    card_type: CardType::Creature,
+                }],
+            },
+        );
+        defs.mark_spell_uncounterable("Supreme Verdict")
+            .expect("registered sorcery");
+        defs.insert(
             "Glistening Deluge".into(),
             Definition::Spell {
                 cost: ManaCost {
