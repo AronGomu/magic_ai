@@ -244,7 +244,12 @@ from the outset.
 
 An exact archive comparison confirmed that `cast_offered` is the only
 difference in either seat order. The tested commit path agrees on
-rejecting the action without mutation. The preliminary-choice
-discrepancy remains open for correction and native regression.
+rejecting the action without mutation.
+
+The corrected XMage preflight excludes the card being cast from its own
+discard-cost candidates. All 22 native tests passed and matched the
+archived Rust and Forge projections. The only differences from pristine
+XMage were the two false cast offers. Local evidence is under
+`artifacts/r01-discard-source-preview-0lgxsD/`.
 
 [Archived comparison](../../docs/coverage/c03/bitter-triumph/comparison.json)
