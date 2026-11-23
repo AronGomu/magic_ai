@@ -830,7 +830,16 @@ fn run_campaign(
             let Some(worker) = slot else { continue };
             if worker.running.is_none() {
                 if let Some(job) = pending.pop_front() {
-                    worker.submit(job, &dir, campaign.catalog.as_ref())?;
+                    if let Err(error) = worker.submit(job, &dir, campaign.catalog.as_ref()) {
+                        let Some(running) = worker.running.take() else {
+                            return Err(error);
+                        };
+                        finish_attempt(&running.attempt, "technical_failure", Some(error))?;
+                        report.technical_failures += 1;
+                        *slot = None;
+                        live = true;
+                        continue;
+                    }
                 } else {
                     continue;
                 }
