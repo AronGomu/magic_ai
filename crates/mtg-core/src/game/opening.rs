@@ -143,6 +143,7 @@ impl<'a> Game<'a> {
                         | Definition::Vehicle { .. }
                         | Definition::BasicLand { .. }
                         | Definition::ManaLand { .. }
+                        | Definition::TappedManaLand { .. }
                         | Definition::UtilityLand { .. }
                         | Definition::TypedLand { .. }
                         | Definition::CreatureLand { .. }

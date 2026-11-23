@@ -308,6 +308,7 @@ impl Definition {
         matches!(
             self,
             Self::ManaLand { .. }
+                | Self::TappedManaLand { .. }
                 | Self::ModalLandFace { .. }
                 | Self::UtilityLand { .. }
                 | Self::TypedLand { .. }
@@ -425,6 +426,7 @@ pub(super) fn card_types(def: &Definition) -> BTreeSet<CardType> {
         | Definition::Vehicle { .. } => [CardType::Artifact].into(),
         Definition::BasicLand { .. }
         | Definition::ManaLand { .. }
+        | Definition::TappedManaLand { .. }
         | Definition::ModalLandFace { .. }
         | Definition::UtilityLand { .. }
         | Definition::TypedLand { .. }

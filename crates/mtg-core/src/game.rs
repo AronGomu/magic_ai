@@ -488,6 +488,9 @@ pub enum Definition {
     ManaLand {
         ability: ManaAbility,
     },
+    TappedManaLand {
+        ability: ManaAbility,
+    },
     /// The playable land face of a modal double-faced card with a spell front.
     ModalLandFace {
         front_face: String,
@@ -1737,6 +1740,7 @@ impl<'a> Game<'a> {
                         | Definition::VariableArtifact { .. }
                         | Definition::Vehicle { .. }
                         | Definition::ManaLand { .. }
+                        | Definition::TappedManaLand { .. }
                         | Definition::UtilityLand { .. }
                         | Definition::TypedLand { .. }
                         | Definition::CreatureLand { .. }

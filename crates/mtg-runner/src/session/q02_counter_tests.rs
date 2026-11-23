@@ -14,6 +14,8 @@ mod bitter_triumph;
 mod blood_moon;
 #[path = "bloodchiefs_thirst_tests.rs"]
 mod bloodchiefs_thirst;
+#[path = "bojuka_bog_tests.rs"]
+mod bojuka_bog;
 #[path = "boseiju_tests.rs"]
 mod boseiju;
 #[path = "brazen_borrower_tests.rs"]

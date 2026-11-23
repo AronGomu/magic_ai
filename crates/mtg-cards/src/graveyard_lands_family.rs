@@ -171,6 +171,26 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
         );
         defs.mark_legendary("Karakas")
             .expect("Karakas is a permanent");
+        let bog = "Bojuka Bog";
+        defs.insert(
+            bog.into(),
+            Definition::TappedManaLand {
+                ability: ManaAbility {
+                    choices: vec![Mana::Black],
+                    amount: 1,
+                    cost: ManaActivationCost::Tap,
+                    damage_controller: 0,
+                },
+            },
+        );
+        defs.set_battlefield_watchers(
+            bog,
+            BattlefieldWatchers {
+                own_entry: vec![EntryTrigger::Targeted(Effect::ExileTargetGraveyard)],
+                ..Default::default()
+            },
+        )
+        .expect("valid graveyard exile entry trigger");
         let boseiju = "Boseiju, Who Endures";
         defs.insert(
             boseiju.into(),

@@ -292,6 +292,7 @@ fn options(
         _ => None,
     };
     let (intrinsically_tapped, land_requirement) = match definition {
+        Definition::TappedManaLand { .. } => (true, None),
         Definition::TriggeredLand {
             enters_tapped,
             enters_tapped_unless,
