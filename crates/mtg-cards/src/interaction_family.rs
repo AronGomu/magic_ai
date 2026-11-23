@@ -875,6 +875,29 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
         );
         defs.mark_spell_uncounterable("Abrupt Decay")
             .expect("registered instant");
+        for (name, required, effect) in [
+            (
+                "Erode",
+                [1, 0, 0, 0, 0, 0],
+                Effect::DestroyCreatureOrPlaneswalkerThenMaySearchBasicLandTapped,
+            ),
+            (
+                "Assassin's Trophy",
+                [0, 0, 1, 0, 1, 0],
+                Effect::DestroyOpponentPermanentThenMaySearchBasicLand,
+            ),
+        ] {
+            defs.insert(
+                name.into(),
+                Definition::Instant {
+                    cost: ManaCost {
+                        required,
+                        ..Default::default()
+                    },
+                    effect,
+                },
+            );
+        }
         defs.insert(
             "Path to Exile".into(),
             Definition::Instant {

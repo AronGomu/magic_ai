@@ -61,6 +61,8 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Tune the Narrative",
         "Celestial Purge",
         "Path to Exile",
+        "Erode",
+        "Assassin's Trophy",
         "Thalia, Guardian of Thraben",
         "Wastes",
         "Snow-Covered Wastes",

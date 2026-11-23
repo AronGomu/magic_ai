@@ -223,3 +223,84 @@ fn path_to_exile_offers_the_creatures_controller_a_tapped_basic_in_both_seats() 
         }
     }
 }
+
+#[test]
+fn erode_and_assassins_trophy_offer_the_correct_basic_land_entry() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    for caster in [Player::One, Player::Two] {
+        let controller = caster.opponent();
+        for erode in [false, true] {
+            let (spell, target_name) = if erode {
+                ("Erode", "Ashiok, Dream Render")
+            } else {
+                ("Assassin's Trophy", "Darksteel Gargoyle")
+            };
+            let mut game = Fixture::new(
+                &defs,
+                &format!("basic-search-removal-{caster:?}-erode-{erode}"),
+                caster,
+                [20; 2],
+                vec![
+                    object(spell, caster, Hand),
+                    object("Plains", caster, Battlefield),
+                    object("Swamp", caster, Battlefield),
+                    object("Forest", caster, Battlefield),
+                    object(target_name, controller, Battlefield),
+                    object("Tropical Island", controller, Library),
+                    object("Island", controller, Library),
+                ],
+            );
+            assert_eq!(
+                game.query_cast(caster, Id(1)).targets,
+                [Target::Object(Id(5))]
+            );
+            let (payment, funding) = if erode {
+                ([1, 0, 0, 0, 0, 0], vec![use_mana(2, Mana::White)])
+            } else {
+                (
+                    [0, 0, 1, 0, 1, 0],
+                    vec![use_mana(3, Mana::Black), use_mana(4, Mana::Green)],
+                )
+            };
+            game.act(staged(cast(1, Target::Object(Id(5)), payment), funding));
+            game.pair();
+            assert_eq!(
+                public(
+                    &game.view(caster),
+                    target_name,
+                    if erode { Graveyard } else { Battlefield }
+                ),
+                1
+            );
+            assert!(matches!(game.0.observe(controller).unwrap().prompt,
+                Some(Prompt::Resolution(ResolutionPrompt::MaySearchLand { actor })) if actor == controller));
+            game.act(Action::Resolve {
+                choice: ResolutionChoice::MaySearchLand { search: true },
+            });
+            let Some(Prompt::Resolution(ResolutionPrompt::SearchLand { cards, .. })) =
+                game.0.observe(controller).unwrap().prompt
+            else {
+                panic!("expected basic-land prompt");
+            };
+            assert_eq!(cards.len(), 1);
+            assert_eq!(cards[0].card, "Island");
+            game.act(Action::Resolve {
+                choice: ResolutionChoice::SearchLand {
+                    card: Some(cards[0].id),
+                },
+            });
+            let view = game.view(caster);
+            let land = view
+                .state
+                .public_objects
+                .iter()
+                .find(|entry| entry.card == "Island")
+                .unwrap();
+            assert_eq!(land.zone, Battlefield);
+            assert_eq!(land.controller, controller);
+            assert_eq!(land.tapped, erode);
+            assert!(view.stack.is_empty());
+            game.replay_to("BASIC_SEARCH_REMOVAL_EVIDENCE_DIR");
+        }
+    }
+}

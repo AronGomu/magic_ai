@@ -402,8 +402,9 @@ pub enum Instruction {
     DestroyPermanent {
         target: ObjectId,
     },
-    MaySearchBasicLandTapped {
+    MaySearchBasicLand {
         player: Player,
+        tapped: bool,
     },
     MaySearchLand {
         player: Player,
@@ -1017,7 +1018,9 @@ enum Pending {
         player: Player,
         types: BTreeSet<BasicLandType>,
         #[serde(default, skip_serializing_if = "std::ops::Not::not")]
-        basic_tapped: bool,
+        basic_only: bool,
+        #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+        tapped: bool,
     },
     SearchLand {
         types: BTreeSet<BasicLandType>,
@@ -3042,14 +3045,16 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                 (library_search::limit(defs, s, player) > 0).then_some(Pending::MaySearchLand {
                     player,
                     types,
-                    basic_tapped: false,
+                    basic_only: false,
+                    tapped: false,
                 })
             }
-            Some(Instruction::MaySearchBasicLandTapped { player }) => {
+            Some(Instruction::MaySearchBasicLand { player, tapped }) => {
                 (library_search::limit(defs, s, player) > 0).then_some(Pending::MaySearchLand {
                     player,
                     types: BTreeSet::new(),
-                    basic_tapped: true,
+                    basic_only: true,
+                    tapped,
                 })
             }
             Some(Instruction::Shuffle) => {
@@ -3701,20 +3706,21 @@ pub(super) fn choose(
             Pending::MaySearchLand {
                 player,
                 types,
-                basic_tapped,
+                basic_only,
+                tapped,
             },
             ResolutionChoice::MaySearchLand { search: true },
         ) => {
             let player = *player;
             let types = types.clone();
-            let basic_tapped = *basic_tapped;
+            let (basic_only, tapped) = (*basic_only, *tapped);
             let chooser = library_search::chooser(defs, s, player);
             let r = s.resolving.as_mut().unwrap();
             r.search_chooser = chooser;
             r.pending = Some(Pending::SearchLand {
                 types,
-                basic_only: basic_tapped,
-                tapped: basic_tapped,
+                basic_only,
+                tapped,
                 searcher: Some(player),
             });
             return Ok(());
