@@ -23,6 +23,13 @@ Execution lane: Integration. Status: proposed; implementation and qualification 
 
 ## Validation receipts
 
+Duress supplies the last sideboard definition for one Hogaak Tempo
+variant and one Dimir Tempo variant from base `eabe9115`. The compiled
+catalogue covers 150 of 745 selected identities and brings the
+definition-complete roster to 332 of 1,595 variants. Production admission
+and campaign qualification remain open.
+[Duress validation](../../docs/coverage/c03/duress/REPORT.md)
+
 Dread of Night supplies the last definition for two Hogaak Tempo variants
 and one Dimir Tempo variant from base `4add8a76`. The compiled catalogue
 covers 148 of 745 selected identities and brings the definition-complete
