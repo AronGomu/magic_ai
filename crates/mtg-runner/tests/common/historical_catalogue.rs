@@ -21,6 +21,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Cabal Ritual",
         "Personal Tutor",
         "Enlightened Tutor",
+        "Unmask",
         "Blue Elemental Blast",
         "Brotherhood's End",
         "Brazen Borrower",
