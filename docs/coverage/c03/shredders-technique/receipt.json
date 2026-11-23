@@ -1,0 +1,481 @@
+{
+  "base_commit": "83116a8c509ee9a0bc5da6f81b18fca0e6b64177",
+  "baseline_regression": {
+    "base": {
+      "commit": "83116a8c509ee9a0bc5da6f81b18fca0e6b64177",
+      "tree": "3d42f1c33a9f721945afca715d2b9b1909adc4bd"
+    },
+    "expected_error": "Object",
+    "observed_error_on_base_and_branch": "IllegalObject",
+    "selected_regressions_passed": true,
+    "test": "decline_and_target_loss_leave_no_copy_or_cast_permission"
+  },
+  "binary_hashes": [
+    "d0eb592002d54b35212d1bd6c5a4a00a20fcc4aa5b68a3daf749a16ddbf3215a  mtg-runner",
+    "85b535bcdb9cfce5e6a46b1db6649a9936ac3be121db6511c291ac414ad23cee  mtg-desktop",
+    "d81fa59fbd316aa8c9a79817f266b5495368d9c117811a5a0b41306315c05acf  mtg-desktop-worker"
+  ],
+  "build_lock": [
+    "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+    "Queued:2026-11-23T13:09:18Z",
+    "Acquired:2026-11-23T13:11:26Z",
+    "Released:2026-11-23T13:18:16Z"
+  ],
+  "cargo_version": [
+    "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)"
+  ],
+  "checks": {
+    "binaries": {
+      "command": "cargo build --offline --locked -p mtg-runner -p mtg-desktop --bins",
+      "exit": 0,
+      "log_sha256": "a848644a8cc1b21a18037aed58f865c257e97eff83b1de0dc146e129942ac1ff",
+      "raw_log": "rust/binaries.log",
+      "test_summaries": []
+    },
+    "cards-policy-replay": {
+      "command": "cargo test --offline --locked -p mtg-cards -p mtg-policy -p mtg-replay --tests",
+      "exit": 0,
+      "log_sha256": "7ab454e2c2e69972ce9146fa14330f05ed14bcbf6bcf092dc9e8dfbb6d7837ea",
+      "raw_log": "rust/cards-policy-replay.log",
+      "test_summaries": [
+        "test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s",
+        "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s",
+        "test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s",
+        "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s",
+        "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s",
+        "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s",
+        "test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s",
+        "test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s",
+        "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s",
+        "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s",
+        "test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+        "test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.95s",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.39s",
+        "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.50s",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.33s",
+        "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.71s",
+        "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.52s",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.88s",
+        "test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.89s",
+        "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.28s",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.17s",
+        "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.63s",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.75s",
+        "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.28s",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.67s",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.12s"
+      ]
+    },
+    "catalogue-base": {
+      "command": "catalogue /var/tmp/shredders-technique-rust.ioPIQS/base/target /var/tmp/shredders-technique-rust.ioPIQS/base-catalogue /home/aron/.t3/worktrees/Magic_AI/t3-aae42677-246d795ea696c910/artifacts/shredders-technique-nYwIKR/rust/base-catalogue.txt",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_log": "rust/catalogue-base.log",
+      "test_summaries": []
+    },
+    "catalogue-base-build": {
+      "command": "env CARGO_TARGET_DIR=/var/tmp/shredders-technique-rust.ioPIQS/base/target cargo build --offline --locked --manifest-path /var/tmp/shredders-technique-rust.ioPIQS/base/Cargo.toml -p mtg-cards",
+      "exit": 0,
+      "log_sha256": "c9fe74bcecfbefee68dd098835f529cc59819188d502c20658b923b3b081732f",
+      "raw_log": "rust/catalogue-base-build.log",
+      "test_summaries": []
+    },
+    "catalogue-current": {
+      "command": "catalogue /home/aron/.t3/worktrees/Magic_AI/t3-aae42677-246d795ea696c910/target/shredder-validation /var/tmp/shredders-technique-rust.ioPIQS/current-catalogue /home/aron/.t3/worktrees/Magic_AI/t3-aae42677-246d795ea696c910/artifacts/shredders-technique-nYwIKR/rust/current-catalogue.txt",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_log": "rust/catalogue-current.log",
+      "test_summaries": []
+    },
+    "catalogue-current-build": {
+      "command": "cargo build --offline --locked -p mtg-cards",
+      "exit": 0,
+      "log_sha256": "af1d2cf35aacaf94dd1c8a40bb1eb81981171b00ae7b6668106f5acb3a38e60c",
+      "raw_log": "rust/catalogue-current-build.log",
+      "test_summaries": []
+    },
+    "clippy": {
+      "command": "cargo clippy --offline --locked --workspace --all-targets --all-features -- -D warnings",
+      "exit": 0,
+      "log_sha256": "3a2ba1dec84dd6120f82738db8d5087907015a611ed2306ccdafae166117d87f",
+      "raw_log": "rust/clippy.log",
+      "test_summaries": []
+    },
+    "coverage": {
+      "command": "env PYTHONPATH=tools python3 -m unittest test_coverage_index test_coverage_reconcile test_c03_backlog test_selected_pool_freeze",
+      "exit": 0,
+      "log_sha256": "ef0bcf4b70729401f74054b35b0a506d1438bd258581d29dd8fcd7c5e3b425ed",
+      "raw_log": "rust/coverage.log",
+      "test_summaries": [
+        "Ran 35 tests in 18.826s"
+      ]
+    },
+    "desktop": {
+      "command": "cargo test --offline --locked -p mtg-desktop --features gui-tests --test decision_forms --test replay",
+      "exit": 0,
+      "log_sha256": "822dc6b386f143683debc16777c52ac55a1681512a3c78e454b7bf16df1f7c7a",
+      "raw_log": "rust/desktop.log",
+      "test_summaries": [
+        "test result: ok. 67 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.27s",
+        "test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 35.95s"
+      ]
+    },
+    "development": {
+      "command": "python3 tools/shredders-technique/validate.py development /home/aron/.t3/worktrees/Magic_AI/t3-aae42677-246d795ea696c910/artifacts/shredders-technique-nYwIKR/rust /home/aron/.t3/worktrees/Magic_AI/t3-aae42677-246d795ea696c910/target/shredder-validation/debug/mtg-desktop /home/aron/.t3/worktrees/Magic_AI/t3-aae42677-246d795ea696c910/artifacts/shredders-technique-nYwIKR/rust/development.json",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_log": "rust/development.log",
+      "test_summaries": []
+    },
+    "focused": {
+      "command": "focused /home/aron/.t3/worktrees/Magic_AI/t3-aae42677-246d795ea696c910/artifacts/shredders-technique-nYwIKR/rust",
+      "exit": 0,
+      "log_sha256": "47a76fcc67e8f1991bcbf70767d063cf3f5d24d181bb3b783e2da4a64b1ba6b7",
+      "raw_log": "rust/focused.log",
+      "test_summaries": [
+        "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 374 filtered out; finished in 13.94s"
+      ]
+    },
+    "formatting": {
+      "command": "cargo fmt --all -- --check",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_log": "rust/formatting.log",
+      "test_summaries": []
+    },
+    "frozen-diff": {
+      "command": "git diff --exit-code 83116a8c509ee9a0bc5da6f81b18fca0e6b64177 -- data docs/coverage docs/baselines docs/r01 tickets/parallel-implementation/selected :\\(exclude\\)docs/coverage/c03/shredders-technique/\\*\\*",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_log": "rust/frozen-diff.log",
+      "test_summaries": []
+    },
+    "full-session-attempt": {
+      "command": "cargo test --offline --locked -p mtg-runner --test m05_mechanics --test m07_session --test m07_workflows --test m09_card_copy --test negation --test graveyard_replacements --test gust --test session -- --skip decline_and_target_loss_leave_no_copy_or_cast_permission",
+      "exit": 101,
+      "log_sha256": "3c6bccabcddd40ea99852cc8b69414ea71d4b4ef1d7a3d8fa74d80996991abcf",
+      "raw_log": "rust/full-session-attempt.log",
+      "test_summaries": [
+        "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.79s",
+        "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 11.14s",
+        "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s",
+        "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.33s",
+        "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.36s",
+        "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.79s"
+      ]
+    },
+    "generated-c03": {
+      "command": "python3 tools/generate_c03_backlog.py --verify",
+      "exit": 0,
+      "log_sha256": "9a34e4f2ece79c2c6a8fe4970351347b55f08998541645baf53afee2b3753367",
+      "raw_log": "rust/generated-c03.log",
+      "test_summaries": []
+    },
+    "historical-coverage": {
+      "command": "python3 tools/verify_coverage_reconcile.py --mode historical",
+      "exit": 0,
+      "log_sha256": "6aefc63ed127804265f4444669ff14ccc35f6e932d7b0cfa1207b4414165ecdb",
+      "raw_log": "rust/historical-coverage.log",
+      "test_summaries": []
+    },
+    "libraries": {
+      "command": "cargo test --offline --locked --workspace --lib",
+      "exit": 0,
+      "log_sha256": "d53b4333072e570482383c0f3f29be8b8eeaaf8e98af32eaec6827bf90bad5aa",
+      "raw_log": "rust/libraries.log",
+      "test_summaries": [
+        "test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "test result: ok. 359 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s",
+        "test result: ok. 7 passed; 0 failed; 8 ignored; 0 measured; 0 filtered out; finished in 2.22s",
+        "test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s",
+        "test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.34s",
+        "test result: ok. 379 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 163.33s"
+      ]
+    },
+    "m09-baseline": {
+      "command": "env CARGO_TARGET_DIR=/var/tmp/shredder-rust-regressions.dTBDnQ/base/target cargo test --offline --locked --manifest-path /var/tmp/shredder-rust-regressions.dTBDnQ/base/Cargo.toml -p mtg-runner --test m09_card_copy decline_and_target_loss_leave_no_copy_or_cast_permission -- --exact",
+      "exit": 101,
+      "log_sha256": "ea8730feccec04f7eb9a2c7cc0ad0be914c955526629722517adfca1839801ce",
+      "raw_log": "rust/m09-baseline.log",
+      "test_summaries": [
+        "test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s"
+      ]
+    },
+    "repeat": {
+      "command": "focused /home/aron/.t3/worktrees/Magic_AI/t3-aae42677-246d795ea696c910/artifacts/shredders-technique-nYwIKR/rust/repeat",
+      "exit": 0,
+      "log_sha256": "5343dd4495bbed18f0114d793eb7b505d8c83783700931f691587d714209bc53",
+      "raw_log": "rust/repeat.log",
+      "test_summaries": [
+        "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 374 filtered out; finished in 13.85s"
+      ]
+    },
+    "roster": {
+      "command": "python3 tools/shredders-technique/validate.py roster /home/aron/.t3/worktrees/Magic_AI/t3-aae42677-246d795ea696c910/artifacts/shredders-technique-nYwIKR/rust/base-catalogue.txt /home/aron/.t3/worktrees/Magic_AI/t3-aae42677-246d795ea696c910/artifacts/shredders-technique-nYwIKR/rust/current-catalogue.txt /home/aron/.t3/worktrees/Magic_AI/t3-aae42677-246d795ea696c910/artifacts/shredders-technique-nYwIKR/rust/identity-a01.json",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_log": "rust/roster.log",
+      "test_summaries": []
+    },
+    "runner-regressions": {
+      "command": "cargo test --offline --locked -p mtg-runner --test m05_mechanics --test m07_session --test m07_workflows --test m09_card_copy --test negation --test graveyard_replacements --test gust --test session",
+      "exit": 101,
+      "log_sha256": "a01748732eaf9caec027bd039e1f5504b536f6f03b063b0894d3dda60e23454c",
+      "raw_log": "rust/runner-regressions.log",
+      "test_summaries": [
+        "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.79s",
+        "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 11.15s",
+        "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s",
+        "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.33s",
+        "test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.36s"
+      ]
+    },
+    "runner-regressions-except-baseline": {
+      "command": "cargo test --offline --locked -p mtg-runner --test m05_mechanics --test m07_session --test m07_workflows --test m09_card_copy --test negation --test graveyard_replacements --test gust -- --skip decline_and_target_loss_leave_no_copy_or_cast_permission",
+      "exit": 0,
+      "log_sha256": "91ecd7a49316f1792ce11557b3bc890122996948b022f8e9dbf89d67b6f3f41d",
+      "raw_log": "rust/runner-regressions-except-baseline.log",
+      "test_summaries": [
+        "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.79s",
+        "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 11.08s",
+        "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s",
+        "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.32s",
+        "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.36s",
+        "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.78s"
+      ]
+    },
+    "selected-pool": {
+      "command": "python3 tools/freeze_selected_pool.py --verify data/selected-pool/frozen",
+      "exit": 0,
+      "log_sha256": "bdc8cd9729634c8da227111217797615486d5b283bbf364115396f9b884b20d7",
+      "raw_log": "rust/selected-pool.log",
+      "test_summaries": []
+    },
+    "session-atomic": {
+      "command": "cargo test --offline --locked -p mtg-runner --test session human_waits_and_invalid_actions_queries_and_revisions_are_atomic -- --exact",
+      "exit": 0,
+      "log_sha256": "db78b2cd6416a91e05259c3d242b4fdbe846fa0491f07878f45a161368f9d470",
+      "raw_log": "rust/session-atomic.log",
+      "test_summaries": [
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.05s"
+      ]
+    },
+    "strict-replays": {
+      "command": "python3 tools/shredders-technique/validate.py replays /home/aron/.t3/worktrees/Magic_AI/t3-aae42677-246d795ea696c910/artifacts/shredders-technique-nYwIKR/rust /home/aron/.t3/worktrees/Magic_AI/t3-aae42677-246d795ea696c910/target/shredder-validation/debug /home/aron/.t3/worktrees/Magic_AI/t3-aae42677-246d795ea696c910/artifacts/shredders-technique-nYwIKR/rust/replays.json",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_log": "rust/strict-replays.log",
+      "test_summaries": []
+    }
+  },
+  "closing_lock": [
+    "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+    "Queued:2026-11-23T13:44:54Z",
+    "Acquired:2026-11-23T13:44:54Z"
+  ],
+  "continuation_lock": [
+    "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+    "Queued:2026-11-23T13:40:20Z",
+    "Acquired:2026-11-23T13:40:20Z",
+    "Released:2026-11-23T13:44:30Z",
+    "Released:2026-11-23T13:46:00Z"
+  ],
+  "definitions_content_hash": "4a211b510a701bd9e0783dee1a14e3ad1d7814edcbb16237cdb9c2d993a59fd2",
+  "development": {
+    "fixture_sha256": "6bf2d3a32b6669d1d72cee115354047d107d7b3f423cc88ecf87bb493215bccf",
+    "production_play_accepted": false,
+    "validated_deck_slots": 2,
+    "variant": "167a031cbeb52b038708143164109851bb44de4d5e857fdb8d7a9236cf4930ac"
+  },
+  "engine_source_hash": "34e788e0be0018f5d99183a9dc274c43eec00fbd037b6e5f2bd34686ad001104",
+  "evidence_sha256": {
+    "REPORT.md": "b48fa49e9ccdd3d0f2def6b7be661e122920edd959d03442b9cf34391b807bbc",
+    "comparison.json": "8c0be018eac1c5fc037193c36fd6e4ab268f11ae05f4129a611db8b8c06aaa42",
+    "identity-a01.json": "a5982a9702c16bc37199a0b60a0cd9fc2e978d2acb2a2ceb62d4ad9cb3c89191",
+    "raw.tar.gz": "de241d9c206e94e8108c9b6ec2f7d3d541c88f2d7e6849881d2a1da6c65b744d",
+    "replays.json": "2544a1a3ce23ee12fc8d893d5896d2c4e06389c853d28b07a477187a1114e0d2"
+  },
+  "isolation": {
+    "desktop": "In-memory egui with application-local AccessKit events",
+    "host_focus_workspace_and_global_input_untouched": true,
+    "native": "Headless JVM, pinned source archive, private Maven cache, home and runtime directory",
+    "policy": "docs/TEST_FOCUS_POLICY.md",
+    "removed_host_channels": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XAUTHORITY",
+      "DBUS_SESSION_BUS_ADDRESS",
+      "SWAYSOCK",
+      "HYPRLAND_INSTANCE_SIGNATURE",
+      "DESKTOP_STARTUP_ID",
+      "XDG_ACTIVATION_TOKEN"
+    ],
+    "replay_and_preflight": "Headless CLI and worker IPC with a private runtime directory"
+  },
+  "pinned_native": {
+    "forge": {
+      "adapter_and_fixture_hashes": [
+        "0c002c8df6cdecc98755e6b258c40cf3617e7c3173f5162018e87911e5cb5d0b  input.json",
+        "add6bc7503ae29bf5fd3216909c45ea68b06e62ce5f1d6dbc336229a5c1599a5  adapter.java"
+      ],
+      "adapter_class_hashes": [
+        "d0f8abe9e980f1ee245c25e99f50e0a7a81566f7ef073d9797a9347f27860fb4  ./MagicAiShreddersTechniqueTest$1.class",
+        "7d29080ca97589babc071f5485e0279b964df4e830695028ec890a7e14dc550c  ./MagicAiShreddersTechniqueTest.class"
+      ],
+      "authored_paired_windows": 20,
+      "command": "/home/aron/Projects/Magic_AI/.tmp/toolchains/apache-maven-3.9.11/bin/mvn -B -ntp -o -Dmaven.repo.local=/var/tmp/shredder-forge.iLYS8M/m2 -pl forge-gui-desktop -am -Dtest=MagicAiShreddersTechniqueTest -Dsurefire.failIfNoSpecifiedTests=false -Djava.awt.headless=true -Duser.home=/var/tmp/shredder-forge.iLYS8M/java-home -Djava.io.tmpdir=/var/tmp/shredder-forge.iLYS8M/tmp -Dmagicai.shredders.input=/home/aron/.t3/worktrees/Magic_AI/t3-aae42677-246d795ea696c910/artifacts/shredders-technique-nYwIKR/forge/input.json -Dmagicai.shredders.output=/home/aron/.t3/worktrees/Magic_AI/t3-aae42677-246d795ea696c910/artifacts/shredders-technique-nYwIKR/forge/projection test",
+      "engine_revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "java": [
+        "openjdk version \"27\" 2026-09-15",
+        "OpenJDK Runtime Environment (build 27)",
+        "OpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)"
+      ],
+      "lock": [
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+        "Queued:2026-11-23T13:11:45Z",
+        "Acquired:2026-11-23T13:18:16Z",
+        "Released:2026-11-23T13:18:57Z"
+      ],
+      "maven": [
+        "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+        "Maven home: /home/aron/Projects/Magic_AI/.tmp/toolchains/apache-maven-3.9.11",
+        "Java version: 27, vendor: Arch Linux, runtime: /usr/lib/jvm/java-27-openjdk",
+        "Default locale: en, platform encoding: UTF-8",
+        "OS name: \"linux\", version: \"7.2.15-1-omarchy\", arch: \"amd64\", family: \"unix\""
+      ],
+      "original_tests": 0,
+      "pinned_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "project": {
+        "commit": "a0da0509a29e43d1ad24b2fc8b569df55aef44fb",
+        "tree": "b22dd2f21b1c782d0fe5ff0f48709920dec38b3c"
+      },
+      "project_paths_changed_since_rust_run": [],
+      "runner_hashes": [
+        "70d40207068a38f7cf9e53cb33bca286f925a02f535444d26921c35135f96b5f  tools/shredders-technique/run-native.sh"
+      ],
+      "selectors": [
+        "MagicAiShreddersTechniqueTest"
+      ],
+      "source_bytes_verified_after_testing": true,
+      "source_hashes": [
+        "68e0289bffec271c10f9c4f52c190c11522f4dfd5bc7301e656ac49d7bfc7a88  forge-gui/res/cardsfolder/s/shredders_technique.txt",
+        "48c92ec84b43bd661a38f4ae6f1aff87d90f9c85df7dfefa16ae7983778f0bbe  forge-game/src/main/java/forge/game/GameAction.java",
+        "3c819f75c8352083b0f8505d8316af62d78f8363827c8b289213df650ecadab6  forge-game/src/main/java/forge/game/card/CardFactoryUtil.java",
+        "34102059209bdfbd68512d3a21caab82c690c829e21ba93daad1e0742cd86052  forge-game/src/main/java/forge/game/spellability/SpellAbilityRestriction.java",
+        "d0a7c480e8be6aa626be8b0c854da9a3201623a713ebb25bf65e80ceaa36fd79  forge-game/src/main/java/forge/game/cost/CostReturn.java",
+        "390ac7f3848ce155f54427cb1b453aa04a699c73bdde1f74e919ec40f117f1e0  forge-game/src/main/java/forge/game/ability/effects/DestroyEffect.java"
+      ]
+    },
+    "xmage": {
+      "adapter_and_fixture_hashes": [
+        "0c002c8df6cdecc98755e6b258c40cf3617e7c3173f5162018e87911e5cb5d0b  input.json",
+        "315236140fc6208331abc118a3e6d8a03e22459441e9d8983ad09dda41ae1073  adapter.java"
+      ],
+      "adapter_class_hashes": [
+        "8f11198f7a2c8291b7e85d322aab805fb83af6b412b5265ba38d40cf58dd68ff  ./MagicAiShreddersTechniqueTest.class"
+      ],
+      "authored_paired_windows": 20,
+      "command": "/home/aron/Projects/Magic_AI/.tmp/toolchains/apache-maven-3.9.11/bin/mvn -B -ntp -o -Dmaven.repo.local=/var/tmp/shredder-xmage.VVlMNm/m2 -pl Mage.Tests -am -Dtest=MagicAiShreddersTechniqueTest\\,SneakTest -Dsurefire.failIfNoSpecifiedTests=false -Djava.awt.headless=true -Duser.home=/var/tmp/shredder-xmage.VVlMNm/java-home -Djava.io.tmpdir=/var/tmp/shredder-xmage.VVlMNm/tmp -Dmagicai.shredders.input=/home/aron/.t3/worktrees/Magic_AI/t3-aae42677-246d795ea696c910/artifacts/shredders-technique-nYwIKR/xmage-attempt3/input.json -Dmagicai.shredders.output=/home/aron/.t3/worktrees/Magic_AI/t3-aae42677-246d795ea696c910/artifacts/shredders-technique-nYwIKR/xmage-attempt3/projection test",
+      "engine_revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "java": [
+        "openjdk version \"27\" 2026-09-15",
+        "OpenJDK Runtime Environment (build 27)",
+        "OpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)"
+      ],
+      "lock": [
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+        "Queued:2026-11-23T13:09:03Z",
+        "Acquired:2026-11-23T13:09:58Z",
+        "Released:2026-11-23T13:11:26Z"
+      ],
+      "maven": [
+        "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+        "Maven home: /home/aron/Projects/Magic_AI/.tmp/toolchains/apache-maven-3.9.11",
+        "Java version: 27, vendor: Arch Linux, runtime: /usr/lib/jvm/java-27-openjdk",
+        "Default locale: en, platform encoding: UTF-8",
+        "OS name: \"linux\", version: \"7.2.15-1-omarchy\", arch: \"amd64\", family: \"unix\""
+      ],
+      "original_tests": 9,
+      "pinned_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "project": {
+        "commit": "a0da0509a29e43d1ad24b2fc8b569df55aef44fb",
+        "tree": "b22dd2f21b1c782d0fe5ff0f48709920dec38b3c"
+      },
+      "project_paths_changed_since_rust_run": [],
+      "runner_hashes": [
+        "70d40207068a38f7cf9e53cb33bca286f925a02f535444d26921c35135f96b5f  tools/shredders-technique/run-native.sh"
+      ],
+      "selectors": [
+        "MagicAiShreddersTechniqueTest,SneakTest"
+      ],
+      "source_bytes_verified_after_testing": true,
+      "source_hashes": [
+        "97db69a16073d055859fd8f2d0f8d6c30acfa796d30d2e36befce5bf2ca66d05  Mage.Sets/src/mage/cards/s/ShreddersTechnique.java",
+        "9581153157060189ad3fedf0303394786695857d765b578b265887017a8cad5f  Mage/src/main/java/mage/abilities/keyword/SneakAbility.java",
+        "ea8192aa5d4930687e7803379d509a1bd5a1910bcd418503f19a8de6417072b4  Mage/src/main/java/mage/abilities/costs/common/ReturnToHandChosenControlledPermanentCost.java",
+        "3521b2ebc90cb79443cca31e164a0bc2f1dd3119210a62d1e6ad81e11a4d4a46  Mage/src/main/java/mage/game/permanent/PermanentImpl.java",
+        "5f9f7d859f528dbdf9d22ae88ee1848945c1aea73dbc4076eec078b3944bc32c  Mage.Tests/src/test/java/org/mage/test/cards/abilities/keywords/SneakTest.java"
+      ]
+    }
+  },
+  "preservation": {
+    "frozen_and_generated_source_files_identical_to_base": true,
+    "generated_c03_files_verified": 846,
+    "historical_sources_verified": 94
+  },
+  "preserved_attempts": {
+    "first-rust.log": "Initial Rust harness JSON macro syntax corrected",
+    "forge-initial": "Engine assertions reached the stack. The harness had compared a setup timestamp with the first allocated stack timestamp",
+    "forge-retry": "All 20 projections matched after checking distinct native zone objects",
+    "rust-preliminary/libraries.log": "The shared return-cost regression needed a turn-legal creature definition",
+    "rust/full-session-attempt.log": "Optional broad match run stopped with cases still running. Selected mechanics and Session atomicity were rerun",
+    "second-rust.log": "Focused Session cases passed before final test additions",
+    "xmage-initial": "Test adapter first used Java language/API features above the pinned module's Java 8 release",
+    "xmage-retry": "Java 8 also requires a supplier argument for Optional.orElseThrow"
+  },
+  "qualification_granted": false,
+  "remaining": [
+    "Independent C03 whole-card and integration review",
+    "Shared Sneak permanent-entry, granted-ability and consumer readiness",
+    "Live human desktop acceptance",
+    "Production deck admission and paired campaign, worker-count and resume equivalence"
+  ],
+  "rust_project": {
+    "commit": "a0da0509a29e43d1ad24b2fc8b569df55aef44fb",
+    "tree": "b22dd2f21b1c782d0fe5ff0f48709920dec38b3c"
+  },
+  "rust_toolchain": [
+    "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)"
+  ],
+  "scope": "A01/C03 frozen Shredder's Technique"
+}

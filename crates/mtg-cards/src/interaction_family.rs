@@ -939,6 +939,24 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                 effect: Effect::DestroyNonOutlawCreature,
             },
         );
+        let sneak_mana = ManaCost {
+            required: [0, 0, 1, 0, 0, 0],
+            ..Default::default()
+        };
+        defs.insert(
+            "Shredder's Technique".into(),
+            Definition::TargetedSpellWithAlternative {
+                cost: ManaCost {
+                    generic: 2,
+                    ..sneak_mana.clone()
+                },
+                timing: SpellTiming::Sorcery,
+                effect: Effect::DestroyCreatureOrEnchantment {
+                    life_if_enchantment: 2,
+                },
+                alternative: AlternativeCost::Sneak { mana: sneak_mana },
+            },
+        );
         defs.insert(
             "Fatal Push".into(),
             Definition::TargetedSpell {

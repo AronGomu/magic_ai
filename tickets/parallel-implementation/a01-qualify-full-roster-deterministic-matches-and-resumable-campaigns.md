@@ -37,6 +37,13 @@ in both slots. Whole-card review, production admission, and campaign
 qualification remain open.
 [Consider validation](../../docs/coverage/c03/consider/REPORT.md)
 
+Shredder's Technique supplies the last definition for one frozen Hogaak
+Tempo variant on base `83116a8c`, bringing the roster to 341 of 1,595
+variants with complete definitions. Two more Hogaak Tempo variants still
+need the separately assigned End of the Hunt. Whole-card review,
+production admission, and campaign qualification remain open.
+[Shredder's Technique validation](../../docs/coverage/c03/shredders-technique/REPORT.md)
+
 Duress supplies the last sideboard definition for one Hogaak Tempo
 variant and one Dimir Tempo variant from base `eabe9115`. The compiled
 catalogue covers 150 of 745 selected identities and brings the

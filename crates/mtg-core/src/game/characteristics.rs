@@ -235,6 +235,7 @@ impl Definition {
             | Self::Vehicle { cost, .. }
             | Self::Instant { cost, .. }
             | Self::AlternativeInstant { cost, .. }
+            | Self::TargetedSpellWithAlternative { cost, .. }
             | Self::Spell { cost, .. }
             | Self::AlternativeSpell { cost, .. }
             | Self::VariableSpell { cost, .. }
@@ -442,6 +443,7 @@ pub(super) fn card_types(def: &Definition) -> BTreeSet<CardType> {
         | Definition::TieredSpell { timing, .. }
         | Definition::SplitSpellHalf { timing, .. }
         | Definition::TargetedSpell { timing, .. }
+        | Definition::TargetedSpellWithAlternative { timing, .. }
         | Definition::TargetedSpellWithDiscardOrLife { timing, .. }
         | Definition::TargetedKickerSpell { timing, .. }
         | Definition::GiftBounceSpell { timing, .. }

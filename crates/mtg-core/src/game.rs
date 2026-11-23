@@ -339,6 +339,9 @@ pub enum Effect {
     },
     DestroyArtifact,
     DestroyArtifactOrEnchantment,
+    DestroyCreatureOrEnchantment {
+        life_if_enchantment: u16,
+    },
     /// Target an opposing artifact, enchantment, or nonbasic land.
     /// Its controller may search for a land with any basic land type.
     DestroyOpponentPermanentThenMaySearchLand,
@@ -633,6 +636,12 @@ pub enum Definition {
     },
     AlternativeInstant {
         cost: ManaCost,
+        effect: Effect,
+        alternative: AlternativeCost,
+    },
+    TargetedSpellWithAlternative {
+        cost: ManaCost,
+        timing: SpellTiming,
         effect: Effect,
         alternative: AlternativeCost,
     },
@@ -2066,6 +2075,7 @@ impl<'a> Game<'a> {
                 | Definition::TargetedStormSpell { .. }
                 | Definition::Instant { .. }
                 | Definition::AlternativeInstant { .. }
+                | Definition::TargetedSpellWithAlternative { .. }
                 | Definition::TargetedSpell { .. }
                 | Definition::TargetedSpellWithDiscardOrLife { .. }
                 | Definition::TargetedKickerSpell { .. }
@@ -2932,6 +2942,29 @@ impl<'a> Game<'a> {
                                             });
                                         life::lose(s, spell.controller, amount)?;
                                     }
+                                    Effect::DestroyCreatureOrEnchantment {
+                                        life_if_enchantment,
+                                    } => {
+                                        let Target::Object(id) = target else {
+                                            unreachable!()
+                                        };
+                                        // Check the battlefield type before destruction changes zones.
+                                        let enchantment = damageable::is_type(
+                                            self.definitions,
+                                            &s.state,
+                                            id,
+                                            CardType::Enchantment,
+                                        );
+                                        let destroyed =
+                                            destruction::destroy(self.definitions, s, &[id])?;
+                                        if enchantment && destroyed != 0 {
+                                            life::lose(
+                                                s,
+                                                spell.controller,
+                                                u32::from(life_if_enchantment),
+                                            )?;
+                                        }
+                                    }
                                     Effect::DestroyArtifact
                                     | Effect::DestroyArtifactOrEnchantment
                                     | Effect::DestroyPermanentOfColor { .. }
@@ -3537,6 +3570,10 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
         }
         Effect::DestroyArtifactOrEnchantment => matches!(target, Target::Object(id)
             if destruction::artifact_or_enchantment(definitions, &s.state, id)),
+        Effect::DestroyCreatureOrEnchantment { .. } => matches!(target, Target::Object(id)
+            if s.state.objects.get(&id).is_some_and(|o| o.zone == Zone::Battlefield)
+                && continuous::types(definitions, &s.state, id).iter().any(|t|
+                    matches!(t, CardType::Creature | CardType::Enchantment))),
         Effect::DestroyIfColor { .. } | Effect::DestroyPermanentOfColor { .. } => {
             matches!(target, Target::Object(id) if s.state.objects.get(&id).is_some_and(|o| {
                 o.zone == Zone::Battlefield

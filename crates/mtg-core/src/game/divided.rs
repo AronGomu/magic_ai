@@ -90,11 +90,10 @@ impl Game<'_> {
         let available = mana_payment::Scope::NoncreatureSpell.available(s, actor);
         let modifiers = spell_costs::for_spell(self.definitions, s, actor, spell)?;
         let cost = modifiers.apply(&permissions::mana_cost(s, actor, spell, cost))?;
-        let alternative_mana = if alternative.is_some() {
-            modifiers.apply(&ManaCost::default())?
-        } else {
-            ManaCost::default()
-        };
+        let alternative_mana = alternative.as_ref().map_or_else(
+            || Ok(ManaCost::default()),
+            |cost| modifiers.apply(&cost.mana_cost()),
+        )?;
         let mana_payable = can_pay(&cost, &available);
         let phyrexian = phyrexian::prompt(
             &cost,

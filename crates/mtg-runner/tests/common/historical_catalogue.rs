@@ -17,6 +17,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Chain Lightning",
         "Chandra, Chill of Compliance",
         "Consider",
+        "Shredder's Technique",
         "Counterbalance",
         "Cursed Totem",
         "Dark Matter Manipulator",

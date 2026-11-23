@@ -7650,3 +7650,116 @@ fn plague_engineer_form_confirms_a_legal_multiword_creature_type() {
         );
     }
 }
+
+#[test]
+fn shredders_technique_form_announces_target_and_sneak_cost_in_both_seats() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    let spell = ObjectId(1);
+    let attacker = ObjectId(2);
+    let target = ObjectId(3);
+    let swamp = ObjectId(4);
+    for actor in [Player::One, Player::Two] {
+        let opponent = actor.opponent();
+        let mut case = Case {
+            schema: 5,
+            flow: Flow::Turns,
+            name: "Shredder's Technique form".into(),
+            source: Source {
+                engine: "project-original".into(),
+                revision: "C03 Shredder's Technique v1".into(),
+                file: file!().into(),
+                method: "shredders_technique_form_announces_target_and_sneak_cost_in_both_seats"
+                    .into(),
+                license: "project".into(),
+            },
+            setup: Some(Setup {
+                active: actor,
+                life: [20; 2],
+                objects: [
+                    ("Shredder's Technique", actor, Zone::Hand),
+                    ("Ornithopter", actor, Zone::Battlefield),
+                    ("Dread of Night", opponent, Zone::Battlefield),
+                    ("Swamp", actor, Zone::Battlefield),
+                ]
+                .into_iter()
+                .map(|(card, owner, zone)| SetupObject {
+                    card: card.into(),
+                    owner,
+                    zone,
+                })
+                .collect(),
+            }),
+            opening: None,
+            random_outcomes: vec![],
+            decisions: [actor, opponent, actor, opponent]
+                .into_iter()
+                .map(|actor| Decision {
+                    actor,
+                    action: Action::Pass,
+                })
+                .collect(),
+            assertions: vec![],
+        };
+        let payment = [0, 0, 1, 0, 0, 0];
+        case.decisions.extend([
+            Decision {
+                actor,
+                action: Action::DeclareAttackers {
+                    attackers: vec![attacker],
+                },
+            },
+            Decision {
+                actor,
+                action: Action::Pass,
+            },
+            Decision {
+                actor: opponent,
+                action: Action::Pass,
+            },
+            Decision {
+                actor: opponent,
+                action: Action::DeclareBlockers { blocks: vec![] },
+            },
+            Decision {
+                actor,
+                action: Action::TapLand {
+                    source: swamp,
+                    mana: Mana::Black,
+                },
+            },
+            Decision {
+                actor,
+                action: Action::CastPaid {
+                    spell,
+                    target: Target::Object(target),
+                    payment: CastPayment::AlternativeAndMana {
+                        alternative: AlternativePayment::Sneak { attacker },
+                        payment,
+                    },
+                },
+            },
+        ]);
+        exercise_case(
+            "announce Shredder's Technique with Sneak",
+            &case,
+            &defs,
+            case.decisions.len() - 1,
+            |game, actor| {
+                let prompt = game.cast_prompt_for_payment(actor, spell, true).unwrap();
+                assert!(!prompt.mana_payable);
+                assert_eq!(prompt.alternative_mana.required, payment);
+                Prompt::TargetedCast(prompt)
+            },
+            |h| {
+                h.get_by_label("Sneak — Choose an unblocked attacker to return");
+                assert!(h.state().output.is_none());
+                click(h, Role::RadioButton, "Dread of Night");
+                assert!(h.state().output.is_none());
+                click(h, Role::RadioButton, "Return Ornithopter");
+                h.get_by_label("Mana for Sneak");
+                click(h, Role::Button, "Continue to payment");
+            },
+            true,
+        );
+    }
+}

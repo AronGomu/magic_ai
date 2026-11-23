@@ -32,11 +32,11 @@ class CoverageIndexTests(unittest.TestCase):
     def test_definition_membership_review_and_qualification_are_independent(self):
         report = build()
         self.assertEqual(report, build())
-        self.assertEqual(report['counts']['turn_definitions'], 198)
+        self.assertEqual(report['counts']['turn_definitions'], 199)
         # Pin the exact live catalogue membership, independently of historical receipts.
         registered = sorted(r['name'] for r in report['cards'] if r['definition_registered'])
         self.assertEqual(hashlib.sha256(json.dumps(registered, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest(),
-                         '16381e8a29add06003f74399243277b474951d2334af8762a27d002ebc362ecc')
+                         '4071d386dbf4b0279ecc7cbc485385e84748896c84af07d44c448beaa37c3d6a')
         for module in ('damage_family', 'cantrip_family', 'graveyard_lands_family',
                        'spells_tokens_family', 'interaction_family', 'combat_family',
                        'delver_family', 'brazen_borrower_family', 'chandra_family', 'bilbo_family',
@@ -56,6 +56,11 @@ class CoverageIndexTests(unittest.TestCase):
         self.assertEqual(consider['oracle_id'], '4c9bcba6-87b5-4fb3-97ee-6fe5b739337d')
         self.assertEqual(consider['bulk_oracle_matches'], [consider['oracle_id']])
         self.assertFalse(consider['whole_card_or_deck_certified'])
+        technique = cards["Shredder's Technique"]
+        self.assertTrue(technique['definition_registered'])
+        self.assertEqual(technique['oracle_id'], 'd92714c0-4e22-47f9-a4d4-405894e734d0')
+        self.assertEqual(technique['bulk_oracle_matches'], [technique['oracle_id']])
+        self.assertFalse(technique['whole_card_or_deck_certified'])
         therapy = cards['Cabal Therapy']
         self.assertTrue(therapy['definition_registered'])
         self.assertEqual(therapy['bulk_oracle_matches'], ['018107d1-ebf7-4657-bc91-c8374af55cc5'])

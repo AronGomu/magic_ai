@@ -151,6 +151,7 @@ impl<'a> Game<'a> {
                         | Definition::ActivatedLand { .. }
                         | Definition::Instant { .. }
                         | Definition::AlternativeInstant { .. }
+                        | Definition::TargetedSpellWithAlternative { .. }
                         | Definition::Spell { .. }
                         | Definition::AlternativeSpell { .. }
                         | Definition::VariableSpell { .. }

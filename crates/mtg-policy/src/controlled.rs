@@ -1231,6 +1231,10 @@ impl ControlledPolicy {
                                 timing: SpellTiming::Sorcery,
                                 ..
                             }
+                            | Definition::TargetedSpellWithAlternative {
+                                timing: SpellTiming::Sorcery,
+                                ..
+                            }
                             | Definition::TargetedKickerSpell {
                                 timing: SpellTiming::Sorcery,
                                 ..
@@ -1266,6 +1270,7 @@ impl ControlledPolicy {
                         Definition::ReplicateSpell { effect, .. }
                         | Definition::Instant { effect, .. }
                         | Definition::AlternativeInstant { effect, .. }
+                        | Definition::TargetedSpellWithAlternative { effect, .. }
                         | Definition::TargetedSpell { effect, .. }
                         | Definition::TargetedStormSpell { effect, .. } => effect,
                         _ => return None,

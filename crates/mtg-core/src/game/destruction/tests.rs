@@ -558,3 +558,83 @@ fn regeneration_shield_does_not_replace_zero_toughness_or_survive_cleanup() {
         );
     }
 }
+
+#[test]
+fn conditional_enchantment_life_loss_uses_current_types_and_actual_destruction() {
+    let mut defs = defs();
+    defs.insert(
+        "technique".into(),
+        Definition::TargetedSpell {
+            cost: ManaCost::default(),
+            timing: SpellTiming::Sorcery,
+            effect: Effect::DestroyCreatureOrEnchantment {
+                life_if_enchantment: 2,
+            },
+        },
+    );
+    defs.insert(
+        "indestructible enchantment creature".into(),
+        creature(
+            [CardType::Enchantment].into(),
+            [Keyword::Indestructible].into(),
+        ),
+    );
+    defs.insert(
+        "regenerate".into(),
+        Definition::Instant {
+            cost: ManaCost::default(),
+            effect: Effect::RegeneratePermanent,
+        },
+    );
+    defs.insert(
+        "make enchantment".into(),
+        Definition::Instant {
+            cost: ManaCost::default(),
+            effect: Effect::ChangeCharacteristics {
+                target_type: None,
+                changes: vec![layers::Change::Types {
+                    add: [CardType::Enchantment].into(),
+                    remove: BTreeSet::new(),
+                }],
+                duration: continuous::Duration::UntilCleanup,
+            },
+        },
+    );
+    for (name, response, final_zone, life) in [
+        ("both", None, Zone::Graveyard, 18),
+        (
+            "indestructible enchantment creature",
+            None,
+            Zone::Battlefield,
+            20,
+        ),
+        ("both", Some("regenerate"), Zone::Battlefield, 20),
+        ("bear", Some("make enchantment"), Zone::Graveyard, 18),
+    ] {
+        let mut setup = setup(&[(name, B)]);
+        setup.objects[0].card = "technique".into();
+        if let Some(response) = response {
+            setup.objects.push(SetupObject {
+                card: response.into(),
+                owner: B,
+                zone: Zone::Hand,
+            });
+        }
+        let mut g = Game::with_turns(&defs, &setup).unwrap();
+        let cast = |spell| Action::Cast {
+            spell: ObjectId(spell),
+            target: Target::Object(ObjectId(2)),
+            payment: [0; 6],
+        };
+        g.act(A, &cast(1)).unwrap();
+        if response.is_some() {
+            g.act(A, &Action::Pass).unwrap();
+            g.act(B, &cast(3)).unwrap();
+            resolve(&mut g);
+        }
+        resolve(&mut g);
+        assert_eq!(zone(&g, name), Some(final_zone), "{name}: {response:?}");
+        assert_eq!(g.snapshot.state.life, [life, 20], "{name}: {response:?}");
+        assert_eq!(zone(&g, "technique"), Some(Zone::Graveyard));
+    }
+}
