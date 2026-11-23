@@ -158,3 +158,19 @@ Local comparison and failed attempts under
 
 [Archived comparison](../../docs/coverage/c03/barrowgoyf/comparison.json) ·
 [Pinned rules](../../data/rules/MagicCompRules-20261106.txt#L3420)
+
+## Powder Keg upkeep trigger after sacrifice
+
+In both seat orders the source leaves before its upkeep trigger
+resolves. Under pinned rule 608.2d the player cannot choose to place a
+counter on the absent permanent. Rust resolves without a choice. Forge
+and XMage record a decline for the scripted response to the extra prompt.
+
+The archived raw projections match exactly after accounting for the
+single `upkeep.0.choice` field in each of the four comparisons. Cast,
+activation, and final state all agree. This supports gameplay-state
+parity for the tested decline path. Exact prompt parity and the native
+outcome of attempting to accept remain unverified.
+
+[Archived comparison](../../docs/coverage/c03/powder-keg/comparison.json) ·
+[Pinned rules](../../data/rules/MagicCompRules-20261106.txt#L2805)
