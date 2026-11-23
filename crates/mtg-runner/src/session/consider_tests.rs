@@ -30,6 +30,7 @@ fn fixture<'a>(
     active: Player,
     name: &str,
     objects: Vec<SetupObject>,
+    source_file: &str,
 ) -> Fixture<'a> {
     Fixture::with_source(
         defs,
@@ -39,7 +40,7 @@ fn fixture<'a>(
         rules::Source {
             engine: "project-original".into(),
             revision: "C03 Consider windows v1".into(),
-            file: "fixtures/consider/windows.json".into(),
+            file: source_file.into(),
             method: format!("{name}-{caster:?}"),
             license: "project".into(),
         },
@@ -208,7 +209,14 @@ fn run_window(defs: &Definitions, caster: Player, window: &Window, bot: bool) {
     } else {
         window.name.clone()
     };
-    let mut g = fixture(defs, caster, caster, &name, objects);
+    let mut g = fixture(
+        defs,
+        caster,
+        caster,
+        &name,
+        objects,
+        "fixtures/consider/windows.json",
+    );
     let libraries = [library(&g, caster), library(&g, opponent)];
     check_cast(&mut g, caster);
     if bot {
@@ -397,7 +405,7 @@ fn run_window(defs: &Definitions, caster: Player, window: &Window, bot: bool) {
                 "final": {
                     "hands": hands,
                     "libraries": remaining.each_ref().map(|cards| names(cards)),
-                    "graveyards": [caster_graveyard, vec![]],
+                    "graveyards": [caster_graveyard, Vec::<&str>::new()],
                     "caster_exile": caster_exile.into_iter().collect::<BTreeMap<_, _>>(),
                     "stack_size": views[0].stack.len(),
                     "opponent_won": winner == Progress::Winner(opponent),
@@ -451,6 +459,7 @@ fn consider_can_respond_off_turn_and_can_be_countered_before_surveil() {
                     object("Ponder", caster, Library),
                     object("Forest", caster, Library),
                 ],
+                file!(),
             );
             let initial = library(&g, caster);
             g.act(Action::CastSpell {
