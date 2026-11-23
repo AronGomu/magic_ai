@@ -105,3 +105,59 @@ fn rip_apart_damage_removes_three_loyalty_in_both_seats() {
         game.replay_to("RIP_APART_EVIDENCE_DIR");
     }
 }
+
+#[test]
+fn sear_deals_four_to_creatures_or_planeswalkers_in_both_seats() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    for actor in [Player::One, Player::Two] {
+        let opponent = actor.opponent();
+        for target in [Id(4), Id(5)] {
+            let mut game = Fixture::new(
+                &defs,
+                &format!("sear-{actor:?}-{}", target.0),
+                opponent,
+                [20; 2],
+                vec![
+                    object("Sear", actor, Hand),
+                    object("Mountain", actor, Battlefield),
+                    object("Mountain", actor, Battlefield),
+                    object("Hooting Mandrills", opponent, Battlefield),
+                    object("Ashiok, Dream Render", opponent, Battlefield),
+                    object("Torpor Orb", opponent, Battlefield),
+                ],
+            );
+            game.pass();
+            assert_eq!(
+                game.query_cast(actor, Id(1)).targets,
+                [Id(4), Id(5)].map(Target::Object)
+            );
+            let announce = |target| {
+                staged(
+                    cast(1, target, [0, 0, 0, 2, 0, 0]),
+                    vec![use_mana(2, Mana::Red), use_mana(3, Mana::Red)],
+                )
+            };
+            game.reject(actor, game.0.revision, announce(Target::Player(opponent)));
+            game.act(announce(Target::Object(target)));
+            game.pair();
+            let view = game.view(actor);
+            assert!(view.stack.is_empty());
+            assert_eq!(view.state.life, [20; 2]);
+            assert_eq!(
+                public(&view, "Hooting Mandrills", Graveyard),
+                usize::from(target == Id(4))
+            );
+            let walker = view
+                .state
+                .public_objects
+                .iter()
+                .find(|entry| entry.id == Id(5))
+                .unwrap();
+            assert_eq!(
+                walker.counters[&mtg_core::CounterKind::Loyalty],
+                if target == Id(5) { 1 } else { 5 }
+            );
+            game.replay_to("SEAR_EVIDENCE_DIR");
+        }
+    }
+}

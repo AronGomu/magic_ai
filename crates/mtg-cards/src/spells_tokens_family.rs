@@ -123,6 +123,19 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         );
         defs.insert(
+            "Sear".into(),
+            Definition::Instant {
+                cost: ManaCost {
+                    required: [0, 0, 0, 1, 0, 0],
+                    generic: 1,
+                    ..Default::default()
+                },
+                effect: Effect::DamageToCreatureOrPlaneswalker {
+                    amount: DamageAmount::Fixed(4),
+                },
+            },
+        );
+        defs.insert(
             "Rip Apart".into(),
             Definition::ModalSpell {
                 cost: ManaCost {
