@@ -407,6 +407,9 @@ pub enum Effect {
     ReplaceDamageUntilEndOfTurn {
         kind: DamageReplacementKind,
     },
+    ExileArtifactEnchantmentOrLargeCreature {
+        minimum_power: i32,
+    },
     ExileCreatureAndGainLife,
     ReturnPermanentWithTypes {
         types: BTreeSet<CardType>,
@@ -3269,6 +3272,12 @@ impl<'a> Game<'a> {
                                             }],
                                         );
                                     }
+                                    Effect::ExileArtifactEnchantmentOrLargeCreature { .. } => {
+                                        let Target::Object(id) = target else {
+                                            unreachable!()
+                                        };
+                                        zones::move_object(self.definitions, s, id, Zone::Exile)?;
+                                    }
                                     Effect::ExileCreatureAndGainLife => {
                                         let Target::Object(id) = target else {
                                             unreachable!()
@@ -3808,6 +3817,12 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
         Effect::DestroyNonbasicLand => matches!(target, Target::Object(id)
             if s.state.objects.get(&id).is_some_and(|o| o.zone == Zone::Battlefield
                 && continuous::nonbasic(definitions,&s.state,o.id))),
+        Effect::ExileArtifactEnchantmentOrLargeCreature { minimum_power } => {
+            matches!(target, Target::Object(id)
+                if destruction::artifact_or_enchantment(definitions, &s.state, id)
+                    || creature_stats(definitions, &s.state, id)
+                        .is_some_and(|(power, _)| power >= *minimum_power))
+        }
         Effect::DestroyArtifact => {
             matches!(target,Target::Object(id) if s.state.objects.get(&id).is_some_and(|o|o.zone==Zone::Battlefield && continuous::types(definitions,&s.state,o.id).contains(&CardType::Artifact)))
         }

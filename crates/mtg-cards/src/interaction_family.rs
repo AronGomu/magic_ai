@@ -734,6 +734,18 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         );
         defs.insert(
+            "Exorcise".into(),
+            Definition::TargetedSpell {
+                cost: ManaCost {
+                    generic: 1,
+                    required: [1, 0, 0, 0, 0, 0],
+                    ..Default::default()
+                },
+                timing: SpellTiming::Sorcery,
+                effect: Effect::ExileArtifactEnchantmentOrLargeCreature { minimum_power: 4 },
+            },
+        );
+        defs.insert(
             "Nature's Claim".into(),
             Definition::Instant {
                 cost: ManaCost {

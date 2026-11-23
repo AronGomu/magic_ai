@@ -999,3 +999,6 @@ mod rip_apart;
 
 #[path = "natures_claim_tests.rs"]
 mod natures_claim;
+
+#[path = "exorcise_tests.rs"]
+mod exorcise;
