@@ -1,0 +1,69 @@
+--- a/Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiMurktideRegentTest.java
++++ b/Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiMurktideRegentTest.java
+@@ -143,9 +143,10 @@
+                         .orElseThrow(AssertionError::new).getId();
+             }
+         }
+-        if (requiresSixDelves()) {
+-            captureTaxAvailability(game);
+-            return;
++        if (requiresSixDelves() && !taxedCastOffered && game.getState().getZone(entrant) == Zone.HAND
++                && game.getPlayer(a.getId()).getManaPool().getBlue() == row.get("islands").getAsInt()) {
++            taxedCastOffered = a.getPlayable(game, true).stream()
++                    .anyMatch(ability -> entrant.equals(ability.getSourceId()));
+         }
+         for (StackObject item : game.getStack()) {
+             if (!(item instanceof Spell) || !entrant.equals(item.getSourceId())) continue;
+@@ -180,20 +181,7 @@
+         return row.getAsJsonArray("delve").size() == 6;
+     }
+ 
+-    private void captureTaxAvailability(Game game) {
+-        int blue = game.getPlayer(a.getId()).getManaPool().getBlue();
+-        if (blue != row.get("islands").getAsInt() || result.has("cast_unavailable")) return;
+-        boolean offered = a.getPlayable(game, true).stream()
+-                .anyMatch(ability -> entrant.equals(ability.getSourceId()));
+-        assertFalse("the pinned playable list checks delve before the generic increase", offered);
+-        assertEquals(Zone.HAND, game.getState().getZone(entrant));
+-        assertTrue(game.getStack().isEmpty());
+-        JsonObject refused = new JsonObject();
+-        refused.addProperty("available_blue", blue);
+-        refused.addProperty("mana_value", game.getCard(entrant).getManaValue());
+-        refused.add("zones", zones(game));
+-        result.add("cast_unavailable", refused);
+-    }
++    private boolean taxedCastOffered;
+ 
+     @Test public void murktide() throws Exception {
+         a = mirrored ? playerB : playerA;
+@@ -219,13 +207,11 @@
+ 
+         disableManaAutoPayment(a);
+         activateManaAbility(1, MAIN, a, "{T}: Add {U}", islands);
+-        if (!requiresSixDelves()) {
+-            castSpell(1, MAIN, a, REGENT);
+-            setChoice(a, "Blue", islands);
+-            if (row.getAsJsonArray("delve").size() > 0) {
+-                setChoice(a, "Exile up to");
+-                row.getAsJsonArray("delve").forEach(card -> setChoice(a, card.getAsString()));
+-            }
++        castSpell(1, MAIN, a, REGENT);
++        setChoice(a, "Blue", islands);
++        if (row.getAsJsonArray("delve").size() > 0) {
++            setChoice(a, "Exile up to");
++            row.getAsJsonArray("delve").forEach(card -> setChoice(a, card.getAsString()));
+         }
+         if (row.has("sweep")) {
+             waitStackResolved(1, MAIN, a);
+@@ -238,10 +224,7 @@
+ 
+         Game game = currentGame;
+         if (requiresSixDelves()) {
+-            assertTrue(result.has("cast_unavailable"));
+-            assertEquals(Zone.HAND, game.getState().getZone(entrant));
+-            writeProjection();
+-            return;
++            assertTrue("the playable list must offer the fully funded taxed cast", taxedCastOffered);
+         }
+         int entryCounters = row.get("entry_counters").getAsInt();
+         assertEquals(watcher == null ? 0 : entryCounters, castTriggers);

@@ -5,6 +5,11 @@ cd "$(git rev-parse --show-toplevel)"
 engine=${1:?provide forge or xmage}
 out=$(realpath -m "${2:?provide a fresh output directory}")
 class=MagicAiMurktideRegentTest
+mode=${3:-pristine}
+case "$engine:$mode" in
+    forge:pristine|xmage:pristine|xmage:corrected) ;;
+    *) exit 2 ;;
+esac
 case "$engine" in
     forge)
         module=forge-gui-desktop
@@ -65,6 +70,11 @@ tar -xf "$scratch/source.tar" -C "$scratch/source"
 adapter="$scratch/source/$module/src/test/java/${package//./\/}/$class.java"
 test ! -e "$adapter"
 install -D -m 644 "tools/murktide-regent/$engine/$class.java" "$adapter"
+if [[ "$mode" == corrected ]]; then
+    cp tools/murktide-regent/xmage/delve-adjusted-cost*.patch "$out/"
+    sha256sum "$out"/delve-adjusted-cost*.patch >"$out/patches.sha256"
+    (cd "$scratch/source" && git apply "$out"/delve-adjusted-cost*.patch)
+fi
 
 maven="$deps/toolchains/apache-maven-3.9.11/bin/mvn"
 java -version >"$out/java.version" 2>&1
