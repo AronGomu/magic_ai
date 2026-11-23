@@ -378,3 +378,19 @@ native engine samples independently in the multi-card case.
 [Forge correction](../../tools/urzas-bauble/forge/private-look.patch) ·
 [XMage correction](../../tools/urzas-bauble/xmage/private-look.patch) ·
 [Corrected comparison](../../artifacts/r01-bauble-private-HOdNtm/corrected.json)
+
+## Feed the Swarm destruction and life-loss order
+
+Pinned XMage took the caster’s life before attempting destruction.
+The isolated correction reads the permanent’s mana value, attempts
+destruction, and then applies life loss. Indestructibility and
+regeneration still allow the life loss, and an illegal target prevents it.
+
+An event watcher captured the target’s zone at life loss. It changed
+from battlefield to graveyard or exile in six seat-specific cases.
+All 16 state projections in each run still match archived Rust exactly.
+Both runs passed all 16 authored tests and retained the upstream
+Ink-Treader skip.
+
+[Correction](../../tools/feed-the-swarm/xmage/destroy-before-life-loss.patch) ·
+[Event comparison](../../artifacts/r01-swarm-order-1KSLUb/comparison.json)
