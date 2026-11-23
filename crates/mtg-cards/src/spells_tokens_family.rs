@@ -6,6 +6,33 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
     FAMILY.get_or_init(|| {
         let mut defs = Definitions::default();
         defs.insert(
+            "Guttersnipe".into(),
+            Definition::Creature {
+                additional_types: Default::default(),
+                cost: ManaCost {
+                    generic: 2,
+                    required: [0, 0, 0, 1, 0, 0],
+                    ..Default::default()
+                },
+                stats: Stats::Fixed {
+                    power: 2,
+                    toughness: 2,
+                },
+                keywords: Default::default(),
+                abilities: CreatureAbilities {
+                    cast_triggers: vec![CastTrigger {
+                        filter: CastFilter::InstantOrSorcery,
+                        ability: CastAbility::Instructions {
+                            instructions: vec![Instruction::DamageEachOpponent { amount: 2 }],
+                        },
+                    }],
+                    ..Default::default()
+                },
+            },
+        );
+        defs.set_creature_subtypes("Guttersnipe", ["Goblin".into(), "Shaman".into()])
+            .unwrap();
+        defs.insert(
             "Abrade".into(),
             Definition::ModalSpell {
                 cost: ManaCost {

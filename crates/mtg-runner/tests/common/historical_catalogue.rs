@@ -4,6 +4,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
     for name in [
         "Plague Engineer",
         "City of Traitors",
+        "Guttersnipe",
         "Clue Token",
         "Baleful Strix",
         "Barrowgoyf",

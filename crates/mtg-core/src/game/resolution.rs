@@ -238,6 +238,9 @@ pub enum Instruction {
     DamageCaster {
         amount: u16,
     },
+    DamageEachOpponent {
+        amount: u16,
+    },
     DamageEachCreature {
         amount: u16,
     },
@@ -2467,6 +2470,18 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
             }
             Some(Instruction::ExileObjects { objects }) => {
                 zones::move_batch(defs, s, &objects, Zone::Exile)?;
+                None
+            }
+            Some(Instruction::DamageEachOpponent { amount }) => {
+                let source =
+                    prevention::Source::spell(defs, s, &s.resolving.as_ref().unwrap().spell);
+                deal_damage(
+                    defs,
+                    s,
+                    &source,
+                    Target::Player(actor.opponent()),
+                    u32::from(amount),
+                )?;
                 None
             }
             Some(Instruction::DamageCaster { amount }) => {

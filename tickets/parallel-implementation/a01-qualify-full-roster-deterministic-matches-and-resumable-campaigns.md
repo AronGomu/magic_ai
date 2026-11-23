@@ -1351,3 +1351,14 @@ playing City itself have Rust evidence. Whole-card review, live client
 acceptance, and production admission remain open.
 [Native runner](../../tools/city-of-traitors/run-native.sh) ·
 [Comparison](../../artifacts/city-native-RqGJYe/comparison.log)
+
+Guttersnipe uses the shared instant-or-sorcery cast trigger and damage
+pipeline. Both seats verified that an opponent’s response does not create
+another trigger and that the original trigger still deals two damage
+after Guttersnipe is destroyed. Registration and coverage guards passed,
+including the historical P02B digests. The compiled roster now covers
+242 of 745 selected identities. The affected variant still needs
+Fireblast, Fury, Lava Dart, and Price of Freedom. Native comparisons
+and whole-card qualification remain open.
+[Rust regression](../../crates/mtg-runner/tests/guttersnipe.rs) ·
+[Compiled audit](../../artifacts/guttersnipe-integration-WuW2Zt/gaps.json)
