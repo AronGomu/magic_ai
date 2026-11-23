@@ -770,6 +770,18 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
         )
         .expect("registered cycling sorcery");
         defs.insert(
+            "Abrupt Decay".into(),
+            Definition::Instant {
+                cost: ManaCost {
+                    required: [0, 0, 1, 0, 1, 0],
+                    ..Default::default()
+                },
+                effect: Effect::DestroyNonlandPermanentWithManaValueAtMost { maximum: 3 },
+            },
+        );
+        defs.mark_spell_uncounterable("Abrupt Decay")
+            .expect("registered instant");
+        defs.insert(
             "Exorcise".into(),
             Definition::TargetedSpell {
                 cost: ManaCost {

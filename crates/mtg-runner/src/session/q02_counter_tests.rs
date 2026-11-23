@@ -1008,3 +1008,6 @@ mod unearth;
 
 #[path = "hooting_mandrills_tests.rs"]
 mod hooting_mandrills;
+
+#[path = "abrupt_decay_tests.rs"]
+mod abrupt_decay;

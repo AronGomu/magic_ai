@@ -277,6 +277,9 @@ pub enum Effect {
     /// The creature's mana value cannot exceed its controller's graveyard size.
     DestroyCreatureByControllerGraveyardSize,
     /// Destroy a permanent with any of these current types, optionally limited by mana value.
+    DestroyNonlandPermanentWithManaValueAtMost {
+        maximum: u32,
+    },
     DestroyPermanentWithTypes {
         types: BTreeSet<CardType>,
         maximum_mana_value: Option<u32>,
@@ -3179,6 +3182,9 @@ impl<'a> Game<'a> {
                                     | Effect::DestroyIfColor { .. }
                                     | Effect::DestroyNonOutlawCreature
                                     | Effect::DestroyCreatureByControllerGraveyardSize
+                                    | Effect::DestroyNonlandPermanentWithManaValueAtMost {
+                                        ..
+                                    }
                                     | Effect::DestroyPermanentWithTypes { .. }
                                     | Effect::DestroyCreatureByManaValue { .. } => {
                                         let Target::Object(id) = target else {
@@ -3828,6 +3834,11 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
                     && continuous::types(definitions, &s.state, id).iter().any(|kind|
                         matches!(kind, CardType::Creature | CardType::Planeswalker))
             }))
+        }
+        Effect::DestroyNonlandPermanentWithManaValueAtMost { maximum } => {
+            matches!(target, Target::Object(id)
+                if nonland_permanent(definitions, s, id)
+                    && s.mana_value(definitions, &s.state.objects[&id]) <= *maximum)
         }
         Effect::DestroyPermanentWithTypes {
             types,
