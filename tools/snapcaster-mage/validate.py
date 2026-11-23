@@ -276,11 +276,13 @@ def compare(rust, forge, xmage):
         assert (run / 'exit').read_text().strip() == '0'
         assert (run / 'revision').read_text().strip() == pins[engine]['revision']
         native_head, _ = (run / 'project.revision').read_text().splitlines()
-        # A replay-harness correction can leave the native inputs identical.
+        # Bind each adapter to its own tested revision and the common rules and fixture inputs.
+        adapter = f'tools/snapcaster-mage/{engine}/MagicAiSnapcasterMageTest.java'
+        assert subprocess.check_output(['git', 'show', f'{native_head}:{adapter}'], cwd=ROOT) == (
+            run / 'adapter.java').read_bytes()
         subprocess.run(['git', 'diff', '--quiet', native_head, rust_head, '--',
                         'Cargo.lock', 'Cargo.toml', 'crates/mtg-core', 'crates/mtg-cards/src',
-                        'data', WINDOWS, 'tools/snapcaster-mage/run-native.sh',
-                        f'tools/snapcaster-mage/{engine}'], cwd=ROOT, check=True)
+                        'data', WINDOWS], cwd=ROOT, check=True)
         assert not (run / 'project-source.status').read_bytes()
         assert (run / 'input.json').read_bytes() == (ROOT / WINDOWS).read_bytes()
         native = {path.stem: read(path) for path in (run / 'projection').glob('*.json')}
@@ -308,7 +310,12 @@ def compare(rust, forge, xmage):
         assert all(not case.findall('skipped') for case in authored)
     raw = {path.stem: read(path) for path in (xmage / 'candidate-probes').glob('*.json')}
     assert raw.keys() == rust_states.keys()
-    return {'rust': rust_states, 'native': result, 'xmage_target_probes': raw}
+    announce = {path.stem: read(path) for path in (forge / 'candidate-probes').glob('*.json')}
+    assert announce.keys() == {f'casting-prohibition-{seat}' for seat in SEATS}
+    assert all(probe == {'preliminary_offer': True, 'announcement_accepted': False}
+               for probe in announce.values())
+    return {'rust': rust_states, 'native': result, 'xmage_target_probes': raw,
+            'forge_announcement_probes': announce}
 
 
 def main():

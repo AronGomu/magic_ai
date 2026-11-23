@@ -1,6 +1,7 @@
 package forge.ai.simulation;
 
 import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 import com.google.gson.JsonNull;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -27,7 +28,7 @@ import java.util.stream.Stream;
 import static org.testng.Assert.*;
 
 public class MagicAiSnapcasterMageTest extends AITest {
-    private static final Gson JSON = new Gson();
+    private static final Gson JSON = new GsonBuilder().serializeNulls().create();
     private static final String IO = "magicai.snapcaster.";
     private static final String MAGE = "Snapcaster Mage";
     private static final String CRYPT = "Tormod's Crypt";
@@ -175,7 +176,28 @@ public class MagicAiSnapcasterMageTest extends AITest {
 
         phase.setPriority(a);
         var flashback = offer(grave == null ? null : game.getCardState(grave), a);
-        trace.addProperty("offer", flashback != null);
+        String file = field(input, "name") + (seat == 0 ? "-One.json" : "-Two.json");
+        boolean playable = flashback != null;
+        if (permanent.equals("Grafdigger's Cage")) {
+            // Forge checks origin-based restrictions when the cast is announced.
+            assertNotNull(flashback);
+            flashback.resetTargets();
+            flashback.getTargets().add(b);
+            long tapped = a.getCardsIn(ZoneType.Battlefield).stream().filter(Card::isTapped).count();
+            playable = ComputerUtil.playStack(flashback, a, game);
+            assertFalse(playable);
+            assertTrue(game.getStack().isEmpty());
+            var remaining = game.getCardState(grave);
+            assertTrue(remaining.isInZone(ZoneType.Graveyard));
+            assertEquals(remaining.getGameTimestamp(), graveStamp);
+            assertEquals(a.getCardsIn(ZoneType.Battlefield).stream().filter(Card::isTapped).count(), tapped);
+            var probe = new JsonObject();
+            probe.addProperty("preliminary_offer", true);
+            probe.addProperty("announcement_accepted", playable);
+            Files.writeString(Path.of(System.getProperty(IO + "output"), "..", "candidate-probes", file),
+                    JSON.toJson(probe));
+        }
+        trace.addProperty("offer", playable);
         if (input.has("payment")) {
             assertNotNull(flashback);
             var spell = play(a, flashback, sa -> {
@@ -219,7 +241,6 @@ public class MagicAiSnapcasterMageTest extends AITest {
             phase.setPriority(a);
             trace.addProperty("after_cleanup_offer", offer(game.getCardState(grave), a) != null);
         }
-        String file = field(input, "name") + (seat == 0 ? "-One.json" : "-Two.json");
         Files.writeString(Path.of(System.getProperty(IO + "output"), file), JSON.toJson(trace));
     }
 }
