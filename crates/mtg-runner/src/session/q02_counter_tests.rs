@@ -1023,3 +1023,6 @@ mod artifact_activation_locks;
 
 #[path = "artifact_spell_taxes_tests.rs"]
 mod artifact_spell_taxes;
+
+#[path = "tune_the_narrative_tests.rs"]
+mod tune_the_narrative;

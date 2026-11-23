@@ -58,6 +58,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Sphere of Resistance",
         "Thorn of Amethyst",
         "Defense Grid",
+        "Tune the Narrative",
         "Thalia, Guardian of Thraben",
         "Wastes",
         "Snow-Covered Wastes",

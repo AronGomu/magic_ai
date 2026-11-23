@@ -122,6 +122,10 @@ pub enum Instruction {
     EachOpponentLosesLife {
         amount: u16,
     },
+    AddControllerCounters {
+        kind: crate::PlayerCounterKind,
+        amount: u32,
+    },
     AddPlayerCounters {
         player: Player,
         kind: crate::PlayerCounterKind,
@@ -2235,6 +2239,12 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
             }
             Some(Instruction::NextSpellCantBeCounteredThisTurn) => {
                 countering::grant_next_spell(s, actor);
+                None
+            }
+            Some(Instruction::AddControllerCounters { kind, amount }) => {
+                s.state
+                    .add_player_counters(actor, kind, amount)
+                    .map_err(|_| Error::Capacity)?;
                 None
             }
             Some(Instruction::AddPlayerCounters {

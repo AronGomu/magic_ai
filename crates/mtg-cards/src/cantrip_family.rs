@@ -66,6 +66,18 @@ pub fn cantrip_family() -> &'static DefinitionFamily {
                     ],
                 ),
                 (
+                    "Tune the Narrative",
+                    0,
+                    SpellTiming::Instant,
+                    vec![
+                        Instruction::Draw { count: 1 },
+                        Instruction::AddControllerCounters {
+                            kind: mtg_core::PlayerCounterKind::Energy,
+                            amount: 2,
+                        },
+                    ],
+                ),
+                (
                     "Stock Up",
                     2,
                     SpellTiming::Sorcery,
