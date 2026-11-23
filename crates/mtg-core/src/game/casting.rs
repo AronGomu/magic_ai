@@ -1691,11 +1691,15 @@ mod tests {
                 ),
                 (
                     "attacker".into(),
-                    Definition::CreatureFixture {
+                    Definition::Creature {
+                        additional_types: BTreeSet::new(),
+                        cost: ManaCost::default(),
                         stats: Stats::Fixed {
                             power: 2,
                             toughness: 2,
                         },
+                        keywords: BTreeSet::new(),
+                        abilities: CreatureAbilities::default(),
                     },
                 ),
             ]);

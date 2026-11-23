@@ -121,15 +121,15 @@ public class MagicAiShreddersTechniqueTest extends CardTestPlayerBase {
         runCode("record casting candidates and battlefield identity", 1, step, a, (info, player, game) -> {
             assertTrue(game.getStack().isEmpty());
             Card hand = game.getPlayer(a.getId()).getHand().getCards(game).stream()
-                    .filter(card -> CARD.equals(card.getName())).findFirst().orElseThrow();
+                    .filter(card -> CARD.equals(card.getName())).findFirst().orElseThrow(AssertionError::new);
             ids[0] = hand.getId();
             versions[0] = hand.getZoneChangeCounter(game);
             Permanent target = game.getBattlefield().getAllActivePermanents().stream()
-                    .filter(p -> field("target").equals(p.getName())).findFirst().orElseThrow();
+                    .filter(p -> field("target").equals(p.getName())).findFirst().orElseThrow(AssertionError::new);
             ids[1] = target.getId();
             versions[1] = target.getZoneChangeCounter(game);
             Permanent attacker = game.getBattlefield().getAllActivePermanents().stream()
-                    .filter(p -> ATTACKER.equals(p.getName())).findFirst().orElseThrow();
+                    .filter(p -> ATTACKER.equals(p.getName())).findFirst().orElseThrow(AssertionError::new);
             ids[2] = attacker.getId();
             versions[2] = attacker.getZoneChangeCounter(game);
             SpellAbility ability = hand.getSpellAbility().copy();
