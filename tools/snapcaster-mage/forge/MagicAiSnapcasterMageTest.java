@@ -139,13 +139,15 @@ public class MagicAiSnapcasterMageTest extends AITest {
             }
         });
         settle(game);
-        long handStamp = hand.getGameTimestamp();
         var castMage = play(a, hand.getFirstSpellAbility(), null);
-        assertNotEquals(castMage.getHostCard().getGameTimestamp(), handStamp);
+        assertNotSame(castMage.getHostCard(), hand);
+        assertTrue(castMage.getHostCard().isInZone(ZoneType.Stack));
+        long mageStackStamp = castMage.getHostCard().getGameTimestamp();
         assertEquals(castMage.getPayingMana().size(), 2);
         resolve(game);
         var mage = game.getCardState(hand);
         assertTrue(mage.isInPlay());
+        assertNotEquals(mage.getGameTimestamp(), mageStackStamp);
         assertSame(mage.getController(), a);
         assertEquals(mage.getNetPower(), 2);
         assertEquals(mage.getNetToughness(), 1);
@@ -183,8 +185,9 @@ public class MagicAiSnapcasterMageTest extends AITest {
             assertTrue(spell.isFlashback());
             assertSame(spell.getActivatingPlayer(), a);
             assertEquals(spell.getTargets().getFirstTargetedPlayer(), b);
+            assertNotSame(spell.getHostCard(), grave);
+            assertTrue(spell.getHostCard().isInZone(ZoneType.Stack));
             long stackStamp = spell.getHostCard().getGameTimestamp();
-            assertNotEquals(stackStamp, graveStamp);
             var payment = new JsonObject();
             payment.addProperty("mana_paid", spell.getPayingMana().size());
             payment.addProperty("mana_value", spell.getHostCard().getCMC());

@@ -35,10 +35,11 @@ RULE_NUMBERS = (
 SEATS = ('One', 'Two')
 ZONES = ('main', 'sideboard')
 EXTRA_REPLAYS = (
-    'rust-bot-source-removed', 'rust-no-alternative-stacking', 'rust-missing-mana-cost',
+    'rust-bot-source-removed', 'rust-no-alternative-stacking',
     'rust-split-flashback', 'rust-x-flashback', 'rust-therapy-mana',
     'rust-therapy-sacrifice', 'rust-hybrid-flashback', 'rust-kicked-flashback',
 )
+COMPANION_REPLAY = 'rust-missing-mana-cost'
 
 
 def write(path, value):
@@ -217,8 +218,10 @@ def replays(run, binary_dir):
         assert json.loads(raw)['inspection']['Game']['checkpoint'] == recording['checkpoints'][-1]
         return path.stem, hashes
 
-    cases = sorted((run / 'recordings').glob('*.json'))
-    assert {path.stem for path in cases} == expected_names(EXTRA_REPLAYS)
+    recordings = {path.stem: path for path in (run / 'recordings').glob('*.json')}
+    assert recordings.keys() == expected_names((*EXTRA_REPLAYS, COMPANION_REPLAY))
+    companion = {f'{COMPANION_REPLAY}-{seat}': recordings.pop(f'{COMPANION_REPLAY}-{seat}') for seat in SEATS}
+    cases = sorted(recordings.values())
     with ThreadPoolExecutor(max_workers=4) as workers:
         frames = dict(workers.map(check_recording, cases))
     write(cli / 'frame-hashes.json', frames)
@@ -239,12 +242,20 @@ def replays(run, binary_dir):
                 (cli / f'{label}-{program}.log').write_bytes(result.stderr)
             rejected.append(label)
     sample = read(cases[0])
+    for path in companion.values():
+        assert read(path)['content_hash'] != sample['content_hash']
+        for program, args in [('mtg-runner', ('rules-verify', path)), ('mtg-desktop', (path,))]:
+            result = invoke(program, *args, valid=False)
+            assert b'incompatible' in result.stderr
+            (cli / f'{path.stem}-{program}-stock-catalogue.log').write_bytes(result.stderr)
     views = sum(map(len, frames.values()))
     return {
         'engine_source_hash': sample['engine_source_hash'], 'definitions_content_hash': sample['content_hash'],
         'recordings': len(cases), 'checkpoints': views // 2, 'permitted_views': views,
         'recording_sha256': {path.stem: sha(path) for path in cases},
         'mutations_rejected_by_both_readers': rejected,
+        'companion_catalogue_replay_sha256': {name: sha(path) for name, path in companion.items()},
+        'companion_catalogue_validation': 'Session test verified with the fixture catalogue; both stock readers rejected the catalogue mismatch.',
     }
 
 
@@ -260,11 +271,16 @@ def compare(rust, forge, xmage):
     assert rust_states.keys() == expected_names()
     result = {}
     pins = read(PINS)
-    source = (rust / 'project.revision').read_bytes()
+    rust_head, _ = (rust / 'project.revision').read_text().splitlines()
     for engine, run in [('forge', forge), ('xmage', xmage)]:
         assert (run / 'exit').read_text().strip() == '0'
         assert (run / 'revision').read_text().strip() == pins[engine]['revision']
-        assert (run / 'project.revision').read_bytes() == source
+        native_head, _ = (run / 'project.revision').read_text().splitlines()
+        # A replay-harness correction can leave the native inputs identical.
+        subprocess.run(['git', 'diff', '--quiet', native_head, rust_head, '--',
+                        'Cargo.lock', 'Cargo.toml', 'crates/mtg-core', 'crates/mtg-cards/src',
+                        'data', WINDOWS, 'tools/snapcaster-mage/run-native.sh',
+                        f'tools/snapcaster-mage/{engine}'], cwd=ROOT, check=True)
         assert not (run / 'project-source.status').read_bytes()
         assert (run / 'input.json').read_bytes() == (ROOT / WINDOWS).read_bytes()
         native = {path.stem: read(path) for path in (run / 'projection').glob('*.json')}
@@ -277,6 +293,7 @@ def compare(rust, forge, xmage):
         originals = [case for case in cases if case not in authored]
         result[engine] = {
             'revision': pins[engine]['revision'],
+            'project_head': native_head,
             'authored_cases': len(authored),
             'unchanged_upstream_cases': [{
                 'class': case.get('classname'),

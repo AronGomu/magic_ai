@@ -523,7 +523,8 @@ fn priority_bot_casts_from_graveyard_after_the_source_is_removed() {
 
 #[test]
 fn alternative_costs_and_missing_costs() {
-    let defs = mtg_cards::negation_pitch_color_definitions();
+    let defs = mtg_cards::turn_scenario_definitions();
+    let no_cost_defs = mtg_cards::negation_pitch_color_definitions();
     for a in SEATS {
         let b = a.opponent();
         let mut g = fixture(
@@ -564,7 +565,7 @@ fn alternative_costs_and_missing_costs() {
         replay(&g);
 
         let mut g = fixture(
-            &defs,
+            &no_cost_defs,
             a,
             a,
             "rust-missing-mana-cost",
