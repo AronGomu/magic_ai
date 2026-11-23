@@ -1,8 +1,50 @@
 --- a/Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiBilboTest.java
 +++ b/Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiBilboTest.java
-@@ -163,16 +163,16 @@
+@@ -4,6 +4,7 @@
+ import com.google.gson.GsonBuilder;
+ import com.google.gson.JsonObject;
+ import com.google.gson.JsonParser;
++import mage.MageObject;
+ import mage.abilities.Ability;
+ import mage.abilities.SpellAbility;
+ import mage.abilities.effects.common.ExileAdventureSpellEffect;
+@@ -126,6 +127,24 @@
+             return super.chooseUse(outcome, message, source, game);
+         }
+
++        @Override public int chooseReplacementEffect(Map<String, String> effects,
++                Map<String, MageObject> objects, Game game) {
++            if (effects.values().stream().anyMatch(text -> text.startsWith(ADVENTURE))) {
++                assertEquals(a.getId(), getId());
++                assertEquals(2, effects.size());
++                replacementChosen = true;
++                int index = 0;
++                for (String text : effects.values()) {
++                    if (text.startsWith(ADVENTURE) != window.has("bilbo_replacement")) {
++                        return index;
++                    }
++                    index++;
++                }
++                throw new AssertionError("Missing Adventure replacement choice");
++            }
++            return super.chooseReplacementEffect(effects, objects, game);
++        }
++
+         @Override public SpellAbility chooseAbilityForCast(Card card, Game game, boolean noMana) {
+             if (getId().equals(a.getId()) && game.getTurnStepType() == ATTACK
+                     && card.getName().equals(cardName)) {
+@@ -144,6 +163,8 @@
+     @Override protected TestPlayer createNewPlayer(String name, RangeOfInfluence range) {
+         return new Observer(name, range);
+     }
++
++    private boolean replacementChosen;
+
+     @Test public void bilbo() throws Exception {
+         a = mirrored ? playerB : playerA;
+@@ -163,21 +184,22 @@
          if (cardName.equals("Pyroclasm") || adventure) addCard(Zone.BATTLEFIELD, b, "Grizzly Bears");
- 
+
          attack(1, a, BILBO);
 -        // The pinned Bilbo filter checks graveyard card types before it presents
 -        // an optional choice. Retain the unmodified engine's Adventure result.
@@ -22,3 +64,9 @@
          }
          setStopAt(1, PhaseStep.DECLARE_BLOCKERS);
          setStrictChooseMode(true);
+         execute();
+         assertTrue(trace.has("declared"));
++        assertEquals(adventure && !window.has("counter"), replacementChosen);
+         trace.add("final", state(currentGame));
+         Files.write(Paths.get(System.getProperty("magicai.bilbo.output"),
+                 window.get("name").getAsString() + (mirrored ? "-Two.json" : "-One.json")),

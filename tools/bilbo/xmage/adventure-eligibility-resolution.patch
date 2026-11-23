@@ -1,0 +1,100 @@
+--- a/Mage/src/main/java/mage/abilities/effects/common/ExileAdventureSpellEffect.java
++++ b/Mage/src/main/java/mage/abilities/effects/common/ExileAdventureSpellEffect.java
+@@ -5,6 +5,7 @@
+ import mage.abilities.effects.AsThoughEffectImpl;
+ import mage.abilities.effects.ContinuousEffect;
+ import mage.abilities.effects.OneShotEffect;
++import mage.abilities.effects.ReplacementEffectImpl;
+ import mage.cards.AdventureSpellCard;
+ import mage.cards.Card;
+ import mage.constants.AsThoughEffectType;
+@@ -12,6 +13,9 @@
+ import mage.constants.Outcome;
+ import mage.game.ExileZone;
+ import mage.game.Game;
++import mage.game.events.GameEvent;
++import mage.game.events.ZoneChangeEvent;
++import mage.constants.Zone;
+ import mage.game.stack.Spell;
+ import mage.players.Player;
+ import mage.target.targetpointer.FixedTarget;
+@@ -46,25 +50,61 @@
+
+     @Override
+     public boolean apply(Game game, Ability source) {
++        Spell spell = game.getStack().getSpell(source.getId());
++        if (spell == null || spell.isCopy() || !(spell.getCard() instanceof AdventureSpellCard)) {
++            return false;
++        }
++        Card parent = spell.getCard().getMainCard();
++        game.addEffect(new AdventureResolutionReplacement(parent, game), source);
++        return true;
++    }
++}
++
++class AdventureResolutionReplacement extends ReplacementEffectImpl {
++
++    AdventureResolutionReplacement(Card parent, Game game) {
++        super(Duration.EndOfTurn, Outcome.Exile);
++        setTargetPointer(new FixedTarget(parent, game));
++        staticText = "Exile this Adventure and allow its permanent face to be cast from exile.";
++    }
++
++    private AdventureResolutionReplacement(AdventureResolutionReplacement effect) {
++        super(effect);
++    }
++
++    @Override
++    public AdventureResolutionReplacement copy() {
++        return new AdventureResolutionReplacement(this);
++    }
++
++    @Override
++    public boolean checksEventType(GameEvent event, Game game) {
++        return event.getType() == GameEvent.EventType.ZONE_CHANGE;
++    }
++
++    @Override
++    public boolean applies(GameEvent event, Ability source, Game game) {
++        ZoneChangeEvent move = (ZoneChangeEvent) event;
++        Card card = game.getCard(event.getTargetId());
++        return move.getFromZone() == Zone.STACK && move.getToZone() == Zone.GRAVEYARD
++                && card != null && card.getMainCard().getId().equals(getTargetPointer().getFirst(game, source));
++    }
++
++    @Override
++    public boolean replaceEvent(GameEvent event, Ability source, Game game) {
+         Player controller = game.getPlayer(source.getControllerId());
+-        if (controller != null) {
+-            Spell spell = game.getStack().getSpell(source.getId());
+-            if (spell != null) {
+-                Card spellCard = spell.getCard();
+-                if (spellCard instanceof AdventureSpellCard) {
+-                    UUID exileId = adventureExileId(controller.getId(), game);
+-                    game.getExile().createZone(exileId, "On an Adventure from " + controller.getName());
+-                    AdventureSpellCard adventureSpellCard = (AdventureSpellCard) spellCard;
+-                    Card parentCard = adventureSpellCard.getParentCard();
+-                    if (controller.moveCardsToExile(parentCard, source, game, true, exileId, "On an Adventure from " + controller.getName())) {
+-                        ContinuousEffect effect = new AdventureCastFromExileEffect();
+-                        effect.setTargetPointer(new FixedTarget(parentCard, game));
+-                        game.addEffect(effect, source);
+-                    }
+-                }
+-            }
+-            return true;
++        Card parent = game.getCard(getTargetPointer().getFirst(game, source));
++        if (controller == null || parent == null) {
++            return false;
+         }
+-        return false;
++        UUID exileId = ExileAdventureSpellEffect.adventureExileId(controller.getId(), game);
++        String exileName = "On an Adventure from " + controller.getName();
++        game.getExile().createZone(exileId, exileName);
++        if (controller.moveCardsToExile(parent, source, game, true, exileId, exileName)) {
++            ContinuousEffect effect = new AdventureCastFromExileEffect();
++            effect.setTargetPointer(new FixedTarget(parent, game));
++            game.addEffect(effect, source);
++        }
++        return true;
+     }
+ }

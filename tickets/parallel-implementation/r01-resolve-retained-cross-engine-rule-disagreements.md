@@ -138,6 +138,21 @@ also leaves native filtering of the ineligible creature face to verify.
 [Eligibility patch](../../tools/bilbo/xmage/adventure-eligibility.patch) ·
 [Exact comparison](../../artifacts/r01-bilbo-adventure-CHqCXM/comparison.json)
 
+The follow-up correction casts the Adventure face directly when the
+permanent face is ineligible. Successful resolution registers Adventure
+exile with XMage’s ordinary zone replacement chooser. The adapter verifies
+that both effects are offered in each seat, exercises both answers, and
+checks that countering the spell offers neither choice. Choosing Bilbo
+exiles without Adventure permission. Choosing Adventure grants it.
+
+All 58 XMage tests passed, including 36 unchanged originals. All 22
+projections matched archived Rust and Forge exactly. Only the six Adventure
+windows changed relative to the pristine XMage archive. The earlier attempts
+preserve the adapter failures when it did not recognize the chooser labels.
+
+[Resolution patch](../../tools/bilbo/xmage/adventure-eligibility-resolution.patch) ·
+[Final comparison verifier](../../artifacts/r01-bilbo-chooser-QWyScq/verify.py)
+
 ## Steam Vents under Blood Moon
 
 The Steam Vents comparison reproduces the Soporific Springs discrepancy
