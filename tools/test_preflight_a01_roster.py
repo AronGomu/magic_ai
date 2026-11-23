@@ -11,6 +11,27 @@ import preflight_a01_roster as preflight
 
 
 class FrozenRosterPreflightTests(unittest.TestCase):
+    def test_runtime_name_collision_spans_both_zones(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            runner = root / "runner"
+            runner.write_text('#!/bin/sh\n[ "$1" = deck-definitions ] || exit 2\nprintf "Shared\\n"\n')
+            runner.chmod(0o755)
+            variant = {"main": {"first": 60}, "sideboard": {"second": 1}}
+            pool = {
+                "matrix": {key: {"name": "Shared", "faces": []} for key in ("first", "second")},
+                "selected_card_ids": ["first", "second"],
+                "variants": {"collision": variant},
+            }
+            (root / "pool.json").write_text(json.dumps(pool))
+            (root / "admission.json").write_text(json.dumps({
+                "collision": {"resolved": variant, "play_accepted": False},
+            }))
+            with patch.multiple(preflight, ROOT=root, FROZEN=root):
+                with patch.object(sys, "argv", ["preflight", str(runner)]):
+                    with self.assertRaisesRegex(ValueError, "Colliding runtime deck names for variant collision"):
+                        preflight.main()
+
     def test_missing_definitions_block_qualified_preflight(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
