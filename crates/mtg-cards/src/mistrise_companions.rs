@@ -4,17 +4,6 @@ use mtg_core::game::*;
 pub fn mistrise_original_definitions() -> Definitions {
     let mut defs = crate::turn_scenario_definitions();
     defs.insert(
-        "Mistrise Village".into(),
-        Definition::UtilityLand {
-            mana: Mana::Blue,
-            untapped_with: Some([BasicLandType::Mountain, BasicLandType::Forest].into()),
-            tap_ability: TapAbility {
-                cost: blue_cost(0, 1),
-                instructions: vec![Instruction::NextSpellCantBeCounteredThisTurn],
-            },
-        },
-    );
-    defs.insert(
         "Bear Cub".into(),
         Definition::Creature {
             additional_types: Default::default(),

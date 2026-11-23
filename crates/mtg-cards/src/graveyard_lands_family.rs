@@ -188,6 +188,20 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                 },
             );
         }
+        defs.insert(
+            "Mistrise Village".into(),
+            Definition::UtilityLand {
+                mana: Mana::Blue,
+                untapped_with: Some([BasicLandType::Mountain, BasicLandType::Forest].into()),
+                tap_ability: TapAbility {
+                    cost: ManaCost {
+                        required: [0, 1, 0, 0, 0, 0],
+                        ..Default::default()
+                    },
+                    instructions: vec![Instruction::NextSpellCantBeCounteredThisTurn],
+                },
+            },
+        );
         let bog = "Bojuka Bog";
         defs.insert(
             bog.into(),
