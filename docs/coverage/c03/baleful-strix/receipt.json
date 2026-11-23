@@ -1,0 +1,388 @@
+{
+  "artifacts_sha256": {
+    "comparison.json": "008fe1d2abc6332f0488c6b1f09f62868f03b108dd8bab5969417e8489f75649",
+    "identity-a01.json": "04c4c3dba8b22590e3bb194afe78a5d514651b2a98a7e9783ce215215cc36eb4",
+    "raw.tar.gz": "b83bc8140998e1254ebf3776bd64deb578b39ef190efe04d33a77f361e946444",
+    "replays.json": "eaef72383e3ffaa37431605ba8fc005880efc09334cfae990a6c3c82dc102b44"
+  },
+  "base_commit": "3c773af7512392436f969fd44ef090dfe55ec88b",
+  "checks": {
+    "binaries": {
+      "command": "build cargo build --locked --offline -p mtg-runner -p mtg-desktop --bins",
+      "exit_code": 0,
+      "log_sha256": "ce8f85ee5cf8c5ecdcae17ac0195d2e151b935fd16591e93fd12502fa1480a67",
+      "raw_log": "rust/binaries.log"
+    },
+    "cards-policy-replay": {
+      "command": "build cargo test --locked --offline -p mtg-cards -p mtg-policy -p mtg-replay --tests",
+      "exit_code": 0,
+      "log_sha256": "f2214e89466c69999ff14cafba1b0c57b6d6bffeecb900687bcde4242b2569cf",
+      "raw_log": "rust/cards-policy-replay.log",
+      "tests_passed": 273
+    },
+    "catalogue-base": {
+      "command": "catalogue /var/tmp/baleful-strix-rust.itjLJX/base/target /var/tmp/baleful-strix-rust.itjLJX/base-catalogue /home/aron/.t3/worktrees/Magic_AI/t3-8bf7de88-ea92e94acd9dcfe0/artifacts/baleful-strix-validation.rQYd4A/rust/base-catalogue.txt",
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_log": "rust/catalogue-base.log"
+    },
+    "catalogue-base-build": {
+      "command": "build env CARGO_TARGET_DIR=/var/tmp/baleful-strix-rust.itjLJX/base/target cargo build --locked --offline --manifest-path /var/tmp/baleful-strix-rust.itjLJX/base/Cargo.toml -p mtg-cards",
+      "exit_code": 0,
+      "log_sha256": "0fb6471fdf97ad56b7552b07f09fd6fd7b6ff1a6dc1bde15a3423682143f9305",
+      "raw_log": "rust/catalogue-base-build.log"
+    },
+    "catalogue-current": {
+      "command": "catalogue /home/aron/.t3/worktrees/Magic_AI/t3-8bf7de88-ea92e94acd9dcfe0/artifacts/baleful-strix-validation.rQYd4A/target /var/tmp/baleful-strix-rust.itjLJX/current-catalogue /home/aron/.t3/worktrees/Magic_AI/t3-8bf7de88-ea92e94acd9dcfe0/artifacts/baleful-strix-validation.rQYd4A/rust/current-catalogue.txt",
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_log": "rust/catalogue-current.log"
+    },
+    "catalogue-current-build": {
+      "command": "build cargo build --locked --offline -p mtg-cards",
+      "exit_code": 0,
+      "log_sha256": "af1d2cf35aacaf94dd1c8a40bb1eb81981171b00ae7b6668106f5acb3a38e60c",
+      "raw_log": "rust/catalogue-current-build.log"
+    },
+    "clippy": {
+      "command": "build cargo clippy --locked --offline --workspace --all-targets --all-features -- -D warnings",
+      "exit_code": 0,
+      "log_sha256": "a3983e1a0be55f7905db12d6580e7172d2999b7f9dfc7c95271b9e4b643761e5",
+      "raw_log": "rust/clippy.log"
+    },
+    "desktop": {
+      "command": "build cargo test --locked --offline -p mtg-desktop --features gui-tests --test decision_forms --test replay",
+      "exit_code": 0,
+      "log_sha256": "9485dd06d392bed705cb05a8c1ad87124033dc052c4033a7a491a531ce182d95",
+      "raw_log": "rust/desktop.log",
+      "tests_passed": 79
+    },
+    "development": {
+      "command": "python3 tools/baleful-strix/validate.py development /home/aron/.t3/worktrees/Magic_AI/t3-8bf7de88-ea92e94acd9dcfe0/artifacts/baleful-strix-validation.rQYd4A/rust /home/aron/.t3/worktrees/Magic_AI/t3-8bf7de88-ea92e94acd9dcfe0/artifacts/baleful-strix-validation.rQYd4A/target/debug/mtg-desktop /home/aron/.t3/worktrees/Magic_AI/t3-8bf7de88-ea92e94acd9dcfe0/artifacts/baleful-strix-validation.rQYd4A/rust/development.json",
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_log": "rust/development.log"
+    },
+    "focused": {
+      "command": "focused /home/aron/.t3/worktrees/Magic_AI/t3-8bf7de88-ea92e94acd9dcfe0/artifacts/baleful-strix-validation.rQYd4A/rust",
+      "exit_code": 0,
+      "log_sha256": "6a36170f6dd2a152fca0d9da8ba94d2020adc94738c2b234b86eccdfe9ef171c",
+      "raw_log": "rust/focused.log",
+      "tests_passed": 4
+    },
+    "formatting": {
+      "command": "cargo fmt --all -- --check",
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_log": "rust/formatting.log"
+    },
+    "frozen-diff": {
+      "command": "git diff --exit-code 3c773af7 -- data docs/coverage docs/baselines docs/r01 tickets/parallel-implementation/selected :\\(exclude\\)docs/coverage/c03/baleful-strix/\\*\\*",
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_log": "rust/frozen-diff.log"
+    },
+    "generated-c03": {
+      "command": "python3 tools/generate_c03_backlog.py --verify",
+      "exit_code": 0,
+      "log_sha256": "9a34e4f2ece79c2c6a8fe4970351347b55f08998541645baf53afee2b3753367",
+      "raw_log": "rust/generated-c03.log"
+    },
+    "historical-coverage": {
+      "command": "historical",
+      "exit_code": 0,
+      "log_sha256": "747e49f4fbb4b26f139ae2c626417d6e9b458f6ab76ea5f039317528593b2385",
+      "raw_log": "rust/historical-coverage.log"
+    },
+    "libraries": {
+      "command": "build cargo test --locked --offline --workspace --lib",
+      "exit_code": 0,
+      "log_sha256": "e176fb0a7544812d6ff14c8f2526f1614e0cfbf4b23e9bad3f6465e9faa4506b",
+      "raw_log": "rust/libraries.log",
+      "tests_passed": 796
+    },
+    "repeat": {
+      "command": "focused /home/aron/.t3/worktrees/Magic_AI/t3-8bf7de88-ea92e94acd9dcfe0/artifacts/baleful-strix-validation.rQYd4A/rust/repeat",
+      "exit_code": 0,
+      "log_sha256": "8df82e8f0e71b6fce2712a80def4fd4a342a315acfce2cb6f055b288f77933d1",
+      "raw_log": "rust/repeat.log",
+      "tests_passed": 4
+    },
+    "roster": {
+      "command": "python3 tools/baleful-strix/validate.py roster /home/aron/.t3/worktrees/Magic_AI/t3-8bf7de88-ea92e94acd9dcfe0/artifacts/baleful-strix-validation.rQYd4A/rust/base-catalogue.txt /home/aron/.t3/worktrees/Magic_AI/t3-8bf7de88-ea92e94acd9dcfe0/artifacts/baleful-strix-validation.rQYd4A/rust/current-catalogue.txt /home/aron/.t3/worktrees/Magic_AI/t3-8bf7de88-ea92e94acd9dcfe0/artifacts/baleful-strix-validation.rQYd4A/rust/identity-a01.json",
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_log": "rust/roster.log"
+    },
+    "runner-regressions": {
+      "command": "build cargo test --locked --offline -p mtg-runner --test draws --test cantrips --test gust --test m09_ability_copy --test m09_card_copy --test m09_stack_copy",
+      "exit_code": 0,
+      "log_sha256": "70f32faccf7b3181694bd60e2142cab8dcadebe1a0facf0f25e3f0cc86b03acf",
+      "raw_log": "rust/runner-regressions.log",
+      "tests_passed": 24
+    },
+    "selected-pool": {
+      "command": "python3 tools/freeze_selected_pool.py --verify data/selected-pool/frozen",
+      "exit_code": 0,
+      "log_sha256": "bdc8cd9729634c8da227111217797615486d5b283bbf364115396f9b884b20d7",
+      "raw_log": "rust/selected-pool.log"
+    },
+    "strict-replays": {
+      "command": "python3 tools/baleful-strix/validate.py replays /home/aron/.t3/worktrees/Magic_AI/t3-8bf7de88-ea92e94acd9dcfe0/artifacts/baleful-strix-validation.rQYd4A/rust /home/aron/.t3/worktrees/Magic_AI/t3-8bf7de88-ea92e94acd9dcfe0/artifacts/baleful-strix-validation.rQYd4A/target/debug /home/aron/.t3/worktrees/Magic_AI/t3-8bf7de88-ea92e94acd9dcfe0/artifacts/baleful-strix-validation.rQYd4A/rust/replays.json",
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_log": "rust/strict-replays.log"
+    }
+  },
+  "development_preflights": {
+    "0b000f6b-slot-one": {
+      "exit_code": 1,
+      "expected_error": "Hurkyl's Recall: no supported game definition",
+      "fixture_sha256": "6dd3cf48a5f15ab445c7f9ef7550b0da95f87294783f3370b1fce8262c81454d"
+    },
+    "0b000f6b-slot-two": {
+      "exit_code": 1,
+      "expected_error": "Hurkyl's Recall: no supported game definition",
+      "fixture_sha256": "3a271589157c7a5493e9e9ca1cbb246a16f6cad69e59c0f70336c1a6ea5014f8"
+    },
+    "control": {
+      "exit_code": 0,
+      "expected_error": null,
+      "fixture_sha256": "595cc5460e16d07b1d6018920c2f0e3face6204f537d46dc2135bd3d48a5a2ed"
+    },
+    "df979b64-slot-one": {
+      "exit_code": 1,
+      "expected_error": "Snapcaster Mage: no supported game definition",
+      "fixture_sha256": "6961eaef13e8d1844a46660841fc05ead30be94d3968ee87f8f330e2d2e0d193"
+    },
+    "df979b64-slot-two": {
+      "exit_code": 1,
+      "expected_error": "Snapcaster Mage: no supported game definition",
+      "fixture_sha256": "7498b944669139b81e268638661ce97b527580a1d88e0c174eea9b11df5824ef"
+    }
+  },
+  "first_run_failures": [
+    {
+      "disposition": "The case expected the combat result before submitting both damage assignments. The corrected Session fixture submits them.",
+      "raw_log": "initial-rust.log",
+      "sha256": "14ac8f61154f89b7f13777b3ece87b208f84f28b6b1259ea7dbce4907718ad11"
+    },
+    {
+      "disposition": "The initial harness assumed a new timestamp on the stack. Forge preserves the timestamp on a fresh Card instance. The rerun verifies the native instance and zone.",
+      "raw_log": "forge-first/adapter.log",
+      "sha256": "8b6a6dd41511c80a3b77265a761990f0fc4f662d04f75c9846293db4feaa0fa6"
+    },
+    {
+      "disposition": "The linked checkout needed its two pre-existing A01 audit links resolved. The rerun read the original files through symlinks.",
+      "raw_log": "initial-generator.log",
+      "sha256": "02519a41a71c27468a3e4e33b2c56102d67f74e26ab16ab46aaad0df6edc55f2"
+    }
+  ],
+  "native": {
+    "forge": {
+      "adapter_sha256": "79334d5e76cfb46ad9581ea82ea6adb32127281b66017e6d56ce0908e546a4be",
+      "artifact_prefix": "forge-second/",
+      "authored_matches": 14,
+      "build_lock": [
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+        "Queued:2026-11-23T14:01:32Z",
+        "Acquired:2026-11-23T14:02:24Z",
+        "Released:2026-11-23T14:03:00Z"
+      ],
+      "class_hashes": [
+        "43d9eb8e675fbb77b23dd5fb20484e5807d50da41688b07a1ed586bff21ec1ce  ./MagicAiBalefulStrixTest.class"
+      ],
+      "command": "/home/aron/Projects/Magic_AI/.tmp/toolchains/apache-maven-3.9.11/bin/mvn -B -ntp -o -Dmaven.repo.local=/var/tmp/baleful-strix-forge.PCM8N6/m2 -pl forge-gui-desktop -am -Dtest=MagicAiBalefulStrixTest\\,BasicBlockTests#noBlockingVsDeathtouch -Dsurefire.failIfNoSpecifiedTests=false -Djava.awt.headless=true -Duser.home=/var/tmp/baleful-strix-forge.PCM8N6/java-home -Djava.io.tmpdir=/var/tmp/baleful-strix-forge.PCM8N6/tmp -Dmagicai.strix.input=/home/aron/.t3/worktrees/Magic_AI/t3-8bf7de88-ea92e94acd9dcfe0/artifacts/baleful-strix-validation.rQYd4A/forge-second/input.json -Dmagicai.strix.output=/home/aron/.t3/worktrees/Magic_AI/t3-8bf7de88-ea92e94acd9dcfe0/artifacts/baleful-strix-validation.rQYd4A/forge-second/projection test",
+      "java_version": [
+        "openjdk version \"27\" 2026-09-15",
+        "OpenJDK Runtime Environment (build 27)",
+        "OpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)"
+      ],
+      "maven_version": [
+        "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+        "Maven home: /home/aron/Projects/Magic_AI/.tmp/toolchains/apache-maven-3.9.11",
+        "Java version: 27, vendor: Arch Linux, runtime: /usr/lib/jvm/java-27-openjdk",
+        "Default locale: en, platform encoding: UTF-8",
+        "OS name: \"linux\", version: \"7.2.15-1-omarchy\", arch: \"amd64\", family: \"unix\""
+      ],
+      "originals_passed": 1,
+      "printed_card_and_engine_sources": [
+        "c0583bae4cfcd87a0d581db32feda6b24bd58fa7436f03606bbf1760670ea6b6  forge-gui/res/cardsfolder/b/baleful_strix.txt",
+        "a46f71802d9836b440229cb6d9eb3c9897ba058cd22e364d81bf9bb20dc0d209  forge-gui/res/cardsfolder/d/disenchant.txt",
+        "80c663b5333d9f50d6541dd21746753642631121f04050f314ab3eaa1688a46b  forge-gui/res/cardsfolder/n/notion_thief.txt",
+        "eddbb391d56c83aa3f65b48645f4151e935131106955f21e3d0948a595cc70b0  forge-gui/res/cardsfolder/s/stifle.txt",
+        "644a16e430e06b58d56ad27d2576e9846a26e87854f64b1bff39fe203948faf6  forge-gui/res/cardsfolder/t/torpor_orb.txt",
+        "c8dad32d8b9c74fa0054208f301171add9f3c604bd6b24aef35e67f31889fb09  forge-game/src/main/java/forge/game/combat/Combat.java",
+        "07c8af72c1883f63e9f0abd556828156943c35ecd99039ba225b4e5be5c421d2  forge-game/src/main/java/forge/game/combat/CombatUtil.java",
+        "a88097dce8a1298d8cbb556feb620f89aefb34c7c915a7c135bd86507349f42e  forge-game/src/main/java/forge/game/ability/effects/DrawEffect.java",
+        "1c102901ec148fcc433b1f6c15cd00cb332ecda878d52a604be47dfb5756a2d3  forge-gui-desktop/src/test/java/forge/ai/blocking/BasicBlockTests.java"
+      ],
+      "project_source": {
+        "commit": "61e473fe70f7c7980721e9d31f432a6ee982e56c",
+        "tree": "e5d6a32bea6cbaab773fc8492babaef76fa08211"
+      },
+      "reference_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "reference_commit": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "runner_sha256": "bb98cfd8e5c5aa39523ac03bca070cccda10d836943b6f148efa8452a42ca382",
+      "validation_log_sha256": "435cff1b2ffb82ec394ad4ea035041f277c8615b381db425dd133f8745f794fd"
+    },
+    "xmage": {
+      "adapter_sha256": "a9edc2d165eeaff5d90e19a042f1cd543e19d9d4f76eb636e49e082fc75e6e52",
+      "artifact_prefix": "xmage-first/",
+      "authored_matches": 14,
+      "build_lock": [
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+        "Queued:2026-11-23T14:00:08Z",
+        "Acquired:2026-11-23T14:00:56Z",
+        "Released:2026-11-23T14:02:24Z"
+      ],
+      "class_hashes": [
+        "0921446c89d725a84488fa2c6bb3dc50f8025a8a2b58d958f81b3271329ddb6f  ./MagicAiBalefulStrixTest$1.class",
+        "eca185d478b5ce27e24668a8421fff36ac12f1dfd9957b2b18a45000a53a7b5a  ./MagicAiBalefulStrixTest$Observer.class",
+        "17f3db9c5e08c7b647a7d06d3bdc1619d0ad3ce231c5be145eab73d0e5823965  ./MagicAiBalefulStrixTest.class"
+      ],
+      "command": "/home/aron/Projects/Magic_AI/.tmp/toolchains/apache-maven-3.9.11/bin/mvn -B -ntp -o -Dmaven.repo.local=/var/tmp/baleful-strix-xmage.RzR4U5/m2 -pl Mage.Tests -am -Dtest=MagicAiBalefulStrixTest\\,DeathtouchTest#simpleDeathtouchDuringCombat\\,TorporOrbTest#testWallOfOmens\\,SpotterThopterTest\\,AlibouAncientWitnessTest\\,SianiEyeOfTheStormTest\\,TheScarabGodTest\\,GravenLoreTest\\,OathOfJaceTest\\,BrainInAJarTest -Dsurefire.failIfNoSpecifiedTests=false -Djava.awt.headless=true -Duser.home=/var/tmp/baleful-strix-xmage.RzR4U5/java-home -Djava.io.tmpdir=/var/tmp/baleful-strix-xmage.RzR4U5/tmp -Dmagicai.strix.input=/home/aron/.t3/worktrees/Magic_AI/t3-8bf7de88-ea92e94acd9dcfe0/artifacts/baleful-strix-validation.rQYd4A/xmage-first/input.json -Dmagicai.strix.output=/home/aron/.t3/worktrees/Magic_AI/t3-8bf7de88-ea92e94acd9dcfe0/artifacts/baleful-strix-validation.rQYd4A/xmage-first/projection test",
+      "java_version": [
+        "openjdk version \"27\" 2026-09-15",
+        "OpenJDK Runtime Environment (build 27)",
+        "OpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)"
+      ],
+      "maven_version": [
+        "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+        "Maven home: /home/aron/Projects/Magic_AI/.tmp/toolchains/apache-maven-3.9.11",
+        "Java version: 27, vendor: Arch Linux, runtime: /usr/lib/jvm/java-27-openjdk",
+        "Default locale: en, platform encoding: UTF-8",
+        "OS name: \"linux\", version: \"7.2.15-1-omarchy\", arch: \"amd64\", family: \"unix\""
+      ],
+      "originals_passed": 10,
+      "printed_card_and_engine_sources": [
+        "3fab551e5b54c499181a2ab2183e92d113b074448170f6fa54e493202b089c60  Mage.Sets/src/mage/cards/b/BalefulStrix.java",
+        "e362c9373fc1c7f097e974b4e5c61011f73af35ff4d10f1c365423fcc08c235f  Mage.Sets/src/mage/cards/d/Disenchant.java",
+        "bcd13c71cd705172f8eafed0a05cb8d76afc048a6a801c121bdb415112b9d175  Mage.Sets/src/mage/cards/n/NotionThief.java",
+        "9b2d34270187464aafdf55f6466abfe6e3f3a6124c8a9232d0920502d9df3657  Mage.Sets/src/mage/cards/s/Stifle.java",
+        "a6711b01e959916ec8095b308f1af1476a6f5b4222a2e4d9c8aafc0a0792a36a  Mage.Sets/src/mage/cards/t/TorporOrb.java",
+        "fe0f61e31ac694f619d2cc03ac5296abd75a7be102b7257f4a322ad5127b285f  Mage/src/main/java/mage/abilities/common/EntersBattlefieldTriggeredAbility.java",
+        "efa83a2226b5e0cfa705be5b96a271da2a1b4c5a43c6efd157dcf237adb235f2  Mage/src/main/java/mage/abilities/effects/common/DrawCardSourceControllerEffect.java",
+        "91bcdfd332027572587c22810e00d6b86f80e5a336abb17687586c3ffedbe902  Mage/src/main/java/mage/abilities/keyword/DeathtouchAbility.java",
+        "09562a8c8f00bf210252fa0449f9e729404937cfabd5d3664527ddc6e10b8ecb  Mage/src/main/java/mage/abilities/keyword/FlyingAbility.java",
+        "10ea6fa6efcbc118f15a66ec7b5c18094ca79e9386eed04ee311c0cd920b4f92  Mage.Tests/src/test/java/org/mage/test/cards/abilities/keywords/DeathtouchTest.java",
+        "cd18713a7d2473ca3aab69f9b03784fee1ca975d53512f4484bf3e888714a6d8  Mage.Tests/src/test/java/org/mage/test/cards/replacement/TorporOrbTest.java",
+        "1794a828276154c46cfb26ded7bb8990a88cee152d1a3379c752b7ee5a33d246  Mage.Tests/src/test/java/org/mage/test/cards/single/bro/SpotterThopterTest.java",
+        "68bdfdea2d5ef58abdf2bd89e3fd20729437c1595ee49efa24f782d7da4b3d34  Mage.Tests/src/test/java/org/mage/test/cards/single/c21/AlibouAncientWitnessTest.java",
+        "2aee02390f083f31ff2a009e0dec48b22c247c0407c39a03f5d7c8ff4c4a7ba4  Mage.Tests/src/test/java/org/mage/test/cards/single/cmr/SianiEyeOfTheStormTest.java",
+        "bd0d4257ea9b19c9774a8046b13d45c35957286e32dda4485f887dca80faf398  Mage.Tests/src/test/java/org/mage/test/cards/single/hou/TheScarabGodTest.java",
+        "8ca65bb04dc7b380652fab76c77ca01e99b8e1eb9841ab2363cd53ed2a89b1cf  Mage.Tests/src/test/java/org/mage/test/cards/single/khm/GravenLoreTest.java",
+        "bd3eac8977923a1e6cb6403061739058d30138a6ff632c3223faa4f30fda8d09  Mage.Tests/src/test/java/org/mage/test/cards/single/ogw/OathOfJaceTest.java",
+        "25fa353e71cb0fc360d8ba33bbdd90a6ce0f5a32e0a0e7bfa90ffa6cf91dde1d  Mage.Tests/src/test/java/org/mage/test/cards/single/sir/BrainInAJarTest.java"
+      ],
+      "project_source": {
+        "commit": "496930096f1ef5124111b66ffa7bc7741bb141f1",
+        "tree": "e2bf075d6ea1e3a4a01b46c5c800d72abad9b79f"
+      },
+      "reference_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "reference_commit": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "runner_sha256": "bb98cfd8e5c5aa39523ac03bca070cccda10d836943b6f148efa8452a42ca382",
+      "validation_log_sha256": "608e7fbe356f7729e571d01c466d6c1edd209ea310d797181e60c9415ab94001"
+    }
+  },
+  "preservation": {
+    "archived_source_bindings_verified": 94,
+    "coverage_and_freeze_tests_passed": 35,
+    "generated_a01_section_matches_base": true,
+    "generated_c03_files_verified": 846,
+    "tracked_frozen_and_historical_inputs_match_base": true
+  },
+  "project_source": {
+    "commit": "8eb6b7cc38d7264a2e3c2a27196e7e0c973deb1d",
+    "tree": "c1b40b991aa15543b43e6665884c01c42b355779"
+  },
+  "qualification": {
+    "campaigns": "open",
+    "production_admission": "open",
+    "whole_card_review": "open"
+  },
+  "rust": {
+    "binary_hashes": [
+      "c680cdf2dc31605f6780fd3997fc3201cf37c10adbcfcc3c1a5f199f7ede7b3c  mtg-runner",
+      "59370cbae608a1e0fed39044700fbb3aa90b347afb69ee6c662f3f9fe2c0b843  mtg-desktop",
+      "096e98dbf4fa13f11ede791a98a8974011ca36f2287598923904469ea0b7881c  mtg-desktop-worker"
+    ],
+    "build_lock": [
+      "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+      "Queued:2026-11-23T14:04:41Z cargo test --locked --offline -p mtg-runner --lib baleful_strix",
+      "Acquired:2026-11-23T14:05:28Z cargo",
+      "Released:2026-11-23T14:05:36Z cargo",
+      "Queued:2026-11-23T14:05:36Z cargo test --locked --offline -p mtg-runner --lib baleful_strix",
+      "Acquired:2026-11-23T14:05:36Z cargo",
+      "Released:2026-11-23T14:05:44Z cargo",
+      "Queued:2026-11-23T14:05:44Z cargo build --locked --offline -p mtg-runner -p mtg-desktop --bins",
+      "Acquired:2026-11-23T14:05:44Z cargo",
+      "Released:2026-11-23T14:05:48Z cargo",
+      "Queued:2026-11-23T14:06:12Z cargo build --locked --offline -p mtg-cards",
+      "Acquired:2026-11-23T14:06:12Z cargo",
+      "Released:2026-11-23T14:06:12Z cargo",
+      "Queued:2026-11-23T14:06:12Z env CARGO_TARGET_DIR=/var/tmp/baleful-strix-rust.itjLJX/base/target cargo build --locked --offline --manifest-path /var/tmp/baleful-strix-rust.itjLJX/base/Cargo.toml -p mtg-cards",
+      "Acquired:2026-11-23T14:06:12Z env",
+      "Released:2026-11-23T14:06:22Z env",
+      "Queued:2026-11-23T14:06:22Z rustc --edition=2024 - --extern mtg_cards=/home/aron/.t3/worktrees/Magic_AI/t3-8bf7de88-ea92e94acd9dcfe0/artifacts/baleful-strix-validation.rQYd4A/target/debug/libmtg_cards.rlib -L dependency=/home/aron/.t3/worktrees/Magic_AI/t3-8bf7de88-ea92e94acd9dcfe0/artifacts/baleful-strix-validation.rQYd4A/target/debug/deps -o /var/tmp/baleful-strix-rust.itjLJX/current-catalogue",
+      "Acquired:2026-11-23T14:06:22Z rustc",
+      "Released:2026-11-23T14:06:22Z rustc",
+      "Queued:2026-11-23T14:06:22Z rustc --edition=2024 - --extern mtg_cards=/var/tmp/baleful-strix-rust.itjLJX/base/target/debug/libmtg_cards.rlib -L dependency=/var/tmp/baleful-strix-rust.itjLJX/base/target/debug/deps -o /var/tmp/baleful-strix-rust.itjLJX/base-catalogue",
+      "Acquired:2026-11-23T14:06:22Z rustc",
+      "Released:2026-11-23T14:06:22Z rustc",
+      "Queued:2026-11-23T14:06:24Z cargo test --locked --offline -p mtg-desktop --features gui-tests --test decision_forms --test replay",
+      "Acquired:2026-11-23T14:06:24Z cargo",
+      "Released:2026-11-23T14:07:40Z cargo",
+      "Queued:2026-11-23T14:07:40Z cargo test --locked --offline --workspace --lib",
+      "Acquired:2026-11-23T14:07:46Z cargo",
+      "Released:2026-11-23T14:10:52Z cargo",
+      "Queued:2026-11-23T14:10:52Z cargo test --locked --offline -p mtg-cards -p mtg-policy -p mtg-replay --tests",
+      "Acquired:2026-11-23T14:11:25Z cargo",
+      "Released:2026-11-23T14:12:12Z cargo",
+      "Queued:2026-11-23T14:12:12Z cargo test --locked --offline -p mtg-runner --test draws --test cantrips --test gust --test m09_ability_copy --test m09_card_copy --test m09_stack_copy",
+      "Acquired:2026-11-23T14:12:12Z cargo",
+      "Released:2026-11-23T14:12:30Z cargo",
+      "Queued:2026-11-23T14:12:30Z cargo clippy --locked --offline --workspace --all-targets --all-features -- -D warnings",
+      "Acquired:2026-11-23T14:16:06Z cargo",
+      "Released:2026-11-23T14:16:33Z cargo"
+    ],
+    "cargo_version": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "determinism": "Repeat recordings and projections matched byte for byte",
+    "replay": {
+      "checkpoints": 172,
+      "definitions_content_hash": "f7e8a56c145e1d1a33c70882ab88f887186399bf9ec95ed2881eed602aca6361",
+      "desktop_explicit_inspections": 24,
+      "desktop_permitted_views": 344,
+      "engine_source_hash": "bab51a2cf6721f65aa60ef586e3e8b13dd4114f10f4b7157035f0b1700c03e54",
+      "negative_replays": {
+        "altered-opponent-observation-One": {
+          "mtg-desktop": "recording failed deterministic verification: rules recording mismatch",
+          "mtg-runner": "rules recording mismatch"
+        },
+        "altered-opponent-observation-Two": {
+          "mtg-desktop": "recording failed deterministic verification: rules recording mismatch",
+          "mtg-runner": "rules recording mismatch"
+        },
+        "illegal-payment-One": {
+          "mtg-desktop": "recording failed deterministic verification: decision 0: invalid or insufficient mana payment",
+          "mtg-runner": "decision 0: invalid or insufficient mana payment"
+        },
+        "illegal-payment-Two": {
+          "mtg-desktop": "recording failed deterministic verification: decision 0: invalid or insufficient mana payment",
+          "mtg-runner": "decision 0: invalid or insufficient mana payment"
+        }
+      },
+      "recording_schema": 60,
+      "recordings": 24
+    },
+    "rustc_version": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)"
+  },
+  "scope": "Frozen C03/A01 Baleful Strix identity, paired Session and native evidence",
+  "test_isolation": {
+    "desktop": "in-memory egui and application-local input; diagnostic replay and worker IPC headlessly",
+    "host_focus_workspace_or_input_used": false,
+    "live_human_acceptance": "open",
+    "native": "private archived engine source, Maven repository, JVM home and runtime; java.awt.headless=true",
+    "rust": "private runtime directories, inactive display and activation environment"
+  }
+}

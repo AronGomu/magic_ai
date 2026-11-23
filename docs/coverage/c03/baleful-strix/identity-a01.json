@@ -1,0 +1,242 @@
+{
+  "affected_variants": {
+    "0b000f6bc330f2417bf4ff334c40f6c667035788cfee24f12126fdb87ec34a36": {
+      "archetype": "Dimir Tempo",
+      "main_copies": 2,
+      "missing_after": {
+        "ed1e5d24-c8a8-48fe-a88f-1003ad432477": "Hurkyl's Recall"
+      },
+      "missing_before": {
+        "37688720-03de-4eca-a82d-a0afe8d58adc": "Baleful Strix",
+        "ed1e5d24-c8a8-48fe-a88f-1003ad432477": "Hurkyl's Recall"
+      },
+      "production_play_accepted": false,
+      "sideboard_copies": 0
+    },
+    "df979b6486e582847798138630a5c439e253c3548ff752d11fe30922d4027ab3": {
+      "archetype": "Dimir Tempo",
+      "main_copies": 1,
+      "missing_after": {
+        "2bb2eda7-3b38-4c56-870f-c3218a1056f5": "Snapcaster Mage"
+      },
+      "missing_before": {
+        "2bb2eda7-3b38-4c56-870f-c3218a1056f5": "Snapcaster Mage",
+        "37688720-03de-4eca-a82d-a0afe8d58adc": "Baleful Strix"
+      },
+      "production_play_accepted": false,
+      "sideboard_copies": 0
+    }
+  },
+  "base_commit": "3c773af7512392436f969fd44ef090dfe55ec88b",
+  "clauses": [
+    {
+      "ability_kind": "keyword_ability_expansion_bound_to_rules",
+      "exception_review": null,
+      "face": 0,
+      "oracle_text": "Flying, deathtouch",
+      "paragraph_id": "644ee466c26912d56c7bded3bf1f9c2dc128462559a2221b92b31a84e6ce533e",
+      "quoted_nested_effects": [],
+      "review_status": "reviewed_inventory_not_qualification",
+      "reviewed_families": [
+        "combat-life-damage-and-counters",
+        "definitions-and-characteristics"
+      ]
+    },
+    {
+      "ability_kind": "triggered",
+      "exception_review": null,
+      "face": 0,
+      "oracle_text": "When this creature enters, draw a card.",
+      "paragraph_id": "954aa7dc40bb1cfe288d1c50e2bed4168dc38f089005949ad05df397a1145308",
+      "quoted_nested_effects": [],
+      "review_status": "reviewed_inventory_not_qualification",
+      "reviewed_families": [
+        "definitions-and-characteristics",
+        "triggers-activation-and-linkage",
+        "zones-library-and-decisions"
+      ]
+    }
+  ],
+  "compiled_catalogues_sha256": {
+    "base": "f847e726e941c02d2a8a33ab6b26f90c90af274a08a978b5892483b53c502709",
+    "current": "3246556c1fba33ce09fba9c1efccb97455b7bf96582d4564bcefd954e8da3a97"
+  },
+  "compiled_definitions": {
+    "base": 202,
+    "current": 203
+  },
+  "definition_complete_variants": {
+    "base": 343,
+    "current": 343
+  },
+  "face": {
+    "cmc": 2.0,
+    "color_identity": [
+      "B",
+      "U"
+    ],
+    "colors": [
+      "B",
+      "U"
+    ],
+    "keywords": [
+      "Deathtouch",
+      "Flying"
+    ],
+    "layout": "normal",
+    "mana_cost": "{U}{B}",
+    "name": "Baleful Strix",
+    "oracle_text": "Flying, deathtouch\nWhen this creature enters, draw a card.",
+    "power": "1",
+    "toughness": "1",
+    "type_line": "Artifact Creature \u2014 Bird"
+  },
+  "frozen_variants": 1595,
+  "identity": "37688720-03de-4eca-a82d-a0afe8d58adc",
+  "inputs_sha256": {
+    "crates/mtg-cards/src/bilbo_family.rs": "7d7f3f30abb6edc44efdebce33d626626b2943ab75765d513ce6a6d8598d7ce9",
+    "crates/mtg-cards/src/brazen_borrower_family.rs": "43502a6311afa6cdbb8bb1dc50b4e0bd104453485db420648552d0eaac6bf6e5",
+    "crates/mtg-cards/src/cantrip_family.rs": "21023f9554a214d8caca872d4cac4ac0c748268126e7c0226ef003a191084e5d",
+    "crates/mtg-cards/src/chandra_family.rs": "b3443bcf3847a30a28252fed800d22bce3b5aba2d9edb4628168702758f89fe8",
+    "crates/mtg-cards/src/combat_family.rs": "8b559cb4e2fcf0d36d7c8da7e63fd4080c523736dae01d91fd81a699ef05df86",
+    "crates/mtg-cards/src/damage_family.rs": "a01c25997d0f7f33f91046591e08186aada58810607b53b315d1301fc8592c3a",
+    "crates/mtg-cards/src/dauthi.rs": "f65ae55e9daf737bc9b8b5422df87297c35f495af72933a854ec20d5f9d7fa6e",
+    "crates/mtg-cards/src/delver_family.rs": "f3284d147209af50523dd0211c5748fcac5fb77b4b9a99b73081b453b3217361",
+    "crates/mtg-cards/src/devour.rs": "79b52b5f709445c95c58cb6c8cfb59616138cebfd04f0dc8ba092e1c806b60a8",
+    "crates/mtg-cards/src/engineered_explosives_family.rs": "40271b8d7936f2eb90a7a1cba3063a159b73463bdaf6f26f3877c3b90eb0972e",
+    "crates/mtg-cards/src/ethereal_forager_family.rs": "255c29c22bcbbbdb2a1699be332f6d32752a2d3a7d055e857daff025ec01dcdd",
+    "crates/mtg-cards/src/graveyard_lands_family.rs": "ba3a4ecc289ae0f970b439e56e1680033397438beb531c73c366bb914fe97e2a",
+    "crates/mtg-cards/src/gust.rs": "8ec7e44eac501d221a84987b14dec38b70d1ee3a762fe957f088c7d0e28bd0ec",
+    "crates/mtg-cards/src/interaction_family.rs": "85daa5943dfe202d8d3b1887f316c6f7343bef5b434f8ce72e7840c7ab3a6dd2",
+    "crates/mtg-cards/src/kaito_family.rs": "4be6a3c550d286514373d63fc6f4f3f6eec3beee3fc628ecb4cb33ca5955490e",
+    "crates/mtg-cards/src/lib.rs": "919a3c7f6a9fd86b9e4fa7f7af6fefb806a65652de66a698ebf376b6f60741bb",
+    "crates/mtg-cards/src/mill_watchers.rs": "2bcbfa262120df542f3147bc20aad476419648140f3b1f9ce04238363b72a234",
+    "crates/mtg-cards/src/soul_guide_lantern_family.rs": "2b2d73985025feb001a50443ba8d3af14506cf87cee5538f80c5a1e1769a2c48",
+    "crates/mtg-cards/src/spells_tokens_family.rs": "7662eb1b5d549b03e28f9ef59f5c8cf57e3295038dc6b513c5188451ca8178da",
+    "crates/mtg-cards/src/tamiyo_family.rs": "861a1b02c07519be75ac56164799cd565d9a94e134e5d9717285abbb6a254e5f",
+    "data/card-matrix.json": "931ac221c271346c716d2b3dca30941e58a0cc63d3e9ce372561c89615997d78",
+    "data/card-mechanic-reviews.json": "665ce1729a11533be5894afc52684442cd2d971958bb0dbebd150cb659168c23",
+    "data/oracle/bulk-catalog.json": "786ae95c0491fc5f7ca4fbe1bef71e4c94419bdd0c1504e70d5c1344dc6bef32",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "data/selected-pool/frozen/admission.json": "056efdecf57ca03e52dfefb4100c77df070197c1ffe5d8540df2a7646c74b19b",
+    "data/selected-pool/frozen/pool.json": "1518509729c55dcf65edba97e3452e55fbb26f9305b3bf1642ac38888907bf13",
+    "data/selected-pool/frozen/reviewed-oracle-paragraphs.json": "75a40e51df319cd4cc2fb7499eb7da407b46a570b2522afd64a3b5d0a095cc9a",
+    "docs/GRILL_2026_11_14_rust_mtg/legacy-scope/provisional-card-names.txt": "4598b6dddaaef569171064c81b7fb5174bd98d89e04d25bb0871a5d881d5b138",
+    "docs/coverage/c03/backlog.json": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b",
+    "docs/coverage/c03/definition-complete-admission.json": "8547544b98312382d33769d853e6b0b72b3d609ab6adcf5731cf69cee6c9f02e",
+    "fixtures/baleful-strix/windows.json": "0313407079365ea1ed0b1a9292f43de6e3bfeadef0da895956d59f4a5f1a7885",
+    "tickets/parallel-implementation/selected/card-37688720-03de-4eca-a82d-a0afe8d58adc.md": "d71794bfd9a4e16807ed98a10c143ca1937b896b22425b76b35252d3a5b15721"
+  },
+  "missing_definition_histograms": {
+    "base": {
+      "0": 343,
+      "1": 11,
+      "2": 8,
+      "3": 4,
+      "5": 1,
+      "6": 4,
+      "7": 15,
+      "8": 70,
+      "9": 96,
+      "10": 153,
+      "11": 93,
+      "12": 76,
+      "13": 50,
+      "14": 59,
+      "15": 44,
+      "16": 41,
+      "17": 44,
+      "18": 31,
+      "19": 35,
+      "20": 44,
+      "21": 41,
+      "22": 82,
+      "23": 90,
+      "24": 71,
+      "25": 57,
+      "26": 19,
+      "27": 11,
+      "29": 1,
+      "56": 1
+    },
+    "current": {
+      "0": 343,
+      "1": 13,
+      "2": 6,
+      "3": 4,
+      "5": 1,
+      "6": 4,
+      "7": 15,
+      "8": 70,
+      "9": 96,
+      "10": 153,
+      "11": 93,
+      "12": 76,
+      "13": 50,
+      "14": 59,
+      "15": 44,
+      "16": 41,
+      "17": 44,
+      "18": 31,
+      "19": 35,
+      "20": 44,
+      "21": 41,
+      "22": 82,
+      "23": 90,
+      "24": 71,
+      "25": 57,
+      "26": 19,
+      "27": 11,
+      "29": 1,
+      "56": 1
+    }
+  },
+  "oracle_source_binding": {
+    "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "object_sha256": "9075d8eb1b1340930853e4a13d11cd91939a34bfd4af7a8a8340cfe5df01355f",
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "uri": "https://api.scryfall.com/cards/be8439e6-f779-49f0-806a-b04995697a6a"
+  },
+  "owner_ticket": "tickets/parallel-implementation/selected/card-37688720-03de-4eca-a82d-a0afe8d58adc.md",
+  "qualification_granted": false,
+  "rules_paragraphs_sha256": {
+    "107.4a": "c89a5af8830f4ae0fbe1c3a945881ba13a924d9542506c77f76241ab528b64a5",
+    "113.7a": "6eafae30a8edc3e7edf339f3ddde24448548b1168c84306e00b01ad4028ffe3d",
+    "115.10a": "c963ef9651ebb7449bf9a5b01d73560a01eaffa65666fee6a2676bb9af6ad31d",
+    "117.1a": "b73e2f586678e67a16702af4db195e7ad1dd4360a0f5663a660cbd6ac1ddc1c4",
+    "121.1": "f8a9df581b26b977082794a3c6c858893b9acd7127d18d0ea49bc3b44a07e088",
+    "121.4": "1d1b638465d8e06a0fb38f0915325ce6d7beb6679e977eaf4ae252505098a91f",
+    "121.6a": "f10962584ae92f113b140a748b9b3d6cb711351bb6ef0225bbc3d8a0d7e63109",
+    "202.2": "ef2f47cef8e31df05da1cb5300a92de79ae74fc00b625a771b04c301f3647856",
+    "202.3": "022c6c08fa56cc251e7993edbccd91343ae1db9f446e375fac785f3e201947c3",
+    "205.2b": "fa75dcc135bbab7cb76e200765e13ae5555f8165023311ef148753bdeb428f5a",
+    "302.1": "8f1cb7e141db38134f5a18f36a56b9d70404b08087dece3d218d53f3f052d5e5",
+    "400.7": "cecd4e29bd49598e6b268456385ca119beff77fc43dac8121de5fcdeb5024e98",
+    "509.1b": "d84d8b285aea79979425288f107e14b5c3e4d2c6ff734e38e220dcd97b54ea8d",
+    "510.1c": "1fe2f79424466e2842ce9a3dc2a2d8caa41de3db4a9b1d2843f6cbacfb3e0adb",
+    "601.2h": "2e288961acdbc8a8f9b787d9b9b45585aa0d0abec6c496033750f078cf76727f",
+    "603.2": "c0184814400f63762969161c2d9ce7ddd04d0fc737a825ccc5abd93501b9aaeb",
+    "603.3": "89d0df626af0b1a067c6ceb388b2a871af176ca8edf9d1a124ae9cd2ea28c6a5",
+    "603.3a": "999ec08e8cd927aff2cda5d7b8d8a54b65d59d9975b670459dd6926b82a60eb9",
+    "603.6a": "626467d194403c4b8a3d8f675df767b73e4fce76275ba4ae15f4ea3a3e2c0942",
+    "608.2c": "44f2057e47f7054f6c4561dbee417fc1df2b984260409fc6564c9dd073551678",
+    "613.1d": "a35adc2c8389013ba540687337d2dacf287d5328957c3951a39964c09cb7bf03",
+    "613.1f": "5989d9ab6130f2aaebc881d62143c33697d5475e811b27946283769b49858044",
+    "613.1g": "0ba2af7cbb65cd8d04dc440435a225c4a659fd61c79a366497d4f920a3eb4b33",
+    "702.2a": "b9b526346c87a87b378c7437d64a07e9ed31ec908d94d52ba2eaebadcc190797",
+    "702.2b": "a0a66f6d81c2f3cd2ef9b94a1da8b0901715005c620a4cc9b1efddc603a8e5f0",
+    "702.2c": "6c18497127ff16f76092433db9a4acae802a92e1833f7481807dcc6da52c69f7",
+    "702.2e": "63db8c9056e8e0ef2706a6a5cdb7e02afa73e8ebde379c072bcd42da42c73a84",
+    "702.9a": "69166558079796ed0abfabecaf1005d14354ad31a3feebe879f19de5f42e24c9",
+    "702.9b": "08ea778220c7fbe156f303969a8d7641d057979bd89281374136a028c282ce06",
+    "704.5b": "189a248e4c1299bc738828e7069b508793ad6501757aa1c91f004299d5fc68c9",
+    "704.5h": "a3bc2a9efe9ccdefc25761e2d485177e2c3ff2d7a5e0e7550762b6679a7e996d"
+  },
+  "selected_definitions": {
+    "base": 156,
+    "current": 157
+  },
+  "selected_identities": 745
+}

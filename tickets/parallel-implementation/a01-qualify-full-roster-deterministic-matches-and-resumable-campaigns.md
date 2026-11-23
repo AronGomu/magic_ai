@@ -407,6 +407,14 @@ variants. Three Hogaak Tempo variants now need only Once Upon a Time.
 Production admission and campaign qualification remain open.
 [Plague Engineer validation](../../docs/coverage/c03/plague-engineer/REPORT.md)
 
+Baleful Strix adds the 157th of 745 selected definitions from base
+`3c773af7`. The frozen Dimir Tempo list with one main-deck copy still
+needs Snapcaster Mage. The list with two still needs Hurkyl's Recall. Both
+gaps were confirmed in each development deck slot. The count remains
+343 of 1,595 variants with complete definitions. Whole-card review,
+production admission, and campaign qualification remain open.
+[Baleful Strix validation](../../docs/coverage/c03/baleful-strix/REPORT.md)
+
 <!-- C03 generated dependencies: begin -->
 ## C03 discovered release prerequisites
 
