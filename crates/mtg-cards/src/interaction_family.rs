@@ -517,6 +517,32 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                 },
             );
         }
+        for (name, required, ability) in [
+            (
+                "Choke",
+                [0, 0, 0, 0, 1, 0],
+                StaticAbility::SkipUntapForLandSubtype(BasicLandType::Island),
+            ),
+            (
+                "Back to Basics",
+                [0, 1, 0, 0, 0, 0],
+                StaticAbility::SkipUntapForNonbasicLands,
+            ),
+        ] {
+            defs.insert(
+                name.into(),
+                Definition::Enchantment {
+                    cost: ManaCost {
+                        generic: 2,
+                        required,
+                        ..Default::default()
+                    },
+                    static_abilities: [ability].into(),
+                    enter_triggers: vec![],
+                    cast_triggers: vec![],
+                },
+            );
+        }
         defs.insert(
             "Stony Silence".into(),
             Definition::Enchantment {

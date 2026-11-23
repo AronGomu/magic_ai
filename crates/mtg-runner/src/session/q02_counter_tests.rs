@@ -1029,3 +1029,6 @@ mod tune_the_narrative;
 
 #[path = "witch_enchanter_tests.rs"]
 mod witch_enchanter;
+
+#[path = "land_untap_locks_tests.rs"]
+mod land_untap_locks;

@@ -73,6 +73,8 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Grapeshot",
         "Tendrils of Agony",
         "Elemental Eruption",
+        "Choke",
+        "Back to Basics",
         "Dragon Elemental",
         "Witch-Blessed Meadow",
         "Thalia, Guardian of Thraben",
