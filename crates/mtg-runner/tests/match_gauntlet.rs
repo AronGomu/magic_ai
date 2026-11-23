@@ -324,6 +324,40 @@ fn qualified_campaign_rejects_every_invalid_registered_pool_before_starting() {
 }
 
 #[test]
+fn campaign_rejects_invalid_conditional_sideboard_plan_before_issuing_jobs() {
+    let tmp = Temp::new();
+    let mut c = config();
+    let rule = &mut c.plans[1].rules[0];
+    assert!(!rule.when_seen_any.is_empty());
+    rule.bring_in.clear();
+    let catalog = test_catalog(&c);
+
+    for qualified in [false, true] {
+        let dir = tmp.0.join(if qualified {
+            "qualified"
+        } else {
+            "development"
+        });
+        let result = if qualified {
+            gauntlet::run_qualified_matches(
+                c.clone(),
+                catalog.clone(),
+                &dir,
+                executable(),
+                1,
+                WATCHDOG,
+            )
+        } else {
+            gauntlet::run_matches(c.clone(), &dir, executable(), 1, WATCHDOG)
+        };
+        assert!(result.unwrap_err().contains(
+            "seat 2 sideboard plan: deck rejected: sideboarded main deck needs at least 60 cards"
+        ));
+        assert!(!dir.exists());
+    }
+}
+
+#[test]
 fn featured_campaign_rejects_each_unqualified_card_in_either_registered_pool() {
     use mtg_runner::session::{Control, Session};
 
