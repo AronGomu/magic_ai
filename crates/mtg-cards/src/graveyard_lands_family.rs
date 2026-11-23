@@ -191,6 +191,41 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         )
         .expect("valid graveyard exile entry trigger");
+        let otawara = "Otawara, Soaring City";
+        defs.insert(
+            otawara.into(),
+            Definition::ManaLand {
+                ability: ManaAbility {
+                    choices: vec![Mana::Blue],
+                    amount: 1,
+                    cost: ManaActivationCost::Tap,
+                    damage_controller: 0,
+                },
+            },
+        );
+        defs.mark_legendary(otawara)
+            .expect("Otawara is a permanent");
+        defs.set_channel_ability(
+            otawara,
+            ChannelAbility {
+                cost: ManaCost {
+                    generic: 3,
+                    required: [0, 1, 0, 0, 0, 0],
+                    ..Default::default()
+                },
+                legendary_creature_discount: true,
+                effect: ChannelEffect::Targeted(Effect::ReturnPermanentWithTypes {
+                    types: [
+                        CardType::Artifact,
+                        CardType::Creature,
+                        CardType::Enchantment,
+                        CardType::Planeswalker,
+                    ]
+                    .into(),
+                }),
+            },
+        )
+        .expect("valid Channel ability");
         let boseiju = "Boseiju, Who Endures";
         defs.insert(
             boseiju.into(),

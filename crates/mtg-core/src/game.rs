@@ -368,6 +368,9 @@ pub enum Effect {
         kind: DamageReplacementKind,
     },
     ExileCreatureAndGainLife,
+    ReturnPermanentWithTypes {
+        types: BTreeSet<CardType>,
+    },
     ReturnNonlandPermanent,
     ReturnOpponentNonlandPermanent,
     ReturnOpponentCreature,
@@ -3108,6 +3111,7 @@ impl<'a> Game<'a> {
                                         );
                                     }
                                     Effect::ReturnNonlandPermanent
+                                    | Effect::ReturnPermanentWithTypes { .. }
                                     | Effect::ReturnOpponentNonlandPermanent
                                     | Effect::ReturnOpponentCreature
                                     | Effect::ReturnOpponentSpellOrNonlandPermanent
@@ -3623,6 +3627,12 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
         | Effect::ExileCreatureAndGainLife => {
             matches!(target, Target::Object(id)
             if creature_stats(definitions, &s.state, id).is_some())
+        }
+        Effect::ReturnPermanentWithTypes { types } => {
+            matches!(target, Target::Object(id) if s.state.objects.get(&id).is_some_and(|object| {
+                object.zone == Zone::Battlefield
+                    && !types.is_disjoint(&continuous::types(definitions, &s.state, id))
+            }))
         }
         Effect::ReturnNonlandPermanent | Effect::ReturnNonlandPermanentAndDrawIfControlled => {
             matches!(target, Target::Object(id) if nonland_permanent(definitions, s, id))
