@@ -33,6 +33,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Veil of Summer",
         "Disenchant",
         "Dismember",
+        "Long Goodbye",
         "Sudden Edict",
         "Dread of Night",
         "Drown in the Loch",

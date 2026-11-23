@@ -291,6 +291,23 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         );
         defs.insert(
+            "Long Goodbye".into(),
+            Definition::TargetedSpell {
+                cost: ManaCost {
+                    generic: 1,
+                    required: [0, 0, 1, 0, 0, 0],
+                    ..Default::default()
+                },
+                timing: SpellTiming::Instant,
+                effect: Effect::DestroyPermanentWithTypes {
+                    types: [CardType::Creature, CardType::Planeswalker].into(),
+                    maximum_mana_value: Some(3),
+                },
+            },
+        );
+        defs.mark_spell_uncounterable("Long Goodbye")
+            .expect("registered instant");
+        defs.insert(
             "Sudden Edict".into(),
             Definition::TargetedSpell {
                 cost: ManaCost {

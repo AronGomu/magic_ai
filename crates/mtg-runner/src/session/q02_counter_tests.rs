@@ -86,6 +86,8 @@ mod into_the_flood_maw;
 mod kaito;
 #[path = "karn_argent_defender_tests.rs"]
 mod karn_argent_defender;
+#[path = "long_goodbye_tests.rs"]
+mod long_goodbye;
 #[path = "massacre_tests.rs"]
 mod massacre;
 #[path = "meltdown_tests.rs"]

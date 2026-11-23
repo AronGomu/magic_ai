@@ -27,15 +27,15 @@ pub(super) fn protected_spells(defs: &Definitions, s: &Snapshot) -> BTreeSet<Obj
 
 fn individually_protected(defs: &Definitions, s: &Snapshot, spell: ObjectId) -> bool {
     s.state.objects.get(&spell).is_some_and(|object| {
+        let face = s.state.faces(object);
         object.spell_uncounterable
-            || (s
-                .state
-                .faces(object)
-                .definition(defs)
-                .static_abilities()
-                .is_some_and(|abilities| {
-                    abilities.contains(&StaticAbility::ThisSpellCantBeCountered)
-                })
+            || ((defs.has_uncounterable_spell(face.effective)
+                || face
+                    .definition(defs)
+                    .static_abilities()
+                    .is_some_and(|abilities| {
+                        abilities.contains(&StaticAbility::ThisSpellCantBeCountered)
+                    }))
                 && continuous::printed_abilities(defs, &s.state, spell))
     })
 }
