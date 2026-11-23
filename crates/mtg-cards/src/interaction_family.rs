@@ -312,6 +312,37 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             }],
         )
         .expect("valid ward grant");
+        let trawler = "Boggart Trawler";
+        defs.insert(
+            trawler.into(),
+            Definition::Creature {
+                additional_types: Default::default(),
+                cost: ManaCost {
+                    generic: 2,
+                    required: [0, 0, 1, 0, 0, 0],
+                    ..Default::default()
+                },
+                stats: Stats::Fixed {
+                    power: 3,
+                    toughness: 1,
+                },
+                keywords: Default::default(),
+                abilities: CreatureAbilities {
+                    enter_triggers: vec![EntryTrigger::Targeted(Effect::ExileTargetGraveyard)],
+                    ..Default::default()
+                },
+            },
+        );
+        defs.set_creature_subtypes(trawler, ["Goblin".into()])
+            .expect("registered creature");
+        defs.insert(
+            "Boggart Bog".into(),
+            Definition::ModalLandFace {
+                front_face: trawler.into(),
+                mana: Mana::Black,
+                life_for_untapped: 3,
+            },
+        );
         let witch = "Witch Enchanter";
         defs.insert(
             witch.into(),

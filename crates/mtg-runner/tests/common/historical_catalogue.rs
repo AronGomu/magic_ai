@@ -64,6 +64,8 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Erode",
         "Assassin's Trophy",
         "Witch Enchanter",
+        "Boggart Trawler",
+        "Boggart Bog",
         "Witch-Blessed Meadow",
         "Thalia, Guardian of Thraben",
         "Wastes",
