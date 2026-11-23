@@ -52,6 +52,8 @@ mod falls;
 mod feed_the_swarm;
 #[path = "fire_magic_tests.rs"]
 mod fire_magic;
+#[path = "flare_of_malice_tests.rs"]
+mod flare_of_malice;
 #[path = "flusterstorm_tests.rs"]
 mod flusterstorm;
 #[path = "ghost_vacuum_tests.rs"]

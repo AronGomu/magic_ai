@@ -127,6 +127,23 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         );
         defs.insert(
+            "Flare of Malice".into(),
+            Definition::AlternativeSpell {
+                cost: ManaCost {
+                    required: [0, 0, 2, 0, 0, 0],
+                    generic: 2,
+                    ..Default::default()
+                },
+                timing: SpellTiming::Instant,
+                instructions: vec![Instruction::EachOpponentSacrifices {
+                    filter: SacrificeFilter::GreatestManaValueCreatureOrPlaneswalker,
+                }],
+                alternative: AlternativeCost::SacrificeNontokenCreature {
+                    color: Color::Black,
+                },
+            },
+        );
+        defs.insert(
             "Drown in the Loch".into(),
             Definition::ModalSpell {
                 cost: ManaCost {

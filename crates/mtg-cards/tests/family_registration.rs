@@ -243,6 +243,7 @@ fn contracted_turn_composition_excludes_damage_fixtures_and_preserves_naming() {
         "Drown in the Loch",
         "Dryad Arbor",
         "Feed the Swarm",
+        "Flare of Malice",
         "Ghost Vacuum",
         "Glistening Deluge",
         "Harbinger of the Seas",

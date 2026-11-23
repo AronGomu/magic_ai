@@ -597,6 +597,13 @@ impl Form {
                     ui.label(format!("Have your opponent gain {life} life"));
                     AlternativePayment::OpponentGainsLife
                 }
+                AlternativePrompt::SacrificeNontokenCreature { color, candidates } => {
+                    let color = format!("{color:?}").to_ascii_lowercase();
+                    ui.label(format!("Sacrifice a nontoken {color} creature you control"));
+                    AlternativePayment::SacrificeCreature {
+                        creature: select(ui, candidates)?,
+                    }
+                }
                 AlternativePrompt::FlashbackSacrificeCreature { candidates, .. } => {
                     ui.label("Flashback — Sacrifice a creature you control");
                     AlternativePayment::FlashbackSacrificeCreature {
@@ -842,6 +849,12 @@ impl Form {
                 }
                 AlternativePayment::OpponentGainsLife => {
                     ui.label("Alternative cost: your opponent gains life");
+                }
+                AlternativePayment::SacrificeCreature { creature } => {
+                    ui.label(format!(
+                        "Sacrifice {} for the alternative cost",
+                        name(&names, *creature)
+                    ));
                 }
                 AlternativePayment::FlashbackSacrificeCreature { creature } => {
                     ui.label(format!(
@@ -2541,6 +2554,9 @@ fn sacrifice_label(filter: SacrificeFilter) -> &'static str {
         SacrificeFilter::NontokenCreature => "nontoken creature",
         SacrificeFilter::CreatureToken => "creature token",
         SacrificeFilter::Planeswalker => "planeswalker",
+        SacrificeFilter::GreatestManaValueCreatureOrPlaneswalker => {
+            "creature or planeswalker with the greatest mana value"
+        }
     }
 }
 
