@@ -159,33 +159,15 @@ pub(super) fn cast(
     else {
         unreachable!()
     };
-    if assignments.len() < usize::from(*minimum_targets) || assignments.len() > usize::from(*amount)
-    {
-        return Err(Error::Choice);
-    }
-    let mut seen = BTreeSet::new();
-    let mut sum = 0u32;
-    for assignment in assignments {
-        if assignment.amount == 0 {
-            return Err(Error::Choice);
-        }
-        if !seen.insert(assignment.target)
-            || !spell_target(
-                defs,
-                s,
-                &targeting::Source::spell(defs, s, actor, spell),
-                &Effect::DamageCreature { amount: *amount },
-                Target::Object(assignment.target),
-            )
-        {
-            return Err(Error::Target);
-        }
-        sum += u32::from(assignment.amount);
-    }
-    // "Any number" permits zero targets. Otherwise every point is allocated at cast.
-    if !assignments.is_empty() && sum != u32::from(*amount) {
-        return Err(Error::Choice);
-    }
+    validate(assignments, *amount, *minimum_targets, |target| {
+        spell_target(
+            defs,
+            s,
+            &targeting::Source::spell(defs, s, actor, spell),
+            &Effect::DamageCreature { amount: *amount },
+            Target::Object(target),
+        )
+    })?;
     let wards = targeting::wards(
         defs,
         s,
@@ -210,27 +192,47 @@ pub(super) fn cast(
     triggers::spell_cast(defs, s, actor, object)?;
     casting::finish_cast(defs, s)
 }
+pub(super) fn validate(
+    assignments: &[DamageAllocation],
+    amount: u16,
+    minimum_targets: u16,
+    legal: impl Fn(ObjectId) -> bool,
+) -> Result<(), Error> {
+    if assignments.len() < usize::from(minimum_targets) || assignments.len() > usize::from(amount) {
+        return Err(Error::Choice);
+    }
+    let mut seen = BTreeSet::new();
+    let mut sum = 0u32;
+    for assignment in assignments {
+        if assignment.amount == 0 {
+            return Err(Error::Choice);
+        }
+        if !seen.insert(assignment.target) || !legal(assignment.target) {
+            return Err(Error::Target);
+        }
+        sum += u32::from(assignment.amount);
+    }
+    // "Any number" permits zero targets. Otherwise every point is allocated when announced.
+    if !assignments.is_empty() && sum != u32::from(amount) {
+        return Err(Error::Choice);
+    }
+    Ok(())
+}
+
 pub(super) fn resolve(
     defs: &Definitions,
     s: &mut Snapshot,
     source: &targeting::Source,
     damage_source: &prevention::Source,
     assignments: &[DamageAllocation],
+    effect: &Effect,
 ) -> Result<(), Error> {
     // Resolve only against still-legal original identities. No redistribution.
     // The caller performs SBAs after all assignments and spell cleanup, not between targets.
     let events: Vec<_> = assignments
         .iter()
         .filter(|assignment| {
-            spell_target(
-                defs,
-                s,
-                source,
-                &Effect::DamageCreature {
-                    amount: assignment.amount,
-                },
-                Target::Object(assignment.target),
-            )
+            spell_target(defs, s, source, effect, Target::Object(assignment.target))
         })
         .map(|assignment| prevention::Damage {
             source: damage_source,

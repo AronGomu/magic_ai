@@ -405,6 +405,9 @@ pub enum Effect {
     DestroyCreatureOrPlaneswalkerThenMaySearchBasicLandTapped,
     DestroyOpponentArtifactOrLandThenMaySearchBasicLandTappedAndDraw,
     DestroyOpponentPermanentThenMaySearchLand,
+    DivideDamageAmongCreaturesAndPlaneswalkers {
+        amount: u16,
+    },
     DamageCreature {
         amount: u16,
     },
@@ -1300,6 +1303,10 @@ pub enum Action {
     GainClassLevel {
         source: ObjectId,
         payment: [u16; 6],
+    },
+    ChooseTriggerDamage {
+        ability: ObjectId,
+        assignments: Vec<DamageAllocation>,
     },
     ChooseTriggerTarget {
         ability: ObjectId,
@@ -2319,6 +2326,19 @@ impl<'a> Game<'a> {
         if self.snapshot.legends.is_some() {
             return Err(Error::PendingDecision);
         }
+        if let Action::ChooseTriggerDamage {
+            ability,
+            assignments,
+        } = action
+        {
+            return triggers::choose_damage(
+                self.definitions,
+                &mut self.snapshot,
+                actor,
+                *ability,
+                assignments,
+            );
+        }
         if let Action::ChooseTriggerTarget { ability, target } = action {
             return triggers::choose_target(
                 self.definitions,
@@ -3118,6 +3138,9 @@ impl<'a> Game<'a> {
                                     | Effect::EachOpponentSacrifices { .. } => {
                                         unreachable!("untargeted mode")
                                     }
+                                    Effect::DivideDamageAmongCreaturesAndPlaneswalkers { .. } => {
+                                        return Err(Error::Unsupported("divided damage requires trigger allocation".into()));
+                                    }
                                     Effect::DestroyOpponentArtifactOrLandThenMaySearchBasicLandTappedAndDraw => {
                                         let Target::Object(id) = target else { unreachable!() };
                                         let player = s.state.objects[&id].controller;
@@ -3500,6 +3523,7 @@ impl<'a> Game<'a> {
                                 &targeting_source,
                                 &prevention::Source::spell(self.definitions, s, &resolving_spell),
                                 &assignments,
+                                &Effect::DamageCreature { amount: 0 },
                             )?;
                             zones::move_object(self.definitions, s, spell.object, Zone::Graveyard)?;
                         }
@@ -3592,6 +3616,7 @@ impl<'a> Game<'a> {
             Action::PayWithManaAbilities { .. }
             | Action::KeepLegend { .. }
             | Action::ChooseTriggerTarget { .. }
+            | Action::ChooseTriggerDamage { .. }
             | Action::OrderTriggers { .. }
             | Action::Resolve { .. }
             | Action::ResolveSiege { .. } => {
@@ -3915,9 +3940,12 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
         | Effect::DamageEachTarget { .. }
         | Effect::DamageThen { .. }
         | Effect::ReplaceDamageUntilEndOfTurn { .. } => legal_target(definitions, &s.state, target),
-        Effect::DamageToCreatureOrPlaneswalker { .. } => matches!(target, Target::Object(id)
+        Effect::DamageToCreatureOrPlaneswalker { .. }
+        | Effect::DivideDamageAmongCreaturesAndPlaneswalkers { .. } => {
+            matches!(target, Target::Object(id)
             if creature_stats(definitions, &s.state, id).is_some()
-                || damageable::is_type(definitions, &s.state, id, CardType::Planeswalker)),
+                || damageable::is_type(definitions, &s.state, id, CardType::Planeswalker))
+        }
         Effect::PutCreatureOnLibraryTop => matches!(target, Target::Object(id)
             if damageable::is_type(definitions, &s.state, id, CardType::Creature)),
         Effect::DestroyCreatureNotOfColor { color, .. } => matches!(target, Target::Object(id)

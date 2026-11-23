@@ -1398,3 +1398,14 @@ variant `84bf1a4d75eb…`. Native, card-specific client and bot, and
 whole-card validation remain open.
 [Rust regression](../../crates/mtg-runner/tests/fireblast.rs) ·
 [Compiled audit](../../artifacts/fireblast-integration-cypAQb/gaps.json)
+
+The Fury dependency for divided entry damage now has a shared engine
+path. An entry ability can request allocations before it goes on the
+stack, then deal damage to all still-legal original creatures and
+planeswalkers in one batch. The desktop and Generalist handle the new
+prompt. A synthetic entry fixture tested both seats, rejection without
+mutation, creature destruction, and loyalty loss. Five M09 spell-copy
+regressions and all-feature workspace compilation passed. Fury still
+needs evoke, registration, and its card-specific acceptance evidence.
+The shared trigger also needs divided retargeting coverage for ability
+copies. [Engine regression](../../crates/mtg-runner/tests/divided_entry_trigger.rs)

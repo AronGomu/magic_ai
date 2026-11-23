@@ -238,6 +238,9 @@ pub enum Instruction {
     DamageCaster {
         amount: u16,
     },
+    DividedTriggerDamage {
+        assignments: Vec<DamageAllocation>,
+    },
     DamageEachOpponent {
         amount: u16,
     },
@@ -2470,6 +2473,20 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
             }
             Some(Instruction::ExileObjects { objects }) => {
                 zones::move_batch(defs, s, &objects, Zone::Exile)?;
+                None
+            }
+            Some(Instruction::DividedTriggerDamage { assignments }) => {
+                let spell = &s.resolving.as_ref().unwrap().spell;
+                let source = targeting::Source::stack(defs, s, spell);
+                let damage_source = prevention::Source::spell(defs, s, spell);
+                divided::resolve(
+                    defs,
+                    s,
+                    &source,
+                    &damage_source,
+                    &assignments,
+                    &Effect::DivideDamageAmongCreaturesAndPlaneswalkers { amount: 0 },
+                )?;
                 None
             }
             Some(Instruction::DamageEachOpponent { amount }) => {

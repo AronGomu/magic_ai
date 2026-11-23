@@ -1100,6 +1100,7 @@ fn action_label(action: &Action) -> &'static str {
         Action::KeepLegend { .. } => "kept a legendary permanent",
         Action::OrderTriggers { .. } => "ordered triggers",
         Action::ChooseTriggerTarget { .. } => "chose a trigger target",
+        Action::ChooseTriggerDamage { .. } => "assigned triggered damage",
         Action::ActivateSacrificeOption { .. } => "activated a sacrifice ability",
         Action::TapForMana { .. } | Action::TapLand { .. } => "added mana",
         Action::ActivateTapAbility { .. }

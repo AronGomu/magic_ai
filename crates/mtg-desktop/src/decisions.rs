@@ -1167,6 +1167,29 @@ impl Form {
         self.show_with_cast_funding(ui, frame, prompt, CastForm::Staged, Some(definitions))
     }
 
+    fn damage_allocations(
+        &mut self,
+        ui: &mut Ui,
+        names: &BTreeMap<ObjectId, String>,
+        candidates: impl Iterator<Item = ObjectId>,
+        total: u16,
+    ) -> Vec<DamageAllocation> {
+        let mut assignments = vec![];
+        for id in candidates {
+            let n = self.amounts.entry((id, 0)).or_default();
+            ui.horizontal(|ui| {
+                count_input(ui, name(names, id), n, u32::from(total));
+            });
+            if *n > 0 {
+                assignments.push(DamageAllocation {
+                    target: id,
+                    amount: *n as u16,
+                });
+            }
+        }
+        assignments
+    }
+
     fn show_with_cast_funding(
         &mut self,
         ui: &mut Ui,
@@ -2206,19 +2229,12 @@ impl Form {
             }
             Prompt::DividedDamage(p) => {
                 ui.heading(format!("Divide {} damage", p.total_damage));
-                let mut assignments = vec![];
-                for id in &p.candidates {
-                    let n = self.amounts.entry((*id, 0)).or_default();
-                    ui.horizontal(|ui| {
-                        count_input(ui, name(&names, *id), n, u32::from(p.total_damage));
-                    });
-                    if *n > 0 {
-                        assignments.push(DamageAllocation {
-                            target: *id,
-                            amount: *n as u16,
-                        });
-                    }
-                }
+                let assignments = self.damage_allocations(
+                    ui,
+                    &names,
+                    p.candidates.iter().copied(),
+                    p.total_damage,
+                );
                 let valid = assignments.len() >= usize::from(p.minimum_targets)
                     && assignments.len() <= p.maximum_targets
                     && (assignments.is_empty()
@@ -2479,6 +2495,28 @@ impl Form {
                 )
             }
             Prompt::TriggerTarget(p) => {
+                if let Some(total) = p.divided_damage {
+                    ui.heading(format!("Divide {total} damage"));
+                    let candidates = p.targets.iter().filter_map(|target| match target {
+                        Target::Object(id) => Some(*id),
+                        Target::Player(_) => None,
+                    });
+                    let assignments = self.damage_allocations(ui, &names, candidates, total);
+                    let valid = assignments.is_empty()
+                        || assignments
+                            .iter()
+                            .map(|allocation| u32::from(allocation.amount))
+                            .sum::<u32>()
+                            == u32::from(total);
+                    return submit(
+                        ui,
+                        "Confirm damage",
+                        valid.then_some(Action::ChooseTriggerDamage {
+                            ability: p.ability.object,
+                            assignments,
+                        }),
+                    );
+                }
                 let effect = match &p.ability.kind {
                     SpellKind::PendingTargetedTrigger { effect, .. } => Some(effect),
                     _ => None,

@@ -1878,6 +1878,34 @@ impl ControlledPolicy {
                 if p.actor != view.state.actor || p.ability.controller != p.actor {
                     return Err("trigger target prompt does not match actor observation".into());
                 }
+                if let Some(amount) = p.divided_damage {
+                    budget
+                        .spend(p.targets.len() as u64 * view.state.public_objects.len() as u64)?;
+                    let assignments = p
+                        .targets
+                        .iter()
+                        .find_map(|target| {
+                            let Target::Object(id) = target else {
+                                return None;
+                            };
+                            view.state
+                                .public_objects
+                                .iter()
+                                .any(|object| {
+                                    object.id == *id && object.controller == p.actor.opponent()
+                                })
+                                .then_some(DamageAllocation {
+                                    target: *id,
+                                    amount,
+                                })
+                        })
+                        .into_iter()
+                        .collect();
+                    return Ok(Choice::Action(Action::ChooseTriggerDamage {
+                        ability: p.ability.object,
+                        assignments,
+                    }));
+                }
                 let target = if matches!(
                     &p.ability.kind,
                     SpellKind::PendingTargetedTrigger {

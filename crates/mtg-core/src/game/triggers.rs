@@ -939,15 +939,29 @@ pub struct TriggerTargetPrompt {
     pub ability: Spell,
     pub targets: Vec<Target>,
     pub minimum: usize,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub divided_damage: Option<u16>,
+}
+fn divided_damage(trigger: &Spell) -> Option<u16> {
+    match trigger.kind {
+        SpellKind::PendingTargetedTrigger {
+            effect: Effect::DivideDamageAmongCreaturesAndPlaneswalkers { amount },
+            ..
+        } => Some(amount),
+        _ => None,
+    }
 }
 fn minimum(trigger: &Spell) -> usize {
-    usize::from(!matches!(
-        &trigger.kind,
-        SpellKind::PendingTargetedTrigger {
-            effect: Effect::ExchangeControlOrSacrificeSource,
-            ..
-        }
-    ))
+    usize::from(
+        divided_damage(trigger).is_none()
+            && !matches!(
+                &trigger.kind,
+                SpellKind::PendingTargetedTrigger {
+                    effect: Effect::ExchangeControlOrSacrificeSource,
+                    ..
+                }
+            ),
+    )
 }
 pub(super) fn permits_target(s: &Snapshot, actor: Player, effect: &Effect, target: Target) -> bool {
     match (effect, target) {
@@ -1028,6 +1042,7 @@ impl Game<'_> {
             ability: trigger.clone(),
             targets: targets(self.definitions, &self.snapshot, trigger),
             minimum: minimum(trigger),
+            divided_damage: divided_damage(trigger),
         }))
     }
 }
@@ -1046,6 +1061,7 @@ pub(super) fn choose_target(
         return Err(Error::Priority);
     }
     if trigger.object != ability
+        || divided_damage(trigger).is_some()
         || match target {
             Some(target) => !targets(defs, s, trigger).contains(&target),
             None => minimum(trigger) != 0,
@@ -1069,6 +1085,55 @@ pub(super) fn choose_target(
         effect,
     };
     let wards = targeting::wards(defs, s, actor, target);
+    targeting::stack(s, trigger, wards)?;
+    s.passes = 0;
+    Ok(())
+}
+
+pub(super) fn choose_damage(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    actor: Player,
+    ability: ObjectId,
+    assignments: &[DamageAllocation],
+) -> Result<(), Error> {
+    if s.progress != Progress::Active {
+        return Err(Error::Finished);
+    }
+    let trigger = s.ordered_triggers.front().ok_or(Error::PendingDecision)?;
+    if trigger.controller != actor {
+        return Err(Error::Priority);
+    }
+    if trigger.object != ability {
+        return Err(Error::Choice);
+    }
+    let amount = divided_damage(trigger).ok_or(Error::Choice)?;
+    let candidates = targets(defs, s, trigger);
+    divided::validate(assignments, amount, 0, |id| {
+        candidates.contains(&Target::Object(id))
+    })?;
+    let mut trigger = s.ordered_triggers.pop_front().unwrap();
+    let SpellKind::PendingTargetedTrigger {
+        source,
+        source_card,
+        ..
+    } = trigger.kind
+    else {
+        unreachable!();
+    };
+    trigger.kind = SpellKind::TriggeredAbility {
+        source,
+        source_card,
+        instructions: vec![Instruction::DividedTriggerDamage {
+            assignments: assignments.to_vec(),
+        }],
+    };
+    let wards = targeting::wards(
+        defs,
+        s,
+        actor,
+        assignments.iter().map(|slot| Target::Object(slot.target)),
+    );
     targeting::stack(s, trigger, wards)?;
     s.passes = 0;
     Ok(())
