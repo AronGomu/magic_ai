@@ -324,6 +324,36 @@ fn qualified_campaign_rejects_every_invalid_registered_pool_before_starting() {
 }
 
 #[test]
+fn campaign_watchdog_covers_a_worker_that_does_not_read_its_request() {
+    use std::os::unix::fs::PermissionsExt;
+
+    let tmp = Temp::new();
+    let executable = tmp.0.join("stalling-worker");
+    fs::write(&executable, "#!/bin/sh\nexec sleep 30\n").unwrap();
+    fs::set_permissions(&executable, fs::Permissions::from_mode(0o755)).unwrap();
+    let dir = tmp.0.join("stalled-delivery");
+    let mut c = config();
+    c.plans[0].rules[0]
+        .when_seen_any
+        .insert("x".repeat(2 * 1024 * 1024));
+    let report =
+        gauntlet::run_matches(c, &dir, &executable, 1, Duration::from_millis(100)).unwrap();
+    assert_accounted(&report);
+    assert_eq!(report.technical_failures, 2);
+    assert!(files(&dir.join("receipts")).is_empty());
+    let attempts = files(&dir.join("attempts"));
+    assert_eq!(attempts.len(), 2);
+    for path in attempts {
+        let attempt = read(&path);
+        assert_eq!(attempt["status"], "technical_failure");
+        assert_eq!(
+            attempt["detail"],
+            "external watchdog expired; no game result"
+        );
+    }
+}
+
+#[test]
 fn campaign_accounts_for_worker_pipe_closure_during_request_delivery() {
     let tmp = Temp::new();
     let dir = tmp.0.join("closed-pipe");

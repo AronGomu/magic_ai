@@ -12,7 +12,7 @@ use std::{
     fs::{self, File, OpenOptions},
     io::{BufRead, BufReader, ErrorKind, Write},
     path::{Path, PathBuf},
-    process::{Child, ChildStdin, Command, Stdio},
+    process::{Child, Command, Stdio},
     sync::mpsc::{self, Receiver},
     thread,
     time::{Duration, Instant, SystemTime, UNIX_EPOCH},
@@ -368,7 +368,10 @@ struct Running {
 }
 struct Worker {
     child: Child,
-    stdin: ChildStdin,
+    requests: Option<mpsc::Sender<Request>>,
+    delivery: Receiver<Result<()>>,
+    delivering: bool,
+    writer: Option<thread::JoinHandle<()>>,
     responses: Receiver<Result<Response>>,
     reader: Option<thread::JoinHandle<()>>,
     running: Option<Running>,
@@ -382,7 +385,7 @@ impl Worker {
             .stderr(Stdio::inherit())
             .spawn()
             .map_err(|e| e.to_string())?;
-        let stdin = child.stdin.take().ok_or("worker stdin missing")?;
+        let mut stdin = child.stdin.take().ok_or("worker stdin missing")?;
         let stdout = child.stdout.take().ok_or("worker stdout missing")?;
         let (sender, responses) = mpsc::channel();
         let reader = thread::spawn(move || {
@@ -395,9 +398,32 @@ impl Worker {
                 }
             }
         });
+        let (requests, queued) = mpsc::channel::<Request>();
+        let (delivered, delivery) = mpsc::channel();
+        // Keep pipe backpressure off the scheduler so cancellation and deadlines
+        // still apply while the worker is receiving a request.
+        let writer = thread::spawn(move || {
+            for request in queued {
+                let result = serde_json::to_writer(&mut stdin, &request)
+                    .map_err(|error| error.to_string())
+                    .and_then(|()| {
+                        stdin
+                            .write_all(b"\n")
+                            .and_then(|()| stdin.flush())
+                            .map_err(|error| error.to_string())
+                    });
+                let failed = result.is_err();
+                if delivered.send(result).is_err() || failed {
+                    break;
+                }
+            }
+        });
         Ok(Self {
             child,
-            stdin,
+            requests: Some(requests),
+            delivery,
+            delivering: false,
+            writer: Some(writer),
             responses,
             reader: Some(reader),
             running: None,
@@ -447,17 +473,47 @@ impl Worker {
             attempt,
             partial,
         });
-        serde_json::to_writer(&mut self.stdin, &request).map_err(|e| e.to_string())?;
-        self.stdin
-            .write_all(b"\n")
-            .and_then(|_| self.stdin.flush())
-            .map_err(|e| e.to_string())
+        self.send(request)
+    }
+
+    fn send(&mut self, request: Request) -> Result<()> {
+        self.requests
+            .as_ref()
+            .unwrap()
+            .send(request)
+            .map_err(|_| "worker request writer exited".to_string())?;
+        self.delivering = true;
+        Ok(())
+    }
+
+    fn try_response(&mut self) -> Option<Result<Response>> {
+        if self.delivering {
+            match self.delivery.try_recv() {
+                Ok(Ok(())) => self.delivering = false,
+                Ok(Err(error)) => return Some(Err(error)),
+                Err(mpsc::TryRecvError::Empty) => return None,
+                Err(mpsc::TryRecvError::Disconnected) => {
+                    return Some(Err("worker request writer exited".into()));
+                }
+            }
+        }
+        match self.responses.try_recv() {
+            Ok(response) => Some(response),
+            Err(mpsc::TryRecvError::Empty) => None,
+            Err(mpsc::TryRecvError::Disconnected) => {
+                Some(Err("worker exited without a result".into()))
+            }
+        }
     }
 }
 impl Drop for Worker {
     fn drop(&mut self) {
         let _ = self.child.kill();
         let _ = self.child.wait();
+        self.requests.take();
+        if let Some(writer) = self.writer.take() {
+            let _ = writer.join();
+        }
         if let Some(reader) = self.reader.take() {
             let _ = reader.join();
         }
@@ -592,13 +648,8 @@ fn verify_receipt(
         verify_only: true,
         catalog: campaign.catalog.clone(),
     };
-    serde_json::to_writer(&mut worker.stdin, &request).map_err(|e| e.to_string())?;
-    worker
-        .stdin
-        .write_all(b"\n")
-        .and_then(|_| worker.stdin.flush())
-        .map_err(|e| e.to_string())?;
     let started = Instant::now();
+    worker.send(request)?;
     let response = loop {
         if dir.join("CANCEL").exists() {
             return Err("cancelled while verifying receipt; no new game result".into());
@@ -606,13 +657,10 @@ fn verify_receipt(
         if started.elapsed() >= watchdog {
             return Err("external watchdog expired during receipt verification".into());
         }
-        match worker.responses.recv_timeout(Duration::from_millis(10)) {
-            Ok(result) => break result?,
-            Err(mpsc::RecvTimeoutError::Timeout) => {}
-            Err(mpsc::RecvTimeoutError::Disconnected) => {
-                return Err("verification worker exited".into());
-            }
+        if let Some(result) = worker.try_response() {
+            break result?;
         }
+        thread::sleep(Duration::from_millis(10));
     };
     if response.input_hash != receipt.input_hash || response.result? != receipt.recording_sha256 {
         return Err("verification response mismatch".into());
@@ -847,18 +895,10 @@ fn run_campaign(
                 }
             }
             live = true;
-            let result = match worker.responses.try_recv() {
-                Ok(response) => Some(response),
-                Err(mpsc::TryRecvError::Disconnected) => {
-                    Some(Err("worker exited without a result".into()))
-                }
-                Err(mpsc::TryRecvError::Empty)
-                    if worker.running.as_ref().unwrap().start.elapsed() >= watchdog =>
-                {
-                    Some(Err("external watchdog expired; no game result".into()))
-                }
-                Err(mpsc::TryRecvError::Empty) => None,
-            };
+            let result = worker.try_response().or_else(|| {
+                (worker.running.as_ref().unwrap().start.elapsed() >= watchdog)
+                    .then(|| Err("external watchdog expired; no game result".into()))
+            });
             let Some(result) = result else { continue };
             let running = worker.running.take().unwrap();
             let completed = (|| {
