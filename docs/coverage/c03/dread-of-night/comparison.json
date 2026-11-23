@@ -1,0 +1,42 @@
+{
+  "forge": {
+    "authored_windows": 8,
+    "differences": {},
+    "exact_matches": [
+      "countered-One",
+      "countered-Two",
+      "current-color-and-type-One",
+      "current-color-and-type-Two",
+      "later-entrants-and-recast-One",
+      "later-entrants-and-recast-Two",
+      "stack-and-restore-One",
+      "stack-and-restore-Two"
+    ],
+    "pin": "75a77f431f84c32dda05c43a44980acbaef872f0",
+    "unchanged_originals_passed": [
+      "forge.game.trigger.MandatoryLoopTest#endlessMandatoryTriggersDrawTheGame"
+    ]
+  },
+  "xmage": {
+    "authored_windows": 8,
+    "differences": {},
+    "exact_matches": [
+      "countered-One",
+      "countered-Two",
+      "current-color-and-type-One",
+      "current-color-and-type-Two",
+      "later-entrants-and-recast-One",
+      "later-entrants-and-recast-Two",
+      "stack-and-restore-One",
+      "stack-and-restore-Two"
+    ],
+    "pin": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+    "unchanged_originals_passed": [
+      "org.mage.test.cards.abilities.keywords.ConstellationTest#test_DaxosGotBoostAndWithPTLose",
+      "org.mage.test.cards.continuous.LayerTests#testUrborgWithAnimateLandAndOvinize",
+      "org.mage.test.cards.continuous.PaintersServantTest#testColorOverwrite",
+      "org.mage.test.cards.continuous.PaintersServantTest#testColorReset",
+      "org.mage.test.cards.continuous.PaintersServantTest#testColorSet"
+    ]
+  }
+}
