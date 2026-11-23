@@ -706,6 +706,20 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         );
         defs.insert(
+            "Infernal Contract".into(),
+            Definition::Spell {
+                cost: ManaCost {
+                    required: [0, 0, 3, 0, 0, 0],
+                    ..Default::default()
+                },
+                timing: SpellTiming::Sorcery,
+                instructions: vec![
+                    Instruction::Draw { count: 4 },
+                    Instruction::LoseHalfLifeRoundedUp,
+                ],
+            },
+        );
+        defs.insert(
             "Pest Control".into(),
             Definition::Spell {
                 cost: ManaCost {

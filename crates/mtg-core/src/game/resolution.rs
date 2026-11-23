@@ -268,6 +268,7 @@ pub enum Instruction {
     NameNonlandAndDiscard {
         player: Player,
     },
+    LoseHalfLifeRoundedUp,
     LoseLife {
         amount: u16,
     },
@@ -2545,6 +2546,11 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
             }
             Some(Instruction::NameNonlandAndDiscard { player }) => {
                 Some(Pending::NameNonlandAndDiscard { player })
+            }
+            Some(Instruction::LoseHalfLifeRoundedUp) => {
+                let amount = s.state.life[actor.index()].max(0) as u32;
+                life::lose(s, actor, amount.div_ceil(2))?;
+                None
             }
             Some(Instruction::LoseLife { amount }) => {
                 life::lose(s, actor, u32::from(amount))?;
