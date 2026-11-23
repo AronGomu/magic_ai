@@ -106,8 +106,20 @@ The two seat-specific differences remain open for disposition.
 
 The paired-seat comparisons retain ten differences involving empty-library
 prompts, Forge countering without a reveal, and XMage skipping a second
-reveal after the linked spell leaves the stack. The cases remain open
-for disposition.
+reveal after the linked spell leaves the stack. The isolated Forge
+correction checks for a library card before offering its optional
+reveal at resolution, which also prevents the zero-mana counter without
+a reveal. XMage now checks whether a card can be revealed and offers the
+choice independently of whether the linked spell is still on the stack.
+It checks for the spell only when applying the counter.
+
+All 32 Forge and 34 XMage tests passed. All 60 corrected projections
+match archived Rust. Compared with pristine references, changes are
+confined to the ten previously retained cases.
+
+[Forge correction](../../tools/counterbalance/forge/reveal-resolution.patch) ·
+[XMage correction](../../tools/counterbalance/xmage/reveal-resolution.patch) ·
+[Comparison verifier](../../artifacts/r01-counterbalance-reveal-5qO25K/verify.py)
 [Validation and comparison](../../docs/coverage/c03/counterbalance/REPORT.md)
 
 ## Mystic Sanctuary under Root Maze

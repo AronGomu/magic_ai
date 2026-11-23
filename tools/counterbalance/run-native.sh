@@ -5,6 +5,11 @@ cd "$(git rev-parse --show-toplevel)"
 engine=${1:?provide forge or xmage}
 out=$(realpath -m "${2:?provide a fresh output directory}")
 class=MagicAiCounterbalanceTest
+mode=${3:-pristine}
+case "$mode" in
+    pristine|corrected) ;;
+    *) exit 2 ;;
+esac
 case "$engine" in
     forge)
         module=forge-gui-desktop
@@ -77,6 +82,15 @@ tar -xf "$scratch/source.tar" -C "$scratch/source"
 adapter="$scratch/source/$module/src/test/java/${package//./\/}/$class.java"
 test ! -e "$adapter"
 install -D -m 644 "$out/adapter.java" "$adapter"
+source_manifest="$out/sources.sha256"
+if [[ "$mode" == corrected ]]; then
+    patch="$out/reveal-resolution.patch"
+    cp "tools/counterbalance/$engine/reveal-resolution.patch" "$patch"
+    sha256sum "$patch" >"$out/patch.sha256"
+    (cd "$scratch/source" && git apply "$patch")
+    source_manifest="$out/corrected-sources.sha256"
+    (cd "$scratch/source" && sha256sum "${sources[@]}") >"$source_manifest"
+fi
 
 maven="$deps/toolchains/apache-maven-3.9.11/bin/mvn"
 java -version >"$out/java.version" 2>&1
@@ -93,7 +107,7 @@ reports="$scratch/source/$module/target/surefire-reports"
 if [[ -d "$reports" ]]; then
     find "$reports" -maxdepth 1 -name 'TEST-*.xml' -exec cp -t "$out/reports" {} +
 fi
-(cd "$scratch/source" && sha256sum -c "$out/sources.sha256") >"$out/sources-check.log"
+(cd "$scratch/source" && sha256sum -c "$source_manifest") >"$out/sources-check.log"
 if (( status != 0 )); then exit "$status"; fi
 python3 - "$out/reports" "$package.$class" <<'PY'
 from pathlib import Path
