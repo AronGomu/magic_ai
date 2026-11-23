@@ -361,3 +361,20 @@ windows.
 
 [Correction](../../tools/strategic-betrayal/xmage/graveyard-departure-lookback.patch) ·
 [Comparison verifier](../../artifacts/r01-betrayal-trigger-MUfp4E/verify.py)
+
+## Urza’s Bauble private random hand look
+
+Forge’s generic random reveal sent the chosen card to both seats. XMage
+showed it to the activator and separately told the hand owner which card
+was seen. Rule 701.20e limits the look to the specified player.
+
+The isolated corrections send the selected card only to the activator.
+All six paired-seat windows matched archived Rust on game state and
+verified card membership, observer cardinality, and the delayed draw.
+Corrected-mode verification rejected each pristine delivery path. The
+control comparison preserved the original four differing windows. Each
+native engine samples independently in the multi-card case.
+
+[Forge correction](../../tools/urzas-bauble/forge/private-look.patch) ·
+[XMage correction](../../tools/urzas-bauble/xmage/private-look.patch) ·
+[Corrected comparison](../../artifacts/r01-bauble-private-HOdNtm/corrected.json)

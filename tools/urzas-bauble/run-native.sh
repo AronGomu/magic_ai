@@ -6,6 +6,11 @@ engine=${1:?provide forge or xmage}
 out=$(realpath -m "${2:?provide a fresh output directory}")
 class=MagicAiUrzasBaubleTest
 suites=$class
+mode=${3:-pristine}
+case "$mode" in
+    pristine|corrected) ;;
+    *) exit 2 ;;
+esac
 case "$engine" in
     forge)
         module=forge-gui-desktop
@@ -63,6 +68,20 @@ tar -xf "$scratch/source.tar" -C "$scratch/source"
 dest="$scratch/source/$module/src/test/java/${package//./\/}/$class.java"
 test ! -e "$dest"
 install -D -m 644 "$adapter" "$dest"
+source_manifest="$out/native-inputs.sha256"
+if [[ "$mode" == corrected ]]; then
+    patch="$out/private-look.patch"
+    cp "tools/urzas-bauble/$engine/private-look.patch" "$patch"
+    sha256sum "$patch" >"$out/patch.sha256"
+    (cd "$scratch/source" && git apply "$patch")
+    source_manifest="$out/corrected-native-inputs.sha256"
+    sources=("$card")
+    if [[ -n "$original" ]]; then sources+=("$original"); fi
+    if [[ "$engine" == forge ]]; then
+        sources+=(forge-game/src/main/java/forge/game/ability/effects/RevealEffect.java)
+    fi
+    (cd "$scratch/source" && sha256sum "${sources[@]}") >"$source_manifest"
+fi
 
 maven="$deps/toolchains/apache-maven-3.9.11/bin/mvn"
 java -version >"$out/java.version" 2>&1
@@ -79,7 +98,7 @@ reports="$scratch/source/$module/target/surefire-reports"
 for report in "$reports"/TEST-*.xml; do
     [[ ! -f "$report" ]] || cp "$report" "$out/"
 done
-(cd "$scratch/source" && sha256sum -c "$out/native-inputs.sha256") >"$out/native-inputs-check.log"
+(cd "$scratch/source" && sha256sum -c "$source_manifest") >"$out/native-inputs-check.log"
 classes="$scratch/source/$module/target/test-classes/${package//./\/}"
 if [[ -d "$classes" ]]; then
     (cd "$classes" && find . -name "$class*.class" -print0 | sort -z | xargs -0 -r sha256sum) >"$out/classes.sha256"

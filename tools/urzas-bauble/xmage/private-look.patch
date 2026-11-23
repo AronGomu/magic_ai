@@ -1,0 +1,8 @@
+--- a/Mage.Sets/src/mage/cards/u/UrzasBauble.java
++++ b/Mage.Sets/src/mage/cards/u/UrzasBauble.java
+@@ -79,5 +79,4 @@
+                 randomCard.add(card);
+                 controller.lookAtCards(sourceObject.getName(), randomCard, game);
+-                game.informPlayer(targetPlayer, "The random card from your hand shown to " + controller.getName() + " is " + card.getName());
+             }
+             return true;

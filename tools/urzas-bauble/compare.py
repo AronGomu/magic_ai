@@ -9,7 +9,7 @@ def read(path):
     return json.loads(path.read_text())
 
 
-def compare(fixture, directories):
+def compare(fixture, directories, corrected=False):
     results = {}
     state = ("legal_targets", "activation", "after_look", "upkeep", "next_upkeep_stack")
     for window in fixture["windows"]:
@@ -35,9 +35,9 @@ def compare(fixture, directories):
                 assert all(card in eligible for card in seen["Activator"]), (name, engine, seen)
             assert delivery["rust"]["Opponent"] == [], name
             assert delivery["xmage"]["Opponent"] == [], name
-            assert delivery["forge"]["Opponent"] == delivery["forge"]["Activator"], name
+            assert delivery["forge"]["Opponent"] == ([] if corrected else delivery["forge"]["Activator"]), name
             notifications = traces["xmage"]["owner_notifications"]
-            assert notifications == ([target] if eligible else []), name
+            assert notifications == ([target] if eligible and not corrected else []), name
 
             differences = []
             if delivery["forge"]["Opponent"]:
@@ -57,8 +57,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for param in ("fixture", "rust", "forge", "xmage", "output"):
         parser.add_argument(param, type=Path)
+    parser.add_argument("--corrected", action="store_true")
     args = parser.parse_args()
-    report = compare(read(args.fixture), {"rust": args.rust, "forge": args.forge, "xmage": args.xmage})
+    report = compare(read(args.fixture), {"rust": args.rust, "forge": args.forge, "xmage": args.xmage}, args.corrected)
     with args.output.open("x") as out:
         json.dump(report, out, indent=2, sort_keys=True)
         out.write("\n")
