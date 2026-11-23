@@ -1,0 +1,83 @@
+{
+  "forge": {
+    "authored_windows": 20,
+    "differences": {
+      "sacrifice-before-fuse-One": {
+        "upkeep.0.choice": {
+          "native": false,
+          "rust": null
+        }
+      },
+      "sacrifice-before-fuse-Two": {
+        "upkeep.0.choice": {
+          "native": false,
+          "rust": null
+        }
+      }
+    },
+    "exact_matches": [
+      "decline-second-fuse-One",
+      "decline-second-fuse-Two",
+      "empty-sweep-One",
+      "empty-sweep-Two",
+      "null-rod-One",
+      "null-rod-Two",
+      "one-fuse-One",
+      "one-fuse-Two",
+      "opposing-upkeep-One",
+      "opposing-upkeep-Two",
+      "stifled-activation-One",
+      "stifled-activation-Two",
+      "stifled-upkeep-One",
+      "stifled-upkeep-Two",
+      "two-fuses-with-replacement-One",
+      "two-fuses-with-replacement-Two",
+      "zero-fuses-One",
+      "zero-fuses-Two"
+    ],
+    "pin": "75a77f431f84c32dda05c43a44980acbaef872f0",
+    "unchanged_originals_passed": []
+  },
+  "xmage": {
+    "authored_windows": 20,
+    "differences": {
+      "sacrifice-before-fuse-One": {
+        "upkeep.0.choice": {
+          "native": false,
+          "rust": null
+        }
+      },
+      "sacrifice-before-fuse-Two": {
+        "upkeep.0.choice": {
+          "native": false,
+          "rust": null
+        }
+      }
+    },
+    "exact_matches": [
+      "decline-second-fuse-One",
+      "decline-second-fuse-Two",
+      "empty-sweep-One",
+      "empty-sweep-Two",
+      "null-rod-One",
+      "null-rod-Two",
+      "one-fuse-One",
+      "one-fuse-Two",
+      "opposing-upkeep-One",
+      "opposing-upkeep-Two",
+      "stifled-activation-One",
+      "stifled-activation-Two",
+      "stifled-upkeep-One",
+      "stifled-upkeep-Two",
+      "two-fuses-with-replacement-One",
+      "two-fuses-with-replacement-Two",
+      "zero-fuses-One",
+      "zero-fuses-Two"
+    ],
+    "pin": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+    "unchanged_originals_passed": [
+      "org.mage.test.cards.single.mh2.DauthiVoidwalkerTest#test_FromBattlefield",
+      "org.mage.test.cards.single.soi.NightSideCMCTest#insectileAbberationEngeeredExplosivesSunburstIs1Test"
+    ]
+  }
+}

@@ -1,0 +1,341 @@
+{
+  "archived_adapter_attempts": {
+    "forge-first": "Java API unavailable at the pinned compiler release",
+    "forge-second": "Scripted combat and activation-prohibition probe needed correction",
+    "xmage-first": "Syntax and file APIs unavailable at the pinned Java 8 release",
+    "xmage-second": "Activation selector also matched Bauble; Stifle needed a stack wait"
+  },
+  "base": "b754cd49893776225cc5ed0885d87b42a96ffdb0",
+  "build_lock": [
+    "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+    "Queued:2026-11-22T18:54:04Z",
+    "Acquired:2026-11-22T18:57:15Z",
+    "Released:2026-11-22T19:05:55Z"
+  ],
+  "comparison_sha256": "80f2d1057e1506ad02249ac993beda90c284f6addd4ae19d70ab09e0c11fff91",
+  "definition_complete_variants": {
+    "base": 318,
+    "current": 322
+  },
+  "development_variant_preflight": {
+    "3cbecc146fe79ce791f208017f65dce881fb38ffe2868d00d66fe88de6adfc71": {
+      "development_deck_slots_validated": 2,
+      "exit": 0,
+      "fixture_sha256": "a6cf7de0906045dccd960989395cb94f8cd1e5e1cc25737cafac3fd97474be9a",
+      "production_play_accepted": false
+    },
+    "5ed9296258521789d0641a25ec31f0bd5e02116a8395510ab58250d32b8b3cfa": {
+      "development_deck_slots_validated": 2,
+      "exit": 0,
+      "fixture_sha256": "3771c993194c59479eeb13f4f9b67f22cb43cc2cdeb82c25d014ca26fbd7b440",
+      "production_play_accepted": false
+    },
+    "d7001cf84350c2b8016d1dc5b8ef9956fe8ca94dd51eab44a3f954ad10a8d653": {
+      "development_deck_slots_validated": 2,
+      "exit": 0,
+      "fixture_sha256": "df34e15cf6c17b7a7652281cfa4982dccbb2b748a9d6ed0991972e505f4f2bbb",
+      "production_play_accepted": false
+    },
+    "fa43dc388b2d430dc8c4657cf134d4518f2b192d02c330be4b24a0cc5728e5d3": {
+      "development_deck_slots_validated": 2,
+      "exit": 0,
+      "fixture_sha256": "2af7d2f2bc8e1af24ff143c0d9572bc61e349e5c4a9ef524c792ff20f28f67d3",
+      "production_play_accepted": false
+    }
+  },
+  "focus_isolation": {
+    "cleared_host_endpoints": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XAUTHORITY",
+      "DBUS_SESSION_BUS_ADDRESS",
+      "SWAYSOCK",
+      "HYPRLAND_INSTANCE_SIGNATURE"
+    ],
+    "desktop_input": "Application-local AccessKit",
+    "desktop_surface": "Fresh in-memory egui harnesses",
+    "global_input_sent": false,
+    "host_workspace_changed": false,
+    "native_surface": "Headless JVMs in private pinned source and Maven dependency trees",
+    "policy": "docs/TEST_FOCUS_POLICY.md",
+    "runtime": "Private XDG and short TMPDIR paths"
+  },
+  "frozen_pool_verification": "Verified reviewed selected-pool freeze; parent acceptance pending",
+  "generated_c03_verification": {
+    "cards": 745,
+    "deck_gates": 20,
+    "generated_files": 846,
+    "mechanics": 8,
+    "new_cards": 712,
+    "objects": 67,
+    "qualification_granted": false,
+    "reused_card_owners": 33,
+    "variants": 1595
+  },
+  "historical_verification": {
+    "candidate_identities": 1309,
+    "changed_card": "7fd61a18-6e4f-40c5-aa00-3d101ec1ec82",
+    "completed_original_translations": 7,
+    "exact_in_both": 314,
+    "full_goal_complete": false,
+    "historical_sources_verified": 94,
+    "metadata_only_references": 119,
+    "native_scenarios": 329,
+    "other_candidate_rows_preserved": 1308,
+    "retained_discrepancies": 15,
+    "reviewed_cards": 68,
+    "runtime_unchanged": null,
+    "verification_mode": "historical",
+    "whole_card_or_deck_certified": false
+  },
+  "identity": "ca1144c2-49a3-49b4-9085-3094141769ea",
+  "identity_audit_sha256": "8b8747488fe74c898e59c45ceac7280eca7d144cb172c419db4a7717be00e7cb",
+  "implementation_commit": "a565c9af61b0e15ed77b7b76ebcd4faf9d03feac",
+  "implementation_tree": "30b87296549923cacaf40ffddb195083de616d61",
+  "native": {
+    "forge": {
+      "adapter": "tools/powder-keg/forge/MagicAiPowderKegTest.java",
+      "adapter_classes": [
+        "183ab7dffd0e17573f0e8b3c592be3e1058eb49e6164fc00be1efc18d75b34ec  ./MagicAiPowderKegTest$1.class",
+        "2105eb4f99c31240896a4bd6d332f9c63cf21ff437f7538441160b33345639d3  ./MagicAiPowderKegTest$2.class",
+        "a39e237db3d32aec866aaf6d315e60f9f4b3d69ccd5a6cbc8f06910d04901b85  ./MagicAiPowderKegTest.class"
+      ],
+      "adapter_sha256": "80f151eaf805eb313b18938f7eadb671213e2735f4ac98f09874cab08c7c108a",
+      "authored_tests_passed": 20,
+      "build_lock": [
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+        "Queued:2026-11-22T18:53:58Z",
+        "Acquired:2026-11-22T18:55:11Z",
+        "Released:2026-11-22T18:55:48Z"
+      ],
+      "direct_original_hits": 0,
+      "exact_projections": 18,
+      "final_states_matched": 20,
+      "fixture_sha256": "490b28bc1bca0391b404753f0a55e2d7cab860f15187b34ad3bb4b19d1f91bae",
+      "java": [
+        "openjdk version \"27\" 2026-09-15",
+        "OpenJDK Runtime Environment (build 27)",
+        "OpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)"
+      ],
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "pin": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "pin_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "pinned_sources": [
+        "bff468c624821f7041d815f0f8dc2abaf3e42deb16c03cccecf3d348b7473f9b  forge-gui/res/cardsfolder/p/powder_keg.txt",
+        "a208f330b174bcc1511e385097f4d8061184641f311a31fda56d57852947014a  forge-game/src/main/java/forge/game/ability/effects/DestroyAllEffect.java",
+        "c5f98634accdd2672a57833f9467047d30f901a093bd40ebf9ebaf53b81396d4  forge-game/src/main/java/forge/game/trigger/WrappedAbility.java",
+        "e332a99938389aad3bb62d90200043db3e7a8808fc5d13c07817aaeb9d584ded  forge-game/src/main/java/forge/game/cost/CostSacrifice.java"
+      ],
+      "prompt_discrepancies": [
+        "sacrifice-before-fuse-One",
+        "sacrifice-before-fuse-Two"
+      ],
+      "runner_sha256": "ea40f3519f177a113595d5c55f2a45a28a4a87ff280ccb8d444ad2c225d93b41",
+      "selectors": "MagicAiPowderKegTest",
+      "unchanged_originals_passed": []
+    },
+    "xmage": {
+      "adapter": "tools/powder-keg/xmage/MagicAiPowderKegTest.java",
+      "adapter_classes": [
+        "7f35c3894a010718b2b4838afb3fe8e47d9a452c410e08ddc73e9a210b1d0a23  ./MagicAiPowderKegTest$Observer.class",
+        "6ee8b166f9061bd70fa8231cbe2948d649115341f2d175ac94861c8fe8561e2f  ./MagicAiPowderKegTest.class"
+      ],
+      "adapter_sha256": "225809285059aee676125dc82aa958541a627056f1abc775f6e08e360ff98aac",
+      "authored_tests_passed": 20,
+      "build_lock": [
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+        "Queued:2026-11-22T18:53:58Z",
+        "Acquired:2026-11-22T18:55:48Z",
+        "Released:2026-11-22T18:57:15Z"
+      ],
+      "direct_original_hits": 0,
+      "exact_projections": 18,
+      "final_states_matched": 20,
+      "fixture_sha256": "490b28bc1bca0391b404753f0a55e2d7cab860f15187b34ad3bb4b19d1f91bae",
+      "java": [
+        "openjdk version \"27\" 2026-09-15",
+        "OpenJDK Runtime Environment (build 27)",
+        "OpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)"
+      ],
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "pin": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "pin_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "pinned_sources": [
+        "08f036c81a87cbff14a117f53d1f429b5bc09bc9734d7b2000144c11772844e2  Mage.Sets/src/mage/cards/p/PowderKeg.java",
+        "ea4e038dc20943c16d4669c91682a439a853356db25e804489f1635bf8afed66  Mage/src/main/java/mage/abilities/TriggeredAbilityImpl.java",
+        "effd2c0ad148ea22cda788052b2ca818482712dcc76837fe5f204ceec591cae8  Mage/src/main/java/mage/abilities/costs/common/SacrificeSourceCost.java",
+        "ff52578966339bd976dc24cb1505f5862e3ee9b7b1abf41d2d8fac78cb43b48d  Mage/src/main/java/mage/abilities/effects/common/DestroyAllEffect.java",
+        "9f2531449d4bafc0626212a1359d9fc4b9fd467c2a346c522f66d372d49ccacc  Mage/src/main/java/mage/filter/predicate/mageobject/ManaValueEqualToCountersSourceCountPredicate.java",
+        "04a6154914566df57ef5657a704d45da19ab78227bce3407350cf87553daa361  Mage.Tests/src/test/java/org/mage/test/cards/single/soi/NightSideCMCTest.java",
+        "661d3a73c2119bf4eff5da1cee96f71fef9fc5840f11496fa720d8c03d9b691c  Mage.Tests/src/test/java/org/mage/test/cards/single/mh2/DauthiVoidwalkerTest.java"
+      ],
+      "prompt_discrepancies": [
+        "sacrifice-before-fuse-One",
+        "sacrifice-before-fuse-Two"
+      ],
+      "runner_sha256": "ea40f3519f177a113595d5c55f2a45a28a4a87ff280ccb8d444ad2c225d93b41",
+      "selectors": "MagicAiPowderKegTest,NightSideCMCTest#insectileAbberationEngeeredExplosivesSunburstIs1Test,DauthiVoidwalkerTest#test_FromBattlefield",
+      "unchanged_originals_passed": [
+        "org.mage.test.cards.single.mh2.DauthiVoidwalkerTest#test_FromBattlefield",
+        "org.mage.test.cards.single.soi.NightSideCMCTest#insectileAbberationEngeeredExplosivesSunburstIs1Test"
+      ]
+    }
+  },
+  "qualification_granted": false,
+  "raw_archive": {
+    "path": "raw.tar.gz",
+    "sha256": "51d69d109e3772de274e9f38c4ee8c88eaae77f6396c47ec3b75c7857781bb96"
+  },
+  "remaining_qualification": [
+    "Independent whole-card review and resolution of the departed-source prompt difference",
+    "Live desktop acceptance",
+    "Production play admission for the four definition-complete Hogaak Tempo variants",
+    "Full paired A01 matches, sideboarding, worker-count parity, and resume equivalence"
+  ],
+  "replay": {
+    "binaries_sha256": [
+      "aa40d50b2e1eb73f47514b2c951460c400dd17bd834ec975c27af48eb78618bc  mtg-runner",
+      "de35856a07dbb8322d740578eb369211e47de477b0a6ea8a908fbf06a631dffb  mtg-desktop"
+    ],
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "desktop_inspections_verified": 20,
+    "desktop_perspectives_verified": 1552,
+    "engine_source_hash": "95c47631767304bf5628e7d971a5034aa26bc81b0760ca9914f676ec2165e3f3",
+    "runner_checkpoints_verified": 776,
+    "runner_recordings_verified": 20,
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+    "second_run_recordings_and_projections_byte_identical": true,
+    "stock_definitions_content_hash": "3772a14511c66762efa10a64c6d2cfddeea6d166a40d87522d43b41a27230d85",
+    "tampered_payloads_rejected_by_both_readers": [
+      "changed-fuse-choice",
+      "incorrect-sacrifice",
+      "altered-source-counter-lki"
+    ]
+  },
+  "rust_and_audit_checks": {
+    "binaries": {
+      "command": "cargo build --offline --locked -p mtg-runner -p mtg-desktop --bins",
+      "exit": 0,
+      "log": "rust-final/binaries.log"
+    },
+    "cards-policy-replay": {
+      "command": "cargo test --offline --locked -p mtg-cards -p mtg-policy -p mtg-replay --tests",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log": "rust-final/cards-policy-replay.log",
+      "passed": 273
+    },
+    "catalogue-base": {
+      "command": "catalogue /var/tmp/keg-rust.bxEYT3/base/target /var/tmp/keg-rust.bxEYT3/base-catalogue /var/tmp/keg-validation.VOZ38j/rust-final/base-catalogue.txt",
+      "exit": 0,
+      "log": "rust-final/catalogue-base.log"
+    },
+    "catalogue-base-build": {
+      "command": "env CARGO_TARGET_DIR=/var/tmp/keg-rust.bxEYT3/base/target cargo build --offline --locked --manifest-path /var/tmp/keg-rust.bxEYT3/base/Cargo.toml -p mtg-cards",
+      "exit": 0,
+      "log": "rust-final/catalogue-base-build.log"
+    },
+    "catalogue-current": {
+      "command": "catalogue /home/aron/.t3/worktrees/Magic_AI/t3-1bb20c7c-8922f38caefc979d/target /var/tmp/keg-rust.bxEYT3/current-catalogue /var/tmp/keg-validation.VOZ38j/rust-final/current-catalogue.txt",
+      "exit": 0,
+      "log": "rust-final/catalogue-current.log"
+    },
+    "catalogue-current-build": {
+      "command": "cargo build --offline --locked -p mtg-cards",
+      "exit": 0,
+      "log": "rust-final/catalogue-current-build.log"
+    },
+    "clippy": {
+      "command": "cargo clippy --offline --locked --workspace --all-targets --all-features -- -D warnings",
+      "exit": 0,
+      "log": "rust-final/clippy.log"
+    },
+    "coverage": {
+      "command": "env PYTHONPATH=/home/aron/.t3/worktrees/Magic_AI/t3-1bb20c7c-8922f38caefc979d/tools python3 -m unittest test_coverage_index test_coverage_reconcile test_c03_backlog test_selected_pool_freeze",
+      "exit": 0,
+      "log": "rust-final/coverage.log",
+      "passed": 35
+    },
+    "desktop": {
+      "command": "cargo test --offline --locked -p mtg-desktop --features gui-tests --test decision_forms --test replay",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log": "rust-final/desktop.log",
+      "passed": 71
+    },
+    "focused": {
+      "command": "focused /var/tmp/keg-validation.VOZ38j/rust-final",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log": "rust-final/focused.log",
+      "passed": 4
+    },
+    "formatting": {
+      "command": "cargo fmt --all -- --check",
+      "exit": 0,
+      "log": "rust-final/formatting.log"
+    },
+    "frozen-diff": {
+      "command": "git diff --exit-code b754cd49893776225cc5ed0885d87b42a96ffdb0 -- data docs/coverage docs/baselines docs/r01 tickets/parallel-implementation/selected :\\(exclude\\)docs/coverage/c03/powder-keg/\\*\\*",
+      "exit": 0,
+      "log": "rust-final/frozen-diff.log"
+    },
+    "frozen-pool": {
+      "command": "python3 tools/freeze_selected_pool.py --verify data/selected-pool/frozen",
+      "exit": 0,
+      "log": "rust-final/frozen-pool.log"
+    },
+    "generated-c03": {
+      "command": "python3 tools/generate_c03_backlog.py --verify",
+      "exit": 0,
+      "log": "rust-final/generated-c03.log"
+    },
+    "historical-replays": {
+      "command": "cargo test --offline --locked -p mtg-runner --test bowmasters --test devour --test gust --test mill_watchers --test pashalik --test radiation --test supplier",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log": "rust-final/historical-replays.log",
+      "passed": 27
+    },
+    "identity": {
+      "command": "python3 tools/powder-keg/audit.py identity /var/tmp/keg-validation.VOZ38j/rust-final/base-catalogue.txt /var/tmp/keg-validation.VOZ38j/rust-final/current-catalogue.txt /var/tmp/keg-validation.VOZ38j/rust-final/identity-a01.json",
+      "exit": 0,
+      "log": "rust-final/identity.log"
+    },
+    "libraries": {
+      "command": "cargo test --offline --locked --workspace --lib",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 8,
+      "log": "rust-final/libraries.log",
+      "passed": 740
+    },
+    "preserved-coverage": {
+      "command": "python3 tools/verify_coverage_reconcile.py --mode historical",
+      "exit": 0,
+      "log": "rust-final/preserved-coverage.log"
+    },
+    "repeat": {
+      "command": "focused /var/tmp/keg-validation.VOZ38j/rust-final/repeat",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log": "rust-final/repeat.log",
+      "passed": 4
+    },
+    "replay-readers": {
+      "command": "python3 tools/powder-keg/verify-replays.py /var/tmp/keg-validation.VOZ38j/rust-final /home/aron/.t3/worktrees/Magic_AI/t3-1bb20c7c-8922f38caefc979d/target/debug",
+      "exit": 0,
+      "log": "rust-final/replay-readers.log"
+    }
+  },
+  "selected_definitions": {
+    "base": 145,
+    "current": 146
+  }
+}
