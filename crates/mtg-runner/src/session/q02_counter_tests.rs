@@ -1011,3 +1011,6 @@ mod hooting_mandrills;
 
 #[path = "abrupt_decay_tests.rs"]
 mod abrupt_decay;
+
+#[path = "artifact_lands_tests.rs"]
+mod artifact_lands;

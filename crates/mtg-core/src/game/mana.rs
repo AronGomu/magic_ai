@@ -49,7 +49,9 @@ impl Definition {
     /// Printed supported mana ability; live queries use `current_ability` below.
     pub fn mana_ability(&self) -> Option<ManaAbility> {
         let choices = match self {
-            Self::ManaLand { ability } | Self::TappedManaLand { ability } => {
+            Self::ManaLand { ability }
+            | Self::ArtifactLand { ability }
+            | Self::TappedManaLand { ability } => {
                 return Some(ability.clone());
             }
             Self::Artifact { mana_ability, .. } => return mana_ability.clone(),

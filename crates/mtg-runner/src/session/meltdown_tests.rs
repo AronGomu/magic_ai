@@ -45,17 +45,6 @@ fn definitions() -> Definitions {
     let mut defs = mtg_cards::turn_scenario_definitions();
     defs.extend_disjoint(&Definitions::from([
         (
-            "Vault of Whispers".into(),
-            Definition::ManaLand {
-                ability: ManaAbility {
-                    choices: vec![Mana::Black],
-                    amount: 1,
-                    cost: ManaActivationCost::Tap,
-                    damage_controller: 0,
-                },
-            },
-        ),
-        (
             "Goblin Electromancer".into(),
             Definition::Creature {
                 additional_types: Default::default(),
@@ -151,17 +140,6 @@ fn definitions() -> Definitions {
                 color: None,
                 controller: None,
             },
-            changes: vec![layers::Change::Types {
-                add: [CardType::Artifact].into(),
-                remove: Default::default(),
-            }],
-        }],
-    )
-    .unwrap();
-    defs.set_continuous_effects(
-        "Vault of Whispers",
-        vec![continuous::StaticEffect {
-            selection: continuous::Selection::Source,
             changes: vec![layers::Change::Types {
                 add: [CardType::Artifact].into(),
                 remove: Default::default(),

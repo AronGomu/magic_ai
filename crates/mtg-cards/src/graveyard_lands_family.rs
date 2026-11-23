@@ -171,6 +171,23 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
         );
         defs.mark_legendary("Karakas")
             .expect("Karakas is a permanent");
+        for (name, mana) in [
+            ("Vault of Whispers", Mana::Black),
+            ("Seat of the Synod", Mana::Blue),
+            ("Great Furnace", Mana::Red),
+        ] {
+            defs.insert(
+                name.into(),
+                Definition::ArtifactLand {
+                    ability: ManaAbility {
+                        choices: vec![mana],
+                        amount: 1,
+                        cost: ManaActivationCost::Tap,
+                        damage_controller: 0,
+                    },
+                },
+            );
+        }
         let bog = "Bojuka Bog";
         defs.insert(
             bog.into(),

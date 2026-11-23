@@ -308,6 +308,7 @@ impl Definition {
         matches!(
             self,
             Self::ManaLand { .. }
+                | Self::ArtifactLand { .. }
                 | Self::TappedManaLand { .. }
                 | Self::ModalLandFace { .. }
                 | Self::UtilityLand { .. }
@@ -441,6 +442,7 @@ pub(super) fn card_types(def: &Definition) -> BTreeSet<CardType> {
         | Definition::FetchLand { .. }
         | Definition::BasicFetchLand
         | Definition::ActivatedLand { .. } => [CardType::Land].into(),
+        Definition::ArtifactLand { .. } => [CardType::Artifact, CardType::Land].into(),
         Definition::CreatureLand { .. } => [CardType::Creature, CardType::Land].into(),
         Definition::Instant { .. } | Definition::AlternativeInstant { .. } => {
             [CardType::Instant].into()
