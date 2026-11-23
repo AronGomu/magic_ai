@@ -85,7 +85,7 @@ def roster(before, after):
 
     old_selected, current_selected = selected(old), selected(current)
     assert current_selected == old_selected | {IDENTITY}
-    assert (len(old_selected), len(current_selected), len(pool['selected_card_ids'])) == (150, 151, 745)
+    assert (len(old_selected), len(current_selected), len(pool['selected_card_ids'])) == (151, 152, 745)
     histograms = [Counter(), Counter()]
     affected, complete, engineer_only = {}, {}, []
     for key, variant in pool['variants'].items():

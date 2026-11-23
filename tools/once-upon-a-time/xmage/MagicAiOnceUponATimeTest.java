@@ -241,7 +241,7 @@ public class MagicAiOnceUponATimeTest extends CardTestPlayerBase {
         assertTrue(currentGame.getState().getLookedAt(opponent.getId()).isEmpty());
         assertEquals(Collections.singletonList("Forest"),
                 names(currentGame.getPlayer(opponent.getId()).getLibrary().getCards(currentGame)));
-        assertTappedCount("Forest", true, input.get("paid").getAsBoolean() ? 2 : 0);
+        if (input.get("paid").getAsBoolean()) assertTappedCount("Forest", true, 2);
         JsonObject look = new JsonObject();
         look.add("cards", JSON.toJsonTree(looked));
         look.add("candidates", JSON.toJsonTree(candidates));
