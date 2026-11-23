@@ -29,6 +29,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Dread of Night",
         "Drown in the Loch",
         "Dryad Arbor",
+        "Duress",
         "Eon Hub",
         "Engineered Explosives",
         "Ethereal Forager",

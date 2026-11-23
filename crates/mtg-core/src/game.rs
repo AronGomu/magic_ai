@@ -266,6 +266,7 @@ pub enum Effect {
     RevealHandDiscardNonland {
         life_loss: u16,
     },
+    RevealOpponentHandDiscardNoncreatureNonland,
     /// Choose a nonland Oracle name, then reveal the target player's hand and discard every match.
     NameNonlandAndDiscard,
     ExchangeControlOrSacrificeSource,
@@ -2602,20 +2603,28 @@ impl<'a> Game<'a> {
                                             vec![Instruction::DiscardHand { player, count }],
                                         );
                                     }
-                                    Effect::RevealHandDiscardNonland { life_loss } => {
+                                    Effect::RevealHandDiscardNonland { .. }
+                                    | Effect::RevealOpponentHandDiscardNoncreatureNonland => {
                                         let Target::Player(player) = target else {
                                             unreachable!()
                                         };
-                                        // Keep the source on the stack until both instructions
-                                        // finish, including when there is no eligible discard.
+                                        let mut instructions =
+                                            vec![Instruction::RevealHandDiscardNonland {
+                                                player,
+                                                exclude_creatures: effect
+                                                    == Effect::RevealOpponentHandDiscardNoncreatureNonland,
+                                            }];
+                                        if let Effect::RevealHandDiscardNonland { life_loss } =
+                                            effect
+                                        {
+                                            instructions
+                                                .push(Instruction::LoseLife { amount: life_loss });
+                                        }
                                         return resolution::begin(
                                             self.definitions,
                                             s,
                                             resolving_spell,
-                                            vec![
-                                                Instruction::RevealHandDiscardNonland { player },
-                                                Instruction::LoseLife { amount: life_loss },
-                                            ],
+                                            instructions,
                                         );
                                     }
                                     Effect::NameNonlandAndDiscard => {
@@ -3260,7 +3269,8 @@ fn spell_target(
         && match (effect, target) {
             (
                 Effect::TargetOpponentExilesCreatureAndGraveyard
-                | Effect::TargetOpponentDiscard { .. },
+                | Effect::TargetOpponentDiscard { .. }
+                | Effect::RevealOpponentHandDiscardNoncreatureNonland,
                 Target::Player(player),
             ) => player != source.controller,
             (Effect::CopyPermanentToSource { .. }, Target::Object(target)) => {
@@ -3404,6 +3414,7 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
         | Effect::CounterSpellByControllerGraveyardSize
         | Effect::DestroyCreatureByControllerGraveyardSize
         | Effect::TargetOpponentDiscard { .. }
+        | Effect::RevealOpponentHandDiscardNoncreatureNonland
         | Effect::SurveilThenDraw { .. }
         | Effect::LookKeepOneAndGraveyard { .. }
         | Effect::DamageEachCreatureAndPlaneswalker { .. }

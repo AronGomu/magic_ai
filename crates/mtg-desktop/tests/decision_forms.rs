@@ -1897,6 +1897,134 @@ fn revealed_hand_discard_and_lands_only_acknowledgment_submit_engine_choices() {
 }
 
 #[test]
+fn duress_form_reveals_ineligible_cards_without_offering_them_in_either_seat() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    for caster in [Player::One, Player::Two] {
+        let opponent = caster.opponent();
+        let (own_label, opponent_label) = if caster == Player::One {
+            ("Player 1", "Player 2")
+        } else {
+            ("Player 2", "Player 1")
+        };
+        for eligible in [true, false] {
+            let mut objects = vec![
+                ("Duress", caster, Zone::Hand),
+                ("Swamp", caster, Zone::Battlefield),
+                ("Ornithopter", opponent, Zone::Hand),
+                ("Dryad Arbor", opponent, Zone::Hand),
+            ];
+            if eligible {
+                objects.push(("Brainstorm", opponent, Zone::Hand));
+            }
+            let case = Case {
+                schema: 5,
+                name: "duress-form".into(),
+                source: Source {
+                    engine: "project-original".into(),
+                    revision: "C03 Duress v1".into(),
+                    file: file!().into(),
+                    method: "duress_form".into(),
+                    license: "project".into(),
+                },
+                flow: Flow::Turns,
+                setup: Some(Setup {
+                    active: caster,
+                    life: [20; 2],
+                    objects: objects
+                        .into_iter()
+                        .map(|(card, owner, zone)| SetupObject {
+                            card: card.into(),
+                            owner,
+                            zone,
+                        })
+                        .collect(),
+                }),
+                opening: None,
+                random_outcomes: vec![],
+                decisions: [
+                    (
+                        caster,
+                        Action::TapLand {
+                            source: ObjectId(2),
+                            mana: Mana::Black,
+                        },
+                    ),
+                    (
+                        caster,
+                        Action::Cast {
+                            spell: ObjectId(1),
+                            target: Target::Player(opponent),
+                            payment: [0, 0, 1, 0, 0, 0],
+                        },
+                    ),
+                    (caster, Action::Pass),
+                    (opponent, Action::Pass),
+                    (
+                        caster,
+                        Action::Resolve {
+                            choice: ResolutionChoice::Discard {
+                                card: eligible.then_some(ObjectId(5)),
+                            },
+                        },
+                    ),
+                ]
+                .into_iter()
+                .map(|(actor, action)| Decision { actor, action })
+                .collect(),
+                assertions: vec![],
+            };
+            exercise_case(
+                "Duress target",
+                &case,
+                &defs,
+                1,
+                |game, actor| {
+                    Prompt::TargetedCast(
+                        game.cast_prompt_for_payment(actor, ObjectId(1), true)
+                            .unwrap(),
+                    )
+                },
+                |h| {
+                    assert!(
+                        h.query_by_role_and_label(Role::RadioButton, own_label)
+                            .is_none()
+                    );
+                    click(h, Role::RadioButton, opponent_label);
+                    click(h, Role::Button, "Continue to payment");
+                },
+                true,
+            );
+            exercise_case(
+                "Duress revealed hand",
+                &case,
+                &defs,
+                4,
+                |game, actor| Prompt::Resolution(game.resolution_prompt(actor).unwrap().unwrap()),
+                |h| {
+                    for card in ["Ornithopter", "Dryad Arbor"] {
+                        h.get_by_label(card);
+                        assert!(h.query_by_role_and_label(Role::RadioButton, card).is_none());
+                    }
+                    if eligible {
+                        h.get_by_label("Choose one noncreature, nonland card to discard.");
+                        assert!(
+                            h.get_by_label("Confirm choice")
+                                .accesskit_node()
+                                .is_disabled()
+                        );
+                        click(h, Role::RadioButton, "Brainstorm");
+                    } else {
+                        h.get_by_label("No noncreature, nonland card can be discarded.");
+                    }
+                    click(h, Role::Button, "Confirm choice");
+                },
+                false,
+            );
+        }
+    }
+}
+
+#[test]
 fn alternative_cost_and_divided_damage_controls_submit_the_engine_actions() {
     let _shutdown = mtg_desktop::worker_process::ShutdownGuard;
     exercise(

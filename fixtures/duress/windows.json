@@ -1,0 +1,40 @@
+[
+  {
+    "name": "mixed-hand",
+    "hand": ["Island", "Grizzly Bears", "Ornithopter", "Dryad Arbor", "Brainstorm", "Tormod's Crypt", "Dread of Night"],
+    "choose": "Tormod's Crypt"
+  },
+  {
+    "name": "single-eligible",
+    "hand": ["Grizzly Bears", "Brainstorm", "Island"],
+    "choose": "Brainstorm"
+  },
+  {
+    "name": "no-eligible-card",
+    "hand": ["Ornithopter", "Swamp", "Dryad Arbor", "Brazen Borrower"],
+    "choose": null
+  },
+  {
+    "name": "empty-hand",
+    "hand": [],
+    "choose": null
+  },
+  {
+    "name": "countered",
+    "hand": ["Brainstorm", "Counterspell"],
+    "choose": null,
+    "response": "Counterspell"
+  },
+  {
+    "name": "target-gains-hexproof",
+    "hand": ["Brainstorm", "Lazotep Plating"],
+    "choose": null,
+    "response": "Lazotep Plating"
+  },
+  {
+    "name": "discard-exiled",
+    "hand": ["Dryad Arbor", "Ponder"],
+    "choose": "Ponder",
+    "voidwalker": true
+  }
+]

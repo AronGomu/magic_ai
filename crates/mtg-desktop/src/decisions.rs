@@ -3165,17 +3165,23 @@ impl Form {
                 player: owner,
                 cards,
                 candidates,
+                exclude_creatures,
                 ..
             } => {
                 ui.heading(format!("{}'s revealed hand", player(*owner)));
                 for card in cards {
                     ui.label(&card.card);
                 }
+                let kind = if *exclude_creatures {
+                    "noncreature, nonland"
+                } else {
+                    "nonland"
+                };
                 if candidates.is_empty() {
-                    ui.label("No nonland card can be discarded.");
+                    ui.label(format!("No {kind} card can be discarded."));
                     Some(ResolutionChoice::Discard { card: None })
                 } else {
-                    ui.label("Choose one nonland card to discard.");
+                    ui.label(format!("Choose one {kind} card to discard."));
                     for id in candidates {
                         ui.radio_value(&mut self.alternative, Some(*id), name(names, *id));
                     }

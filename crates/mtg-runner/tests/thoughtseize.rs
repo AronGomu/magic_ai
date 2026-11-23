@@ -125,6 +125,7 @@ fn reveal_is_public_choice_is_private_and_illegal_discards_are_atomic() {
             player,
             cards,
             candidates,
+            exclude_creatures: false,
         }) = g.resolution_prompt(A).unwrap()
         else {
             panic!("missing discard choice")

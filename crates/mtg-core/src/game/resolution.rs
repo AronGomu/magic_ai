@@ -210,6 +210,8 @@ pub enum Instruction {
     },
     RevealHandDiscardNonland {
         player: Player,
+        #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+        exclude_creatures: bool,
     },
     NameNonlandAndDiscard {
         player: Player,
@@ -611,6 +613,8 @@ pub enum ResolutionPrompt {
         player: Player,
         cards: Vec<PublicObject>,
         candidates: Vec<ObjectId>,
+        #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+        exclude_creatures: bool,
     },
     CopyTarget {
         actor: Player,
@@ -861,6 +865,8 @@ enum Pending {
     },
     RevealHandDiscardNonland {
         player: Player,
+        #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+        exclude_creatures: bool,
     },
     CastCardCopy {
         original: ObjectId,
@@ -1319,14 +1325,24 @@ impl<'a> Game<'a> {
                 .map(public)
                 .collect(),
             },
-            Pending::RevealHandDiscardNonland { player } => {
-                ResolutionPrompt::RevealHandDiscardNonland {
-                    actor,
-                    player: *player,
-                    cards: revealed_hand(&self.snapshot),
-                    candidates: discard_candidates(self.definitions, &self.snapshot, *player),
-                }
-            }
+            Pending::RevealHandDiscardNonland {
+                player,
+                exclude_creatures,
+            } => ResolutionPrompt::RevealHandDiscardNonland {
+                actor,
+                player: *player,
+                cards: revealed_hand(&self.snapshot)
+                    .into_iter()
+                    .filter(|card| card.owner == *player)
+                    .collect(),
+                candidates: discard_candidates(
+                    self.definitions,
+                    &self.snapshot,
+                    *player,
+                    *exclude_creatures,
+                ),
+                exclude_creatures: *exclude_creatures,
+            },
             Pending::Attach {
                 equipment,
                 creature,
@@ -1809,7 +1825,7 @@ fn hand(s: &Snapshot, actor: Player) -> Vec<ObjectId> {
 }
 pub(super) fn revealed_hand(s: &Snapshot) -> Vec<PublicObject> {
     let revealed_player = match s.resolving.as_ref().and_then(|r| r.pending.as_ref()) {
-        Some(Pending::RevealHandDiscardNonland { player }) => Some(*player),
+        Some(Pending::RevealHandDiscardNonland { player, .. }) => Some(*player),
         _ => None,
     };
     let revealed = ninjutsu::revealed_sources(s);
@@ -1823,10 +1839,19 @@ pub(super) fn revealed_hand(s: &Snapshot) -> Vec<PublicObject> {
         .map(PublicObject::from)
         .collect()
 }
-fn discard_candidates(defs: &Definitions, s: &Snapshot, player: Player) -> Vec<ObjectId> {
+fn discard_candidates(
+    defs: &Definitions,
+    s: &Snapshot,
+    player: Player,
+    exclude_creatures: bool,
+) -> Vec<ObjectId> {
     hand(s, player)
         .into_iter()
-        .filter(|id| !continuous::types(defs, &s.state, *id).contains(&CardType::Land))
+        .filter(|id| {
+            let types = continuous::types(defs, &s.state, *id);
+            !(types.contains(&CardType::Land)
+                || exclude_creatures && types.contains(&CardType::Creature))
+        })
         .collect()
 }
 
@@ -2207,11 +2232,15 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                     None
                 }
             }
-            Some(Instruction::RevealHandDiscardNonland { player }) => {
-                // A lands-only hand still has to be revealed. Acknowledge it
-                // through the same choice interface without allowing a discard.
-                (!hand(s, player).is_empty())
-                    .then_some(Pending::RevealHandDiscardNonland { player })
+            Some(Instruction::RevealHandDiscardNonland {
+                player,
+                exclude_creatures,
+            }) => {
+                // Reveal a nonempty hand even if no card can be discarded.
+                (!hand(s, player).is_empty()).then_some(Pending::RevealHandDiscardNonland {
+                    player,
+                    exclude_creatures,
+                })
             }
             Some(Instruction::NameNonlandAndDiscard { player }) => {
                 Some(Pending::NameNonlandAndDiscard { player })
@@ -2971,8 +3000,14 @@ pub(super) fn choose(
                 .collect();
             zones::move_batch(defs, s, &matches, Zone::Graveyard)?;
         }
-        (Pending::RevealHandDiscardNonland { player }, ResolutionChoice::Discard { card }) => {
-            let candidates = discard_candidates(defs, s, *player);
+        (
+            Pending::RevealHandDiscardNonland {
+                player,
+                exclude_creatures,
+            },
+            ResolutionChoice::Discard { card },
+        ) => {
+            let candidates = discard_candidates(defs, s, *player, *exclude_creatures);
             match card {
                 Some(id) if candidates.contains(id) => {
                     zones::move_object(defs, s, *id, Zone::Graveyard)?;
