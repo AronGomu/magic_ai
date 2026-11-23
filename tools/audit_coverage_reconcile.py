@@ -22,9 +22,14 @@ def registrations(text):
         body = body.split('\n    }', 1)[0]
         if re.search(r'defs\.insert\(\s*name\.into\(\)', body):
             result.update(re.findall(r'\(\s*"([^"]+)"\s*,', table))
-    # Inline immutable families use a literal tuple table followed by a map.
+    # Inline immutable families may begin with a direct definition tuple or
+    # map a table of name/parameter tuples into definitions.
+    result.update(re.findall(
+        r'DefinitionFamily::new\(\s*"[^" ]+",\s*\[\s*\(\s*"([^"]+)"\.into\(\)\s*,\s*Definition::\w+',
+        text,
+    ))
     for match in re.finditer(r'DefinitionFamily::new\(\s*"[^" ]+",\s*\[', text):
-        table, mapping = text[match.end():].split(']\n', 1)
+        table, _, mapping = text[match.end():].partition(']\n')
         if re.match(r'\s*\.into_iter\(\)\s*\.map\(\|\(name,[^|]+\|', mapping):
             result.update(re.findall(r'\(\s*"([^"]+)"\s*,', table))
     return result
@@ -46,7 +51,7 @@ def build():
     paths = ['crates/mtg-cards/src/lib.rs', damage_path]
     for module in ('gust', 'dauthi', 'mill_watchers', 'devour', 'cantrip_family', 'graveyard_lands_family', 'spells_tokens_family', 'interaction_family', 'combat_family', 'tamiyo_family', 'delver_family', 'brazen_borrower_family', 'chandra_family', 'bilbo_family',
                    'engineered_explosives_family', 'ethereal_forager_family', 'soul_guide_lantern_family',
-                   'kaito_family'):
+                   'kaito_family', 'veil_family'):
         path = f'crates/mtg-cards/src/{module}.rs'
         paths.append(path)
         names.update(registrations((ROOT/path).read_text()))
