@@ -14,37 +14,6 @@ pub fn mistrise_original_definitions() -> Definitions {
             },
         },
     );
-    let narset = "Narset, Parter of Veils";
-    defs.insert(
-        narset.into(),
-        Definition::Planeswalker {
-            subtype: None,
-            cost: blue_cost(1, 2),
-            loyalty: 5,
-            static_abilities: [StaticAbility::LimitDrawsPerTurn {
-                player: DrawPlayer::Opponent,
-                max: 1,
-            }]
-            .into(),
-        },
-    );
-    defs.mark_legendary(narset).unwrap();
-    defs.set_loyalty_abilities(
-        narset,
-        vec![LoyaltyAbility {
-            variable: None,
-            delta: -2,
-            effect: None,
-            instructions: vec![Instruction::Look {
-                count: 4,
-                choice: LookChoice::RevealAndKeepOne {
-                    required_any_type: Default::default(),
-                    excluded_types: [CardType::Land, CardType::Creature].into(),
-                },
-            }],
-        }],
-    )
-    .unwrap();
     defs.insert(
         "Bear Cub".into(),
         Definition::Creature {

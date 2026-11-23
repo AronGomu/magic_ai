@@ -125,6 +125,41 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                 ability: None,
             },
         );
+        let narset = "Narset, Parter of Veils";
+        defs.insert(
+            narset.into(),
+            Definition::Planeswalker {
+                subtype: Some("Narset".into()),
+                cost: ManaCost {
+                    generic: 1,
+                    required: [0, 2, 0, 0, 0, 0],
+                    ..Default::default()
+                },
+                loyalty: 5,
+                static_abilities: [StaticAbility::LimitDrawsPerTurn {
+                    player: DrawPlayer::Opponent,
+                    max: 1,
+                }]
+                .into(),
+            },
+        );
+        defs.mark_legendary(narset).unwrap();
+        defs.set_loyalty_abilities(
+            narset,
+            vec![LoyaltyAbility {
+                variable: None,
+                delta: -2,
+                effect: None,
+                instructions: vec![Instruction::Look {
+                    count: 4,
+                    choice: LookChoice::RevealAndKeepOne {
+                        required_any_type: Default::default(),
+                        excluded_types: [CardType::Land, CardType::Creature].into(),
+                    },
+                }],
+            }],
+        )
+        .unwrap();
         defs.insert(
             "Counterbalance".into(),
             Definition::Enchantment {
