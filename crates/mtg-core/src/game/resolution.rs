@@ -174,6 +174,10 @@ pub enum Instruction {
     Mill {
         count: usize,
     },
+    MillPlayer {
+        player: Player,
+        count: usize,
+    },
     GiveControl {
         player: Player,
         permanent: ObjectId,
@@ -1322,8 +1326,12 @@ impl<'a> Game<'a> {
                 name,
                 scope,
             } => {
-                let limit =
-                    library_search::limit(self.definitions, &self.snapshot, r.spell.controller);
+                let limit = library_search::limit_for_library(
+                    self.definitions,
+                    &self.snapshot,
+                    r.spell.controller,
+                    *player,
+                );
                 let cards = named_search::cards(&self.snapshot, *player, limit, *scope);
                 ResolutionPrompt::SearchNameAndExile {
                     actor,
@@ -2268,6 +2276,10 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                 mills::mill(defs, s, actor, count)?;
                 None
             }
+            Some(Instruction::MillPlayer { player, count }) => {
+                mills::mill(defs, s, player, count)?;
+                None
+            }
             Some(Instruction::MayMillThenPutCardInHand { count, card_type }) => {
                 let library = &s.turn.as_ref().ok_or(Error::Timing)?.libraries[actor.index()];
                 // Optional milling requires the full count (CR 118.12, 701.17b).
@@ -2414,7 +2426,7 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
             }
             Some(Instruction::SearchNameAndExile { player, name }) => {
                 s.turn.as_ref().ok_or(Error::Timing)?;
-                let limit = library_search::limit(defs, s, actor);
+                let limit = library_search::limit_for_library(defs, s, actor, player);
                 let mut scope = NamedSearchScope::All;
                 if limit != 0 {
                     if player == actor
@@ -3257,7 +3269,7 @@ pub(super) fn choose(
         ) => {
             let (player, name, scope) = (*player, name.clone(), *scope);
             let searcher = r.spell.controller;
-            let limit = library_search::limit(defs, s, searcher);
+            let limit = library_search::limit_for_library(defs, s, searcher, player);
             let beneficiary = if scope == NamedSearchScope::Library {
                 library_search::exile_beneficiary(defs, s, player)
             } else {
@@ -3276,7 +3288,7 @@ pub(super) fn choose(
                 beneficiary,
             )?;
             if scope == NamedSearchScope::HandAndGraveyard {
-                if library_search::limit(defs, s, searcher) == 0 {
+                if library_search::limit_for_library(defs, s, searcher, player) == 0 {
                     shuffle_library(s, player)?;
                 } else {
                     let chooser = library_search::chooser(defs, s, searcher);

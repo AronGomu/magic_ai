@@ -2824,8 +2824,40 @@ impl ControlledPolicy {
                 }) {
                     return Ok(Choice::Action(action.clone()));
                 }
-                if let Some(action)=p.loyalty_actions.iter().find(|a|matches!(a,Action::ActivateLoyalty{target:Some(Target::Player(p)),..} if *p==view.state.actor.opponent()) && view.state.hand_sizes[view.state.actor.opponent().index()]>0) {
-                    return Ok(Choice::Action(action.clone()));
+                for action in &p.loyalty_actions {
+                    let Action::ActivateLoyalty {
+                        source,
+                        ability,
+                        target: Some(Target::Player(player)),
+                    } = action
+                    else {
+                        continue;
+                    };
+                    if *player != p.actor.opponent() {
+                        continue;
+                    }
+                    let useful =
+                        if self
+                            .loyalty_ability(view, *source, *ability)
+                            .is_some_and(|ability| {
+                                matches!(
+                                    ability.effect,
+                                    Some(Effect::MillTargetAndExileOpponentsGraveyards { .. })
+                                )
+                            })
+                        {
+                            budget.spend(view.state.public_objects.len() as u64)?;
+                            view.state.library_sizes[player.index()] > 0
+                                || view.state.public_objects.iter().any(|object| {
+                                    object.owner == *player
+                                        && object.zone == mtg_core::Zone::Graveyard
+                                })
+                        } else {
+                            view.state.hand_sizes[player.index()] > 0
+                        };
+                    if useful {
+                        return Ok(Choice::Action(action.clone()));
+                    }
                 }
                 if let Some(source) = p.class_sources.first() {
                     return Ok(Choice::ClassSource(*source));

@@ -218,6 +218,9 @@ pub enum Effect {
     TargetPlayerSacrifices {
         filter: SacrificeFilter,
     },
+    MillTargetAndExileOpponentsGraveyards {
+        count: usize,
+    },
     TargetPlayerDiscard {
         count: usize,
     },
@@ -2682,6 +2685,20 @@ impl<'a> Game<'a> {
                                             vec![Instruction::PlayerSacrifices { player, filter }],
                                         );
                                     }
+                                    Effect::MillTargetAndExileOpponentsGraveyards { count } => {
+                                        let Target::Player(player) = target else {
+                                            unreachable!()
+                                        };
+                                        return resolution::begin(
+                                            self.definitions,
+                                            s,
+                                            resolving_spell,
+                                            vec![
+                                                Instruction::MillPlayer { player, count },
+                                                Instruction::ExileOpponentsGraveyards,
+                                            ],
+                                        );
+                                    }
                                     Effect::TargetPlayerDiscard { count }
                                     | Effect::TargetOpponentDiscard { count } => {
                                         let Target::Player(player) = target else {
@@ -3621,6 +3638,7 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
             if s.state.objects.get(&id).is_some_and(|o| o.zone == Zone::Graveyard && o.is_card()))
         }
         Effect::GiveControlOfPermanent
+        | Effect::MillTargetAndExileOpponentsGraveyards { .. }
         | Effect::TargetPlayerDiscard { .. }
         | Effect::TargetPlayerSacrifices { .. }
         | Effect::LookAndDelayedDraw { .. }

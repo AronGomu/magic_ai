@@ -21,6 +21,19 @@ impl SearchPlayer {
 
 /// The tightest live restriction wins. Zero means skip the library search.
 pub(super) fn limit(defs: &Definitions, s: &Snapshot, actor: Player) -> usize {
+    limit_for_library(defs, s, actor, actor)
+}
+
+pub(super) fn limit_for_library(
+    defs: &Definitions,
+    s: &Snapshot,
+    actor: Player,
+    library_owner: Player,
+) -> usize {
+    let cause = s
+        .resolving
+        .as_ref()
+        .map(|resolution| resolution.spell.controller);
     s.state
         .objects
         .values()
@@ -32,6 +45,13 @@ pub(super) fn limit(defs: &Definitions, s: &Snapshot, actor: Player) -> usize {
                 .filter_map(|ability| match *ability {
                     StaticAbility::CantSearchLibraries(player)
                         if player.applies(actor, source.controller) =>
+                    {
+                        Some(0)
+                    }
+                    StaticAbility::OpponentsEffectsCantSearchOwnLibraries
+                        if cause == Some(actor)
+                            && actor == library_owner
+                            && actor != source.controller =>
                     {
                         Some(0)
                     }

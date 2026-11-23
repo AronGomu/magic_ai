@@ -945,3 +945,6 @@ mod lilianas_defeat;
 
 #[path = "stern_scolding_tests.rs"]
 mod stern_scolding;
+
+#[path = "ashiok_dream_render_tests.rs"]
+mod ashiok_dream_render;

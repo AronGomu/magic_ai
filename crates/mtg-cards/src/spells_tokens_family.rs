@@ -44,6 +44,31 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                 },
             );
         }
+        let ashiok = "Ashiok, Dream Render";
+        defs.insert(
+            ashiok.into(),
+            Definition::Planeswalker {
+                subtype: Some("Ashiok".into()),
+                cost: ManaCost {
+                    generic: 1,
+                    hybrid: [0, 0, 0, 0, 2, 0, 0, 0, 0, 0],
+                    ..Default::default()
+                },
+                loyalty: 5,
+                static_abilities: [StaticAbility::OpponentsEffectsCantSearchOwnLibraries].into(),
+            },
+        );
+        defs.mark_legendary(ashiok).unwrap();
+        defs.set_loyalty_abilities(
+            ashiok,
+            vec![LoyaltyAbility {
+                delta: -1,
+                effect: Some(Effect::MillTargetAndExileOpponentsGraveyards { count: 4 }),
+                instructions: vec![],
+                variable: None,
+            }],
+        )
+        .unwrap();
         defs.insert(
             "Stern Scolding".into(),
             Definition::Instant {

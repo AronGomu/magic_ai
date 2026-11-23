@@ -235,6 +235,7 @@ pub enum StaticAbility {
     PlayersCantGainLife,
     PlayersCantPayLife,
     CantSearchLibraries(SearchPlayer),
+    OpponentsEffectsCantSearchOwnLibraries,
     LimitLibrarySearch {
         player: SearchPlayer,
         cards: u16,

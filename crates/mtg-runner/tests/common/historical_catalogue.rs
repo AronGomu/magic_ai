@@ -16,6 +16,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Opposition Agent",
         "Liliana's Defeat",
         "Stern Scolding",
+        "Ashiok, Dream Render",
         "Blue Elemental Blast",
         "Brotherhood's End",
         "Brazen Borrower",
