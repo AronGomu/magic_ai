@@ -3,6 +3,8 @@ use mtg_core::{
     game::{Action, Game, Mana, Setup, SetupObject, SpellKind},
 };
 
+use mtg_replay::rules::{self, Case, Decision, Expected, Flow, Source};
+
 const CITY: &str = "City of Traitors";
 
 #[test]
@@ -22,24 +24,36 @@ fn city_taps_for_two_before_its_land_play_trigger_resolves() {
                 .collect(),
         };
         let mut game = Game::with_turns(&defs, &setup).unwrap();
-        game.act(actor, &Action::PlayLand { land: Id(2) }).unwrap();
-        let view = game.observe(actor);
-        assert_eq!(view.stack.len(), 1);
-        assert!(matches!(
-            view.stack[0].kind,
-            SpellKind::TriggeredAbility { source: Id(1), .. }
-        ));
-        game.act(
-            actor,
-            &Action::TapLand {
-                source: Id(1),
-                mana: Mana::Colorless,
-            },
-        )
-        .unwrap();
-        assert_eq!(game.observe(actor).mana[actor.index()][5], 2);
-        game.act(actor, &Action::Pass).unwrap();
-        game.act(actor.opponent(), &Action::Pass).unwrap();
+        let decisions = [
+            (actor, Action::PlayLand { land: Id(2) }),
+            (
+                actor,
+                Action::TapLand {
+                    source: Id(1),
+                    mana: Mana::Colorless,
+                },
+            ),
+            (actor, Action::Pass),
+            (actor.opponent(), Action::Pass),
+        ]
+        .map(|(actor, action)| Decision { actor, action });
+        for (index, decision) in decisions.iter().enumerate() {
+            game.act(decision.actor, &decision.action).unwrap();
+            if index == 0 {
+                let view = game.observe(actor);
+                assert_eq!(view.stack.len(), 1);
+                assert!(matches!(
+                    view.stack[0].kind,
+                    SpellKind::TriggeredAbility { source: Id(1), .. }
+                ));
+            }
+            if index == 1 {
+                assert_eq!(
+                    game.observe(actor).mana[actor.index()][Mana::Colorless.index()],
+                    2
+                );
+            }
+        }
         let view = game.observe(actor);
         assert!(view.stack.is_empty());
         assert!(
@@ -48,7 +62,40 @@ fn city_taps_for_two_before_its_land_play_trigger_resolves() {
                 .iter()
                 .any(|o| o.card == CITY && o.zone == Zone::Graveyard && o.id != Id(1))
         );
-        assert_eq!(view.mana[actor.index()][5], 2);
+        assert_eq!(view.mana[actor.index()][Mana::Colorless.index()], 2);
+        let case = Case {
+            schema: 5,
+            flow: Flow::Turns,
+            name: format!("city-response-{actor:?}"),
+            source: Source {
+                engine: "official-rules".into(),
+                revision: "2026-11-06".into(),
+                file: "data/rules/MagicCompRules-20261106.txt".into(),
+                method: "305.1, 603.2, 605.3, 701.23".into(),
+                license: "Rules referenced; project-owned scenario".into(),
+            },
+            setup: Some(setup),
+            opening: None,
+            random_outcomes: vec![],
+            assertions: vec![Expected {
+                checkpoint: decisions.len(),
+                life: [20, 20],
+                stack_size: 0,
+                progress: mtg_core::game::Progress::Active,
+                step: None,
+                creatures: None,
+                hand_sizes: None,
+                library_sizes: None,
+            }],
+            decisions: decisions.into(),
+        };
+        let recording = rules::execute(&case, &defs).unwrap();
+        rules::verify(&recording, &defs).unwrap();
+        assert_eq!(recording, rules::execute(&case, &defs).unwrap());
+        assert_eq!(
+            recording.checkpoints.last().unwrap().observations,
+            [game.observe(Player::One), game.observe(Player::Two)]
+        );
     }
 }
 
@@ -129,4 +176,44 @@ fn putting_a_land_onto_the_battlefield_does_not_trigger_city() {
             .iter()
             .any(|o| o.card == "Island" && o.zone == Zone::Battlefield)
     );
+}
+
+#[test]
+fn blood_moon_suppresses_citys_land_play_trigger_and_changes_its_mana() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    for actor in [Player::One, Player::Two] {
+        let setup = Setup {
+            active: actor,
+            life: [20, 20],
+            objects: [
+                (CITY, actor, Zone::Battlefield),
+                ("Blood Moon", actor.opponent(), Zone::Battlefield),
+                ("Island", actor, Zone::Hand),
+            ]
+            .into_iter()
+            .map(|(card, owner, zone)| SetupObject {
+                card: card.into(),
+                owner,
+                zone,
+            })
+            .collect(),
+        };
+        let mut game = Game::with_turns(&defs, &setup).unwrap();
+        game.act(actor, &Action::PlayLand { land: Id(3) }).unwrap();
+        assert!(game.observe(actor).stack.is_empty());
+        let mana = game.mana_prompt(actor, Id(1)).unwrap();
+        assert_eq!(mana.choices, [Mana::Red]);
+        game.act(
+            actor,
+            &Action::TapLand {
+                source: Id(1),
+                mana: Mana::Red,
+            },
+        )
+        .unwrap();
+        assert_eq!(
+            game.observe(actor).mana[actor.index()][Mana::Red.index()],
+            1
+        );
+    }
 }
