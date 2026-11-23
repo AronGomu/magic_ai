@@ -951,3 +951,6 @@ mod ashiok_dream_render;
 
 #[path = "dark_ritual_tests.rs"]
 mod dark_ritual;
+
+#[path = "cabal_ritual_tests.rs"]
+mod cabal_ritual;

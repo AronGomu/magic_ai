@@ -757,6 +757,9 @@ pub(super) fn evaluate_state(
             let enabled = match &effect.condition {
                 Condition::ControllerGraveyardContains { types } => types.is_subset(&grave),
                 Condition::ControllerGraveyardCardTypes { minimum } => grave.len() >= *minimum,
+                Condition::ControllerGraveyardCards { minimum } => {
+                    graveyard_sizes[types[&id].controller.index()] >= *minimum
+                }
             };
             if enabled {
                 let mut changes = vec![Change::ModifyStats(effect.power, effect.toughness)];

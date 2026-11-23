@@ -18,6 +18,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Stern Scolding",
         "Ashiok, Dream Render",
         "Dark Ritual",
+        "Cabal Ritual",
         "Blue Elemental Blast",
         "Brotherhood's End",
         "Brazen Borrower",

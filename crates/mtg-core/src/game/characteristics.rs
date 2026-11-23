@@ -334,6 +334,7 @@ impl Definition {
 pub enum Condition {
     ControllerGraveyardContains { types: BTreeSet<CardType> },
     ControllerGraveyardCardTypes { minimum: usize },
+    ControllerGraveyardCards { minimum: usize },
 }
 /// A damage amount evaluated from the resolving spell/ability controller's state.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -368,6 +369,12 @@ impl Condition {
         match self {
             Self::ControllerGraveyardContains { types } => {
                 types.is_subset(&graveyard_types(defs, state, Some(controller)))
+            }
+            Self::ControllerGraveyardCards { minimum } => {
+                graveyard_cards(state, Some(controller))
+                    .take(*minimum)
+                    .count()
+                    == *minimum
             }
             Self::ControllerGraveyardCardTypes { minimum } => {
                 graveyard_types(defs, state, Some(controller)).len() >= *minimum

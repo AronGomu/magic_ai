@@ -58,6 +58,28 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                 }],
             },
         );
+        defs.insert(
+            "Cabal Ritual".into(),
+            Definition::Spell {
+                cost: ManaCost {
+                    generic: 1,
+                    required: [0, 0, 1, 0, 0, 0],
+                    ..Default::default()
+                },
+                timing: SpellTiming::Instant,
+                instructions: vec![Instruction::Conditional {
+                    condition: Condition::ControllerGraveyardCards { minimum: 7 },
+                    satisfied: vec![Instruction::AddMana {
+                        mana: Mana::Black,
+                        amount: 5,
+                    }],
+                    otherwise: vec![Instruction::AddMana {
+                        mana: Mana::Black,
+                        amount: 3,
+                    }],
+                }],
+            },
+        );
         let ashiok = "Ashiok, Dream Render";
         defs.insert(
             ashiok.into(),
