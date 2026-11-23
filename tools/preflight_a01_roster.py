@@ -50,12 +50,12 @@ def main():
             if missing:
                 blocked[identity] = missing
                 continue
+            if len({resolved[card] for card in members}) != len(members):
+                raise ValueError(f"Colliding runtime deck names for variant {identity}")
             deck = {
                 zone: {resolved[card]: count for card, count in variant[zone].items()}
                 for zone in ("main", "sideboard")
             }
-            if any(len(deck[zone]) != len(variant[zone]) for zone in deck):
-                raise ValueError(f"Colliding runtime deck names for variant {identity}")
             config = {
                 "setup": {"decks": [deck, deck], "first_chooser": "One", "seed": 1},
                 "plans": [{"play_first": play_first, "rules": []} for play_first in (True, False)],
