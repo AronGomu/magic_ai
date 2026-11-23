@@ -552,6 +552,42 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                 ability: None,
             },
         );
+        let ratchet_bomb = "Ratchet Bomb";
+        defs.insert(
+            ratchet_bomb.into(),
+            Definition::Artifact {
+                cost: ManaCost {
+                    generic: 2,
+                    ..Default::default()
+                },
+                mana_ability: None,
+                enter_triggers: vec![],
+                static_abilities: Default::default(),
+                ability: Some(ArtifactAbility::Tap(TapAbility {
+                    cost: ManaCost::default(),
+                    instructions: vec![Instruction::PutCountersOnSource {
+                        kind: mtg_core::CounterKind::Charge,
+                        amount: 1,
+                    }],
+                })),
+            },
+        );
+        defs.set_sacrifice_ability(
+            ratchet_bomb,
+            SacrificeAbility {
+                tap: true,
+                sacrifice_source: true,
+                cost: ManaCost::default(),
+                subtype: String::new(),
+                instructions: vec![
+                    Instruction::DestroyNonlandsWithManaValueEqualToSourceCounters {
+                        counter: mtg_core::CounterKind::Charge,
+                        last_known: None,
+                    },
+                ],
+            },
+        )
+        .expect("valid tap and self-sacrifice ability");
         defs.insert(
             "Powder Keg".into(),
             Definition::Artifact {

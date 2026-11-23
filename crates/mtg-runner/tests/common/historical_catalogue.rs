@@ -74,6 +74,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Preordain",
         "Petty Theft",
         "Powder Keg",
+        "Ratchet Bomb",
         "Prismari Charm",
         "Pyroclasm",
         "Red Elemental Blast",

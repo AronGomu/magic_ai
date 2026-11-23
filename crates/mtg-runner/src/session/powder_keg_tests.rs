@@ -728,3 +728,61 @@ fn animated_keg_requires_an_untapped_creature_ready_to_pay_the_tap_cost() {
         record(&g, false);
     }
 }
+
+#[test]
+fn ratchet_bomb_uses_charge_counters_and_destroys_all_matching_nonlands() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    for actor in SEATS {
+        let other = actor.opponent();
+        for charge in [0, 1] {
+            let mut game = Fixture::new(
+                &defs,
+                &format!("ratchet-bomb-{charge}-{actor:?}"),
+                actor,
+                [20; 2],
+                vec![
+                    object("Ratchet Bomb", actor, Zone::Battlefield),
+                    object("Mishra's Bauble", actor, Zone::Battlefield),
+                    object("Silent Gravestone", other, Zone::Battlefield),
+                    object("Dragon's Rage Channeler", actor, Zone::Battlefield),
+                    object("Dryad Arbor", other, Zone::Battlefield),
+                    object("Forest", actor, Zone::Library),
+                    object("Forest", other, Zone::Library),
+                ],
+            );
+            let source = Id(1);
+            if charge == 1 {
+                game.act(Action::ActivateTapAbility {
+                    source,
+                    payment: ZERO,
+                });
+                assert_eq!(game.view(actor).stack.len(), 1);
+                game.reject(actor, game.0.revision, sacrifice(source));
+                game.pair();
+                assert_eq!(
+                    game.view(actor)
+                        .state
+                        .public_objects
+                        .into_iter()
+                        .find(|object| object.id == source)
+                        .unwrap()
+                        .counters[&CounterKind::Charge],
+                    1
+                );
+                game.reject(actor, game.0.revision, sacrifice(source));
+                advance_to_upkeep(&mut game, 3, actor);
+            }
+            game.act(sacrifice(source));
+            let view = game.view(actor);
+            assert!(!view.characteristics.contains_key(&source));
+            assert_eq!(view.stack.len(), 1);
+            game.pair();
+            let view = game.view(actor);
+            assert_eq!(view.characteristics.contains_key(&Id(2)), charge != 0);
+            assert_eq!(view.characteristics.contains_key(&Id(3)), charge != 1);
+            assert_eq!(view.characteristics.contains_key(&Id(4)), charge != 1);
+            assert!(view.characteristics.contains_key(&Id(5)));
+            game.replay_to("RATCHET_BOMB_EVIDENCE_DIR");
+        }
+    }
+}
