@@ -24,6 +24,8 @@ mod cabal_therapy;
 mod chain_lightning;
 #[path = "chandra_tests.rs"]
 mod chandra;
+#[path = "consider_tests.rs"]
+mod consider;
 #[path = "counterbalance_tests.rs"]
 mod counterbalance;
 #[path = "cursed_totem_tests.rs"]

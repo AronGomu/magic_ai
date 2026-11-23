@@ -105,7 +105,7 @@ fn representative_family_reassembles_exact_legacy_content_without_promoting_admi
         serde_json::to_vec(&legacy).unwrap()
     );
     assert!(register_families(&mut composed, &[cantrip_family()]).is_err());
-    for card in ["Brainstorm", "Ponder", "Preordain", "Stock Up"] {
+    for card in ["Brainstorm", "Consider", "Ponder", "Preordain", "Stock Up"] {
         let deck = mtg_cards::Deck::parse(&format!("56 Island\n4 {card}")).unwrap();
         assert!(
             deck.validate_for_play(&mtg_cards::Catalog::default())
@@ -202,7 +202,7 @@ fn contracted_catalogues_preserve_accepted_p02b_bytes() {
 fn contracted_turn_composition_excludes_damage_fixtures_and_preserves_naming() {
     let turns = mtg_cards::turn_scenario_definitions();
     let damage = mtg_cards::damage_scenario_definitions();
-    assert_eq!(turns.len(), 198);
+    assert_eq!(turns.len(), 199);
     assert!(turns.contains_key("Veil of Summer"));
     assert!(turns["Mystic Sanctuary"].is_nonbasic_land());
     assert_eq!(

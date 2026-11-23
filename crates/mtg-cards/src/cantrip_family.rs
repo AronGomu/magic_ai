@@ -20,6 +20,18 @@ pub fn cantrip_family() -> &'static DefinitionFamily {
                     ],
                 ),
                 (
+                    "Consider",
+                    0,
+                    SpellTiming::Instant,
+                    vec![
+                        Instruction::Look {
+                            count: 1,
+                            choice: LookChoice::Surveil,
+                        },
+                        Instruction::Draw { count: 1 },
+                    ],
+                ),
+                (
                     "Ponder",
                     0,
                     SpellTiming::Sorcery,

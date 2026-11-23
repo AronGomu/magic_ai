@@ -1,0 +1,53 @@
+[
+  {
+    "name": "keep",
+    "library": ["Forest", "Ponder", "Mountain"],
+    "to_graveyard": false,
+    "drawn": "Forest"
+  },
+  {
+    "name": "graveyard",
+    "library": ["Ponder", "Forest", "Mountain"],
+    "to_graveyard": true,
+    "drawn": "Forest"
+  },
+  {
+    "name": "singleton-keep",
+    "library": ["Ponder"],
+    "to_graveyard": false,
+    "drawn": "Ponder"
+  },
+  {
+    "name": "singleton-graveyard",
+    "library": ["Ponder"],
+    "to_graveyard": true,
+    "drawn": null
+  },
+  {
+    "name": "empty",
+    "library": [],
+    "to_graveyard": null,
+    "drawn": null
+  },
+  {
+    "name": "graveyard-exile",
+    "library": ["Ponder", "Forest", "Mountain"],
+    "to_graveyard": true,
+    "replacement": "Dauthi Voidwalker",
+    "drawn": "Forest"
+  },
+  {
+    "name": "redirect-draw",
+    "library": ["Ponder", "Forest", "Mountain"],
+    "to_graveyard": true,
+    "replacement": "Notion Thief",
+    "drawn": "Swamp"
+  },
+  {
+    "name": "empty-redirect-draw",
+    "library": [],
+    "to_graveyard": null,
+    "replacement": "Notion Thief",
+    "drawn": "Swamp"
+  }
+]

@@ -15,6 +15,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Cabal Therapy",
         "Chain Lightning",
         "Chandra, Chill of Compliance",
+        "Consider",
         "Counterbalance",
         "Cursed Totem",
         "Dark Matter Manipulator",
