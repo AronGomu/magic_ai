@@ -98,13 +98,34 @@ def main():
         "--catalogue", type=Path,
         help="deck definition names from mtg-runner deck-definitions",
     )
+    parser.add_argument(
+        "--check-source", action="store_true",
+        help="fail if the source index disagrees with the compiled export on a selected identity",
+    )
     args = parser.parse_args()
+    if args.check_source and not args.catalogue:
+        parser.error("--check-source requires --catalogue")
+    pool = json.loads((FROZEN / "pool.json").read_text())
+    if not args.catalogue or args.check_source:
+        source = {card["name"] for card in build()["cards"] if card["definition_registered"]}
     if args.catalogue:
         registered = set(args.catalogue.read_text().splitlines())
     else:
-        registered = {card["name"] for card in build()["cards"] if card["definition_registered"]}
+        registered = source
+    if args.check_source:
+        differences = []
+        for identity in sorted(pool["selected_card_ids"]):
+            card = pool["matrix"][identity]
+            names = set(definition_names(card))
+            in_source = bool(names & source)
+            in_compiled = bool(names & registered)
+            if in_source != in_compiled:
+                basis = "source only" if in_source else "compiled only"
+                differences.append(f'{card["name"]} ({identity}, {basis})')
+        if differences:
+            parser.exit(1, "Selected definition coverage differs:\n" + "\n".join(differences) + "\n")
     result = audit(
-        json.loads((FROZEN / "pool.json").read_text()),
+        pool,
         json.loads((FROZEN / "admission.json").read_text()),
         registered,
     )
