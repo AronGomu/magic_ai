@@ -266,6 +266,7 @@ pub enum StaticAbility {
     MayEnterAsCopy {
         template_type: CardType,
     },
+    ChooseCreatureTypeOnEntry,
     MayCopyPermanentEntry {
         entrant_type: CardType,
         template_type: CardType,

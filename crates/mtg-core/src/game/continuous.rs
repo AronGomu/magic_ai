@@ -14,6 +14,7 @@ pub enum Selection {
     OtherCreaturesYouControl,
     /// Battlefield creatures with at least one of the listed current colors.
     CreaturesOfAnyColor(BTreeSet<Color>),
+    OpposingCreaturesOfChosenType,
     NonbasicLands,
     Matching {
         zone: Zone,
@@ -180,6 +181,9 @@ fn affected(selection: &Selection, state: &State, source: ObjectId) -> Option<Af
         Selection::CreaturesYouControl => Affected::CreaturesControlledBySource,
         Selection::OtherCreaturesYouControl => Affected::OtherCreaturesControlledBySource,
         Selection::CreaturesOfAnyColor(colors) => Affected::CreaturesOfAnyColor(colors.clone()),
+        Selection::OpposingCreaturesOfChosenType => {
+            Affected::OpposingCreaturesOfType(state.objects[&source].chosen_creature_type.clone()?)
+        }
         Selection::NonbasicLands => Affected::NonbasicLands,
         Selection::Matching {
             zone,
@@ -221,6 +225,16 @@ fn selected(
                     && (*selection != Selection::OtherCreaturesYouControl || **id != source)
             }
             Selection::CreaturesOfAnyColor(colors) => v.is_creature_of_any_color(colors),
+            Selection::OpposingCreaturesOfChosenType => {
+                values.get(&source).is_some_and(|source_value| {
+                    s.state.objects[&source]
+                        .chosen_creature_type
+                        .as_deref()
+                        .is_some_and(|subtype| {
+                            v.is_opposing_creature_of_type(source_value.controller, subtype)
+                        })
+                })
+            }
             Selection::NonbasicLands => v.zone == Zone::Battlefield && v.is_nonbasic_land(),
             Selection::Matching {
                 zone,

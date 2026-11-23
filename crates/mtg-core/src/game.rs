@@ -103,6 +103,8 @@ pub use casting::{
 };
 pub use classes::{ClassLevel, ClassLevelPrompt};
 pub use entries::{EntryController, EntryWatcher, TokenCreationReplacement};
+mod creature_types;
+pub use creature_types::CREATURE_TYPES;
 pub use equipment::{EquipPrompt, FortifyPrompt};
 pub use mana_payment::{ManaPaymentPrompt, ManaUse};
 mod lands;
@@ -1120,6 +1122,9 @@ pub enum Action {
     /// Choose a public battlefield template, or decline the selected copy effect.
     ChooseEntryCopy {
         template: Option<ObjectId>,
+    },
+    ChooseCreatureType {
+        creature_type: String,
     },
     AllocateDamageShield {
         amounts: Vec<u32>,
@@ -2238,6 +2243,7 @@ impl<'a> Game<'a> {
             Action::ChooseReplacement { .. }
             | Action::ConfirmReplacement { .. }
             | Action::ChooseEntryCopy { .. }
+            | Action::ChooseCreatureType { .. }
             | Action::AllocateDamageShield { .. }
             | Action::BeginOnBattlefield { .. } => {
                 return Err(Error::Choice);

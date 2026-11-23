@@ -1,0 +1,46 @@
+[
+  {
+    "name": "shrink-and-restore",
+    "battlefield": [
+      ["Swamp", "Swamp", "Swamp", "Delver of Secrets", "Torpor Orb"],
+      ["Mountain", "Delver of Secrets", "Tamiyo, Inquisitive Student"]
+    ],
+    "hands": [["Plague Engineer"], ["Lightning Bolt"]],
+    "casts": [
+      {"spell": "Plague Engineer", "mana": ["Swamp", "Swamp", "Swamp"], "choose": "Wizard"},
+      {"spell": "Lightning Bolt", "player": 1, "mana": ["Mountain"], "target": {"card": "Plague Engineer"}}
+    ]
+  },
+  {
+    "name": "cumulative",
+    "battlefield": [
+      ["Swamp", "Swamp", "Swamp", "Swamp", "Swamp", "Swamp", "Hexing Squelcher"],
+      ["Hexing Squelcher"]
+    ],
+    "hands": [["Plague Engineer", "Plague Engineer"], []],
+    "casts": [
+      {"spell": "Plague Engineer", "mana": ["Swamp", "Swamp", "Swamp"], "choose": "Goblin"},
+      {"spell": "Plague Engineer", "mana": ["Swamp", "Swamp", "Swamp"], "choose": "Sorcerer"}
+    ]
+  },
+  {
+    "name": "countered",
+    "battlefield": [["Swamp", "Swamp", "Swamp"], ["Island", "Island", "Delver of Secrets"]],
+    "hands": [["Plague Engineer"], ["Counterspell"]],
+    "casts": [
+      {"spell": "Plague Engineer", "mana": ["Swamp", "Swamp", "Swamp"], "hold": true},
+      {"spell": "Counterspell", "player": 1, "mana": ["Island", "Island"], "target": {"card": "Plague Engineer", "zone": "Stack"}}
+    ]
+  },
+  {
+    "name": "original-elf",
+    "battlefield": [
+      ["Swamp", "Swamp", "Swamp", "Defiant Elf", "Defiant Elf"],
+      ["Defiant Elf", "Defiant Elf"]
+    ],
+    "hands": [["Plague Engineer"], []],
+    "casts": [
+      {"spell": "Plague Engineer", "mana": ["Swamp", "Swamp", "Swamp"], "choose": "Elf"}
+    ]
+  }
+]

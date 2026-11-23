@@ -110,6 +110,8 @@ mod nihil_spellbomb;
 mod null_rod;
 #[path = "pithing_needle_tests.rs"]
 mod pithing_needle;
+#[path = "plague_engineer_tests.rs"]
+mod plague_engineer;
 #[path = "powder_keg_tests.rs"]
 mod powder_keg;
 #[path = "preordain_tests.rs"]

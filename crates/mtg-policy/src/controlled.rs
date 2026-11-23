@@ -9,6 +9,7 @@ use crate::{
     },
 };
 use mtg_core::{ObjectId, PublicObject, game::*};
+use std::collections::BTreeMap;
 
 /// The host obtains the next requested prompt from the authoritative engine.
 /// No Game, Snapshot, library order or random tape enters this interface.
@@ -2286,6 +2287,29 @@ impl ControlledPolicy {
                 } else if let ReplacementEvent::EntryCopy { entry_copy, .. } = &p.event {
                     budget.spend(entry_copy.len() as u64)?;
                     Action::ChooseEntryCopy { template: None }
+                } else if matches!(p.event, ReplacementEvent::EntryCreatureType { .. }) {
+                    budget.spend(view.characteristics.len() as u64)?;
+                    let mut counts = BTreeMap::<&str, usize>::new();
+                    for creature in view.characteristics.values().filter(|card| {
+                        card.zone == mtg_core::Zone::Battlefield
+                            && card.controller != p.actor
+                            && card.types.contains(&CardType::Creature)
+                    }) {
+                        budget.spend(creature.subtypes.len() as u64)?;
+                        for subtype in &creature.subtypes {
+                            if CREATURE_TYPES.binary_search(&subtype.as_str()).is_ok() {
+                                *counts.entry(subtype).or_default() += 1;
+                            }
+                        }
+                    }
+                    let creature_type = counts
+                        .into_iter()
+                        .rev()
+                        .max_by_key(|&(_, count)| count)
+                        .map_or("Human", |(subtype, _)| subtype);
+                    Action::ChooseCreatureType {
+                        creature_type: creature_type.into(),
+                    }
                 } else if p.confirm {
                     let [option] = p.effects.as_slice() else {
                         return Err("invalid optional replacement prompt".into());

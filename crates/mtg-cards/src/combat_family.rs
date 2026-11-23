@@ -1,5 +1,9 @@
 //! Controlled combat family definitions; qualification remains separate.
 use mtg_core::game::*;
+use mtg_core::game::{
+    continuous::{Selection, StaticEffect},
+    layers::Change,
+};
 pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
     static FAMILY: std::sync::OnceLock<crate::registration::DefinitionFamily> =
         std::sync::OnceLock::new();
@@ -248,6 +252,37 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             "Barrowgoyf",
             vec![CombatDamagePlayerAbility::MayMillThenPutCardInHand {
                 card_type: CardType::Creature,
+            }],
+        )
+        .unwrap();
+        let engineer = "Plague Engineer";
+        defs.insert(
+            engineer.into(),
+            Definition::Creature {
+                additional_types: Default::default(),
+                abilities: CreatureAbilities {
+                    static_abilities: [StaticAbility::ChooseCreatureTypeOnEntry].into(),
+                    ..Default::default()
+                },
+                cost: ManaCost {
+                    required: [0, 0, 1, 0, 0, 0],
+                    generic: 2,
+                    ..Default::default()
+                },
+                stats: Stats::Fixed {
+                    power: 2,
+                    toughness: 2,
+                },
+                keywords: [Keyword::Deathtouch].into(),
+            },
+        );
+        defs.set_creature_subtypes(engineer, ["Phyrexian".into(), "Carrier".into()])
+            .unwrap();
+        defs.set_continuous_effects(
+            engineer,
+            vec![StaticEffect {
+                selection: Selection::OpposingCreaturesOfChosenType,
+                changes: vec![Change::ModifyStats(-1, -1)],
             }],
         )
         .unwrap();

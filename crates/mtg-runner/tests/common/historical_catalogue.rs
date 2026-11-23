@@ -2,6 +2,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
     let mut defs = mtg_cards::turn_scenario_definitions();
     // Compare the frozen catalogue before subsequent registrations.
     for name in [
+        "Plague Engineer",
         "Clue Token",
         "Barrowgoyf",
         "Bilbo, Thief in the Night",

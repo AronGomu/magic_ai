@@ -80,6 +80,9 @@ pub struct Object {
     pub added_subtypes: BTreeSet<String>,
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub counters: BTreeMap<CounterKind, u16>,
+    /// The choice linked to this permanent's as-enters and static abilities.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub chosen_creature_type: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub chosen_name: Option<String>,
     pub class_level: u8,
@@ -159,6 +162,8 @@ pub struct PublicObject {
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub counters: BTreeMap<CounterKind, u16>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub chosen_creature_type: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub chosen_name: Option<String>,
     pub class_level: u8,
     pub token: bool,
@@ -189,6 +194,7 @@ impl From<&Object> for PublicObject {
         Self {
             added_subtypes: object.added_subtypes.clone(),
             counters: object.counters.clone(),
+            chosen_creature_type: object.chosen_creature_type.clone(),
             chosen_name: object.chosen_name.clone(),
             class_level: object.class_level,
             token: object.token,
@@ -326,6 +332,7 @@ impl State {
             Object {
                 added_subtypes: BTreeSet::new(),
                 counters: BTreeMap::new(),
+                chosen_creature_type: None,
                 chosen_name: None,
                 class_level: 1,
                 token: false,
@@ -400,6 +407,7 @@ impl State {
         object.tapped = false;
         object.class_level = 1;
         object.attached_to = None;
+        object.chosen_creature_type = None;
         object.chosen_name = None;
         object.temporary_stats = [0; 2];
         // Counters cease to exist on a zone change; this is not a counter-removal

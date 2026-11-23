@@ -13,6 +13,7 @@ pub(in crate::game) struct Entry {
     pub attack_destination: Option<Target>,
     pub exiled: bool,
     pub counters: BTreeMap<crate::CounterKind, u16>,
+    chosen_creature_type: Option<String>,
     done: bool,
     applied: BTreeSet<(ReplacementId, Option<String>)>,
 }
@@ -39,6 +40,7 @@ impl Entry {
             attack_destination: None,
             exiled: false,
             counters: BTreeMap::new(),
+            chosen_creature_type: None,
             done: false,
             applied: BTreeSet::new(),
         }
@@ -64,6 +66,9 @@ impl Entry {
         object.controller = self.controller;
         object.token = self.source.is_none();
         object.attached_to = self.attached_to;
+        object
+            .chosen_creature_type
+            .clone_from(&self.chosen_creature_type);
     }
 
     fn effect_key(&self, id: ReplacementId) -> (ReplacementId, Option<String>) {
@@ -94,6 +99,7 @@ enum Change {
     Tapped,
     PayLifeOrTap(u16),
     Exile,
+    ChooseCreatureType,
     Devour(DevourPrompt),
     Counters {
         kind: crate::CounterKind,
@@ -110,6 +116,7 @@ impl Change {
             Self::Tapped
             | Self::PayLifeOrTap(_)
             | Self::Exile
+            | Self::ChooseCreatureType
             | Self::Devour(_)
             | Self::Counters { .. } => 3,
         }
@@ -235,6 +242,14 @@ pub(super) fn plan(
                 entry.exiled = true;
                 entry.done = true;
             }
+            Change::ChooseCreatureType => {
+                entry.chosen_creature_type = Some(zones::choose_creature_type(
+                    s,
+                    entry.controller,
+                    index,
+                    option,
+                )?);
+            }
             Change::Devour(prompt) => {
                 let count = devour::choose(s, prompt, &mut sacrifices)?;
                 entry.add_counters(crate::CounterKind::PlusOnePlusOne, count)?;
@@ -306,6 +321,7 @@ fn options(
                     | StaticAbility::MayEnterAsCopyWithinManaSpent { .. }
                     | StaticAbility::EnterWithCountersForDelvedSpells
                     | StaticAbility::EnterWithCounters { .. }
+                    | StaticAbility::ChooseCreatureTypeOnEntry
                     | StaticAbility::Sunburst
             )
         })
@@ -515,6 +531,9 @@ fn options(
                         candidates,
                     }),
                 )
+            }
+            StaticAbility::ChooseCreatureTypeOnEntry => {
+                ("Choose a creature type".into(), Change::ChooseCreatureType)
             }
             StaticAbility::EnterWithCountersForDelvedSpells => {
                 let count = entry

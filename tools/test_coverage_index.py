@@ -32,11 +32,11 @@ class CoverageIndexTests(unittest.TestCase):
     def test_definition_membership_review_and_qualification_are_independent(self):
         report = build()
         self.assertEqual(report, build())
-        self.assertEqual(report['counts']['turn_definitions'], 194)
+        self.assertEqual(report['counts']['turn_definitions'], 195)
         # Pin the exact live catalogue membership, independently of historical receipts.
         registered = sorted(r['name'] for r in report['cards'] if r['definition_registered'])
         self.assertEqual(hashlib.sha256(json.dumps(registered, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest(),
-                         '11e1a97b295646fc5904550b4f5fc160b3456f3e247be522f4694c4ec9a0d0f8')
+                         '7817ccce14f813c15953a58ef1bf179e26cf43a52133a5ae8876efc22fc7dac9')
         for module in ('damage_family', 'cantrip_family', 'graveyard_lands_family',
                        'spells_tokens_family', 'interaction_family', 'combat_family',
                        'delver_family', 'brazen_borrower_family', 'chandra_family', 'bilbo_family',
@@ -172,6 +172,10 @@ class CoverageIndexTests(unittest.TestCase):
         self.assertTrue(flare['definition_registered'])
         self.assertEqual(flare['bulk_oracle_matches'], ['4ce156f8-6b0b-41ce-9e8f-b2735c757406'])
         self.assertFalse(flare['whole_card_or_deck_certified'])
+        engineer = cards['Plague Engineer']
+        self.assertTrue(engineer['definition_registered'])
+        self.assertEqual(engineer['bulk_oracle_matches'], ['df130616-8efe-42ed-a7f0-b58bef3f11c4'])
+        self.assertFalse(engineer['whole_card_or_deck_certified'])
         lantern = cards['Soul-Guide Lantern']
         self.assertTrue(lantern['definition_registered'])
         self.assertEqual(lantern['oracle_id'], '1b5e6560-ff2e-4475-96cb-63f64c8a86db')

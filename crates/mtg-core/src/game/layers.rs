@@ -40,6 +40,13 @@ impl Characteristics {
             && !self.colors.is_disjoint(colors)
     }
 
+    pub(super) fn is_opposing_creature_of_type(&self, controller: Player, subtype: &str) -> bool {
+        self.zone == Zone::Battlefield
+            && self.controller != controller
+            && self.types.contains(&CardType::Creature)
+            && self.subtypes.contains(subtype)
+    }
+
     pub(super) fn has_basic_land_type(&self, land_type: BasicLandType) -> bool {
         self.types.contains(&CardType::Land) && self.subtypes.contains(land_type.subtype())
     }
@@ -262,6 +269,7 @@ pub enum Affected {
     CreaturesControlledBySource,
     OtherCreaturesControlledBySource,
     CreaturesOfAnyColor(BTreeSet<Color>),
+    OpposingCreaturesOfType(String),
     NonbasicLands,
     Type(CardType),
     AllObjects,
@@ -485,6 +493,8 @@ fn plan(
                 Affected::Type(t) => v.types.contains(t),
                 Affected::NonbasicLands => v.zone == Zone::Battlefield && v.is_nonbasic_land(),
                 Affected::CreaturesOfAnyColor(colors) => v.is_creature_of_any_color(colors),
+                Affected::OpposingCreaturesOfType(subtype) => source_controller
+                    .is_some_and(|controller| v.is_opposing_creature_of_type(controller, subtype)),
                 Affected::CreaturesControlledBySource
                 | Affected::OtherCreaturesControlledBySource => {
                     v.zone == Zone::Battlefield

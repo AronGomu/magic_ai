@@ -118,6 +118,7 @@ pub fn engine_source_hash() -> String {
             include_str!("../../mtg-core/src/lib.rs"),
             include_str!("../../mtg-core/src/game.rs"),
             include_str!("../../mtg-core/src/game/layers.rs"),
+            include_str!("../../mtg-core/src/game/creature_types.rs"),
             include_str!("../../mtg-core/src/game/continuous.rs"),
             include_str!("../../mtg-core/src/game/zones.rs"),
             include_str!("../../mtg-core/src/game/definitions.rs"),

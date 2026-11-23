@@ -7336,3 +7336,109 @@ fn wail_forms_lock_modes_and_route_each_private_resolution_choice() {
         );
     }
 }
+
+#[test]
+fn plague_engineer_form_confirms_a_legal_multiword_creature_type() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    for actor in [Player::One, Player::Two] {
+        let opponent = actor.opponent();
+        let mut decisions: Vec<_> = (2..=4)
+            .map(|id| Decision {
+                actor,
+                action: Action::TapLand {
+                    source: ObjectId(id),
+                    mana: Mana::Black,
+                },
+            })
+            .collect();
+        decisions.extend([
+            Decision {
+                actor,
+                action: Action::CastCreature {
+                    spell: ObjectId(1),
+                    payment: [0, 0, 3, 0, 0, 0],
+                },
+            },
+            Decision {
+                actor,
+                action: Action::Pass,
+            },
+            Decision {
+                actor: opponent,
+                action: Action::Pass,
+            },
+            Decision {
+                actor,
+                action: Action::ChooseCreatureType {
+                    creature_type: "Time Lord".into(),
+                },
+            },
+        ]);
+        let case = Case {
+            schema: 5,
+            name: format!("plague-engineer-form-{actor:?}"),
+            source: Source {
+                engine: "project-original".into(),
+                revision: "C03 Plague Engineer v1".into(),
+                file: file!().into(),
+                method: "plague_engineer_form_confirms_a_legal_multiword_creature_type".into(),
+                license: "project".into(),
+            },
+            flow: Flow::Turns,
+            setup: Some(Setup {
+                active: actor,
+                life: [20; 2],
+                objects: [
+                    ("Plague Engineer", actor, Zone::Hand),
+                    ("Swamp", actor, Zone::Battlefield),
+                    ("Swamp", actor, Zone::Battlefield),
+                    ("Swamp", actor, Zone::Battlefield),
+                    ("Ponder", opponent, Zone::Hand),
+                ]
+                .into_iter()
+                .map(|(name, owner, zone)| SetupObject {
+                    card: name.into(),
+                    owner,
+                    zone,
+                })
+                .collect(),
+            }),
+            opening: None,
+            random_outcomes: vec![],
+            decisions,
+            assertions: vec![],
+        };
+
+        exercise_case(
+            &case.name,
+            &case,
+            &defs,
+            6,
+            |game, player| {
+                assert_eq!(game.replacement_prompt(opponent), Err(Error::Priority));
+                Prompt::Replacement(game.replacement_prompt(player).unwrap().unwrap())
+            },
+            |h| {
+                h.get_by_label("Choose a creature type");
+                h.get_by_label("Plague Engineer is entering the battlefield");
+                h.get_by_role_and_label(Role::TextInput, "Creature type")
+                    .focus();
+                h.run();
+                h.get_by_role_and_label(Role::TextInput, "Creature type")
+                    .type_text("time");
+                h.run();
+                assert!(
+                    h.get_by_role_and_label(Role::Button, "Confirm creature type")
+                        .accesskit_node()
+                        .is_disabled()
+                );
+                assert!(h.state().output.is_none());
+                h.get_by_role_and_label(Role::TextInput, "Creature type")
+                    .type_text(" lord");
+                h.run();
+                click(h, Role::Button, "Confirm creature type");
+            },
+            false,
+        );
+    }
+}
