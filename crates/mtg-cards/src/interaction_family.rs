@@ -1525,6 +1525,23 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         );
         defs.insert(
+            "Mox Opal".into(),
+            Definition::Artifact {
+                cost: ManaCost::default(),
+                mana_ability: Some(ManaAbility {
+                    choices: vec![Mana::White, Mana::Blue, Mana::Black, Mana::Red, Mana::Green],
+                    amount: 1,
+                    cost: ManaActivationCost::Tap,
+                    damage_controller: 0,
+                }),
+                enter_triggers: vec![],
+                static_abilities: [StaticAbility::ManaAbilityRequiresArtifacts(3)].into(),
+                ability: None,
+            },
+        );
+        defs.mark_legendary("Mox Opal")
+            .expect("registered artifact");
+        defs.insert(
             "Lotus Petal".into(),
             Definition::Artifact {
                 cost: ManaCost::default(),

@@ -79,6 +79,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Grim Monolith",
         "Narset, Parter of Veils",
         "Mistrise Village",
+        "Mox Opal",
         "Dragon Elemental",
         "Witch-Blessed Meadow",
         "Thalia, Guardian of Thraben",

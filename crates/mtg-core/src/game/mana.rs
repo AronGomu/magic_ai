@@ -143,6 +143,31 @@ pub(super) fn prompt(
     if ability.amount == 0 || !continuous::tap_ready(defs, s, source) {
         return Err(Error::IllegalObject);
     }
+    if current
+        .as_ref()
+        .is_none_or(|value| value.abilities.contains("printed"))
+        && let Some(minimum) = definition
+            .static_abilities()
+            .into_iter()
+            .flatten()
+            .filter_map(|ability| match ability {
+                StaticAbility::ManaAbilityRequiresArtifacts(minimum) => Some(*minimum),
+                _ => None,
+            })
+            .max()
+        && s.state
+            .objects
+            .values()
+            .filter(|object| object.zone == Zone::Battlefield && object.controller == actor)
+            .filter(|object| {
+                continuous::types(defs, &s.state, object.id).contains(&CardType::Artifact)
+            })
+            .take(minimum)
+            .count()
+            < minimum
+    {
+        return Err(Error::IllegalObject);
+    }
     s.state.life[actor.index()]
         .checked_sub(i32::from(ability.damage_controller))
         .ok_or(Error::Capacity)?;

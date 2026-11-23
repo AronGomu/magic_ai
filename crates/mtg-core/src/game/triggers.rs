@@ -195,6 +195,7 @@ pub enum StaticAbility {
     SkipUntapForLandSubtype(BasicLandType),
     SkipUntapForNonbasicLands,
     SkipOwnUntap,
+    ManaAbilityRequiresArtifacts(usize),
     DamageCantBePrevented,
     /// Damage dealt by this permanent can't be prevented.
     ThisDamageCantBePrevented,
