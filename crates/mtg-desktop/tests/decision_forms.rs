@@ -790,6 +790,109 @@ fn delver_form_submits_reveal_or_decline_in_both_seats() {
 }
 
 #[test]
+fn powder_keg_forms_choose_fuse_and_pay_the_tap_sacrifice_cost_in_both_seats() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    for actor in [Player::One, Player::Two] {
+        let opponent = actor.opponent();
+        let source = ObjectId(1);
+        for (put, button) in [(true, "Add counters"), (false, "Decline counters")] {
+            let case = Case {
+                schema: 5,
+                flow: Flow::BeginningTurns,
+                name: "Powder Keg upkeep and activation".into(),
+                source: Source {
+                    engine: "project-original".into(),
+                    revision: "C03 Powder Keg v1".into(),
+                    file: file!().into(),
+                    method:
+                        "powder_keg_forms_choose_fuse_and_pay_the_tap_sacrifice_cost_in_both_seats"
+                            .into(),
+                    license: "project".into(),
+                },
+                setup: Some(Setup {
+                    active: actor,
+                    life: [20; 2],
+                    objects: [
+                        ("Powder Keg", actor, Zone::Battlefield),
+                        ("Forest", opponent, Zone::Library),
+                        ("Stifle", opponent, Zone::Hand),
+                    ]
+                    .into_iter()
+                    .map(|(card, owner, zone)| SetupObject {
+                        card: card.into(),
+                        owner,
+                        zone,
+                    })
+                    .collect(),
+                }),
+                opening: None,
+                random_outcomes: vec![],
+                decisions: [
+                    (
+                        actor,
+                        Action::OrderTriggers {
+                            abilities: vec![ObjectId(4)],
+                        },
+                    ),
+                    (actor, Action::Pass),
+                    (opponent, Action::Pass),
+                    (
+                        actor,
+                        Action::Resolve {
+                            choice: ResolutionChoice::PutCountersOnSource { put },
+                        },
+                    ),
+                    (
+                        actor,
+                        Action::ActivateSacrifice {
+                            source,
+                            sacrifice: source,
+                            payment: [0; 6],
+                        },
+                    ),
+                ]
+                .into_iter()
+                .map(|(actor, action)| Decision { actor, action })
+                .collect(),
+                assertions: vec![],
+            };
+            exercise_case(
+                "Powder Keg upkeep choice",
+                &case,
+                &defs,
+                3,
+                |game, actor| {
+                    assert_eq!(
+                        game.resolution_prompt(actor.opponent()),
+                        Err(Error::Priority)
+                    );
+                    Prompt::Resolution(game.resolution_prompt(actor).unwrap().unwrap())
+                },
+                |h| {
+                    h.get_by_label("1 × Fuse");
+                    assert!(h.query_by_label("Stifle").is_none());
+                    click(h, Role::Button, button);
+                },
+                true,
+            );
+            exercise_case(
+                "Powder Keg activation",
+                &case,
+                &defs,
+                4,
+                |game, actor| {
+                    Prompt::SacrificeActivation(
+                        game.sacrifice_activation_prompt(actor, source).unwrap(),
+                    )
+                },
+                |h| click(h, Role::Button, "Tap and sacrifice"),
+                true,
+            );
+        }
+    }
+}
+
+#[test]
 fn counterbalance_form_keeps_the_top_card_hidden_until_revealed() {
     let defs = mtg_cards::turn_scenario_definitions();
     for owner in [Player::One, Player::Two] {

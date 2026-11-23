@@ -1,0 +1,261 @@
+{
+  "affected_variants": {
+    "3cbecc146fe79ce791f208017f65dce881fb38ffe2868d00d66fe88de6adfc71": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "play_accepted": false,
+      "remaining_after": [],
+      "remaining_before": [
+        "ca1144c2-49a3-49b4-9085-3094141769ea"
+      ]
+    },
+    "5ed9296258521789d0641a25ec31f0bd5e02116a8395510ab58250d32b8b3cfa": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "play_accepted": false,
+      "remaining_after": [],
+      "remaining_before": [
+        "ca1144c2-49a3-49b4-9085-3094141769ea"
+      ]
+    },
+    "d7001cf84350c2b8016d1dc5b8ef9956fe8ca94dd51eab44a3f954ad10a8d653": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "play_accepted": false,
+      "remaining_after": [],
+      "remaining_before": [
+        "ca1144c2-49a3-49b4-9085-3094141769ea"
+      ]
+    },
+    "fa43dc388b2d430dc8c4657cf134d4518f2b192d02c330be4b24a0cc5728e5d3": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "play_accepted": false,
+      "remaining_after": [],
+      "remaining_before": [
+        "ca1144c2-49a3-49b4-9085-3094141769ea"
+      ]
+    }
+  },
+  "base_commit": "b754cd49893776225cc5ed0885d87b42a96ffdb0",
+  "clauses": [
+    {
+      "ability_kind": "triggered",
+      "exception_review": null,
+      "face": 0,
+      "oracle_text": "At the beginning of your upkeep, you may put a fuse counter on this artifact.",
+      "paragraph_id": "333935a8c572fb2a7d5d3f5306ea068506e16650bea49a857e9517a88e2f321b",
+      "quoted_nested_effects": [],
+      "review_status": "reviewed_inventory_not_qualification",
+      "reviewed_families": [
+        "combat-life-damage-and-counters",
+        "definitions-and-characteristics",
+        "triggers-activation-and-linkage"
+      ]
+    },
+    {
+      "ability_kind": "activated_or_loyalty",
+      "exception_review": null,
+      "face": 0,
+      "oracle_text": "{T}, Sacrifice this artifact: Destroy each artifact and creature with mana value equal to the number of fuse counters on this artifact.",
+      "paragraph_id": "356c5c518ae0f160dbbb936ff5464de2fe587b1b8e553fbe6341f3e44472839c",
+      "quoted_nested_effects": [],
+      "review_status": "reviewed_inventory_not_qualification",
+      "reviewed_families": [
+        "combat-life-damage-and-counters",
+        "costs-permissions-and-mana",
+        "definitions-and-characteristics",
+        "triggers-activation-and-linkage"
+      ]
+    }
+  ],
+  "compiled_catalogues_sha256": {
+    "base": "5ca81347f81212a3d803aa5077f65b0d5649ce7b8d104c39dff4423ac2b3beb5",
+    "current": "fd630ac6d6bd417aa51f46331710abee14ecb813f38ce48a4e56e8d1f03fc6e6"
+  },
+  "compiled_counts": {
+    "base": 191,
+    "current": 192
+  },
+  "copies_by_zone": {
+    "main": 0,
+    "sideboard": 4
+  },
+  "definition_complete_variants": {
+    "base": 318,
+    "current": 322
+  },
+  "face": {
+    "cmc": 2.0,
+    "color_identity": [],
+    "colors": [],
+    "keywords": [],
+    "layout": "normal",
+    "mana_cost": "{2}",
+    "name": "Powder Keg",
+    "oracle_text": "At the beginning of your upkeep, you may put a fuse counter on this artifact.\n{T}, Sacrifice this artifact: Destroy each artifact and creature with mana value equal to the number of fuse counters on this artifact.",
+    "type_line": "Artifact"
+  },
+  "frozen_variants": 1595,
+  "identity": "ca1144c2-49a3-49b4-9085-3094141769ea",
+  "inputs_sha256": {
+    "crates/mtg-cards/src/bilbo_family.rs": "7d7f3f30abb6edc44efdebce33d626626b2943ab75765d513ce6a6d8598d7ce9",
+    "crates/mtg-cards/src/brazen_borrower_family.rs": "43502a6311afa6cdbb8bb1dc50b4e0bd104453485db420648552d0eaac6bf6e5",
+    "crates/mtg-cards/src/cantrip_family.rs": "f25a5a151c79bf512a1265dc7bdfd0c3e8b313b1ca33d86fa9efe0bd5fad1f4c",
+    "crates/mtg-cards/src/chandra_family.rs": "b3443bcf3847a30a28252fed800d22bce3b5aba2d9edb4628168702758f89fe8",
+    "crates/mtg-cards/src/combat_family.rs": "ce105966a7c111df507fbe416a5ddb4ba3b5b2ad87a79ee853795d905648faca",
+    "crates/mtg-cards/src/damage_family.rs": "a01c25997d0f7f33f91046591e08186aada58810607b53b315d1301fc8592c3a",
+    "crates/mtg-cards/src/dauthi.rs": "f65ae55e9daf737bc9b8b5422df87297c35f495af72933a854ec20d5f9d7fa6e",
+    "crates/mtg-cards/src/delver_family.rs": "f3284d147209af50523dd0211c5748fcac5fb77b4b9a99b73081b453b3217361",
+    "crates/mtg-cards/src/devour.rs": "79b52b5f709445c95c58cb6c8cfb59616138cebfd04f0dc8ba092e1c806b60a8",
+    "crates/mtg-cards/src/engineered_explosives_family.rs": "40271b8d7936f2eb90a7a1cba3063a159b73463bdaf6f26f3877c3b90eb0972e",
+    "crates/mtg-cards/src/ethereal_forager_family.rs": "255c29c22bcbbbdb2a1699be332f6d32752a2d3a7d055e857daff025ec01dcdd",
+    "crates/mtg-cards/src/graveyard_lands_family.rs": "91cfaecf21c6ac41769648e845e8c8a82dd3ed774210902de0a870d1fdfd6ee0",
+    "crates/mtg-cards/src/gust.rs": "8ec7e44eac501d221a84987b14dec38b70d1ee3a762fe957f088c7d0e28bd0ec",
+    "crates/mtg-cards/src/interaction_family.rs": "def1c92bd86e05b527b1f600f3e8d0e037df00fea0ef4431cde76411ef6ffbed",
+    "crates/mtg-cards/src/kaito_family.rs": "4be6a3c550d286514373d63fc6f4f3f6eec3beee3fc628ecb4cb33ca5955490e",
+    "crates/mtg-cards/src/lib.rs": "919a3c7f6a9fd86b9e4fa7f7af6fefb806a65652de66a698ebf376b6f60741bb",
+    "crates/mtg-cards/src/mill_watchers.rs": "2bcbfa262120df542f3147bc20aad476419648140f3b1f9ce04238363b72a234",
+    "crates/mtg-cards/src/soul_guide_lantern_family.rs": "2b2d73985025feb001a50443ba8d3af14506cf87cee5538f80c5a1e1769a2c48",
+    "crates/mtg-cards/src/spells_tokens_family.rs": "2d56ec2e24ce4df44743f168f87995b076e1b73792aa29b240ce25c5f37f834d",
+    "crates/mtg-cards/src/tamiyo_family.rs": "861a1b02c07519be75ac56164799cd565d9a94e134e5d9717285abbb6a254e5f",
+    "data/card-matrix.json": "931ac221c271346c716d2b3dca30941e58a0cc63d3e9ce372561c89615997d78",
+    "data/card-mechanic-reviews.json": "665ce1729a11533be5894afc52684442cd2d971958bb0dbebd150cb659168c23",
+    "data/oracle/bulk-catalog.json": "786ae95c0491fc5f7ca4fbe1bef71e4c94419bdd0c1504e70d5c1344dc6bef32",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "data/selected-pool/frozen/admission.json": "056efdecf57ca03e52dfefb4100c77df070197c1ffe5d8540df2a7646c74b19b",
+    "data/selected-pool/frozen/pool.json": "1518509729c55dcf65edba97e3452e55fbb26f9305b3bf1642ac38888907bf13",
+    "data/selected-pool/frozen/reviewed-oracle-paragraphs.json": "75a40e51df319cd4cc2fb7499eb7da407b46a570b2522afd64a3b5d0a095cc9a",
+    "docs/GRILL_2026_11_14_rust_mtg/legacy-scope/provisional-card-names.txt": "4598b6dddaaef569171064c81b7fb5174bd98d89e04d25bb0871a5d881d5b138",
+    "docs/coverage/c03/backlog.json": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b",
+    "fixtures/powder-keg/windows.json": "490b28bc1bca0391b404753f0a55e2d7cab860f15187b34ad3bb4b19d1f91bae",
+    "tickets/parallel-implementation/selected/card-ca1144c2-49a3-49b4-9085-3094141769ea.md": "e97aa1b8c2f82a1e73e11bcbd740612ca066e438a8dd4af0d3ffc9aab7d6cee4"
+  },
+  "missing_definition_histograms": {
+    "base": {
+      "0": 318,
+      "1": 28,
+      "2": 15,
+      "3": 5,
+      "5": 1,
+      "6": 4,
+      "7": 15,
+      "8": 57,
+      "9": 77,
+      "10": 116,
+      "11": 97,
+      "12": 100,
+      "13": 71,
+      "14": 69,
+      "15": 48,
+      "16": 44,
+      "17": 43,
+      "18": 34,
+      "19": 31,
+      "20": 39,
+      "21": 31,
+      "22": 75,
+      "23": 100,
+      "24": 80,
+      "25": 63,
+      "26": 21,
+      "27": 11,
+      "30": 1,
+      "56": 1
+    },
+    "current": {
+      "0": 322,
+      "1": 24,
+      "2": 15,
+      "3": 5,
+      "5": 1,
+      "6": 4,
+      "7": 15,
+      "8": 57,
+      "9": 77,
+      "10": 116,
+      "11": 97,
+      "12": 100,
+      "13": 71,
+      "14": 69,
+      "15": 48,
+      "16": 44,
+      "17": 43,
+      "18": 34,
+      "19": 31,
+      "20": 39,
+      "21": 31,
+      "22": 75,
+      "23": 100,
+      "24": 80,
+      "25": 63,
+      "26": 21,
+      "27": 11,
+      "30": 1,
+      "56": 1
+    }
+  },
+  "new_definition_complete_variants": {
+    "3cbecc146fe79ce791f208017f65dce881fb38ffe2868d00d66fe88de6adfc71": [
+      "Hogaak Tempo"
+    ],
+    "5ed9296258521789d0641a25ec31f0bd5e02116a8395510ab58250d32b8b3cfa": [
+      "Hogaak Tempo"
+    ],
+    "d7001cf84350c2b8016d1dc5b8ef9956fe8ca94dd51eab44a3f954ad10a8d653": [
+      "Hogaak Tempo"
+    ],
+    "fa43dc388b2d430dc8c4657cf134d4518f2b192d02c330be4b24a0cc5728e5d3": [
+      "Hogaak Tempo"
+    ]
+  },
+  "oracle_source_binding": {
+    "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "object_sha256": "2a65c65c930c3e175cf14a06397ecd8b252299da0325ae2ce23d3defae063a1f",
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "uri": "https://api.scryfall.com/cards/4d9715c2-9036-4ae2-a5b4-1b190d50c963"
+  },
+  "owner_ticket": "tickets/parallel-implementation/selected/card-ca1144c2-49a3-49b4-9085-3094141769ea.md",
+  "qualification_granted": false,
+  "rules_paragraphs_sha256": {
+    "113.7a": "6eafae30a8edc3e7edf339f3ddde24448548b1168c84306e00b01ad4028ffe3d",
+    "115.10": "3df74ae81adc6bda8f6c76425b784c25f38b092571b375c4a77e0f615b1daf4e",
+    "117.1b": "9ceb5210055db9ee05a30eeabbb3cb43de07c25eed322fd0c9efe55c21af64f0",
+    "122.2": "b2bdfbc945b315dba2da24762d18176b6003b5979f00f647c1108b3f47e6f577",
+    "202.3": "022c6c08fa56cc251e7993edbccd91343ae1db9f446e375fac785f3e201947c3",
+    "202.3a": "e83b2c2897acce77ba3447d316e4bfa3fa249a8b195f0484b48b93e06aa6ff67",
+    "202.3b": "df047bbe1b8de995c6031afb7985f90cfc10101c59dc0ee9e12edaccbcfc7732",
+    "202.3e": "20a5360757711758fc4ee25a6b41bfb03ead2b8f979b69bb1550571356d5a9b5",
+    "301.1": "c2ae57427c9081bcf5c40764c6f2b03f78aa073d297cba0096d2519345f65a26",
+    "302.6": "c432b8106e4836fc5d2797943fb8bd6354596ca7a01add481e41986e8bad5a1a",
+    "400.7": "cecd4e29bd49598e6b268456385ca119beff77fc43dac8121de5fcdeb5024e98",
+    "503.1a": "3120cb280ef0dd947fb902ac00b7817ec56306a4720e4287fa2001148fbe0bc2",
+    "602.2": "3274ecd59dfa8c89f87e943323f2137fbb5d6ba4e7049e1cfbfbe51a7cc1ebfe",
+    "603.2b": "796cd7706c8a3422a48ec0e41286e9925a85e383b59003a2046936e96b7016d9",
+    "603.5": "1149438f50a9f8cfb090b3e3192ba4931e2c1a7a221fb46aed934f1139e1e48f",
+    "608.2d": "1d394b507870c30a05e10ce269fa35e735f9b14797fb97cdb6db3d8b185dc504",
+    "608.2h": "4020079ffa4c17c408cd844d206d0c21192cd2e7f207e9c6cfbf887f015d343c",
+    "613.1d": "a35adc2c8389013ba540687337d2dacf287d5328957c3951a39964c09cb7bf03",
+    "614.4": "32e7e97400570af99270348b146c21bb439ca5a56f44f75633a3d6e291a0c1ae",
+    "701.21a": "9c1c1c256c5f768a022aefdcd84e0613e00f9da047ff4c80c3aac9a3e5cc9edc",
+    "701.8a": "8b1e29d305c15856a6bacedfe2ea33dcaa949fddad656aee3ab38a16131d7b0f",
+    "701.8c": "55e13d2c518ef47679dfc17c55bffaca3aed23e718b2bdcf42d936f5d1f3a7f1",
+    "702.11b": "3020195e04ad0b9fe3616ae2774bbd84ba00cde61a25b1545893ae2e1b1e9395",
+    "702.12b": "3c72b30ca93aaaeda1592032e9e16fdae6d266f09237da5c8d9593311e48243c"
+  },
+  "selected_definitions": {
+    "base": 145,
+    "current": 146
+  },
+  "selected_identities": 745
+}

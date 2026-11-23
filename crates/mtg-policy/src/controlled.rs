@@ -706,19 +706,14 @@ impl ControlledPolicy {
         ability: &SacrificeAbility,
         budget: &mut WorkBudget,
     ) -> Result<Option<bool>, String> {
-        let Some(counter) = ability.instructions.iter().find_map(|instruction| {
-            if let Instruction::DestroyNonlandsWithManaValueEqualToSourceCounters {
-                counter, ..
-            } = instruction
-            {
-                Some(counter)
-            } else {
-                None
-            }
-        }) else {
+        let Some((counter, filter)) = ability
+            .instructions
+            .iter()
+            .find_map(Instruction::source_counter_sweep)
+        else {
             return Ok(None);
         };
-        let mana_value = u32::from(source.counters.get(counter).copied().unwrap_or(0));
+        let mana_value = u32::from(source.counters.get(&counter).copied().unwrap_or(0));
         budget.spend(view.state.public_objects.len() as u64)?;
         let mut hits = [0; 2];
         for object in &view.state.public_objects {
@@ -726,8 +721,7 @@ impl ControlledPolicy {
                 && object.id != source.id
                 && view.mana_values.get(&object.id) == Some(&mana_value)
                 && view.characteristics.get(&object.id).is_some_and(|current| {
-                    !current.types.contains(&CardType::Land)
-                        && !current.abilities.contains("Indestructible")
+                    filter.matches(&current.types) && !current.abilities.contains("Indestructible")
                 })
             {
                 hits[object.controller.index()] += 1;

@@ -30,6 +30,13 @@ variants. Whole-card review, production admission, and campaign qualification
 remain open.
 [Silent Gravestone validation](../../docs/coverage/c03/silent-gravestone/REPORT.md)
 
+Powder Keg supplies the last definition for four frozen Hogaak Tempo
+variants from base `b754cd49`. The compiled catalogue covers 146 of 745
+selected identities and brings the definition-complete roster to 322 of
+1,595 variants. Whole-card qualification, production admission, and
+campaign qualification remain open.
+[Powder Keg validation](../../docs/coverage/c03/powder-keg/REPORT.md)
+
 Reverent Silence supplies the last definition for eleven frozen Hogaak Tempo
 variants from base `9ffe615f`. The compiled catalogue covers 145 of 745
 selected identities and brings the definition-complete roster to 318 of 1,595
