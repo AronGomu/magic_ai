@@ -1,10 +1,15 @@
 #!/usr/bin/env bash
-# Execute the same authored windows against archived, unmodified printed cards.
+# Execute the same authored windows against isolated pinned references.
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 engine=${1:?provide forge or xmage}
 out=$(realpath -m "${2:?provide a fresh output directory}")
 class=MagicAiWailTest
+mode=${3:-pristine}
+case "$engine:$mode" in
+    forge:pristine|xmage:pristine|forge:private-keep) ;;
+    *) printf 'Expected pristine mode, or private-keep for Forge\n' >&2; exit 2 ;;
+esac
 case "$engine" in
     forge)
         module=forge-gui-desktop
@@ -68,6 +73,22 @@ git -C "$reference" archive "$pin" >"$scratch/source.tar"
 sha256sum <"$scratch/source.tar" >"$out/archive.sha256"
 tar -xf "$scratch/source.tar" -C "$scratch/source"
 (cd "$scratch/source" && sha256sum "${cards[@]}") >"$out/cards.sha256"
+source_manifest="$out/cards.sha256"
+if [[ $mode == private-keep ]]; then
+    python3 - "$scratch/source/${cards[0]}" <<'PY'
+from pathlib import Path
+import sys
+
+path = Path(sys.argv[1])
+source = path.read_bytes()
+original = b"SVar:DBLook:DB$ Dig | DigNum$ 3 | ChangeValid$ Card | "
+if source.count(original) != 1:
+    raise ValueError("Expected one pinned dig effect")
+path.write_bytes(source.replace(original, original + b"NoReveal$ True | "))
+PY
+    source_manifest="$out/corrected-cards.sha256"
+    (cd "$scratch/source" && sha256sum "${cards[@]}") >"$source_manifest"
+fi
 adapter="$scratch/source/$module/src/test/java/${package//./\/}/$class.java"
 test ! -e "$adapter"
 install -D -m 644 "$out/adapter.java" "$adapter"
@@ -91,7 +112,7 @@ if [[ -n "${original:-}" ]]; then
     original_report="$reports/TEST-org.mage.test.cards.single.lci.$original.xml"
     if [[ -f "$original_report" ]]; then cp "$original_report" "$out/original.xml"; fi
 fi
-(cd "$scratch/source" && sha256sum -c "$out/cards.sha256") >"$out/cards-check.log"
+(cd "$scratch/source" && sha256sum -c "$source_manifest") >"$out/cards-check.log"
 if (( status != 0 )); then exit "$status"; fi
 test -s "$out/adapter.xml"
 classes="$scratch/source/$module/target/test-classes/${package//./\/}"
