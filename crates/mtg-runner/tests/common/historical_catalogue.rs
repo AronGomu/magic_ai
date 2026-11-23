@@ -67,6 +67,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Boggart Trawler",
         "Boggart Bog",
         "Infernal Contract",
+        "Sudden Impact",
         "Witch-Blessed Meadow",
         "Thalia, Guardian of Thraben",
         "Wastes",

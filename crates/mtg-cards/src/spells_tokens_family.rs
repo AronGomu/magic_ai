@@ -123,6 +123,17 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         );
         defs.insert(
+            "Sudden Impact".into(),
+            Definition::Instant {
+                cost: ManaCost {
+                    generic: 3,
+                    required: [0, 0, 0, 1, 0, 0],
+                    ..Default::default()
+                },
+                effect: Effect::DamagePlayerByHandSize,
+            },
+        );
+        defs.insert(
             "Sear".into(),
             Definition::Instant {
                 cost: ManaCost {

@@ -161,3 +161,47 @@ fn sear_deals_four_to_creatures_or_planeswalkers_in_both_seats() {
         }
     }
 }
+
+#[test]
+fn sudden_impact_counts_the_targets_hand_after_a_response() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    for caster in [Player::One, Player::Two] {
+        let opponent = caster.opponent();
+        let mut game = Fixture::new(
+            &defs,
+            &format!("sudden-impact-{caster:?}"),
+            caster,
+            [20; 2],
+            vec![
+                object("Sudden Impact", caster, Hand),
+                object("Mountain", caster, Battlefield),
+                object("Mountain", caster, Battlefield),
+                object("Mountain", caster, Battlefield),
+                object("Mountain", caster, Battlefield),
+                object(BOLT, opponent, Hand),
+                object("Ponder", opponent, Hand),
+                object("Mountain", opponent, Battlefield),
+            ],
+        );
+        assert_eq!(
+            game.query_cast(caster, Id(1)).targets,
+            [Target::Player(Player::One), Target::Player(Player::Two)]
+        );
+        game.act(staged(
+            cast(1, Target::Player(opponent), [0, 0, 0, 4, 0, 0]),
+            (2..=5).map(|id| use_mana(id, Mana::Red)).collect(),
+        ));
+        game.pass();
+        game.act(staged(
+            cast(6, Target::Player(caster), RED),
+            vec![use_mana(8, Mana::Red)],
+        ));
+        game.pair();
+        game.pair();
+        let view = game.view(caster);
+        assert!(view.stack.is_empty());
+        assert_eq!(view.state.life[caster.index()], 17);
+        assert_eq!(view.state.life[opponent.index()], 19);
+        game.replay_to("SUDDEN_IMPACT_EVIDENCE_DIR");
+    }
+}

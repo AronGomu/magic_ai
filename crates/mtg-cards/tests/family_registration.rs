@@ -205,7 +205,7 @@ fn contracted_catalogues_preserve_accepted_p02b_bytes() {
 fn contracted_turn_composition_excludes_damage_fixtures_and_preserves_naming() {
     let turns = mtg_cards::turn_scenario_definitions();
     let damage = mtg_cards::damage_scenario_definitions();
-    assert_eq!(turns.len(), 276);
+    assert_eq!(turns.len(), 277);
     assert!(turns.contains_key("Veil of Summer"));
     assert!(turns["Mystic Sanctuary"].is_nonbasic_land());
     assert_eq!(
@@ -288,6 +288,7 @@ fn contracted_turn_composition_excludes_damage_fixtures_and_preserves_naming() {
         "Boggart Trawler",
         "Boggart Bog",
         "Infernal Contract",
+        "Sudden Impact",
         "Witch-Blessed Meadow",
         "Thalia, Guardian of Thraben",
         "Wastes",

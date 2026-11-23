@@ -326,6 +326,7 @@ pub enum Effect {
         amount: u16,
     },
     /// A modal spell deals the same damage to each of its chosen targets.
+    DamagePlayerByHandSize,
     DamageEachTarget {
         amount: u16,
         maximum_targets: usize,
@@ -3071,6 +3072,14 @@ impl<'a> Game<'a> {
                                     | Effect::CounterNoncreatureUnlessPay { .. } => {
                                         unreachable!("handled by resumable resolution")
                                     }
+                                    Effect::DamagePlayerByHandSize => {
+                                        let Target::Player(player) = target else { unreachable!() };
+                                        let amount = u32::try_from(s.state.objects.values()
+                                            .filter(|object| object.zone == Zone::Hand && object.owner == player)
+                                            .count()).map_err(|_| Error::Capacity)?;
+                                        let source = prevention::Source::spell(self.definitions, s, &resolving_spell);
+                                        deal_damage(self.definitions, s, &source, target, amount)?;
+                                    }
                                     Effect::Damage { amount }
                                     | Effect::DamageEachTarget { amount, .. }
                                     | Effect::DamageCreature { amount } => {
@@ -3835,6 +3844,7 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
                 && !damageable::is_type(definitions, &s.state, id, CardType::Artifact))
         }
         Effect::GiveControlOfPermanent
+        | Effect::DamagePlayerByHandSize
         | Effect::MillTargetThenDraw { .. }
         | Effect::MillTargetAndExileOpponentsGraveyards { .. }
         | Effect::TargetPlayerDiscard { .. }
