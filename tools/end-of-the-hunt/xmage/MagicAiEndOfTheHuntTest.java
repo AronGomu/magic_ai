@@ -6,6 +6,7 @@ import com.google.gson.JsonNull;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import mage.abilities.Ability;
+import mage.abilities.SpellAbility;
 import mage.cards.Card;
 import mage.constants.CardType;
 import mage.constants.Outcome;
@@ -26,11 +27,17 @@ import org.mage.test.player.TestComputerPlayer;
 import org.mage.test.player.TestPlayer;
 import org.mage.test.serverside.base.CardTestPlayerBase;
 
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
-import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 import static org.junit.Assert.*;
 
@@ -62,10 +69,11 @@ public class MagicAiEndOfTheHuntTest extends CardTestPlayerBase {
 
     @Parameterized.Parameters(name = "{0}, seat={2}")
     public static List<Object[]> windows() throws Exception {
-        var rows = new ArrayList<Object[]>();
-        var input = Files.readString(Path.of(System.getProperty(IO + "input")));
+        List<Object[]> rows = new ArrayList<>();
+        String input = new String(Files.readAllBytes(Paths.get(System.getProperty(IO + "input"))),
+                StandardCharsets.UTF_8);
         JsonParser.parseString(input).getAsJsonArray().forEach(entry -> {
-            var row = entry.getAsJsonObject();
+            JsonObject row = entry.getAsJsonObject();
             for (int seat = 0; seat < 2; seat++) rows.add(new Object[] {row.get("name").getAsString(), row, seat});
         });
         return rows;
@@ -93,24 +101,25 @@ public class MagicAiEndOfTheHuntTest extends CardTestPlayerBase {
             assertEquals(1, target.getMinNumberOfTargets());
             assertEquals(1, target.getMaxNumberOfTargets());
             assertNull(chosen);
-            var candidates = target.possibleTargets(getId(), source, game).stream().map(game::getPermanent).toList();
+            List<Permanent> candidates = target.possibleTargets(getId(), source, game).stream()
+                    .map(game::getPermanent).collect(Collectors.toList());
             assertTrue(candidates.stream().allMatch(card -> card.getControllerId().equals(getId())
                     && (card.getCardType(game).contains(CardType.CREATURE)
                         || card.getCardType(game).contains(CardType.PLANESWALKER))));
-            var names = candidates.stream().map(Card::getName).sorted().toList();
+            List<String> names = candidates.stream().map(Card::getName).sorted().collect(Collectors.toList());
             assertEquals(window.get("candidates"), JSON.toJsonTree(names));
-            var permanent = candidates.stream().filter(card -> card.getName().equals(field("selected")))
-                    .findFirst().orElseThrow();
+            Permanent permanent = candidates.stream().filter(card -> card.getName().equals(field("selected")))
+                    .findFirst().orElseThrow(AssertionError::new);
             chosen = permanent.getId();
             chosenStamp = permanent.getZoneChangeCounter(game);
             chosenToken = permanent.isToken();
-            var decision = new JsonObject();
+            JsonObject decision = new JsonObject();
             decision.addProperty("chooser", "opponent");
             decision.add("candidates", JSON.toJsonTree(names));
             decision.addProperty("selected", permanent.getName());
-            var before = window.has("response") ? result.getAsJsonObject("after_response")
+            JsonObject before = window.has("response") ? result.getAsJsonObject("after_response")
                     : result.getAsJsonObject("cast").getAsJsonObject("public");
-            var duringChoice = publicState(game);
+            JsonObject duringChoice = publicState(game);
             // Count the resolving spell as in the last observable stack frame.
             duringChoice.add("stack_size", before.get("stack_size"));
             assertEquals(before, duringChoice);
@@ -130,19 +139,20 @@ public class MagicAiEndOfTheHuntTest extends CardTestPlayerBase {
     }
 
     private JsonObject publicState(Game game) {
-        var seats = List.of(caster, opponent);
-        var state = new JsonObject();
+        List<TestPlayer> seats = Arrays.asList(caster, opponent);
+        JsonObject state = new JsonObject();
         state.add("battlefield", JSON.toJsonTree(seats.stream().map(player ->
                 game.getBattlefield().getAllActivePermanents().stream()
                         .filter(card -> card.getOwnerId().equals(player.getId()))
-                        .map(Card::getName).sorted().toList()).toList()));
+                        .map(Card::getName).sorted().collect(Collectors.toList())).collect(Collectors.toList())));
         state.add("graveyard", JSON.toJsonTree(seats.stream().map(player ->
                 game.getPlayer(player.getId()).getGraveyard().getCards(game).stream()
-                        .map(Card::getName).sorted().toList()).toList()));
+                        .map(Card::getName).sorted().collect(Collectors.toList())).collect(Collectors.toList())));
         state.add("exile", JSON.toJsonTree(seats.stream().map(player ->
                 game.getExile().getCardsOwned(game, player.getId()).stream()
-                        .map(Card::getName).sorted().toList()).toList()));
-        state.add("life", JSON.toJsonTree(seats.stream().map(player -> game.getPlayer(player.getId()).getLife()).toList()));
+                        .map(Card::getName).sorted().collect(Collectors.toList())).collect(Collectors.toList())));
+        state.add("life", JSON.toJsonTree(seats.stream().map(player -> game.getPlayer(player.getId()).getLife())
+                .collect(Collectors.toList())));
         state.addProperty("stack_size", game.getStack().size());
         return state;
     }
@@ -155,13 +165,13 @@ public class MagicAiEndOfTheHuntTest extends CardTestPlayerBase {
         if (game.getTurnNum() != 1 || game.getTurnStepType() != MAIN
                 || !window.has("response") || !result.has("cast") || result.has("after_response")) return;
         if (!(game.getStack().getFirstOrNull() instanceof Spell)) return;
-        var spell = (Spell) game.getStack().getFirstOrNull();
+        Spell spell = (Spell) game.getStack().getFirstOrNull();
         if (game.getStack().size() == 2 && field("response").equals(spell.getName())) {
             assertEquals(opponent.getId(), spell.getControllerId());
             sawResponse = true;
         }
         if (sawResponse && game.getStack().size() == 1 && handId.equals(spell.getSourceId())) {
-            var ability = spell.getSpellAbility();
+            SpellAbility ability = spell.getSpellAbility();
             assertEquals(!hexproofResponse(), ability.getTargets().get(0).isLegal(ability, game));
             result.add("after_response", publicState(game));
         }
@@ -192,7 +202,7 @@ public class MagicAiEndOfTheHuntTest extends CardTestPlayerBase {
             addCard(Zone.HAND, opponent, field("response"));
             addCard(Zone.BATTLEFIELD, opponent, hexproofResponse() ? "Forest" : "Mountain");
         }
-        var preserved = new java.util.LinkedHashMap<UUID, Integer>();
+        Map<UUID, Integer> preserved = new LinkedHashMap<>();
         runCode("observe printed targeting and starting state", 1, MAIN, caster, (info, player, game) -> {
             if (window.getAsJsonArray("battlefield").contains(JSON.toJsonTree("Fish Token"))) {
                 assertTrue(new FishToken().putOntoBattlefield(1, game, null, opponent.getId()));
@@ -207,12 +217,12 @@ public class MagicAiEndOfTheHuntTest extends CardTestPlayerBase {
             for (Card card : game.getExile().getCardsOwned(game, opponent.getId())) {
                 preserved.put(card.getId(), card.getZoneChangeCounter(game));
             }
-            var hand = player.getHand().getCards(game).stream().filter(card -> CARD.equals(card.getName()))
-                    .findFirst().orElseThrow();
+            Card hand = player.getHand().getCards(game).stream().filter(card -> CARD.equals(card.getName()))
+                    .findFirst().orElseThrow(AssertionError::new);
             handId = hand.getId();
             handStamp = hand.getZoneChangeCounter(game);
             assertTrue(hand.getCardType(game).contains(CardType.SORCERY));
-            var ability = hand.getSpellAbility();
+            SpellAbility ability = hand.getSpellAbility();
             ability.setControllerId(caster.getId());
             assertEquals(1, ability.getTargets().size());
             Target target = ability.getTargets().get(0);
@@ -220,33 +230,33 @@ public class MagicAiEndOfTheHuntTest extends CardTestPlayerBase {
             assertFalse(target.isNotTarget());
             assertEquals(1, target.getMinNumberOfTargets());
             assertEquals(1, target.getMaxNumberOfTargets());
-            assertEquals(java.util.Set.of(opponent.getId()), target.possibleTargets(caster.getId(), ability, game));
-            var initial = new JsonObject();
+            assertEquals(Collections.singleton(opponent.getId()), target.possibleTargets(caster.getId(), ability, game));
+            JsonObject initial = new JsonObject();
             initial.add("public", publicState(game));
             initial.addProperty("mana_value", hand.getManaValue());
-            initial.add("target_options", JSON.toJsonTree(List.of("opponent")));
-            initial.add("target_count", JSON.toJsonTree(List.of(target.getMinNumberOfTargets(), target.getMaxNumberOfTargets())));
+            initial.add("target_options", JSON.toJsonTree(Collections.singletonList("opponent")));
+            initial.add("target_count", JSON.toJsonTree(Arrays.asList(target.getMinNumberOfTargets(), target.getMaxNumberOfTargets())));
             result.add("initial", initial);
         });
         castSpell(1, MAIN, caster, CARD, opponent);
         runCode("observe the announced target and payment", 1, MAIN, caster, (info, player, game) -> {
             assertEquals(1, game.getStack().size());
-            var spell = (Spell) game.getStack().peek();
+            Spell spell = (Spell) game.getStack().peek();
             assertEquals(caster.getId(), spell.getControllerId());
             assertEquals(handId, spell.getSourceId());
             stackStamp = game.getState().getZoneChangeCounter(handId);
             assertNotEquals(handStamp, stackStamp);
             assertTrue(spell.getCardType(game).contains(CardType.SORCERY));
             assertTrue(spell.getColor(game).isBlack() && spell.getColor(game).getColorCount() == 1);
-            var ability = spell.getSpellAbility();
+            SpellAbility ability = spell.getSpellAbility();
             assertEquals(1, ability.getTargets().size());
-            var target = ability.getTargets().get(0);
-            assertEquals(List.of(opponent.getId()), target.getTargets());
+            Target target = ability.getTargets().get(0);
+            assertEquals(Collections.singletonList(opponent.getId()), target.getTargets());
             assertTrue(target.isLegal(ability, game));
             assertTrue(game.getBattlefield().getAllActivePermanents().stream()
                     .filter(card -> card.getControllerId().equals(caster.getId()) && card.isLand(game))
                     .allMatch(Permanent::isTapped));
-            var cast = new JsonObject();
+            JsonObject cast = new JsonObject();
             cast.addProperty("target", "opponent");
             cast.addProperty("mana_value", spell.getManaValue());
             cast.addProperty("mana_paid", spell.getStackAbility().getManaCostsToPay().getPayment().count());
@@ -282,7 +292,8 @@ public class MagicAiEndOfTheHuntTest extends CardTestPlayerBase {
         }
         preserved.forEach((id, stamp) -> assertEquals(stamp.intValue(), game.getState().getZoneChangeCounter(id)));
         result.add("final", publicState(game));
-        Files.writeString(Path.of(System.getProperty(IO + "output"),
-                field("name") + (seat == 0 ? "-One.json" : "-Two.json")), JSON.toJson(result));
+        Files.write(Paths.get(System.getProperty(IO + "output"),
+                field("name") + (seat == 0 ? "-One.json" : "-Two.json")),
+                JSON.toJson(result).getBytes(StandardCharsets.UTF_8));
     }
 }
