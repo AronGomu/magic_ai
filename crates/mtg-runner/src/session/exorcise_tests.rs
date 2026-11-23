@@ -130,3 +130,70 @@ fn celestial_purge_exiles_black_or_red_permanents_in_both_seats() {
         }
     }
 }
+
+#[test]
+fn path_to_exile_offers_the_creatures_controller_a_tapped_basic_in_both_seats() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    for caster in [Player::One, Player::Two] {
+        let controller = caster.opponent();
+        for search in [false, true] {
+            let mut game = Fixture::new(
+                &defs,
+                &format!("path-to-exile-{caster:?}-search-{search}"),
+                caster,
+                [20; 2],
+                vec![
+                    object("Path to Exile", caster, Hand),
+                    object("Plains", caster, Battlefield),
+                    object("Grizzly Bears", controller, Battlefield),
+                    object("Forest", controller, Library),
+                    object("Tropical Island", controller, Library),
+                ],
+            );
+            game.act(staged(
+                cast(1, Target::Object(Id(3)), [1, 0, 0, 0, 0, 0]),
+                vec![use_mana(2, Mana::White)],
+            ));
+            game.pair();
+            assert_eq!(public(&game.view(caster), "Grizzly Bears", Exile), 1);
+            assert!(matches!(game.0.observe(controller).unwrap().prompt,
+                Some(Prompt::Resolution(ResolutionPrompt::MaySearchLand { actor })) if actor == controller));
+            assert!(game.0.observe(caster).unwrap().prompt.is_none());
+            game.act(Action::Resolve {
+                choice: ResolutionChoice::MaySearchLand { search },
+            });
+            if search {
+                let Some(Prompt::Resolution(ResolutionPrompt::SearchLand { cards, .. })) =
+                    game.0.observe(controller).unwrap().prompt
+                else {
+                    panic!("expected basic-land search");
+                };
+                assert_eq!(cards.len(), 1);
+                assert_eq!(cards[0].card, "Forest");
+                game.act(Action::Resolve {
+                    choice: ResolutionChoice::SearchLand {
+                        card: Some(cards[0].id),
+                    },
+                });
+            }
+            let view = game.view(caster);
+            assert!(view.stack.is_empty());
+            assert_eq!(
+                view.state.library_sizes[controller.index()],
+                if search { 1 } else { 2 }
+            );
+            assert_eq!(public(&view, "Forest", Battlefield), usize::from(search));
+            if search {
+                let forest = view
+                    .state
+                    .public_objects
+                    .iter()
+                    .find(|object| object.card == "Forest")
+                    .unwrap();
+                assert!(forest.tapped);
+                assert_eq!(forest.controller, controller);
+            }
+            game.replay_to("PATH_TO_EXILE_EVIDENCE_DIR");
+        }
+    }
+}

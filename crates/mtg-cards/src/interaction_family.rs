@@ -876,6 +876,16 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
         defs.mark_spell_uncounterable("Abrupt Decay")
             .expect("registered instant");
         defs.insert(
+            "Path to Exile".into(),
+            Definition::Instant {
+                cost: ManaCost {
+                    required: [1, 0, 0, 0, 0, 0],
+                    ..Default::default()
+                },
+                effect: Effect::ExileCreatureThenMaySearchBasicLand,
+            },
+        );
+        defs.insert(
             "Celestial Purge".into(),
             Definition::Instant {
                 cost: ManaCost {

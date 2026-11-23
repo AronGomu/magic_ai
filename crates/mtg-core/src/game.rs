@@ -420,6 +420,7 @@ pub enum Effect {
     ExileArtifactEnchantmentOrLargeCreature {
         minimum_power: i32,
     },
+    ExileCreatureThenMaySearchBasicLand,
     ExileCreatureAndGainLife,
     ReturnPermanentWithTypes {
         types: BTreeSet<CardType>,
@@ -3316,6 +3317,21 @@ impl<'a> Game<'a> {
                                         };
                                         zones::move_object(self.definitions, s, id, Zone::Exile)?;
                                     }
+                                    Effect::ExileCreatureThenMaySearchBasicLand => {
+                                        let Target::Object(id) = target else {
+                                            unreachable!()
+                                        };
+                                        let controller = s.state.objects[&id].controller;
+                                        zones::move_object(self.definitions, s, id, Zone::Exile)?;
+                                        return resolution::begin(
+                                            self.definitions,
+                                            s,
+                                            resolving_spell,
+                                            vec![Instruction::MaySearchBasicLandTapped {
+                                                player: controller,
+                                            }],
+                                        );
+                                    }
                                     Effect::ExileCreatureAndGainLife => {
                                         let Target::Object(id) = target else {
                                             unreachable!()
@@ -3860,6 +3876,7 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
         | Effect::DestroyCreatureByManaValue { .. }
         | Effect::ExchangeControlOrSacrificeSource
         | Effect::DamageCreature { .. }
+        | Effect::ExileCreatureThenMaySearchBasicLand
         | Effect::ExileCreatureAndGainLife => {
             matches!(target, Target::Object(id)
             if creature_stats(definitions, &s.state, id).is_some())

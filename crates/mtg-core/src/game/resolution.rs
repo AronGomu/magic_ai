@@ -402,6 +402,9 @@ pub enum Instruction {
     DestroyPermanent {
         target: ObjectId,
     },
+    MaySearchBasicLandTapped {
+        player: Player,
+    },
     MaySearchLand {
         player: Player,
         types: BTreeSet<BasicLandType>,
@@ -1013,11 +1016,15 @@ enum Pending {
     MaySearchLand {
         player: Player,
         types: BTreeSet<BasicLandType>,
+        #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+        basic_tapped: bool,
     },
     SearchLand {
         types: BTreeSet<BasicLandType>,
         #[serde(default, skip_serializing_if = "std::ops::Not::not")]
         basic_only: bool,
+        #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+        tapped: bool,
         // An explicit searcher also means this search owns its subsequent
         // shuffle. Older fetch abilities carry a separate Shuffle instruction.
         #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -1538,6 +1545,7 @@ impl<'a> Game<'a> {
                 types,
                 basic_only,
                 searcher,
+                ..
             } => {
                 let player = searcher.unwrap_or(r.spell.controller);
                 let window = self.snapshot.turn.as_ref().ok_or(Error::Timing)?.libraries
@@ -3021,6 +3029,7 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                     Some(Pending::SearchLand {
                         types,
                         basic_only,
+                        tapped: false,
                         searcher: None,
                     })
                 }
@@ -3030,8 +3039,18 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                 None
             }
             Some(Instruction::MaySearchLand { player, types }) => {
-                (library_search::limit(defs, s, player) > 0)
-                    .then_some(Pending::MaySearchLand { player, types })
+                (library_search::limit(defs, s, player) > 0).then_some(Pending::MaySearchLand {
+                    player,
+                    types,
+                    basic_tapped: false,
+                })
+            }
+            Some(Instruction::MaySearchBasicLandTapped { player }) => {
+                (library_search::limit(defs, s, player) > 0).then_some(Pending::MaySearchLand {
+                    player,
+                    types: BTreeSet::new(),
+                    basic_tapped: true,
+                })
             }
             Some(Instruction::Shuffle) => {
                 shuffle_library(s, actor)?;
@@ -3679,17 +3698,23 @@ pub(super) fn choose(
             zones::move_object(defs, s, *permanent, Zone::Exile)?;
         }
         (
-            Pending::MaySearchLand { player, types },
+            Pending::MaySearchLand {
+                player,
+                types,
+                basic_tapped,
+            },
             ResolutionChoice::MaySearchLand { search: true },
         ) => {
             let player = *player;
             let types = types.clone();
+            let basic_tapped = *basic_tapped;
             let chooser = library_search::chooser(defs, s, player);
             let r = s.resolving.as_mut().unwrap();
             r.search_chooser = chooser;
             r.pending = Some(Pending::SearchLand {
                 types,
-                basic_only: false,
+                basic_only: basic_tapped,
+                tapped: basic_tapped,
                 searcher: Some(player),
             });
             return Ok(());
@@ -3699,6 +3724,7 @@ pub(super) fn choose(
             Pending::SearchLand {
                 types,
                 basic_only,
+                tapped,
                 searcher,
             },
             ResolutionChoice::SearchLand { card },
@@ -3715,6 +3741,8 @@ pub(super) fn choose(
                 }
                 if let Some(beneficiary) = library_search::exile_beneficiary(defs, s, player) {
                     library_search::exile_found_card(defs, s, *id, beneficiary)?;
+                } else if *tapped {
+                    entries::enter_tapped_and_attacking(defs, s, *id, None)?;
                 } else {
                     triggers::enter_battlefield(defs, s, *id)?;
                 }
