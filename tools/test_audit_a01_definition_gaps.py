@@ -1,0 +1,33 @@
+import unittest
+
+from audit_a01_definition_gaps import audit
+
+
+class DefinitionGapAuditTests(unittest.TestCase):
+    def test_front_face_registration_counts_and_sideboard_gaps_remain_visible(self):
+        pool = {
+            "matrix": {
+                "split": {"name": "Front // Back", "faces": [{"name": "Front"}, {"name": "Back"}]},
+                "side": {"name": "Side", "faces": []},
+            },
+            "selected_card_ids": ["split", "side"],
+            "variants": {
+                "complete": {"main": {"split": 1}, "sideboard": {}},
+                "gap": {"main": {"split": 1}, "sideboard": {"side": 1}},
+            },
+        }
+        admission = {
+            key: {"resolved": deck, "play_accepted": False}
+            for key, deck in pool["variants"].items()
+        }
+        result = audit(pool, admission, {"Front"})
+        self.assertEqual(result["selected_with_definitions"], 1)
+        self.assertEqual(result["variants_by_missing_definition_count"], {0: 1, 1: 1})
+        self.assertEqual(result["frozen_admission_accepted_variants"], 0)
+        self.assertEqual(result["single_definition_gaps"], [
+            {"identity": "side", "name": "Side", "variants": ["gap"]},
+        ])
+
+        admission["gap"]["resolved"] = pool["variants"]["complete"]
+        with self.assertRaisesRegex(ValueError, "differs from the admission inventory"):
+            audit(pool, admission, {"Front"})
