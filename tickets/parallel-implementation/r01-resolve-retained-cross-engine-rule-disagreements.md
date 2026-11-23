@@ -137,5 +137,13 @@ post-resolution differences in all four comparisons. The Rust result is
 the rules expectation for these windows. Reference correction and fresh
 native regression execution remain open.
 
+At Forge pin `75a77f431f`, the card script puts the choice on the
+damage trigger. Its mill effect therefore runs without the `Optional`
+parameter that enables the library-size check. At XMage pin
+`688ee53a9a`, the triggered effect calls `millCards` unconditionally
+after trigger confirmation. Its `optional` field controls the later
+recovery choice. Both paths reach milling without checking the optional
+mill's full amount against the remaining library.
+
 [Archived comparison](../../docs/coverage/c03/barrowgoyf/comparison.json) ·
 [Pinned rules](../../data/rules/MagicCompRules-20261106.txt#L3420)
