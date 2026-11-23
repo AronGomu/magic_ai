@@ -6,6 +6,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import subprocess
 import sys
 from xml.etree import ElementTree
 
@@ -174,7 +175,13 @@ def differences(rust, native, path=''):
 
 def compare(rust, forge, xmage):
     names = {f'{window["name"]}-{seat}' for window in read(WINDOWS) for seat in SEATS}
-    project = (rust / 'project.revision').read_bytes()
+    def revision(run):
+        commit, tree = (run / 'project.revision').read_text().splitlines()
+        actual = subprocess.check_output(['git', 'rev-parse', f'{commit}^{{tree}}'], text=True)
+        assert tree == actual.strip()
+        return commit
+
+    rust_commit = revision(rust)
     assert not (rust / 'project-source.status').read_bytes()
     rust_states = {path.stem: read(path) for path in (rust / 'projections').glob('*.json')}
     assert rust_states.keys() == names
@@ -182,7 +189,13 @@ def compare(rust, forge, xmage):
     for engine, run in [('forge', forge), ('xmage', xmage)]:
         pin = read(PINS)[engine]['revision']
         assert (run / 'exit').read_text().strip() == '0'
-        assert (run / 'project.revision').read_bytes() == project
+        native_commit = revision(run)
+        # A native-only adapter correction can be compared with retained Rust
+        # output when the tracked engine, definitions and fixture are identical.
+        subprocess.run([
+            'git', 'diff', '--exit-code', rust_commit, native_commit, '--',
+            'crates', 'data', 'fixtures', 'Cargo.toml', 'Cargo.lock',
+        ], check=True, capture_output=True)
         assert not (run / 'project-source.status').read_bytes()
         assert (run / 'revision').read_text().strip() == pin
         assert sha(run / 'input.json') == sha(ROOT / WINDOWS)
@@ -201,6 +214,8 @@ def compare(rust, forge, xmage):
         delta = {name: differences(rust_states[name], native[name]) for name in sorted(names)}
         result[engine] = {
             'pin': pin,
+            'rust_project_revision': rust_commit,
+            'native_project_revision': native_commit,
             'authored_windows': len(names),
             'unchanged_originals_passed': sorted(f"{c.get('classname')}#{c.get('name')}" for c in originals),
             'exact_matches': [name for name, changes in delta.items() if not changes],

@@ -105,8 +105,9 @@ public class MagicAiPlagueEngineerTest extends CardTestPlayerBase {
         }
     }
 
-    private void script(JsonObject step) {
+    private void script(JsonObject step, boolean afterResolution) {
         TestPlayer actor = players.get(number(step, "player"));
+        if (afterResolution) waitStackResolved(1, MAIN, actor);
         String name = step.get("spell").getAsString();
         JsonObject target = step.getAsJsonObject("target");
         Map<UUID, Integer> handStamps = new HashMap<>();
@@ -202,7 +203,12 @@ public class MagicAiPlagueEngineerTest extends CardTestPlayerBase {
         addCard(Zone.HAND, other, "Ponder");
         runCode("observe starting battlefield", 1, MAIN, first,
                 (info, player, game) -> projection.add("initial", board(game)));
-        window.getAsJsonArray("casts").forEach(step -> script(step.getAsJsonObject()));
+        boolean afterResolution = false;
+        for (com.google.gson.JsonElement entry : window.getAsJsonArray("casts")) {
+            JsonObject step = entry.getAsJsonObject();
+            script(step, afterResolution);
+            afterResolution = !step.has("hold") || !step.get("hold").getAsBoolean();
+        }
         setStrictChooseMode(true);
         setStopAt(1, PhaseStep.BEGIN_COMBAT);
         execute();
