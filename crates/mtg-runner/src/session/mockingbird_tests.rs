@@ -8,7 +8,6 @@ const THOPTER: &str = "Ornithopter";
 const DELVER: &str = "Delver of Secrets";
 const SUPPLIER: &str = "Stitcher's Supplier";
 const VOIDWALKER: &str = "Dauthi Voidwalker";
-const SPHERE: &str = "Sphere of Resistance";
 const MEDALLION: &str = "Sapphire Medallion";
 const SEATS: [Player; 2] = [Player::One, Player::Two];
 const WINDOWS: &str = "fixtures/mockingbird/windows.json";
