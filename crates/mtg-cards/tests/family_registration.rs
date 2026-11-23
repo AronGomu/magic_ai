@@ -205,7 +205,7 @@ fn contracted_catalogues_preserve_accepted_p02b_bytes() {
 fn contracted_turn_composition_excludes_damage_fixtures_and_preserves_naming() {
     let turns = mtg_cards::turn_scenario_definitions();
     let damage = mtg_cards::damage_scenario_definitions();
-    assert_eq!(turns.len(), 280);
+    assert_eq!(turns.len(), 281);
     assert!(turns.contains_key("Veil of Summer"));
     assert!(turns["Mystic Sanctuary"].is_nonbasic_land());
     assert_eq!(
@@ -292,6 +292,7 @@ fn contracted_turn_composition_excludes_damage_fixtures_and_preserves_naming() {
         "Weather the Storm",
         "Empty the Warrens",
         "Grapeshot",
+        "Tendrils of Agony",
         "Witch-Blessed Meadow",
         "Thalia, Guardian of Thraben",
         "Wastes",

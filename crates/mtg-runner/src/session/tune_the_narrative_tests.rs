@@ -217,3 +217,57 @@ fn red_storm_spells_copy_tokens_or_retarget_damage_in_both_seats() {
         }
     }
 }
+
+#[test]
+fn tendrils_of_agony_retargets_a_copy_and_drains_life_in_both_seats() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    for caster in [Player::One, Player::Two] {
+        let opponent = caster.opponent();
+        let mut game = Fixture::new(
+            &defs,
+            &format!("tendrils-of-agony-{caster:?}"),
+            caster,
+            [20; 2],
+            vec![
+                object("Tendrils of Agony", caster, Hand),
+                object(BOLT, caster, Hand),
+                object("Mountain", caster, Battlefield),
+                object("Swamp", caster, Battlefield),
+                object("Swamp", caster, Battlefield),
+                object("Swamp", caster, Battlefield),
+                object("Swamp", caster, Battlefield),
+            ],
+        );
+        game.act(staged(
+            cast(2, Target::Player(opponent), RED),
+            vec![use_mana(3, Mana::Red)],
+        ));
+        game.pair();
+        assert_eq!(
+            game.query_cast(caster, Id(1)).targets,
+            [Target::Player(Player::One), Target::Player(Player::Two)]
+        );
+        game.act(staged(
+            cast(1, Target::Player(opponent), [0, 0, 4, 0, 0, 0]),
+            (4..=7).map(|id| use_mana(id, Mana::Black)).collect(),
+        ));
+        game.pair();
+        game.act(Action::Resolve {
+            choice: ResolutionChoice::CopyTarget {
+                target: Some(Target::Player(caster)),
+            },
+        });
+        assert_eq!(game.view(caster).stack.len(), 2);
+        game.pair();
+        let view = game.view(caster);
+        assert_eq!(view.state.life[caster.index()], 20);
+        assert_eq!(view.state.life[opponent.index()], 17);
+        game.pair();
+        let view = game.view(caster);
+        assert!(view.stack.is_empty());
+        assert_eq!(view.state.life[caster.index()], 22);
+        assert_eq!(view.state.life[opponent.index()], 15);
+        assert_eq!(public(&view, "Tendrils of Agony", Graveyard), 1);
+        game.replay_to("TENDRILS_EVIDENCE_DIR");
+    }
+}

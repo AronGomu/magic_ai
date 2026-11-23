@@ -71,6 +71,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Weather the Storm",
         "Empty the Warrens",
         "Grapeshot",
+        "Tendrils of Agony",
         "Witch-Blessed Meadow",
         "Thalia, Guardian of Thraben",
         "Wastes",

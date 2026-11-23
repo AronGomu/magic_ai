@@ -138,6 +138,18 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         );
         defs.insert(
+            "Tendrils of Agony".into(),
+            Definition::TargetedStormSpell {
+                cost: ManaCost {
+                    generic: 2,
+                    required: [0, 0, 2, 0, 0, 0],
+                    ..Default::default()
+                },
+                timing: SpellTiming::Sorcery,
+                effect: Effect::DrainPlayer { amount: 2 },
+            },
+        );
+        defs.insert(
             "Grapeshot".into(),
             Definition::TargetedStormSpell {
                 cost: ManaCost {
