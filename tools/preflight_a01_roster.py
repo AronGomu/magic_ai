@@ -41,10 +41,14 @@ def main():
     }
 
     results = {}
+    blocked = {}
     with TemporaryDirectory() as directory:
         config_path = Path(directory) / "config.json"
         for identity, variant in sorted(pool["variants"].items()):
-            if any(resolved[card] is None for card in variant["main"].keys() | variant["sideboard"].keys()):
+            members = variant["main"].keys() | variant["sideboard"].keys()
+            missing = sorted(card for card in members if resolved[card] is None)
+            if missing:
+                blocked[identity] = missing
                 continue
             deck = {
                 zone: {resolved[card]: count for card, count in variant[zone].items()}
@@ -83,12 +87,13 @@ def main():
         "runner_sha256": runner_hash,
         "input_sha256": input_hashes,
         "definition_complete_variants": len(results),
+        "variants_blocked_by_missing_definitions": blocked,
         "variants": results,
     }
     if catalogue:
         report["catalogue_sha256"] = catalogue_hash
     print(json.dumps(report, indent=2))
-    return int(any(row["exit"] != 0 for row in results.values()))
+    return int(bool(catalogue and blocked) or any(row["exit"] != 0 for row in results.values()))
 
 
 if __name__ == "__main__":
