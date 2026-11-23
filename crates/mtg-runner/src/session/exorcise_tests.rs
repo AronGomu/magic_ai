@@ -90,3 +90,43 @@ fn exorcise_rechecks_power_after_dismember() {
         game.replay_to("EXORCISE_EVIDENCE_DIR");
     }
 }
+
+#[test]
+fn celestial_purge_exiles_black_or_red_permanents_in_both_seats() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    for caster in [Player::One, Player::Two] {
+        let opponent = caster.opponent();
+        for (target, removed) in [(Id(4), "Blood Moon"), (Id(5), "Baleful Strix")] {
+            let mut game = Fixture::new(
+                &defs,
+                &format!("celestial-purge-{caster:?}-{}", target.0),
+                opponent,
+                [20; 2],
+                vec![
+                    object("Celestial Purge", caster, Hand),
+                    object("Plains", caster, Battlefield),
+                    object("Plains", caster, Battlefield),
+                    object("Blood Moon", opponent, Battlefield),
+                    object("Baleful Strix", opponent, Battlefield),
+                    object("Torpor Orb", opponent, Battlefield),
+                    object("Grizzly Bears", opponent, Battlefield),
+                ],
+            );
+            game.pass();
+            assert_eq!(
+                game.query_cast(caster, Id(1)).targets,
+                [Id(4), Id(5)].map(Target::Object)
+            );
+            game.act(staged(
+                cast(1, Target::Object(target), [2, 0, 0, 0, 0, 0]),
+                vec![use_mana(2, Mana::White), use_mana(3, Mana::White)],
+            ));
+            game.pair();
+            let view = game.view(caster);
+            assert!(view.stack.is_empty());
+            assert_eq!(public(&view, removed, Exile), 1);
+            assert_eq!(public(&view, "Celestial Purge", Graveyard), 1);
+            game.replay_to("CELESTIAL_PURGE_EVIDENCE_DIR");
+        }
+    }
+}

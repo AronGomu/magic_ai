@@ -414,6 +414,9 @@ pub enum Effect {
     ReplaceDamageUntilEndOfTurn {
         kind: DamageReplacementKind,
     },
+    ExilePermanentOfAnyColor {
+        colors: BTreeSet<Color>,
+    },
     ExileArtifactEnchantmentOrLargeCreature {
         minimum_power: i32,
     },
@@ -3306,7 +3309,8 @@ impl<'a> Game<'a> {
                                             }],
                                         );
                                     }
-                                    Effect::ExileArtifactEnchantmentOrLargeCreature { .. } => {
+                                    Effect::ExilePermanentOfAnyColor { .. }
+                                    | Effect::ExileArtifactEnchantmentOrLargeCreature { .. } => {
                                         let Target::Object(id) = target else {
                                             unreachable!()
                                         };
@@ -3874,6 +3878,9 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
         Effect::DestroyNonbasicLand => matches!(target, Target::Object(id)
             if s.state.objects.get(&id).is_some_and(|o| o.zone == Zone::Battlefield
                 && continuous::nonbasic(definitions,&s.state,o.id))),
+        Effect::ExilePermanentOfAnyColor { colors } => matches!(target, Target::Object(id)
+            if s.state.objects.get(&id).is_some_and(|object| object.zone == Zone::Battlefield)
+                && !colors.is_disjoint(&continuous::colors(definitions, &s.state, id))),
         Effect::ExileArtifactEnchantmentOrLargeCreature { minimum_power } => {
             matches!(target, Target::Object(id)
                 if destruction::artifact_or_enchantment(definitions, &s.state, id)

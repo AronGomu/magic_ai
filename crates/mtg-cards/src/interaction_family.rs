@@ -876,6 +876,19 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
         defs.mark_spell_uncounterable("Abrupt Decay")
             .expect("registered instant");
         defs.insert(
+            "Celestial Purge".into(),
+            Definition::Instant {
+                cost: ManaCost {
+                    generic: 1,
+                    required: [1, 0, 0, 0, 0, 0],
+                    ..Default::default()
+                },
+                effect: Effect::ExilePermanentOfAnyColor {
+                    colors: [Color::Black, Color::Red].into(),
+                },
+            },
+        );
+        defs.insert(
             "Exorcise".into(),
             Definition::TargetedSpell {
                 cost: ManaCost {
