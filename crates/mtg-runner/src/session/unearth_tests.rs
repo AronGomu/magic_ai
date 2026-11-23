@@ -69,3 +69,63 @@ fn unearth_reanimates_or_cycles_and_respects_cage_in_both_seats() {
         }
     }
 }
+
+#[test]
+fn reanimate_uses_graveyard_mana_value_and_caster_control() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    for actor in [Player::One, Player::Two] {
+        let opponent = actor.opponent();
+        for cage in [false, true] {
+            let mut objects = vec![
+                object("Reanimate", actor, Hand),
+                object("Swamp", actor, Battlefield),
+                object("Baleful Strix", opponent, Graveyard),
+                object("Island", actor, Library),
+            ];
+            if cage {
+                objects.push(object("Grafdigger's Cage", opponent, Battlefield));
+            }
+            let mut game = Fixture::new(
+                &defs,
+                &format!("reanimate-{actor:?}-cage-{cage}"),
+                actor,
+                [20; 2],
+                objects,
+            );
+            assert_eq!(
+                game.query_cast(actor, Id(1)).targets,
+                [Target::Object(Id(3))]
+            );
+            game.act(staged(
+                cast(1, Target::Object(Id(3)), [0, 0, 1, 0, 0, 0]),
+                vec![use_mana(2, Mana::Black)],
+            ));
+            game.pair();
+            let view = game.view(actor);
+            assert_eq!(view.state.life[actor.index()], 18);
+            assert_eq!(view.state.life[opponent.index()], 20);
+            let strix = view
+                .state
+                .public_objects
+                .iter()
+                .find(|entry| entry.card == "Baleful Strix")
+                .unwrap();
+            assert_eq!(strix.owner, opponent);
+            if cage {
+                assert_eq!(strix.zone, Graveyard);
+                assert!(view.stack.is_empty());
+            } else {
+                assert_eq!(strix.zone, Battlefield);
+                assert_eq!(strix.controller, actor);
+                assert_ne!(strix.id, Id(3));
+                assert_eq!(view.stack[0].controller, actor);
+                game.pair();
+            }
+            assert_eq!(
+                game.view(actor).state.library_sizes[actor.index()],
+                usize::from(cage)
+            );
+            game.replay_to("REANIMATE_EVIDENCE_DIR");
+        }
+    }
+}

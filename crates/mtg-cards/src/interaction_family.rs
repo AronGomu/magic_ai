@@ -734,6 +734,17 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         );
         defs.insert(
+            "Reanimate".into(),
+            Definition::TargetedSpell {
+                cost: ManaCost {
+                    required: [0, 0, 1, 0, 0, 0],
+                    ..Default::default()
+                },
+                timing: SpellTiming::Sorcery,
+                effect: Effect::ReanimateCreatureAndLoseLife,
+            },
+        );
+        defs.insert(
             "Unearth".into(),
             Definition::TargetedSpell {
                 cost: ManaCost {

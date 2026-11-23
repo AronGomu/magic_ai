@@ -164,7 +164,7 @@ pub(super) fn enter_batch(
     s: &mut Snapshot,
     ids: &[ObjectId],
 ) -> Result<Vec<ObjectId>, Error> {
-    enter_cards(defs, s, ids, &BTreeMap::new(), None)
+    enter_cards(defs, s, ids, &BTreeMap::new(), None, None)
 }
 
 pub(super) fn enter_modified_batch(
@@ -173,7 +173,14 @@ pub(super) fn enter_modified_batch(
     ids: &[ObjectId],
     modification: &EntryModification,
 ) -> Result<(), Error> {
-    enter_cards(defs, s, ids, &BTreeMap::new(), Some(modification))?;
+    enter_cards(
+        defs,
+        s,
+        ids,
+        &BTreeMap::new(),
+        Some(modification.controller),
+        Some(modification),
+    )?;
     Ok(())
 }
 
@@ -183,7 +190,17 @@ pub(super) fn enter_named(
     id: ObjectId,
     name: String,
 ) -> Result<(), Error> {
-    enter_cards(defs, s, &[id], &BTreeMap::from([(id, name)]), None)?;
+    enter_cards(defs, s, &[id], &BTreeMap::from([(id, name)]), None, None)?;
+    Ok(())
+}
+
+pub(super) fn enter_under_control(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    id: ObjectId,
+    controller: Player,
+) -> Result<(), Error> {
+    enter_cards(defs, s, &[id], &BTreeMap::new(), Some(controller), None)?;
     Ok(())
 }
 
@@ -192,6 +209,7 @@ fn enter_cards(
     s: &mut Snapshot,
     ids: &[ObjectId],
     names: &BTreeMap<ObjectId, String>,
+    controller: Option<Player>,
     modification: Option<&EntryModification>,
 ) -> Result<Vec<ObjectId>, Error> {
     let mut seen = BTreeSet::new();
@@ -222,8 +240,8 @@ fn enter_cards(
             ));
         }
         let mut entry = Entry::from_object(object);
-        if let Some(modification) = modification {
-            entry.controller = modification.controller;
+        if let Some(controller) = controller {
+            entry.controller = controller;
         }
         if needs_name(defs, s, &entry)? && !names.get(id).is_some_and(|n| defs.can_name_card(n)) {
             return Err(Error::Choice);
