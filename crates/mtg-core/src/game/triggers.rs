@@ -240,6 +240,7 @@ pub enum StaticAbility {
         cards: u16,
     },
     ChooseOpponentLibrarySearch,
+    ExileCardsFoundInOpponentsLibrarySearches,
     Flash,
     /// Choose a name as this permanent enters; restrictions apply while present.
     NamedCardRules {

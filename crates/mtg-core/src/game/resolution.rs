@@ -1491,7 +1491,14 @@ impl<'a> Game<'a> {
                         .map(public)
                         .collect(),
                     searcher: *searcher,
-                    seen: if searcher.is_some() {
+                    seen: if searcher.is_some()
+                        || library_search::exile_beneficiary(
+                            self.definitions,
+                            &self.snapshot,
+                            player,
+                        )
+                        .is_some()
+                    {
                         window.map(public).collect()
                     } else {
                         vec![]
@@ -2323,7 +2330,7 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                 s.turn.as_ref().ok_or(Error::Timing)?;
                 if library_search::limit(defs, s, actor) != 0 {
                     s.resolving.as_mut().unwrap().search_chooser =
-                        library_search::chooser(defs, s, actor);
+                        library_search::chooser_for_library(defs, s, actor, player);
                 }
                 Some(Pending::SearchNameAndExile { player, name })
             }
@@ -3009,9 +3016,15 @@ pub(super) fn choose(
                 .take(limit)
                 .position(|v| *v == id)
                 .ok_or(Error::Choice)?;
-            library.remove(position);
-            shuffle_library(s, searcher)?;
-            s.turn.as_mut().unwrap().libraries[searcher.index()].push_front(id);
+            if let Some(beneficiary) = library_search::exile_beneficiary(defs, s, searcher) {
+                library_search::exile_found_card(defs, s, id, beneficiary)?;
+                shuffle_library(s, searcher)?;
+            } else {
+                let library = &mut s.turn.as_mut().unwrap().libraries[searcher.index()];
+                library.remove(position);
+                shuffle_library(s, searcher)?;
+                s.turn.as_mut().unwrap().libraries[searcher.index()].push_front(id);
+            }
         }
         (
             Pending::ReturnSourceToHand { source },
@@ -3125,7 +3138,10 @@ pub(super) fn choose(
         (Pending::SearchNameAndExile { player, name }, ResolutionChoice::ExileNamed { cards }) => {
             let (player, name) = (*player, name.clone());
             let limit = library_search::limit(defs, s, r.spell.controller);
-            named_search::choose(defs, s, player, &name, cards, limit)?;
+            let beneficiary = (player == r.spell.controller)
+                .then(|| library_search::exile_beneficiary(defs, s, player))
+                .flatten();
+            named_search::choose(defs, s, player, &name, cards, limit, beneficiary)?;
         }
         (Pending::NameCard { source }, ResolutionChoice::NameCard { name }) => {
             if !defs.can_name_card(name) {
@@ -3441,7 +3457,11 @@ pub(super) fn choose(
                 {
                     return Err(Error::Choice);
                 }
-                triggers::enter_battlefield(defs, s, *id)?;
+                if let Some(beneficiary) = library_search::exile_beneficiary(defs, s, player) {
+                    library_search::exile_found_card(defs, s, *id, beneficiary)?;
+                } else {
+                    triggers::enter_battlefield(defs, s, *id)?;
+                }
             }
             if let Some(player) = searcher {
                 shuffle_library(s, player)?;

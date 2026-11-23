@@ -52,11 +52,19 @@ pub(super) fn limit(defs: &Definitions, s: &Snapshot, actor: Player) -> usize {
 /// Transfer the private library decision while preserving the searching
 /// player's restrictions and the library affected by the resolving effect.
 pub(super) fn chooser(defs: &Definitions, s: &Snapshot, searcher: Player) -> Option<Player> {
+    chooser_for_library(defs, s, searcher, searcher)
+}
+
+pub(super) fn chooser_for_library(
+    defs: &Definitions,
+    s: &Snapshot,
+    searcher: Player,
+    owner: Player,
+) -> Option<Player> {
     let opponent = searcher.opponent();
-    s.state
-        .objects
-        .values()
-        .any(|source| {
+    let own_library_exiler = owner == searcher && exile_beneficiary(defs, s, searcher).is_some();
+    (own_library_exiler
+        || s.state.objects.values().any(|source| {
             source.zone == Zone::Battlefield
                 && source.controller == opponent
                 && s.state
@@ -67,6 +75,34 @@ pub(super) fn chooser(defs: &Definitions, s: &Snapshot, searcher: Player) -> Opt
                         abilities.contains(&StaticAbility::ChooseOpponentLibrarySearch)
                     })
                 && continuous::printed_abilities(defs, &s.state, source.id)
+        }))
+    .then_some(opponent)
+}
+
+/// Find the live beneficiary before the searched card changes zones.
+pub(super) fn exile_beneficiary(
+    defs: &Definitions,
+    s: &Snapshot,
+    searcher: Player,
+) -> Option<Player> {
+    let opponent = searcher.opponent();
+    continuous::battlefield_static_abilities(defs, &s.state)
+        .any(|(source, _, ability)| {
+            source.controller == opponent
+                && ability == StaticAbility::ExileCardsFoundInOpponentsLibrarySearches
         })
         .then_some(opponent)
+}
+
+pub(super) fn exile_found_card(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    id: ObjectId,
+    beneficiary: Player,
+) -> Result<(), Error> {
+    let owner = s.state.objects.get(&id).ok_or(Error::Object)?.owner;
+    let exiled = zones::move_object(defs, s, id, Zone::Exile)?;
+    s.turn.as_mut().ok_or(Error::Timing)?.libraries[owner.index()].retain(|card| *card != id);
+    s.found_card_play_permissions.insert(exiled, beneficiary);
+    Ok(())
 }

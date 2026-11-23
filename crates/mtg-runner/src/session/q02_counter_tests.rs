@@ -152,6 +152,8 @@ mod replicate_divided;
 mod reverent_silence;
 #[path = "rough_tumble_tests.rs"]
 mod rough_tumble;
+#[path = "search_exile_tests.rs"]
+mod search_exile;
 #[path = "sheoldreds_edict_tests.rs"]
 mod sheoldreds_edict;
 #[path = "shoot_the_sheriff_tests.rs"]

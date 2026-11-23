@@ -988,6 +988,8 @@ pub struct Snapshot {
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     exile_play_permissions: Vec<ExilePlayPermission>,
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    found_card_play_permissions: BTreeMap<ObjectId, Player>,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     adventure_permissions: BTreeMap<ObjectId, Player>,
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     spell_graveyard_exile: BTreeMap<ObjectId, SpellGraveyardExile>,
@@ -1083,6 +1085,8 @@ pub struct View {
     pub targeting_restrictions: Vec<TargetingGrant>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub exile_play_permissions: Vec<ExilePlayPermission>,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub found_card_play_permissions: BTreeMap<ObjectId, Player>,
     /// Normal casts permitted from exile after the named card's Adventure resolved.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub adventure_permissions: BTreeMap<ObjectId, Player>,
@@ -1802,6 +1806,7 @@ impl<'a> Game<'a> {
                 revealed_cards: vec![],
                 devour: None,
                 exile_play_permissions: vec![],
+                found_card_play_permissions: BTreeMap::new(),
                 adventure_permissions: Default::default(),
                 spell_graveyard_exile: Default::default(),
                 mana_flashback: Default::default(),
@@ -1880,6 +1885,7 @@ impl<'a> Game<'a> {
             revealed_cards: self.snapshot.revealed_cards.clone(),
             named_card: self.snapshot.named_card.clone(),
             exile_play_permissions: self.snapshot.exile_play_permissions.clone(),
+            found_card_play_permissions: self.snapshot.found_card_play_permissions.clone(),
             adventure_permissions: self.snapshot.adventure_permissions.clone(),
             spell_graveyard_exile: self.snapshot.spell_graveyard_exile.clone(),
             permanent_left_battlefield_this_turn: self

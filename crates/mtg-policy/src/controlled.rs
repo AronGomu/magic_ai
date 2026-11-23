@@ -91,12 +91,15 @@ fn playable_cards(view: &View) -> impl Iterator<Item = &mtg_core::PublicObject> 
         .chain(
             view.adventure_permissions
                 .iter()
+                .chain(&view.found_card_play_permissions)
                 .filter(|(_, player)| **player == view.state.actor)
                 .filter_map(move |(&card, _)| exiled(card)),
         )
 }
 fn exile_lookup_work(view: &View) -> u64 {
-    (view.exile_play_permissions.len() + view.adventure_permissions.len()) as u64
+    (view.exile_play_permissions.len()
+        + view.adventure_permissions.len()
+        + view.found_card_play_permissions.len()) as u64
         * view.state.public_objects.len() as u64
 }
 fn playable_lookup_work(view: &View) -> u64 {
@@ -901,6 +904,7 @@ impl ControlledPolicy {
                             &card.card,
                             &if card.zone == mtg_core::Zone::Exile
                                 && view.adventure_permissions.get(&card.id) != Some(&actor)
+                                && view.found_card_play_permissions.get(&card.id) != Some(&actor)
                             {
                                 ManaCost::default()
                             } else {

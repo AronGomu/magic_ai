@@ -49,6 +49,7 @@ pub(super) fn choose(
     name: &str,
     selection: &[ObjectId],
     limit: usize,
+    beneficiary: Option<Player>,
 ) -> Result<(), Error> {
     let selected: BTreeSet<_> = selection.iter().copied().collect();
     let candidates: BTreeSet<_> = matching(defs, s, name, &cards(s, player, limit)).collect();
@@ -66,7 +67,13 @@ pub(super) fn choose(
     // Stable order for simultaneous selections; each zone change receives a
     // fresh object identity. Game::act rolls back the whole decision on failure.
     for id in selected {
-        zones::move_object(defs, s, id, Zone::Exile)?;
+        if let Some(beneficiary) =
+            beneficiary.filter(|_| s.state.objects[&id].zone == Zone::Library)
+        {
+            library_search::exile_found_card(defs, s, id, beneficiary)?;
+        } else {
+            zones::move_object(defs, s, id, Zone::Exile)?;
+        }
     }
     // Mandatory even when zero cards were selected, including an empty search.
     resolution::shuffle_library(s, player)

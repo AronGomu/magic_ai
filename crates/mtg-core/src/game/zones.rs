@@ -1046,6 +1046,7 @@ fn plan_moves(
                 .map_err(|_| Error::Capacity)?;
         }
         s.exile_play_permissions.retain(|p| p.card != *id);
+        s.found_card_play_permissions.remove(id);
         s.adventure_permissions.remove(id);
         s.spell_graveyard_exile.remove(id);
         s.mana_flashback.remove(id);

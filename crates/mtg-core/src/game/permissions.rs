@@ -112,7 +112,10 @@ pub(super) fn require_adventure_origin(
 pub(super) fn has_play_origin(s: &Snapshot, actor: Player, object: &crate::Object) -> bool {
     match object.zone {
         Zone::Hand => object.owner == actor,
-        Zone::Exile => free(s, actor, object.id),
+        Zone::Exile => {
+            free(s, actor, object.id)
+                || s.found_card_play_permissions.get(&object.id) == Some(&actor)
+        }
         _ => false,
     }
 }
