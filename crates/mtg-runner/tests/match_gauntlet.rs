@@ -324,6 +324,36 @@ fn qualified_campaign_rejects_every_invalid_registered_pool_before_starting() {
 }
 
 #[test]
+fn campaign_accounts_for_worker_pipe_closure_during_request_delivery() {
+    let tmp = Temp::new();
+    let dir = tmp.0.join("closed-pipe");
+    let mut c = config();
+    // A child that never reads cannot accept this request into its pipe.
+    c.plans[0].rules[0]
+        .when_seen_any
+        .insert("x".repeat(2 * 1024 * 1024));
+    let report = gauntlet::run_matches(c, &dir, Path::new("/bin/true"), 1, WATCHDOG).unwrap();
+    assert_accounted(&report);
+    assert_eq!(
+        (
+            report.requested,
+            report.completed,
+            report.technical_failures
+        ),
+        (2, 0, 2)
+    );
+    assert!(files(&dir.join("receipts")).is_empty());
+    assert!(files(&dir.join("recordings")).is_empty());
+    let attempts = files(&dir.join("attempts"));
+    assert_eq!(attempts.len(), 2);
+    for path in attempts {
+        let attempt = read(&path);
+        assert_eq!(attempt["status"], "technical_failure");
+        assert!(attempt["detail"].as_str().unwrap().contains("Broken pipe"));
+    }
+}
+
+#[test]
 fn campaign_rejects_invalid_conditional_sideboard_plan_before_issuing_jobs() {
     let tmp = Temp::new();
     let mut c = config();
