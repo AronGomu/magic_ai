@@ -30,6 +30,13 @@ to 336 of 1,595 variants with complete definitions. Whole-card review,
 production admission, and campaign qualification remain open.
 [Once Upon a Time validation](../../docs/coverage/c03/once-upon-a-time/REPORT.md)
 
+Consider supplies the final missing definition for one frozen Hogaak Tempo
+variant from base `ef090b3d`, bringing the roster to 337 of 1,595 variants
+with complete definitions. The variant passed headless development preflight
+in both slots. Whole-card review, production admission, and campaign
+qualification remain open.
+[Consider validation](../../docs/coverage/c03/consider/REPORT.md)
+
 Duress supplies the last sideboard definition for one Hogaak Tempo
 variant and one Dimir Tempo variant from base `eabe9115`. The compiled
 catalogue covers 150 of 745 selected identities and brings the
