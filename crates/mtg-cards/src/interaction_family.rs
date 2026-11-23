@@ -844,6 +844,28 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         );
         defs.insert(
+            "Hooting Mandrills".into(),
+            Definition::Creature {
+                additional_types: Default::default(),
+                cost: ManaCost {
+                    generic: 5,
+                    required: [0, 0, 0, 0, 1, 0],
+                    ..Default::default()
+                },
+                stats: Stats::Fixed {
+                    power: 4,
+                    toughness: 4,
+                },
+                keywords: [Keyword::Trample].into(),
+                abilities: CreatureAbilities {
+                    static_abilities: [StaticAbility::Delve].into(),
+                    ..Default::default()
+                },
+            },
+        );
+        defs.set_creature_subtypes("Hooting Mandrills", ["Ape".into()])
+            .expect("Hooting Mandrills is a creature");
+        defs.insert(
             "Murktide Regent".into(),
             Definition::Creature {
                 additional_types: Default::default(),

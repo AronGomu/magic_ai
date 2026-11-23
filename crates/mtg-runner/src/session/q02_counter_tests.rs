@@ -1005,3 +1005,6 @@ mod exorcise;
 
 #[path = "unearth_tests.rs"]
 mod unearth;
+
+#[path = "hooting_mandrills_tests.rs"]
+mod hooting_mandrills;
