@@ -1,0 +1,21 @@
+--- a/Mage/src/main/java/mage/abilities/costs/common/DiscardTargetCost.java
++++ b/Mage/src/main/java/mage/abilities/costs/common/DiscardTargetCost.java
+@@ -70,6 +70,18 @@
+ 
+     @Override
+     public boolean canPay(Ability ability, Ability source, UUID controllerId, Game game) {
++        if (game.inCheckPlayableState() && ability instanceof mage.abilities.SpellAbility) {
++            Card castingCard = game.getCard(ability.getSourceId());
++            if (castingCard != null) {
++                UUID castingId = castingCard.getMainCard().getId();
++                if (game.getState().getZone(castingId) == mage.constants.Zone.HAND) {
++                    return getTargets().stream().allMatch(target ->
++                            target.possibleTargets(controllerId, source, game).stream()
++                                    .filter(id -> !id.equals(castingId)).count()
++                                    >= target.getMinNumberOfTargets());
++                }
++            }
++        }
+         return canChooseOrAlreadyChosen(ability, source, controllerId, game);
+     }
+ 
