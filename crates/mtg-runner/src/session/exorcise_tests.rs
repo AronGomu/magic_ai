@@ -136,19 +136,37 @@ fn path_to_exile_offers_the_creatures_controller_a_tapped_basic_in_both_seats() 
     let defs = mtg_cards::turn_scenario_definitions();
     for caster in [Player::One, Player::Two] {
         let controller = caster.opponent();
-        for search in [false, true] {
-            let mut game = Fixture::new(
+        for (search, find) in [(false, false), (true, false), (true, true)] {
+            let name = format!("path-to-exile-{caster:?}-search-{search}-find-{find}");
+            let mut game = Fixture::from_case(
                 &defs,
-                &format!("path-to-exile-{caster:?}-search-{search}"),
-                caster,
-                [20; 2],
-                vec![
-                    object("Path to Exile", caster, Hand),
-                    object("Plains", caster, Battlefield),
-                    object("Grizzly Bears", controller, Battlefield),
-                    object("Forest", controller, Library),
-                    object("Tropical Island", controller, Library),
-                ],
+                rules::Case {
+                    schema: 5,
+                    flow: rules::Flow::Turns,
+                    name: name.clone(),
+                    source: rules::Source {
+                        engine: "project-original".into(),
+                        revision: "Path to Exile search choices v1".into(),
+                        file: file!().into(),
+                        method: name,
+                        license: "project".into(),
+                    },
+                    setup: Some(Setup {
+                        active: caster,
+                        life: [20; 2],
+                        objects: vec![
+                            object("Path to Exile", caster, Hand),
+                            object("Plains", caster, Battlefield),
+                            object("Grizzly Bears", controller, Battlefield),
+                            object("Forest", controller, Library),
+                            object("Tropical Island", controller, Library),
+                        ],
+                    }),
+                    opening: None,
+                    random_outcomes: if search && !find { vec![0] } else { vec![] },
+                    decisions: vec![],
+                    assertions: vec![],
+                },
             );
             game.act(staged(
                 cast(1, Target::Object(Id(3)), [1, 0, 0, 0, 0, 0]),
@@ -172,7 +190,7 @@ fn path_to_exile_offers_the_creatures_controller_a_tapped_basic_in_both_seats() 
                 assert_eq!(cards[0].card, "Forest");
                 game.act(Action::Resolve {
                     choice: ResolutionChoice::SearchLand {
-                        card: Some(cards[0].id),
+                        card: find.then_some(cards[0].id),
                     },
                 });
             }
@@ -180,10 +198,18 @@ fn path_to_exile_offers_the_creatures_controller_a_tapped_basic_in_both_seats() 
             assert!(view.stack.is_empty());
             assert_eq!(
                 view.state.library_sizes[controller.index()],
-                if search { 1 } else { 2 }
+                if find { 1 } else { 2 }
             );
-            assert_eq!(public(&view, "Forest", Battlefield), usize::from(search));
-            if search {
+            assert_eq!(public(&view, "Forest", Battlefield), usize::from(find));
+            let snapshot = serde_json::to_value(game.game().snapshot()).unwrap();
+            let library = &snapshot["turn"]["libraries"][controller.index()];
+            let expected = match (search, find) {
+                (true, true) => serde_json::json!([5]),
+                (true, false) => serde_json::json!([5, 4]),
+                (false, _) => serde_json::json!([4, 5]),
+            };
+            assert_eq!(*library, expected);
+            if find {
                 let forest = view
                     .state
                     .public_objects
