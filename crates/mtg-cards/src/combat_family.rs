@@ -97,6 +97,29 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         );
         defs.insert("Island".into(), Definition::BasicLand { mana: Mana::Blue });
+        let strix = "Baleful Strix";
+        defs.insert(
+            strix.into(),
+            Definition::Creature {
+                additional_types: [CardType::Artifact].into(),
+                cost: ManaCost {
+                    required: [0, 1, 1, 0, 0, 0],
+                    ..Default::default()
+                },
+                stats: Stats::Fixed {
+                    power: 1,
+                    toughness: 1,
+                },
+                keywords: [Keyword::Flying, Keyword::Deathtouch].into(),
+                abilities: CreatureAbilities {
+                    enter_triggers: vec![EntryTrigger::Instructions(vec![Instruction::Draw {
+                        count: 1,
+                    }])],
+                    ..Default::default()
+                },
+            },
+        );
+        defs.set_creature_subtypes(strix, ["Bird".into()]).unwrap();
         defs.insert(
             "Consign to Memory".into(),
             Definition::ReplicateSpell {

@@ -1,0 +1,27 @@
+{
+  "checkpoints": 172,
+  "definitions_content_hash": "f7e8a56c145e1d1a33c70882ab88f887186399bf9ec95ed2881eed602aca6361",
+  "desktop_explicit_inspections": 24,
+  "desktop_permitted_views": 344,
+  "engine_source_hash": "bab51a2cf6721f65aa60ef586e3e8b13dd4114f10f4b7157035f0b1700c03e54",
+  "negative_replays": {
+    "altered-opponent-observation-One": {
+      "mtg-desktop": "recording failed deterministic verification: rules recording mismatch",
+      "mtg-runner": "rules recording mismatch"
+    },
+    "altered-opponent-observation-Two": {
+      "mtg-desktop": "recording failed deterministic verification: rules recording mismatch",
+      "mtg-runner": "rules recording mismatch"
+    },
+    "illegal-payment-One": {
+      "mtg-desktop": "recording failed deterministic verification: decision 0: invalid or insufficient mana payment",
+      "mtg-runner": "decision 0: invalid or insufficient mana payment"
+    },
+    "illegal-payment-Two": {
+      "mtg-desktop": "recording failed deterministic verification: decision 0: invalid or insufficient mana payment",
+      "mtg-runner": "decision 0: invalid or insufficient mana payment"
+    }
+  },
+  "recording_schema": 60,
+  "recordings": 24
+}

@@ -1,0 +1,1401 @@
+{
+  "engines": {
+    "forge": {
+      "differences": {},
+      "matches": 14,
+      "originals_passed": [
+        "forge.ai.blocking.BasicBlockTests#noBlockingVsDeathtouch"
+      ],
+      "paired_cases": 14,
+      "project_commit": "61e473fe70f7c7980721e9d31f432a6ee982e56c",
+      "projections_sha256": {
+        "combat-One": "e8703c731c113d84378983de7862980653ac3a63e206329b36427f6c22db4df1",
+        "combat-Two": "e8703c731c113d84378983de7862980653ac3a63e206329b36427f6c22db4df1",
+        "countered-One": "f0feb723c7089f193ee66b6edf219aaa491e6d3f0def027fdfcdad5a0588ae80",
+        "countered-Two": "f0feb723c7089f193ee66b6edf219aaa491e6d3f0def027fdfcdad5a0588ae80",
+        "draw-One": "f4adab1bfdef09ba7cec56cdd1bc75bf2c6dc9c9b69f2195f51e7cc03c164493",
+        "draw-Two": "f4adab1bfdef09ba7cec56cdd1bc75bf2c6dc9c9b69f2195f51e7cc03c164493",
+        "notion-thief-One": "7f3cac355697b427c47f74bd8c75be5be02cf0d1820670ece8e5244d39615d48",
+        "notion-thief-Two": "7f3cac355697b427c47f74bd8c75be5be02cf0d1820670ece8e5244d39615d48",
+        "source-removed-One": "0ed62983c00d55cda225d8a67cdc8d6b0cb7c724c47c5ce6466e7d0d30bb4439",
+        "source-removed-Two": "0ed62983c00d55cda225d8a67cdc8d6b0cb7c724c47c5ce6466e7d0d30bb4439",
+        "stifled-One": "16fa07607d4a6945b11a44e31ac66cf3fe55a344a6d38c671d83c3c7764c0525",
+        "stifled-Two": "16fa07607d4a6945b11a44e31ac66cf3fe55a344a6d38c671d83c3c7764c0525",
+        "torpor-orb-One": "811ee709e75d4c24f099489b82945c384236b0fd4521886b1d5c8dcade4045b3",
+        "torpor-orb-Two": "811ee709e75d4c24f099489b82945c384236b0fd4521886b1d5c8dcade4045b3"
+      },
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0"
+    },
+    "xmage": {
+      "differences": {},
+      "matches": 14,
+      "originals_passed": [
+        "org.mage.test.cards.abilities.keywords.DeathtouchTest#simpleDeathtouchDuringCombat",
+        "org.mage.test.cards.replacement.TorporOrbTest#testWallOfOmens",
+        "org.mage.test.cards.single.bro.SpotterThopterTest#test_normal_scry4",
+        "org.mage.test.cards.single.bro.SpotterThopterTest#test_prototype_scry2",
+        "org.mage.test.cards.single.c21.AlibouAncientWitnessTest#test_scry2",
+        "org.mage.test.cards.single.cmr.SianiEyeOfTheStormTest#test_scry2",
+        "org.mage.test.cards.single.hou.TheScarabGodTest#test_scry2",
+        "org.mage.test.cards.single.khm.GravenLoreTest#test_scry2",
+        "org.mage.test.cards.single.ogw.OathOfJaceTest#test_scry2",
+        "org.mage.test.cards.single.sir.BrainInAJarTest#test_scry2"
+      ],
+      "paired_cases": 14,
+      "project_commit": "496930096f1ef5124111b66ffa7bc7741bb141f1",
+      "projections_sha256": {
+        "combat-One": "e8703c731c113d84378983de7862980653ac3a63e206329b36427f6c22db4df1",
+        "combat-Two": "e8703c731c113d84378983de7862980653ac3a63e206329b36427f6c22db4df1",
+        "countered-One": "f0feb723c7089f193ee66b6edf219aaa491e6d3f0def027fdfcdad5a0588ae80",
+        "countered-Two": "f0feb723c7089f193ee66b6edf219aaa491e6d3f0def027fdfcdad5a0588ae80",
+        "draw-One": "f4adab1bfdef09ba7cec56cdd1bc75bf2c6dc9c9b69f2195f51e7cc03c164493",
+        "draw-Two": "f4adab1bfdef09ba7cec56cdd1bc75bf2c6dc9c9b69f2195f51e7cc03c164493",
+        "notion-thief-One": "7f3cac355697b427c47f74bd8c75be5be02cf0d1820670ece8e5244d39615d48",
+        "notion-thief-Two": "7f3cac355697b427c47f74bd8c75be5be02cf0d1820670ece8e5244d39615d48",
+        "source-removed-One": "0ed62983c00d55cda225d8a67cdc8d6b0cb7c724c47c5ce6466e7d0d30bb4439",
+        "source-removed-Two": "0ed62983c00d55cda225d8a67cdc8d6b0cb7c724c47c5ce6466e7d0d30bb4439",
+        "stifled-One": "16fa07607d4a6945b11a44e31ac66cf3fe55a344a6d38c671d83c3c7764c0525",
+        "stifled-Two": "16fa07607d4a6945b11a44e31ac66cf3fe55a344a6d38c671d83c3c7764c0525",
+        "torpor-orb-One": "811ee709e75d4c24f099489b82945c384236b0fd4521886b1d5c8dcade4045b3",
+        "torpor-orb-Two": "811ee709e75d4c24f099489b82945c384236b0fd4521886b1d5c8dcade4045b3"
+      },
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8"
+    }
+  },
+  "rust_commit": "8eb6b7cc38d7264a2e3c2a27196e7e0c973deb1d",
+  "rust_projections": {
+    "combat-One": {
+      "after_response": null,
+      "combat": {
+        "body": {
+          "keywords": [
+            "Deathtouch",
+            "Flying"
+          ],
+          "mana_value": 2,
+          "stats": [
+            1,
+            1
+          ],
+          "subtypes": [
+            "Bird"
+          ],
+          "types": [
+            "Artifact",
+            "Creature"
+          ]
+        },
+        "legal_blockers": [
+          "Gilded Drake"
+        ]
+      },
+      "entry": null,
+      "final": {
+        "graveyards": [
+          [
+            "Baleful Strix"
+          ],
+          [
+            "Gilded Drake"
+          ]
+        ],
+        "hands": [
+          [],
+          []
+        ],
+        "library_sizes": [
+          1,
+          1
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "stack_size": 0,
+        "strix_zone": "Graveyard"
+      },
+      "paid_stack": null
+    },
+    "combat-Two": {
+      "after_response": null,
+      "combat": {
+        "body": {
+          "keywords": [
+            "Deathtouch",
+            "Flying"
+          ],
+          "mana_value": 2,
+          "stats": [
+            1,
+            1
+          ],
+          "subtypes": [
+            "Bird"
+          ],
+          "types": [
+            "Artifact",
+            "Creature"
+          ]
+        },
+        "legal_blockers": [
+          "Gilded Drake"
+        ]
+      },
+      "entry": null,
+      "final": {
+        "graveyards": [
+          [
+            "Baleful Strix"
+          ],
+          [
+            "Gilded Drake"
+          ]
+        ],
+        "hands": [
+          [],
+          []
+        ],
+        "library_sizes": [
+          1,
+          1
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "stack_size": 0,
+        "strix_zone": "Graveyard"
+      },
+      "paid_stack": null
+    },
+    "countered-One": {
+      "after_response": null,
+      "combat": null,
+      "entry": null,
+      "final": {
+        "graveyards": [
+          [
+            "Baleful Strix"
+          ],
+          [
+            "Counterspell"
+          ]
+        ],
+        "hands": [
+          [],
+          [
+            "Brainstorm"
+          ]
+        ],
+        "library_sizes": [
+          1,
+          1
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "stack_size": 0,
+        "strix_zone": "Graveyard"
+      },
+      "paid_stack": {
+        "funding": [
+          "Island",
+          "Swamp"
+        ],
+        "mana_value": 2,
+        "state": {
+          "graveyards": [
+            [],
+            []
+          ],
+          "hands": [
+            [],
+            [
+              "Brainstorm",
+              "Counterspell"
+            ]
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1,
+          "strix_zone": "Stack"
+        }
+      }
+    },
+    "countered-Two": {
+      "after_response": null,
+      "combat": null,
+      "entry": null,
+      "final": {
+        "graveyards": [
+          [
+            "Baleful Strix"
+          ],
+          [
+            "Counterspell"
+          ]
+        ],
+        "hands": [
+          [],
+          [
+            "Brainstorm"
+          ]
+        ],
+        "library_sizes": [
+          1,
+          1
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "stack_size": 0,
+        "strix_zone": "Graveyard"
+      },
+      "paid_stack": {
+        "funding": [
+          "Island",
+          "Swamp"
+        ],
+        "mana_value": 2,
+        "state": {
+          "graveyards": [
+            [],
+            []
+          ],
+          "hands": [
+            [],
+            [
+              "Brainstorm",
+              "Counterspell"
+            ]
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1,
+          "strix_zone": "Stack"
+        }
+      }
+    },
+    "draw-One": {
+      "after_response": null,
+      "combat": null,
+      "entry": {
+        "body": {
+          "keywords": [
+            "Deathtouch",
+            "Flying"
+          ],
+          "mana_value": 2,
+          "stats": [
+            1,
+            1
+          ],
+          "subtypes": [
+            "Bird"
+          ],
+          "types": [
+            "Artifact",
+            "Creature"
+          ]
+        },
+        "draw_trigger": true,
+        "state": {
+          "graveyards": [
+            [],
+            []
+          ],
+          "hands": [
+            [],
+            [
+              "Brainstorm"
+            ]
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1,
+          "strix_zone": "Battlefield"
+        }
+      },
+      "final": {
+        "graveyards": [
+          [],
+          []
+        ],
+        "hands": [
+          [
+            "Ponder"
+          ],
+          [
+            "Brainstorm"
+          ]
+        ],
+        "library_sizes": [
+          0,
+          1
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "stack_size": 0,
+        "strix_zone": "Battlefield"
+      },
+      "paid_stack": {
+        "funding": [
+          "Island",
+          "Swamp"
+        ],
+        "mana_value": 2,
+        "state": {
+          "graveyards": [
+            [],
+            []
+          ],
+          "hands": [
+            [],
+            [
+              "Brainstorm"
+            ]
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1,
+          "strix_zone": "Stack"
+        }
+      }
+    },
+    "draw-Two": {
+      "after_response": null,
+      "combat": null,
+      "entry": {
+        "body": {
+          "keywords": [
+            "Deathtouch",
+            "Flying"
+          ],
+          "mana_value": 2,
+          "stats": [
+            1,
+            1
+          ],
+          "subtypes": [
+            "Bird"
+          ],
+          "types": [
+            "Artifact",
+            "Creature"
+          ]
+        },
+        "draw_trigger": true,
+        "state": {
+          "graveyards": [
+            [],
+            []
+          ],
+          "hands": [
+            [],
+            [
+              "Brainstorm"
+            ]
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1,
+          "strix_zone": "Battlefield"
+        }
+      },
+      "final": {
+        "graveyards": [
+          [],
+          []
+        ],
+        "hands": [
+          [
+            "Ponder"
+          ],
+          [
+            "Brainstorm"
+          ]
+        ],
+        "library_sizes": [
+          0,
+          1
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "stack_size": 0,
+        "strix_zone": "Battlefield"
+      },
+      "paid_stack": {
+        "funding": [
+          "Island",
+          "Swamp"
+        ],
+        "mana_value": 2,
+        "state": {
+          "graveyards": [
+            [],
+            []
+          ],
+          "hands": [
+            [],
+            [
+              "Brainstorm"
+            ]
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1,
+          "strix_zone": "Stack"
+        }
+      }
+    },
+    "notion-thief-One": {
+      "after_response": null,
+      "combat": null,
+      "entry": {
+        "body": {
+          "keywords": [
+            "Deathtouch",
+            "Flying"
+          ],
+          "mana_value": 2,
+          "stats": [
+            1,
+            1
+          ],
+          "subtypes": [
+            "Bird"
+          ],
+          "types": [
+            "Artifact",
+            "Creature"
+          ]
+        },
+        "draw_trigger": true,
+        "state": {
+          "graveyards": [
+            [],
+            []
+          ],
+          "hands": [
+            [],
+            [
+              "Brainstorm"
+            ]
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1,
+          "strix_zone": "Battlefield"
+        }
+      },
+      "final": {
+        "graveyards": [
+          [],
+          []
+        ],
+        "hands": [
+          [],
+          [
+            "Brainstorm",
+            "Mountain"
+          ]
+        ],
+        "library_sizes": [
+          1,
+          0
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "stack_size": 0,
+        "strix_zone": "Battlefield"
+      },
+      "paid_stack": {
+        "funding": [
+          "Island",
+          "Swamp"
+        ],
+        "mana_value": 2,
+        "state": {
+          "graveyards": [
+            [],
+            []
+          ],
+          "hands": [
+            [],
+            [
+              "Brainstorm"
+            ]
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1,
+          "strix_zone": "Stack"
+        }
+      }
+    },
+    "notion-thief-Two": {
+      "after_response": null,
+      "combat": null,
+      "entry": {
+        "body": {
+          "keywords": [
+            "Deathtouch",
+            "Flying"
+          ],
+          "mana_value": 2,
+          "stats": [
+            1,
+            1
+          ],
+          "subtypes": [
+            "Bird"
+          ],
+          "types": [
+            "Artifact",
+            "Creature"
+          ]
+        },
+        "draw_trigger": true,
+        "state": {
+          "graveyards": [
+            [],
+            []
+          ],
+          "hands": [
+            [],
+            [
+              "Brainstorm"
+            ]
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1,
+          "strix_zone": "Battlefield"
+        }
+      },
+      "final": {
+        "graveyards": [
+          [],
+          []
+        ],
+        "hands": [
+          [],
+          [
+            "Brainstorm",
+            "Mountain"
+          ]
+        ],
+        "library_sizes": [
+          1,
+          0
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "stack_size": 0,
+        "strix_zone": "Battlefield"
+      },
+      "paid_stack": {
+        "funding": [
+          "Island",
+          "Swamp"
+        ],
+        "mana_value": 2,
+        "state": {
+          "graveyards": [
+            [],
+            []
+          ],
+          "hands": [
+            [],
+            [
+              "Brainstorm"
+            ]
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1,
+          "strix_zone": "Stack"
+        }
+      }
+    },
+    "source-removed-One": {
+      "after_response": {
+        "graveyards": [
+          [
+            "Baleful Strix"
+          ],
+          [
+            "Disenchant"
+          ]
+        ],
+        "hands": [
+          [],
+          [
+            "Brainstorm"
+          ]
+        ],
+        "library_sizes": [
+          1,
+          1
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "stack_size": 1,
+        "strix_zone": "Graveyard"
+      },
+      "combat": null,
+      "entry": {
+        "body": {
+          "keywords": [
+            "Deathtouch",
+            "Flying"
+          ],
+          "mana_value": 2,
+          "stats": [
+            1,
+            1
+          ],
+          "subtypes": [
+            "Bird"
+          ],
+          "types": [
+            "Artifact",
+            "Creature"
+          ]
+        },
+        "draw_trigger": true,
+        "state": {
+          "graveyards": [
+            [],
+            []
+          ],
+          "hands": [
+            [],
+            [
+              "Brainstorm",
+              "Disenchant"
+            ]
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1,
+          "strix_zone": "Battlefield"
+        }
+      },
+      "final": {
+        "graveyards": [
+          [
+            "Baleful Strix"
+          ],
+          [
+            "Disenchant"
+          ]
+        ],
+        "hands": [
+          [
+            "Ponder"
+          ],
+          [
+            "Brainstorm"
+          ]
+        ],
+        "library_sizes": [
+          0,
+          1
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "stack_size": 0,
+        "strix_zone": "Graveyard"
+      },
+      "paid_stack": {
+        "funding": [
+          "Island",
+          "Swamp"
+        ],
+        "mana_value": 2,
+        "state": {
+          "graveyards": [
+            [],
+            []
+          ],
+          "hands": [
+            [],
+            [
+              "Brainstorm",
+              "Disenchant"
+            ]
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1,
+          "strix_zone": "Stack"
+        }
+      }
+    },
+    "source-removed-Two": {
+      "after_response": {
+        "graveyards": [
+          [
+            "Baleful Strix"
+          ],
+          [
+            "Disenchant"
+          ]
+        ],
+        "hands": [
+          [],
+          [
+            "Brainstorm"
+          ]
+        ],
+        "library_sizes": [
+          1,
+          1
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "stack_size": 1,
+        "strix_zone": "Graveyard"
+      },
+      "combat": null,
+      "entry": {
+        "body": {
+          "keywords": [
+            "Deathtouch",
+            "Flying"
+          ],
+          "mana_value": 2,
+          "stats": [
+            1,
+            1
+          ],
+          "subtypes": [
+            "Bird"
+          ],
+          "types": [
+            "Artifact",
+            "Creature"
+          ]
+        },
+        "draw_trigger": true,
+        "state": {
+          "graveyards": [
+            [],
+            []
+          ],
+          "hands": [
+            [],
+            [
+              "Brainstorm",
+              "Disenchant"
+            ]
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1,
+          "strix_zone": "Battlefield"
+        }
+      },
+      "final": {
+        "graveyards": [
+          [
+            "Baleful Strix"
+          ],
+          [
+            "Disenchant"
+          ]
+        ],
+        "hands": [
+          [
+            "Ponder"
+          ],
+          [
+            "Brainstorm"
+          ]
+        ],
+        "library_sizes": [
+          0,
+          1
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "stack_size": 0,
+        "strix_zone": "Graveyard"
+      },
+      "paid_stack": {
+        "funding": [
+          "Island",
+          "Swamp"
+        ],
+        "mana_value": 2,
+        "state": {
+          "graveyards": [
+            [],
+            []
+          ],
+          "hands": [
+            [],
+            [
+              "Brainstorm",
+              "Disenchant"
+            ]
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1,
+          "strix_zone": "Stack"
+        }
+      }
+    },
+    "stifled-One": {
+      "after_response": {
+        "graveyards": [
+          [],
+          [
+            "Stifle"
+          ]
+        ],
+        "hands": [
+          [],
+          [
+            "Brainstorm"
+          ]
+        ],
+        "library_sizes": [
+          1,
+          1
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "stack_size": 0,
+        "strix_zone": "Battlefield"
+      },
+      "combat": null,
+      "entry": {
+        "body": {
+          "keywords": [
+            "Deathtouch",
+            "Flying"
+          ],
+          "mana_value": 2,
+          "stats": [
+            1,
+            1
+          ],
+          "subtypes": [
+            "Bird"
+          ],
+          "types": [
+            "Artifact",
+            "Creature"
+          ]
+        },
+        "draw_trigger": true,
+        "state": {
+          "graveyards": [
+            [],
+            []
+          ],
+          "hands": [
+            [],
+            [
+              "Brainstorm",
+              "Stifle"
+            ]
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1,
+          "strix_zone": "Battlefield"
+        }
+      },
+      "final": {
+        "graveyards": [
+          [],
+          [
+            "Stifle"
+          ]
+        ],
+        "hands": [
+          [],
+          [
+            "Brainstorm"
+          ]
+        ],
+        "library_sizes": [
+          1,
+          1
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "stack_size": 0,
+        "strix_zone": "Battlefield"
+      },
+      "paid_stack": {
+        "funding": [
+          "Island",
+          "Swamp"
+        ],
+        "mana_value": 2,
+        "state": {
+          "graveyards": [
+            [],
+            []
+          ],
+          "hands": [
+            [],
+            [
+              "Brainstorm",
+              "Stifle"
+            ]
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1,
+          "strix_zone": "Stack"
+        }
+      }
+    },
+    "stifled-Two": {
+      "after_response": {
+        "graveyards": [
+          [],
+          [
+            "Stifle"
+          ]
+        ],
+        "hands": [
+          [],
+          [
+            "Brainstorm"
+          ]
+        ],
+        "library_sizes": [
+          1,
+          1
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "stack_size": 0,
+        "strix_zone": "Battlefield"
+      },
+      "combat": null,
+      "entry": {
+        "body": {
+          "keywords": [
+            "Deathtouch",
+            "Flying"
+          ],
+          "mana_value": 2,
+          "stats": [
+            1,
+            1
+          ],
+          "subtypes": [
+            "Bird"
+          ],
+          "types": [
+            "Artifact",
+            "Creature"
+          ]
+        },
+        "draw_trigger": true,
+        "state": {
+          "graveyards": [
+            [],
+            []
+          ],
+          "hands": [
+            [],
+            [
+              "Brainstorm",
+              "Stifle"
+            ]
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1,
+          "strix_zone": "Battlefield"
+        }
+      },
+      "final": {
+        "graveyards": [
+          [],
+          [
+            "Stifle"
+          ]
+        ],
+        "hands": [
+          [],
+          [
+            "Brainstorm"
+          ]
+        ],
+        "library_sizes": [
+          1,
+          1
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "stack_size": 0,
+        "strix_zone": "Battlefield"
+      },
+      "paid_stack": {
+        "funding": [
+          "Island",
+          "Swamp"
+        ],
+        "mana_value": 2,
+        "state": {
+          "graveyards": [
+            [],
+            []
+          ],
+          "hands": [
+            [],
+            [
+              "Brainstorm",
+              "Stifle"
+            ]
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1,
+          "strix_zone": "Stack"
+        }
+      }
+    },
+    "torpor-orb-One": {
+      "after_response": null,
+      "combat": null,
+      "entry": {
+        "body": {
+          "keywords": [
+            "Deathtouch",
+            "Flying"
+          ],
+          "mana_value": 2,
+          "stats": [
+            1,
+            1
+          ],
+          "subtypes": [
+            "Bird"
+          ],
+          "types": [
+            "Artifact",
+            "Creature"
+          ]
+        },
+        "draw_trigger": false,
+        "state": {
+          "graveyards": [
+            [],
+            []
+          ],
+          "hands": [
+            [],
+            [
+              "Brainstorm"
+            ]
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "strix_zone": "Battlefield"
+        }
+      },
+      "final": {
+        "graveyards": [
+          [],
+          []
+        ],
+        "hands": [
+          [],
+          [
+            "Brainstorm"
+          ]
+        ],
+        "library_sizes": [
+          1,
+          1
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "stack_size": 0,
+        "strix_zone": "Battlefield"
+      },
+      "paid_stack": {
+        "funding": [
+          "Island",
+          "Swamp"
+        ],
+        "mana_value": 2,
+        "state": {
+          "graveyards": [
+            [],
+            []
+          ],
+          "hands": [
+            [],
+            [
+              "Brainstorm"
+            ]
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1,
+          "strix_zone": "Stack"
+        }
+      }
+    },
+    "torpor-orb-Two": {
+      "after_response": null,
+      "combat": null,
+      "entry": {
+        "body": {
+          "keywords": [
+            "Deathtouch",
+            "Flying"
+          ],
+          "mana_value": 2,
+          "stats": [
+            1,
+            1
+          ],
+          "subtypes": [
+            "Bird"
+          ],
+          "types": [
+            "Artifact",
+            "Creature"
+          ]
+        },
+        "draw_trigger": false,
+        "state": {
+          "graveyards": [
+            [],
+            []
+          ],
+          "hands": [
+            [],
+            [
+              "Brainstorm"
+            ]
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "strix_zone": "Battlefield"
+        }
+      },
+      "final": {
+        "graveyards": [
+          [],
+          []
+        ],
+        "hands": [
+          [],
+          [
+            "Brainstorm"
+          ]
+        ],
+        "library_sizes": [
+          1,
+          1
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "stack_size": 0,
+        "strix_zone": "Battlefield"
+      },
+      "paid_stack": {
+        "funding": [
+          "Island",
+          "Swamp"
+        ],
+        "mana_value": 2,
+        "state": {
+          "graveyards": [
+            [],
+            []
+          ],
+          "hands": [
+            [],
+            [
+              "Brainstorm"
+            ]
+          ],
+          "library_sizes": [
+            1,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1,
+          "strix_zone": "Stack"
+        }
+      }
+    }
+  },
+  "window_inputs_sha256": "0313407079365ea1ed0b1a9292f43de6e3bfeadef0da895956d59f4a5f1a7885"
+}
