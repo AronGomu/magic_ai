@@ -61,3 +61,47 @@ fn rip_apart_modes_enforce_distinct_target_domains_in_both_seats() {
         }
     }
 }
+
+#[test]
+fn rip_apart_damage_removes_three_loyalty_in_both_seats() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    for actor in [Player::One, Player::Two] {
+        let mut game = Fixture::new(
+            &defs,
+            &format!("rip-apart-planeswalker-{actor:?}"),
+            actor,
+            [20; 2],
+            vec![
+                object("Rip Apart", actor, Hand),
+                object("Plains", actor, Battlefield),
+                object("Mountain", actor, Battlefield),
+                object("Ashiok, Dream Render", actor.opponent(), Battlefield),
+            ],
+        );
+        let walker = Id(4);
+        let loyalty = |view: &View| {
+            view.state
+                .public_objects
+                .iter()
+                .find(|entry| entry.id == walker && entry.zone == Battlefield)
+                .unwrap()
+                .counters[&mtg_core::CounterKind::Loyalty]
+        };
+        assert_eq!(loyalty(&game.view(actor)), 5);
+        game.act(staged(
+            Action::CastMode {
+                spell: Id(1),
+                mode: 0,
+                target: Target::Object(walker),
+                payment: [1, 0, 0, 1, 0, 0],
+            },
+            vec![use_mana(2, Mana::White), use_mana(3, Mana::Red)],
+        ));
+        game.pair();
+        let view = game.view(actor);
+        assert!(view.stack.is_empty());
+        assert_eq!(loyalty(&view), 2);
+        assert_eq!(view.state.life, [20; 2]);
+        game.replay_to("RIP_APART_EVIDENCE_DIR");
+    }
+}
