@@ -26,6 +26,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Toxic Deluge",
         "Veil of Summer",
         "Disenchant",
+        "Dread of Night",
         "Dryad Arbor",
         "Eon Hub",
         "Engineered Explosives",

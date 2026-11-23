@@ -32,11 +32,11 @@ class CoverageIndexTests(unittest.TestCase):
     def test_definition_membership_review_and_qualification_are_independent(self):
         report = build()
         self.assertEqual(report, build())
-        self.assertEqual(report['counts']['turn_definitions'], 190)
+        self.assertEqual(report['counts']['turn_definitions'], 191)
         # Pin the exact live catalogue membership, independently of historical receipts.
         registered = sorted(r['name'] for r in report['cards'] if r['definition_registered'])
         self.assertEqual(hashlib.sha256(json.dumps(registered, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest(),
-                         '205e8110687c5cc0703838fb2519e6bc2d2e6a23c89d7ea2c719ac68ee7e77a6')
+                          'aef14eec1b50674a098cedc0f8044905389697a1863fc82995d2bbb6601db66e')
         for module in ('damage_family', 'cantrip_family', 'graveyard_lands_family',
                        'spells_tokens_family', 'interaction_family', 'combat_family',
                        'delver_family', 'brazen_borrower_family', 'chandra_family', 'bilbo_family',
@@ -156,6 +156,10 @@ class CoverageIndexTests(unittest.TestCase):
         self.assertTrue(keg['definition_registered'])
         self.assertEqual(keg['bulk_oracle_matches'], ['ca1144c2-49a3-49b4-9085-3094141769ea'])
         self.assertFalse(keg['whole_card_or_deck_certified'])
+        dread = cards['Dread of Night']
+        self.assertTrue(dread['definition_registered'])
+        self.assertEqual(dread['bulk_oracle_matches'], ['b431a73b-cf4c-4154-810f-82b7c6099e66'])
+        self.assertFalse(dread['whole_card_or_deck_certified'])
         lantern = cards['Soul-Guide Lantern']
         self.assertTrue(lantern['definition_registered'])
         self.assertEqual(lantern['oracle_id'], '1b5e6560-ff2e-4475-96cb-63f64c8a86db')
