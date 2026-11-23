@@ -102,6 +102,8 @@ mod moonshadow;
 mod murktide_regent;
 #[path = "mystic_sanctuary_tests.rs"]
 mod mystic_sanctuary;
+#[path = "mystical_dispute_tests.rs"]
+mod mystical_dispute;
 #[path = "q02_negation_abilities.rs"]
 mod negation_abilities;
 #[path = "q02_negation_adventure.rs"]

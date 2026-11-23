@@ -661,6 +661,7 @@ impl Game<'_> {
             alternative: None,
             targets: candidates,
             target_count: count,
+            target_costs: vec![],
         })
     }
     pub fn cast_prompt(&self, actor: Player, spell: ObjectId) -> Result<CastPrompt, Error> {
@@ -709,7 +710,27 @@ impl Game<'_> {
             || Ok(ManaCost::default()),
             |cost| modifiers.apply(&cost.mana_cost()),
         )?;
-        let mana_payable = !cast.requires_alternative && can_pay(&cost, &available);
+        let source = cast.source(defs, s, actor, spell)?;
+        let mut targets = legal_targets(defs, s, &source, cast.effect);
+        let mut target_costs = Vec::new();
+        if matches!(
+            cast.effect,
+            Effect::CounterUnlessPayWithTargetDiscount { .. }
+        ) {
+            for &target in &targets {
+                let total =
+                    targeted_modifiers(defs, s, cast.effect, target, modifiers).apply(&base)?;
+                if staged || can_pay(&total, &available) {
+                    target_costs.push((target, total));
+                }
+            }
+            targets = target_costs.iter().map(|(target, _)| *target).collect();
+        }
+        let mana_payable = !cast.requires_alternative
+            && (can_pay(&cost, &available)
+                || target_costs
+                    .iter()
+                    .any(|(_, total)| can_pay(total, &available)));
         // Replicate uses its dedicated action, whose supported payment is mana.
         let phyrexian = (!cast.requires_alternative
             && cast.discard_or_life.is_none()
@@ -758,7 +779,6 @@ impl Game<'_> {
         } else {
             None
         };
-        let source = cast.source(defs, s, actor, spell)?;
         let kicker = cast.kicker.and_then(|(additional, effect)| {
             let total_cost = modifiers
                 .apply_with_additional_mana(&base, additional, 1)
@@ -780,7 +800,6 @@ impl Game<'_> {
         {
             return Err(Error::Payment);
         }
-        let targets = legal_targets(defs, s, &source, cast.effect);
         let gift = cast.tapped_gift_token.map(|token| {
             Box::new(GiftPrompt {
                 recipient: actor.opponent(),
@@ -810,6 +829,7 @@ impl Game<'_> {
             spell,
             targets,
             target_count: TargetCount::default(),
+            target_costs,
             cost: cost.clone(),
             available,
             mana_payable,
@@ -1156,6 +1176,15 @@ fn cast_paid(
                 .apply_with_additional_mana(&base, kicker, 1)?;
             mana_payment::Scope::for_spell(defs, s, spell).spend(defs, s, actor, &total, mana)?;
             Some(CastCostChoice::Kicked { without_mana_cost })
+        } else if matches!(effect, Effect::CounterUnlessPayWithTargetDiscount { .. }) {
+            let CastPayment::Mana(mana) = payment else {
+                return Err(Error::Payment);
+            };
+            let base = permissions::mana_cost(s, actor, spell, cast.cost);
+            let modifiers = spell_costs::for_spell(defs, s, actor, spell)?;
+            let total = targeted_modifiers(defs, s, &effect, target, modifiers).apply(&base)?;
+            mana_payment::Scope::for_spell(defs, s, spell).spend(defs, s, actor, &total, mana)?;
+            None
         } else {
             pay_cost(defs, s, actor, spell, cast.cost, cast.alternative, payment)?
         };
@@ -1173,6 +1202,26 @@ fn cast_paid(
     )?;
     triggers::spell_cast(defs, s, actor, object)?;
     casting::finish_cast(defs, s)
+}
+
+fn targeted_modifiers(
+    defs: &Definitions,
+    s: &Snapshot,
+    effect: &Effect,
+    target: Target,
+    modifiers: SpellCostModifiers,
+) -> SpellCostModifiers {
+    if let (
+        Effect::CounterUnlessPayWithTargetDiscount {
+            color, discount, ..
+        },
+        Target::Object(id),
+    ) = (effect, target)
+        && continuous::colors(defs, &s.state, id).contains(color)
+    {
+        return modifiers.with_generic_reduction(*discount);
+    }
+    modifiers
 }
 
 fn pay_discard_or_life(

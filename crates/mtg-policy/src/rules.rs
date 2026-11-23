@@ -167,7 +167,11 @@ impl RulesPolicy for DamagePolicy {
                 }
             }
         } else {
-            CastPayment::Mana(payment(&prompt.cost, prompt.available, budget)?)
+            CastPayment::Mana(payment(
+                prompt.cost_for_target(target),
+                prompt.available,
+                budget,
+            )?)
         };
         Ok(prompt.targeted_action(target, recipient, payment))
     }
@@ -445,6 +449,7 @@ mod tests {
             spell: ObjectId(2),
             targets: vec![Target::Player(Player::Two)],
             target_count: Default::default(),
+            target_costs: vec![],
             cost: ManaCost {
                 hybrid: [0; 10],
                 phyrexian: [0; 5],

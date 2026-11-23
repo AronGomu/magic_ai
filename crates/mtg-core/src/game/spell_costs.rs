@@ -90,6 +90,11 @@ impl XCost {
 }
 
 impl SpellCostModifiers {
+    pub(super) fn with_generic_reduction(mut self, amount: u16) -> Self {
+        self.reduce += u64::from(amount);
+        self
+    }
+
     pub(super) fn is_empty(&self) -> bool {
         self.increase == 0
             && self.reduce == 0

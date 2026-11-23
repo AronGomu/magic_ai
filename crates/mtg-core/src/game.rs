@@ -381,6 +381,11 @@ pub enum Effect {
     CounterUnlessPay {
         amount: u16,
     },
+    CounterUnlessPayWithTargetDiscount {
+        amount: u16,
+        color: Color,
+        discount: u16,
+    },
     CounterInstantOrSorceryUnlessPay {
         amount: u16,
     },
@@ -1448,6 +1453,8 @@ pub struct CastPrompt {
     #[serde(default, skip_serializing_if = "TargetCount::is_one")]
     pub target_count: TargetCount,
     pub cost: ManaCost,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub target_costs: Vec<(Target, ManaCost)>,
     pub available: [u16; 6],
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -1479,6 +1486,13 @@ impl TargetCount {
     }
 }
 impl CastPrompt {
+    pub fn cost_for_target(&self, target: Target) -> &ManaCost {
+        self.target_costs
+            .iter()
+            .find_map(|(candidate, cost)| (*candidate == target).then_some(cost))
+            .unwrap_or(&self.cost)
+    }
+
     pub fn has_targets(&self) -> bool {
         !self.targets.is_empty()
             || self.gift.as_ref().is_some_and(|p| !p.targets.is_empty())
@@ -2422,6 +2436,7 @@ impl<'a> Game<'a> {
                     let targeting_source = targeting::Source::stack(self.definitions, s, &spell);
                     if let Some((
                         effect @ (Effect::CounterUnlessPay { amount }
+                        | Effect::CounterUnlessPayWithTargetDiscount { amount, .. }
                         | Effect::CounterInstantOrSorceryUnlessPay { amount }
                         | Effect::CounterNoncreatureUnlessPay { amount }),
                         target @ Target::Object(id),
@@ -2922,6 +2937,7 @@ impl<'a> Game<'a> {
                                         }
                                     }
                                     Effect::CounterUnlessPay { .. }
+                                    | Effect::CounterUnlessPayWithTargetDiscount { .. }
                                     | Effect::CounterInstantOrSorceryUnlessPay { .. }
                                     | Effect::CounterNoncreatureUnlessPay { .. } => {
                                         unreachable!("handled by resumable resolution")
@@ -3640,6 +3656,7 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
         }
         Effect::Counter
         | Effect::CounterUnlessPay { .. }
+        | Effect::CounterUnlessPayWithTargetDiscount { .. }
         | Effect::CounterInstantOrSorceryUnlessPay { .. }
         | Effect::CounterNoncreatureAndExile
         | Effect::CounterNoncreatureUnlessPay { .. }

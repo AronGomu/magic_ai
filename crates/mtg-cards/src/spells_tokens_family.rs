@@ -291,6 +291,22 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         );
         defs.insert(
+            "Mystical Dispute".into(),
+            Definition::TargetedSpell {
+                cost: ManaCost {
+                    generic: 2,
+                    required: [0, 1, 0, 0, 0, 0],
+                    ..Default::default()
+                },
+                timing: SpellTiming::Instant,
+                effect: Effect::CounterUnlessPayWithTargetDiscount {
+                    amount: 3,
+                    color: Color::Blue,
+                    discount: 2,
+                },
+            },
+        );
+        defs.insert(
             "Long Goodbye".into(),
             Definition::TargetedSpell {
                 cost: ManaCost {

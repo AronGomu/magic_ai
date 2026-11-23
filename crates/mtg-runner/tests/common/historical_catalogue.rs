@@ -34,6 +34,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Disenchant",
         "Dismember",
         "Long Goodbye",
+        "Mystical Dispute",
         "Sudden Edict",
         "Dread of Night",
         "Drown in the Loch",

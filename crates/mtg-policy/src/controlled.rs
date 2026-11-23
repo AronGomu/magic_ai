@@ -1276,7 +1276,9 @@ impl ControlledPolicy {
                         _ => return None,
                     };
                     match effect {
-                        Effect::Counter | Effect::CounterUnlessPay { .. } => {
+                        Effect::Counter
+                        | Effect::CounterUnlessPay { .. }
+                        | Effect::CounterUnlessPayWithTargetDiscount { .. } => {
                             Some((name.clone(), CounterKind::Spell))
                         }
                         Effect::CounterInstantOrSorceryUnlessPay { .. } => {

@@ -1681,7 +1681,9 @@ impl Form {
                     );
                     replicate.total_cost(&p.cost, self.repetitions).ok()?
                 } else {
-                    p.cost.clone()
+                    self.target
+                        .map_or(&p.cost, |target| p.cost_for_target(target))
+                        .clone()
                 };
                 let payment = self.payment(
                     ui,
