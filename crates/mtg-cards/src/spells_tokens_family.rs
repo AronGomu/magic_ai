@@ -142,6 +142,33 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                 effect: Effect::MillTargetThenDraw { mill: 2, draw: 1 },
             },
         );
+        defs.insert(
+            "Swan Song".into(),
+            Definition::Instant {
+                cost: ManaCost {
+                    required: [0, 1, 0, 0, 0, 0],
+                    ..Default::default()
+                },
+                effect: Effect::CounterSpellAndCreateToken {
+                    types: [CardType::Enchantment, CardType::Instant, CardType::Sorcery].into(),
+                    token: "Bird Token".into(),
+                },
+            },
+        );
+        defs.insert(
+            "Bird Token".into(),
+            Definition::TokenCreature {
+                additional_types: Default::default(),
+                stats: Stats::Fixed {
+                    power: 2,
+                    toughness: 2,
+                },
+                colors: [Color::Blue].into(),
+                subtypes: ["Bird".into()].into(),
+                keywords: [Keyword::Flying].into(),
+                abilities: Default::default(),
+            },
+        );
         let ashiok = "Ashiok, Dream Render";
         defs.insert(
             ashiok.into(),

@@ -261,6 +261,10 @@ pub enum Instruction {
         token: String,
         count: u16,
     },
+    CreateTokenForPlayer {
+        recipient: Player,
+        token: String,
+    },
     CreateTappedToken {
         recipient: Player,
         token: String,
@@ -2827,6 +2831,10 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
             }
             Some(Instruction::CreateTokens { token, count }) => {
                 entries::create_tokens(defs, s, actor, token, count)?;
+                None
+            }
+            Some(Instruction::CreateTokenForPlayer { recipient, token }) => {
+                entries::create_tokens(defs, s, recipient, token, 1)?;
                 None
             }
             Some(Instruction::CreateTappedToken { recipient, token }) => {

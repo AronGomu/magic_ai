@@ -345,6 +345,10 @@ pub enum Effect {
     CounterNoncreatureAndExile,
     /// The spell's mana value cannot exceed its controller's graveyard size.
     CounterSpellByControllerGraveyardSize,
+    CounterSpellAndCreateToken {
+        types: BTreeSet<CardType>,
+        token: String,
+    },
     CounterSpellWithManaValue {
         value: u32,
     },
@@ -3282,6 +3286,32 @@ impl<'a> Game<'a> {
                                         };
                                         destruction::destroy(self.definitions, s, &[id])?;
                                     }
+                                    Effect::CounterSpellAndCreateToken { token, .. } => {
+                                        let Target::Object(id) = target else {
+                                            unreachable!()
+                                        };
+                                        let recipient = s
+                                            .stack
+                                            .iter()
+                                            .find(|spell| spell.object == id)
+                                            .ok_or(Error::Target)?
+                                            .controller;
+                                        counter_target(
+                                            self.definitions,
+                                            s,
+                                            target,
+                                            &Effect::Counter,
+                                        )?;
+                                        return resolution::begin(
+                                            self.definitions,
+                                            s,
+                                            resolving_spell,
+                                            vec![Instruction::CreateTokenForPlayer {
+                                                recipient,
+                                                token,
+                                            }],
+                                        );
+                                    }
                                     Effect::Counter
                                     | Effect::CounterTriggeredOrColorless
                                     | Effect::CounterAbility
@@ -3776,12 +3806,16 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
         | Effect::CounterNoncreatureAndExile
         | Effect::CounterNoncreatureUnlessPay { .. }
         | Effect::CounterIfColor { .. }
+        | Effect::CounterSpellAndCreateToken { .. }
         | Effect::CounterSpellWithManaValue { .. }
         | Effect::CounterCreatureSpellByStats { .. }
         | Effect::CounterSpellOfColor { .. } => {
             matches!(target, Target::Object(id)
             if s.stack.iter().any(|spell| spell.object == id && !spell.kind.is_ability())
                 && match effect {
+                    Effect::CounterSpellAndCreateToken { types, .. } => {
+                        !types.is_disjoint(&continuous::types(definitions, &s.state, id))
+                    }
                     Effect::CounterSpellWithManaValue { value } => {
                         s.state.objects.get(&id).is_some_and(|object|
                             s.mana_value(definitions, object) == *value)

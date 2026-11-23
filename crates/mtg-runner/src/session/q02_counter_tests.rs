@@ -966,3 +966,6 @@ mod spell_snare;
 
 #[path = "thought_scour_tests.rs"]
 mod thought_scour;
+
+#[path = "swan_song_tests.rs"]
+mod swan_song;
