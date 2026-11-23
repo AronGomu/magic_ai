@@ -20,6 +20,7 @@ impl SpellTiming {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub enum SacrificeFilter {
+    Creature,
     NontokenCreature,
     CreatureToken,
     Planeswalker,
@@ -30,6 +31,7 @@ impl SacrificeFilter {
     /// Check type and token status before applying any mana value ranking.
     pub fn matches(self, types: &BTreeSet<CardType>, token: bool) -> bool {
         match self {
+            Self::Creature => types.contains(&CardType::Creature),
             Self::NontokenCreature => !token && types.contains(&CardType::Creature),
             Self::CreatureToken => token && types.contains(&CardType::Creature),
             Self::Planeswalker => types.contains(&CardType::Planeswalker),
@@ -119,6 +121,10 @@ pub enum Instruction {
         target: ObjectId,
     },
     /// The opponent of the resolving object's controller chooses as this resolves.
+    PlayerSacrifices {
+        player: Player,
+        filter: SacrificeFilter,
+    },
     EachOpponentSacrifices {
         filter: SacrificeFilter,
     },
@@ -2116,6 +2122,14 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                 } else {
                     None
                 }
+            }
+            Some(Instruction::PlayerSacrifices { player, filter }) => {
+                permanent_choice_candidates(defs, s, player, filter)
+                    .next()
+                    .map(|_| Pending::SacrificePermanent {
+                        actor: player,
+                        filter,
+                    })
             }
             Some(Instruction::EachOpponentSacrifices { filter }) => {
                 let actor = actor.opponent();

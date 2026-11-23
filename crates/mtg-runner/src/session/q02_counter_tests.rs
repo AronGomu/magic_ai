@@ -166,6 +166,8 @@ mod steam_vents;
 mod strategic_betrayal;
 #[path = "submerge_tests.rs"]
 mod submerge;
+#[path = "sudden_edict_tests.rs"]
+mod sudden_edict;
 #[path = "tamiyo_tests.rs"]
 mod tamiyo;
 #[path = "tormods_crypt_tests.rs"]

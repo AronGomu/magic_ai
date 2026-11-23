@@ -2627,6 +2627,7 @@ fn effect_name(effect: &Effect) -> String {
 
 fn sacrifice_label(filter: SacrificeFilter) -> &'static str {
     match filter {
+        SacrificeFilter::Creature => "creature",
         SacrificeFilter::NontokenCreature => "nontoken creature",
         SacrificeFilter::CreatureToken => "creature token",
         SacrificeFilter::Planeswalker => "planeswalker",

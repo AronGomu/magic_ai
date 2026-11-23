@@ -291,6 +291,22 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         );
         defs.insert(
+            "Sudden Edict".into(),
+            Definition::TargetedSpell {
+                cost: ManaCost {
+                    generic: 1,
+                    required: [0, 0, 1, 0, 0, 0],
+                    ..Default::default()
+                },
+                timing: SpellTiming::Instant,
+                effect: Effect::TargetPlayerSacrifices {
+                    filter: SacrificeFilter::Creature,
+                },
+            },
+        );
+        defs.mark_split_second("Sudden Edict")
+            .expect("registered instant");
+        defs.insert(
             "Dismember".into(),
             Definition::TargetedSpell {
                 cost: ManaCost {

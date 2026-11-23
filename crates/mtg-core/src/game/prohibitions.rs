@@ -1,7 +1,20 @@
-//! Battlefield prohibitions constrain attempted events before costs or replacements.
+//! Battlefield and stack prohibitions constrain attempted events before costs or replacements.
 use super::*;
 
+fn split_second_active(defs: &Definitions, s: &Snapshot) -> bool {
+    s.stack.iter().any(|spell| {
+        !spell.kind.is_ability()
+            && s.state
+                .objects
+                .get(&spell.object)
+                .is_some_and(|object| defs.has_split_second(s.state.faces(object).effective))
+    })
+}
+
 pub(super) fn check_cast(defs: &Definitions, s: &Snapshot, origin: Zone) -> Result<(), Error> {
+    if split_second_active(defs, s) {
+        return Err(Error::Timing);
+    }
     if restricted_origin(origin)
         && active(defs, s, StaticAbility::CantCastFromGraveyardsOrLibraries)
     {
@@ -53,6 +66,9 @@ pub(super) fn check_nonmana_activation(
     s: &Snapshot,
     source: ObjectId,
 ) -> Result<(), Error> {
+    if split_second_active(defs, s) {
+        return Err(Error::Timing);
+    }
     let object = s.state.objects.get(&source).ok_or(Error::Object)?;
     let current = check_activation(defs, s, object)?;
     let name = current

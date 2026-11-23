@@ -29,6 +29,8 @@ pub struct Definitions {
     color_indicators: BTreeMap<String, BTreeSet<Color>>,
     #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
     devoid: BTreeSet<String>,
+    #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
+    split_second: BTreeSet<String>,
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     controller_anthems: BTreeMap<String, [i16; 2]>,
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
@@ -235,6 +237,16 @@ impl Definitions {
         self.color_indicators.get(name)
     }
     /// Printed characteristic-defining ability (CR 702.114a).
+    pub fn mark_split_second(&mut self, name: &str) -> Result<(), Error> {
+        self.cards.get(name).ok_or(Error::Object)?;
+        self.split_second.insert(name.into());
+        Ok(())
+    }
+
+    pub(super) fn has_split_second(&self, name: &str) -> bool {
+        self.split_second.contains(name)
+    }
+
     pub fn mark_devoid(&mut self, name: &str) -> Result<(), Error> {
         self.cards.get(name).ok_or(Error::Object)?;
         self.devoid.insert(name.into());
@@ -358,6 +370,7 @@ impl Definitions {
             continuous_effects,
             color_indicators,
             devoid,
+            split_second,
             controller_anthems,
             loyalty_abilities,
             targeting_restrictions,
@@ -393,6 +406,7 @@ impl Definitions {
             .keys()
             .chain(color_indicators.keys())
             .chain(devoid)
+            .chain(split_second)
             .chain(controller_anthems.keys())
         {
             if !cards.contains_key(name) {
@@ -466,6 +480,7 @@ impl Definitions {
         self.continuous_effects.extend(continuous_effects.clone());
         self.color_indicators.extend(color_indicators.clone());
         self.devoid.extend(devoid.clone());
+        self.split_second.extend(split_second.clone());
         self.controller_anthems.extend(controller_anthems.clone());
         self.loyalty_abilities.extend(loyalty_abilities.clone());
         self.targeting_restrictions
@@ -936,6 +951,7 @@ impl Definitions {
         self.continuous_effects.remove(&name);
         self.color_indicators.remove(&name);
         self.devoid.remove(&name);
+        self.split_second.remove(&name);
         self.controller_anthems.remove(&name);
         self.loyalty_abilities.remove(&name);
         self.targeting_restrictions.remove(&name);
@@ -959,6 +975,7 @@ impl Definitions {
         self.continuous_effects.remove(name);
         self.color_indicators.remove(name);
         self.devoid.remove(name);
+        self.split_second.remove(name);
         self.controller_anthems.remove(name);
         self.loyalty_abilities.remove(name);
         self.targeting_restrictions.remove(name);
@@ -993,6 +1010,8 @@ impl Definitions {
         self.color_indicators
             .retain(|name, _| self.cards.contains_key(name));
         self.devoid.retain(|name| self.cards.contains_key(name));
+        self.split_second
+            .retain(|name| self.cards.contains_key(name));
         self.controller_anthems
             .retain(|name, _| self.cards.contains_key(name));
         self.loyalty_abilities
@@ -1072,6 +1091,7 @@ impl FromIterator<(String, Definition)> for Definitions {
             continuous_effects: Default::default(),
             color_indicators: Default::default(),
             devoid: Default::default(),
+            split_second: Default::default(),
             controller_anthems: Default::default(),
             loyalty_abilities: BTreeMap::new(),
             targeting_restrictions: BTreeMap::new(),
