@@ -1,0 +1,11 @@
+--- a/Mage.Sets/src/mage/cards/v/VolatileStormdrake.java
++++ b/Mage.Sets/src/mage/cards/v/VolatileStormdrake.java
+@@ -130,7 +130,7 @@
+             return false;
+         }
+         Permanent targetPermanent = game.getPermanent(getTargetPointer().getFirst(game, source));
+-        if (targetPermanent == null) {
++        if (targetPermanent == null || sourceObject.getControllerId().equals(targetPermanent.getControllerId())) {
+             return false;
+         }
+         ContinuousEffect effect = new ExchangeControlTargetEffect(Duration.EndOfGame, "", true);

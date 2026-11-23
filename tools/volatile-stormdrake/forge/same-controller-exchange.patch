@@ -1,0 +1,11 @@
+--- a/forge-game/src/main/java/forge/game/ability/effects/ControlExchangeEffect.java
++++ b/forge-game/src/main/java/forge/game/ability/effects/ControlExchangeEffect.java
+@@ -80,7 +80,7 @@
+         final Player player1 = object1.getController();
+         final Player player2 = object2.getController();
+ 
+-        if (!object2.canBeControlledBy(player1) || !object1.canBeControlledBy(player2)) {
++        if (player1.equals(player2) || !object2.canBeControlledBy(player1) || !object1.canBeControlledBy(player2)) {
+             return;
+         }
+ 

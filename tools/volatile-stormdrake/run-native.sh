@@ -4,6 +4,11 @@ set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 engine=${1:?provide forge or xmage}
 out=$(realpath -m "${2:?provide a fresh output directory}")
+mode=${3:-pristine}
+case "$mode" in
+    pristine|corrected) ;;
+    *) printf 'Expected pristine or corrected mode\n' >&2; exit 2 ;;
+esac
 case "$engine" in
     forge)
         module=forge-gui-desktop
@@ -67,6 +72,15 @@ git -C "$reference" archive "$pin" >"$scratch/source.tar"
 sha256sum <"$scratch/source.tar" >"$out/archive.sha256"
 tar -xf "$scratch/source.tar" -C "$scratch/source"
 (cd "$scratch/source" && sha256sum "$card") >"$out/card.sha256"
+card_manifest="$out/card.sha256"
+if [[ "$mode" == corrected ]]; then
+    patch="$out/same-controller-exchange.patch"
+    cp "tools/volatile-stormdrake/$engine/same-controller-exchange.patch" "$patch"
+    sha256sum "$patch" >"$out/patch.sha256"
+    (cd "$scratch/source" && git apply "$patch")
+    card_manifest="$out/corrected-card.sha256"
+    (cd "$scratch/source" && sha256sum "$card") >"$card_manifest"
+fi
 adapter="$scratch/source/$module/src/test/java/${package//./\/}/$class.java"
 test ! -e "$adapter"
 install -D -m 644 "tools/volatile-stormdrake/$engine/$class.java" "$adapter"
@@ -89,7 +103,7 @@ if [[ -f "$report" ]]; then cp "$report" "$out/adapter.xml"; fi
 if [[ "$engine" == xmage && -f "$reports/TEST-$original.xml" ]]; then
     cp "$reports/TEST-$original.xml" "$out/original.xml"
 fi
-(cd "$scratch/source" && sha256sum -c "$out/card.sha256") >"$out/card-check.log"
+(cd "$scratch/source" && sha256sum -c "$card_manifest") >"$out/card-check.log"
 if (( status != 0 )); then exit "$status"; fi
 test -s "$out/adapter.xml"
 if [[ "$engine" == xmage ]]; then test -s "$out/original.xml"; fi
