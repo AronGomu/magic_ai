@@ -408,7 +408,18 @@ impl Board<'_> {
                     .small()
                     .color(ACCENT),
             );
+            ui.strong("Decision prompt");
             ui.label(prompt_label(game.prompt, game.decision_actor));
+            if let Some(crate::replay::GamePrompt::Priority {
+                casts, activations, ..
+            }) = game.prompt
+            {
+                ui.label(format!(
+                    "{} cast options · {} activations",
+                    casts.len(),
+                    activations.len()
+                ));
+            }
             ui.separator();
             ui.strong("Recorded answer");
             if let Some(answer) = &game.next_decision {

@@ -43,7 +43,10 @@ impl ClientApp {
                             ui.colored_label(Color32::LIGHT_RED, "Match not admitted");
                             shell::issues(ui, message);
                         }
-                        let start = self.prepared.as_ref().is_some_and(|p| review(ui, p));
+                        let start = self
+                            .prepared
+                            .as_ref()
+                            .is_some_and(|p| review(ui, p, self.original.is_some()));
                         shell::follow_focus(ui);
                         start
                     })
@@ -53,6 +56,42 @@ impl ClientApp {
     }
 
     fn inputs(&mut self, ui: &mut Ui) {
+        if let Some(original) = &self.original {
+            let previous = original.config.setup.seed;
+            ui.heading("Review a rematch");
+            ui.label(format!(
+                "Player {} · Previous seed {previous}",
+                original.human.index() + 1
+            ));
+            ui.label("Use the original decks, seat and bot plan. Between-game edits stay in the previous match.");
+            if self.mode == Mode::Development {
+                ui.colored_label(
+                    Color32::GOLD,
+                    "Development fixture · Separate from catalog admission.",
+                );
+            }
+            let mut changed = field(
+                ui,
+                "Rematch seed",
+                &mut self.seed,
+                "Choose a seed or reuse the previous one",
+            );
+            ui.horizontal_wrapped(|ui| {
+                if ui.button("Use previous seed").clicked() {
+                    self.seed = previous.to_string();
+                    changed = true;
+                }
+                if ui.button("Choose new inputs").clicked() {
+                    self.original = None;
+                    self.seed = previous.to_string();
+                    changed = true;
+                }
+            });
+            if changed {
+                self.invalidate();
+            }
+            return;
+        }
         let previous = self.mode;
         ui.horizontal_wrapped(|ui| {
             ui.selectable_value(&mut self.mode, Mode::Decks, "Validated decks");
@@ -117,7 +156,7 @@ impl ClientApp {
     }
 }
 
-fn review(ui: &mut Ui, ready: &Prepared) -> bool {
+fn review(ui: &mut Ui, ready: &Prepared, rematch: bool) -> bool {
     ui.separator();
     ui.heading(if ready.is_development() {
         "Development fixture ready"
@@ -144,7 +183,11 @@ fn review(ui: &mut Ui, ready: &Prepared) -> bool {
         plan.rules.len(),
         if plan.play_first { "play" } else { "draw" }
     ));
-    ui.label("Start uses the exact reviewed inputs. Load again or reselect a saved revision to include later changes.");
+    if rematch {
+        ui.label("Start uses the original registration and the seed shown above.");
+    } else {
+        ui.label("Start uses the exact reviewed inputs. Load again or reselect a saved revision to include later changes.");
+    }
     for (role, player) in [
         ("Your deck", ready.human()),
         ("Opponent deck", ready.human().opponent()),

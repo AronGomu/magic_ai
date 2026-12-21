@@ -34,7 +34,7 @@ pub struct InputDocument {
     pub revision: u64,
     pub sha256: String,
 }
-#[derive(Debug, Default)]
+#[derive(Debug, Default, Clone)]
 struct Sources {
     files: Vec<InputFile>,
     documents: Vec<InputDocument>,
@@ -299,6 +299,17 @@ pub fn development(path: PathBuf, human: Player) -> Result<Prepared, String> {
     let mut files = vec![];
     let config: Config = serde_json::from_str(&read(&path, "Development fixture", &mut files)?)
         .map_err(|e| format!("Development fixture: invalid match JSON: {e}"))?;
+    development_inputs(
+        config,
+        human,
+        Sources {
+            files,
+            ..Default::default()
+        },
+    )
+}
+
+fn development_inputs(config: Config, human: Player, sources: Sources) -> Result<Prepared, String> {
     let definitions = mtg_cards::turn_scenario_definitions();
     Session::development(config.clone(), &definitions, [Control::Human; 2])
         .map_err(|e| format!("Development fixture cannot start: {e}"))?;
@@ -309,9 +320,58 @@ pub fn development(path: PathBuf, human: Player) -> Result<Prepared, String> {
         config,
         catalog: None,
         human,
-        sources: Sources {
-            files,
-            ..Default::default()
-        },
+        sources,
     })
+}
+
+/// Frozen inputs only. There is no transition from a registration to a
+/// worker without validating a fresh Prepared value first.
+#[cfg(feature = "gui")]
+pub(crate) struct Registration {
+    pub config: Config,
+    pub human: Player,
+    catalog: Option<Catalog>,
+    sources: Sources,
+}
+
+#[cfg(feature = "gui")]
+impl Registration {
+    pub fn from_review(ready: &Prepared) -> Self {
+        Self {
+            config: ready.config.clone(),
+            human: ready.human,
+            catalog: ready.catalog.clone(),
+            sources: ready.sources.clone(),
+        }
+    }
+
+    pub fn fixture(config: Config, human: Player) -> Self {
+        Self {
+            config,
+            human,
+            catalog: None,
+            sources: Sources::default(),
+        }
+    }
+
+    pub fn revalidate(&self, seed: u64) -> Result<Prepared, String> {
+        let human = self.human;
+        if let Some(catalog) = &self.catalog {
+            let lists = [human, human.opponent()]
+                .map(|seat| Ok(self.config.setup.decks[seat.index()].clone()));
+            let plan = self.config.plans[human.opponent().index()].clone();
+            admit(
+                lists,
+                Ok(catalog.clone()),
+                Ok(plan),
+                human,
+                seed,
+                self.sources.clone(),
+            )
+        } else {
+            let mut config = self.config.clone();
+            config.setup.seed = seed;
+            development_inputs(config, human, self.sources.clone())
+        }
+    }
 }

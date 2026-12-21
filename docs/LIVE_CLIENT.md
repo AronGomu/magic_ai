@@ -88,10 +88,9 @@ cargo run -p mtg-desktop --features gui --bin mtg-play -- --development fixtures
 The last argument selects the human seat. The other seat runs the configured
 compiled bot. **Choose another match** asks before leaving. **End session**
 cancels the child session, immediately clears old
-choices, waits for termination/reaping (with a bounded UI navigation grace
-period), and returns to selection. Save a completed match before returning;
-sessions are not kept in memory after return. Fresh sessions do not depend on a
-quarantined thread or process-global admission permit.
+choices and waits for the worker to exit before returning to selection.
+Closing the window has a separate bounded grace period. Save a completed match
+before returning. The client drops the old session when you leave.
 
 ## Playing a match
 
@@ -184,6 +183,34 @@ load no longer prevents fresh replay work. **Back to finished match** returns to
 the completed session. Normal rules/match recording schemas are unchanged; match
 source identity changes with the additive IPC deserialization derives. Old
 receipts are preserved, not evidence for the new process path.
+
+## Results, history and rematches
+
+The completed result shows both win counts, draws and games played. The
+winner comes from the match summary. Cancellation and technical failure
+produce no result. **Rematch** returns to setup with the original registered
+decks, seat and bot plan. It discards between-game changes. If you have not
+saved the result, choose Stay to save it or Continue without saving. Enter
+a seed or select **Use previous seed**, then **Load and validate** to check
+the frozen registration again. Review it and press Start for a fresh match.
+Choose new inputs to load any edits you made to the original files.
+
+**Open replay** from Home lists saved matches. Each successfully acknowledged
+export gets a local versioned entry in `$XDG_DATA_HOME/magic-ai/replays`
+(default `~/.local/share/magic-ai/replays`). Each entry contains the absolute
+path you chose, the file digest and summary. Another export of the same bytes
+updates that reference. A history write error leaves the recording usable.
+Opening a saved match checks the exact file bytes before replay verification.
+If the file moved, enter the new path and choose **Locate**. **Remove index
+entry** leaves the recording on disk. A manually entered file or dropped JSON
+is verified independently and does not create an entry.
+
+Use Left and Right for frames, Shift+Left and Shift+Right for the previous
+and next matching decision, and [ and ] for games. **D** opens the decision
+list. Choose a player, hide passes visible to the selected perspective or
+jump to a turn. Filters leave the frame numbers unchanged. Playback speed
+is measured in steps per second. It does not reflect time spent thinking.
+Back returns to history or to the finished session that opened the viewer.
 
 ## Verified scope
 
