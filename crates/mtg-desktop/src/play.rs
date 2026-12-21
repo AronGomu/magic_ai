@@ -166,6 +166,11 @@ impl PlayApp {
         }
     }
     pub fn show(&mut self, root: &mut Ui) {
+        self.render(root, false);
+    }
+
+    /// The client owns the leave confirmation when it hosts the board.
+    pub(crate) fn render(&mut self, root: &mut Ui, embedded: bool) {
         self.receive();
         if self.replay.is_some() {
             let mut back = false;
@@ -202,16 +207,17 @@ impl PlayApp {
                     self.selected = None;
                     self.send(Command::Inspect(self.inspect));
                 }
-                if ui
-                    .add_enabled(
-                        !self.cancelling
-                            && matches!(
-                                self.update.state,
-                                State::Starting | State::Running | State::Finished
-                            ),
-                        egui::Button::new("Cancel session"),
-                    )
-                    .clicked()
+                if !embedded
+                    && ui
+                        .add_enabled(
+                            !self.cancelling
+                                && matches!(
+                                    self.update.state,
+                                    State::Starting | State::Running | State::Finished
+                                ),
+                            egui::Button::new("Cancel session"),
+                        )
+                        .clicked()
                 {
                     self.cancel();
                 }

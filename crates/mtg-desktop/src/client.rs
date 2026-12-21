@@ -11,6 +11,8 @@ use std::sync::mpsc::{self, Receiver, TryRecvError};
 
 #[cfg(all(test, feature = "gui-tests"))]
 mod baseline;
+mod shell;
+use shell::{Route, Shell};
 
 #[derive(Default, Clone, Copy, PartialEq, Eq)]
 enum Mode {
@@ -31,7 +33,7 @@ pub struct ClientApp {
     prepared: Option<Prepared>,
     error: Option<String>,
     active: Option<PlayApp>,
-    returning: bool,
+    shell: Shell,
 }
 impl Default for ClientApp {
     fn default() -> Self {
@@ -55,7 +57,7 @@ impl Default for ClientApp {
             prepared: None,
             error: None,
             active: None,
-            returning: false,
+            shell: Shell::default(),
         }
     }
 }
@@ -65,6 +67,7 @@ impl ClientApp {
             mode: Mode::Development,
             human,
             active: Some(PlayApp::development(config, human, ctx)),
+            shell: Shell::playing(),
             ..Self::default()
         }
     }
@@ -109,33 +112,7 @@ impl ClientApp {
             ctx.request_repaint();
         });
     }
-    pub fn show(&mut self, root: &mut Ui) {
-        if self.returning && self.active.as_ref().is_some_and(PlayApp::can_leave) {
-            self.active = None;
-            self.returning = false;
-        }
-        if let Some(app) = &mut self.active {
-            egui::Panel::top("match-navigation").show(root, |ui| {
-                ui.horizontal_wrapped(|ui| {
-                    if ui
-                        .add_enabled(!self.returning, egui::Button::new("Choose another match"))
-                        .clicked()
-                    {
-                        app.cancel();
-                        self.returning = true;
-                    }
-                    if self.returning {
-                        ui.label("Stopping the session before returning…");
-                        ui.ctx()
-                            .request_repaint_after(std::time::Duration::from_millis(20));
-                    } else {
-                        ui.weak("Returning cancels unfinished play. Save completed replays first.");
-                    }
-                });
-            });
-            app.show(root);
-            return;
-        }
+    fn setup(&mut self, root: &mut Ui) {
         if let Some(rx) = &self.pending {
             let result = match rx.try_recv() {
                 Ok(result) => Some(result),
@@ -152,7 +129,13 @@ impl ClientApp {
                 }
             }
         }
+        self.shell.route = if self.prepared.is_some() {
+            Route::Review
+        } else {
+            Route::Setup
+        };
         if self.selector(root) {
+            self.shell.route = Route::Playing;
             self.active = Some(PlayApp::prepared(self.prepared.take().unwrap(), root.ctx()));
         }
     }
@@ -160,7 +143,7 @@ impl ClientApp {
     fn selector(&mut self, root: &mut Ui) -> bool {
         let mut start = false;
         egui::CentralPanel::default().show(root, |ui| {
-            egui::ScrollArea::vertical().show(ui, |ui| {
+            egui::ScrollArea::vertical().id_salt("setup-inputs").show(ui, |ui| {
                 ui.heading("Magic AI — Choose a match");
                 ui.label("Import text decks, review admission, then play against the compiled bot.");
                 ui.label("Decks are edited in their source files outside this application.");
@@ -209,9 +192,7 @@ impl ClientApp {
                 if let Some(error) = &self.error {
                     ui.separator();
                     ui.colored_label(Color32::LIGHT_RED, "Match not admitted");
-                    for line in error.split(['\n', ';']) {
-                        ui.label(line.trim());
-                    }
+                    shell::issues(ui, error);
                 }
                 if let Some(prepared) = &self.prepared {
                     ui.separator();
@@ -233,8 +214,9 @@ impl ClientApp {
                             ui.monospace(&file.sha256);
                         }
                     });
-                    start = ui.button(if prepared.is_development() { "Start development match" } else { "Start match" }).clicked();
+                    start = shell::primary(ui, if prepared.is_development() { "Start development match" } else { "Start match" }).clicked();
                 }
+                shell::follow_focus(ui);
             });
         });
         start
@@ -244,7 +226,7 @@ fn field(ui: &mut Ui, label: &str, value: &mut String, hint: &str) -> bool {
     let label = ui.label(label);
     ui.add(
         egui::TextEdit::singleline(value)
-            .desired_width(650.0)
+            .desired_width(650.0_f32.min(ui.available_width()))
             .hint_text(hint)
             .background_color(Color32::from_rgb(25, 35, 40)),
     )

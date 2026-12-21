@@ -1,6 +1,9 @@
 #![cfg(feature = "gui-tests")]
 use eframe::egui::{self, accesskit::Role};
-use egui_kittest::{Harness, kittest::Queryable};
+use egui_kittest::{
+    Harness,
+    kittest::{NodeT, Queryable},
+};
 use mtg_desktop::{client::ClientApp, live::State, ui::configure};
 use std::{
     path::PathBuf,
@@ -87,6 +90,7 @@ fn rejected_imports_report_card_errors_and_never_offer_start() {
     let deck = files.write("forest.txt", "60 Forest\n");
     let catalog = files.write("catalog.json", r#"{"cards":{}}"#);
     let mut h = harness();
+    click(&mut h, "Set up a match");
     capture(&mut h, "selection");
     text(&mut h, "Your deck file", &deck);
     text(&mut h, "Opponent deck file", &deck);
@@ -112,6 +116,7 @@ fn rejected_imports_report_card_errors_and_never_offer_start() {
 fn review_is_invalidated_by_edits_and_development_start_and_return_are_explicit() {
     let _shutdown = mtg_desktop::worker_process::ShutdownGuard;
     let mut h = harness();
+    click(&mut h, "Set up a match");
     click(&mut h, "Development fixture");
     let p = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
         .join("../../fixtures/matches/forest-creatures.json");
@@ -138,6 +143,9 @@ fn review_is_invalidated_by_edits_and_development_start_and_return_are_explicit(
     assert!(h.query_by_label("Development match").is_some());
     assert!(h.query_by_label("You are Player 2").is_some());
     click(&mut h, "Choose another match");
+    assert!(h.state().match_app().is_some());
+    h.run_steps(2); // Modal sizing pass
+    click(&mut h, "End session");
     wait(&mut h, |a| a.match_app().is_none());
     assert!(h.query_by_label("Magic AI — Choose a match").is_some());
     assert!(
@@ -154,6 +162,7 @@ fn catalog_admitted_snapshot_starts_through_the_same_native_session() {
     // Synthetic test evidence only. No production support flags are changed.
     let catalog=files.write("catalog.json",r#"{"cards":{"Forest":{"oracle_id":"synthetic-forest","legacy_legal":true,"copy_limit":null,"implementation":"validated"}}}"#);
     let mut h = harness();
+    click(&mut h, "Set up a match");
     text(&mut h, "Your deck file", &deck);
     text(&mut h, "Opponent deck file", &deck);
     text(&mut h, "Card catalog", &catalog);
@@ -180,8 +189,128 @@ fn catalog_admitted_snapshot_starts_through_the_same_native_session() {
         60
     );
     click(&mut h, "Choose another match");
+    assert!(h.state().match_app().is_some());
+    h.run_steps(2); // Modal sizing pass
+    click(&mut h, "End session");
     wait(&mut h, |a| a.match_app().is_none());
     click(&mut h, "Load and validate");
     wait(&mut h, |a| !a.is_loading());
     assert!(h.query_by_label("Match not admitted").is_some());
+}
+
+#[test]
+fn shell_preserves_search_focus_and_file_edits_behind_modal() {
+    let mut h = harness();
+    h.run_steps(3);
+    capture(&mut h, "home");
+    h.get_by_label("Decks").click();
+    h.run_steps(3);
+    text(&mut h, "Search deck files", "opponent");
+    h.key_press(egui::Key::Enter);
+    h.run_steps(2);
+    assert!(h.query_by_label("Edit Your deck").is_none());
+    let edit = "Edit Opponent deck";
+    h.get_by_label(edit).focus();
+    h.run_steps(2);
+    h.key_press(egui::Key::Enter);
+    h.run_steps(3);
+    text(&mut h, "Deck file path", "opponent.txt");
+    click(&mut h, "Back");
+    h.run_steps(2);
+    h.get_by_label("Unsaved changes");
+    h.key_press(egui::Key::Escape);
+    h.run_steps(3);
+    assert_eq!(
+        h.get_by_label("Deck file path")
+            .accesskit_node()
+            .value()
+            .as_deref(),
+        Some("opponent.txt")
+    );
+    click(&mut h, "Back");
+    h.run_steps(2);
+    click(&mut h, "Stay");
+    click(&mut h, "Back");
+    h.run_steps(2);
+    click(&mut h, "Save");
+    h.run_steps(2);
+    assert!(h.get_by_label(edit).is_focused());
+    h.get_by_label("opponent.txt");
+    assert!(h.query_by_label("Edit Your deck").is_none());
+    click(&mut h, edit);
+    text(&mut h, "Deck file path", "wrong.txt");
+    click(&mut h, "Back");
+    h.run_steps(2);
+    click(&mut h, "Discard");
+    h.get_by_label("opponent.txt");
+    click(&mut h, "Back");
+    click(&mut h, "Set up a match");
+    assert_eq!(
+        h.get_by_label("Opponent deck file")
+            .accesskit_node()
+            .value()
+            .as_deref(),
+        Some("opponent.txt")
+    );
+    assert!(h.state().match_app().is_none());
+}
+
+#[test]
+fn navigation_and_back_never_start_a_match() {
+    let mut h = harness();
+    h.set_size(egui::vec2(800., 600.));
+    h.run_steps(3);
+    capture(&mut h, "home-compact");
+    for destination in ["Open replay", "Settings", "Decks", "Set up a match"] {
+        click(&mut h, destination);
+        click(&mut h, "Keyboard help");
+        h.run_steps(2);
+        h.key_press(egui::Key::Escape);
+        h.run_steps(3);
+        h.get_by_label("Back");
+        assert!(h.state().match_app().is_none());
+        if destination == "Set up a match" {
+            h.get_by_label("Seed").focus();
+            h.run_steps(3);
+            assert!(h.get_by_label("Seed").rect().bottom() <= 600.);
+            h.key_press(egui::Key::Enter);
+            h.run_steps(3);
+            assert!(!h.state().is_loading());
+            assert!(h.state().match_app().is_none());
+        }
+        click(&mut h, "Back");
+        h.run_steps(2);
+        assert!(h.get_by_label(destination).is_focused());
+    }
+}
+
+#[test]
+fn discard_on_window_close_allows_the_follow_up_close_event() {
+    fn close_is_blocked(h: &mut Harness<'_, ClientApp>) -> bool {
+        let root = egui::ViewportId::ROOT;
+        h.input_mut()
+            .viewports
+            .entry(root)
+            .or_default()
+            .events
+            .push(egui::ViewportEvent::Close);
+        h.step();
+        h.output().viewport_output[&root]
+            .commands
+            .contains(&egui::ViewportCommand::CancelClose)
+    }
+    let mut h = harness();
+    click(&mut h, "Decks");
+    click(&mut h, "Edit Your deck");
+    text(&mut h, "Deck file path", "unsaved.txt");
+    assert!(close_is_blocked(&mut h));
+    h.run_steps(3);
+    h.get_by_label("Discard").click_accesskit();
+    h.step();
+    assert!(
+        h.output().viewport_output[&egui::ViewportId::ROOT]
+            .commands
+            .contains(&egui::ViewportCommand::Close)
+    );
+    assert!(!close_is_blocked(&mut h));
 }
