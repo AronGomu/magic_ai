@@ -1,5 +1,5 @@
 //! Client routes carry presentation state only. The session remains in ClientApp.
-use super::{ClientApp, PlayApp, field};
+use super::{ClientApp, PlayApp};
 use crate::{live::State, ui::ReplayApp};
 use eframe::egui::{self, Color32, Id, Key, Response, RichText, Ui, ViewportCommand};
 use std::time::Duration;
@@ -39,9 +39,6 @@ pub(super) struct Shell {
     restore: Option<Id>,
     stopping: Option<Exit>,
     replay: Option<Box<ReplayApp>>,
-    search: String,
-    edit_opponent: bool,
-    path: String,
 }
 
 impl Shell {
@@ -52,14 +49,14 @@ impl Shell {
         }
     }
 
-    fn open(&mut self, route: Route, from: &Response) {
+    pub(super) fn open(&mut self, route: Route, from: &Response) {
         self.history.push((self.route, from.id));
         self.route = route;
         from.surrender_focus();
         from.ctx.request_repaint();
     }
 
-    fn back(&mut self) {
+    pub(super) fn back(&mut self) {
         self.replay = None;
         if let Some((route, focus)) = self.history.pop() {
             self.route = route;
@@ -179,11 +176,13 @@ impl ClientApp {
     }
 
     fn dirty(&self) -> bool {
-        self.shell.route == Route::Editor
-            && self.shell.path != *self.deck_path(self.shell.edit_opponent)
+        self.shell.route == Route::Editor && self.library.dirty()
     }
 
     fn exit(&mut self, exit: Exit, ctx: &egui::Context) {
+        if exit == Exit::Back && self.cancel_transfer() {
+            return;
+        }
         if let Some(play) = &self.active {
             if matches!(
                 play.update().state,
@@ -201,16 +200,21 @@ impl ClientApp {
     }
 
     fn leave(&mut self, exit: Exit, ctx: &egui::Context) {
-        self.pending = None;
-        self.prepared = None;
-        self.error = None;
+        match self.shell.route {
+            Route::Editor => self.library.discard(),
+            Route::Library => self.library.close(),
+            _ => self.invalidate(),
+        }
         if let Some(play) = &mut self.active {
             play.cancel();
             self.shell.stopping = Some(exit);
-        } else if exit == Exit::Close {
-            ctx.send_viewport_cmd(ViewportCommand::Close);
         } else {
+            // Close may be followed by another frame. Leave the discarded
+            // editor before the viewport delivers its final close event.
             self.shell.back();
+            if exit == Exit::Close {
+                ctx.send_viewport_cmd(ViewportCommand::Close);
+            }
         }
         ctx.request_repaint();
     }
@@ -232,16 +236,13 @@ impl ClientApp {
                 }
                 Dialog::Unsaved(exit) => {
                     ui.heading("Unsaved changes");
-                    ui.label("This file selection has changed.");
+                    ui.label("Keep your deck edits before leaving?");
                     ui.horizontal_wrapped(|ui| {
                         dismiss = ui.button("Stay").clicked();
-                        if exit == Exit::Back && primary(ui, "Save").clicked() {
-                            self.save_path();
-                            leave = Some(exit);
+                        if primary(ui, "Save").clicked() {
+                            if self.save_draft() { leave = Some(exit); } else { dismiss = true; }
                         }
                         if ui.button("Discard").clicked() {
-                            // Close is delivered again as a viewport event.
-                            self.shell.path = self.deck_path(self.shell.edit_opponent).clone();
                             leave = Some(exit);
                         }
                     });
@@ -260,87 +261,6 @@ impl ClientApp {
             }
             ctx.request_repaint();
         }
-    }
-
-    fn deck_path(&self, opponent: bool) -> &String {
-        if opponent {
-            &self.opponent
-        } else {
-            &self.yours
-        }
-    }
-
-    fn library(&mut self, ui: &mut Ui) {
-        ui.heading("Decks");
-        ui.label("Choose the text file for each seat. Changes apply to the current setup.");
-        field(
-            ui,
-            "Search deck files",
-            &mut self.shell.search,
-            "Search by seat or file path",
-        );
-        let mut any = false;
-        for (opponent, title) in [(false, "Your deck"), (true, "Opponent deck")] {
-            let path = self.deck_path(opponent);
-            if !format!("{title} {path}")
-                .to_lowercase()
-                .contains(&self.shell.search.trim().to_lowercase())
-            {
-                continue;
-            }
-            any = true;
-            ui.separator();
-            ui.strong(title);
-            ui.label(if path.is_empty() {
-                "No file selected"
-            } else {
-                path
-            });
-            let select = ui
-                .push_id(opponent, |ui| ui.button(format!("Edit {title}")))
-                .inner;
-            if select.clicked() {
-                self.shell.path = self.deck_path(opponent).clone();
-                self.shell.edit_opponent = opponent;
-                self.shell.open(Route::Editor, &select);
-            }
-        }
-        if !any {
-            ui.label("No matching decks");
-        }
-    }
-
-    fn editor(&mut self, ui: &mut Ui) {
-        ui.heading(if self.shell.edit_opponent {
-            "Opponent deck"
-        } else {
-            "Your deck"
-        });
-        ui.label("Save this path for match setup. The file itself stays unchanged.");
-        field(
-            ui,
-            "Deck file path",
-            &mut self.shell.path,
-            "/path/to/deck.txt",
-        );
-        if self.dirty() {
-            ui.colored_label(Color32::GOLD, "Unsaved");
-        }
-        if primary(ui, "Save").clicked() {
-            self.save_path();
-            self.shell.back();
-        }
-    }
-
-    fn save_path(&mut self) {
-        let target = if self.shell.edit_opponent {
-            &mut self.opponent
-        } else {
-            &mut self.yours
-        };
-        *target = self.shell.path.clone();
-        self.prepared = None;
-        self.error = None;
     }
 }
 

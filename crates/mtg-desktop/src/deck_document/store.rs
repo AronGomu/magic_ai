@@ -70,13 +70,7 @@ impl DeckStore {
 
     pub fn load(&self, id: &Id) -> Result<DeckDocument, Error> {
         let path = self.path(id);
-        let file = OpenOptions::new()
-            .read(true)
-            .custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK)
-            .open(path)?;
-        if !file.metadata()?.is_file() {
-            return Err(Error::Invalid("Expected a regular deck file."));
-        }
+        let file = stored_file(&path)?;
         let bytes = io::read_to_string(file)?;
         // Read version first so future schemas with new fields get a useful error.
         #[derive(serde::Deserialize)]
@@ -122,6 +116,22 @@ impl DeckStore {
         Ok(library)
     }
 
+    /// Display order is a preference. It must not change deck revisions.
+    pub fn order(&self) -> Result<Vec<Id>, Error> {
+        match stored_file(&self.root.join(".manual-order")) {
+            Ok(file) => Ok(serde_json::from_reader(io::BufReader::new(file))?),
+            Err(e) if e.kind() == io::ErrorKind::NotFound => Ok(Vec::new()),
+            Err(e) => Err(e.into()),
+        }
+    }
+
+    pub fn set_order(&self, order: &[Id]) -> Result<(), Error> {
+        publish(&self.root.join(".manual-order"), true, |file| {
+            serde_json::to_writer(file, order).map_err(io::Error::other)
+        })?;
+        Ok(())
+    }
+
     /// The directory inode survives atomic replacement. Lock that inode across
     /// the re-read and rename so two independent app instances cannot both win.
     pub fn save(&self, document: &mut DeckDocument) -> Result<(), Error> {
@@ -154,6 +164,17 @@ impl DeckStore {
         *document = next;
         directory.sync_all().map_err(Error::Sync)
     }
+}
+
+fn stored_file(path: &Path) -> io::Result<File> {
+    let file = OpenOptions::new()
+        .read(true)
+        .custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK)
+        .open(path)?;
+    if !file.metadata()?.is_file() {
+        return Err(io::Error::other("Expected a regular file."));
+    }
+    Ok(file)
 }
 
 fn publish(

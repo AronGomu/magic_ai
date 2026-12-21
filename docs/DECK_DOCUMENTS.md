@@ -22,3 +22,13 @@ The main and sideboard sections keep exact names with positive 32-bit quantities
 `CardIndex::spawn` builds suggestions off the UI thread from the naming list and the pinned offline Oracle archive. It excludes the same layouts as `tools/build_card_names.py` and adds whole multi-face names for deck entry. The display retains original spelling. A whole card name takes precedence over a face alias. If multiple Oracle IDs share a name, only a catalog identity disambiguates it. Missing metadata leaves exact names searchable. Metadata, catalog verdict and executable definition are separate observations. Art, network lookup and printing selection are outside this codec.
 
 Run `cargo test --locked --offline -p mtg-desktop --lib deck_document` to exercise the codec, failed writes, concurrency, export and lookup. Follow [the focus policy](TEST_FOCUS_POLICY.md) for all graphical checks.
+
+## Using the library
+
+Open **Decks** to search by title, folder, format tag or card name. Duplicate titles are allowed. The short identifier and revision distinguish saved lists. Choose **Flat list** and **Manual** with no active filter to move a row up or down. The local `.manual-order` preference is independent of document contents and revisions.
+
+- **New deck** starts an empty draft. Edit its title, folder and format tag. Reusing the same folder name groups the decks together. Clear the name to move a deck to Unfiled.
+- **Import deck** starts with a preview. Paste text or enter a regular UTF-8 file path and use **Read file**. **Apply** replaces the working list. **Save** commits it. Cancel leaves the working copy unchanged. **Apply as unresolved draft** keeps the exact input for later correction.
+- **Edit** opens the selected revision. **Import or edit text** stages a replacement. **Export text** asks for a new file path and explicit confirmation. Duplicate creates a new saved ID. A stale editor offers **Reload saved deck** or **Save a copy**.
+- **Delete** asks before clearing affected seats and moving a deck to **Trash**. Version 1 defaults a missing `trashed` field to false. **Restore** preserves the ID, quantities and folder. There is no permanent delete action.
+- Match setup has an independent picker per role. Untagged and Legacy decks appear first. **Show all formats** reveals other tags and explains the mismatch. Back returns without changing the prior choice. Admission is a separate check.

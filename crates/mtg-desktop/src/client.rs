@@ -11,6 +11,7 @@ use std::sync::mpsc::{self, Receiver, TryRecvError};
 
 #[cfg(all(test, feature = "gui-tests"))]
 mod baseline;
+mod library;
 mod shell;
 use shell::{Route, Shell};
 
@@ -34,6 +35,7 @@ pub struct ClientApp {
     error: Option<String>,
     active: Option<PlayApp>,
     shell: Shell,
+    library: library::Browser,
 }
 impl Default for ClientApp {
     fn default() -> Self {
@@ -58,6 +60,7 @@ impl Default for ClientApp {
             error: None,
             active: None,
             shell: Shell::default(),
+            library: library::Browser::default(),
         }
     }
 }
@@ -146,7 +149,7 @@ impl ClientApp {
             egui::ScrollArea::vertical().id_salt("setup-inputs").show(ui, |ui| {
                 ui.heading("Magic AI — Choose a match");
                 ui.label("Import text decks, review admission, then play against the compiled bot.");
-                ui.label("Decks are edited in their source files outside this application.");
+                ui.label("Choose a local draft or use the path to a text deck.");
                 ui.add_space(10.0);
                 let mut changed = false;
                 ui.add_enabled_ui(self.pending.is_none(), |ui| {
@@ -162,8 +165,7 @@ impl ClientApp {
                     match self.mode {
                         Mode::Decks => {
                             ui.label("MTGO/Goldfish text: quantity and card name, with a Sideboard section or SB: rows.");
-                            changed |= field(ui, "Your deck file", &mut self.yours, "/path/to/your-deck.txt");
-                            changed |= field(ui, "Opponent deck file", &mut self.opponent, "/path/to/opponent.txt");
+                            changed |= self.deck_inputs(ui);
                             changed |= field(ui, "Card catalog", &mut self.catalog, "/path/to/catalog.json");
                             changed |= field(ui, "Bot sideboard plan (optional)", &mut self.plan, "/path/to/plan.json");
                             ui.weak("Without a plan, the bot keeps its registered deck between games and chooses to play first.");
@@ -181,7 +183,11 @@ impl ClientApp {
                         self.prepared = None;
                         self.error = None;
                     }
-                    if ui.button("Load and validate").clicked() {
+                    let local = self.mode == Mode::Decks && self.library.choices.iter().any(Option::is_some);
+                    if local {
+                        ui.label("Local drafts need library admission. Export as text and choose Use file to validate now.");
+                    }
+                    if ui.add_enabled(!local, egui::Button::new("Load and validate")).clicked() {
                         self.load(ui.ctx());
                     }
                 });
