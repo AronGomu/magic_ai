@@ -34,6 +34,9 @@ path = "examples/replay_window_smoke.rs"
 required-features = ["gui-tests"]
 
 [dependencies]
+tempfile = "3.27"
+getrandom = { version = "0.4", features = ["std"] }
+flate2 = "1.1"
 libc = "0.2"
 serde.workspace = true
 serde_json.workspace = true

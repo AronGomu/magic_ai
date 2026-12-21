@@ -1796,6 +1796,8 @@ version = "0.1.0"
 dependencies = [
  "eframe",
  "egui_kittest",
+ "flate2",
+ "getrandom 0.4.3",
  "libc",
  "mtg-cards",
  "mtg-core",
@@ -1805,6 +1807,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2",
+ "tempfile",
  "thiserror 2.0.21",
 ]
 
