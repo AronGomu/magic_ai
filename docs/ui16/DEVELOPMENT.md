@@ -1,6 +1,6 @@
 # Desktop integration · development receipt
 
-**Development build `8b8913afadf642d06d30b67889e91d07f754c051`** on 21 December 2026. The baseline is `4a2a336bd59fcb64c7a26466d35203024cdc16e3`. This handoff covers the desktop client and the local Forest Creatures setup. Production admission and human acceptance have their own receipts.
+**Development build `8d3591637841bbae47c627460ee04929bfd01be0`** on 21 December 2026. The baseline is `4a2a336bd59fcb64c7a26466d35203024cdc16e3`. This handoff covers the desktop client and the local Forest Creatures setup. Production admission and human acceptance have their own receipts.
 
 | Decision | Evidence |
 | --- | --- |
@@ -12,10 +12,11 @@
 ## What changed during integration
 
 - The Linux packager now includes the exact card index required by the editor and records its SHA-256. A build from tracked inputs caught the missing file. Historical revisions without the editor keep their original inputs.
-- The result panels follow keyboard focus. At 800 × 600 with 150% text, the sideboard row previously extended below its panel. A [regression test](../../crates/mtg-desktop/src/client/baseline.rs) tabs from the main deck and checks the entire focused row. Expandable sections now show the focused row's border.
+- The result panels follow keyboard focus. At 800 × 600 with 150% text, the sideboard row previously extended below its panel. A [regression test](../../crates/mtg-desktop/src/client/baseline.rs) tabs from the main deck and checks the focused row, opens it and pages to the last entry. We also reached all 15 distinct entries in a test list for either seat. Expandable sections show the focused row's border.
 - Import uses the body text height for its seven rows. With a 60-line list, the first and last entries remained reachable with Ctrl+Home and Ctrl+End. The previous height clipped the enlarged input.
 - The target count appears above the choices. In [the screen test](../../crates/mtg-desktop/src/client/baseline.rs), the exact-count prompt changed from “Choose 2–2 targets” to “Choose 2 targets”. Ranges still show both limits. No action or focus identifier changed.
-- Page Up and Page Down scroll the match summary, recorded answer or open log. [The compact replay test](../../crates/mtg-desktop/tests/gui.rs) checks that the answer moves while the frame stays fixed. The compact card row leaves room for the hand label and count.
+- Page Up and Page Down scroll the match summary, recorded answer or open log. [The compact replay test](../../crates/mtg-desktop/tests/gui.rs) checks that the answer moves while the frame stays fixed, including with Phases open. The compact card row leaves room for the hand label and count.
+- Reopening a valid 13,029,250-byte Player 2 export exposed an overflow in the supervisor after a partial socket read. Each read now fits the remaining allowance. A [regression test](../../crates/mtg-desktop/src/worker_process/tests.rs) queues five bytes, reads three and verifies the next pass gets the other two. The same export reopened successfully. The worker identity changed, so the client and worker must come from the same build.
 - The file selector and typed decision forms remain available. The integration retains the rules checks, card statuses and recording schema.
 
 ## Run conditions
@@ -41,7 +42,7 @@ cargo build --locked --offline -p mtg-desktop --features gui-tests --bin mtg-des
 cargo test --locked --offline -p mtg-desktop --no-fail-fast --features gui-tests -- --test-threads=1 --nocapture
 ```
 
-Formatting and strict Clippy passed. The card tests passed 189 cases. The default desktop build passed 20 library tests and 22 integration tests. With GUI tests enabled, all 24 integration targets, the library, four binaries and the documentation tests ran in serialized groups. 275 tests passed, with zero failures and no filters. The 64 ignored entries are child process fixtures that the supervisor tests run explicitly. The default and GUI builds share tests, so their totals overlap.
+Formatting and strict Clippy passed. The card tests passed 189 cases. The default desktop build passed 21 library tests and 22 integration tests. With GUI tests enabled, all 24 integration targets, the library, four binaries and the documentation tests ran in serialized groups. 283 tests passed, with zero failures and no filters. The 64 ignored entries are child process fixtures that the supervisor tests run explicitly. The default and GUI builds share tests, so their totals overlap.
 
 An unoptimized run of [the long Veil fixture](../../crates/mtg-desktop/tests/veil_live.rs) hit its 60-second wait on the original source, the tested revision and an earlier UI16 build at `4e5852a1b5d7`. Each worker was still running at turn 108, revision 2287, with no error or export. Every field shared by the three timeout reports matched. With optimization level 2 the fixture passed for both seats. The test source, timeouts, assertions and rules were unchanged. A separate diagnostic kept the unoptimized test executable and used the optimized worker. Both seats then completed within the existing time limit. The recordings and decision counts matched the optimized runs exactly. This diagnostic is excluded from the totals.
 
@@ -53,7 +54,7 @@ Both the archived source and this candidate ran the controlled [Play test](../..
 
 | Identity | Original | Integrated |
 | --- | --- | --- |
-| Local worker | `83ba3cdb022b62e14475fba06dee8192d6338c565683ac6e40212de4eda2d19b` | `6bf15bee274e9b53f1d4c485f63f850d3c85d417b9fd9bbd876703b9af4d3802` |
+| Local worker | `83ba3cdb022b62e14475fba06dee8192d6338c565683ac6e40212de4eda2d19b` | `ac7cd80f11f399fb24ffd0cfa0120cd3728823c6b948417ada480d9f8c7abbc1` |
 | Recording SHA-256 | `53fc4ca02f78fe9e607509abce26f37e2ae0d0771a0e0cbb388a85250de98a2c` | `f5a74c2eed024f908d1cb425b1d54497a4ac44ee27ebdeb97cfc360f12c0f874` |
 
 Both runs used 415 client choices, including three creature casts and 15 combat damage choices. Player 2 won both games. All 810 game decisions, 812 checkpoints, both players' observations, random tapes, sideboarding and results matched. Only the three `engine_source_hash` entries differed. The [fingerprint](../../crates/mtg-replay/src/rules.rs) includes Cargo.lock, which changed with desktop dependencies. The comparison excluded those entries only after native verification. The engine sources and test assertions were unchanged.

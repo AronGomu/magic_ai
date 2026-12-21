@@ -250,7 +250,10 @@ receipts are preserved, not evidence for the new process path.
 
 The completed result shows both win counts, draws and games played. The
 winner comes from the match summary. Cancellation and technical failure
-produce no result. **Rematch** returns to setup with the original registered
+produce no result. Focus a deck or sideboard heading and press Space to expand
+it. Page Up and Page Down scroll through its cards.
+
+**Rematch** returns to setup with the original registered
 decks, seat and bot plan. It discards between-game changes. If you have not
 saved the result, choose Stay to save it or Continue without saving. Enter
 a seed or select **Use previous seed**, then **Load and validate** to check
@@ -275,8 +278,9 @@ is measured in steps per second. It does not reflect time spent thinking.
 Back returns to history or to the finished session that opened the viewer.
 
 Use Page Up and Page Down to scroll a match summary or recorded answer
-without stepping the replay. If the log is open, those keys scroll the
-log instead. Move focus out of the recording path or search field first.
+without stepping the replay. The answer still scrolls with Phases, Stack or
+Zones open, or while a zone is pinned. When the log is open, those keys scroll
+its entries. Move focus out of the recording path or search field first.
 
 ## Verified scope
 

@@ -2,7 +2,7 @@
 
 [Development integration](DEVELOPMENT.md) · [Human match acceptance](U01.md) · [Installed accessibility](U03.md)
 
-**Decision on 8b8913afadf6** — Keep the featured Izzet mirror out of production play. The controls correctly block unqualified inputs. This run made no changes to qualification, references, card coverage or bot policy.
+**Decision on 8d3591637841** — Keep the featured Izzet mirror out of production play. The controls correctly block unqualified inputs. This run made no changes to qualification, references, card coverage or bot policy.
 
 ## Registration and admission
 
