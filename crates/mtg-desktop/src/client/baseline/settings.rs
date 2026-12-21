@@ -261,3 +261,38 @@ fn imported_letters_respect_the_recording_field_and_both_board_modes() {
     viewer.get_by_label("Decision list");
     assert_eq!(viewer.state().replay().unwrap().cursor(), 0);
 }
+
+#[test]
+fn phase_stops_preserve_each_turn_and_load_older_settings_without_arming() {
+    use mtg_core::game::Step;
+    let dir = tempfile::tempdir().unwrap();
+    let mut h = open(dir.path());
+    let old = serde_json::to_value(Preferences::default()).unwrap();
+    assert!(old.get("stops").is_none());
+    assert_eq!(
+        Preferences::decode(&serde_json::to_vec(&old).unwrap()).unwrap(),
+        Preferences::default()
+    );
+    press(&mut h, "Phase stops");
+    press(&mut h, "Stop at every step");
+    press(&mut h, "Clear stops");
+    press(&mut h, "Your turn · Upkeep");
+    press(&mut h, "Opponent’s turn · End step");
+    capture(&mut h, "phase-stops");
+    press(&mut h, "Import / export");
+    press(&mut h, "Export settings");
+    let text = h.get_by_label("Settings text").value().unwrap();
+    let next = Preferences::decode(text.as_bytes()).unwrap();
+    assert!(next.stops.blocks(true, Step::Upkeep) && next.stops.blocks(false, Step::End));
+    assert!(!next.stops.blocks(false, Step::Upkeep) && !next.stops.blocks(true, Step::End));
+    let mut incomplete: serde_json::Value = serde_json::from_str(&text).unwrap();
+    incomplete["stops"]["own"].as_array_mut().unwrap().pop();
+    assert!(Preferences::decode(&serde_json::to_vec(&incomplete).unwrap()).is_err());
+    save(&mut h);
+    let mut again = open(dir.path());
+    assert_eq!(Preferences::applied(&again.ctx), next);
+    press(&mut again, "Phase stops");
+    press(&mut again, "Clear stops");
+    press(&mut again, "Cancel");
+    assert_eq!(Preferences::applied(&again.ctx), next);
+}

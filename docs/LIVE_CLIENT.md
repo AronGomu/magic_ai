@@ -62,6 +62,29 @@ file falls back to the previous valid settings or defaults. Applying over
 an unreadable document preserves its bytes in a separate recovery file if
 they can be read safely. A write failure keeps the draft open for retry.
 
+## Phase stops and optional passing
+
+**Pass priority** remains manual. **Settings → Phase stops** lets you
+require manual passing at any of the twelve steps, independently on your
+turn and your opponent’s turn. Each occurrence uses the actual active
+player and step from the engine, including extra turns and repeated phases.
+There is no extra Untap prompt. A stop cannot create a decision.
+
+Choose **Pass in 3 s** to schedule a single pass on the priority you see.
+It requires an empty stack, no stop and an unambiguous human choice. The
+countdown appears beside **Cancel pass**. Press Escape or choose Cancel
+pass to keep priority. You can still make a normal play during the countdown.
+A new update, a staged action or query, private inspection, a drawer,
+a leave dialog, lost focus, a long stall or a failed command cancels it.
+Questions about targets, payment, trigger order, combat, cleanup discard
+and sideboarding always need a human answer. Variable loyalty choices
+stay manual because the form can contain a draft on the priority screen.
+
+Only the two stop lists are saved. An older settings file starts with no
+stops, and every match starts with no timer. The worker may combine
+observations. Without a complete ordered event stream, the client cannot
+reliably pass until an opponent acts or yield through a stack.
+
 ## Select and review inputs
 
 **Validated decks** pairs you with Generalist for an untimed Legacy match,

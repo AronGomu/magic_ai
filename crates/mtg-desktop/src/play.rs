@@ -16,6 +16,8 @@ use mtg_runner::{
 
 #[path = "play/decision.rs"]
 mod decision;
+#[path = "play/passing.rs"]
+mod passing;
 
 struct Pending {
     serial: u64,
@@ -41,6 +43,7 @@ pub struct PlayApp {
     pending: Option<Pending>,
     cancelling: bool,
     decision: decision::Decision,
+    passing: passing::Passing,
     editing_text: bool,
     board: BoardState,
     history: History,
@@ -100,6 +103,7 @@ impl PlayApp {
             pending: None,
             cancelling: false,
             decision: Default::default(),
+            passing: Default::default(),
             editing_text: false,
             board: Default::default(),
             error: None,
@@ -134,6 +138,7 @@ impl PlayApp {
         }
     }
     pub fn cancel(&mut self) {
+        self.cancel_pass();
         self.cancelling = true;
         self.inspect = false;
         self.board = Default::default();
@@ -159,6 +164,7 @@ impl PlayApp {
             || (self.cancelling && matches!(self.update.state, State::Starting | State::Running))
     }
     fn send(&mut self, command: Command) {
+        self.cancel_pass();
         if self.pending.is_some() || self.cancelling {
             return;
         }
@@ -197,6 +203,9 @@ impl PlayApp {
         if update.sequence <= self.update.sequence {
             return;
         }
+        // Even a same-revision refresh ends a timer. Sequence gaps can
+        // conceal events that the presentation cannot reconstruct.
+        self.cancel_pass();
         let before = self.update.frame.as_ref();
         let after = update.frame.as_ref();
         if after.is_some_and(sealed) {
@@ -329,7 +338,11 @@ impl PlayApp {
         if !ctx.input(|i| i.key_pressed(egui::Key::Escape) && i.modifiers.is_none()) {
             return false;
         }
-        if !self.dismiss_drawer() && !self.return_from_replay() && !self.is_busy() {
+        if !self.cancel_pass()
+            && !self.dismiss_drawer()
+            && !self.return_from_replay()
+            && !self.is_busy()
+        {
             let Some(previous) = self.decision.previous(&self.update, self.human) else {
                 return false;
             };
@@ -367,6 +380,7 @@ impl PlayApp {
             None
         };
         self.content(root, embedded);
+        self.finish_pass(root.ctx());
         if let Some((local, global)) = saved {
             root.set_style(local);
             root.ctx().set_global_style(global);
@@ -432,6 +446,7 @@ impl PlayApp {
                 {
                     self.cancel();
                 }
+                self.pass_controls(ui);
                 if !stopped
                     && let Some(frame) = &self.update.frame
                     && (frame.game.is_none()

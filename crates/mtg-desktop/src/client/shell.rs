@@ -297,7 +297,8 @@ impl ClientApp {
         if exit == Exit::Back && self.cancel_transfer() {
             return;
         }
-        if let Some(play) = &self.active {
+        if let Some(play) = &mut self.active {
+            play.cancel_pass();
             if exit == Exit::Rematch && play.update().saved.is_some() {
                 self.leave(exit, ctx);
             } else if matches!(
