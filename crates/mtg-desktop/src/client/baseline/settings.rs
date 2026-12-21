@@ -26,6 +26,14 @@ fn press(h: &mut Window, name: &str) {
     h.run_steps(4);
     assert!(h.state().match_app().is_none() && !h.state().is_loading());
 }
+fn hold(h: &mut Window, key: Key) {
+    for _ in 0..2 {
+        h.key_down(key);
+        h.run_steps(3);
+    }
+    h.key_up(key);
+    h.run_steps(2);
+}
 fn save(h: &mut Window) {
     press(h, "Apply settings");
     let deadline = Instant::now() + Duration::from_secs(8);
@@ -70,8 +78,7 @@ fn rearrange_undo_preview_and_reopen_separate_live_and_replay_settings() {
     press(&mut h, "Move Hand");
     h.get_by_label("Bottom · Hand").focus();
     h.run_steps(3);
-    h.key_press(Key::ArrowDown);
-    h.run_steps(4);
+    hold(&mut h, Key::ArrowDown);
     assert!(h.get_by_label("Top · Battlefield").is_focused());
     press(&mut h, "Place here");
     h.get_by_role_and_label(Role::Slider, "Log height")
@@ -141,8 +148,7 @@ fn invalid_transfer_and_conflicting_shortcuts_leave_the_last_draft_intact() {
     h.key_press(Key::ArrowLeft);
     h.run_steps(3);
     assert!(h.get_by_label("Settings text").is_focused());
-    h.key_press(Key::Escape);
-    h.run_steps(3);
+    hold(&mut h, Key::Escape);
     press(&mut h, "Import settings");
     h.get_by_label_contains("Import rejected.");
     press(&mut h, "Export settings");

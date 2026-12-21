@@ -198,10 +198,13 @@ impl ClientApp {
             .as_mut()
             .is_some_and(|play| play.handle_keys(&ctx));
         // Escape clears egui's text focus before this frame is drawn.
-        let escape = !handled
-            && !self.shell.settings.as_ref().is_some_and(|s| s.editing_text)
-            && !egui::Popup::is_any_open(&ctx)
-            && ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, Key::Escape));
+        let escape = if let Some(settings) = &self.shell.settings {
+            !settings.editing_text && crate::ui::preferences::take_key(&ctx, Key::Escape)
+        } else {
+            !handled
+                && !egui::Popup::is_any_open(&ctx)
+                && ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, Key::Escape))
+        };
         if escape
             && self
                 .shell
