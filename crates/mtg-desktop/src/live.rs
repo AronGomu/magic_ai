@@ -48,6 +48,20 @@ pub struct Update {
     pub error: Option<String>,
     pub saved: Option<PathBuf>,
 }
+/// A submitted partition belongs only to its actor until both submissions
+/// have committed. For a bot decision the human sees no prompt, so fail
+/// closed between games until we see a starter prompt or the next game.
+pub(crate) fn sealed(frame: &Frame) -> bool {
+    frame.game.is_none()
+        && !matches!(frame.status, Status::Finished(_))
+        && (matches!(
+            frame.prompt,
+            Some(Prompt::Match(
+                mtg_policy::match_play::Prompt::Sideboard { .. }
+            ))
+        ) || (frame.match_view.completed_games > 0 && frame.prompt.is_none()))
+}
+
 #[derive(Debug, Serialize, Deserialize)]
 pub enum Command {
     Back,
@@ -197,18 +211,21 @@ pub(crate) fn child_session(
                 }
         );
         sequence += 1;
+        let frame = session.observe_for_payment(human, true)?;
+        // Do not put an opponent's proposal into the parent mailbox.
+        let inspection = if inspect && !sealed(&frame) {
+            Some(session.observe(human.opponent())?)
+        } else {
+            None
+        };
         endpoint.send(Event::Live {
             waiting,
             update: Box::new(Update {
                 sequence,
                 acknowledged,
                 state,
-                frame: Some(session.observe_for_payment(human, true)?),
-                inspection: if inspect {
-                    Some(session.observe(human.opponent())?)
-                } else {
-                    None
-                },
+                frame: Some(frame),
+                inspection,
                 query: query.clone(),
                 payment_draft: payment_draft.clone(),
                 error: error.clone(),

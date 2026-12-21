@@ -72,7 +72,11 @@ fn complete(inspect: bool, reject: bool, output: &std::path::Path) -> Vec<u8> {
             let ack = worker.send(Command::Inspect(true)).unwrap();
             let update = wait(&worker, |u| u.acknowledged >= ack);
             assert_eq!(update.frame.as_ref(), Some(&frame));
-            assert!(update.inspection.is_some());
+            let sideboarding = matches!(
+                response,
+                Response::Match(mtg_policy::match_play::Action::Sideboard { .. })
+            );
+            assert_eq!(update.inspection.is_some(), !sideboarding);
             let ack = worker.send(Command::Inspect(false)).unwrap();
             let update = wait(&worker, |u| u.acknowledged >= ack);
             assert!(update.inspection.is_none());

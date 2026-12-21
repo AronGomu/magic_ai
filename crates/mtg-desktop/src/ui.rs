@@ -322,10 +322,9 @@ impl ReplayApp {
             return;
         };
         let frame = replay.frame();
-        let inspection = replay.inspection();
         match &frame.content {
             Content::Game(game) => {
-                let other_hand = match &inspection {
+                let other_hand = match replay.inspection() {
                     Some(Inspection::Game { checkpoint, .. }) => Some(
                         checkpoint.observations[self.perspective.opponent().index()]
                             .state
@@ -379,6 +378,12 @@ impl ReplayApp {
                                 .color(ACCENT),
                             );
                             ui.add_space(18.0);
+                            if matches!(frame.phase, Phase::Sideboarding { .. }) {
+                                // A perspective switch would otherwise expose the first
+                                // proposed deck via the actor's own observation.
+                                ui.label("Decks stay private until sideboarding is complete.");
+                                return;
+                            }
                             deck_view(ui, frame.observation);
                             if self.inspect {
                                 ui.add_space(20.0);

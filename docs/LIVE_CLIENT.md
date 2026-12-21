@@ -123,14 +123,30 @@ Resolution controls support ordered library/hand selections, surveil, searches,
 shuffle decisions, copy targets, attachment choices and payment while resolving.
 Legend choices and trigger ordering/targets use their dedicated engine prompts.
 Invalid choices report the engine error and retain the form for correction.
-At sideboarding, edit each registered card's main-deck count; remaining copies
-stay in the sideboard. The engine validates the complete partition before accepting
-it, and the opponent cannot see the pending exchange.
 
-**Private inspection** reveals opposing hands and between-game decks. It never
-changes observations or prompts passed to the bot. Disabling it immediately hides
-the privileged display and clears selected private cards. Every submitted action
-uses the exact session revision; stale submissions cannot apply to a later choice.
+## Between games
+
+Follow the current prompt to sideboard or choose who plays first. The score,
+draws and completed game count come from the match. A draw can extend the series.
+
+Sideboarding starts from the deck you last played. Set **Copies per move** and
+use **To main** or **To sideboard**, or change a main count directly. **Details**
+opens the local card text. You can try incomplete swaps, undo individual moves
+or reset to the last deck. The review shows changes for each card. The main deck
+needs at least 60 cards, the sideboard can hold up to 15 and the registered
+quantity of each name is fixed.
+
+**Submit sideboard** sends the reviewed counts. **Keep current** lets you
+confirm the last deck or return to your edits. If the session rejects a
+submission at the same revision, your draft stays available. Acceptance is
+final for this game. The library and original files stay unchanged.
+
+**Private inspection** can show the opposing hand and committed decks. The
+worker pauses inspection while proposals are pending. Replay hides both lists
+at those checkpoints even if you switch seats. Inspection never changes the
+bot's observations or prompts. Turning it off immediately hides private cards
+and clears their selection. The session checks each action's revision before
+applying it.
 
 ## Worker, cancellation and saving
 

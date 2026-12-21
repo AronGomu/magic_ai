@@ -1,7 +1,7 @@
 //! Native live board. The worker alone owns the engine and calls bot policies.
 use crate::{
     decisions::{Form, Intent},
-    live::{Command, State, Update, Worker},
+    live::{Command, State, Update, Worker, sealed},
     ui::{
         ReplayApp,
         board::{Board, BoardState, History, Regions},
@@ -75,6 +75,10 @@ impl PlayApp {
         app
     }
     fn from_update(source: Source, update: Update, human: Player, development: bool) -> Self {
+        let mut update = update;
+        if update.frame.as_ref().is_some_and(sealed) {
+            update.inspection = None;
+        }
         let mut history = History::default();
         history.live(human, None, update.frame.as_ref(), update.sequence > 1);
         Self {
@@ -160,12 +164,15 @@ impl PlayApp {
         self.apply_update(worker.snapshot());
     }
 
-    pub(crate) fn apply_update(&mut self, update: Update) {
+    pub(crate) fn apply_update(&mut self, mut update: Update) {
         if update.sequence <= self.update.sequence {
             return;
         }
         let before = self.update.frame.as_ref();
         let after = update.frame.as_ref();
+        if after.is_some_and(sealed) {
+            update.inspection = None;
+        }
         if before
             .zip(after)
             .is_some_and(|(old, new)| old.revision > new.revision)
@@ -272,6 +279,7 @@ impl PlayApp {
                 return;
             }
         }
+        let private = self.update.frame.as_ref().is_some_and(sealed);
         egui::Panel::top("live-header").show(root, |ui| {
             ui.horizontal_wrapped(|ui| {
                 if !embedded {
@@ -289,7 +297,7 @@ impl PlayApp {
                 });
                 if ui
                     .add_enabled(
-                        self.pending.is_none() && !self.cancelling,
+                        self.pending.is_none() && !self.cancelling && (!private || self.inspect),
                         egui::Checkbox::new(&mut self.inspect, "Private inspection"),
                     )
                     .changed()
@@ -316,13 +324,18 @@ impl PlayApp {
                         || ui.max_rect().width()
                             > 36. * ui.text_style_height(&egui::TextStyle::Body))
                 {
-                    ui.label(format!(
-                        "Match score {} – {}",
-                        frame.match_view.wins[0], frame.match_view.wins[1]
-                    ));
+                    ui.add(
+                        egui::Label::new(format!(
+                            "Match score {} – {}",
+                            frame.match_view.wins[0], frame.match_view.wins[1]
+                        ))
+                        .extend(),
+                    );
                 }
             });
-            if self.inspect {
+            if private {
+                ui.small("Private inspection is paused between games while decks may be changing.");
+            } else if self.inspect {
                 ui.colored_label(
                     Color32::GOLD,
                     "Private inspection enabled — opponent information is visible",
@@ -350,6 +363,20 @@ impl PlayApp {
             });
             return;
         };
+        if frame.game.is_none()
+            && matches!(
+                decision::active(&self.update, self.human),
+                Some((
+                    _,
+                    mtg_runner::session::Prompt::Match(
+                        mtg_policy::match_play::Prompt::Sideboard { .. }
+                    )
+                ))
+            )
+        {
+            egui::CentralPanel::default().show(root, |ui| self.choices(ui, &frame));
+            return;
+        }
         if let Some(view) = &frame.game {
             egui::CentralPanel::default().show(root, |ui| {
                 let regions = Regions::measure(ui);
@@ -486,8 +513,8 @@ impl PlayApp {
             "Between games"
         });
         ui.label(format!(
-            "{} games complete",
-            frame.match_view.completed_games
+            "{} games complete · {} drawn",
+            frame.match_view.completed_games, frame.match_view.draws
         ));
         ui.collapsing("Your main deck", |ui| {
             for (card, count) in &frame.match_view.own_main {

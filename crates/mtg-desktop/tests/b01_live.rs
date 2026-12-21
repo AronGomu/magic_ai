@@ -58,7 +58,11 @@ fn complete(reference: &MatchRecording, human: Player, inspect: bool, output: &P
                 let ack = worker.send(Command::Inspect(enabled)).unwrap();
                 let update = wait(&worker, |u| u.acknowledged >= ack);
                 assert_eq!(update.frame.as_ref(), Some(&frame));
-                assert_eq!(update.inspection.is_some(), enabled);
+                let sideboarding = matches!(
+                    response,
+                    Response::Match(mtg_policy::match_play::Action::Sideboard { .. })
+                );
+                assert_eq!(update.inspection.is_some(), enabled && !sideboarding);
             }
             let ack = worker
                 .send(Command::Submit {
