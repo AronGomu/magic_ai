@@ -295,14 +295,13 @@ impl Board<'_> {
                     ui.set_width(size.x);
                     ui.add(
                         egui::Button::new({
-                            let mut text = RichText::new(label).color(INK);
-                            if squeezed {
-                                text = text.small();
-                            }
+                            let text = RichText::new(label);
+                            let text = if squeezed { text.small() } else { text };
                             if self.layout.bold_names {
-                                text = text.strong();
+                                text.strong()
+                            } else {
+                                text.color(INK)
                             }
-                            text
                         })
                         .wrap()
                         .min_size(size)

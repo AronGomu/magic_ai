@@ -58,6 +58,13 @@ pub(crate) fn activation_effect_label(instructions: &[Instruction]) -> Option<St
     })
 }
 
+pub(crate) fn progress(ui: &mut Ui, message: &str) {
+    if ui.visuals().image_loading_spinners {
+        ui.spinner();
+    }
+    ui.label(message);
+}
+
 /// Native window setup, distinct from inert and embedded test contexts.
 pub fn configure_local(ctx: &egui::Context) {
     configure(ctx);
@@ -354,8 +361,7 @@ impl ReplayApp {
                     ui.separator();
                     ui.label(&self.title);
                     if self.pending.is_some() {
-                        ui.spinner();
-                        ui.label("Verifying recording…");
+                        crate::ui::progress(ui, "Verifying recording…");
                         if ui.button("Cancel replay load").clicked() {
                             self.pending = None;
                             self.error = None;

@@ -29,6 +29,11 @@ impl Settings {
             } else if pressed(Key::ArrowRight) || pressed(Key::ArrowDown) {
                 target = (target + 1) % group.len();
             }
+            let cycled = self.movement != Some((pane, target));
+            if cycled {
+                // egui queued a focus move before we consumed the arrow.
+                ui.memory_mut(|m| m.move_focus(egui::FocusDirection::None));
+            }
             ui.heading(format!("Move {}", pane.name()));
             ui.label("Use arrows or select a destination. Placing swaps the two areas. Escape puts the area back.");
             let columns = group == layout.columns;
@@ -52,7 +57,11 @@ impl Settings {
                     } else {
                         button
                     };
-                    if ui.add(button).clicked() {
+                    let response = ui.add(button);
+                    if cycled && highlighted {
+                        response.request_focus();
+                    }
+                    if response.clicked() {
                         target = i;
                     }
                 }

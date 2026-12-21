@@ -300,7 +300,7 @@ impl ClientApp {
                     match rx.try_recv() {
                         Ok(value) => *preview = Some(Preview::Ready(value)),
                         Err(std::sync::mpsc::TryRecvError::Empty) => {
-                            ui.spinner();
+                            crate::ui::progress(ui, "Reading deck…");
                         }
                         Err(_) => {
                             *preview = Some(Preview::Ready(Err("Deck reader stopped.".into())))

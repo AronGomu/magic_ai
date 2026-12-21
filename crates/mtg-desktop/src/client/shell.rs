@@ -98,8 +98,7 @@ impl ClientApp {
                 self.leave(exit, &ctx);
             } else if self.is_saving() {
                 egui::CentralPanel::default().show(root, |ui| {
-                    ui.spinner();
-                    ui.label("Saving deck…");
+                    crate::ui::progress(ui, "Saving deck…");
                 });
                 ctx.request_repaint_after(Duration::from_millis(32));
             } else {
@@ -135,8 +134,7 @@ impl ClientApp {
                     ctx.send_viewport_cmd(ViewportCommand::CancelClose);
                 }
                 egui::CentralPanel::default().show(root, |ui| {
-                    ui.spinner();
-                    ui.label("Stopping the session before returning…");
+                    crate::ui::progress(ui, "Stopping the session before returning…");
                 });
                 ctx.request_repaint_after(Duration::from_millis(20));
                 return;
@@ -199,7 +197,9 @@ impl ClientApp {
             .active
             .as_mut()
             .is_some_and(|play| play.handle_keys(&ctx));
+        // Escape clears egui's text focus before this frame is drawn.
         let escape = !handled
+            && !self.shell.settings.as_ref().is_some_and(|s| s.editing_text)
             && !egui::Popup::is_any_open(&ctx)
             && ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, Key::Escape));
         if escape
@@ -259,6 +259,8 @@ impl ClientApp {
                 if settings.show(root) {
                     self.shell.back();
                     ctx.request_repaint();
+                } else {
+                    settings.editing_text = ctx.text_edit_focused();
                 }
             }
             Route::History => self

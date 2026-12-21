@@ -68,8 +68,11 @@ fn rearrange_undo_preview_and_reopen_separate_live_and_replay_settings() {
     h.get_by_label("Destination 2 of 2 · Bottom");
     press(&mut h, "Put back");
     press(&mut h, "Move Hand");
+    h.get_by_label("Bottom · Hand").focus();
+    h.run_steps(3);
     h.key_press(Key::ArrowDown);
     h.run_steps(4);
+    assert!(h.get_by_label("Top · Battlefield").is_focused());
     press(&mut h, "Place here");
     h.get_by_role_and_label(Role::Slider, "Log height")
         .set_value_accesskit(22.);
@@ -138,6 +141,8 @@ fn invalid_transfer_and_conflicting_shortcuts_leave_the_last_draft_intact() {
     h.key_press(Key::ArrowLeft);
     h.run_steps(3);
     assert!(h.get_by_label("Settings text").is_focused());
+    h.key_press(Key::Escape);
+    h.run_steps(3);
     press(&mut h, "Import settings");
     h.get_by_label_contains("Import rejected.");
     press(&mut h, "Export settings");
