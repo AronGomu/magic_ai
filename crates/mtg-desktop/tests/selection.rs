@@ -202,3 +202,56 @@ fn development_is_explicit_and_rejects_invalid_fixtures_before_start() {
             .contains("positive deterministic")
     );
 }
+
+#[test]
+fn saved_and_file_lists_have_identical_admission_for_either_seat() {
+    use mtg_desktop::deck_document::{DeckDocument, DeckStore};
+    use sha2::{Digest, Sha256};
+    let files = Files::new();
+    let mut request = files.request();
+    request.seed = u64::MAX;
+    let store = DeckStore::open(files.0.join("library")).unwrap();
+    let docs = [&request.human_deck, &request.opponent_deck].map(|path| {
+        let mut doc = DeckDocument::new("Mirror").unwrap();
+        doc.replace_text(std::fs::read_to_string(path).unwrap())
+            .unwrap();
+        store.save(&mut doc).unwrap();
+        Some(doc)
+    });
+    for human in [Player::One, Player::Two] {
+        request.human = human;
+        let files = selection::decks(request.clone()).unwrap();
+        let saved = selection::from_sources(request.clone(), docs.clone()).unwrap();
+        assert_eq!(
+            serde_json::to_value(files.config()).unwrap(),
+            serde_json::to_value(saved.config()).unwrap()
+        );
+        assert_eq!(saved.human(), human);
+        assert_eq!(saved.config().setup.first_chooser, human);
+        assert_eq!(saved.config().setup.seed, u64::MAX);
+        assert_eq!(saved.files().len(), 1);
+        assert_eq!(saved.documents().len(), 2);
+        for (src, doc) in saved.documents().iter().zip(&docs) {
+            let doc = doc.as_ref().unwrap();
+            assert_eq!(src.id, doc.id);
+            assert_eq!(src.revision, doc.revision);
+            assert_eq!(src.sha256, format!("{:x}", Sha256::digest(doc.deck.text())));
+        }
+    }
+    std::fs::write(&request.catalog, r#"{"cards":{}}"#).unwrap();
+    assert_eq!(
+        selection::decks(request.clone()).unwrap_err(),
+        selection::from_sources(request.clone(), docs).unwrap_err()
+    );
+    std::fs::write(&request.human_deck, "Bad list").unwrap();
+    std::fs::write(&request.opponent_deck, "Bad list").unwrap();
+    request.catalog = PathBuf::new();
+    let error = selection::decks(request).unwrap_err();
+    for cause in [
+        "Your deck: line 1",
+        "Opponent deck: line 1",
+        "Card catalog: choose a file",
+    ] {
+        assert!(error.contains(cause), "{error}");
+    }
+}

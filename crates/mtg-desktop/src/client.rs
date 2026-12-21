@@ -12,6 +12,7 @@ use std::sync::mpsc::{self, Receiver, TryRecvError};
 #[cfg(all(test, feature = "gui-tests"))]
 mod baseline;
 mod library;
+mod setup;
 mod shell;
 use shell::{Route, Shell};
 
@@ -21,7 +22,9 @@ enum Mode {
     Decks,
     Development,
 }
+type Validation = (u64, Result<Prepared, String>);
 pub struct ClientApp {
+    generation: u64,
     mode: Mode,
     human: Player,
     yours: String,
@@ -30,7 +33,7 @@ pub struct ClientApp {
     plan: String,
     fixture: String,
     seed: String,
-    pending: Option<Receiver<Result<Prepared, String>>>,
+    pending: Option<Receiver<Validation>>,
     prepared: Option<Prepared>,
     error: Option<String>,
     active: Option<PlayApp>,
@@ -55,6 +58,7 @@ impl Default for ClientApp {
             fixture: bundled_fixture
                 .unwrap_or_else(|| "fixtures/matches/featured-izzet-mirror.json".into()),
             seed: "1".into(),
+            generation: 0,
             pending: None,
             prepared: None,
             error: None,
@@ -80,9 +84,21 @@ impl ClientApp {
     pub fn is_loading(&self) -> bool {
         self.pending.is_some()
     }
-    fn load(&mut self, ctx: &egui::Context) {
+    fn invalidate(&mut self) {
+        self.generation = self.generation.wrapping_add(1);
+        self.pending = None;
         self.prepared = None;
+        self.library.clear_previews();
         self.error = None;
+    }
+
+    fn load(&mut self, ctx: &egui::Context) {
+        if self.pending.is_some() || self.active.is_some() {
+            return;
+        }
+        self.invalidate();
+        let generation = self.generation;
+        let documents = self.library.choices.clone();
         let seed = match self.seed.trim().parse::<u64>() {
             Ok(seed) => seed,
             Err(_) if self.mode == Mode::Development => 0,
@@ -108,28 +124,34 @@ impl ClientApp {
         let ctx = ctx.clone();
         std::thread::spawn(move || {
             let result = match mode {
-                Mode::Decks => selection::decks(request),
+                Mode::Decks => selection::from_sources(request, documents),
                 Mode::Development => selection::development(fixture.into(), human),
             };
-            let _ = tx.send(result);
+            let _ = tx.send((generation, result));
             ctx.request_repaint();
         });
     }
+    fn accept_validation(&mut self, (generation, result): Validation) {
+        if self.generation != generation || self.pending.is_none() {
+            return;
+        }
+        self.pending = None;
+        match result {
+            Ok(prepared) => self.prepared = Some(prepared),
+            Err(error) => self.error = Some(error),
+        }
+    }
+
     fn setup(&mut self, root: &mut Ui) {
+        let checking = self.pending.is_some();
         if let Some(rx) = &self.pending {
-            let result = match rx.try_recv() {
-                Ok(result) => Some(result),
-                Err(TryRecvError::Empty) => None,
-                Err(TryRecvError::Disconnected) => {
-                    Some(Err("Input loader stopped. Load the files again.".into()))
-                }
-            };
-            if let Some(result) = result {
-                self.pending = None;
-                match result {
-                    Ok(prepared) => self.prepared = Some(prepared),
-                    Err(error) => self.error = Some(error),
-                }
+            match rx.try_recv() {
+                Ok(reply) => self.accept_validation(reply),
+                Err(TryRecvError::Disconnected) => self.accept_validation((
+                    self.generation,
+                    Err("Input loader stopped. Load the inputs again.".into()),
+                )),
+                Err(TryRecvError::Empty) => (),
             }
         }
         self.shell.route = if self.prepared.is_some() {
@@ -137,97 +159,16 @@ impl ClientApp {
         } else {
             Route::Setup
         };
-        if self.selector(root) {
+        if self.selector(root, checking && self.pending.is_none())
+            && self.shell.route == Route::Review
+            && let Some(prepared) = self.prepared.take()
+        {
             self.shell.route = Route::Playing;
-            self.active = Some(PlayApp::prepared(self.prepared.take().unwrap(), root.ctx()));
+            self.active = Some(PlayApp::prepared(prepared, root.ctx()));
         }
     }
-
-    fn selector(&mut self, root: &mut Ui) -> bool {
-        let mut start = false;
-        egui::CentralPanel::default().show(root, |ui| {
-            egui::ScrollArea::vertical().id_salt("setup-inputs").show(ui, |ui| {
-                ui.heading("Magic AI — Choose a match");
-                ui.label("Import text decks, review admission, then play against the compiled bot.");
-                ui.label("Choose a local draft or use the path to a text deck.");
-                ui.add_space(10.0);
-                let mut changed = false;
-                ui.add_enabled_ui(self.pending.is_none(), |ui| {
-                    ui.horizontal_wrapped(|ui| {
-                        changed |= ui.selectable_value(&mut self.mode, Mode::Decks, "Validated decks").changed();
-                        changed |= ui.selectable_value(&mut self.mode, Mode::Development, "Development fixture").changed();
-                    });
-                    ui.horizontal_wrapped(|ui| {
-                        ui.label("Your seat");
-                        changed |= ui.radio_value(&mut self.human, Player::One, "Player 1").changed();
-                        changed |= ui.radio_value(&mut self.human, Player::Two, "Player 2").changed();
-                    });
-                    match self.mode {
-                        Mode::Decks => {
-                            ui.label("MTGO/Goldfish text: quantity and card name, with a Sideboard section or SB: rows.");
-                            changed |= self.deck_inputs(ui);
-                            changed |= field(ui, "Card catalog", &mut self.catalog, "/path/to/catalog.json");
-                            changed |= field(ui, "Bot sideboard plan (optional)", &mut self.plan, "/path/to/plan.json");
-                            ui.weak("Without a plan, the bot keeps its registered deck between games and chooses to play first.");
-                            changed |= field(ui, "Seed", &mut self.seed, "1");
-                            ui.label("Admission requires known Oracle identities, verified Legacy legality, validated implementations, legal deck sizes and available game definitions.");
-                            ui.weak("This development build does not yet ship a qualified play catalog. Raw Oracle metadata is not a play admission catalog.");
-                        }
-                        Mode::Development => {
-                            ui.colored_label(Color32::GOLD, "Development fixtures do not establish deck legality or complete card qualification.");
-                            changed |= field(ui, "Match fixture file", &mut self.fixture, "/path/to/match.json");
-                            ui.weak("The fixture supplies both decks, seed, bot plans and deterministic work limits.");
-                        }
-                    }
-                    if changed {
-                        self.prepared = None;
-                        self.error = None;
-                    }
-                    let local = self.mode == Mode::Decks && self.library.choices.iter().any(Option::is_some);
-                    if local {
-                        ui.label("Local drafts need library admission. Export as text and choose Use file to validate now.");
-                    }
-                    if ui.add_enabled(!local, egui::Button::new("Load and validate")).clicked() {
-                        self.load(ui.ctx());
-                    }
-                });
-                if self.pending.is_some() {
-                    ui.spinner();
-                    ui.label("Loading and checking match inputs…");
-                }
-                if let Some(error) = &self.error {
-                    ui.separator();
-                    ui.colored_label(Color32::LIGHT_RED, "Match not admitted");
-                    shell::issues(ui, error);
-                }
-                if let Some(prepared) = &self.prepared {
-                    ui.separator();
-                    ui.heading(if prepared.is_development() { "Development fixture ready" } else { "Decks passed catalog admission" });
-                    ui.label(format!("Seed {} · Human: Player {} · First choice: Player {}", prepared.config().setup.seed, prepared.human().index()+1, prepared.config().setup.first_chooser.index()+1));
-                    ui.label("Review the loaded lists. Start uses these exact contents; load again to pick up file changes.");
-                    for player in [prepared.human(), prepared.human().opponent()] {
-                        let deck = &prepared.config().setup.decks[player.index()];
-                        let role = if player == prepared.human() { "Your deck" } else { "Opponent deck" };
-                        ui.collapsing(format!("{role}: {} main / {} sideboard", deck.main.values().map(|n|u64::from(*n)).sum::<u64>(), deck.sideboard.values().map(|n|u64::from(*n)).sum::<u64>()), |ui| {
-                            for (name, count) in &deck.main { ui.label(format!("{count} {name}")); }
-                            ui.label("Sideboard");
-                            for (name, count) in &deck.sideboard { ui.label(format!("{count} {name}")); }
-                        });
-                    }
-                    ui.collapsing("Loaded files", |ui| {
-                        for file in prepared.files() {
-                            ui.label(format!("{}: {}", file.role, file.path.display()));
-                            ui.monospace(&file.sha256);
-                        }
-                    });
-                    start = shell::primary(ui, if prepared.is_development() { "Start development match" } else { "Start match" }).clicked();
-                }
-                shell::follow_focus(ui);
-            });
-        });
-        start
-    }
 }
+
 fn field(ui: &mut Ui, label: &str, value: &mut String, hint: &str) -> bool {
     let label = ui.label(label);
     ui.add(

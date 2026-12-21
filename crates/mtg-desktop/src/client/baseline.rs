@@ -105,7 +105,7 @@ fn screen(
         if app.active.is_some() {
             app.show(&mut root);
         } else {
-            assert!(!app.selector(&mut root), "unexpected start request");
+            assert!(!app.selector(&mut root, false), "unexpected start request");
         }
     });
     h.run_steps(3);
@@ -225,4 +225,22 @@ fn staged_choices_keep_the_actor_and_revision() {
         ));
         assert!(sent.try_recv().is_err());
     }
+}
+
+#[test]
+fn stale_and_cancelled_checks_never_replace_the_current_review() {
+    let mut app = ClientApp::default();
+    let old = app.generation;
+    app.invalidate();
+    app.pending = Some(mpsc::channel().1);
+    app.accept_validation((old, Ok(Prepared::preview(Player::One))));
+    assert!(app.is_loading() && app.prepared.is_none());
+    app.accept_validation((app.generation, Ok(Prepared::preview(Player::Two))));
+    app.accept_validation((old, Err("outdated input".into())));
+    assert!(app.error.is_none());
+    assert_eq!(app.prepared.as_ref().unwrap().human(), Player::Two);
+    let cancelled = app.generation;
+    app.invalidate();
+    app.accept_validation((cancelled, Ok(Prepared::preview(Player::Two))));
+    assert!(!app.is_loading() && app.prepared.is_none());
 }
