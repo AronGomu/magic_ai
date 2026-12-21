@@ -8,14 +8,19 @@ use crate::{
     },
 };
 use eframe::egui::{self, Color32, Ui};
-use mtg_core::{
-    Player,
-    game::{Definitions, ManaPaymentPrompt},
-};
+use mtg_core::{Player, game::Definitions};
 use mtg_runner::{
     matches::Config,
-    session::{Control, Frame, Prompt, Status},
+    session::{Control, Frame, Status},
 };
+
+#[path = "play/decision.rs"]
+mod decision;
+
+struct Pending {
+    serial: u64,
+    editing: bool,
+}
 
 // An ordinary build has exactly one source. In the baseline a frame has no
 // connection to a process and commands cannot escape the test receiver.
@@ -32,11 +37,10 @@ pub struct PlayApp {
     human: Player,
     development: bool,
     inspect: bool,
-    pending: Option<u64>,
+    pending: Option<Pending>,
     cancelling: bool,
-    form: Form,
-    form_key: Option<(u64, Prompt)>,
-    payment_form: Option<(ManaPaymentPrompt, Form)>,
+    decision: decision::Decision,
+    editing_text: bool,
     board: BoardState,
     error: Option<String>,
     output: String,
@@ -79,9 +83,8 @@ impl PlayApp {
             inspect: false,
             pending: None,
             cancelling: false,
-            form: Form::default(),
-            form_key: None,
-            payment_form: None,
+            decision: Default::default(),
+            editing_text: false,
             board: Default::default(),
             error: None,
             output: String::new(),
@@ -110,9 +113,8 @@ impl PlayApp {
         self.inspect = false;
         self.board = Default::default();
         self.pending = None;
-        self.form = Form::default();
-        self.form_key = None;
-        self.payment_form = None;
+        self.decision = Default::default();
+        self.editing_text = false;
         self.replay = None;
         if let Some(worker) = self.worker() {
             worker.cancel();
@@ -130,40 +132,64 @@ impl PlayApp {
             || (self.cancelling && matches!(self.update.state, State::Starting | State::Running))
     }
     fn send(&mut self, command: Command) {
+        if self.pending.is_some() || self.cancelling {
+            return;
+        }
+        let editing = matches!(command, Command::EditPayment { .. });
         self.error = None;
         let result = match &self.source {
             Source::Live(worker) => worker.send(command),
             #[cfg(all(test, feature = "gui-tests"))]
             Source::Baseline(sent) => {
                 sent.send(command).unwrap();
-                Ok(1)
+                Ok(self.update.acknowledged + 1)
             }
         };
         match result {
-            Ok(id) => self.pending = Some(id),
+            Ok(serial) => self.pending = Some(Pending { serial, editing }),
             Err(e) => self.error = Some(e),
         }
     }
     fn receive(&mut self) {
         let Some(worker) = self.worker() else { return };
-        let update = worker.snapshot();
-        if update.sequence != self.update.sequence {
-            if self.pending.is_some_and(|id| update.acknowledged >= id)
-                || matches!(update.state, State::Cancelled | State::Failed)
-            {
-                self.pending = None;
-            }
-            if update.frame.as_ref().map(|f| f.revision)
-                != self.update.frame.as_ref().map(|f| f.revision)
-            {
-                self.board = Default::default();
-                self.form = Form::default();
-                self.form_key = None;
-                self.payment_form = None;
-            }
-            self.error = update.error.clone();
-            self.update = update;
+        self.apply_update(worker.snapshot());
+    }
+
+    pub(crate) fn apply_update(&mut self, update: Update) {
+        if update.sequence <= self.update.sequence {
+            return;
         }
+        let before = self.update.frame.as_ref();
+        let after = update.frame.as_ref();
+        if before
+            .zip(after)
+            .is_some_and(|(old, new)| old.revision > new.revision)
+        {
+            return;
+        }
+        // Transport progress can report an unrelated refresh before it
+        // acknowledges our command. Keep controls locked until that serial.
+        let stopped = matches!(update.state, State::Cancelled | State::Failed);
+        let completed = self
+            .pending
+            .take_if(|p| stopped || update.acknowledged >= p.serial);
+        if stopped
+            || before.map(|f| f.revision) != after.map(|f| f.revision)
+            || before.map(|f| f.match_view.actor) != after.map(|f| f.match_view.actor)
+        {
+            self.board = Default::default();
+        }
+        if stopped {
+            self.inspect = false;
+        }
+        self.decision.update(
+            &self.update,
+            &update,
+            self.human,
+            completed.is_some_and(|p| p.editing),
+        );
+        self.error = update.error.clone();
+        self.update = update;
     }
     pub(crate) fn dismiss_drawer(&mut self) -> bool {
         if let Some(replay) = &mut self.replay {
@@ -172,18 +198,50 @@ impl PlayApp {
             self.board.dismiss()
         }
     }
-    pub fn show(&mut self, root: &mut Ui) {
-        if !egui::Popup::is_any_open(root.ctx())
-            && root.input(|i| i.key_pressed(egui::Key::Escape))
-            && self.dismiss_drawer()
-        {
-            root.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::Escape));
+    // egui removes text focus at the start of an Escape frame. Remember
+    // who owned it so DragValue can still see Escape and discard the edit.
+    pub(crate) fn handle_keys(&mut self, ctx: &egui::Context) -> bool {
+        if self.editing_text || egui::Popup::is_any_open(ctx) {
+            return true;
         }
+        ctx.input_mut(|input| {
+            input.events.retain(|event| {
+                !matches!(
+                    event,
+                    egui::Event::Key {
+                        key: egui::Key::Enter | egui::Key::Space | egui::Key::Escape,
+                        repeat: true,
+                        ..
+                    }
+                )
+            })
+        });
+        if !ctx.input(|i| i.key_pressed(egui::Key::Escape) && i.modifiers.is_none()) {
+            return false;
+        }
+        if !self.dismiss_drawer() && !self.is_busy() {
+            let Some(previous) = self.decision.previous(&self.update, self.human) else {
+                return false;
+            };
+            self.send(previous);
+        }
+        ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::Escape));
+        ctx.request_repaint();
+        true
+    }
+
+    pub fn show(&mut self, root: &mut Ui) {
+        self.handle_keys(root.ctx());
         self.render(root, false);
     }
 
     /// The client owns the leave confirmation when it hosts the board.
     pub(crate) fn render(&mut self, root: &mut Ui, embedded: bool) {
+        self.content(root, embedded);
+        self.editing_text = root.ctx().text_edit_focused();
+    }
+
+    fn content(&mut self, root: &mut Ui, embedded: bool) {
         self.receive();
         if self.replay.is_some() {
             let mut back = false;
@@ -372,80 +430,19 @@ impl PlayApp {
             ui.label("Stopping after the current engine step…");
             return;
         }
-        if !matches!(frame.status,Status::Decision{actor,control:Control::Human}if actor==self.human)
-        {
+        if decision::active(&self.update, self.human).is_none() {
             ui.spinner();
             ui.label("Opponent or game engine is working…");
             return;
         }
-        let prompt = self
-            .update
-            .query
-            .as_ref()
-            .or(frame.prompt.as_ref())
-            .cloned();
-        let Some(prompt) = prompt else {
-            ui.label("Waiting for a decision…");
-            return;
-        };
-        let mut intent = None;
-        let mut navigation = None;
-        ui.add_enabled_ui(self.pending.is_none(), |ui| {
-            if self.update.query.is_some() && ui.button("Back to actions").clicked() {
-                navigation = Some(Command::Back);
-            }
-            intent = match (&prompt, &self.update.payment_draft) {
-                (Prompt::ManaPayment(payment), Some(draft)) => {
-                    if matches!(
-                        self.form_key.as_ref(),
-                        Some((
-                            _,
-                            Prompt::TargetedCast(_)
-                                | Prompt::ModeCast { .. }
-                                | Prompt::TieredCast(_)
-                                | Prompt::SplitCast(_)
-                                | Prompt::DividedDamage(_)
-                                | Prompt::Ninjutsu(_)
-                        ))
-                    ) && ui.button("Edit announcement").clicked()
-                    {
-                        navigation = Some(Command::EditPayment {
-                            revision: frame.revision,
-                        });
-                    }
-                    let (prior, form) = self
-                        .payment_form
-                        .get_or_insert_with(|| (payment.clone(), Form::default()));
-                    if prior != payment {
-                        *prior = payment.clone();
-                        form.reset_payment();
-                    }
-                    form.show_payment(ui, frame, payment, &draft.action, &draft.abilities)
-                }
-                _ => {
-                    self.payment_form = None;
-                    let key = (frame.revision, prompt.clone());
-                    if self.form_key.as_ref() != Some(&key) {
-                        self.form = Form::default();
-                        self.form_key = Some(key);
-                    }
-                    self.form.show_live(ui, frame, &prompt, &self.definitions)
-                }
-            };
-        });
-        if let Some(command) = navigation {
+        let command = ui
+            .add_enabled_ui(self.pending.is_none(), |ui| {
+                self.decision
+                    .show(ui, &self.update, self.human, &self.definitions)
+            })
+            .inner;
+        if let Some(command) = command {
             self.send(command);
-        } else if let Some(intent) = intent {
-            self.send(match intent {
-                Intent::Query(query) => Command::Query {
-                    revision: frame.revision,
-                    query,
-                },
-                Intent::Submit(response) => Command::Submit {
-                    revision: frame.revision,
-                    response,
-                },
-            });
         }
     }
     fn match_decks(&self, ui: &mut Ui, frame: &Frame) {

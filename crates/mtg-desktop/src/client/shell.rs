@@ -151,15 +151,19 @@ impl ClientApp {
                 });
             });
         }
-        let escape = !egui::Popup::is_any_open(&ctx)
+        let handled = self
+            .active
+            .as_mut()
+            .is_some_and(|play| play.handle_keys(&ctx));
+        let escape = !handled
+            && !egui::Popup::is_any_open(&ctx)
             && ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, Key::Escape));
         if escape
-            && (self.active.as_mut().is_some_and(PlayApp::dismiss_drawer)
-                || self
-                    .shell
-                    .replay
-                    .as_mut()
-                    .is_some_and(|app| app.dismiss_drawer()))
+            && self
+                .shell
+                .replay
+                .as_mut()
+                .is_some_and(|app| app.dismiss_drawer())
         {
             ctx.request_repaint();
             return;
