@@ -283,3 +283,34 @@ fn navigation_and_back_never_start_a_match() {
         assert!(h.get_by_label(destination).is_focused());
     }
 }
+
+#[test]
+fn discard_on_window_close_allows_the_follow_up_close_event() {
+    fn close_is_blocked(h: &mut Harness<'_, ClientApp>) -> bool {
+        let root = egui::ViewportId::ROOT;
+        h.input_mut()
+            .viewports
+            .entry(root)
+            .or_default()
+            .events
+            .push(egui::ViewportEvent::Close);
+        h.step();
+        h.output().viewport_output[&root]
+            .commands
+            .contains(&egui::ViewportCommand::CancelClose)
+    }
+    let mut h = harness();
+    click(&mut h, "Decks");
+    click(&mut h, "Edit Your deck");
+    text(&mut h, "Deck file path", "unsaved.txt");
+    assert!(close_is_blocked(&mut h));
+    h.run_steps(3);
+    h.get_by_label("Discard").click_accesskit();
+    h.step();
+    assert!(
+        h.output().viewport_output[&egui::ViewportId::ROOT]
+            .commands
+            .contains(&egui::ViewportCommand::Close)
+    );
+    assert!(!close_is_blocked(&mut h));
+}

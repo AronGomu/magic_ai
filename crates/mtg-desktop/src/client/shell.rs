@@ -239,7 +239,11 @@ impl ClientApp {
                             self.save_path();
                             leave = Some(exit);
                         }
-                        if ui.button("Discard").clicked() { leave = Some(exit); }
+                        if ui.button("Discard").clicked() {
+                            // Close is delivered again as a viewport event.
+                            self.shell.path = self.deck_path(self.shell.edit_opponent).clone();
+                            leave = Some(exit);
+                        }
                     });
                 }
                 Dialog::InputHelp => {
