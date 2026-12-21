@@ -408,3 +408,30 @@ fn compact_target_draft_survives_inspection_and_resize() {
     );
     assert!(rx.try_recv().is_err());
 }
+
+#[test]
+fn trigger_order_buttons_stay_inside_the_decision_rail() {
+    use mtg_core::{ObjectId, game::Action};
+    use mtg_runner::session::Response;
+    for (size, scale) in [([1440., 950.], 1.), ([800., 600.], 1.5)] {
+        let (mut h, rx) = screen(Case::Triggers, Player::One, size, scale);
+        h.query_all_by_label("Down").next().unwrap().focus();
+        h.run_steps(5);
+        let down = h.query_all_by_label("Down").next().unwrap();
+        let limit = h.get_by_label("YOUR HAND").rect().left() - 8.;
+        assert!(
+            down.rect().right() <= limit
+                && down.rect().bottom() <= h.get_by_label("Player 1").rect().top(),
+            "{size:?} {:?} beyond {limit}",
+            down.rect()
+        );
+        down.click();
+        h.run_steps(3);
+        assert!(rx.try_recv().is_err());
+        h.get_by_label("Confirm trigger order").click_accesskit();
+        h.run_steps(2);
+        assert!(matches!(rx.try_recv(), Ok(live::Command::Submit{
+            response: Response::Game(Action::OrderTriggers{abilities}),..
+        }) if abilities == [ObjectId(8), ObjectId(7)]));
+    }
+}

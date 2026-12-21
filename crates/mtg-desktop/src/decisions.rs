@@ -350,7 +350,7 @@ fn reorder(ui: &mut Ui, order: &mut [ObjectId], names: &BTreeMap<ObjectId, Strin
     let mut movement = None;
     for (i, id) in order.iter().enumerate() {
         ui.push_id(("order", id.0), |ui| {
-            ui.horizontal(|ui| {
+            ui.horizontal_wrapped(|ui| {
                 ui.label(format!("{}. {}", i + 1, name(names, *id)));
                 if ui.add_enabled(i > 0, egui::Button::new("Up")).clicked() {
                     movement = Some((i, i - 1));
@@ -494,7 +494,7 @@ impl Form {
             .iter()
             .enumerate()
         {
-            ui.horizontal(|ui| {
+            ui.horizontal_wrapped(|ui| {
                 count_input(
                     ui,
                     format!("{label} ({} available)", available[i]),
@@ -693,7 +693,7 @@ impl Form {
                 .enumerate()
             {
                 if cost.phyrexian[i] > 0 {
-                    ui.horizontal(|ui| {
+                    ui.horizontal_wrapped(|ui| {
                         count_input(
                             ui,
                             format!("{color}: {} symbols", cost.phyrexian[i]),
@@ -1182,7 +1182,7 @@ impl Form {
         let mut assignments = vec![];
         for id in candidates {
             let n = self.amounts.entry((id, 0)).or_default();
-            ui.horizontal(|ui| {
+            ui.horizontal_wrapped(|ui| {
                 count_input(ui, name(names, id), n, u32::from(total));
             });
             if *n > 0 {
@@ -1235,7 +1235,7 @@ impl Form {
                 let total: u32 = pool.values().sum();
                 ui.label("Choose the number of each card in your main deck.");
                 for (card, available) in pool {
-                    ui.horizontal(|ui| {
+                    ui.horizontal_wrapped(|ui| {
                         let count = main.entry(card.clone()).or_default();
                         count_input(ui, card, count, available);
                     });
@@ -2352,7 +2352,7 @@ impl Form {
                     for (packet, amount) in
                         damage_shield.packets.iter().zip(&mut self.shield_amounts)
                     {
-                        ui.horizontal(|ui| {
+                        ui.horizontal_wrapped(|ui| {
                             count_input(ui, damage_label(&names, packet), amount, packet.amount);
                         });
                     }
@@ -3908,7 +3908,7 @@ impl Form {
                         if source.recipients.len() == 1 {
                             *n = source.power;
                         }
-                        ui.horizontal(|ui| {
+                        ui.horizontal_wrapped(|ui| {
                             count_input(ui, target_name(names, *recipient), n, source.power);
                         });
                         total += u64::from(*n);
