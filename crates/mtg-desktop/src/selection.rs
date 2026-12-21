@@ -35,6 +35,22 @@ pub struct Prepared {
     files: Vec<InputFile>,
 }
 impl Prepared {
+    /// Inert review data for the selector baseline. Never run admission or start a session.
+    #[cfg(all(test, feature = "gui-tests"))]
+    pub(crate) fn preview(human: Player) -> Self {
+        let text = include_str!("../../../fixtures/matches/forest-creatures.json");
+        Self {
+            config: serde_json::from_str(text).unwrap(),
+            catalog: None,
+            human,
+            files: vec![InputFile {
+                role: "Development fixture",
+                path: "fixtures/matches/forest-creatures.json".into(),
+                sha256: format!("{:x}", Sha256::digest(text)),
+            }],
+        }
+    }
+
     pub fn config(&self) -> &Config {
         &self.config
     }

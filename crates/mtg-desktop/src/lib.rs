@@ -7,6 +7,7 @@ pub mod live;
 #[cfg(feature = "gui")]
 pub mod play;
 pub mod replay;
+mod screen_contracts;
 pub mod selection;
 #[cfg(feature = "gui")]
 pub mod ui;

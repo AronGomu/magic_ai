@@ -15,8 +15,16 @@ use mtg_runner::{
     session::{Control, Frame, Prompt, Status},
 };
 
+// An ordinary build has exactly one source. In the baseline a frame has no
+// connection to a process and commands cannot escape the test receiver.
+enum Source {
+    Live(Worker),
+    #[cfg(all(test, feature = "gui-tests"))]
+    Baseline(std::sync::mpsc::Sender<Command>),
+}
+
 pub struct PlayApp {
-    worker: Worker,
+    source: Source,
     update: Update,
     definitions: Definitions,
     human: Player,
@@ -48,8 +56,21 @@ impl PlayApp {
     }
     fn new(worker: Worker, human: Player, development: bool) -> Self {
         let update = worker.snapshot();
+        Self::from_update(Source::Live(worker), update, human, development)
+    }
+    #[cfg(all(test, feature = "gui-tests"))]
+    pub(crate) fn baseline(
+        update: Update,
+        human: Player,
+        sent: std::sync::mpsc::Sender<Command>,
+    ) -> Self {
+        let mut app = Self::from_update(Source::Baseline(sent), update, human, true);
+        app.error = app.update.error.clone();
+        app
+    }
+    fn from_update(source: Source, update: Update, human: Player, development: bool) -> Self {
         Self {
-            worker,
+            source,
             update,
             definitions: mtg_cards::turn_scenario_definitions(),
             human,
@@ -77,6 +98,13 @@ impl PlayApp {
     pub fn update(&self) -> &Update {
         &self.update
     }
+    fn worker(&self) -> Option<&Worker> {
+        match &self.source {
+            Source::Live(worker) => Some(worker),
+            #[cfg(all(test, feature = "gui-tests"))]
+            Source::Baseline(_) => None,
+        }
+    }
     pub fn cancel(&mut self) {
         self.cancelling = true;
         self.inspect = false;
@@ -86,14 +114,16 @@ impl PlayApp {
         self.form_key = None;
         self.payment_form = None;
         self.replay = None;
-        self.worker.cancel();
-        self.receive();
+        if let Some(worker) = self.worker() {
+            worker.cancel();
+            self.receive();
+        }
     }
     pub fn is_stopped(&self) -> bool {
-        self.worker.is_stopped()
+        self.worker().is_none_or(Worker::is_stopped)
     }
     pub fn can_leave(&self) -> bool {
-        self.worker.can_leave()
+        self.worker().is_none_or(Worker::can_leave)
     }
     pub fn is_busy(&self) -> bool {
         self.pending.is_some()
@@ -101,13 +131,22 @@ impl PlayApp {
     }
     fn send(&mut self, command: Command) {
         self.error = None;
-        match self.worker.send(command) {
+        let result = match &self.source {
+            Source::Live(worker) => worker.send(command),
+            #[cfg(all(test, feature = "gui-tests"))]
+            Source::Baseline(sent) => {
+                sent.send(command).unwrap();
+                Ok(1)
+            }
+        };
+        match result {
             Ok(id) => self.pending = Some(id),
             Err(e) => self.error = Some(e),
         }
     }
     fn receive(&mut self) {
-        let update = self.worker.snapshot();
+        let Some(worker) = self.worker() else { return };
+        let update = worker.snapshot();
         if update.sequence != self.update.sequence {
             if self.pending.is_some_and(|id| update.acknowledged >= id)
                 || matches!(update.state, State::Cancelled | State::Failed)
@@ -484,7 +523,29 @@ fn replay_prompt(p: &Prompt) -> Option<GamePrompt<'_>> {
             casts: &[],
             activations: &[],
         },
-        _ => return None,
+        // Match decisions and staged queries belong to the live form only.
+        Prompt::Match(_)
+        | Prompt::Modal(_)
+        | Prompt::ModeCast { .. }
+        | Prompt::TieredCast(_)
+        | Prompt::SplitCast(_)
+        | Prompt::DividedDamage(_)
+        | Prompt::ClassLevel(_)
+        | Prompt::Equip(_)
+        | Prompt::Fortify(_)
+        | Prompt::ArtifactActivation(_)
+        | Prompt::ArtifactReturn(_)
+        | Prompt::Crew(_)
+        | Prompt::SacrificeActivation(_)
+        | Prompt::ChannelActivation(_)
+        | Prompt::Ninjutsu(_)
+        | Prompt::TapActivation(_)
+        | Prompt::Activation(_)
+        | Prompt::Mana(_)
+        | Prompt::ManaPayment(_)
+        | Prompt::TargetedCast(_)
+        | Prompt::CreatureCast(_)
+        | Prompt::SpellCast(_) => return None,
     })
 }
 impl eframe::App for PlayApp {
