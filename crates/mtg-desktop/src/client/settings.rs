@@ -16,6 +16,7 @@ enum Page {
     Display,
     Arrange,
     Keys,
+    Stops,
     Transfer,
 }
 
@@ -170,6 +171,7 @@ impl Settings {
                         for (page, name) in [
                             (Page::Display, "Display"),
                             (Page::Arrange, "Arrange"),
+                            (Page::Stops, "Phase stops"),
                             (Page::Keys, "Shortcuts"),
                             (Page::Transfer, "Import / export"),
                         ] {
@@ -242,6 +244,7 @@ impl Settings {
             Page::Display => self.display(ui),
             Page::Arrange => self.arrange(ui),
             Page::Keys => self.keys(ui),
+            Page::Stops => self.stops(ui),
             Page::Transfer => self.transfer(ui),
         }
     }
@@ -284,6 +287,44 @@ impl Settings {
                 ui.selectable_value(&mut self.zoom, z, l);
             }
         });
+    }
+
+    fn stops(&mut self, ui: &mut Ui) {
+        use crate::ui::{board::STEPS, phase};
+        ui.set_max_width(ui.available_width().min(900.));
+        ui.heading("Phase stops");
+        ui.label(
+            "Passing is manual by default. Check a step to keep it manual every time it occurs.",
+        );
+        ui.label("At unchecked steps you can choose Pass in 3 s when you have priority and the stack is empty. Press Escape to cancel. A timer applies only to the current choice.");
+        let stops = &mut self.draft.stops;
+        ui.horizontal_wrapped(|ui| {
+            if ui.button("Stop at every step").clicked() {
+                stops.own.fill(true);
+                stops.opponent.fill(true);
+            }
+            if ui.button("Clear stops").clicked() {
+                *stops = Default::default();
+            }
+        });
+        ui.separator();
+        ui.columns(2, |cols| {
+            for (ui, (turn, checks)) in cols.iter_mut().zip([
+                ("Your turn", &mut stops.own),
+                ("Opponent’s turn", &mut stops.opponent),
+            ]) {
+                ui.strong(turn);
+                for (step, checked) in STEPS.into_iter().zip(checks) {
+                    let name = phase(step);
+                    let response = ui.checkbox(checked, name);
+                    ui.ctx().accesskit_node_builder(response.id, |node| {
+                        node.set_label(format!("{turn} · {name}"))
+                    });
+                }
+            }
+        });
+        ui.separator();
+        ui.weak("Passing until an opponent acts and yielding through the stack are unavailable. The client can miss intermediate events.");
     }
 
     fn keys(&mut self, ui: &mut Ui) {

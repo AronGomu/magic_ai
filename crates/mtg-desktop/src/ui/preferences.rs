@@ -1,6 +1,8 @@
 //! Small, versioned presentation values. The saved format has no recursive
 //! references, session state, filenames, deck data or card identities.
+use super::board::STEPS;
 use eframe::egui::{self, Key};
+use mtg_core::game::Step;
 use serde::{Deserialize, Serialize};
 use std::io;
 
@@ -122,6 +124,27 @@ pub(crate) enum Motion {
     Normal,
 }
 
+/// The v1 arrays follow the fixed phase rail order. No armed state is saved.
+#[derive(Clone, Copy, Debug, Default, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+pub(crate) struct Stops {
+    pub own: [bool; STEPS.len()],
+    pub opponent: [bool; STEPS.len()],
+}
+
+impl Stops {
+    fn empty(&self) -> bool {
+        *self == Self::default()
+    }
+
+    pub fn blocks(self, own: bool, step: Step) -> bool {
+        STEPS
+            .iter()
+            .position(|&s| s == step)
+            .is_none_or(|i| if own { self.own[i] } else { self.opponent[i] })
+    }
+}
+
 #[derive(Clone, Copy, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(deny_unknown_fields)]
 pub(crate) struct Preferences {
@@ -132,6 +155,8 @@ pub(crate) struct Preferences {
     pub zones: char,
     pub log: char,
     pub decisions: char,
+    #[serde(default, skip_serializing_if = "Stops::empty")]
+    pub stops: Stops,
 }
 
 impl Default for Preferences {
@@ -144,6 +169,7 @@ impl Default for Preferences {
             zones: 'Z',
             log: 'L',
             decisions: 'D',
+            stops: Stops::default(),
         }
     }
 }
