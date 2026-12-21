@@ -9,6 +9,7 @@ use egui_kittest::{
 use mtg_core::Player;
 use std::{path::PathBuf, sync::mpsc};
 
+mod decision;
 mod frames;
 mod report;
 

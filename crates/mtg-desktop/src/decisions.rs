@@ -6,6 +6,8 @@ use mtg_policy::match_play;
 use mtg_runner::session::{Frame, Prompt, Query, Response};
 use std::collections::{BTreeMap, BTreeSet};
 
+mod questions;
+
 fn count_input<N: egui::emath::Numeric>(
     ui: &mut Ui,
     label: impl Into<egui::WidgetText>,
@@ -323,6 +325,7 @@ fn select_mode_targets(
         selected.len(),
         count.maximum
     ));
+    questions::remaining(ui, selected.len(), count.minimum);
 }
 
 fn select(
@@ -331,10 +334,25 @@ fn select(
     candidates: &[ObjectId],
     names: &BTreeMap<ObjectId, String>,
 ) {
+    select_up_to(ui, selected, candidates, names, usize::MAX);
+}
+
+fn select_up_to(
+    ui: &mut Ui,
+    selected: &mut Vec<ObjectId>,
+    candidates: &[ObjectId],
+    names: &BTreeMap<ObjectId, String>,
+    limit: usize,
+) {
     for id in candidates {
         let mut checked = selected.contains(id);
         if ui
-            .push_id(id.0, |ui| ui.checkbox(&mut checked, name(names, *id)))
+            .push_id(id.0, |ui| {
+                ui.add_enabled(
+                    checked || selected.len() < limit,
+                    egui::Checkbox::new(&mut checked, name(names, *id)),
+                )
+            })
             .inner
             .changed()
         {
@@ -1205,23 +1223,8 @@ impl Form {
     ) -> Option<Intent> {
         let names = names(frame, prompt);
         match prompt {
-            Prompt::Match(match_play::Prompt::ChooseStarter { .. }) => {
-                ui.heading("Play or draw?");
-                for starter in [frame.match_view.actor, frame.match_view.actor.opponent()] {
-                    if ui
-                        .button(if starter == frame.match_view.actor {
-                            "Play first"
-                        } else {
-                            "Draw first"
-                        })
-                        .clicked()
-                    {
-                        return Some(Intent::Submit(Response::Match(
-                            match_play::Action::ChooseStarter { starter },
-                        )));
-                    }
-                }
-                None
+            Prompt::Match(match_play::Prompt::ChooseStarter { actor }) => {
+                questions::starter(ui, *actor)
             }
             Prompt::Match(match_play::Prompt::Sideboard { .. }) => {
                 ui.heading("Sideboard");
@@ -1264,56 +1267,7 @@ impl Form {
                 }
                 None
             }
-            Prompt::Opening(OpeningPrompt::BeginOnBattlefield { candidates, .. }) => {
-                ui.heading("Opening-hand permanents");
-                for id in candidates {
-                    if let Some(intent) = submit(
-                        ui,
-                        &format!("Begin with {} on the battlefield", name(&names, *id)),
-                        Some(Action::BeginOnBattlefield { card: Some(*id) }),
-                    ) {
-                        return Some(intent);
-                    }
-                }
-                submit(
-                    ui,
-                    "Keep remaining cards in hand",
-                    Some(Action::BeginOnBattlefield { card: None }),
-                )
-            }
-            Prompt::Opening(OpeningPrompt::Mulligan {
-                mulligans,
-                may_mulligan,
-                ..
-            }) => {
-                ui.heading("Opening hand");
-                ui.label(format!("Mulligans taken: {mulligans}"));
-                if let Some(intent) =
-                    submit(ui, "Keep hand", Some(Action::Mulligan { take: false }))
-                {
-                    return Some(intent);
-                }
-                submit(
-                    ui,
-                    "Take a mulligan",
-                    may_mulligan.then_some(Action::Mulligan { take: true }),
-                )
-            }
-            Prompt::Opening(OpeningPrompt::Bottom {
-                candidates, count, ..
-            }) => {
-                ui.heading(format!("Bottom {count} cards"));
-                select(ui, &mut self.selected, candidates, &names);
-                ui.label("Selected cards, top to bottom:");
-                reorder(ui, &mut self.selected, &names);
-                submit(
-                    ui,
-                    "Confirm bottom cards",
-                    (self.selected.len() == *count).then(|| Action::Bottom {
-                        cards: self.selected.clone(),
-                    }),
-                )
-            }
+            Prompt::Opening(p) => self.opening(ui, p, &names),
             Prompt::Priority(p) => {
                 for action in &p.loyalty_actions {
                     let Action::ActivateLoyalty {
@@ -1550,77 +1504,7 @@ impl Form {
                 }
                 None
             }
-            Prompt::Modal(p) if p.multiple.is_some() => {
-                let multiple = p.multiple.as_ref().unwrap();
-                ui.heading(format!("Choose 1–{} modes", multiple.maximum));
-                self.selected_modes
-                    .retain(|index, _| multiple.targets.contains_key(index));
-                for mode in &p.modes {
-                    ui.push_id(mode.index, |ui| {
-                        let mut selected = self.selected_modes.contains_key(&mode.index);
-                        let enabled = selected || self.selected_modes.len() < multiple.maximum;
-                        if ui
-                            .add_enabled(
-                                enabled,
-                                egui::Checkbox::new(&mut selected, effect_name(&mode.effect)),
-                            )
-                            .changed()
-                        {
-                            if selected {
-                                self.selected_modes.insert(mode.index, Vec::new());
-                            } else {
-                                self.selected_modes.remove(&mode.index);
-                            }
-                        }
-                        if let Some(targets) = self.selected_modes.get_mut(&mode.index) {
-                            let options = &multiple.targets[&mode.index];
-                            ui.indent("mode-targets", |ui| {
-                                select_mode_targets(
-                                    ui,
-                                    targets,
-                                    &options.candidates,
-                                    options.count,
-                                    &names,
-                                );
-                            });
-                        }
-                    });
-                }
-                let payment = if matches!(cast_form, CastForm::Pooled) {
-                    self.mana(ui, &multiple.cost, multiple.available)
-                } else {
-                    Some([0; 6])
-                };
-                let valid = !self.selected_modes.is_empty()
-                    && self.selected_modes.iter().all(|(index, targets)| {
-                        multiple.targets[index].count.allows(targets.len())
-                    });
-                let action = payment.filter(|_| valid).map(|payment| Action::CastModes {
-                    spell: p.spell,
-                    modes: self
-                        .selected_modes
-                        .iter()
-                        .map(|(&index, targets)| ModeSelection {
-                            index,
-                            targets: targets.clone(),
-                        })
-                        .collect(),
-                    payment,
-                });
-                cast_form.finish(ui, "Cast spell", Some(multiple.cost.clone()), action)
-            }
-            Prompt::Modal(p) => {
-                ui.heading("Choose a mode");
-                for mode in &p.modes {
-                    if ui.button(effect_name(&mode.effect)).clicked() {
-                        return Some(Intent::Query(Query::ModeCast {
-                            spell: p.spell,
-                            mode: mode.index,
-                        }));
-                    }
-                }
-                None
-            }
+            Prompt::Modal(p) => self.modes(ui, p, &names, cast_form),
             Prompt::TieredCast(p) => {
                 ui.heading(format!("Cast {}", name(&names, p.spell)));
                 let (cost, action) = self.tiered_announcement(ui, p)?;
