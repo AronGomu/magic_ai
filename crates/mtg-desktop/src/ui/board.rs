@@ -458,6 +458,20 @@ fn scroll(ui: &mut Ui, id: &'static str, show: impl FnOnce(&mut Ui)) {
         });
 }
 
+// Scroll passive text without requiring a focus stop on every row.
+pub(super) fn page(ui: &Ui) {
+    if ui.is_enabled() && !ui.ctx().text_edit_focused() && !egui::Popup::is_any_open(ui.ctx()) {
+        for (key, direction) in [(egui::Key::PageDown, -1.), (egui::Key::PageUp, 1.)] {
+            if ui.input_mut(|i| i.consume_key(egui::Modifiers::NONE, key)) {
+                ui.scroll_with_delta_animation(
+                    egui::vec2(0., direction * ui.clip_rect().height() * 0.8),
+                    egui::style::ScrollAnimation::none(),
+                );
+            }
+        }
+    }
+}
+
 pub(crate) fn follow(ui: &Ui) {
     if let Some(id) = ui.memory(|m| m.focused())
         && let Some(control) = ui.ctx().read_response(id)

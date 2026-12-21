@@ -5,7 +5,6 @@ use super::{
     phase, player,
 };
 use crate::replay::Replay;
-use eframe::egui;
 use mtg_core::ObjectId;
 use std::collections::{BTreeMap, VecDeque};
 
@@ -284,21 +283,7 @@ impl Board<'_> {
                 ui.selectable_value(&mut filter.scope, Scope::Reveals, "Reveals");
             });
             filter.search.show(ui, "Search log");
-            // The rows below are passive labels. Let keyboard readers page
-            // through them without putting 96 more stops in the Tab order.
-            if ui.is_enabled()
-                && !ui.ctx().text_edit_focused()
-                && !egui::Popup::is_any_open(ui.ctx())
-            {
-                for (key, direction) in [(egui::Key::PageDown, -1.), (egui::Key::PageUp, 1.)] {
-                    if ui.input_mut(|i| i.consume_key(egui::Modifiers::NONE, key)) {
-                        ui.scroll_with_delta_animation(
-                            egui::vec2(0., direction * ui.clip_rect().height() * 0.8),
-                            egui::style::ScrollAnimation::none(),
-                        );
-                    }
-                }
-            }
+            super::page(ui);
             let query = filter.search.query();
             ui.separator();
             let turn = self.view.turn.as_ref().map(|t| t.number);

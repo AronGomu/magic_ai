@@ -462,7 +462,12 @@ impl ReplayApp {
                         ui,
                         preferences::Preferences::applied(ui.ctx()).replay,
                     );
-                    regions.decision(ui, |ui| projection.recorded(ui));
+                    regions.decision(ui, |ui| {
+                        if !self.board.drawer_open() {
+                            board::page(ui);
+                        }
+                        projection.recorded(ui);
+                    });
                     projection.show(ui, &regions, &mut self.board, replay.definitions());
                 });
             }
@@ -472,6 +477,7 @@ impl ReplayApp {
                     .frame(egui::Frame::new().fill(BG).inner_margin(24))
                     .show(root, |ui| {
                         egui::ScrollArea::vertical().show(ui, |ui| {
+                            board::page(ui);
                             ui.heading(format!(
                                 "Match score   {}  –  {}",
                                 frame.score.wins[0], frame.score.wins[1]
