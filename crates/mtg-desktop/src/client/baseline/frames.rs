@@ -288,3 +288,46 @@ pub fn update(case: Case, actor: Player) -> Update {
         saved: None,
     }
 }
+
+/// A deliberately crowded presentation fixture, independent of engine state.
+pub fn crowded(actor: Player, hand: usize) -> Update {
+    let mut snapshot = update(Case::Priority, actor);
+    let frame = snapshot.frame.as_mut().unwrap();
+    let view = frame.game.as_mut().unwrap();
+    if hand == 0 {
+        view.state.own_hand.clear();
+        let Some(Prompt::Priority(p)) = &mut frame.prompt else {
+            unreachable!()
+        };
+        p.spells.clear();
+        p.lands.clear();
+        p.modal_spells.clear();
+    }
+    while view.state.own_hand.len() < hand {
+        let i = view.state.own_hand.len() as u64;
+        view.state
+            .own_hand
+            .push(card(100 + i, "Grove Keeper", actor, Zone::Hand));
+    }
+    view.state.hand_sizes[actor.index()] = hand;
+    view.state.hand_sizes[actor.opponent().index()] = 7;
+    for i in 0..27 {
+        let owner = if i % 2 == 0 { actor.opponent() } else { actor };
+        let name = if i % 3 == 0 { "Forest" } else { "Sentinel" };
+        let mut item = card(20 + i, name, owner, Zone::Battlefield);
+        item.tapped = i % 5 == 0;
+        item.token = i % 4 == 0;
+        view.state.public_objects.push(item);
+    }
+    view.state.public_objects[0]
+        .counters
+        .insert(mtg_core::CounterKind::PlusOnePlusOne, 2);
+    view.transformed_fronts
+        .insert(ObjectId(4), "Watchtower".into());
+    view.state.public_objects[3].attached_to = Some(ObjectId(4));
+    view.creatures[0].damage = 1;
+    view.stack = (0..12)
+        .map(|i| trigger(actor, 200 + i, 5, "River Scout"))
+        .collect();
+    snapshot
+}

@@ -140,7 +140,11 @@ impl ClientApp {
                     ui.separator();
                     ui.strong("Magic AI");
                     if live {
-                        ui.weak("Save completed replays before leaving.");
+                        if ui.max_rect().width()
+                            > 36. * ui.text_style_height(&egui::TextStyle::Body)
+                        {
+                            ui.weak("Save completed replays before leaving.");
+                        }
                     } else if ui.button("Keyboard help").clicked() {
                         self.shell.dialogs.push(Dialog::InputHelp);
                     }
@@ -149,6 +153,17 @@ impl ClientApp {
         }
         let escape = !egui::Popup::is_any_open(&ctx)
             && ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, Key::Escape));
+        if escape
+            && (self.active.as_mut().is_some_and(PlayApp::dismiss_drawer)
+                || self
+                    .shell
+                    .replay
+                    .as_mut()
+                    .is_some_and(|app| app.dismiss_drawer()))
+        {
+            ctx.request_repaint();
+            return;
+        }
         if back || escape {
             self.exit(Exit::Back, &ctx);
             ctx.request_repaint();
