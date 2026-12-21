@@ -32,3 +32,14 @@ Open **Decks** to search by title, folder, format tag or card name. Duplicate ti
 - **Edit** opens the selected revision. **Import or edit text** stages a replacement. **Export text** asks for a new file path and explicit confirmation. Duplicate creates a new saved ID. A stale editor offers **Reload saved deck** or **Save a copy**.
 - **Delete** asks before clearing affected seats and moving a deck to **Trash**. Version 1 defaults a missing `trashed` field to false. **Restore** preserves the ID, quantities and folder. There is no permanent delete action.
 - Match setup has an independent picker per role. Untagged and Legacy decks appear first. **Show all formats** reveals other tags and explains the mismatch. Back returns without changing the prior choice. Admission is a separate check.
+
+## Building a deck
+
+Choose **Main** or **Sideboard** as the destination, then type a name or a positive quantity followed by a name. For example, `4 Lightning Bolt` suggests four copies. The offline index may need a moment on first use. Select a result with the pointer or the arrow keys and Enter. Enter accepts only a highlighted result. Escape clears a query or unpins a detail before leaving the editor.
+
+- **+** and **−** change one copy. Drag a card name onto the other destination or use **To Sideboard** or **To Main**. **Move all** transfers the complete row. A failed transfer changes neither count.
+- **Undo list edit** reverses one quantity edit, transfer, printing label, order change or applied paste. The editor keeps up to 64 list edits before leaving. Undo preserves the title, folder and format tag.
+- **List**, **Stacks** and **Gallery** use the same quantities. Toggle **Each copy** for a paged view. **Custom** order with **None** grouping enables **Earlier** and **Later**. Changing group, view or scale never changes the play list. On narrow screens the two destinations double as section tabs.
+- Focus or hover a name to inspect it. Activate it to pin the full text, including both faces where available. The optional local printing label applies to all current copies of that exact name and has no effect on deck admission.
+- Size checks use the Legacy limits. **Check a local catalog** reads a separate catalog snapshot and links copy-limit problems to the affected rows in either section. A tag or metadata entry cannot grant admission.
+- **Save** submits one versioned write and returns after the result. A disk error leaves the editor open for retry. A catalog error never prevents saving.

@@ -46,6 +46,7 @@ pub(super) struct Browser {
     pub(super) choices: [Option<DeckDocument>; 2],
     deleting: Option<DeckDocument>,
     draft: Option<Draft>,
+    saving: Option<editor::Saving>,
     error: Option<String>,
 }
 
@@ -247,6 +248,11 @@ impl ClientApp {
 
     fn write(&mut self, doc: &mut DeckDocument) -> Result<(), Error> {
         self.library.store()?.save(doc)?;
+        self.written(doc);
+        Ok(())
+    }
+
+    fn written(&mut self, doc: &DeckDocument) {
         for choice in &mut self.library.choices {
             if choice.as_ref().is_some_and(|d| d.id == doc.id) {
                 *choice = None;
@@ -254,7 +260,6 @@ impl ClientApp {
         }
         self.invalidate();
         self.library.refresh();
-        Ok(())
     }
 
     fn library_action(

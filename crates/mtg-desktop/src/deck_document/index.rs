@@ -5,7 +5,10 @@ use serde::Deserialize;
 use std::{
     collections::{BTreeMap, BTreeSet},
     io::{self, BufRead, BufReader},
-    sync::mpsc::{self, Receiver},
+    sync::{
+        Arc, OnceLock,
+        mpsc::{self, Receiver},
+    },
 };
 
 #[derive(Debug, Deserialize)]
@@ -42,14 +45,19 @@ pub struct CardIndex {
 impl CardIndex {
     /// Build in a background thread. The UI only polls the receiver and looks
     /// up existing entries. Wake the frame loop after sending the index.
-    pub fn spawn(wake: impl FnOnce() + Send + 'static) -> io::Result<Receiver<Self>> {
+    pub fn spawn(wake: impl FnOnce() + Send + 'static) -> io::Result<Receiver<Arc<Self>>> {
         let (tx, rx) = mpsc::channel();
         std::thread::Builder::new()
             .name("card-index".into())
             .spawn(move || {
                 let bytes =
                     include_bytes!("../../../../data/oracle/oracle-cards-20261114220204.jsonl.gz");
-                let index = Self::build(BufReader::new(GzDecoder::new(&bytes[..])));
+                static INDEX: OnceLock<Arc<CardIndex>> = OnceLock::new();
+                let index = INDEX
+                    .get_or_init(|| {
+                        Arc::new(Self::build(BufReader::new(GzDecoder::new(&bytes[..]))))
+                    })
+                    .clone();
                 if tx.send(index).is_ok() {
                     wake();
                 }

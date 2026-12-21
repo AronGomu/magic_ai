@@ -34,6 +34,9 @@ fn build(app: ClientApp) -> Harness<'static, ClientApp> {
 fn click(h: &mut Harness<'_, ClientApp>, label: &str) {
     h.get_by_label(label).click_accesskit();
     h.run_steps(2);
+    if matches!(label, "Save" | "Save a copy") {
+        wait(h, |a| !a.is_saving());
+    }
 }
 fn text(h: &mut Harness<'_, ClientApp>, label: &str, value: &str) {
     h.get_by_label(label).focus();
@@ -457,5 +460,147 @@ fn stale_editor_can_save_a_copy_without_overwriting_the_new_revision() {
         .click_accesskit();
     h.run_steps(3);
     assert_eq!(store.order().unwrap()[0], deck.id);
+    assert_eq!(store.load(&deck.id).unwrap(), deck);
+}
+
+fn wait_for_index(h: &mut Harness<'_, ClientApp>) {
+    let deadline = Instant::now() + Duration::from_secs(30);
+    while h
+        .query_by_label("Indexing the offline card list…")
+        .is_some()
+    {
+        assert!(Instant::now() < deadline, "index did not arrive");
+        h.run_steps(2);
+        std::thread::sleep(Duration::from_millis(12));
+    }
+}
+
+#[test]
+fn editor_explicit_search_drag_undo_and_save_both_destinations() {
+    let (_dir, store, mut h) = isolated();
+    h.set_size(egui::vec2(1440., 950.));
+    click(&mut h, "Decks");
+    click(&mut h, "New deck");
+    wait_for_index(&mut h);
+    text(&mut h, "Find a card", "4 Lightning Bolt");
+    h.get_by_label("Add 4 Lightning Bolt to Main");
+    h.key_press(egui::Key::Escape);
+    h.run_steps(3);
+    h.get_by_label("0 main · 0 sideboard");
+    text(&mut h, "Find a card", "4 Lightning");
+    h.key_press(egui::Key::Enter);
+    h.run_steps(3);
+    h.get_by_label("0 main · 0 sideboard");
+    h.key_press(egui::Key::ArrowDown);
+    h.run_steps(2);
+    h.key_press(egui::Key::Enter);
+    h.run_steps(3);
+    h.get_by_label("4 main · 0 sideboard");
+    click(&mut h, "Undo list edit");
+    text(&mut h, "Find a card", "4 lightning bolt");
+    capture(&mut h, "editor-search");
+    h.key_press(egui::Key::Enter);
+    h.run_steps(3);
+    h.get_by_label("4 main · 0 sideboard");
+    let source = h.get_by_label("Lightning Bolt").rect().center();
+    let dest = h.get_by_label("Sideboard").rect().center();
+    h.hover_at(source);
+    h.step();
+    h.drag_at(source);
+    h.step();
+    h.hover_at(source + egui::vec2(16.0, 12.0));
+    h.step();
+    h.hover_at(dest);
+    h.step();
+    h.drop_at(dest);
+    h.run_steps(3);
+    h.get_by_label("3 main · 1 sideboard");
+    click(&mut h, "Undo list edit");
+    click(&mut h, "Move all");
+    h.get_by_label("0 main · 4 sideboard");
+    click(&mut h, "Undo list edit");
+    click(&mut h, "Sideboard");
+    text(&mut h, "Find a card", "4 Lightning Bolt");
+    click(&mut h, "Add 4 Lightning Bolt to Sideboard");
+    h.get_by_label("4 main · 4 sideboard");
+    click(&mut h, "Save");
+    let saved = store.scan().unwrap().documents.remove(0);
+    assert_eq!(saved.deck.main["Lightning Bolt"], 4);
+    assert_eq!(saved.deck.sideboard["Lightning Bolt"], 4);
+    assert!(h.state().match_app().is_none());
+}
+
+#[test]
+fn editor_views_inspect_faces_and_leave_the_original_bytes_untouched() {
+    let (dir, store, mut h) = isolated();
+    let mut deck = DeckDocument::new("Coastal survey").unwrap();
+    deck.replace_text("52 Island\n4 Delver of Secrets\n3 Lightning Bolt\n1 A very long unknown name without an image or a type line\nSB: 10 Mountain".into()).unwrap();
+    store.save(&mut deck).unwrap();
+    h.set_size(egui::vec2(800., 600.));
+    click(&mut h, "Decks");
+    click(&mut h, "Edit Coastal survey");
+    wait_for_index(&mut h);
+    click(&mut h, "Delver of Secrets");
+    h.run_steps(4);
+    h.get_by_label("Insectile Aberration");
+    capture(&mut h, "editor-inspect");
+    h.key_press(egui::Key::Escape);
+    h.run_steps(3);
+    click(&mut h, "Sideboard");
+    h.get_by_label("Mountain");
+    assert!(h.query_by_label("Island").is_none());
+    click(&mut h, "Main");
+    h.set_size(egui::vec2(1440., 950.));
+    h.run_steps(3);
+    for mode in ["List", "Stacks", "Gallery"] {
+        click(&mut h, mode);
+        for sort in ["Quantity", "Custom", "Name"] {
+            click(&mut h, sort);
+        }
+        for size in [64., 240., 128.] {
+            let slider = h.get_by_role(Role::Slider);
+            slider.set_value_accesskit(size);
+            h.run_steps(3);
+            assert_eq!(
+                h.get_by_role(Role::Slider).accesskit_node().numeric_value(),
+                Some(size)
+            );
+            let side = h.get_by_label("Sideboard · 10").rect().left();
+            assert!(h.get_by_label("Lightning Bolt").rect().right() <= side);
+        }
+        for group in ["Type", "Rarity", "Color", "Mana", "None"] {
+            click(&mut h, group);
+            h.get_by_label("60 main · 10 sideboard");
+        }
+        let side = h.get_by_label("Sideboard · 10").rect().left();
+        for name in ["Island", "Lightning Bolt", "Delver of Secrets"] {
+            assert!(
+                h.get_by_label(name).rect().right() <= side,
+                "main {name} crossed into sideboard in {mode}"
+            );
+        }
+        capture(&mut h, &format!("editor-{}", mode.to_lowercase()));
+    }
+    click(&mut h, "Each copy");
+    h.get_by_label("Page 1 of 2");
+    click(&mut h, "Next page");
+    h.get_by_label("Page 2 of 2");
+    click(&mut h, "Each copy");
+    let path = dir.path().join("catalog.json");
+    std::fs::write(&path,r#"{"cards":{"Lightning Bolt":{"oracle_id":"local","legacy_legal":true,"copy_limit":2,"implementation":"validated"}}}"#).unwrap();
+    click(&mut h, "Check a local catalog");
+    h.run_steps(12);
+    text(&mut h, "Check catalog path", path.to_str().unwrap());
+    click(&mut h, "Check deck");
+    let deadline = Instant::now() + Duration::from_secs(3);
+    while h.query_by_label("Show Main Lightning Bolt").is_none() {
+        assert!(Instant::now() < deadline, "missing card-specific link");
+        h.run_steps(3);
+    }
+    click(&mut h, "Show Main Lightning Bolt");
+    h.run_steps(8);
+    assert!(h.get_by_label("Lightning Bolt").rect().top() < 950.);
+    click(&mut h, "Back");
+    h.get_by_label("Edit Coastal survey");
     assert_eq!(store.load(&deck.id).unwrap(), deck);
 }
