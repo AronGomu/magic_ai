@@ -9,6 +9,7 @@ use std::collections::{BTreeMap, BTreeSet};
 pub mod board;
 mod combat;
 mod questions;
+mod sideboard;
 use board::{Edit, Group, Offers};
 
 fn count_input<N: egui::emath::Numeric>(
@@ -142,7 +143,7 @@ pub struct Form {
     graveyard_cast: Option<usize>,
     amounts: BTreeMap<(ObjectId, usize), u32>,
     combat: combat::Draft,
-    sideboard: Option<match_play::Counts>,
+    sideboard: Option<Box<sideboard::Editor>>,
 }
 fn player(p: Player) -> &'static str {
     if p == Player::One {
@@ -1368,46 +1369,8 @@ impl Form {
             Prompt::Match(match_play::Prompt::ChooseStarter { actor }) => {
                 questions::starter(ui, *actor)
             }
-            Prompt::Match(match_play::Prompt::Sideboard { .. }) => {
-                ui.heading("Sideboard");
-                let main = self
-                    .sideboard
-                    .get_or_insert_with(|| frame.match_view.own_main.clone());
-                let mut pool = frame.match_view.registered_main.clone();
-                for (name, count) in &frame.match_view.registered_sideboard {
-                    *pool.entry(name.clone()).or_default() += count;
-                }
-                let total: u32 = pool.values().sum();
-                ui.label("Choose the number of each card in your main deck.");
-                for (card, available) in pool {
-                    ui.horizontal_wrapped(|ui| {
-                        let count = main.entry(card.clone()).or_default();
-                        count_input(ui, card, count, available);
-                    });
-                }
-                let main_size: u32 = main.values().sum();
-                ui.label(format!(
-                    "Main: {main_size} · Sideboard: {}",
-                    total - main_size
-                ));
-                if ui
-                    .add_enabled(
-                        main_size >= 60 && total - main_size <= 15,
-                        egui::Button::new("Submit sideboard"),
-                    )
-                    .clicked()
-                {
-                    return Some(Intent::Submit(Response::Match(
-                        match_play::Action::Sideboard {
-                            main: main
-                                .iter()
-                                .filter(|(_, n)| **n > 0)
-                                .map(|(n, c)| (n.clone(), *c))
-                                .collect(),
-                        },
-                    )));
-                }
-                None
+            Prompt::Match(match_play::Prompt::Sideboard { actor }) => {
+                self.sideboard(ui, frame, *actor)
             }
             Prompt::Opening(p) => self.opening(ui, p, &names),
             Prompt::Priority(p) => {

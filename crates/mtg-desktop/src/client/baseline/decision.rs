@@ -7,6 +7,7 @@ use mtg_runner::session::{Prompt, Query, Response, Status};
 
 mod board;
 mod combat;
+mod sideboard;
 mod zones;
 
 type Screen = Harness<'static, ClientApp>;

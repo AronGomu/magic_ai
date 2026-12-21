@@ -274,7 +274,17 @@ fn match_setup_and_invalid_load_keep_verified_state_readable() {
     ))
     .unwrap();
     let record = mtg_runner::matches::play_development(config, &defs).unwrap();
-    let replay = Replay::game_match(record, &defs).unwrap();
+    let mut replay = Replay::game_match(record, &defs).unwrap();
+    let mut private = vec![];
+    while replay.step_forward() {
+        if let mtg_desktop::replay::Content::Match(m) = replay.frame().content
+            && matches!(m.phase, mtg_runner::matches::Phase::Sideboarding { .. })
+        {
+            private.push(replay.cursor());
+        }
+    }
+    assert!(private.len() >= 2);
+    replay.seek(0).unwrap();
     let mut h = harness(replay, [1100.0, 800.0]);
     h.run();
     assert!(
@@ -282,6 +292,27 @@ fn match_setup_and_invalid_load_keep_verified_state_readable() {
             .is_some()
     );
     capture(&mut h, "match-setup");
+    h.get_by_label("Private inspection").click();
+    h.run();
+    for cursor in private {
+        h.get_by_label("Timeline")
+            .set_value_accesskit(cursor as f64);
+        h.run();
+        for player in ["Player 2", "Player 1"] {
+            h.get_by_role_and_label(Role::Button, player).click();
+            h.run();
+            assert_eq!(h.state().replay().unwrap().cursor(), cursor);
+            h.get_by_label("Decks stay private until sideboarding is complete.");
+            assert!(h.query_by_label_contains("Main deck ·").is_none());
+            assert!(h.query_by_label_contains("Grizzly Bears").is_none());
+            assert!(h.query_by_label_contains("opponent's deck").is_none());
+        }
+    }
+    capture(&mut h, "sealed-partitions");
+    h.get_by_label("Private inspection").click();
+    h.run();
+    h.get_by_label("First").click();
+    h.run();
     h.get_by_label("Jump to a game").click();
     h.run();
     h.get_by_label("Game 2").click();

@@ -324,10 +324,13 @@ impl PlayApp {
                         || ui.max_rect().width()
                             > 36. * ui.text_style_height(&egui::TextStyle::Body))
                 {
-                    ui.label(format!(
-                        "Match score {} – {}",
-                        frame.match_view.wins[0], frame.match_view.wins[1]
-                    ));
+                    ui.add(
+                        egui::Label::new(format!(
+                            "Match score {} – {}",
+                            frame.match_view.wins[0], frame.match_view.wins[1]
+                        ))
+                        .extend(),
+                    );
                 }
             });
             if private {
