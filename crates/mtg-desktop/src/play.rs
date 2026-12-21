@@ -201,6 +201,8 @@ impl PlayApp {
     // egui removes text focus at the start of an Escape frame. Remember
     // who owned it so DragValue can still see Escape and discard the edit.
     pub(crate) fn handle_keys(&mut self, ctx: &egui::Context) -> bool {
+        // Consume before receive() so a shortcut cannot confirm the next revision.
+        self.decision.set_combat_done(false);
         if self.editing_text || egui::Popup::is_any_open(ctx) {
             return true;
         }
@@ -216,6 +218,12 @@ impl PlayApp {
                 )
             })
         });
+        if ctx.input_mut(|i| i.consume_key(egui::Modifiers::CTRL, egui::Key::Enter)) {
+            if !self.is_busy() && !self.board.drawer_open() {
+                self.decision.set_combat_done(true);
+            }
+            return true;
+        }
         if !ctx.input(|i| i.key_pressed(egui::Key::Escape) && i.modifiers.is_none()) {
             return false;
         }

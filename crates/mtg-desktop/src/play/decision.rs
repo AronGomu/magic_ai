@@ -134,6 +134,10 @@ impl Decision {
         })
     }
 
+    pub(super) fn set_combat_done(&mut self, done: bool) {
+        self.form.set_combat_done(done);
+    }
+
     pub(super) fn offers(&self) -> (u64, &crate::decisions::board::Offers) {
         (self.scope, self.form.board_offers())
     }

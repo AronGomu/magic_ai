@@ -7,6 +7,7 @@ use mtg_runner::session::{Frame, Prompt, Query, Response};
 use std::collections::{BTreeMap, BTreeSet};
 
 pub mod board;
+mod combat;
 mod questions;
 use board::{Edit, Group, Offers};
 
@@ -140,8 +141,7 @@ pub struct Form {
     mode: Option<usize>,
     graveyard_cast: Option<usize>,
     amounts: BTreeMap<(ObjectId, usize), u32>,
-    blocks: BTreeMap<ObjectId, Option<ObjectId>>,
-    attack_destinations: BTreeMap<ObjectId, Target>,
+    combat: combat::Draft,
     sideboard: Option<match_play::Counts>,
 }
 fn player(p: Player) -> &'static str {
@@ -2749,7 +2749,28 @@ impl Form {
                 }
                 self.resolution(ui, p, &names)
             }
-            Prompt::Turn(p) => self.turn(ui, p, &names),
+            Prompt::Turn(TurnPrompt::Discard(p)) => {
+                ui.heading(format!("Discard {} cards", p.count));
+                select(ui, &mut self.selected, &p.candidates, &names);
+                submit(
+                    ui,
+                    "Confirm discard",
+                    (self.selected.len() == p.count).then(|| Action::Discard {
+                        cards: self.selected.clone(),
+                    }),
+                )
+            }
+            Prompt::Turn(p) => self.combat.show(
+                ui,
+                p,
+                &names,
+                frame
+                    .game
+                    .as_ref()
+                    .and_then(|v| v.turn.as_ref())
+                    .map(|turn| turn.step),
+                &mut self.board,
+            ),
         }
     }
 }
@@ -3871,184 +3892,9 @@ impl Form {
             action.map(|choice| Action::Resolve { choice }),
         )
     }
-    fn turn(
-        &mut self,
-        ui: &mut Ui,
-        p: &TurnPrompt,
-        names: &BTreeMap<ObjectId, String>,
-    ) -> Option<Intent> {
-        match p {
-            TurnPrompt::Attackers(p) => {
-                ui.heading("Declare attackers");
-                for id in &p.required {
-                    if !self.selected.contains(id) {
-                        self.selected.push(*id);
-                    }
-                }
-                select(ui, &mut self.selected, &p.candidates, names);
-                if !p.required.is_empty() {
-                    ui.label("Highlighted requirements are enforced when you confirm.");
-                    for id in &p.required {
-                        ui.label(format!("Must attack: {}", name(names, *id)));
-                    }
-                }
-                for id in &self.selected {
-                    let destination = self
-                        .attack_destinations
-                        .entry(*id)
-                        .or_insert(Target::Player(p.actor.opponent()));
-                    if !p.destinations.contains(destination) {
-                        *destination = Target::Player(p.actor.opponent());
-                    }
-                    let label = ui.label(format!("{} attacks", name(names, *id)));
-                    egui::ComboBox::from_id_salt(("attack-destination", id.0))
-                        .selected_text(target_name(names, *destination))
-                        .show_ui(ui, |ui| {
-                            for candidate in &p.destinations {
-                                ui.selectable_value(
-                                    destination,
-                                    *candidate,
-                                    target_name(names, *candidate),
-                                );
-                            }
-                        })
-                        .response
-                        .labelled_by(label.id);
-                }
-                submit(
-                    ui,
-                    "Confirm attackers",
-                    p.required
-                        .iter()
-                        .all(|id| self.selected.contains(id))
-                        .then(|| {
-                            let attacks: Vec<_> = self
-                                .selected
-                                .iter()
-                                .map(|id| Attack {
-                                    attacker: *id,
-                                    destination: self.attack_destinations[id],
-                                })
-                                .collect();
-                            if attacks
-                                .iter()
-                                .all(|a| a.destination == Target::Player(p.actor.opponent()))
-                            {
-                                Action::DeclareAttackers {
-                                    attackers: self.selected.clone(),
-                                }
-                            } else {
-                                Action::DeclareAttacks { attacks }
-                            }
-                        }),
-                )
-            }
-            TurnPrompt::Blockers(p) => {
-                ui.heading("Declare blockers");
-                let mut sources = vec![];
-                for pair in &p.legal_pairs {
-                    if !sources.contains(&pair.blocker) {
-                        sources.push(pair.blocker);
-                    }
-                }
-                for source in sources {
-                    let selected = self.blocks.entry(source).or_default();
-                    ui.label(format!("{} blocks:", name(names, source)));
-                    egui::ComboBox::from_id_salt(("block", source.0))
-                        .selected_text(
-                            selected
-                                .map(|id| name(names, id))
-                                .unwrap_or_else(|| "No block".into()),
-                        )
-                        .show_ui(ui, |ui| {
-                            ui.selectable_value(selected, None, "No block");
-                            for pair in p.legal_pairs.iter().filter(|p| p.blocker == source) {
-                                ui.selectable_value(
-                                    selected,
-                                    Some(pair.attacker),
-                                    name(names, pair.attacker),
-                                );
-                            }
-                        });
-                }
-                if !p.menace_attackers.is_empty() {
-                    ui.label("Creatures with menace need at least two blockers.");
-                }
-                let blocks: Vec<_> = self
-                    .blocks
-                    .iter()
-                    .filter_map(|(blocker, attacker)| {
-                        attacker.map(|attacker| Block {
-                            blocker: *blocker,
-                            attacker,
-                        })
-                    })
-                    .collect();
-                let valid = p
-                    .menace_attackers
-                    .iter()
-                    .all(|id| blocks.iter().filter(|b| b.attacker == *id).count() != 1);
-                submit(
-                    ui,
-                    "Confirm blockers",
-                    valid.then_some(Action::DeclareBlockers { blocks }),
-                )
-            }
-            TurnPrompt::CombatDamage(p) => {
-                ui.heading("Assign combat damage");
-                let mut assignments = vec![];
-                let mut valid = true;
-                for source in &p.sources {
-                    ui.label(format!(
-                        "{}: {} damage",
-                        name(names, source.source),
-                        source.power
-                    ));
-                    let mut damage = vec![];
-                    let mut total = 0u64;
-                    for (i, recipient) in source.recipients.iter().enumerate() {
-                        let n = self.amounts.entry((source.source, i)).or_default();
-                        if source.recipients.len() == 1 {
-                            *n = source.power;
-                        }
-                        ui.horizontal_wrapped(|ui| {
-                            count_input(ui, target_name(names, *recipient), n, source.power);
-                        });
-                        total += u64::from(*n);
-                        if *n > 0 {
-                            damage.push(DamagePortion {
-                                recipient: *recipient,
-                                amount: *n,
-                            });
-                        }
-                    }
-                    if source.trample_to.is_some() {
-                        ui.label("Assign lethal damage to blockers before trampling over; the engine checks combined assignments.");
-                    }
-                    valid &= total == u64::from(source.power);
-                    assignments.push(DamageAssignment {
-                        source: source.source,
-                        damage,
-                    });
-                }
-                submit(
-                    ui,
-                    "Confirm damage",
-                    valid.then_some(Action::AssignCombatDamage { assignments }),
-                )
-            }
-            TurnPrompt::Discard(p) => {
-                ui.heading(format!("Discard {} cards", p.count));
-                select(ui, &mut self.selected, &p.candidates, names);
-                submit(
-                    ui,
-                    "Confirm discard",
-                    (self.selected.len() == p.count).then(|| Action::Discard {
-                        cards: self.selected.clone(),
-                    }),
-                )
-            }
-        }
+    /// Set only by the live host for the current unobstructed decision.
+    pub fn set_combat_done(&mut self, done: bool) {
+        self.combat.done = done;
     }
 }
 fn reconcile(order: &mut Vec<ObjectId>, candidates: &[ObjectId]) {

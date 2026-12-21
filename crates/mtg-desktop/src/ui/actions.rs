@@ -57,10 +57,22 @@ impl Board<'_> {
                 continue;
             };
             let end = to.right_top() + egui::vec2(-10., 10.);
+            let mut marker = end;
             let painter = ui.painter();
             if let Some(from) = state.anchors.get(&link.from)
                 && from != to
             {
+                // Multiple blockers or attackers can share a destination. Number
+                // the origins instead of painting several badges atop one another.
+                if offers
+                    .links
+                    .iter()
+                    .filter(|l| l.to == link.to)
+                    .nth(1)
+                    .is_some()
+                {
+                    marker = from.right_top() + egui::vec2(-10., 10.);
+                }
                 let start = from.center_top();
                 let direction = (end - start).normalized();
                 let stroke = egui::Stroke::new(1.6, MINT.gamma_multiply(0.85));
@@ -72,9 +84,9 @@ impl Board<'_> {
                     painter.line_segment([start, end], stroke);
                 }
             }
-            painter.circle_filled(end, 10., ACCENT);
+            painter.circle_filled(marker, 10., ACCENT);
             painter.text(
-                end,
+                marker,
                 egui::Align2::CENTER_CENTER,
                 (i + 1).to_string(),
                 egui::FontId::proportional(14.),
