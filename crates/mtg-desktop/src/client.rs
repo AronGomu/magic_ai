@@ -9,6 +9,9 @@ use mtg_core::Player;
 use mtg_runner::matches::Config;
 use std::sync::mpsc::{self, Receiver, TryRecvError};
 
+#[cfg(all(test, feature = "gui-tests"))]
+mod baseline;
+
 #[derive(Default, Clone, Copy, PartialEq, Eq)]
 enum Mode {
     #[default]
@@ -149,6 +152,12 @@ impl ClientApp {
                 }
             }
         }
+        if self.selector(root) {
+            self.active = Some(PlayApp::prepared(self.prepared.take().unwrap(), root.ctx()));
+        }
+    }
+
+    fn selector(&mut self, root: &mut Ui) -> bool {
         let mut start = false;
         egui::CentralPanel::default().show(root, |ui| {
             egui::ScrollArea::vertical().show(ui, |ui| {
@@ -228,9 +237,7 @@ impl ClientApp {
                 }
             });
         });
-        if start {
-            self.active = Some(PlayApp::prepared(self.prepared.take().unwrap(), root.ctx()));
-        }
+        start
     }
 }
 fn field(ui: &mut Ui, label: &str, value: &mut String, hint: &str) -> bool {
