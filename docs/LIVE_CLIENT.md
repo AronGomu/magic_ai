@@ -17,14 +17,50 @@ technically rather than falling back to unkillable in-process engine work.
 
 Choose **Set up a match** to select decks for each role. **Decks** opens
 the [local library](DECK_DOCUMENTS.md#using-the-library).
-**Open replay** opens the verified viewer and **Settings** adjusts the display
-scale for the current session. Returning from a detail screen restores the
+**Open replay** opens the verified viewer. **Settings** opens the layout,
+motion and keyboard preferences. Returning from a detail screen restores the
 originating control. Use Tab and Shift+Tab to move between controls and Enter
 on a focused button to activate it.
 
 **Back** or Escape returns to the previous screen. An unsaved deck offers
 Save, Discard and Stay. Escape on a dialog dismisses that dialog. Leaving setup
 drops pending validation results. No game starts while navigating these screens.
+
+## Settings and table preview
+
+Choose **Live layout** or **Replay layout**. Each has its own preset,
+decision text size, phase labels, card name emphasis, hand height, region
+order and proportions. The short labels still describe the engine's actual
+steps. Display scale applies to this session. Motion and shortcut settings
+are shared. Reduced motion makes transitions instant. Live decisions and
+pending commands always use instant transitions.
+
+In **Arrange**, select the area to move. Select its destination or use
+the arrows to cycle through positions. The diagram shows the proposed swap.
+Choose **Place here** to update the draft, or **Put back** or Escape to
+cancel the move. Move whole columns, swap the hand and battlefield, or
+reorder the player rail. The sizing controls use percentages. Each pane
+keeps space for readable content. When necessary, the log and phases move
+into the toolbar. Undo restores the previous edit. Reset layout restores
+the selected table's defaults.
+
+**Preview table** uses sample cards. Switch between Priority and Two
+choices. Click checkboxes or press 1, 2 and 3 to try choosing two effects.
+Nothing is submitted. The preview has no access to the match or library.
+
+**Shortcuts** changes Z for zones, L for the log and D for the replay
+decision list. Use distinct letters. Numbers, navigation keys, modifiers
+and text editing stay available to the focused control. **Import / export**
+lets you copy both layouts as text or paste a replacement into the draft.
+Import checks the version, area membership, sizes and bindings first.
+
+**Apply settings** saves these values locally and returns to Home. Cancel
+or Back from the editor leaves the installed settings unchanged. The native
+clients read `$XDG_CONFIG_HOME/magic-ai/preferences.json`, with
+`~/.config/magic-ai` as the default directory. A damaged or incompatible
+file falls back to the previous valid settings or defaults. Applying over
+an unreadable document preserves its bytes in a separate recovery file if
+they can be read safely. A write failure keeps the draft open for retry.
 
 ## Select and review inputs
 
@@ -207,7 +243,7 @@ is verified independently and does not create an entry.
 
 Use Left and Right for frames, Shift+Left and Shift+Right for the previous
 and next matching decision, and [ and ] for games. **D** opens the decision
-list. Choose a player, hide passes visible to the selected perspective or
+list by default. Choose a player, hide passes visible to the selected perspective or
 jump to a turn. Filters leave the frame numbers unchanged. Playback speed
 is measured in steps per second. It does not reflect time spent thinking.
 Back returns to history or to the finished session that opened the viewer.

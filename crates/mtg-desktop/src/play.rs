@@ -366,6 +366,15 @@ impl PlayApp {
                 return;
             }
         }
+        if self.pending.is_some()
+            || self
+                .update
+                .frame
+                .as_ref()
+                .is_some_and(|f| matches!(f.status, Status::Decision { .. }))
+        {
+            crate::ui::preferences::motion(root.style_mut(), crate::ui::preferences::Motion::Off);
+        }
         let stopped = matches!(self.update.state, State::Failed | State::Cancelled);
         let private = !stopped && self.update.frame.as_ref().is_some_and(sealed);
         egui::Panel::top("live-header").show(root, |ui| {

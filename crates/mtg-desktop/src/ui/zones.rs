@@ -79,7 +79,7 @@ impl Board<'_> {
             } else {
                 ui.small_button(name)
             };
-            state.toggle(&button, Drawer::Zone(seat, zone));
+            state.toggle(&button, Drawer::Zone(seat, zone), false);
         }
     }
 

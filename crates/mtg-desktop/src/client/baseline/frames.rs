@@ -1,7 +1,7 @@
 //! Synthetic projections only. No Game, Session, random tape, files or privileged source.
 use super::Case;
 use crate::live::{PaymentDraft, State, Update};
-use mtg_core::{ObjectId, Player, PublicObject, Zone, game::*};
+use mtg_core::{ObjectId, Player, Zone, game::*};
 use mtg_policy::match_play;
 use mtg_runner::{
     matches::Summary,
@@ -12,44 +12,7 @@ use serde_json::{from_value, json};
 pub const HIDDEN: &str = "Unseen Sentinel";
 pub const REVISION: u64 = 7;
 
-fn card(id: u64, name: &str, owner: Player, zone: Zone) -> PublicObject {
-    from_value(json!({
-        "id": id, "card": name, "owner": owner, "controller": owner, "zone": zone,
-        "tapped": false, "token": false, "class_level": 0
-    }))
-    .unwrap()
-}
-
-fn board(actor: Player) -> View {
-    let other = actor.opponent();
-    // Use the same serialized defaults as the transport for unused rules fields.
-    from_value(json!({
-        "state": {
-            "actor": actor, "priority": actor, "life": [20, 20],
-            "hand_sizes": [3, 3], "library_sizes": [54, 54],
-            "own_hand": [
-                card(1, "Twin Currents", actor, Zone::Hand),
-                card(2, "River Ward", actor, Zone::Hand),
-                card(3, "Island", actor, Zone::Hand)
-            ],
-            "public_objects": [
-                card(4, "Cliff Sentry", other, Zone::Battlefield),
-                card(5, "River Scout", actor, Zone::Battlefield),
-                card(6, "Island", actor, Zone::Battlefield)
-            ]
-        },
-        "creatures": [
-            {"object": 4, "power": 3, "toughness": 3, "damage": 0},
-            {"object": 5, "power": 2, "toughness": 2, "damage": 0}
-        ],
-        "mana": ([[0; 6]; 2]), "delayed_triggers": [], "stack": [], "progress": "Active",
-        "turn": {
-            "number": 4, "active": actor, "step": "PrecombatMain", "spells_cast": [0, 0],
-            "lands_played": 0, "combat": Combat::default()
-        }
-    }))
-    .unwrap()
-}
+use crate::client::sample::{board, card};
 
 fn priority(actor: Player) -> Prompt {
     Prompt::Priority(

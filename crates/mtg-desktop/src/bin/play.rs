@@ -38,7 +38,7 @@ fn main() -> eframe::Result {
             ..Default::default()
         },
         Box::new(move |cc| {
-            mtg_desktop::ui::configure(&cc.egui_ctx);
+            mtg_desktop::ui::configure_local(&cc.egui_ctx);
             let app = match initial {
                 Some((config, human)) => {
                     mtg_desktop::client::ClientApp::development(config, human, &cc.egui_ctx)
