@@ -225,7 +225,8 @@ impl Cards {
             ] {
                 ui.selectable_value(&mut self.view.sort, sort, label);
             }
-            ui.separator();
+        });
+        ui.horizontal_wrapped(|ui| {
             ui.label("Group");
             for (group, label) in [
                 (Group::None, "None"),
@@ -234,9 +235,11 @@ impl Cards {
                 (Group::Color, "Color"),
                 (Group::Rarity, "Rarity"),
             ] {
-                ui.add_enabled_ui(self.index.is_some() || group == Group::None, |ui| {
-                    ui.selectable_value(&mut self.view.group, group, label);
-                });
+                let available = self.index.is_some() || group == Group::None;
+                let option = egui::Button::selectable(self.view.group == group, label);
+                if ui.add_enabled(available, option).clicked() {
+                    self.view.group = group;
+                }
             }
         });
     }

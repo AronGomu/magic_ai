@@ -539,11 +539,29 @@ fn editor_views_inspect_faces_and_leave_the_original_bytes_untouched() {
     h.set_size(egui::vec2(800., 600.));
     click(&mut h, "Decks");
     click(&mut h, "Edit Coastal survey");
+    let original_fonts = h.ctx.global_style().text_styles.clone();
+    h.ctx.global_style_mut(|s| {
+        for (style, font) in &mut s.text_styles {
+            font.size = font.size.max(
+                1.5 * match style {
+                    egui::TextStyle::Heading => 24.,
+                    egui::TextStyle::Button => 15.,
+                    _ => 16.,
+                },
+            );
+        }
+    });
+    h.run_steps(3);
     wait_for_index(&mut h);
     click(&mut h, "Delver of Secrets");
     h.run_steps(4);
     h.get_by_label("Insectile Aberration");
+    let rules = h
+        .get_by_label_contains("At the beginning of your upkeep")
+        .rect();
+    assert!(rules.right() <= 800., "offscreen rules text {rules:?}");
     capture(&mut h, "editor-inspect");
+    h.ctx.global_style_mut(|s| s.text_styles = original_fonts);
     h.key_press(egui::Key::Escape);
     h.run_steps(3);
     click(&mut h, "Sideboard");
