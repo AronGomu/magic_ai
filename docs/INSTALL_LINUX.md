@@ -34,10 +34,15 @@ development check loads the installed fixture, reaches a human decision in the
 sibling worker and reaps it. Removing the extracted directory uninstalls the
 package. Save recordings to paths outside that directory if you want to keep them.
 
-Run `bin/mtg-play` from a desktop session. Choose **Development fixture** to load
-the bundled Forest Creatures match, or launch it explicitly with
+Run `bin/mtg-play` from a desktop session. Choose **Set up a match**, then
+**Development fixture** to load the bundled Forest Creatures match. Choose a
+seat, **Load and validate**, then **Start development match**. You can also
+launch the fixture directly with
 `bin/mtg-play --development share/magic-ai/forest-creatures.json one`.
-The deck import screen expects a separately qualified play catalog. Open a saved
+**Decks** lets you import, search and edit lists offline. The embedded card
+index supports lookup. Its digest is recorded in `manifest.json` as
+`embedded_card_index_sha256`. Starting a match via **Validated decks** requires
+a separate qualified play catalog. Open a saved
 recording with `bin/mtg-replay-viewer /absolute/path/to/recording.json`.
 `bin/mtg-desktop /absolute/path/to/recording.json` verifies and reads one frame
 headlessly.
