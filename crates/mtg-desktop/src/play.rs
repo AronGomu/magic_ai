@@ -4,7 +4,7 @@ use crate::{
     live::{Command, State, Update, Worker, sealed},
     ui::{
         ReplayApp, archive,
-        board::{Board, BoardState, History, Regions},
+        board::{self, Board, BoardState, History, Regions},
     },
 };
 use eframe::egui::{self, Color32, Ui};
@@ -547,7 +547,10 @@ impl PlayApp {
                 .show(root, |ui| {
                     egui::ScrollArea::vertical()
                         .id_salt("choices-scroll")
-                        .show(ui, |ui| self.choices(ui, &frame));
+                        .show(ui, |ui| {
+                            self.choices(ui, &frame);
+                            board::follow(ui);
+                        });
                 });
         }
         egui::CentralPanel::default().show(root, |ui| {
@@ -559,6 +562,7 @@ impl PlayApp {
                         ui.separator();
                     }
                     self.match_decks(ui, &frame);
+                    board::follow(ui);
                 });
         });
     }

@@ -458,7 +458,7 @@ fn scroll(ui: &mut Ui, id: &'static str, show: impl FnOnce(&mut Ui)) {
         });
 }
 
-fn follow(ui: &Ui) {
+pub(crate) fn follow(ui: &Ui) {
     if let Some(id) = ui.memory(|m| m.focused())
         && let Some(control) = ui.ctx().read_response(id)
         && control.gained_focus()

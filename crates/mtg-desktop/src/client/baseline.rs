@@ -412,6 +412,23 @@ fn compact_target_draft_survives_inspection_and_resize() {
 }
 
 #[test]
+fn compact_results_reveal_the_focused_sideboard() {
+    let (mut h, rx) = screen(Case::Terminal, Player::One, [800., 600.], 1.5);
+    h.get_by_label("Your main deck").focus();
+    h.run_steps(3);
+    h.key_press(egui::Key::Tab);
+    h.run_steps(3);
+    let side = h.get_by_label("Your sideboard");
+    assert!(side.is_focused());
+    assert!(
+        h.ctx.viewport_rect().contains_rect(side.rect()),
+        "sideboard is clipped at {:?}",
+        side.rect()
+    );
+    assert!(rx.try_recv().is_err());
+}
+
+#[test]
 fn trigger_order_buttons_stay_inside_the_decision_rail() {
     use mtg_core::{ObjectId, game::Action};
     use mtg_runner::session::Response;
