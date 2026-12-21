@@ -79,6 +79,8 @@ pub fn configure(ctx: &egui::Context) {
     style.visuals.window_fill = PANEL;
     style.visuals.extreme_bg_color = BG;
     style.visuals.override_text_color = Some(INK);
+    // Give keyboard focus a visible border across each expandable row.
+    style.visuals.collapsing_header_frame = true;
     style.visuals.selection.bg_fill = Color32::from_rgb(62, 92, 83);
     style.visuals.selection.stroke = egui::Stroke::new(1.0, ACCENT);
     style.spacing.item_spacing = egui::vec2(10.0, 8.0);
