@@ -119,6 +119,8 @@ fn complete(inspect: bool, reject: bool, output: &std::path::Path) -> Vec<u8> {
     assert!(update.error.is_none(), "{:?}", update.error);
     assert_eq!(update.saved.as_deref(), Some(output));
     let bytes = std::fs::read(output).unwrap();
+    use sha2::{Digest, Sha256};
+    assert_eq!(update.saved_sha256, Some(Sha256::digest(&bytes).into()));
     let recording = serde_json::from_slice(&bytes).unwrap();
     matches::verify(&recording, &mtg_cards::turn_scenario_definitions()).unwrap();
     let ack = worker.send(Command::Save(output.to_path_buf())).unwrap();

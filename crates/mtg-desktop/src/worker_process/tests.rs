@@ -108,6 +108,7 @@ fn cpu_child() {
                 inspection: None,
                 error: None,
                 saved: None,
+                saved_sha256: None,
             }),
         })
         .unwrap();

@@ -433,6 +433,60 @@ fn full_match_navigation_retains_scores_private_proposals_and_all_game_checkpoin
         })
         .collect();
     assert_eq!(replay.game_count(), r.result.games as usize);
+    let index = replay.navigation();
+    assert_eq!(replay.cursor(), 0);
+    assert_eq!(index.games.len(), game_records.len());
+    assert_eq!(
+        index.decisions.len(),
+        r.events.len() - game_records.len()
+            + game_records
+                .iter()
+                .map(|g| g.case.decisions.len())
+                .sum::<usize>()
+    );
+    assert!(
+        index
+            .decisions
+            .windows(2)
+            .all(|d| d[0].cursor < d[1].cursor)
+    );
+    for (number, &start) in index.games.iter().enumerate() {
+        replay.seek_game(number as u32 + 1, 0).unwrap();
+        assert_eq!(replay.cursor(), start);
+    }
+    assert!(!index.turns.is_empty());
+    for first in &index.turns {
+        replay.seek(first.cursor).unwrap();
+        let turn = replay
+            .game_observation(Player::One)
+            .unwrap()
+            .turn
+            .as_ref()
+            .unwrap();
+        assert_eq!((turn.number, turn.active), (first.number, first.active));
+    }
+    let mut passes = 0;
+    for marker in index.decisions {
+        replay.seek(marker.cursor).unwrap();
+        replay.set_perspective(marker.actor);
+        match replay.frame().content {
+            Content::Match(f) => {
+                assert_eq!(marker.actor, f.next_decision.unwrap().actor);
+                assert_eq!(marker.game, f.score.games + 1);
+            }
+            Content::Game(f) => {
+                let choice = f.next_decision.unwrap();
+                assert_eq!(choice.actor, marker.actor);
+                let pass = matches!(choice.action, Some(mtg_core::game::Action::Pass));
+                passes += usize::from(pass);
+                assert_eq!(replay.visible_pass(marker.cursor), pass);
+            }
+        }
+        replay.set_perspective(marker.actor.opponent());
+        assert!(!replay.visible_pass(marker.cursor));
+    }
+    assert!(passes > 0);
+    replay.set_perspective(Player::One);
     assert_eq!(
         replay.frame_count(),
         r.events.len()

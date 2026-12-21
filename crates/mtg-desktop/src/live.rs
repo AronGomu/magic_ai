@@ -47,6 +47,8 @@ pub struct Update {
     pub payment_draft: Option<PaymentDraft>,
     pub error: Option<String>,
     pub saved: Option<PathBuf>,
+    /// Exact bytes of the last successfully published export.
+    pub saved_sha256: Option<[u8; 32]>,
 }
 /// A submitted partition belongs only to its actor until both submissions
 /// have committed. For a bot decision the human sees no prompt, so fail
@@ -125,6 +127,7 @@ impl Worker {
             payment_draft: None,
             error: None,
             saved: None,
+            saved_sha256: None,
         });
         update.sequence = snapshot.sequence;
         if snapshot.cancelled || snapshot.failure.is_some() {
@@ -191,6 +194,7 @@ pub(crate) fn child_session(
         None => Session::development(config, &definitions, controls)?,
     };
     let (mut inspect, mut query, mut error, mut saved) = (false, None, None, None);
+    let mut saved_sha256 = None;
     let mut payment_draft = None;
     let mut payment_origin: Option<(u64, Option<Prompt>)> = None;
     let (mut acknowledged, mut sequence) = (0, 0);
@@ -230,6 +234,7 @@ pub(crate) fn child_session(
                 payment_draft: payment_draft.clone(),
                 error: error.clone(),
                 saved: saved.clone(),
+                saved_sha256,
             }),
         })?;
         if let Some(request) = endpoint.receive(waiting)? {
@@ -299,8 +304,9 @@ pub(crate) fn child_session(
                     match session.recording() {
                         Some(recording) => matches::verify(recording, &definitions)
                             .and_then(|()| publish(&temporary, &destination, recording))
-                            .map(|()| {
+                            .map(|digest| {
                                 saved = Some(destination);
+                                saved_sha256 = Some(digest);
                             }),
                         None => Err("Only a completed, verified match can be saved".into()),
                     }
@@ -331,10 +337,12 @@ fn publish(
     temporary: &Path,
     destination: &Path,
     recording: &matches::MatchRecording,
-) -> Result<(), String> {
-    use std::io::Write;
+) -> Result<[u8; 32], String> {
+    use sha2::{Digest, Sha256};
+    use std::io::{Seek, Write};
     let file = std::fs::OpenOptions::new()
         .create_new(true)
+        .read(true)
         .write(true)
         .open(temporary)
         .map_err(|e| format!("Cannot create staged recording: {e}"))?;
@@ -342,7 +350,15 @@ fn publish(
     serde_json::to_writer(&mut writer, recording).map_err(|e| e.to_string())?;
     writer.flush().map_err(|e| e.to_string())?;
     writer.get_ref().sync_all().map_err(|e| e.to_string())?;
+    // Hash this same open file before publication. A later path replacement
+    // must not quietly substitute a different valid replay in local history.
+    let reader = writer.get_mut();
+    reader.rewind().map_err(|e| e.to_string())?;
+    let mut digest = Sha256::new();
+    std::io::copy(reader, &mut digest).map_err(|e| e.to_string())?;
     // Only a fully serialized, verified recording is linked. Never overwrite;
     // supervisor cleanup removes the staging link, never this destination.
-    std::fs::hard_link(temporary, destination).map_err(|e| format!("Cannot publish recording: {e}"))
+    std::fs::hard_link(temporary, destination)
+        .map_err(|e| format!("Cannot publish recording: {e}"))?;
+    Ok(digest.finalize().into())
 }
