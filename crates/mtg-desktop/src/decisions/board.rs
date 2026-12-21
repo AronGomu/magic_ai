@@ -44,7 +44,7 @@ impl Offers {
             Prompt::ModeCast { cast, .. } | Prompt::TargetedCast(cast) => Some(cast.spell),
             Prompt::Modal(p) => Some(p.spell),
             Prompt::DividedDamage(p) => Some(p.spell),
-            Prompt::TriggerTarget(p) => Some(p.ability.object),
+            Prompt::TriggerTarget(p) => ability_source(&p.ability.kind),
             Prompt::Equip(p) | Prompt::Fortify(p) => Some(p.source),
             Prompt::Activation(p) => Some(p.source),
             Prompt::ChannelActivation(p) => Some(p.source),
@@ -227,6 +227,14 @@ pub fn stack_targets(kind: &SpellKind) -> Vec<Target> {
         } => vec![*target],
         SpellKind::DividedCreatureDamage { assignments } => assignments
             .iter()
+            .map(|a| Target::Object(a.target))
+            .collect(),
+        SpellKind::TriggeredAbility { instructions, .. } => instructions
+            .iter()
+            .flat_map(|step| match step {
+                Instruction::DividedTriggerDamage { assignments } => assignments.as_slice(),
+                _ => &[],
+            })
             .map(|a| Target::Object(a.target))
             .collect(),
         SpellKind::ModalDamage { targets, .. } => targets.clone(),

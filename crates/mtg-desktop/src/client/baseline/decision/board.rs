@@ -149,7 +149,27 @@ fn stack_targets_use_the_stack_identity_without_naming_private_sources() {
         },
     };
     view.stack = vec![
-        ability(19, 5, "River Scout"),
+        Spell {
+            kind: SpellKind::TriggeredAbility {
+                source: ObjectId(5),
+                source_card: "River Scout".into(),
+                instructions: vec![Instruction::DividedTriggerDamage {
+                    assignments: vec![
+                        DamageAllocation {
+                            target: ObjectId(4),
+                            amount: 3,
+                        },
+                        DamageAllocation {
+                            target: ObjectId(5),
+                            amount: 1,
+                        },
+                    ],
+                }],
+            },
+            object: ObjectId(19),
+            controller: actor,
+            cost_choice: None,
+        },
         ability(20, 99, frames::HIDDEN),
     ];
     let (mut h, rx) = open(update, actor);
@@ -159,6 +179,7 @@ fn stack_targets_use_the_stack_identity_without_naming_private_sources() {
     assert!(a.bottom() < b.top());
     h.get_by_label("Ability from an unavailable source");
     h.get_by_label("Source · River Scout (#5)");
+    h.get_by_label("Target 2 · River Scout (#5)");
     report::inspect(&mut h, "stack privacy", [1100., 960.], None);
     capture(&mut h, "stack-target");
     pointer(&mut h, "› Choose target");
@@ -244,4 +265,31 @@ fn graveyard_offers_follow_priority_and_alternative_costs_require_explicit_selec
         );
         assert!(rx.try_recv().is_err());
     }
+}
+
+#[test]
+fn pending_trigger_points_from_the_visible_source_before_it_joins_the_stack() {
+    let actor = Player::One;
+    let mut update = frames::update(Case::Priority, actor);
+    update.frame.as_mut().unwrap().prompt = Some(Prompt::TriggerTarget(TriggerTargetPrompt {
+        actor,
+        ability: Spell {
+            object: ObjectId(19),
+            controller: actor,
+            cost_choice: None,
+            kind: SpellKind::PendingTargetedTrigger {
+                source: ObjectId(5),
+                source_card: "River Scout".into(),
+                effect: Effect::DamageCreature { amount: 2 },
+            },
+        },
+        targets: vec![Target::Object(ObjectId(4))],
+        minimum: 1,
+        divided_damage: None,
+    }));
+    let (mut h, rx) = open(update, actor);
+    click(&mut h, "Cliff Sentry");
+    h.get_by_label("1 · Target · River Scout (#5) › Cliff Sentry (#4)");
+    capture(&mut h, "trigger");
+    assert!(rx.try_recv().is_err());
 }
