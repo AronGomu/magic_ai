@@ -66,6 +66,8 @@ pub struct DeckDocument {
     #[serde(default)]
     pub order: Vec<String>,
     pub modified_ms: u64,
+    #[serde(default)]
+    pub trashed: bool,
 }
 
 impl DeckDocument {
@@ -82,6 +84,7 @@ impl DeckDocument {
             printings: BTreeMap::new(),
             order: Vec::new(),
             modified_ms: 0,
+            trashed: false,
         })
     }
 
@@ -91,6 +94,7 @@ impl DeckDocument {
             revision: 0,
             modified_ms: 0,
             title: format!("{} (copy)", self.title),
+            trashed: false,
             ..self.clone()
         })
     }
@@ -120,6 +124,9 @@ impl DeckDocument {
     /// catalog, plan and runtime validation still belongs to match setup.
     pub fn list(&self) -> Result<&Deck, Error> {
         self.validate()?;
+        if self.trashed {
+            return Err(Error::Invalid("Restore this deck from Trash first."));
+        }
         if self.unresolved.is_some() {
             return Err(Error::Invalid("Resolve the pending import first."));
         }

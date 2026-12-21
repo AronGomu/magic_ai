@@ -4,7 +4,12 @@ use egui_kittest::{
     Harness,
     kittest::{NodeT, Queryable},
 };
-use mtg_desktop::{client::ClientApp, live::State, ui::configure};
+use mtg_desktop::{
+    client::ClientApp,
+    deck_document::{DeckDocument, DeckStore},
+    live::State,
+    ui::configure,
+};
 use std::{
     path::PathBuf,
     sync::atomic::{AtomicUsize, Ordering},
@@ -12,10 +17,19 @@ use std::{
 };
 
 fn harness() -> Harness<'static, ClientApp> {
+    build(ClientApp::default())
+}
+fn isolated() -> (tempfile::TempDir, DeckStore, Harness<'static, ClientApp>) {
+    let dir = tempfile::tempdir().unwrap();
+    let store = DeckStore::open(dir.path().join("decks")).unwrap();
+    let h = build(ClientApp::with_deck_store(store.clone()));
+    (dir, store, h)
+}
+fn build(app: ClientApp) -> Harness<'static, ClientApp> {
     Harness::builder()
         .with_size([1100.0, 960.0])
         .with_context_setup(configure)
-        .build_ui_state(|ui, app: &mut ClientApp| app.show(ui), ClientApp::default())
+        .build_ui_state(|ui, app: &mut ClientApp| app.show(ui), app)
 }
 fn click(h: &mut Harness<'_, ClientApp>, label: &str) {
     h.get_by_label(label).click_accesskit();
@@ -199,33 +213,34 @@ fn catalog_admitted_snapshot_starts_through_the_same_native_session() {
 }
 
 #[test]
-fn shell_preserves_search_focus_and_file_edits_behind_modal() {
-    let mut h = harness();
+fn shell_preserves_search_focus_and_deck_edits_behind_modal() {
+    let (_dir, store, mut h) = isolated();
+    let mut deck = DeckDocument::new("Forests").unwrap();
+    deck.replace_text("60 Forest".into()).unwrap();
+    store.save(&mut deck).unwrap();
     h.run_steps(3);
     capture(&mut h, "home");
     h.get_by_label("Decks").click();
     h.run_steps(3);
-    text(&mut h, "Search deck files", "opponent");
+    text(&mut h, "Search decks", "forest");
     h.key_press(egui::Key::Enter);
     h.run_steps(2);
-    assert!(h.query_by_label("Edit Your deck").is_none());
-    let edit = "Edit Opponent deck";
-    h.get_by_label(edit).focus();
+    h.get_by_label("Edit Forests").focus();
     h.run_steps(2);
     h.key_press(egui::Key::Enter);
     h.run_steps(3);
-    text(&mut h, "Deck file path", "opponent.txt");
+    text(&mut h, "Deck title", "Village");
     click(&mut h, "Back");
     h.run_steps(2);
     h.get_by_label("Unsaved changes");
     h.key_press(egui::Key::Escape);
     h.run_steps(3);
     assert_eq!(
-        h.get_by_label("Deck file path")
+        h.get_by_label("Deck title")
             .accesskit_node()
             .value()
             .as_deref(),
-        Some("opponent.txt")
+        Some("Village")
     );
     click(&mut h, "Back");
     h.run_steps(2);
@@ -234,30 +249,20 @@ fn shell_preserves_search_focus_and_file_edits_behind_modal() {
     h.run_steps(2);
     click(&mut h, "Save");
     h.run_steps(2);
-    assert!(h.get_by_label(edit).is_focused());
-    h.get_by_label("opponent.txt");
-    assert!(h.query_by_label("Edit Your deck").is_none());
-    click(&mut h, edit);
-    text(&mut h, "Deck file path", "wrong.txt");
+    assert!(h.get_by_label("Edit Village").is_focused());
+    click(&mut h, "Edit Village");
+    text(&mut h, "Deck title", "Discarded");
     click(&mut h, "Back");
     h.run_steps(2);
     click(&mut h, "Discard");
-    h.get_by_label("opponent.txt");
-    click(&mut h, "Back");
-    click(&mut h, "Set up a match");
-    assert_eq!(
-        h.get_by_label("Opponent deck file")
-            .accesskit_node()
-            .value()
-            .as_deref(),
-        Some("opponent.txt")
-    );
+    h.get_by_label("Edit Village");
+    assert_eq!(store.load(&deck.id).unwrap().title, "Village");
     assert!(h.state().match_app().is_none());
 }
 
 #[test]
 fn navigation_and_back_never_start_a_match() {
-    let mut h = harness();
+    let (_dir, _store, mut h) = isolated();
     h.set_size(egui::vec2(800., 600.));
     h.run_steps(3);
     capture(&mut h, "home-compact");
@@ -299,10 +304,10 @@ fn discard_on_window_close_allows_the_follow_up_close_event() {
             .commands
             .contains(&egui::ViewportCommand::CancelClose)
     }
-    let mut h = harness();
+    let (_dir, _store, mut h) = isolated();
     click(&mut h, "Decks");
-    click(&mut h, "Edit Your deck");
-    text(&mut h, "Deck file path", "unsaved.txt");
+    click(&mut h, "New deck");
+    text(&mut h, "Deck title", "unsaved");
     assert!(close_is_blocked(&mut h));
     h.run_steps(3);
     h.get_by_label("Discard").click_accesskit();
@@ -313,4 +318,144 @@ fn discard_on_window_close_allows_the_follow_up_close_event() {
             .contains(&egui::ViewportCommand::Close)
     );
     assert!(!close_is_blocked(&mut h));
+}
+
+#[test]
+fn import_preview_edit_duplicate_and_restore_are_separate_operations() {
+    let (dir, store, mut h) = isolated();
+    h.set_size(egui::vec2(800., 600.));
+    click(&mut h, "Decks");
+    h.get_by_label("No saved decks yet");
+    click(&mut h, "Import deck");
+    let file = dir.path().join("list.txt");
+    text(&mut h, "Import file", file.to_str().unwrap());
+    click(&mut h, "Read file");
+    h.get_by_label_contains("Cannot read file");
+    std::fs::write(&file, "58 Forest\n2 Island\nSB: 10 Plains").unwrap();
+    click(&mut h, "Read file");
+    h.get_by_label("Preview · 60 main · 10 sideboard");
+    capture(&mut h, "preview");
+    assert!(store.scan().unwrap().documents.is_empty());
+    click(&mut h, "Apply");
+    text(&mut h, "Deck title", "Frontier");
+    text(&mut h, "Folder", "Testing");
+    click(&mut h, "Save");
+    let original = store.scan().unwrap().documents.remove(0);
+    assert_eq!(original.totals(), [60, 10]);
+    text(&mut h, "Search decks", "Plains");
+    click(&mut h, "Duplicate");
+    click(&mut h, "Edit Frontier (copy)");
+    text(&mut h, "Deck title", "Frontier");
+    text(&mut h, "Folder", "Workshop");
+    click(&mut h, "Save");
+    assert_eq!(h.query_all_by_label("Edit Frontier").count(), 2);
+    click(&mut h, "Folders");
+    capture(&mut h, "library");
+    text(&mut h, "Search decks", "Workshop");
+    click(&mut h, "Edit Frontier");
+    let saved = store
+        .scan()
+        .unwrap()
+        .documents
+        .into_iter()
+        .find(|d| d.id != original.id)
+        .unwrap();
+    let path = dir.path().join(format!("decks/{}.json", saved.id));
+    let before = std::fs::read(&path).unwrap();
+    click(&mut h, "Import or edit text");
+    text(&mut h, "List text", "1 Island\n2 Forest (SET) 44");
+    h.get_by_label_contains("line 2");
+    h.get_by_label("2 Forest (SET) 44");
+    click(&mut h, "Cancel");
+    h.get_by_label("60 main · 10 sideboard");
+    click(&mut h, "Export text");
+    let out = dir.path().join("new.txt");
+    text(&mut h, "New file path", out.to_str().unwrap());
+    click(&mut h, "Confirm export");
+    assert_eq!(std::fs::read_to_string(out).unwrap(), saved.deck.text());
+    click(&mut h, "Back");
+    assert_eq!(std::fs::read(&path).unwrap(), before);
+    click(&mut h, "Delete");
+    click(&mut h, "Move to Trash");
+    h.get_by_label("No matching decks");
+    click(&mut h, "Trash");
+    click(&mut h, "Restore");
+    let restored = store.load(&saved.id).unwrap();
+    assert_eq!(restored.folder, saved.folder);
+    assert!(!restored.trashed);
+    assert_eq!(original, store.load(&original.id).unwrap());
+    let mut again = build(ClientApp::with_deck_store(store));
+    click(&mut again, "Decks");
+    text(&mut again, "Search decks", "workshop");
+    click(&mut again, "Edit Frontier");
+    again.get_by_label("60 main · 10 sideboard");
+    assert!(again.state().match_app().is_none());
+}
+
+#[test]
+fn picker_is_bound_to_role_and_revision_and_cancel_keeps_both_choices() {
+    let (_dir, store, mut h) = isolated();
+    let mut mine = DeckDocument::new("Coast").unwrap();
+    mine.replace_text("60 Island".into()).unwrap();
+    let mut theirs = DeckDocument::new("Canopy").unwrap();
+    theirs.format_hint = "Modern".into();
+    theirs.replace_text("60 Forest".into()).unwrap();
+    store.save(&mut mine).unwrap();
+    store.save(&mut theirs).unwrap();
+    click(&mut h, "Set up a match");
+    click(&mut h, "Choose your deck");
+    assert!(h.query_by_label("Use Canopy").is_none());
+    click(&mut h, "Use Coast");
+    click(&mut h, "Choose opponent deck");
+    click(&mut h, "Show all formats");
+    h.get_by_label("Tagged Modern. Match format is Legacy.");
+    capture(&mut h, "picker");
+    theirs.title = "Woods".into();
+    store.save(&mut theirs).unwrap();
+    click(&mut h, "Use Canopy");
+    h.get_by_label_contains("saved deck changed");
+    click(&mut h, "Use Woods");
+    click(&mut h, "Choose opponent deck");
+    click(&mut h, "Back");
+    h.run_steps(2);
+    assert!(h.get_by_label("Choose opponent deck").is_focused());
+    h.get_by_label("Your deck · Coast · revision 1");
+    h.get_by_label("Opponent deck · Woods · revision 2");
+    click(&mut h, "Back");
+    click(&mut h, "Decks");
+    text(&mut h, "Search decks", "Woods");
+    click(&mut h, "Delete");
+    h.get_by_label("Opponent deck will be cleared.");
+    click(&mut h, "Move to Trash");
+    click(&mut h, "Back");
+    click(&mut h, "Set up a match");
+    h.get_by_label("Your deck · Coast · revision 1");
+    h.get_by_label("Opponent deck file");
+    assert!(h.state().match_app().is_none());
+}
+
+#[test]
+fn stale_editor_can_save_a_copy_without_overwriting_the_new_revision() {
+    let (_dir, store, mut h) = isolated();
+    let mut deck = DeckDocument::new("Village").unwrap();
+    store.save(&mut deck).unwrap();
+    click(&mut h, "Decks");
+    click(&mut h, "Edit Village");
+    text(&mut h, "Deck title", "Mine");
+    deck.title = "Other writer".into();
+    store.save(&mut deck).unwrap();
+    click(&mut h, "Save");
+    h.get_by_label_contains("saved deck changed");
+    click(&mut h, "Save a copy");
+    h.get_by_label("Edit Mine (copy)");
+    h.get_by_label("Edit Other writer");
+    assert_eq!(store.load(&deck.id).unwrap(), deck);
+    click(&mut h, "Manual");
+    h.query_all_by_label("Move down")
+        .next()
+        .unwrap()
+        .click_accesskit();
+    h.run_steps(3);
+    assert_eq!(store.order().unwrap()[0], deck.id);
+    assert_eq!(store.load(&deck.id).unwrap(), deck);
 }

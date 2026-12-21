@@ -15,14 +15,14 @@ technically rather than falling back to unkillable in-process engine work.
 
 ## Navigate the client
 
-Choose **Set up a match** to enter the file selector. **Decks** edits the two
-file paths for this setup. Saving a path leaves the deck file unchanged.
+Choose **Set up a match** to select decks for each role. **Decks** opens
+the [local library](DECK_DOCUMENTS.md#using-the-library).
 **Open replay** opens the verified viewer and **Settings** adjusts the display
 scale for the current session. Returning from a detail screen restores the
 originating control. Use Tab and Shift+Tab to move between controls and Enter
 on a focused button to activate it.
 
-**Back** or Escape returns to the previous screen. A pending file edit offers
+**Back** or Escape returns to the previous screen. An unsaved deck offers
 Save, Discard and Stay. Escape on a dialog dismisses that dialog. Leaving setup
 drops pending validation results. No game starts while navigating these screens.
 
@@ -33,7 +33,9 @@ play-admission catalog and an optional bot sideboard plan. Choose your seat and 
 reproducible unsigned 64-bit seed. Relative paths use the process's working
 directory. Text import supports MTGO/Goldfish quantity/name rows, `SB:` rows,
 `Sideboard` sections and a blank separator after main-deck cards. Deck files are
-edited externally; this is not a graphical deck builder.
+left unchanged when imported. Pick a saved library revision independently for
+each role. In this build, library selection is a preview. Export to text and
+choose **Use file** for file-based admission.
 
 **Load and validate** reads files on a worker, parses both decks, checks catalog
 admission, validates every bot sideboard exchange against the registered pool,
