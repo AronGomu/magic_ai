@@ -2,7 +2,7 @@
 
 `mtg-play` is a Linux human-versus-bot client using the same
 `mtg_runner::session::Session`, compiled policy and match configuration as headless
-play. Start without arguments to select inputs:
+play. Start without arguments to open Home.
 
 ```sh
 cargo build -p mtg-desktop --features gui --bins
@@ -12,6 +12,19 @@ cargo run -p mtg-desktop --features gui --bin mtg-play
 The client requires the matching headless `mtg-desktop-worker` beside its GUI
 executables. Build/package them together. Missing or incompatible workers fail
 technically rather than falling back to unkillable in-process engine work.
+
+## Navigate the client
+
+Choose **Set up a match** to enter the file selector. **Decks** edits the two
+file paths for this setup. Saving a path leaves the deck file unchanged.
+**Open replay** opens the verified viewer and **Settings** adjusts the display
+scale for the current session. Returning from a detail screen restores the
+originating control. Use Tab and Shift+Tab to move between controls and Enter
+on a focused button to activate it.
+
+**Back** or Escape returns to the previous screen. A pending file edit offers
+Save, Discard and Stay. Escape on a dialog dismisses that dialog. Leaving setup
+drops pending validation results. No game starts while navigating these screens.
 
 ## Select and review inputs
 
@@ -67,7 +80,8 @@ cargo run -p mtg-desktop --features gui --bin mtg-play -- --development fixtures
 ```
 
 The last argument selects the human seat. The other seat runs the configured
-compiled bot. **Choose another match** cancels the child session, immediately clears old
+compiled bot. **Choose another match** asks before leaving. **End session**
+cancels the child session, immediately clears old
 choices, waits for termination/reaping (with a bounded UI navigation grace
 period), and returns to selection. Save a completed match before returning;
 sessions are not kept in memory after return. Fresh sessions do not depend on a
