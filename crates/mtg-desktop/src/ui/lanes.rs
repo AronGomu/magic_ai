@@ -338,9 +338,8 @@ impl Board<'_> {
             );
         }
         if response.clicked() {
+            state.open(Drawer::Info(Detail::Card), response.id);
             state.selected = Some(object.id);
-            state.drawer = Some(Drawer::Info(Detail::Card));
-            state.opener = Some(response.id);
             ui.ctx().request_repaint();
         }
         response

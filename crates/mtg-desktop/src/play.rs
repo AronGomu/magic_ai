@@ -4,7 +4,7 @@ use crate::{
     live::{Command, State, Update, Worker},
     ui::{
         ReplayApp,
-        board::{Board, BoardState, Regions},
+        board::{Board, BoardState, History, Regions},
     },
 };
 use eframe::egui::{self, Color32, Ui};
@@ -42,6 +42,7 @@ pub struct PlayApp {
     decision: decision::Decision,
     editing_text: bool,
     board: BoardState,
+    history: History,
     error: Option<String>,
     output: String,
     replay: Option<ReplayApp>,
@@ -74,7 +75,10 @@ impl PlayApp {
         app
     }
     fn from_update(source: Source, update: Update, human: Player, development: bool) -> Self {
+        let mut history = History::default();
+        history.live(human, None, update.frame.as_ref(), update.sequence > 1);
         Self {
+            history,
             source,
             update,
             definitions: mtg_cards::turn_scenario_definitions(),
@@ -112,6 +116,7 @@ impl PlayApp {
         self.cancelling = true;
         self.inspect = false;
         self.board = Default::default();
+        self.history = History::default();
         self.pending = None;
         self.decision = Default::default();
         self.editing_text = false;
@@ -173,14 +178,18 @@ impl PlayApp {
         let completed = self
             .pending
             .take_if(|p| stopped || update.acknowledged >= p.serial);
-        if stopped
-            || before.map(|f| f.revision) != after.map(|f| f.revision)
-            || before.map(|f| f.match_view.actor) != after.map(|f| f.match_view.actor)
-        {
+        let skipped = update.sequence > self.update.sequence.saturating_add(1);
+        if stopped || self.cancelling {
             self.board = Default::default();
-        }
-        if stopped {
+            self.history = Default::default();
             self.inspect = false;
+        } else {
+            let same_game = self.history.live(self.human, before, after, skipped);
+            if !same_game {
+                self.board = Default::default();
+            } else if before.map(|f| f.revision) != after.map(|f| f.revision) {
+                self.board.advance();
+            }
         }
         self.decision.update(
             &self.update,
@@ -349,14 +358,20 @@ impl PlayApp {
                     .update
                     .inspection
                     .as_ref()
-                    .filter(|_| self.inspect)
+                    .filter(|other| {
+                        self.inspect
+                            && other.revision == frame.revision
+                            && other.match_view.completed_games == frame.match_view.completed_games
+                    })
                     .and_then(|other| other.game.as_ref())
+                    .filter(|v| v.state.actor == self.human.opponent())
                     .map(|v| v.state.own_hand.as_slice());
                 let offers = (!self.is_busy()
                     && decision::active(&self.update, self.human).is_some())
                 .then(|| self.decision.offers());
                 let board =
-                    Board::live(&frame, view, self.update.query.as_ref(), inspected, offers);
+                    Board::live(&frame, view, self.update.query.as_ref(), inspected, offers)
+                        .with_history(&self.history);
                 board.show(ui, &regions, &mut self.board, &self.definitions);
                 if let Some(index) = self.board.take_choice()
                     && let Some(command) = self.decision.choose(index, frame.revision)

@@ -358,3 +358,45 @@ fn recording_path_loads_asynchronously_and_rejects_incompatible_files() {
     capture(&mut h, "incompatible");
     std::fs::remove_file(path).unwrap();
 }
+
+#[test]
+fn log_follows_perspective_and_never_looks_past_a_rewind() {
+    let case: Case =
+        serde_json::from_str(include_str!("../../../fixtures/delver/replay.json")).unwrap();
+    let defs = mtg_cards::turn_scenario_definitions();
+    let mut replay = Replay::game(rules::execute(&case, &defs).unwrap(), &defs).unwrap();
+    replay.seek(4).unwrap();
+    let mut h = harness(replay, [1100., 800.]);
+    h.run_steps(3);
+    for seat in ["Player 1", "Player 2"] {
+        h.get_by_role_and_label(Role::Button, seat)
+            .click_accesskit();
+        h.run_steps(3);
+        h.get_by_label("Log").click_accesskit();
+        h.run_steps(3);
+        h.get_by_label(&format!("Game 1 · {seat} · Newest first"));
+        h.get_by_label("Revealed · Preordain");
+        h.get_by_label("Search log").focus();
+        h.run_steps(2);
+        h.get_by_label("Search log").type_text("preordain");
+        h.run_steps(2);
+        for key in [egui::Key::ArrowLeft, egui::Key::Home] {
+            h.key_press(key);
+            h.run_steps(2);
+            assert_eq!(h.state().replay().unwrap().cursor(), 4);
+        }
+        h.get_by_label("Previous").click_accesskit();
+        h.run_steps(3);
+        assert_eq!(h.state().replay().unwrap().cursor(), 3);
+        h.get_by_label("Log").click_accesskit();
+        h.run_steps(3);
+        assert!(h.query_by_label_contains("Preordain").is_none());
+        assert!(h.query_by_label_contains("Checkpoint 4").is_none());
+        h.get_by_label("Reveals").click_accesskit();
+        h.run_steps(3);
+        h.get_by_label("No visible changes match these filters.");
+        h.get_by_label("Next").click_accesskit();
+        h.run_steps(3);
+        assert_eq!(h.state().replay().unwrap().cursor(), 4);
+    }
+}

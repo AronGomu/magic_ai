@@ -216,3 +216,34 @@ fn human_choice_cancellation_clears_input_and_new_session_uses_its_own_revision(
     assert!(fresh.query.is_none());
     next.join().unwrap();
 }
+
+#[test]
+fn inspecting_every_revision_preserves_both_bots_prompts_and_recording_bytes() {
+    use mtg_runner::session::Session;
+    let definitions = mtg_cards::turn_scenario_definitions();
+    let start = || Session::development(config(), &definitions, [Control::Bot; 2]).unwrap();
+    let (mut reference, mut inspected) = (start(), start());
+    let mut decisions = [0; 2];
+    for _ in 0..20000 {
+        // The extra projection uses the same API as the worker's inspection path.
+        let views = inspected.inspect().unwrap();
+        assert_eq!(reference.status(), inspected.status());
+        match reference.status() {
+            Status::Decision { actor, .. } => {
+                let plain = reference.observe(actor).unwrap();
+                assert!(plain.prompt.is_some());
+                assert_eq!(plain, views[actor.index()]);
+                assert_eq!(plain, inspected.observe(actor).unwrap());
+                decisions[actor.index()] += 1;
+            }
+            Status::Finished(_) => break,
+            Status::Failed(error) => panic!("{error}"),
+            Status::Transition => {}
+        }
+        reference.advance().unwrap();
+        inspected.advance().unwrap();
+    }
+    assert!(decisions.into_iter().all(|n| n > 0));
+    let bytes = |s: &Session<'_>| serde_json::to_vec(s.recording().expect("finished")).unwrap();
+    assert_eq!(bytes(&reference), bytes(&inspected));
+}

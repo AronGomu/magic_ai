@@ -380,6 +380,33 @@ impl Replay {
         };
         Some(&self.game_record(number).checkpoints[checkpoint].observations[actor.index()])
     }
+    /// One perspective, one game, and only decisions already applied at the cursor.
+    /// No access to inspection or the next recorded choice.
+    #[cfg(feature = "gui")]
+    pub(crate) fn recent_observations(
+        &self,
+        limit: usize,
+    ) -> impl Iterator<Item = (usize, &View, Option<DecisionContext<'_, Action>>)> {
+        let game = match self.timeline[self.cursor] {
+            Position::Game { number, checkpoint } => Some((self.game_record(number), checkpoint)),
+            Position::Match { .. } => None,
+        };
+        let viewer = self.perspective;
+        game.into_iter().flat_map(move |(game, end)| {
+            ((end + 1).saturating_sub(limit)..=end).map(move |i| {
+                let previous = i.checked_sub(1).map(|d| {
+                    let decision = &game.case.decisions[d];
+                    context(decision.actor, &decision.action, viewer)
+                });
+                (
+                    i,
+                    &game.checkpoints[i].observations[viewer.index()],
+                    previous,
+                )
+            })
+        })
+    }
+
     pub fn match_observation(&self, actor: Player) -> Option<&match_play::View> {
         let Position::Match { applied_events } = self.timeline[self.cursor] else {
             return None;
