@@ -1,6 +1,6 @@
 use super::*;
 
-fn pointer(h: &mut Screen, label: &str) {
+pub(super) fn pointer(h: &mut Screen, label: &str) {
     h.get_by_role_and_label(Role::Button, label).click();
     h.run_steps(4);
 }

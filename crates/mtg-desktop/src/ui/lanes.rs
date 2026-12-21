@@ -191,19 +191,36 @@ impl Board<'_> {
         state: &mut BoardState,
         defs: &Definitions,
     ) {
+        let mut focus = None;
         egui::ScrollArea::horizontal()
             .id_salt(salt)
             .auto_shrink([false, true])
             .show(ui, |ui| {
                 ui.horizontal_top(|ui| {
                     for object in cards {
-                        self.card(ui, object, state, defs);
+                        let response = self.card(ui, object, state, defs);
+                        if response.gained_focus() {
+                            response
+                                .scroll_to_me_animation(None, egui::style::ScrollAnimation::none());
+                            focus = Some(response.rect);
+                        }
                     }
                 });
             });
+        // The horizontal ScrollArea consumes both axes. Repeat the request
+        // for its vertical parent after the row has finished.
+        if let Some(rect) = focus {
+            ui.scroll_to_rect_animation(rect, None, egui::style::ScrollAnimation::none());
+        }
     }
 
-    fn card(&self, ui: &mut Ui, object: &PublicObject, state: &mut BoardState, defs: &Definitions) {
+    fn card(
+        &self,
+        ui: &mut Ui,
+        object: &PublicObject,
+        state: &mut BoardState,
+        defs: &Definitions,
+    ) -> egui::Response {
         let stats = self.view.creatures.iter().find(|c| c.object == object.id);
         let mut label = object.card.clone();
         if object.token {
@@ -312,9 +329,6 @@ impl Board<'_> {
             rect.top() + 3.,
             egui::Stroke::new(2., accent),
         );
-        if response.gained_focus() {
-            response.scroll_to_me_animation(None, egui::style::ScrollAnimation::none());
-        }
         if response.has_focus() || selected {
             ui.painter().rect_stroke(
                 rect,
@@ -329,5 +343,6 @@ impl Board<'_> {
             state.opener = Some(response.id);
             ui.ctx().request_repaint();
         }
+        response
     }
 }

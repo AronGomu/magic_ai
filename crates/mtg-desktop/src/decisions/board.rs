@@ -29,6 +29,7 @@ pub(super) enum Group {
 }
 
 pub(super) enum Edit {
+    Combat(combat::Change),
     Loyalty(ObjectId, usize),
     Toggle(ObjectId, Group),
     Intent(Box<Intent>),
@@ -141,6 +142,7 @@ impl Form {
         match edit {
             Edit::Intent(intent) => return Some(*intent),
             Edit::Target => self.target = Some(on),
+            Edit::Combat(change) => self.combat.apply(change),
             Edit::Loyalty(source, ability) => {
                 self.loyalty_choices.get_mut(&(source, ability))?.1 = Some(on)
             }

@@ -54,6 +54,10 @@ enum Drawer {
 }
 
 impl BoardState {
+    pub(crate) fn drawer_open(&self) -> bool {
+        self.drawer.is_some()
+    }
+
     pub(crate) fn dismiss(&mut self) -> bool {
         if self.drawer.take().is_none() {
             return false;
@@ -382,8 +386,10 @@ impl Board<'_> {
             && data.player_counters[i].is_empty();
         scroll(ui, "seat", |ui| {
             ui.horizontal_wrapped(|ui| {
-                let label = ui.strong(player(seat));
-                state.anchor(ui, Target::Player(seat), label.rect);
+                let right = ui.available_rect_before_wrap().right();
+                let mut header = ui.strong(player(seat)).rect;
+                header.max.x = right;
+                state.anchor(ui, Target::Player(seat), header);
                 ui.label(
                     RichText::new(format!("{} life", data.life[i]))
                         .color(if own { MINT } else { ACCENT })

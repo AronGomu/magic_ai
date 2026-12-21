@@ -6,6 +6,7 @@ use mtg_core::{ObjectId, game::*};
 use mtg_runner::session::{Prompt, Query, Response, Status};
 
 mod board;
+mod combat;
 
 type Screen = Harness<'static, ClientApp>;
 
