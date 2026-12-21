@@ -358,9 +358,12 @@ impl Transfer {
                     ui.colored_label(Color32::LIGHT_RED, error);
                 }
                 let label = ui.label("List text");
+                // Fit the seven requested rows plus the input frame at large text sizes.
+                let height = (8. * ui.text_style_height(&egui::TextStyle::Body)).max(172.);
                 let changed = egui::ScrollArea::vertical()
                     .id_salt("import-text")
-                    .max_height(172.)
+                    .min_scrolled_height(height)
+                    .max_height(height)
                     .show(ui, |ui| {
                         ui.add(
                             egui::TextEdit::multiline(raw)
