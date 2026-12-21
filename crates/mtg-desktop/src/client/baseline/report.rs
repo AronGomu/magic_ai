@@ -23,7 +23,7 @@ fn painted(shape: &Shape, clip: Rect, output: &mut Vec<Value>) {
     }
 }
 
-pub fn inspect(h: &mut Harness<'_>, name: &str, size: [f32; 2], dir: Option<&Path>) {
+pub fn inspect<T>(h: &mut Harness<'_, T>, name: &str, size: [f32; 2], dir: Option<&Path>) {
     let viewport = Rect::from_min_size(Pos2::ZERO, Vec2::from(size));
     let mut paint = vec![];
     for shape in &h.output().shapes {

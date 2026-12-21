@@ -6,7 +6,9 @@ use mtg_policy::match_play;
 use mtg_runner::session::{Frame, Prompt, Query, Response};
 use std::collections::{BTreeMap, BTreeSet};
 
+pub mod board;
 mod questions;
+use board::{Edit, Group, Offers};
 
 fn count_input<N: egui::emath::Numeric>(
     ui: &mut Ui,
@@ -109,6 +111,7 @@ impl CastForm {
 
 #[derive(Default)]
 pub struct Form {
+    board: Offers,
     replacement: Option<ReplacementId>,
     shield_amounts: Vec<u32>,
     card_name: String,
@@ -155,9 +158,14 @@ fn public_and_hand_names(frame: &Frame) -> BTreeMap<ObjectId, String> {
             result.insert(o.id, o.card.clone());
         }
         for s in &game.stack {
-            result
-                .entry(s.object)
-                .or_insert_with(|| format!("{} (#{})", spell_name(s), s.object.0));
+            result.entry(s.object).or_insert_with(|| {
+                let name = if board::departed(game, &s.kind) {
+                    "Ability from an unavailable source".to_owned()
+                } else {
+                    spell_name(s)
+                };
+                format!("{name} (#{})", s.object.0)
+            });
         }
     }
     result
@@ -187,7 +195,16 @@ fn names(frame: &Frame, prompt: &Prompt) -> BTreeMap<ObjectId, String> {
     }
     if let Prompt::Triggers(p) = prompt {
         for s in &p.abilities {
-            result.insert(s.object, spell_name(s));
+            let name = if frame
+                .game
+                .as_ref()
+                .is_some_and(|view| board::departed(view, &s.kind))
+            {
+                "Ability from an unavailable source".into()
+            } else {
+                spell_name(s)
+            };
+            result.insert(s.object, name);
         }
     }
     if let (Prompt::Resolution(ResolutionPrompt::Amass { armies, .. }), Some(game)) =
@@ -279,6 +296,17 @@ fn damage_label(names: &BTreeMap<ObjectId, String>, damage: &DamageEvent) -> Str
 }
 fn target(
     ui: &mut Ui,
+    board: &mut Offers,
+    chosen: &mut Option<Target>,
+    targets: &[Target],
+    names: &BTreeMap<ObjectId, String>,
+) {
+    target_buttons(ui, chosen, targets, names);
+    board.targets(targets, *chosen);
+}
+
+fn target_buttons(
+    ui: &mut Ui,
     chosen: &mut Option<Target>,
     targets: &[Target],
     names: &BTreeMap<ObjectId, String>,
@@ -292,6 +320,8 @@ fn target(
 }
 fn select_mode_targets(
     ui: &mut Ui,
+    board: &mut Offers,
+    mode: Option<usize>,
     selected: &mut Vec<Target>,
     candidates: &[Target],
     count: TargetCount,
@@ -319,6 +349,25 @@ fn select_mode_targets(
                 selected.retain(|&t| t != target);
             }
         }
+    }
+    for &t in candidates {
+        let checked = selected.contains(&t);
+        if checked || selected.len() < count.maximum {
+            let action = if checked {
+                "Remove target"
+            } else {
+                "Choose target"
+            };
+            let label =
+                mode.map_or_else(|| action.into(), |i| format!("{action} for mode {}", i + 1));
+            board.add(t, label, Edit::Mode(mode));
+        }
+    }
+    for &t in selected.iter() {
+        board.link(
+            t,
+            mode.map_or_else(|| "Target".into(), |i| format!("Mode {}", i + 1)),
+        );
     }
     ui.small(format!(
         "Targets selected · {} / {}",
@@ -521,9 +570,25 @@ impl Form {
                 );
             });
         }
-        cost.validate_mana_payment(self.payment, available)
-            .is_ok()
-            .then_some(self.payment)
+        let required = u32::from(cost.generic)
+            + cost
+                .required
+                .iter()
+                .chain(&cost.hybrid)
+                .copied()
+                .map(u32::from)
+                .sum::<u32>();
+        let allocated = self.payment.into_iter().map(u32::from).sum::<u32>();
+        let valid = cost.validate_mana_payment(self.payment, available).is_ok();
+        ui.label(format!("Required {required} · Allocated {allocated}"));
+        if allocated < required {
+            ui.label(format!("{} mana outstanding", required - allocated));
+        } else if allocated > required {
+            ui.label(format!("Remove {} excess mana", allocated - required));
+        } else if !valid {
+            ui.label("Use the required colors from the eligible pool.");
+        }
+        valid.then_some(self.payment)
     }
 
     fn discard_or_life(
@@ -590,6 +655,15 @@ impl Form {
             let alternative = alternative?;
             let mut select = |ui: &mut Ui, candidates: &[ObjectId]| {
                 for id in candidates {
+                    let kind = match alternative {
+                        AlternativePrompt::Sneak { .. } | AlternativePrompt::ReturnLand { .. } => {
+                            "Return for this cost"
+                        }
+                        AlternativePrompt::ExileCard { .. } => "Exile for this cost",
+                        _ => "Sacrifice for this cost",
+                    };
+                    self.board
+                        .add(Target::Object(*id), kind, Edit::Alternative(*id));
                     ui.push_id(id.0, |ui| {
                         let card = name(names, *id);
                         let label = if matches!(alternative, AlternativePrompt::Sneak { .. }) {
@@ -600,7 +674,9 @@ impl Form {
                         ui.radio_value(&mut self.alternative, Some(*id), label)
                     });
                 }
-                self.alternative.filter(|id| candidates.contains(id))
+                let id = self.alternative.filter(|id| candidates.contains(id))?;
+                self.board.link(Target::Object(id), "Alternative cost");
+                Some(id)
             };
             let alternative = match alternative {
                 AlternativePrompt::ExileCard { life, candidates } => {
@@ -654,7 +730,14 @@ impl Form {
                     ));
                     self.sacrifice_lands
                         .retain(|land| candidates.contains(land));
-                    self::select(ui, &mut self.sacrifice_lands, candidates, names);
+                    select_up_to(ui, &mut self.sacrifice_lands, candidates, names, *count);
+                    for &id in candidates {
+                        let checked = self.sacrifice_lands.contains(&id);
+                        if checked || self.sacrifice_lands.len() < *count {
+                            self.board
+                                .toggle(id, Group::Lands, checked, "Sacrifice for this cost");
+                        }
+                    }
                     if self.sacrifice_lands.len() != *count {
                         return None;
                     }
@@ -743,6 +826,7 @@ impl Form {
         announcement: &Action,
         staged: &[ManaUse],
     ) -> Option<Intent> {
+        self.board = Offers::default();
         let names = public_and_hand_names(frame);
         let displayed = match announcement {
             Action::Resolve {
@@ -766,9 +850,11 @@ impl Form {
         let heading = match displayed {
             Action::CastSplit { half, .. } => format!("Fund the cast of {half}"),
             Action::CastKicked { spell, .. } => {
+                self.board.source = Some(*spell);
                 format!("Fund the kicked cast of {}", name(&names, *spell))
             }
             Action::CastCreatureWithEscape { spell, .. } => {
+                self.board.source = Some(*spell);
                 format!("Pay the escape cost for {}", name(&names, *spell))
             }
             Action::CastCreature { spell, .. }
@@ -787,16 +873,21 @@ impl Form {
             | Action::CastTiered { spell, .. }
             | Action::CastReplicate { spell, .. }
             | Action::CastDividedDamage { spell, .. } => {
+                self.board.source = Some(*spell);
                 let title = prompt
                     .adventure
                     .clone()
                     .unwrap_or_else(|| name(&names, *spell));
                 format!("Fund the cast of {title}")
             }
-            Action::Equip { target, .. } => {
+            Action::Equip { source, target, .. } => {
+                self.board.source = Some(*source);
+                self.board.link(Target::Object(*target), "Target");
                 format!("Fund Equip targeting {}", name(&names, *target))
             }
-            Action::Fortify { target, .. } => {
+            Action::Fortify { source, target, .. } => {
+                self.board.source = Some(*source);
+                self.board.link(Target::Object(*target), "Target");
                 format!("Fund Fortify targeting {}", name(&names, *target))
             }
             Action::GainClassLevel { source, .. } => {
@@ -811,9 +902,14 @@ impl Form {
                 format!("Fund the ability of {}", name(&names, *source))
             }
             Action::ActivateChannel { source, .. } => {
+                self.board.source = Some(*source);
                 format!("Fund Channel for {}", name(&names, *source))
             }
-            Action::ActivateNinjutsu { source, .. } => {
+            Action::ActivateNinjutsu {
+                source, attacker, ..
+            } => {
+                self.board.source = Some(*source);
+                self.board.link(Target::Object(*attacker), "Return to hand");
                 format!("Fund Ninjutsu for {}", name(&names, *source))
             }
             Action::ResolveSiege { .. } => "Fund the transformed cast".into(),
@@ -823,6 +919,22 @@ impl Form {
             _ => "Fund payment".into(),
         };
         ui.heading(heading);
+        ui.small("Preview only. Confirm payment to commit the action and its mana abilities.");
+        if let Some(v) = &frame.game {
+            let restricted = v.noncreature_spell_mana[prompt.actor.index()];
+            if restricted != [0; 6] {
+                ui.label(format!(
+                    "Noncreature spells only · W {} U {} B {} R {} G {} C {}",
+                    restricted[0],
+                    restricted[1],
+                    restricted[2],
+                    restricted[3],
+                    restricted[4],
+                    restricted[5]
+                ));
+                ui.small("Only mana eligible for this action appears in the allocation below.");
+            }
+        }
         match displayed {
             Action::Cast { target, .. }
             | Action::CastPaid { target, .. }
@@ -835,15 +947,19 @@ impl Form {
                 target: Some(target),
                 ..
             } => {
+                self.board.link(*target, "Target");
                 ui.label(format!("Target: {}", target_name(&names, *target)));
             }
             Action::CastDividedDamage { assignments, .. } => {
                 for a in assignments {
+                    self.board
+                        .link(Target::Object(a.target), format!("{} damage", a.amount));
                     ui.label(format!("{} damage to {}", a.amount, name(&names, a.target)));
                 }
             }
             Action::CastModeWithTargets { targets, .. } => {
                 for &target in targets {
+                    self.board.link(target, "Target");
                     ui.label(format!("Target: {}", target_label(&names, target)));
                 }
             }
@@ -851,6 +967,7 @@ impl Form {
                 for mode in modes {
                     ui.label(format!("Mode {}", mode.index + 1));
                     for &target in &mode.targets {
+                        self.board.link(target, "Target");
                         ui.label(format!("Target: {}", target_label(&names, target)));
                     }
                 }
@@ -1012,21 +1129,22 @@ impl Form {
         }
         for source in &prompt.mana_sources {
             for &mana in &source.choices {
-                if ui
-                    .button(format!(
-                        "{} (#{}): {}",
-                        name(&names, source.source),
-                        source.source.0,
-                        mana_label(source, mana),
-                    ))
-                    .clicked()
+                let mut abilities = staged.to_vec();
+                abilities.push(ManaUse {
+                    source: source.source,
+                    mana,
+                });
+                let label = format!(
+                    "{} (#{}): {}",
+                    name(&names, source.source),
+                    source.source.0,
+                    mana_label(source, mana)
+                );
+                if let Some(intent) = self
+                    .board
+                    .action(ui, source.source, label, query(abilities))
                 {
-                    let mut abilities = staged.to_vec();
-                    abilities.push(ManaUse {
-                        source: source.source,
-                        mana,
-                    });
-                    return Some(query(abilities));
+                    return Some(intent);
                 }
             }
         }
@@ -1043,6 +1161,10 @@ impl Form {
                 let id = candidate.object;
                 let mut checked = self.selected.contains(&id);
                 let enabled = checked || self.selected.len() < usize::from(cost.generic);
+                if enabled {
+                    self.board
+                        .toggle(id, Group::Selected, checked, "Exile for delve");
+                }
                 let kind = if candidate.instant_or_sorcery {
                     " · instant or sorcery"
                 } else {
@@ -1075,6 +1197,8 @@ impl Form {
             for candidate in &convoke.candidates {
                 let id = candidate.creature;
                 let mut checked = self.convoking.contains(&id);
+                self.board
+                    .toggle(id, Group::Convoke, checked, "Tap for convoke");
                 let colors = if candidate.colors.is_empty() {
                     "colorless".into()
                 } else {
@@ -1131,6 +1255,8 @@ impl Form {
                     .join(", ");
                 let label = format!("{} (#{}) · {types}", card.card, id.0);
                 let mut checked = self.selected.contains(&id);
+                self.board
+                    .toggle(id, Group::Selected, checked, "Exile for escape");
                 if ui
                     .push_id(("escape", id.0), |ui| ui.checkbox(&mut checked, label))
                     .inner
@@ -1203,13 +1329,28 @@ impl Form {
             ui.horizontal_wrapped(|ui| {
                 count_input(ui, name(names, id), n, u32::from(total));
             });
+            if *n < u32::from(total) {
+                self.board.add(
+                    Target::Object(id),
+                    "Assign one more damage",
+                    Edit::Damage(id, *n + 1),
+                );
+            }
             if *n > 0 {
+                self.board.link(Target::Object(id), format!("{n} damage"));
+                self.board.add(
+                    Target::Object(id),
+                    "Remove one damage",
+                    Edit::Damage(id, *n - 1),
+                );
                 assignments.push(DamageAllocation {
                     target: id,
                     amount: *n as u16,
                 });
             }
         }
+        let assigned = assignments.iter().map(|a| u32::from(a.amount)).sum::<u32>();
+        ui.label(format!("Assigned {assigned} / {total} damage"));
         assignments
     }
 
@@ -1221,6 +1362,7 @@ impl Form {
         cast_form: CastForm,
         definitions: Option<&Definitions>,
     ) -> Option<Intent> {
+        self.board = Offers::for_prompt(prompt);
         let names = names(frame, prompt);
         match prompt {
             Prompt::Match(match_play::Prompt::ChooseStarter { actor }) => {
@@ -1301,7 +1443,12 @@ impl Form {
                     let description = chosen.map_or(description.clone(), |target| {
                         format!("{description} targeting {}", target_name(&names, target))
                     });
-                    if let Some(intent) = submit(ui, &description, Some(action.clone())) {
+                    if let Some(intent) = self.board.action(
+                        ui,
+                        *source,
+                        description,
+                        Intent::Submit(Response::Game(action.clone())),
+                    ) {
                         return Some(intent);
                     }
                 }
@@ -1317,7 +1464,26 @@ impl Form {
                             ));
                             *x = (*x).min(option.maximum_x);
                             count_input(ui, "Choose X", x, option.maximum_x);
-                            target(ui, chosen, &option.targets, &names);
+                            target_buttons(ui, chosen, &option.targets, &names);
+                            let label = format!(
+                                "{} ability {}",
+                                name(&names, option.source),
+                                option.ability + 1
+                            );
+                            for &candidate in &option.targets {
+                                self.board.add(
+                                    candidate,
+                                    format!("Target for {label}"),
+                                    Edit::Loyalty(option.source, option.ability),
+                                );
+                            }
+                            if let Some(to) = chosen.filter(|t| option.targets.contains(t)) {
+                                self.board.links.push(board::Link {
+                                    from: Target::Object(option.source),
+                                    to,
+                                    label,
+                                });
+                            }
                             submit(
                                 ui,
                                 "Activate loyalty ability",
@@ -1347,41 +1513,47 @@ impl Form {
                         .get(id)
                         .cloned()
                         .unwrap_or_else(|| name(&names, *id));
-                    if let Some(intent) = submit(
+                    if let Some(intent) = self.board.action(
                         ui,
-                        &format!("Play {face}"),
-                        Some(Action::PlayLand { land: *id }),
+                        *id,
+                        format!("Play {face}"),
+                        Intent::Submit(Response::Game(Action::PlayLand { land: *id })),
                     ) {
                         return Some(intent);
                     }
                 }
                 for id in &p.fetch_sources {
-                    if let Some(intent) = submit(
+                    if let Some(intent) = self.board.action(
                         ui,
-                        &format!("Sacrifice {} to search", name(&names, *id)),
-                        Some(Action::ActivateFetch { source: *id }),
+                        *id,
+                        format!("Sacrifice {} to search", name(&names, *id)),
+                        Intent::Submit(Response::Game(Action::ActivateFetch { source: *id })),
                     ) {
                         return Some(intent);
                     }
                 }
                 for option in &p.artifact_return_sources {
                     let label = format!("Return creatures with {}", name(&names, option.source));
-                    if ui
-                        .push_id(("artifact return", option.source.0), |ui| ui.button(label))
+                    let intent = Intent::Query(Query::ArtifactReturn(option.source));
+                    if let Some(intent) = ui
+                        .push_id(("artifact return", option.source.0), |ui| {
+                            self.board.action(ui, option.source, label, intent)
+                        })
                         .inner
-                        .clicked()
                     {
-                        return Some(Intent::Query(Query::ArtifactReturn(option.source)));
+                        return Some(intent);
                     }
                 }
                 for option in &p.graveyard_exile_sources {
                     let label = format!("Exile cards with {}", name(&names, option.source));
-                    if ui
-                        .push_id(("graveyard exile", option.source.0), |ui| ui.button(label))
+                    let intent = Intent::Query(Query::ArtifactActivation(option.source));
+                    if let Some(intent) = ui
+                        .push_id(("graveyard exile", option.source.0), |ui| {
+                            self.board.action(ui, option.source, label, intent)
+                        })
                         .inner
-                        .clicked()
                     {
-                        return Some(Intent::Query(Query::ArtifactActivation(option.source)));
+                        return Some(intent);
                     }
                 }
                 for option in &p.crew_sources {
@@ -1390,12 +1562,14 @@ impl Form {
                         option.required_power,
                         name(&names, option.source)
                     );
-                    if ui
-                        .push_id(("crew", option.source.0), |ui| ui.button(label))
+                    let intent = Intent::Query(Query::Crew(option.source));
+                    if let Some(intent) = ui
+                        .push_id(("crew", option.source.0), |ui| {
+                            self.board.action(ui, option.source, label, intent)
+                        })
                         .inner
-                        .clicked()
                     {
-                        return Some(Intent::Query(Query::Crew(option.source)));
+                        return Some(intent);
                     }
                 }
                 type Group<'a> = (&'static str, &'a [ObjectId], fn(ObjectId) -> Query);
@@ -1472,15 +1646,19 @@ impl Form {
                         } else {
                             None
                         };
-                        if ui
+                        if let Some(intent) = ui
                             .push_id((group, id.0), |ui| {
                                 let label = label.cloned().unwrap_or_else(|| name(&names, *id));
-                                ui.button(format!("{group}: {label}"))
+                                self.board.action(
+                                    ui,
+                                    *id,
+                                    format!("{group}: {label}"),
+                                    Intent::Query(query),
+                                )
                             })
                             .inner
-                            .clicked()
                         {
-                            return Some(Intent::Query(query));
+                            return Some(intent);
                         }
                     }
                 }
@@ -1490,15 +1668,16 @@ impl Form {
             Prompt::ManaPayment(_) => None,
             Prompt::Mana(p) => {
                 ui.heading(format!("Mana from {}", name(&names, p.source)));
+                ui.small("Using this ability commits it immediately.");
                 for mana in &p.choices {
-                    if let Some(intent) = submit(
-                        ui,
-                        &mana_label(p, *mana),
-                        Some(Action::TapLand {
-                            source: p.source,
-                            mana: *mana,
-                        }),
-                    ) {
+                    let intent = Intent::Submit(Response::Game(Action::TapLand {
+                        source: p.source,
+                        mana: *mana,
+                    }));
+                    if let Some(intent) =
+                        self.board
+                            .action(ui, p.source, mana_label(p, *mana), intent)
+                    {
                         return Some(intent);
                     }
                 }
@@ -1519,6 +1698,8 @@ impl Form {
                 ui.heading(format!("Cast {}", name(&names, p.spell)));
                 select_mode_targets(
                     ui,
+                    &mut self.board,
+                    None,
                     &mut self.mode_targets,
                     &p.targets,
                     p.target_count,
@@ -1607,7 +1788,7 @@ impl Form {
                 if self.target.is_some_and(|target| !targets.contains(&target)) {
                     self.target = None;
                 }
-                target(ui, &mut self.target, targets, &names);
+                target(ui, &mut self.board, &mut self.target, targets, &names);
                 if let Some(prompt) = &p.discard_or_life {
                     let additional = self.discard_or_life(ui, prompt, &names);
                     let mana = if matches!(cast_form, CastForm::Pooled) {
@@ -1774,7 +1955,7 @@ impl Form {
             }
             Prompt::Activation(p) => {
                 ui.heading("Choose ability target");
-                target(ui, &mut self.target, &p.targets, &names);
+                target(ui, &mut self.board, &mut self.target, &p.targets, &names);
                 submit(
                     ui,
                     "Activate ability",
@@ -1802,7 +1983,7 @@ impl Form {
             Prompt::ChannelActivation(p) => {
                 ui.heading(format!("Activate {}", name(&names, p.source)));
                 let chosen = if let Some(targets) = &p.targets {
-                    target(ui, &mut self.target, targets, &names);
+                    target(ui, &mut self.board, &mut self.target, targets, &names);
                     self.target.filter(|t| targets.contains(t)).map(Some)
                 } else {
                     Some(None)
@@ -1822,6 +2003,15 @@ impl Form {
                 ui.heading(format!("Ninjutsu {}", name(&names, p.source)));
                 ui.label("Choose an unblocked attacker to return");
                 for &attacker in &p.attackers {
+                    self.board.add(
+                        Target::Object(attacker),
+                        "Return for Ninjutsu",
+                        Edit::Target,
+                    );
+                    if self.target == Some(Target::Object(attacker)) {
+                        self.board
+                            .link(Target::Object(attacker), "Return for Ninjutsu");
+                    }
                     ui.push_id(attacker.0, |ui| {
                         ui.radio_value(
                             &mut self.target,
@@ -1862,6 +2052,12 @@ impl Form {
                 } else {
                     ui.heading("Choose a permanent to sacrifice");
                     for &id in candidates {
+                        self.board
+                            .add(Target::Object(id), "Sacrifice for this cost", Edit::Target);
+                        if self.target == Some(Target::Object(id)) {
+                            self.board
+                                .link(Target::Object(id), "Sacrifice for this cost");
+                        }
                         ui.push_id(id.0, |ui| {
                             ui.radio_value(
                                 &mut self.target,
@@ -1923,6 +2119,14 @@ impl Form {
                                         .selected
                                         .iter()
                                         .all(|id| groups.cards[owner.index()].contains(id));
+                            if enabled {
+                                self.board.toggle(
+                                    card,
+                                    Group::Selected,
+                                    selected,
+                                    "Choose for exile",
+                                );
+                            }
                             let changed = ui
                                 .push_id(card.0, |ui| {
                                     ui.add_enabled(
@@ -1960,6 +2164,15 @@ impl Form {
                 if let Some(cards) = &p.graveyard_targets {
                     ui.heading("Choose a card in a graveyard");
                     for &card in cards {
+                        self.board.add(
+                            Target::Object(card),
+                            "Choose graveyard target",
+                            Edit::Target,
+                        );
+                        if self.target == Some(Target::Object(card)) {
+                            self.board
+                                .link(Target::Object(card), "Choose graveyard target");
+                        }
                         let mut label = target_label(&names, Target::Object(card));
                         if let Some(object) = frame
                             .game
@@ -1989,6 +2202,7 @@ impl Form {
                 ui.heading("Choose target player");
                 target(
                     ui,
+                    &mut self.board,
                     &mut self.target,
                     &p.targets
                         .iter()
@@ -2024,6 +2238,8 @@ impl Form {
                         candidate.power
                     );
                     let mut selected = self.selected.contains(&id);
+                    self.board
+                        .toggle(id, Group::Selected, selected, "Tap for Crew");
                     if ui
                         .push_id(id.0, |ui| ui.checkbox(&mut selected, label))
                         .inner
@@ -2076,6 +2292,7 @@ impl Form {
                 });
                 target(
                     ui,
+                    &mut self.board,
                     &mut self.target,
                     &p.targets
                         .iter()
@@ -2356,6 +2573,7 @@ impl Form {
                 ui.heading(format!("Keep one {}", p.name));
                 target(
                     ui,
+                    &mut self.board,
                     &mut self.target,
                     &p.candidates
                         .iter()
@@ -2426,6 +2644,7 @@ impl Form {
                     effect,
                     Some(Effect::ExileGraveyardCard | Effect::GrantManaFlashback)
                 ) {
+                    self.board.targets(&p.targets, self.target);
                     for object in frame.game.iter().flat_map(|g| &g.state.public_objects) {
                         let choice = Target::Object(object.id);
                         if p.targets.contains(&choice) {
@@ -2437,7 +2656,7 @@ impl Form {
                         }
                     }
                 } else {
-                    target(ui, &mut self.target, &p.targets, &names);
+                    target(ui, &mut self.board, &mut self.target, &p.targets, &names);
                 }
                 if p.minimum == 0 {
                     ui.radio_value(&mut self.target, None, "Choose no target");
@@ -2950,7 +3169,7 @@ impl Form {
             } => {
                 ui.heading("Choose the copy's target");
                 ui.radio_value(&mut self.target, None, "Keep the original target");
-                target(ui, &mut self.target, targets, names);
+                target(ui, &mut self.board, &mut self.target, targets, names);
                 let copy = submit(
                     ui,
                     "Confirm copy target",
@@ -3488,7 +3707,7 @@ impl Form {
                     })));
                 }
                 let targets: Vec<_> = cards.iter().map(|c| Target::Object(c.id)).collect();
-                target(ui, &mut self.target, &targets, names);
+                target(ui, &mut self.board, &mut self.target, &targets, names);
                 self.target.and_then(|t| {
                     if let Target::Object(id) = t
                         && targets.contains(&t)
@@ -3529,7 +3748,7 @@ impl Form {
                 }
                 ui.radio_value(&mut self.target, None, "Find no card");
                 let targets: Vec<_> = cards.iter().map(|c| Target::Object(c.id)).collect();
-                target(ui, &mut self.target, &targets, names);
+                target(ui, &mut self.board, &mut self.target, &targets, names);
                 match self.target {
                     None => Some(ResolutionChoice::SearchLand { card: None }),
                     Some(target @ Target::Object(id)) if targets.contains(&target) => {

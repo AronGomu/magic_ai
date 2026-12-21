@@ -130,6 +130,8 @@ impl Form {
                         ui.indent("mode-targets", |ui| {
                             select_mode_targets(
                                 ui,
+                                &mut self.board,
+                                Some(mode.index),
                                 targets,
                                 &options.candidates,
                                 options.count,
