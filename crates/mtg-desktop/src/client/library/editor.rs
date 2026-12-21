@@ -3,7 +3,21 @@ use crate::deck_document::{EXPORT_WARNING, Folder, Id, parse_import};
 use eframe::egui::{self, Color32, Ui};
 use std::{fs::OpenOptions, io, os::unix::fs::OpenOptionsExt, path::Path};
 
+use crate::{client::shell::Exit, deck_document::edits::Edit};
+use std::sync::mpsc::{self, Receiver, TryRecvError};
+
+mod cards;
+mod checks;
+mod search;
+mod view;
+
+pub(super) struct Saving {
+    result: Receiver<Result<DeckDocument, Error>>,
+    exit: Exit,
+}
+
 pub(super) struct Draft {
+    cards: cards::Cards,
     saved: DeckDocument,
     value: DeckDocument,
     folder: String,
@@ -34,6 +48,7 @@ impl Draft {
             transfer: from_import.then(|| Transfer::import(String::new())),
             from_import,
             conflict: false,
+            cards: Default::default(),
         }
     }
 
@@ -100,35 +115,65 @@ impl ClientApp {
             }
             return true;
         }
-        false
+        self.library
+            .draft
+            .as_mut()
+            .is_some_and(|d| d.cards.escape())
     }
 
-    pub(in crate::client) fn save_draft(&mut self) -> bool {
-        self.persist_draft(false)
+    pub fn is_saving(&self) -> bool {
+        self.library.saving.is_some()
     }
 
-    fn persist_draft(&mut self, copy: bool) -> bool {
-        let draft = self.library.draft.as_ref().expect("editor owns a draft");
-        let result = draft.document(&self.library).and_then(|mut doc| {
+    pub(in crate::client) fn save_draft(&mut self, copy: bool, exit: Exit, ctx: &egui::Context) {
+        let mut start = || -> Result<Saving, Error> {
+            let draft = self.library.draft.as_ref().expect("editor owns a draft");
+            let mut doc = draft.document(&self.library)?;
             if copy {
                 doc = doc.copy()?;
             }
-            self.write(&mut doc)
-        });
+            let store = self.library.store()?.clone();
+            let (tx, result) = mpsc::channel();
+            let ctx = ctx.clone();
+            std::thread::Builder::new()
+                .name("save-deck".into())
+                .spawn(move || {
+                    let saved = store.save(&mut doc).map(|()| doc);
+                    let _ = tx.send(saved);
+                    ctx.request_repaint();
+                })?;
+            Ok(Saving { result, exit })
+        };
+        match start() {
+            Ok(job) => self.library.saving = Some(job),
+            Err(error) => self.library.error = Some(error.to_string()),
+        }
+        ctx.request_repaint();
+    }
+
+    pub(in crate::client) fn finish_save(&mut self, closing: bool) -> Option<Exit> {
+        let job = self.library.saving.as_mut()?;
+        if closing {
+            job.exit = Exit::Close;
+        }
+        let result = match job.result.try_recv() {
+            Ok(result) => result,
+            Err(TryRecvError::Empty) => return None,
+            Err(TryRecvError::Disconnected) => Err(Error::Invalid(
+                "The save stopped. Check the disk and retry.",
+            )),
+        };
+        let exit = job.exit;
+        self.library.saving = None;
         match result {
-            Ok(()) => {
-                self.library.discard();
-                true
+            Ok(doc) => {
+                self.written(&doc);
+                Some(exit)
             }
             Err(error) => {
-                if matches!(
-                    error,
-                    Error::Conflict | Error::Version(_) | Error::Json(_) | Error::Sync(_)
-                ) {
-                    self.library.draft.as_mut().unwrap().conflict = true;
-                }
+                self.library.draft.as_mut().unwrap().conflict = true;
                 self.library.error = Some(error.to_string());
-                false
+                None
             }
         }
     }
@@ -142,6 +187,12 @@ impl ClientApp {
         if let Some(transfer) = &mut draft.transfer {
             match transfer.show(ui, &mut draft.value) {
                 Ok(TransferAction::Stay) => (),
+                Ok(TransferAction::Apply(raw)) => {
+                    draft.cards.edit(&mut draft.value, Edit::Import(raw));
+                    draft.transfer = None;
+                    draft.from_import = false;
+                    self.library.error = None;
+                }
                 Ok(TransferAction::Cancel) => {
                     self.cancel_transfer();
                 }
@@ -158,61 +209,71 @@ impl ClientApp {
         let mut save = false;
         let mut copy = false;
         let mut reload = false;
-        ui.horizontal_wrapped(|ui| {
-            ui.heading("Deck editor");
-            if draft.dirty() || draft.value.revision == 0 {
-                ui.colored_label(Color32::GOLD, "Unsaved");
-            } else {
-                ui.label(format!("Saved · revision {}", draft.value.revision));
-            }
-            save = primary(ui, "Save").clicked();
-            if draft.conflict {
-                reload = ui.button("Reload saved deck").clicked();
-                copy = ui.button("Save a copy").clicked();
-            }
-        });
-        let doc = &mut draft.value;
-        field(ui, "Deck title", &mut doc.title, "Name your deck");
-        field(
-            ui,
-            "Folder",
-            &mut draft.folder,
-            "Use a folder name or leave blank for Unfiled",
-        );
-        field(ui, "Format tag", &mut doc.format_hint, "Legacy");
-        let [main, side] = doc.totals();
-        ui.strong(format!("{main} main · {side} sideboard"));
-        if doc.unresolved.is_some() {
-            ui.colored_label(
-                Color32::GOLD,
-                "Unresolved import. Counts reflect the last parsed list.",
-            );
-        }
-        ui.horizontal_wrapped(|ui| {
-            if ui.button("Import or edit text").clicked() {
-                let text = doc.unresolved.clone().unwrap_or_else(|| {
-                    if doc.deck.main.is_empty() && doc.deck.sideboard.is_empty() {
-                        String::new()
+        egui::Frame::new()
+            .fill(Color32::from_rgb(23, 51, 46))
+            .inner_margin(14)
+            .corner_radius(10)
+            .show(ui, |ui| {
+                ui.set_width(ui.available_width());
+                ui.horizontal_wrapped(|ui| {
+                    ui.heading("Deck editor");
+                    if draft.dirty() || draft.value.revision == 0 {
+                        ui.colored_label(Color32::GOLD, "Unsaved");
                     } else {
-                        doc.deck.text()
+                        ui.label(format!("Saved · revision {}", draft.value.revision));
+                    }
+                    save = primary(ui, "Save").clicked();
+                    draft.cards.undo(ui, &mut draft.value);
+                    if draft.conflict {
+                        reload = ui.button("Reload saved deck").clicked();
+                        copy = ui.button("Save a copy").clicked();
                     }
                 });
-                draft.transfer = Some(Transfer::import(text));
-            }
-            if ui
-                .add_enabled(doc.list().is_ok(), egui::Button::new("Export text"))
-                .clicked()
-            {
-                draft.transfer = Some(Transfer::Export(String::new()));
-            }
-        });
-        for (label, section) in [("Main", &doc.deck.main), ("Sideboard", &doc.deck.sideboard)] {
-            ui.separator();
-            ui.strong(label);
-            for (name, count) in section {
-                ui.label(format!("{count}  {name}"));
-            }
-        }
+                let doc = &mut draft.value;
+                ui.columns(3, |columns| {
+                    field(
+                        &mut columns[0],
+                        "Deck title",
+                        &mut doc.title,
+                        "Name your deck",
+                    );
+                    field(&mut columns[1], "Folder", &mut draft.folder, "Unfiled");
+                    field(
+                        &mut columns[2],
+                        "Format tag",
+                        &mut doc.format_hint,
+                        "Legacy",
+                    );
+                });
+                let [main, side] = doc.totals();
+                ui.horizontal_wrapped(|ui| {
+                    ui.strong(format!("{main} main · {side} sideboard"));
+                    if doc.unresolved.is_some() {
+                        ui.colored_label(
+                            Color32::GOLD,
+                            "Unresolved import. Counts reflect the last parsed list.",
+                        );
+                    }
+                    if ui.button("Import or edit text").clicked() {
+                        let text = doc.unresolved.clone().unwrap_or_else(|| {
+                            if doc.deck.main.is_empty() && doc.deck.sideboard.is_empty() {
+                                String::new()
+                            } else {
+                                doc.deck.text()
+                            }
+                        });
+                        draft.transfer = Some(Transfer::import(text));
+                    }
+                    if ui
+                        .add_enabled(doc.list().is_ok(), egui::Button::new("Export text"))
+                        .clicked()
+                    {
+                        draft.transfer = Some(Transfer::Export(String::new()));
+                    }
+                });
+            });
+        let doc = &mut draft.value;
+        draft.cards.show(ui, doc);
         if reload {
             let id = doc.id.clone();
             match self.library.store().and_then(|store| store.load(&id)) {
@@ -225,13 +286,14 @@ impl ClientApp {
                         Some("Deck unavailable. Save your changes as a copy.".into())
                 }
             }
-        } else if (save || copy) && self.persist_draft(copy) {
-            self.shell.back();
+        } else if save || copy {
+            self.save_draft(copy, Exit::Back, ui.ctx());
         }
     }
 }
 
 enum TransferAction {
+    Apply(String),
     Stay,
     Done,
     Cancel,
@@ -332,9 +394,7 @@ impl Transfer {
                 )
                 .clicked()
                 {
-                    // replace_text retains invalid input alongside the previous list.
-                    let _ = doc.replace_text(std::mem::take(raw));
-                    return Ok(TransferAction::Done);
+                    return Ok(TransferAction::Apply(std::mem::take(raw)));
                 }
             }
         }

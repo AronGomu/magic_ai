@@ -1,5 +1,7 @@
 //! Local deck documents, verified replay and live-session presentation, independent of engine rules.
 #[cfg(feature = "gui")]
+mod card_detail;
+#[cfg(feature = "gui")]
 pub mod client;
 #[cfg(feature = "gui")]
 pub mod decisions;

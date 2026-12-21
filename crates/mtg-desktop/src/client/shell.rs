@@ -19,7 +19,7 @@ pub(super) enum Route {
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
-enum Exit {
+pub(super) enum Exit {
     Back,
     Close,
 }
@@ -71,6 +71,23 @@ impl ClientApp {
     pub fn show(&mut self, root: &mut Ui) {
         let ctx = root.ctx().clone();
         let closing = ctx.input(|i| i.viewport().close_requested());
+        if self.is_saving() {
+            if closing {
+                ctx.send_viewport_cmd(ViewportCommand::CancelClose);
+            }
+            if let Some(exit) = self.finish_save(closing) {
+                self.leave(exit, &ctx);
+            } else if self.is_saving() {
+                egui::CentralPanel::default().show(root, |ui| {
+                    ui.spinner();
+                    ui.label("Saving deck…");
+                });
+                ctx.request_repaint_after(Duration::from_millis(32));
+            } else {
+                ctx.request_repaint();
+            }
+            return;
+        }
         if let Some(exit) = self.shell.stopping {
             if self.active.as_ref().is_some_and(PlayApp::can_leave) {
                 self.active = None;
@@ -240,7 +257,7 @@ impl ClientApp {
                     ui.horizontal_wrapped(|ui| {
                         dismiss = ui.button("Stay").clicked();
                         if primary(ui, "Save").clicked() {
-                            if self.save_draft() { leave = Some(exit); } else { dismiss = true; }
+                            self.save_draft(false,exit,ctx); dismiss = true;
                         }
                         if ui.button("Discard").clicked() {
                             leave = Some(exit);

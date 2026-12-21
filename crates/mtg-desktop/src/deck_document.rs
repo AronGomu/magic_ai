@@ -3,6 +3,7 @@ use mtg_cards::{Deck, ImportError};
 use serde::{Deserialize, Serialize};
 use std::{collections::BTreeMap, fmt, io, path::Path};
 
+pub mod edits;
 mod index;
 mod store;
 pub use index::{CardIndex, CardInfo, Face, Lookup};
