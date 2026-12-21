@@ -2,6 +2,7 @@
 //! Catalog flags remain explicit input evidence, never inferred from definitions.
 use mtg_cards::{Catalog, Deck};
 use mtg_core::Player;
+use mtg_desktop::deck_document::{DeckDocument, Id, parse_import};
 use mtg_policy::match_play::Plan;
 use mtg_runner::{
     matches::{Config, Setup},
@@ -25,6 +26,19 @@ pub struct InputFile {
     pub path: PathBuf,
     pub sha256: String,
 }
+#[derive(Debug, Clone)]
+pub struct InputDocument {
+    pub role: &'static str,
+    pub id: Id,
+    pub title: String,
+    pub revision: u64,
+    pub sha256: String,
+}
+#[derive(Debug, Default)]
+struct Sources {
+    files: Vec<InputFile>,
+    documents: Vec<InputDocument>,
+}
 /// Construction is restricted to successful admission. Files are not reread when
 /// starting a session. Runtime admission still repeats against this owned catalog.
 #[derive(Debug)]
@@ -32,7 +46,7 @@ pub struct Prepared {
     config: Config,
     catalog: Option<Catalog>,
     human: Player,
-    files: Vec<InputFile>,
+    sources: Sources,
 }
 impl Prepared {
     /// Inert review data for the selector baseline. Never run admission or start a session.
@@ -43,11 +57,14 @@ impl Prepared {
             config: serde_json::from_str(text).unwrap(),
             catalog: None,
             human,
-            files: vec![InputFile {
-                role: "Development fixture",
-                path: "fixtures/matches/forest-creatures.json".into(),
-                sha256: format!("{:x}", Sha256::digest(text)),
-            }],
+            sources: Sources {
+                files: vec![InputFile {
+                    role: "Development fixture",
+                    path: "fixtures/matches/forest-creatures.json".into(),
+                    sha256: format!("{:x}", Sha256::digest(text)),
+                }],
+                ..Default::default()
+            },
         }
     }
 
@@ -61,7 +78,13 @@ impl Prepared {
         self.catalog.is_none()
     }
     pub fn files(&self) -> &[InputFile] {
-        &self.files
+        &self.sources.files
+    }
+    pub fn documents(&self) -> &[InputDocument] {
+        &self.sources.documents
+    }
+    pub fn oracle_id(&self, name: &str) -> Option<&str> {
+        self.catalog.as_ref()?.cards.get(name)?.oracle_id.as_deref()
     }
     pub(crate) fn into_parts(self) -> (Config, Option<Catalog>, Player) {
         (self.config, self.catalog, self.human)
@@ -70,11 +93,23 @@ impl Prepared {
 
 fn read(path: &Path, role: &'static str, files: &mut Vec<InputFile>) -> Result<String, String> {
     let fail = |e| format!("{role} ({}): {e}", path.display());
-    let metadata = std::fs::metadata(path).map_err(|e| fail(e.to_string()))?;
+    if path.as_os_str().is_empty() {
+        return Err(format!("{role}: choose a file in Advanced inputs."));
+    }
+    use std::{io::Read, os::unix::fs::OpenOptionsExt};
+    let mut source = std::fs::OpenOptions::new()
+        .read(true)
+        .custom_flags(libc::O_NONBLOCK)
+        .open(path)
+        .map_err(|e| fail(e.to_string()))?;
+    let metadata = source.metadata().map_err(|e| fail(e.to_string()))?;
     if !metadata.is_file() {
         return Err(fail("choose a regular file".into()));
     }
-    let bytes = std::fs::read(path).map_err(|e| fail(e.to_string()))?;
+    let mut bytes = Vec::new();
+    source
+        .read_to_end(&mut bytes)
+        .map_err(|e| fail(e.to_string()))?;
     let hash = format!("{:x}", Sha256::digest(&bytes));
     let text = String::from_utf8(bytes).map_err(|e| fail(format!("expected UTF-8 text: {e}")))?;
     files.push(InputFile {
@@ -86,67 +121,145 @@ fn read(path: &Path, role: &'static str, files: &mut Vec<InputFile>) -> Result<S
 }
 
 pub fn decks(request: DeckFiles) -> Result<Prepared, String> {
-    let mut files = vec![];
-    let parse = |text: &str, role: &str| {
-        Deck::parse(text)
+    from_sources(request, [None, None])
+}
+
+pub fn inspect_file(path: &Path, role: &'static str) -> Result<Deck, String> {
+    read_deck(path, role, None, &mut Sources::default())
+}
+
+fn read_deck(
+    path: &Path,
+    role: &'static str,
+    doc: Option<DeckDocument>,
+    sources: &mut Sources,
+) -> Result<Deck, String> {
+    if let Some(doc) = doc {
+        if doc.revision == 0 {
+            return Err(format!("{role}: save the draft first."));
+        }
+        let list = doc.list().map_err(|e| format!("{role}: {e}"))?;
+        let sha256 = format!("{:x}", Sha256::digest(list.text()));
+        sources.documents.push(InputDocument {
+            role,
+            id: doc.id,
+            title: doc.title,
+            revision: doc.revision,
+            sha256,
+        });
+        Ok(doc.deck)
+    } else {
+        let text = read(path, role, &mut sources.files)?;
+        parse_import(&text)
             .map_err(|e| format!("{role}: {e}. Correct the source deck file and load again."))
-    };
-    let human = parse(
-        &read(&request.human_deck, "Your deck", &mut files)?,
-        "Your deck",
-    )?;
-    let opponent = parse(
-        &read(&request.opponent_deck, "Opponent deck", &mut files)?,
-        "Opponent deck",
-    )?;
-    let catalog: Catalog =
-        serde_json::from_str(&read(&request.catalog, "Card catalog", &mut files)?)
-            .map_err(|e| format!("Card catalog: expected a play admission catalog with a cards map, not raw Oracle metadata: {e}"))?;
-    let errors: Vec<_> = [("Your deck", &human), ("Opponent deck", &opponent)]
-        .into_iter()
-        .filter_map(|(role, deck)| {
-            deck.validate_for_play(&catalog)
-                .err()
-                .map(|e| format!("{role}: {e}"))
-        })
-        .collect();
-    if !errors.is_empty() {
-        return Err(format!(
-            "{}\nDecks were not admitted. Correct illegal lists or use a catalog backed by completed card qualification.",
-            errors.join("\n")
-        ));
     }
+}
+
+/// Inputs are ordered by role, independently of the chosen starting seat.
+/// A saved document supersedes only the matching role's file path.
+pub fn from_sources(
+    request: DeckFiles,
+    [yours, theirs]: [Option<DeckDocument>; 2],
+) -> Result<Prepared, String> {
+    let mut sources = Sources::default();
+    let lists = [
+        read_deck(&request.human_deck, "Your deck", yours, &mut sources),
+        read_deck(
+            &request.opponent_deck,
+            "Opponent deck",
+            theirs,
+            &mut sources,
+        ),
+    ];
+    let catalog = read(&request.catalog, "Card catalog", &mut sources.files).and_then(|text| {
+        serde_json::from_str::<Catalog>(&text).map_err(|e| {
+            format!("Card catalog: expected a play admission catalog with a cards map, not raw Oracle metadata: {e}")
+        })
+    });
     let plan = match request.bot_plan {
-        Some(path) => serde_json::from_str::<Plan>(&read(&path, "Bot sideboard plan", &mut files)?)
-            .map_err(|e| format!("Bot sideboard plan: invalid plan JSON: {e}"))?,
-        None => Plan::default(),
+        Some(path) => read(&path, "Bot sideboard plan", &mut sources.files).and_then(|text| {
+            serde_json::from_str::<Plan>(&text)
+                .map_err(|e| format!("Bot sideboard plan: invalid plan JSON: {e}"))
+        }),
+        None => Ok(Plan::default()),
     };
-    validate_plan(&plan, &opponent)?;
-    let mut decks = [human, opponent];
-    if request.human == Player::Two {
+    admit(lists, catalog, plan, request.human, request.seed, sources)
+}
+
+/// Validate both roles even if a different input failed. Admission is pure:
+/// no paths, mutable library handles, or UI state are read by this function.
+fn admit(
+    lists: [Result<Deck, String>; 2],
+    catalog: Result<Catalog, String>,
+    plan: Result<Plan, String>,
+    human: Player,
+    seed: u64,
+    sources: Sources,
+) -> Result<Prepared, String> {
+    let mut errors = Vec::new();
+    let definitions = mtg_cards::turn_scenario_definitions();
+    for (role, list) in ["Your deck", "Opponent deck"].into_iter().zip(&lists) {
+        match list {
+            Err(error) => errors.push(error.clone()),
+            Ok(deck) => {
+                if let Ok(ref catalog) = catalog
+                    && let Err(error) = deck.validate_for_play(catalog)
+                {
+                    errors.push(format!("{role}: {error}"));
+                }
+                for name in deck.main.keys().chain(deck.sideboard.keys()) {
+                    if !definitions
+                        .get(name)
+                        .is_some_and(mtg_runner::matches::is_deck_definition)
+                    {
+                        errors.push(format!("{role}: {name}: no supported game definition"));
+                    }
+                }
+            }
+        }
+    }
+    if let Err(e) = &catalog {
+        errors.push(e.clone());
+    }
+    if let Err(e) = &plan {
+        errors.push(e.clone());
+    }
+    if let (Ok(plan), Ok(deck)) = (&plan, &lists[1])
+        && let Err(e) = validate_plan(plan, deck)
+    {
+        errors.push(e);
+    }
+    if !errors.is_empty() {
+        errors.push("Decks were not admitted. Correct the inputs and load again.".into());
+        return Err(errors.join("\n"));
+    }
+    let catalog = catalog?;
+    let plan = plan?;
+    let [yours, theirs] = lists;
+    let mut decks = [yours?, theirs?];
+    if human == Player::Two {
         decks.swap(0, 1);
     }
     let mut plans = [Plan::default(), Plan::default()];
-    plans[request.human.opponent().index()] = plan;
+    plans[human.opponent().index()] = plan;
     let config = Config {
         setup: Setup {
             decks,
-            first_chooser: request.human,
-            seed: request.seed,
+            first_chooser: human,
+            seed,
         },
         plans,
         max_games: 10,
         max_decisions: 10_000,
         work_per_decision: 10_000,
     };
-    let definitions = mtg_cards::turn_scenario_definitions();
     Session::new(config.clone(), &catalog, &definitions, [Control::Human; 2])
         .map_err(|e| format!("Match cannot start: {e}"))?;
     Ok(Prepared {
         config,
         catalog: Some(catalog),
-        human: request.human,
-        files,
+        human,
+        sources,
     })
 }
 
@@ -196,6 +309,9 @@ pub fn development(path: PathBuf, human: Player) -> Result<Prepared, String> {
         config,
         catalog: None,
         human,
-        files,
+        sources: Sources {
+            files,
+            ..Default::default()
+        },
     })
 }

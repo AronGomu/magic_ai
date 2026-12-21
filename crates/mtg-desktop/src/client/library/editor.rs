@@ -52,6 +52,16 @@ impl Draft {
         }
     }
 
+    pub(super) fn file_import(doc: DeckDocument, path: String) -> Self {
+        let mut draft = Self::open(doc, true);
+        draft.transfer = Some(Transfer::Import {
+            path,
+            raw: String::new(),
+            error: None,
+        });
+        draft
+    }
+
     fn dirty(&self) -> bool {
         self.value != self.saved
             || self.folder != self.saved.folder.as_ref().map_or("", |f| &f.name)
@@ -96,6 +106,9 @@ impl Browser {
 
     pub(in crate::client) fn discard(&mut self) {
         self.draft = None;
+        if self.editing.take().is_some() {
+            self.close();
+        }
         self.error = None;
     }
 }

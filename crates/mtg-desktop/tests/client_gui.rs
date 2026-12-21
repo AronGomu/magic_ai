@@ -622,3 +622,107 @@ fn editor_views_inspect_faces_and_leave_the_original_bytes_untouched() {
     h.get_by_label("Edit Coastal survey");
     assert_eq!(store.load(&deck.id).unwrap(), deck);
 }
+
+#[test]
+fn setup_reviews_two_immutable_revisions_and_consumes_start_once() {
+    let _shutdown = mtg_desktop::worker_process::ShutdownGuard;
+    let (_dir, store, mut h) = isolated();
+    let mut deck = DeckDocument::new("Grove").unwrap();
+    deck.replace_text("60 Forest".into()).unwrap();
+    store.save(&mut deck).unwrap();
+    let files = Files::new();
+    let catalog = files.write("play.json", r#"{"cards":{"Forest":{"oracle_id":"synthetic-forest","legacy_legal":true,"copy_limit":null,"implementation":"validated"}}}"#);
+    click(&mut h, "Set up a match");
+    click(&mut h, "Player 2");
+    for choice in ["Choose your deck", "Choose opponent deck"] {
+        click(&mut h, choice);
+        click(&mut h, "Use Grove");
+    }
+    text(&mut h, "Seed", &u64::MAX.to_string());
+    text(&mut h, "Card catalog", &catalog);
+    click(&mut h, "Load and validate");
+    wait(&mut h, |a| !a.is_loading());
+    h.get_by_label("Start match");
+    assert!(h.state().match_app().is_none());
+    click(&mut h, "Edit your deck");
+    text(&mut h, "Deck title", "Forest path");
+    click(&mut h, "Save");
+    h.get_by_label("Your deck · Forest path · revision 2");
+    h.get_by_label("Opponent deck · Grove · revision 1");
+    assert!(h.query_by_label("Start match").is_none());
+    click(&mut h, "Inspect your deck");
+    h.run_steps(5);
+    h.get_by_label("60 Forest");
+    capture(&mut h, "seats");
+    click(&mut h, "Load and validate");
+    wait(&mut h, |a| !a.is_loading());
+    h.get_by_label(
+        "Seed 18446744073709551615 · You play as Player 2 · First choice goes to Player 2",
+    );
+    click(&mut h, "Your deck · 60 main / 0 sideboard");
+    click(&mut h, "Loaded files and revisions");
+    h.run_steps(15);
+    h.get_by_label("synthetic-forest");
+    h.set_size(egui::vec2(800., 600.));
+    h.run_steps(12);
+    capture(&mut h, "library-review");
+    h.get_by_label("Start match").focus();
+    h.run_steps(5);
+    capture(&mut h, "library-start");
+    let start = h.get_by_label("Start match");
+    assert!(start.is_focused());
+    assert!(start.rect().bottom() < 600., "{:?}", start.rect());
+    assert!(h.state().match_app().is_none());
+    let mut edited = store.load(&deck.id).unwrap();
+    edited.replace_text("1 Forest".into()).unwrap();
+    store.save(&mut edited).unwrap();
+    std::fs::write(&catalog, "{}").unwrap();
+    h.get_by_label("Start match").click_accesskit();
+    h.get_by_label("Start match").click_accesskit();
+    h.step();
+    assert!(h.state().match_app().is_some());
+    wait(&mut h, |a| {
+        a.match_app()
+            .is_some_and(|p| p.update().state == State::Running)
+    });
+    h.get_by_label("You are Player 2");
+    assert_eq!(
+        h.state()
+            .match_app()
+            .unwrap()
+            .update()
+            .frame
+            .as_ref()
+            .unwrap()
+            .match_view
+            .own_main["Forest"],
+        60
+    );
+    click(&mut h, "Choose another match");
+    h.run_steps(2);
+    click(&mut h, "End session");
+    wait(&mut h, |a| a.match_app().is_none());
+    assert!(h.query_by_label("Start match").is_none());
+}
+
+#[test]
+fn setup_edits_a_copy_of_the_reviewed_file() {
+    let (_dir, store, mut h) = isolated();
+    let files = Files::new();
+    let deck = files.write("forest.txt", "60 Forest\n");
+    let catalog = files.write("play.json", r#"{"cards":{"Forest":{"oracle_id":"synthetic-forest","legacy_legal":true,"copy_limit":null,"implementation":"validated"}}}"#);
+    click(&mut h, "Set up a match");
+    text(&mut h, "Your deck file", &deck);
+    text(&mut h, "Opponent deck file", &deck);
+    text(&mut h, "Card catalog", &catalog);
+    click(&mut h, "Load and validate");
+    wait(&mut h, |a| !a.is_loading());
+    h.get_by_label("Start match");
+    std::fs::write(&deck, "1 Forest").unwrap();
+    click(&mut h, "Edit opponent deck");
+    click(&mut h, "Save");
+    h.get_by_label("Opponent deck · Opponent deck copy · revision 1");
+    assert!(h.query_by_label("Start match").is_none());
+    assert_eq!(store.scan().unwrap().documents[0].totals(), [60, 0]);
+    assert_eq!(std::fs::read_to_string(deck).unwrap(), "1 Forest");
+}

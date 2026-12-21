@@ -47,10 +47,16 @@ pub(super) struct Browser {
     deleting: Option<DeckDocument>,
     draft: Option<Draft>,
     saving: Option<editor::Saving>,
+    editing: Option<Seat>,
+    previews: [Option<Preview>; 2],
     error: Option<String>,
 }
 
 impl Browser {
+    pub(super) fn clear_previews(&mut self) {
+        self.previews = [None, None];
+    }
+
     fn store(&mut self) -> Result<&DeckStore, Error> {
         if self.store.is_none() {
             self.store = Some(DeckStore::local()?);
@@ -145,6 +151,11 @@ fn matches_format(deck: &DeckDocument) -> bool {
     hint.is_empty() || hint.eq_ignore_ascii_case("Legacy")
 }
 
+enum Preview {
+    Reading(std::sync::mpsc::Receiver<Result<mtg_cards::Deck, String>>),
+    Ready(Result<mtg_cards::Deck, String>),
+}
+
 enum Action {
     Create(bool),
     Edit,
@@ -163,43 +174,161 @@ impl ClientApp {
         app
     }
 
-    pub(super) fn invalidate(&mut self) {
-        self.pending = None;
-        self.prepared = None;
-        self.error = None;
+    pub(super) fn seat_cards(&mut self, ui: &mut Ui) -> bool {
+        if ui.available_width() >= 940. {
+            ui.columns(2, |cols| {
+                self.seat_card(&mut cols[0], Seat::Human) | self.seat_card(&mut cols[1], Seat::Bot)
+            })
+        } else {
+            self.seat_card(ui, Seat::Human) | self.seat_card(ui, Seat::Bot)
+        }
     }
 
-    pub(super) fn deck_inputs(&mut self, ui: &mut Ui) -> bool {
+    fn seat_card(&mut self, ui: &mut Ui, seat: Seat) -> bool {
+        let index = seat as usize;
+        let role = seat.label();
+        let lower = role.to_lowercase();
+        let player = match seat {
+            Seat::Human => self.human,
+            Seat::Bot => self.human.opponent(),
+        };
+        let path = match seat {
+            Seat::Human => &self.yours,
+            Seat::Bot => &self.opponent,
+        };
+        let slot = &self.library.choices[index];
+        let reviewed = self
+            .prepared
+            .as_ref()
+            .filter(|p| !p.is_development())
+            .map(|p| &p.config().setup.decks[player.index()]);
         let mut changed = false;
-        for seat in [Seat::Human, Seat::Bot] {
-            let role = seat.label();
-            let slot = &mut self.library.choices[seat as usize];
-            if let Some(deck) = slot {
-                ui.label(format!(
-                    "{role} · {} · revision {}",
-                    deck.title, deck.revision
-                ));
-                if ui
-                    .button(format!("Use file for {}", role.to_lowercase()))
-                    .clicked()
-                {
-                    *slot = None;
-                    changed = true;
-                }
+        let mut edit = None;
+        egui::Frame::new()
+            .fill(if index == 0 {
+                Color32::from_rgb(25, 54, 49)
             } else {
-                let path = match seat {
-                    Seat::Human => &mut self.yours,
-                    Seat::Bot => &mut self.opponent,
+                Color32::from_rgb(35, 42, 55)
+            })
+            .inner_margin(14)
+            .corner_radius(10)
+            .show(ui, |ui| {
+                ui.set_width(ui.available_width());
+                let controller = if index == 0 {
+                    "You · first choice"
+                } else {
+                    "Generalist · bot"
                 };
-                changed |= field(ui, &format!("{role} file"), path, "/path/to/deck.txt");
-            }
-            let choose = ui.button(format!("Choose {}", role.to_lowercase()));
-            if choose.clicked() {
-                self.library.picker = Some(seat);
-                self.library.show_all = false;
-                self.library.search.clear();
-                // Shell stores this button's ID as the return/focus token.
-                self.shell.open(Route::Library, &choose);
+                ui.strong(format!("Player {} · {controller}", player.index() + 1));
+                if let Some(doc) = slot {
+                    ui.label(format!(
+                        "{role} · {} · revision {}",
+                        doc.title, doc.revision
+                    ));
+                    let [main, side] = doc.totals();
+                    ui.label(format!("{main} main · {side} sideboard"));
+                    if doc.unresolved.is_some() {
+                        ui.colored_label(Color32::GOLD, "Resolve the draft import.");
+                    }
+                } else if path.trim().is_empty() {
+                    ui.label(format!("{role} · No deck selected"));
+                } else {
+                    ui.label(format!("{role} · {path}"));
+                }
+                ui.horizontal_wrapped(|ui| {
+                    let choose = ui.button(format!("Choose {lower}"));
+                    if choose.clicked() {
+                        self.library.picker = Some(seat);
+                        self.library.show_all = false;
+                        self.library.search.clear();
+                        self.shell.open(Route::Library, &choose);
+                    }
+                    let preview = &mut self.library.previews[index];
+                    let inspect = ui.button(if preview.is_some() {
+                        format!("Hide {lower}")
+                    } else {
+                        format!("Inspect {lower}")
+                    });
+                    if inspect.clicked() {
+                        *preview = if preview.is_some() {
+                            None
+                        } else if let Some(list) =
+                            reviewed.or_else(|| slot.as_ref().map(|d| &d.deck))
+                        {
+                            Some(Preview::Ready(Ok(list.clone())))
+                        } else if path.trim().is_empty() {
+                            Some(Preview::Ready(Err(
+                                "Choose a deck or enter a file path first.".into(),
+                            )))
+                        } else {
+                            let path = path.clone();
+                            let (tx, rx) = std::sync::mpsc::channel();
+                            let ctx = ui.ctx().clone();
+                            std::thread::spawn(move || {
+                                let _ = tx.send(crate::selection::inspect_file(
+                                    std::path::Path::new(&path),
+                                    role,
+                                ));
+                                ctx.request_repaint();
+                            });
+                            Some(Preview::Reading(rx))
+                        };
+                    }
+                    let editor = ui.button(format!("Edit {lower}"));
+                    if editor.clicked() {
+                        let draft = match slot {
+                            Some(doc) => Ok(Draft::open(doc.clone(), false)),
+                            None => DeckDocument::new(format!("{role} copy")).map(|mut doc| {
+                                if let Some(deck) = reviewed {
+                                    doc.deck = deck.clone();
+                                } else if let Some(Preview::Ready(Ok(list))) = preview {
+                                    doc.deck = list.clone();
+                                } else if !path.trim().is_empty() {
+                                    return Draft::file_import(doc, path.clone());
+                                }
+                                Draft::open(doc, false)
+                            }),
+                        };
+                        edit = Some((draft, editor));
+                    }
+                    if slot.is_some() && ui.button(format!("Use file for {lower}")).clicked() {
+                        changed = true;
+                    }
+                });
+                let preview = &mut self.library.previews[index];
+                if let Some(Preview::Reading(rx)) = preview {
+                    match rx.try_recv() {
+                        Ok(value) => *preview = Some(Preview::Ready(value)),
+                        Err(std::sync::mpsc::TryRecvError::Empty) => {
+                            ui.spinner();
+                        }
+                        Err(_) => {
+                            *preview = Some(Preview::Ready(Err("Deck reader stopped.".into())))
+                        }
+                    }
+                }
+                if let Some(Preview::Ready(value)) = preview {
+                    match value {
+                        Ok(list) => super::setup::show_list(ui, list, None),
+                        Err(error) => {
+                            ui.colored_label(Color32::LIGHT_RED, error.as_str());
+                        }
+                    }
+                }
+            });
+        if changed {
+            self.library.choices[index] = None;
+        }
+        if let Some((draft, button)) = edit {
+            match draft {
+                Ok(draft) => {
+                    self.invalidate();
+                    self.library.refresh();
+                    self.library.editing = Some(seat);
+                    self.library.draft = Some(draft);
+                    self.shell.open(Route::Editor, &button);
+                }
+                Err(error) => self.error = Some(error.to_string()),
             }
         }
         changed
@@ -253,9 +382,14 @@ impl ClientApp {
     }
 
     fn written(&mut self, doc: &DeckDocument) {
-        for choice in &mut self.library.choices {
-            if choice.as_ref().is_some_and(|d| d.id == doc.id) {
-                *choice = None;
+        if let Some(seat) = self.library.editing {
+            // The other role may intentionally keep an older revision of the same list.
+            self.library.choices[seat as usize] = Some(doc.clone());
+        } else {
+            for choice in &mut self.library.choices {
+                if choice.as_ref().is_some_and(|d| d.id == doc.id) {
+                    *choice = None;
+                }
             }
         }
         self.invalidate();

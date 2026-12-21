@@ -1,4 +1,6 @@
 //! Local deck documents, verified replay and live-session presentation, independent of engine rules.
+// Live integration fixtures also compile selection.rs in an external test crate.
+extern crate self as mtg_desktop;
 #[cfg(feature = "gui")]
 mod card_detail;
 #[cfg(feature = "gui")]

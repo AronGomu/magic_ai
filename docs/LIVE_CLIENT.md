@@ -28,14 +28,17 @@ drops pending validation results. No game starts while navigating these screens.
 
 ## Select and review inputs
 
-**Validated decks** accepts paths to your text deck, the opponent's text deck, a
-play-admission catalog and an optional bot sideboard plan. Choose your seat and a
+**Validated decks** pairs you with Generalist for an untimed Legacy match,
+first to two wins. Choose each deck from the library or supply a text file.
+Under **Advanced inputs**, provide a play-admission catalog and optionally a
+bot sideboard plan. Choose your seat and a
 reproducible unsigned 64-bit seed. Relative paths use the process's working
 directory. Text import supports MTGO/Goldfish quantity/name rows, `SB:` rows,
 `Sideboard` sections and a blank separator after main-deck cards. Deck files are
-left unchanged when imported. Pick a saved library revision independently for
-each role. In this build, library selection is a preview. Export to text and
-choose **Use file** for file-based admission.
+left unchanged when imported. A library revision takes precedence over that seat's
+file until you choose **Use file**. **Inspect** shows the list. **Edit** opens the
+saved revision or makes a new local copy from a file. Save to update just that
+seat and clear the previous review.
 
 **Load and validate** reads files on a worker, parses both decks, checks catalog
 admission, validates every bot sideboard exchange against the registered pool,
@@ -63,11 +66,12 @@ matches currently use limits of 10 games, 10,000 decisions per game and 10,000
 work units per bot decision. Limits produce technical failures, never invented
 Magic draws.
 
-Review deck counts/lists, seat and seed before **Start match**. **Loaded files**
-shows paths and SHA-256 hashes. Starting consumes those exact parsed contents and
-catalog, even if a source file changed afterward; load again to pick up edits.
-Changing any input or seat invalidates the ready snapshot. These file hashes are
-review information, not a persistent qualification certificate. Match recordings
+Before **Start match**, check the seat, first choice, seed and plan. Expand
+each list to check counts, card identities and the canonical list digest.
+**Loaded files and revisions** shows file paths, document IDs, revisions and
+SHA-256 hashes. Start consumes the reviewed snapshot once. Reload files or
+reselect a library revision to include later changes. Changing an input or seat
+invalidates the review. Hashes identify the inputs without granting qualification. Match recordings
 retain the final deck/configuration and engine/policy compatibility fingerprints;
 they do not archive the external catalog or its qualification provenance.
 

@@ -31,7 +31,7 @@ Open **Decks** to search by title, folder, format tag or card name. Duplicate ti
 - **Import deck** starts with a preview. Paste text or enter a regular UTF-8 file path and use **Read file**. **Apply** replaces the working list. **Save** commits it. Cancel leaves the working copy unchanged. **Apply as unresolved draft** keeps the exact input for later correction.
 - **Edit** opens the selected revision. **Import or edit text** stages a replacement. **Export text** asks for a new file path and explicit confirmation. Duplicate creates a new saved ID. A stale editor offers **Reload saved deck** or **Save a copy**.
 - **Delete** asks before clearing affected seats and moving a deck to **Trash**. Version 1 defaults a missing `trashed` field to false. **Restore** preserves the ID, quantities and folder. There is no permanent delete action.
-- Match setup has an independent picker per role. Untagged and Legacy decks appear first. **Show all formats** reveals other tags and explains the mismatch. Back returns without changing the prior choice. Admission is a separate check.
+- Match setup has an independent picker per role. Untagged and Legacy decks appear first. **Show all formats** reveals other tags and explains the mismatch. Back returns without changing the prior choice. Choose **Load and validate** to check both roles together against the specified catalog. Editing from a seat updates that seat on save. The other seat keeps its chosen revision even for a mirror match.
 
 ## Building a deck
 
