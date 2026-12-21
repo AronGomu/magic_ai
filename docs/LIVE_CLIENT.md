@@ -208,9 +208,10 @@ applying it.
 
 ## Worker, cancellation and saving
 
-The process-boundary implementation passed native process/host contracts, the
-full default workspace and isolated offscreen GUI suites. Parent review and the
-isolated real-window check remain pending; see [U02](U02.md) for evidence and limits.
+The [development checks](ui16/DEVELOPMENT.md) cover both seats, interrupted
+commands, saving and replay. The [installed Linux checks](ui16/U03.md) ran in
+isolated Wayland windows. [U02](U02.md) records the process recovery evidence
+and pending parent review.
 
 A headless child owns Session and all engine/bot work. The parent coalesces owned
 snapshots and keeps transport acknowledgements separate from canonical revisions.
@@ -218,7 +219,9 @@ Commands remain revision/actor validated by Session. Framed IPC rejects stale
 process generations, incompatible shared-source/engine identities and regressing
 updates. Private inspection still affects display only.
 
-**Cancel session** immediately clears choices, inspection and forms. The
+To leave an unfinished match, select **Choose another match** and confirm
+**End session**. **Stay** returns to the table. Cancelling immediately
+clears choices, private inspection and forms. The
 supervisor terminates/reaps the child without waiting for cooperative engine or
 verification return. A progress watchdog reports stuck work as technical failure,
 never a Magic draw/concession. Normal root-window shutdown reaps children after
@@ -247,7 +250,10 @@ receipts are preserved, not evidence for the new process path.
 
 The completed result shows both win counts, draws and games played. The
 winner comes from the match summary. Cancellation and technical failure
-produce no result. **Rematch** returns to setup with the original registered
+produce no result. Focus a deck or sideboard heading and press Space to expand
+it. Page Up and Page Down scroll through its cards.
+
+**Rematch** returns to setup with the original registered
 decks, seat and bot plan. It discards between-game changes. If you have not
 saved the result, choose Stay to save it or Continue without saving. Enter
 a seed or select **Use previous seed**, then **Load and validate** to check
@@ -270,6 +276,11 @@ list by default. Choose a player, hide passes visible to the selected perspectiv
 jump to a turn. Filters leave the frame numbers unchanged. Playback speed
 is measured in steps per second. It does not reflect time spent thinking.
 Back returns to history or to the finished session that opened the viewer.
+
+Use Page Up and Page Down to scroll a match summary or recorded answer
+without stepping the replay. The answer still scrolls with Phases, Stack or
+Zones open, or while a zone is pinned. When the log is open, those keys scroll
+its entries. Move focus out of the recording path or search field first.
 
 ## Verified scope
 

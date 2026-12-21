@@ -148,7 +148,8 @@ impl Endpoint {
     }
     fn pump(&mut self) -> Result<(), String> {
         // A finite byte budget keeps cancellation/watchdog checks responsive.
-        let mut budget = 1024 * 1024;
+        const BUDGET: usize = 1024 * 1024;
+        let mut budget = BUDGET;
         while !self.output.is_empty() && budget > 0 {
             let (bytes, _) = self.output.as_slices();
             match self.socket.write(&bytes[..bytes.len().min(budget)]) {
@@ -162,10 +163,13 @@ impl Endpoint {
                 Err(e) => return Err(e.to_string()),
             }
         }
+        self.read_input(BUDGET)
+    }
+    fn read_input(&mut self, mut budget: usize) -> Result<(), String> {
         let mut chunk = [0; 65536];
-        let mut budget = 1024 * 1024;
         while !self.eof && budget > 0 {
-            match self.socket.read(&mut chunk) {
+            let limit = chunk.len().min(budget);
+            match self.socket.read(&mut chunk[..limit]) {
                 Ok(0) => {
                     self.eof = true;
                     break;

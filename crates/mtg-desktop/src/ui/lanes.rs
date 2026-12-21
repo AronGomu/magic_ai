@@ -263,7 +263,12 @@ impl Board<'_> {
             if squeezed {
                 height + 12.
             } else if in_hand {
-                (height * 4.4).clamp(70., 94.)
+                // Leave room for the hand label and count above the scrolling row.
+                let header =
+                    ui.text_style_height(&egui::TextStyle::Body) + ui.spacing().item_spacing.y;
+                (height * 4.4)
+                    .clamp(70., 94.)
+                    .min(ui.clip_rect().height() - header)
             } else {
                 (height * 3.4).clamp(56., 78.)
             },

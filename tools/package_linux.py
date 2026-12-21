@@ -20,6 +20,7 @@ FIXTURE = "fixtures/matches/forest-creatures.json"
 GUIDE = "docs/INSTALL_LINUX.md"
 CARD_NAMES = "data/oracle/nameable-card-names.json"
 LAND_CARD_NAMES = "data/oracle/land-only-card-names.json"
+CARD_INDEX = "data/oracle/oracle-cards-20261114220204.jsonl.gz"
 
 
 def capture(*command):
@@ -64,12 +65,19 @@ def package(args):
         scratch = Path(scratch)
         source = scratch / "source"
         source.mkdir()
+
+        def tracked(path):
+            return subprocess.run(
+                ["git", "-C", ROOT, "cat-file", "-e", f"{commit}:{path}"],
+                stderr=subprocess.DEVNULL,
+            ).returncode == 0
+
         oracle_inputs = [CARD_NAMES]
-        if subprocess.run(
-            ["git", "-C", ROOT, "cat-file", "-e", f"{commit}:{LAND_CARD_NAMES}"],
-            stderr=subprocess.DEVNULL,
-        ).returncode == 0:
+        if tracked(LAND_CARD_NAMES):
             oracle_inputs.append(LAND_CARD_NAMES)
+        # Older revisions contain the snapshot without embedding it in the editor.
+        if tracked("crates/mtg-desktop/src/deck_document/index.rs"):
+            oracle_inputs.append(CARD_INDEX)
         # Stream the tracked build inputs. Local edits never enter the package.
         with subprocess.Popen(
             [
@@ -139,6 +147,8 @@ def package(args):
         }
         if LAND_CARD_NAMES in oracle_inputs:
             manifest["embedded_land_names_sha256"] = digest(source / LAND_CARD_NAMES)
+        if CARD_INDEX in oracle_inputs:
+            manifest["embedded_card_index_sha256"] = digest(source / CARD_INDEX)
         (stage / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
         checksums = [
             f"{digest(path)}  {path.relative_to(stage)}"

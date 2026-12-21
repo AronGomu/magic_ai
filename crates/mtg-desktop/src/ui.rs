@@ -79,6 +79,8 @@ pub fn configure(ctx: &egui::Context) {
     style.visuals.window_fill = PANEL;
     style.visuals.extreme_bg_color = BG;
     style.visuals.override_text_color = Some(INK);
+    // Give keyboard focus a visible border across each expandable row.
+    style.visuals.collapsing_header_frame = true;
     style.visuals.selection.bg_fill = Color32::from_rgb(62, 92, 83);
     style.visuals.selection.stroke = egui::Stroke::new(1.0, ACCENT);
     style.spacing.item_spacing = egui::vec2(10.0, 8.0);
@@ -460,7 +462,12 @@ impl ReplayApp {
                         ui,
                         preferences::Preferences::applied(ui.ctx()).replay,
                     );
-                    regions.decision(ui, |ui| projection.recorded(ui));
+                    regions.decision(ui, |ui| {
+                        if !self.board.activity_open() {
+                            board::page(ui);
+                        }
+                        projection.recorded(ui);
+                    });
                     projection.show(ui, &regions, &mut self.board, replay.definitions());
                 });
             }
@@ -470,6 +477,7 @@ impl ReplayApp {
                     .frame(egui::Frame::new().fill(BG).inner_margin(24))
                     .show(root, |ui| {
                         egui::ScrollArea::vertical().show(ui, |ui| {
+                            board::page(ui);
                             ui.heading(format!(
                                 "Match score   {}  –  {}",
                                 frame.score.wins[0], frame.score.wins[1]

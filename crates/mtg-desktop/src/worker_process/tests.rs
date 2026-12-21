@@ -223,6 +223,17 @@ fn disconnected_child() {
 }
 
 #[test]
+fn partial_read_budget_leaves_the_rest_for_the_next_pump() {
+    let (mut peer, socket) = UnixStream::pair().unwrap();
+    let mut endpoint = Endpoint::new(socket, 1).unwrap();
+    peer.write_all(b"abcde").unwrap();
+    endpoint.read_input(3).unwrap();
+    assert_eq!(endpoint.input, b"abc");
+    endpoint.pump().unwrap();
+    assert_eq!(endpoint.input, b"abcde");
+}
+
+#[test]
 fn watchdog_kills_reaps_nonreturning_cpu_and_allows_fresh_human_session() {
     let process = launch("cpu_child", live_task(), Duration::from_secs(2));
     let child = pid(&process);

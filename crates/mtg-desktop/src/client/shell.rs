@@ -374,6 +374,7 @@ impl ClientApp {
                 Dialog::InputHelp => {
                     ui.heading("Keyboard controls");
                     ui.label("Tab and Shift+Tab move between controls. Enter activates a focused button. Escape closes the current dialog or goes back.");
+                    ui.label("Page Up and Page Down scroll match decks, replay answers or the open log.");
                     dismiss = ui.button("Close help").clicked();
                 }
             }

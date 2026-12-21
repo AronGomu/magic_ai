@@ -42,7 +42,7 @@ const CASES: &[(Case, &str)] = &[
     (Case::Starter, "Play or draw?"),
     (Case::Opening, "Keep hand"),
     (Case::Priority, "Pass priority"),
-    (Case::Targets, "Choose 2–2 targets"),
+    (Case::Targets, "Choose 2 targets"),
     (
         Case::Alternative,
         "Pay 1 life and exile a card from your hand",
@@ -396,7 +396,16 @@ fn compact_target_draft_survives_inspection_and_resize() {
     h.run_steps(3);
     h.key_press(egui::Key::Escape);
     h.run_steps(4);
-    h.get_by_label("Targets selected · 1 / 2");
+    let count = "Targets selected · 1 / 2";
+    h.get_by_label(count);
+    let visible = h.output().shapes.iter().any(|s| {
+        matches!(&s.shape, egui::Shape::Text(t) if t.galley.text() == count
+            && s.clip_rect.contains_rect(t.visual_bounding_rect()))
+    });
+    assert!(
+        visible,
+        "Target count is clipped while Continue is disabled"
+    );
     h.get_by_label("River Scout (#5)").click_accesskit();
     h.run_steps(3);
     h.get_by_label("Targets selected · 2 / 2");
@@ -408,6 +417,29 @@ fn compact_target_draft_survives_inspection_and_resize() {
         "{:?}",
         next.rect()
     );
+    assert!(rx.try_recv().is_err());
+}
+
+#[test]
+fn compact_results_reveal_the_focused_sideboard() {
+    let (mut h, rx) = screen(Case::Terminal, Player::One, [800., 600.], 1.5);
+    h.get_by_label("Your main deck").focus();
+    h.run_steps(3);
+    h.key_press(egui::Key::Tab);
+    h.run_steps(3);
+    let side = h.get_by_label("Your sideboard");
+    assert!(side.is_focused());
+    assert!(
+        h.ctx.viewport_rect().contains_rect(side.rect()),
+        "sideboard is clipped at {:?}",
+        side.rect()
+    );
+    h.key_press(egui::Key::Space);
+    h.run_steps(15);
+    h.key_press(egui::Key::PageDown);
+    h.run_steps(5);
+    let card = h.get_by_label("15 Forest").rect();
+    assert!(h.ctx.viewport_rect().contains_rect(card), "{card:?}");
     assert!(rx.try_recv().is_err());
 }
 

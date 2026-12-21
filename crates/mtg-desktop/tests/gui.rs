@@ -253,14 +253,24 @@ fn featured_board_stack_card_details_and_narrow_layout_render() {
         .get_by_label("Timeline")
         .set_value_accesskit(index as f64);
     compact.run_steps(5);
-    compact.get_by_label("Recorded answer");
+    let before = compact.get_by_label("Recorded answer").rect().top();
     compact.get_by_label("Next");
     compact.get_by_label("YOUR HAND");
     assert!(compact.query_by_label("Pass priority").is_none());
     capture(&mut compact, "board-compact-large");
+    compact.key_press(egui::Key::PageDown);
+    compact.run_steps(5);
+    assert!(compact.get_by_label("Recorded answer").rect().top() < before);
+    assert_eq!(compact.state().replay().unwrap().cursor(), index);
+    compact.key_press(egui::Key::PageUp);
+    compact.run_steps(5);
+    assert_eq!(compact.get_by_label("Recorded answer").rect().top(), before);
     compact.get_by_label("Phases").click_accesskit();
     compact.run_steps(5);
+    compact.key_press(egui::Key::PageDown);
+    compact.run_steps(5);
     compact.get_by_label("Return to battlefield");
+    assert!(compact.get_by_label("Recorded answer").rect().top() < before);
     compact.key_press(egui::Key::Escape);
     compact.run_steps(5);
     assert_eq!(compact.state().replay().unwrap().cursor(), index);

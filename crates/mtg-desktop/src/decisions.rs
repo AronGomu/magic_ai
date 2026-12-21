@@ -332,8 +332,15 @@ fn select_mode_targets(
     match count.maximum {
         0 => return,
         1 => ui.label("Choose a target"),
+        n if n == count.minimum => ui.label(format!("Choose {n} targets")),
         maximum => ui.label(format!("Choose {}–{maximum} targets", count.minimum)),
     };
+    // Keep the count visible while Continue is disabled and Tab skips it.
+    ui.small(format!(
+        "Targets selected · {} / {}",
+        selected.len(),
+        count.maximum
+    ));
     for (index, &target) in candidates.iter().enumerate() {
         let mut checked = selected.contains(&target);
         let enabled = checked || selected.len() < count.maximum;
@@ -370,11 +377,6 @@ fn select_mode_targets(
             mode.map_or_else(|| "Target".into(), |i| format!("Mode {}", i + 1)),
         );
     }
-    ui.small(format!(
-        "Targets selected · {} / {}",
-        selected.len(),
-        count.maximum
-    ));
     questions::remaining(ui, selected.len(), count.minimum);
 }
 
