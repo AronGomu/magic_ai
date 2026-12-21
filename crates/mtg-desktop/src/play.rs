@@ -344,8 +344,17 @@ impl PlayApp {
                     .filter(|_| self.inspect)
                     .and_then(|other| other.game.as_ref())
                     .map(|v| v.state.own_hand.as_slice());
-                let board = Board::live(&frame, view, self.update.query.as_ref(), inspected);
+                let offers = (!self.is_busy()
+                    && decision::active(&self.update, self.human).is_some())
+                .then(|| self.decision.offers());
+                let board =
+                    Board::live(&frame, view, self.update.query.as_ref(), inspected, offers);
                 board.show(ui, &regions, &mut self.board, &self.definitions);
+                if let Some(index) = self.board.take_choice()
+                    && let Some(command) = self.decision.choose(index, frame.revision)
+                {
+                    self.send(command);
+                }
             });
             return;
         }

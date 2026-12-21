@@ -5,6 +5,8 @@ use live::{Command, State, Update};
 use mtg_core::{ObjectId, game::*};
 use mtg_runner::session::{Prompt, Query, Response, Status};
 
+mod board;
+
 type Screen = Harness<'static, ClientApp>;
 
 fn open(update: Update, actor: Player) -> (Screen, mpsc::Receiver<Command>) {

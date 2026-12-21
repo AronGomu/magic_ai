@@ -4,14 +4,17 @@ use super::{
     ACCENT, BG, Detail, INK, MUTED, PANEL, TABLE, action_label, details, phase, player,
     prompt_label,
 };
+use crate::decisions::board::Offers;
 use crate::replay::{GameFrame, Position};
 use eframe::egui::{self, Align, Color32, Id, Layout, Rect, Response, RichText, Ui};
 use mtg_core::{
     ObjectId, Player, PublicObject, Zone,
-    game::{Definitions, EmblemAbility, Progress, Step, View},
+    game::{Definitions, EmblemAbility, Progress, Step, Target, View},
 };
 use mtg_runner::session::{Frame, Prompt, Status};
 
+#[path = "actions.rs"]
+mod actions;
 #[path = "lanes.rs"]
 mod lanes;
 
@@ -34,6 +37,8 @@ pub(crate) const STEPS: [Step; 12] = [
 
 #[derive(Default)]
 pub(crate) struct BoardState {
+    chosen: Option<usize>,
+    anchors: std::collections::BTreeMap<Target, Rect>,
     selected: Option<ObjectId>,
     drawer: Option<Drawer>,
     opener: Option<Id>,
@@ -93,6 +98,7 @@ pub(crate) struct Board<'a> {
     number: u32,
     score: Option<([u8; 2], u32)>,
     mode: Mode<'a>,
+    offers: Option<(u64, &'a Offers)>,
     inspected: Option<&'a [PublicObject]>,
 }
 
@@ -102,6 +108,7 @@ impl<'a> Board<'a> {
         view: &'a View,
         query: Option<&Prompt>,
         inspected: Option<&'a [PublicObject]>,
+        offers: Option<(u64, &'a Offers)>,
     ) -> Self {
         let actor = match frame.status {
             Status::Decision { actor, .. } => Some(actor),
@@ -123,6 +130,7 @@ impl<'a> Board<'a> {
             actor,
             number: score.completed_games + 1,
             score: Some((score.wins, score.draws)),
+            offers,
             mode: Mode::Live {
                 title: question,
                 priority: matches!(prompt, Some(Prompt::Priority(_))),
@@ -144,6 +152,7 @@ impl<'a> Board<'a> {
             actor: game.decision_actor,
             number,
             score: game.match_score.map(|s| (s.wins, s.draws)),
+            offers: None,
             mode: Mode::Replay(game, checkpoint),
             inspected,
         }
@@ -156,6 +165,7 @@ impl<'a> Board<'a> {
             actor: Some(actor),
             number: 1,
             score: None,
+            offers: None,
             mode: Mode::Preview,
             inspected: None,
         }
@@ -168,6 +178,8 @@ impl<'a> Board<'a> {
         state: &mut BoardState,
         defs: &Definitions,
     ) {
+        state.chosen = None;
+        state.anchors.clear();
         let viewer = self.view.state.actor;
         if let Some(id) = state.restore.take() {
             ui.memory_mut(|m| m.request_focus(id));
@@ -210,6 +222,10 @@ impl<'a> Board<'a> {
         }
         let mut hand_ui = region(&mut board, "hand", hand);
         self.hand(&mut hand_ui, viewer, state, defs);
+        self.overlay(ui, state);
+        if state.chosen.is_some() {
+            state.dismiss();
+        }
     }
 }
 
@@ -366,7 +382,8 @@ impl Board<'_> {
             && data.player_counters[i].is_empty();
         scroll(ui, "seat", |ui| {
             ui.horizontal_wrapped(|ui| {
-                ui.strong(player(seat));
+                let label = ui.strong(player(seat));
+                state.anchor(ui, Target::Player(seat), label.rect);
                 ui.label(
                     RichText::new(format!("{} life", data.life[i]))
                         .color(if own { MINT } else { ACCENT })
@@ -376,6 +393,7 @@ impl Board<'_> {
                     ui.label(RichText::new("TO ACT").small().color(ACCENT));
                 }
             });
+            self.menu(ui, state, Target::Player(seat));
             ui.label(
                 RichText::new(format!(
                     "Library {} · Hand {}",
@@ -581,14 +599,21 @@ impl Board<'_> {
         }
         scroll(ui, "drawer", |ui| match drawer {
             Drawer::Info(mut detail) => {
+                let mut selected = state.selected;
                 details(
                     ui,
                     self.view,
                     self.inspected,
-                    &mut state.selected,
+                    &mut selected,
                     &mut detail,
                     defs,
+                    |ui, id, rect| {
+                        let target = Target::Object(id);
+                        state.anchor(ui, target, rect);
+                        self.menu(ui, state, target);
+                    },
                 );
+                state.selected = selected;
                 state.drawer = Some(Drawer::Info(detail));
             }
             Drawer::Zones => {

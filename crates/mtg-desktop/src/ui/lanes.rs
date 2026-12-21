@@ -7,7 +7,7 @@ use super::{
 use eframe::egui::{self, Color32, RichText, Ui};
 use mtg_core::{
     Player, PublicObject, Zone,
-    game::{CardType, Definition, Definitions},
+    game::{CardType, Definition, Definitions, Target},
 };
 
 #[derive(PartialEq, Eq)]
@@ -293,6 +293,20 @@ impl Board<'_> {
             })
             .inner;
         let rect = response.rect;
+        let target = Target::Object(object.id);
+        state.anchor(ui, target, rect);
+        if self.actionable(target) {
+            ui.painter().text(
+                rect.left_top() + egui::vec2(4., 4.),
+                egui::Align2::LEFT_TOP,
+                "›",
+                egui::FontId::proportional(14.),
+                MINT,
+            );
+            response
+                .clone()
+                .on_hover_text("Open available actions and details");
+        }
         ui.painter().hline(
             (rect.left() + 6.)..=(rect.right() - 6.),
             rect.top() + 3.,

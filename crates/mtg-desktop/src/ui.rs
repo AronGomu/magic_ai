@@ -557,6 +557,7 @@ pub(crate) fn details(
     selected: &mut Option<ObjectId>,
     detail: &mut Detail,
     definitions: &mtg_core::game::Definitions,
+    mut actions: impl FnMut(&mut Ui, ObjectId, egui::Rect),
 ) {
     ui.horizontal_wrapped(|ui| {
         ui.selectable_value(detail, Detail::Stack, "Stack");
@@ -575,7 +576,8 @@ pub(crate) fn details(
             if view.stack.is_empty() {
                 ui.label(RichText::new("Nothing waiting to resolve").color(MUTED));
             }
-            for spell in view.stack.iter().rev() {
+            for (depth, spell) in view.stack.iter().rev().enumerate() {
+                use crate::decisions::board::{ability_source, caption, departed, stack_targets};
                 let card = view
                     .state
                     .public_objects
@@ -583,6 +585,7 @@ pub(crate) fn details(
                     .find(|o| o.id == spell.object)
                     .map(|o| o.card.as_str());
                 let name = match &spell.kind {
+                    kind if departed(view, kind) => "Ability from an unavailable source".to_owned(),
                     SpellKind::PlayerTrigger { ability } => {
                         format!("{} — triggered ability", ability.name())
                     }
@@ -612,7 +615,15 @@ pub(crate) fn details(
                     .inner_margin(12)
                     .corner_radius(6)
                     .show(ui, |ui| {
-                        ui.label(RichText::new(name).strong());
+                        let title=ui.label(RichText::new(name).strong());
+                        ui.small(format!("{} from top · Stack item #{}",depth+1,spell.object.0));
+                        actions(ui,spell.object,title.rect);
+                        if let Some(source)=ability_source(&spell.kind) && !departed(view,&spell.kind){
+                            ui.label(format!("Source · {}",caption(view,Target::Object(source))));
+                        }
+                        for (i,t) in stack_targets(&spell.kind).into_iter().enumerate() {
+                            ui.label(format!("Target {} · {}",i+1,caption(view,t)));
+                        }
                         if spell.kind.is_ability() {
                             ui.label(format!(
                                 "{} · #{}",
@@ -675,7 +686,8 @@ pub(crate) fn details(
                     .find(|o| o.id == id)
             });
             if let Some(object) = object {
-                ui.heading(&object.card);
+                let heading = ui.heading(&object.card);
+                actions(ui, object.id, heading.rect);
                 ui.add_space(10.0);
                 let types = view
                     .characteristics
@@ -748,7 +760,9 @@ pub(crate) fn details(
                 ui.label("No cards in this zone");
             }
             for object in cards {
-                if ui.button(&object.card).clicked() {
+                let b = ui.push_id(object.id.0, |ui| ui.button(&object.card)).inner;
+                actions(ui, object.id, b.rect);
+                if b.clicked() {
                     *selected = Some(object.id);
                     *detail = Detail::Card;
                 }

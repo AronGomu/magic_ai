@@ -134,6 +134,16 @@ impl Decision {
         })
     }
 
+    pub(super) fn offers(&self) -> (u64, &crate::decisions::board::Offers) {
+        (self.scope, self.form.board_offers())
+    }
+
+    pub(super) fn choose(&mut self, index: usize, revision: u64) -> Option<Command> {
+        self.form
+            .choose_on_board(index)
+            .map(|intent| command(revision, intent))
+    }
+
     pub(super) fn show(
         &mut self,
         ui: &mut Ui,
@@ -159,18 +169,43 @@ impl Decision {
                     return Some(previous);
                 }
             }
+            match prompt {
+                Prompt::Triggers(p) => {
+                    ui.label(format!("Pending triggers · {}", p.abilities.len()));
+                }
+                Prompt::TriggerTarget(_) => {
+                    ui.label("Pending trigger · choose targets");
+                }
+                _ => {}
+            }
             let intent = match (prompt, &update.payment_draft) {
                 (Prompt::ManaPayment(payment), Some(draft)) => {
                     self.form
                         .show_payment(ui, frame, payment, &draft.action, &draft.abilities)
                 }
                 _ => self.form.show_live(ui, frame, prompt, defs),
-            }?;
-            Some(match intent {
-                Intent::Query(query) => Command::Query { revision, query },
-                Intent::Submit(response) => Command::Submit { revision, response },
-            })
+            };
+            if let Some(view) = &frame.game {
+                use crate::decisions::board::caption;
+                for (i, link) in self.form.board_offers().links.iter().enumerate() {
+                    ui.label(format!(
+                        "{} · {} · {} › {}",
+                        i + 1,
+                        link.label,
+                        caption(view, link.from),
+                        caption(view, link.to)
+                    ));
+                }
+            }
+            intent.map(|intent| command(revision, intent))
         })
         .inner
+    }
+}
+
+fn command(revision: u64, intent: Intent) -> Command {
+    match intent {
+        Intent::Query(query) => Command::Query { revision, query },
+        Intent::Submit(response) => Command::Submit { revision, response },
     }
 }
