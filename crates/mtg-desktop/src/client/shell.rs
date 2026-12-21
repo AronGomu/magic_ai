@@ -21,6 +21,7 @@ pub(super) enum Route {
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub(super) enum Exit {
     Back,
+    Rematch,
     Close,
 }
 
@@ -89,10 +90,24 @@ impl ClientApp {
             return;
         }
         if let Some(exit) = self.shell.stopping {
-            if self.active.as_ref().is_some_and(PlayApp::can_leave) {
+            // The close timeout is for process shutdown only. Never let a new
+            // match acquire a worker while the old one is being reaped.
+            if self.active.as_mut().is_some_and(|p| {
+                !p.indexing(&ctx)
+                    && if exit == Exit::Close {
+                        p.can_leave()
+                    } else {
+                        p.is_stopped()
+                    }
+            }) {
                 self.active = None;
                 self.shell.stopping = None;
                 self.shell.route = Route::Setup;
+                if exit == Exit::Rematch {
+                    self.seed.clear();
+                } else {
+                    self.original = None;
+                }
                 if exit == Exit::Close {
                     ctx.send_viewport_cmd(ViewportCommand::Close);
                     return;
@@ -132,11 +147,22 @@ impl ClientApp {
         }
         let live = self.active.is_some();
         let mut back = false;
+        let mut rematch = false;
+        let watching = self.active.as_ref().is_some_and(PlayApp::replay_open);
         if live || self.shell.route != Route::Home {
             egui::Panel::top("client-navigation").show(root, |ui| {
                 ui.horizontal_wrapped(|ui| {
-                    let text = if live { "Choose another match" } else { "Back" };
+                    let text = if live && !watching {
+                        "Choose another match"
+                    } else {
+                        "Back"
+                    };
                     back = ui.button(text).clicked();
+                    if self.original.is_some()
+                        && self.active.as_ref().is_some_and(PlayApp::can_rematch)
+                    {
+                        rematch = ui.button("Rematch").clicked();
+                    }
                     ui.separator();
                     ui.strong("Magic AI");
                     if live {
@@ -168,8 +194,24 @@ impl ClientApp {
             ctx.request_repaint();
             return;
         }
+        if rematch {
+            self.exit(Exit::Rematch, &ctx);
+            ctx.request_repaint();
+            return;
+        }
         if back || escape {
-            self.exit(Exit::Back, &ctx);
+            if !self
+                .active
+                .as_mut()
+                .is_some_and(PlayApp::return_from_replay)
+                && !self
+                    .shell
+                    .replay
+                    .as_mut()
+                    .is_some_and(|r| r.back_to_history())
+            {
+                self.exit(Exit::Back, &ctx);
+            }
             ctx.request_repaint();
             return;
         }
@@ -190,7 +232,7 @@ impl ClientApp {
             Route::History => self
                 .shell
                 .replay
-                .get_or_insert_with(Default::default)
+                .get_or_insert_with(|| Box::new(ReplayApp::history_in(None)))
                 .show(root),
             Route::Playing | Route::Result => unreachable!("only a session owns the board"),
             route => {
@@ -220,7 +262,9 @@ impl ClientApp {
             return;
         }
         if let Some(play) = &self.active {
-            if matches!(
+            if exit == Exit::Rematch && play.update().saved.is_some() {
+                self.leave(exit, ctx);
+            } else if matches!(
                 play.update().state,
                 State::Running | State::Starting | State::Finished
             ) {
@@ -247,6 +291,7 @@ impl ClientApp {
         } else {
             // Close may be followed by another frame. Leave the discarded
             // editor before the viewport delivers its final close event.
+            self.original = None;
             self.shell.back();
             if exit == Exit::Close {
                 ctx.send_viewport_cmd(ViewportCommand::Close);
@@ -263,11 +308,17 @@ impl ClientApp {
             ui.set_max_width(410.0);
             match dialog {
                 Dialog::Leave(exit) => {
+                    let unsaved=self.active.as_ref().is_some_and(|p|p.update().state==State::Finished && p.update().saved.is_none());
                     ui.heading("Leave this session?");
-                    ui.label("Unfinished play will stop. Save a completed replay before leaving to keep it.");
+                    if unsaved {
+                        ui.label("This result has no saved replay. Stay to save it, or leave without keeping the recording.");
+                    }else{
+                        ui.label("Unfinished play will stop. Saved recordings stay on disk.");
+                    }
                     ui.horizontal_wrapped(|ui| {
                         dismiss = ui.button("Stay").clicked();
-                        if ui.button("End session").clicked() { leave = Some(exit); }
+                        let label=if exit==Exit::Rematch {"Continue without saving"} else {"End session"};
+                        if ui.button(label).clicked() { leave = Some(exit); }
                     });
                 }
                 Dialog::Unsaved(exit) => {

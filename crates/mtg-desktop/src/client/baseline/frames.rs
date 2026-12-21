@@ -286,6 +286,7 @@ pub fn update(case: Case, actor: Player) -> Update {
         payment_draft,
         error,
         saved: None,
+        saved_sha256: None,
     }
 }
 

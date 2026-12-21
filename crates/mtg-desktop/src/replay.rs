@@ -576,3 +576,111 @@ impl ReplayTransfer {
         }
     }
 }
+
+/// Read-only navigation metadata. No hand, target, card name or proposed list is
+/// copied into the index. Every cursor points into the original verified stream.
+#[derive(Default)]
+pub struct Navigation {
+    pub games: Vec<usize>,
+    pub turns: Vec<TurnMarker>,
+    pub decisions: Vec<DecisionMarker>,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub struct TurnMarker {
+    pub cursor: usize,
+    pub game: u32,
+    pub number: u32,
+    pub active: Player,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub struct DecisionMarker {
+    pub cursor: usize,
+    pub game: u32,
+    pub actor: Player,
+    pub kind: DecisionKind,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum DecisionKind {
+    Starter,
+    Sideboard,
+    Opening,
+    Turn { number: u32, step: Step },
+}
+
+impl Replay {
+    /// Build once per successful load. Visiting positions never changes the
+    /// active perspective, cursor or inspection permission.
+    pub fn navigation(&self) -> Navigation {
+        let mut index = Navigation {
+            games: self.games.iter().map(|g| g.first_frame).collect(),
+            ..Default::default()
+        };
+        for (cursor, &position) in self.timeline.iter().enumerate() {
+            let (game, actor, kind) = match position {
+                Position::Match { applied_events } => {
+                    let Some((actor, action)) = self.match_decision(applied_events) else {
+                        continue;
+                    };
+                    let game = self.match_states[applied_events]
+                        .score
+                        .games
+                        .saturating_add(1);
+                    let kind = match action {
+                        match_play::Action::ChooseStarter { .. } => DecisionKind::Starter,
+                        match_play::Action::Sideboard { .. } => DecisionKind::Sideboard,
+                    };
+                    (game, actor, kind)
+                }
+                Position::Game { number, checkpoint } => {
+                    let record = self.game_record(number);
+                    let kind =
+                        if let Some(turn) = &record.checkpoints[checkpoint].observations[0].turn {
+                            if index.turns.last().is_none_or(|t| {
+                                (t.game, t.number, t.active) != (number, turn.number, turn.active)
+                            }) {
+                                index.turns.push(TurnMarker {
+                                    cursor,
+                                    game: number,
+                                    number: turn.number,
+                                    active: turn.active,
+                                });
+                            }
+                            DecisionKind::Turn {
+                                number: turn.number,
+                                step: turn.step,
+                            }
+                        } else {
+                            DecisionKind::Opening
+                        };
+                    let Some(decision) = record.case.decisions.get(checkpoint) else {
+                        continue;
+                    };
+                    (number, decision.actor, kind)
+                }
+            };
+            index.decisions.push(DecisionMarker {
+                cursor,
+                game,
+                actor,
+                kind,
+            });
+        }
+        index
+    }
+
+    /// Filtering only consults the current actor's recorded answer. The other
+    /// seat's answers stay private even when inspecting the board.
+    pub fn visible_pass(&self, cursor: usize) -> bool {
+        let Some(&Position::Game { number, checkpoint }) = self.timeline.get(cursor) else {
+            return false;
+        };
+        self.game_record(number)
+            .case
+            .decisions
+            .get(checkpoint)
+            .is_some_and(|d| d.actor == self.perspective && matches!(d.action, Action::Pass))
+    }
+}

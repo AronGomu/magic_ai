@@ -5,7 +5,11 @@ use egui_kittest::{
     kittest::{NodeT, Queryable},
 };
 use mtg_core::{ObjectId, Player, game::*};
-use mtg_desktop::{live::State, play::PlayApp, ui::configure};
+use mtg_desktop::{
+    live::State,
+    play::PlayApp,
+    ui::{ReplayApp, configure},
+};
 use mtg_runner::{
     matches::{self, Config},
     session::{Control, Prompt, Status},
@@ -64,7 +68,7 @@ fn click(h: &mut Harness<'_, PlayApp>, label: &str) {
         .click_accesskit();
     h.run_steps(2);
 }
-fn capture(h: &mut Harness<'_, PlayApp>, name: &str) {
+fn capture<T>(h: &mut Harness<'_, T>, name: &str) {
     let p = std::env::var_os("MAGIC_LIVE_GUI_ARTIFACTS")
         .map(PathBuf::from)
         .unwrap_or_else(|| {
@@ -121,6 +125,9 @@ fn select(h: &mut Harness<'_, PlayApp>, ids: &[ObjectId]) {
 fn native_controls_drive_a_complete_development_match_and_export_a_verified_replay() {
     let _shutdown = mtg_desktop::worker_process::ShutdownGuard;
     let mut h = harness();
+    let history = tempfile::tempdir().unwrap();
+    h.state_mut()
+        .set_history_directory(history.path().to_owned());
     let defs = mtg_cards::turn_scenario_definitions();
     let mut mulligan = false;
     let mut decisions = 0;
@@ -359,6 +366,92 @@ fn native_controls_drive_a_complete_development_match_and_export_a_verified_repl
     assert!(!h.state().is_busy());
     assert_eq!(h.state().update().saved.as_deref(), Some(path.as_path()));
     assert!(path.exists(), "cancellation removed a published recording");
+    drop(h);
+    check_history(history.path(), &path);
+}
+
+fn check_history(dir: &std::path::Path, path: &std::path::Path) {
+    use std::fs;
+    fn wait_for(h: &mut Harness<'_, ReplayApp>, label: &str) {
+        let deadline = Instant::now() + Duration::from_secs(60);
+        loop {
+            h.run_steps(3);
+            if h.query_by_label(label).is_some() && !h.state().is_loading() {
+                return;
+            }
+            assert!(
+                Instant::now() < deadline,
+                "Waiting for {label}. {:?}",
+                h.state().error()
+            );
+            thread::sleep(Duration::from_millis(10));
+        }
+    }
+    let history = || {
+        Harness::builder()
+            .with_size([1100., 800.])
+            .with_context_setup(configure)
+            .build_ui_state(
+                |ui, app: &mut ReplayApp| app.show(ui),
+                ReplayApp::history_in(Some(dir.to_owned())),
+            )
+    };
+    let entry = fs::read_dir(dir).unwrap().next().unwrap().unwrap().path();
+    let data = fs::read_to_string(&entry).unwrap();
+    assert!(!data.contains("Forest") && !data.contains("Grizzly Bears"));
+    let name = format!("Open {}", path.file_name().unwrap().to_str().unwrap());
+    let bytes = fs::read(path).unwrap();
+    let copy = tempfile::tempdir().unwrap();
+    let moved = copy.path().join("moved.json");
+    fs::rename(path, &moved).unwrap();
+    let mut h = history();
+    wait_for(&mut h, &name);
+    capture(&mut h, "saved-matches");
+    h.get_by_label(&name).click_accesskit();
+    wait_for(&mut h, "Locate");
+    assert!(h.state().error().unwrap().contains("Cannot open recording"));
+    h.get_by_label("Back to saved matches").click_accesskit();
+    wait_for(&mut h, &name);
+    // This is still a valid recording. Its bytes no longer match the export.
+    let mut different = bytes.clone();
+    different.push(b' ');
+    fs::write(path, different).unwrap();
+    h.get_by_label(&name).click_accesskit();
+    wait_for(&mut h, "Locate");
+    assert!(
+        h.state()
+            .error()
+            .unwrap()
+            .contains("differs from the saved export")
+    );
+    assert!(h.state().replay().is_none());
+    assert_eq!(fs::read_to_string(&entry).unwrap(), data);
+    h.get_by_label("New location").focus();
+    h.run_steps(3);
+    h.get_by_label("New location")
+        .type_text(moved.to_str().unwrap());
+    h.run_steps(3);
+    capture(&mut h, "locate-export");
+    h.get_by_label("Locate").click_accesskit();
+    wait_for(&mut h, "Timeline");
+    h.get_by_label("Next").click_accesskit();
+    h.run_steps(4);
+    assert_eq!(h.state().replay().unwrap().cursor(), 1);
+    assert!(fs::read_to_string(&entry).unwrap().contains("moved.json"));
+    drop(h);
+    fs::remove_file(path).unwrap();
+    let mut h = history();
+    wait_for(&mut h, "Open moved.json");
+    fs::rename(&moved, path).unwrap();
+    h.get_by_label("Open moved.json").click_accesskit();
+    wait_for(&mut h, "Remove index entry");
+    h.get_by_label("Remove index entry").click_accesskit();
+    wait_for(
+        &mut h,
+        "No saved matches yet. Save a verified replay after a match to list it here.",
+    );
+    assert!(!entry.exists());
+    assert_eq!(fs::read(path).unwrap(), bytes);
     std::fs::remove_file(path).unwrap();
 }
 #[test]

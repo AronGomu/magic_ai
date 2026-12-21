@@ -1,6 +1,10 @@
 //! Native replay board. Rules execution stays behind the verified model.
+#[path = "ui/archive.rs"]
+pub(crate) mod archive;
 #[path = "ui/board.rs"]
 pub(crate) mod board;
+#[path = "ui/navigation.rs"]
+mod navigation;
 use crate::replay::{Content, GamePrompt, Inspection, Position, Replay};
 use eframe::egui::{self, Color32, RichText, Ui};
 use mtg_core::{
@@ -85,12 +89,21 @@ pub(crate) enum Detail {
     Card,
 }
 
+struct Load {
+    process: crate::worker_process::Process,
+    path: String,
+    indexed: Option<archive::Entry>,
+}
+
 pub struct ReplayApp {
     replay: Option<Replay>,
     path: String,
     title: String,
     error: Option<String>,
-    pending: Option<crate::worker_process::Process>,
+    pending: Option<Load>,
+    archive: Option<archive::Archive>,
+    indexing: Option<archive::Job<()>>,
+    navigation: navigation::Controls,
     perspective: Player,
     inspect: bool,
     board: board::BoardState,
@@ -107,6 +120,9 @@ impl Default for ReplayApp {
             title: "No recording open".into(),
             error: None,
             pending: None,
+            archive: None,
+            indexing: None,
+            navigation: Default::default(),
             perspective: Player::One,
             inspect: false,
             board: Default::default(),
@@ -118,10 +134,31 @@ impl Default for ReplayApp {
     }
 }
 impl ReplayApp {
+    pub fn history_in(root: Option<std::path::PathBuf>) -> Self {
+        Self {
+            archive: Some(archive::Archive::load(root)),
+            ..Default::default()
+        }
+    }
+
+    pub(crate) fn back_to_history(&mut self) -> bool {
+        if self.archive.as_ref().is_some_and(|a| {
+            a.selected.is_some() || self.replay.is_some() || self.pending.is_some()
+        }) {
+            let indexing = self.indexing.take();
+            let root = self.archive.as_ref().and_then(|a| a.root.clone());
+            *self = Self::history_in(root);
+            self.indexing = indexing;
+            return true;
+        }
+        false
+    }
+
     pub fn from_replay(mut replay: Replay, title: impl Into<String>) -> Self {
         replay.set_perspective(Player::One);
         replay.set_inspection(false);
         Self {
+            navigation: navigation::Controls::new(&replay),
             replay: Some(replay),
             title: title.into(),
             ..Default::default()
@@ -137,35 +174,69 @@ impl ReplayApp {
         self.error.as_deref()
     }
     pub fn open_path(&mut self, path: String, ctx: &egui::Context) {
-        // Replacing or dropping a load cancels its own process; there is no
-        // process-global permit that a stuck verification can retain.
+        if let Some(archive) = &mut self.archive {
+            archive.selected = None;
+        }
+        self.load(path, None, ctx);
+    }
+
+    pub(crate) fn open_export(&mut self, entry: archive::Entry, ctx: &egui::Context) {
+        self.load(entry.path.to_string_lossy().into_owned(), Some(entry), ctx);
+    }
+
+    fn load(&mut self, path: String, indexed: Option<archive::Entry>, ctx: &egui::Context) {
+        use crate::worker_process::{Process, Task};
+        // An older process can never complete into this request. Retain the
+        // actual submitted path even if the user edits the next one.
         self.pending = None;
         self.path = path.clone();
         self.error = None;
         self.playing = false;
+        let task = match &indexed {
+            Some(entry) => Task::IndexedReplay(entry.path.clone(), entry.sha256),
+            None => Task::Replay(path.clone().into()),
+        };
         let ctx = ctx.clone();
-        self.pending = Some(crate::worker_process::Process::start(
-            crate::worker_process::Task::Replay(path.into()),
-            move || ctx.request_repaint(),
-        ));
+        self.pending = Some(Load {
+            process: Process::start(task, move || ctx.request_repaint()),
+            path,
+            indexed,
+        });
     }
-    fn receive(&mut self) {
+
+    fn receive(&mut self, ctx: &egui::Context) {
+        if let Some(result) = self.indexing.as_ref().and_then(|job| job.poll(ctx)) {
+            self.indexing = None;
+            if let Err(e) = result {
+                self.error = Some(format!("Could not update replay history. {e}"));
+            } else if let Some(archive) = &self.archive {
+                self.archive = Some(archive::Archive::load(archive.root.clone()));
+            }
+        }
         let Some(result) = self
             .pending
             .as_ref()
-            .and_then(|process| process.take_replay())
+            .and_then(|load| load.process.take_replay())
         else {
             return;
         };
-        self.pending = None;
+        let load = self.pending.take().unwrap();
         match result {
             Ok(transfer) => {
+                if let Some(entry) = load.indexed
+                    && let Some(archive) = &self.archive
+                    && let Some(previous) = archive.selected.as_ref()
+                    && previous.path != entry.path
+                {
+                    self.indexing = Some(entry.remember(archive.root.clone()));
+                }
                 let mut replay = transfer.into_replay();
+                self.navigation = navigation::Controls::new(&replay);
                 replay.set_perspective(self.perspective);
                 replay.set_inspection(self.inspect);
                 self.replay = Some(replay);
                 self.history = Default::default();
-                self.title = Path::new(&self.path)
+                self.title = Path::new(&load.path)
                     .file_name()
                     .unwrap_or_default()
                     .to_string_lossy()
@@ -185,7 +256,7 @@ impl ReplayApp {
         self.playing = false;
     }
     pub(crate) fn dismiss_drawer(&mut self) -> bool {
-        self.board.dismiss()
+        std::mem::take(&mut self.navigation.open) || self.board.dismiss()
     }
 
     pub fn show(&mut self, root: &mut Ui) {
@@ -193,7 +264,7 @@ impl ReplayApp {
         self.editing_text = root.ctx().text_edit_focused();
     }
     fn content(&mut self, root: &mut Ui) {
-        self.receive();
+        self.receive(root.ctx());
         if !self.editing_text
             && !egui::Popup::is_any_open(root.ctx())
             && root.input(|i| i.key_pressed(egui::Key::Escape))
@@ -218,12 +289,17 @@ impl ReplayApp {
             && !egui::Popup::is_any_open(&ctx)
             && let Some(replay) = &self.replay
         {
+            let navigation_key = self.navigation.keyboard(&ctx, replay);
+            let replay = self.replay.as_ref().unwrap();
             let cursor = replay.cursor();
             let last = replay.frame_count() - 1;
-            if ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::ArrowRight)) {
+            if let Some(target) = navigation_key {
+                self.seek(target);
+            } else if ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::ArrowRight))
+            {
                 self.seek((cursor + 1).min(last));
-            }
-            if ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::ArrowLeft)) {
+            } else if ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::ArrowLeft))
+            {
                 self.seek(cursor.saturating_sub(1));
             }
             if ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::Home)) {
@@ -241,8 +317,11 @@ impl ReplayApp {
                 self.toggle_playback();
             }
         }
+        if self.navigation.open {
+            self.playing = false;
+        }
         if self.playing {
-            if self.last_step.elapsed() >= Duration::from_millis(650) {
+            if self.last_step.elapsed() >= self.navigation.delay() {
                 if let Some(replay) = &mut self.replay {
                     self.playing = replay.step_forward();
                 }
@@ -314,13 +393,38 @@ impl ReplayApp {
             });
         let Some(replay) = &self.replay else {
             egui::CentralPanel::default().show(root, |ui| {
-                ui.add_space(70.0); ui.heading("Follow every decision.");
-                ui.label("Open a verified game or match recording to explore the board, stack and choices.");
-                ui.add_space(16.0); ui.label("Drop a JSON recording here, or enter its path above.");
-                ui.label(RichText::new("Replay inspection • Read-only").color(MUTED));
+                egui::ScrollArea::vertical()
+                    .id_salt("saved-matches")
+                    .show(ui, |ui| {
+                        ui.set_width(ui.available_width());
+                        ui.heading("Follow every decision.");
+                        ui.label("Drop a JSON recording here, or enter its path above.");
+                        ui.label(RichText::new("Replay inspection • Read-only").color(MUTED));
+                        if let Some(archive) = &mut self.archive {
+                            let selected = archive.selected.is_some();
+                            if let Some(entry) =
+                                archive.show(ui, self.pending.is_some() || self.indexing.is_some())
+                            {
+                                self.open_export(entry, ui.ctx());
+                            } else if selected && archive.selected.is_none() {
+                                self.error = None;
+                                self.path.clear();
+                            }
+                        }
+                        navigation::follow(ui);
+                    });
             });
             return;
         };
+        if self.navigation.open {
+            let at = egui::CentralPanel::default()
+                .show(root, |ui| self.navigation.list(ui, replay))
+                .inner;
+            if let Some(target) = at {
+                self.seek(target);
+            }
+            return;
+        }
         let frame = replay.frame();
         match &frame.content {
             Content::Game(game) => {
@@ -400,6 +504,7 @@ impl ReplayApp {
         }
     }
     fn toggle_playback(&mut self) {
+        self.navigation.open = false;
         self.playing = !self.playing;
         self.last_step = Instant::now();
     }
@@ -443,7 +548,7 @@ impl ReplayApp {
             }
             egui::ComboBox::from_id_salt("game-picker")
                 .selected_text(if number == 0 {
-                    "Match setup".into()
+                    "Match checkpoint".into()
                 } else {
                     format!("Game {number}")
                 })
@@ -487,6 +592,9 @@ impl ReplayApp {
             }
         });
         ui.horizontal(|ui| {
+            if self.navigation.toggle(ui) {
+                self.playing = false;
+            }
             let mut position = self.replay.as_ref().unwrap().cursor();
             let label = ui.label("Timeline");
             ui.spacing_mut().slider_width = (ui.available_width()

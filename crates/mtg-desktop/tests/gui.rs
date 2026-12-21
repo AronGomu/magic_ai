@@ -284,6 +284,7 @@ fn match_setup_and_invalid_load_keep_verified_state_readable() {
         }
     }
     assert!(private.len() >= 2);
+    let index = replay.navigation();
     replay.seek(0).unwrap();
     let mut h = harness(replay, [1100.0, 800.0]);
     h.run();
@@ -324,6 +325,62 @@ fn match_setup_and_invalid_load_keep_verified_state_readable() {
             checkpoint: 0
         }
     ));
+    h.get_by_label("First").click();
+    h.run();
+    for (key, game) in [
+        (egui::Key::CloseBracket, 0),
+        (egui::Key::CloseBracket, 1),
+        (egui::Key::OpenBracket, 0),
+    ] {
+        h.key_press(key);
+        h.run_steps(3);
+        assert_eq!(h.state().replay().unwrap().cursor(), index.games[game]);
+    }
+    h.key_press(egui::Key::D);
+    h.run_steps(3);
+    h.get_by_label("Player 1 decisions").click();
+    h.run_steps(3);
+    h.get_by_label("Hide visible passes").click();
+    h.run_steps(3);
+    let at = h.state().replay().unwrap().cursor();
+    let included: Vec<_> = index
+        .decisions
+        .iter()
+        .filter(|d| d.actor == Player::One && !h.state().replay().unwrap().visible_pass(d.cursor))
+        .map(|d| d.cursor)
+        .collect();
+    h.get_by_label_contains(&format!("{} decisions · Page", included.len()));
+    let next = included.partition_point(|&c| c <= at);
+    for (key, target) in [
+        (egui::Key::ArrowRight, included[next]),
+        (egui::Key::ArrowLeft, included[next - 1]),
+    ] {
+        h.key_press_modifiers(egui::Modifiers::SHIFT, key);
+        h.run_steps(3);
+        assert_eq!(h.state().replay().unwrap().cursor(), target);
+    }
+    capture(&mut h, "decisions-filtered");
+    let t = &index.turns[0];
+    h.get_by_label("Jump to turn").click();
+    h.run_steps(3);
+    h.get_by_label(&format!(
+        "Game {} · Turn {} · Player {}",
+        t.game,
+        t.number,
+        t.active.index() + 1
+    ))
+    .click();
+    h.run_steps(3);
+    assert_eq!(h.state().replay().unwrap().cursor(), t.cursor);
+    assert!(h.query_by_label("Decision list").is_none());
+    h.key_press(egui::Key::D);
+    h.run_steps(3);
+    h.get_by_label("Decision list");
+    h.get_by_label("Play").click();
+    h.run_steps(3);
+    assert!(h.query_by_label("Decision list").is_none());
+    h.get_by_label("Pause").click();
+    h.run_steps(3);
     h.get_by_label("First").click();
     h.run();
     let ctx = egui::Context::default();

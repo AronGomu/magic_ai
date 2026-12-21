@@ -78,6 +78,7 @@ pub(crate) struct SessionStart {
 pub(crate) enum Task {
     Live(Box<SessionStart>),
     Replay(PathBuf),
+    IndexedReplay(PathBuf, [u8; 32]),
 }
 #[derive(Serialize, Deserialize)]
 pub(crate) enum Request {
@@ -691,7 +692,7 @@ fn supervise(
             Err(e) => return Err(e.to_string()),
         }
     };
-    let replay_task = matches!(task, Task::Replay(_));
+    let replay_task = matches!(task, Task::Replay(_) | Task::IndexedReplay(..));
     let mut endpoint = Endpoint::new(stream, generation)?;
     endpoint.queue(Request::Start(task))?;
     let mut sent = 0;
@@ -824,6 +825,24 @@ fn read_replay(path: &Path) -> Result<String, String> {
     Ok(input)
 }
 
+fn open_replay(
+    endpoint: &mut Endpoint,
+    path: &Path,
+    expected: Option<[u8; 32]>,
+) -> Result<(), String> {
+    use sha2::{Digest, Sha256};
+    let input = read_replay(path)?;
+    if let Some(expected) = expected
+        && <[u8; 32]>::from(Sha256::digest(input.as_bytes())) != expected
+    {
+        return Err(
+            "This file differs from the saved export. Locate the original recording.".into(),
+        );
+    }
+    let replay = crate::replay::load_development(&input).map_err(|e| e.to_string())?;
+    endpoint.send(Event::Replay(Box::new(replay.into_transfer())))
+}
+
 /// Only the headless helper binary calls this; there is no GUI fallback.
 pub fn child_main() -> Result<(), String> {
     let socket = std::env::var_os("MAGIC_WORKER_SOCKET").ok_or("Worker socket is required")?;
@@ -843,9 +862,10 @@ pub fn child_main() -> Result<(), String> {
             start.definitions,
             &mut endpoint,
         ),
-        Some(Request::Start(Task::Replay(path))) => read_replay(&path)
-            .and_then(|input| crate::replay::load_development(&input).map_err(|e| e.to_string()))
-            .and_then(|replay| endpoint.send(Event::Replay(Box::new(replay.into_transfer())))),
+        Some(Request::Start(Task::Replay(path))) => open_replay(&mut endpoint, &path, None),
+        Some(Request::Start(Task::IndexedReplay(path, digest))) => {
+            open_replay(&mut endpoint, &path, Some(digest))
+        }
         _ => Err("Desktop worker expects a start request".into()),
     };
     if let Err(error) = &result {

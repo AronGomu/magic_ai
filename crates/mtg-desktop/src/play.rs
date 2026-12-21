@@ -3,7 +3,7 @@ use crate::{
     decisions::{Form, Intent},
     live::{Command, State, Update, Worker, sealed},
     ui::{
-        ReplayApp,
+        ReplayApp, archive,
         board::{Board, BoardState, History, Regions},
     },
 };
@@ -20,6 +20,7 @@ mod decision;
 struct Pending {
     serial: u64,
     editing: bool,
+    export: Option<std::path::PathBuf>,
 }
 
 // An ordinary build has exactly one source. In the baseline a frame has no
@@ -46,6 +47,10 @@ pub struct PlayApp {
     error: Option<String>,
     output: String,
     replay: Option<ReplayApp>,
+    history_root: Option<std::path::PathBuf>,
+    published: Option<archive::Entry>,
+    indexing: Option<archive::Job<()>>,
+    index_error: Option<String>,
 }
 impl PlayApp {
     pub fn development(config: Config, human: Player, ctx: &egui::Context) -> Self {
@@ -76,6 +81,9 @@ impl PlayApp {
     }
     fn from_update(source: Source, update: Update, human: Player, development: bool) -> Self {
         let mut update = update;
+        // Publication is accepted only in reply to this instance's own command.
+        update.saved = None;
+        update.saved_sha256 = None;
         if update.frame.as_ref().is_some_and(sealed) {
             update.inspection = None;
         }
@@ -97,6 +105,10 @@ impl PlayApp {
             error: None,
             output: String::new(),
             replay: None,
+            history_root: None,
+            published: None,
+            indexing: None,
+            index_error: None,
         }
     }
     /// Test-only shell around an already running real process. Does not inject
@@ -106,6 +118,11 @@ impl PlayApp {
     pub(crate) fn siege_test_worker(worker: Worker, human: Player) -> Self {
         Self::new(worker, human, true)
     }
+    #[cfg(feature = "gui-tests")]
+    pub fn set_history_directory(&mut self, root: std::path::PathBuf) {
+        self.history_root = Some(root);
+    }
+
     pub fn update(&self) -> &Update {
         &self.update
     }
@@ -138,6 +155,7 @@ impl PlayApp {
     }
     pub fn is_busy(&self) -> bool {
         self.pending.is_some()
+            || self.indexing.is_some()
             || (self.cancelling && matches!(self.update.state, State::Starting | State::Running))
     }
     fn send(&mut self, command: Command) {
@@ -145,6 +163,11 @@ impl PlayApp {
             return;
         }
         let editing = matches!(command, Command::EditPayment { .. });
+        let export = if let Command::Save(ref path) = command {
+            Some(path.clone())
+        } else {
+            None
+        };
         self.error = None;
         let result = match &self.source {
             Source::Live(worker) => worker.send(command),
@@ -155,7 +178,13 @@ impl PlayApp {
             }
         };
         match result {
-            Ok(serial) => self.pending = Some(Pending { serial, editing }),
+            Ok(serial) => {
+                self.pending = Some(Pending {
+                    serial,
+                    editing,
+                    export,
+                })
+            }
             Err(e) => self.error = Some(e),
         }
     }
@@ -202,11 +231,68 @@ impl PlayApp {
             &self.update,
             &update,
             self.human,
-            completed.is_some_and(|p| p.editing),
+            completed.as_ref().is_some_and(|p| p.editing),
         );
+        // Cancellation cannot create a receipt or invalidate an earlier
+        // successful publication. The file is already owned by the user.
+        if !stopped
+            && !self.cancelling
+            && let Some(sent) = completed
+            && let Some(target) = sent.export
+            && update.error.is_none()
+        {
+            if sent.serial == update.acknowledged
+                && update.saved.as_ref() == Some(&target)
+                && let Some(hash) = update.saved_sha256
+                && self.update.state == State::Finished
+                && update.state == State::Finished
+                && let Some((old, new)) = before.zip(after)
+                && old.revision == new.revision
+                && old.status == new.status
+                && let Status::Finished(summary) = &new.status
+            {
+                let entry = archive::Entry::new(target, hash, summary);
+                self.indexing = Some(entry.remember(self.history_root.clone()));
+                self.index_error = None;
+                self.published = Some(entry);
+            } else {
+                update.error=Some("Save confirmation did not match this export. Check the destination before retrying.".into());
+            }
+        }
+        update.saved = self.published.as_ref().map(|e| e.path.clone());
+        update.saved_sha256 = self.published.as_ref().map(|e| e.sha256);
         self.error = update.error.clone();
         self.update = update;
     }
+    pub(crate) fn replay_open(&self) -> bool {
+        self.replay.is_some()
+    }
+
+    pub(crate) fn return_from_replay(&mut self) -> bool {
+        self.replay.take().is_some()
+    }
+
+    pub(crate) fn can_rematch(&self) -> bool {
+        self.update.state == State::Finished
+            && !self.is_busy()
+            && self.replay.is_none()
+            && self
+                .update
+                .frame
+                .as_ref()
+                .is_some_and(|f| matches!(f.status, Status::Finished(_)))
+    }
+
+    pub(crate) fn indexing(&mut self, ctx: &egui::Context) -> bool {
+        if let Some(result) = self.indexing.as_ref().and_then(|job| job.poll(ctx)) {
+            self.indexing = None;
+            self.index_error = result
+                .err()
+                .map(|e| format!("Replay saved. Could not update local history. {e}"));
+        }
+        self.indexing.is_some()
+    }
+
     pub(crate) fn dismiss_drawer(&mut self) -> bool {
         if let Some(replay) = &mut self.replay {
             replay.dismiss_drawer()
@@ -243,7 +329,7 @@ impl PlayApp {
         if !ctx.input(|i| i.key_pressed(egui::Key::Escape) && i.modifiers.is_none()) {
             return false;
         }
-        if !self.dismiss_drawer() && !self.is_busy() {
+        if !self.dismiss_drawer() && !self.return_from_replay() && !self.is_busy() {
             let Some(previous) = self.decision.previous(&self.update, self.human) else {
                 return false;
             };
@@ -267,6 +353,7 @@ impl PlayApp {
 
     fn content(&mut self, root: &mut Ui, embedded: bool) {
         self.receive();
+        self.indexing(root.ctx());
         if self.replay.is_some() {
             let mut back = false;
             egui::Panel::top("back-to-match").show(root, |ui| {
@@ -279,7 +366,8 @@ impl PlayApp {
                 return;
             }
         }
-        let private = self.update.frame.as_ref().is_some_and(sealed);
+        let stopped = matches!(self.update.state, State::Failed | State::Cancelled);
+        let private = !stopped && self.update.frame.as_ref().is_some_and(sealed);
         egui::Panel::top("live-header").show(root, |ui| {
             ui.horizontal_wrapped(|ui| {
                 if !embedded {
@@ -297,7 +385,10 @@ impl PlayApp {
                 });
                 if ui
                     .add_enabled(
-                        self.pending.is_none() && !self.cancelling && (!private || self.inspect),
+                        !stopped
+                            && self.pending.is_none()
+                            && !self.cancelling
+                            && (!private || self.inspect),
                         egui::Checkbox::new(&mut self.inspect, "Private inspection"),
                     )
                     .changed()
@@ -319,7 +410,8 @@ impl PlayApp {
                 {
                     self.cancel();
                 }
-                if let Some(frame) = &self.update.frame
+                if !stopped
+                    && let Some(frame) = &self.update.frame
                     && (frame.game.is_none()
                         || ui.max_rect().width()
                             > 36. * ui.text_style_height(&egui::TextStyle::Body))
@@ -347,7 +439,7 @@ impl PlayApp {
                 ui.colored_label(Color32::LIGHT_RED, error);
             }
         });
-        let Some(frame) = self.update.frame.clone() else {
+        let Some(frame) = self.update.frame.as_ref().filter(|_| !stopped).cloned() else {
             egui::CentralPanel::default().show(root, |ui| {
                 if self.update.state == State::Cancelled {
                     ui.heading("Session cancelled");
@@ -355,7 +447,11 @@ impl PlayApp {
                         "No result was created by cancellation. You can choose another match.",
                     );
                 } else if self.update.state == State::Failed {
-                    ui.label("Could not start this match.");
+                    ui.label(if self.update.frame.is_some() {
+                        "Session stopped. A technical failure is not a game result."
+                    } else {
+                        "Could not start this match."
+                    });
                 } else {
                     ui.spinner();
                     ui.label("Preparing the match…");
@@ -431,59 +527,57 @@ impl PlayApp {
         });
     }
     fn choices(&mut self, ui: &mut Ui, frame: &Frame) {
-        match self.update.state {
-            State::Cancelled => {
-                ui.heading("Session cancelled");
-                ui.label("No match result was recorded.");
+        if self.update.state == State::Finished {
+            let Status::Finished(result) = &frame.status else {
+                ui.label("Match result unavailable.");
                 return;
-            }
-            State::Failed => {
-                ui.heading("Session stopped");
-                ui.label("A technical failure is not a game result.");
-                return;
-            }
-            State::Finished => {
-                ui.heading("Match complete");
-                if let Status::Finished(result) = &frame.status {
-                    ui.label(format!(
-                        "Player {} wins",
-                        if result.winner == Some(Player::One) {
-                            1
-                        } else {
-                            2
-                        }
-                    ));
-                }
-                let label = ui.label("Recording filename");
-                ui.add(
-                    egui::TextEdit::singleline(&mut self.output)
-                        .hint_text("/path/to/match.json")
-                        .background_color(Color32::from_rgb(25, 35, 40)),
+            };
+            ui.heading("Match complete");
+            ui.colored_label(Color32::GOLD, archive::outcome(result));
+            ui.strong(archive::score(result));
+            ui.separator();
+            let label = ui.label("Recording filename");
+            ui.add(
+                egui::TextEdit::singleline(&mut self.output)
+                    .hint_text("/path/to/match.json")
+                    .background_color(Color32::from_rgb(25, 35, 40)),
+            )
+            .labelled_by(label.id);
+            if ui
+                .add_enabled(
+                    !self.is_busy() && !self.output.trim().is_empty(),
+                    egui::Button::new("Save verified replay"),
                 )
-                .labelled_by(label.id);
+                .clicked()
+            {
+                self.send(Command::Save(self.output.clone().into()));
+            }
+            if let Some(error) = &self.error {
+                ui.colored_label(Color32::LIGHT_RED, error);
+            }
+            if self.pending.as_ref().is_some_and(|p| p.export.is_some()) {
+                ui.spinner();
+                ui.label("Verifying and saving replay…");
+            } else if self.indexing.is_some() {
+                ui.label("Adding to replay history…");
+            } else if self.output.trim().is_empty() {
+                ui.weak("Enter a new filename to save a verified recording.");
+            }
+            if let Some(error) = &self.index_error {
+                ui.colored_label(Color32::LIGHT_RED, error);
+            }
+            if let Some(entry) = &self.published {
+                ui.label(format!("Saved {}", entry.path.display()));
                 if ui
-                    .add_enabled(
-                        self.pending.is_none() && !self.output.trim().is_empty(),
-                        egui::Button::new("Save verified replay"),
-                    )
+                    .add_enabled(!self.is_busy(), egui::Button::new("Open replay"))
                     .clicked()
                 {
-                    self.send(Command::Save(self.output.clone().into()));
+                    let mut replay = ReplayApp::default();
+                    replay.open_export(entry.clone(), ui.ctx());
+                    self.replay = Some(replay);
                 }
-                if let Some(error) = &self.error {
-                    ui.colored_label(Color32::LIGHT_RED, error);
-                }
-                if let Some(path) = self.update.saved.clone() {
-                    ui.label(format!("Saved {}", path.display()));
-                    if ui.button("Open replay").clicked() {
-                        let mut replay = ReplayApp::default();
-                        replay.open_path(path.to_string_lossy().into_owned(), ui.ctx());
-                        self.replay = Some(replay);
-                    }
-                }
-                return;
             }
-            _ => (),
+            return;
         }
         if self.cancelling {
             ui.label("Stopping after the current engine step…");

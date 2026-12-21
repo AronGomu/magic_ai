@@ -37,6 +37,7 @@ pub struct ClientApp {
     prepared: Option<Prepared>,
     error: Option<String>,
     active: Option<PlayApp>,
+    original: Option<std::sync::Arc<selection::Registration>>,
     shell: Shell,
     library: library::Browser,
 }
@@ -63,6 +64,7 @@ impl Default for ClientApp {
             prepared: None,
             error: None,
             active: None,
+            original: None,
             shell: Shell::default(),
             library: library::Browser::default(),
         }
@@ -73,6 +75,10 @@ impl ClientApp {
         Self {
             mode: Mode::Development,
             human,
+            original: Some(std::sync::Arc::new(selection::Registration::fixture(
+                config.clone(),
+                human,
+            ))),
             active: Some(PlayApp::development(config, human, ctx)),
             shell: Shell::playing(),
             ..Self::default()
@@ -101,7 +107,7 @@ impl ClientApp {
         let documents = self.library.choices.clone();
         let seed = match self.seed.trim().parse::<u64>() {
             Ok(seed) => seed,
-            Err(_) if self.mode == Mode::Development => 0,
+            Err(_) if self.mode == Mode::Development && self.original.is_none() => 0,
             Err(_) => {
                 self.error =
                     Some("Seed must be a whole number from 0 to 18446744073709551615.".into());
@@ -116,6 +122,7 @@ impl ClientApp {
             human: self.human,
             seed,
         };
+        let original = self.original.clone();
         let mode = self.mode;
         let fixture = self.fixture.clone();
         let human = self.human;
@@ -123,9 +130,13 @@ impl ClientApp {
         self.pending = Some(rx);
         let ctx = ctx.clone();
         std::thread::spawn(move || {
-            let result = match mode {
-                Mode::Decks => selection::from_sources(request, documents),
-                Mode::Development => selection::development(fixture.into(), human),
+            let result = if let Some(registered) = original {
+                registered.revalidate(seed)
+            } else {
+                match mode {
+                    Mode::Decks => selection::from_sources(request, documents),
+                    Mode::Development => selection::development(fixture.into(), human),
+                }
             };
             let _ = tx.send((generation, result));
             ctx.request_repaint();
@@ -164,6 +175,9 @@ impl ClientApp {
             && let Some(prepared) = self.prepared.take()
         {
             self.shell.route = Route::Playing;
+            self.original = Some(std::sync::Arc::new(selection::Registration::from_review(
+                &prepared,
+            )));
             self.active = Some(PlayApp::prepared(prepared, root.ctx()));
         }
     }
