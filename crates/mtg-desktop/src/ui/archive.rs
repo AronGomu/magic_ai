@@ -121,7 +121,7 @@ impl Entry {
 
 pub(crate) struct Job<T>(mpsc::Receiver<io::Result<T>>);
 impl<T: Send + 'static> Job<T> {
-    fn start(work: impl FnOnce() -> io::Result<T> + Send + 'static) -> Self {
+    pub(crate) fn start(work: impl FnOnce() -> io::Result<T> + Send + 'static) -> Self {
         let (tx, rx) = mpsc::channel();
         std::thread::spawn(move || {
             let _ = tx.send(work());
@@ -132,7 +132,7 @@ impl<T: Send + 'static> Job<T> {
         match self.0.try_recv() {
             Ok(reply) => Some(reply),
             Err(mpsc::TryRecvError::Disconnected) => {
-                Some(Err(io::Error::other("History worker stopped.")))
+                Some(Err(io::Error::other("Local file operation stopped.")))
             }
             Err(mpsc::TryRecvError::Empty) => {
                 ctx.request_repaint_after(Duration::from_millis(32));

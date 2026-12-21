@@ -12,6 +12,8 @@ use std::sync::mpsc::{self, Receiver, TryRecvError};
 #[cfg(all(test, feature = "gui-tests"))]
 mod baseline;
 mod library;
+mod sample;
+mod settings;
 mod setup;
 mod shell;
 use shell::{Route, Shell};

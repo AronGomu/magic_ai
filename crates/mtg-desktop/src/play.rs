@@ -347,12 +347,34 @@ impl PlayApp {
 
     /// The client owns the leave confirmation when it hosts the board.
     pub(crate) fn render(&mut self, root: &mut Ui, embedded: bool) {
+        self.receive();
+        // Collapsing headers read the context style, scrolling reads the UI style.
+        let saved = if self.pending.is_some()
+            || self
+                .update
+                .frame
+                .as_ref()
+                .is_some_and(|f| matches!(f.status, Status::Decision { .. }))
+        {
+            let styles = (root.style().clone(), root.ctx().global_style());
+            let instant = |s: &mut egui::Style| {
+                crate::ui::preferences::motion(s, crate::ui::preferences::Motion::Off)
+            };
+            instant(root.style_mut());
+            root.ctx().global_style_mut(instant);
+            Some(styles)
+        } else {
+            None
+        };
         self.content(root, embedded);
+        if let Some((local, global)) = saved {
+            root.set_style(local);
+            root.ctx().set_global_style(global);
+        }
         self.editing_text = root.ctx().text_edit_focused();
     }
 
     fn content(&mut self, root: &mut Ui, embedded: bool) {
-        self.receive();
         self.indexing(root.ctx());
         if self.replay.is_some() {
             let mut back = false;
@@ -453,8 +475,7 @@ impl PlayApp {
                         "Could not start this match."
                     });
                 } else {
-                    ui.spinner();
-                    ui.label("Preparing the match…");
+                    crate::ui::progress(ui, "Preparing the match…");
                 }
             });
             return;
@@ -556,8 +577,7 @@ impl PlayApp {
                 ui.colored_label(Color32::LIGHT_RED, error);
             }
             if self.pending.as_ref().is_some_and(|p| p.export.is_some()) {
-                ui.spinner();
-                ui.label("Verifying and saving replay…");
+                crate::ui::progress(ui, "Verifying and saving replay…");
             } else if self.indexing.is_some() {
                 ui.label("Adding to replay history…");
             } else if self.output.trim().is_empty() {
@@ -584,8 +604,7 @@ impl PlayApp {
             return;
         }
         if decision::active(&self.update, self.human).is_none() {
-            ui.spinner();
-            ui.label("Opponent or game engine is working…");
+            crate::ui::progress(ui, "Opponent or game engine is working…");
             return;
         }
         let command = ui

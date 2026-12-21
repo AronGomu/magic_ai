@@ -294,10 +294,14 @@ impl Board<'_> {
                 ui.scope_builder(egui::UiBuilder::new().scope_id(id), |ui| {
                     ui.set_width(size.x);
                     ui.add(
-                        egui::Button::new(if squeezed {
-                            RichText::new(label).small().color(INK)
-                        } else {
-                            RichText::new(label).color(INK)
+                        egui::Button::new({
+                            let text = RichText::new(label);
+                            let text = if squeezed { text.small() } else { text };
+                            if self.layout.bold_names {
+                                text.strong()
+                            } else {
+                                text.color(INK)
+                            }
                         })
                         .wrap()
                         .min_size(size)

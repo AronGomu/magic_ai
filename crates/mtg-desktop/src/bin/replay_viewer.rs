@@ -20,7 +20,7 @@ fn main() -> eframe::Result {
             ..Default::default()
         },
         Box::new(move |cc| {
-            mtg_desktop::ui::configure(&cc.egui_ctx);
+            mtg_desktop::ui::configure_local(&cc.egui_ctx);
             let mut app = mtg_desktop::ui::ReplayApp::default();
             if let Some(path) = path {
                 app.open_path(path, &cc.egui_ctx);

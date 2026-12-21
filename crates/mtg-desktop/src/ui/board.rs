@@ -1,5 +1,6 @@
 //! Borrowed board projections. Only the live host owns a form or sends commands.
 //! Replay supplies redacted decision contexts and the preview only a visible view.
+use super::preferences::{Layout as BoardLayout, Pane, Preferences, shortcut};
 use super::{
     ACCENT, BG, Detail, INK, MUTED, PANEL, TABLE, action_label, details, phase, player,
     prompt_label,
@@ -103,8 +104,8 @@ impl BoardState {
         self.zone = Default::default();
     }
 
-    fn toggle(&mut self, button: &Response, drawer: Drawer) {
-        if button.clicked() {
+    fn toggle(&mut self, button: &Response, drawer: Drawer, hotkey: bool) {
+        if hotkey || button.clicked() {
             if self.drawer == Some(drawer) {
                 self.dismiss();
             } else {
@@ -116,12 +117,8 @@ impl BoardState {
 }
 
 enum Mode<'a> {
-    Live {
-        title: &'static str,
-        priority: bool,
-    },
+    Live { title: &'static str, priority: bool },
     Replay(&'a GameFrame<'a>, usize),
-    #[cfg(all(test, feature = "gui-tests"))]
     Preview,
 }
 
@@ -131,6 +128,7 @@ pub(crate) struct Board<'a> {
     number: u32,
     score: Option<([u8; 2], u32)>,
     mode: Mode<'a>,
+    layout: BoardLayout,
     history: Option<&'a History>,
     offers: Option<(u64, &'a Offers)>,
     inspected: Option<&'a [PublicObject]>,
@@ -166,6 +164,7 @@ impl<'a> Board<'a> {
             score: Some((score.wins, score.draws)),
             offers,
             history: None,
+            layout: Default::default(),
             mode: Mode::Live {
                 title: question,
                 priority: matches!(prompt, Some(Prompt::Priority(_))),
@@ -189,12 +188,12 @@ impl<'a> Board<'a> {
             score: game.match_score.map(|s| (s.wins, s.draws)),
             offers: None,
             history: None,
+            layout: Default::default(),
             mode: Mode::Replay(game, checkpoint),
             inspected,
         }
     }
 
-    #[cfg(all(test, feature = "gui-tests"))]
     pub(crate) fn preview(view: &'a View, actor: Player) -> Self {
         Self {
             view,
@@ -203,6 +202,7 @@ impl<'a> Board<'a> {
             score: None,
             offers: None,
             history: None,
+            layout: Default::default(),
             mode: Mode::Preview,
             inspected: None,
         }
@@ -214,12 +214,13 @@ impl<'a> Board<'a> {
     }
 
     pub(crate) fn show(
-        &self,
+        mut self,
         ui: &mut Ui,
         regions: &Regions,
         state: &mut BoardState,
         defs: &Definitions,
     ) {
+        self.layout = regions.layout;
         state.chosen = None;
         state.anchors.clear();
         let viewer = self.view.state.actor;
@@ -227,7 +228,7 @@ impl<'a> Board<'a> {
             ui.memory_mut(|m| m.request_focus(id));
         }
         let mut board = region(ui, "table", regions.table);
-        let mut rail = region(ui, "players", regions.left);
+        let mut rail = region(ui, "players", regions.rail);
         for (seat, rect) in [
             (viewer.opponent(), regions.opponent),
             (viewer, regions.viewer),
@@ -252,17 +253,8 @@ impl<'a> Board<'a> {
         }
         self.toolbar(&mut board, state, regions.phases.is_none());
         let available = board.available_rect_before_wrap();
-        let hand_height = (board.text_style_height(&egui::TextStyle::Body) * 5. + 32.)
-            .min(available.height() * 0.36)
-            .max(0.);
-        let hand = Rect::from_min_max(
-            egui::pos2(available.left(), available.bottom() - hand_height),
-            available.max,
-        );
-        let middle = Rect::from_min_max(
-            available.min,
-            egui::pos2(available.right(), (hand.top() - 6.).max(available.top())),
-        );
+        let (middle, hand) =
+            regions.rows(available, board.text_style_height(&egui::TextStyle::Body));
         let mut field = region(&mut board, "field", middle);
         if state.drawer.is_some() {
             self.drawer(&mut field, state, defs);
@@ -283,7 +275,8 @@ impl<'a> Board<'a> {
 /// Keep a separate scroll region for the form. Hiding a secondary rail never
 /// shrinks a form just to make room for a phase label or a long activity list.
 pub(crate) struct Regions {
-    left: Rect,
+    layout: BoardLayout,
+    rail: Rect,
     table: Rect,
     opponent: Rect,
     viewer: Rect,
@@ -294,6 +287,10 @@ pub(crate) struct Regions {
 
 impl Regions {
     pub(crate) fn measure(ui: &Ui) -> Self {
+        Self::with_layout(ui, Preferences::applied(ui.ctx()).live)
+    }
+    pub(crate) fn with_layout(ui: &Ui, layout: BoardLayout) -> Self {
+        use Pane::*;
         let all = ui.available_rect_before_wrap();
         let height = ui.text_style_height(&egui::TextStyle::Body);
         let width = |s: &str| {
@@ -307,51 +304,134 @@ impl Regions {
                 .width()
             })
         };
-        let left_w = (width("Confirm damage assignment") + 54.)
+        let text_scale = f32::from(layout.decision_text) / 100.;
+        let fraction = |axis: f32, p: u8| axis * f32::from(p) / 100.;
+        let side_w = (width("Confirm damage assignment") * text_scale + 54.)
             .max(245.)
+            .max(fraction(all.width(), layout.rail_width))
             .min(all.width() * 0.43);
-        let right_w = (width("Beginning of combat") + 44.).max(158.);
-        let minimum_board = (width("Player 1 · Main phase") + 60.) * 2.5;
-        let right = (all.width() >= left_w + right_w + minimum_board + 20.
-            && all.height() >= 26. * height)
-            .then(|| Rect::from_min_max(egui::pos2(all.right() - right_w, all.top()), all.max));
-        let left = Rect::from_min_size(all.min, egui::vec2(left_w, all.height()));
-        let table = Rect::from_min_max(
-            egui::pos2(left.right() + 8., all.top()),
-            egui::pos2(right.map_or(all.right(), |r| r.left() - 8.), all.bottom()),
-        );
-        let seat_h = (height * 5. + 18.).min(left.height() * 0.24);
-        let opponent = Rect::from_min_size(left.min, egui::vec2(left.width(), seat_h));
-        let viewer = Rect::from_min_max(egui::pos2(left.left(), left.bottom() - seat_h), left.max);
-        let activity = (left.height() >= 33. * height).then(|| {
-            Rect::from_min_size(
-                egui::pos2(left.left(), opponent.bottom() + 6.),
-                egui::vec2(left.width(), (left.height() * 0.16).min(height * 7.)),
-            )
-        });
-        let top = activity.unwrap_or(opponent).bottom() + 6.;
-        let decision = Rect::from_min_max(
-            egui::pos2(left.left(), top),
-            egui::pos2(left.right(), (viewer.top() - 6.).max(top)),
-        );
+        let turn_w = (width("Beginning of combat") + 44.)
+            .max(158.)
+            .max(fraction(all.width(), layout.phase_width));
+        let min_table = (width("Player 1 · Main phase") + 60.) * 2.5;
+        let separate =
+            all.width() >= side_w + turn_w + min_table + 20. && all.height() >= 26. * height;
+        let table_w = (all.width() - side_w - 8. - if separate { turn_w + 8. } else { 0. }).max(0.);
+        let mut x = all.left();
+        let mut rail = Rect::NOTHING;
+        let mut table = Rect::NOTHING;
+        let mut phases = None;
+        for pane in layout.columns {
+            let w = match pane {
+                Players => side_w,
+                Table => table_w,
+                Phases if separate => turn_w,
+                _ => continue,
+            };
+            let rect = Rect::from_min_size(egui::pos2(x, all.top()), egui::vec2(w, all.height()));
+            match pane {
+                Players => rail = rect,
+                Table => table = rect,
+                _ => phases = Some(rect),
+            }
+            x += w + 8.;
+        }
+        let seat_h = (height * 5. + 18.).min(rail.height() * 0.24);
+        let log_h = fraction(rail.height(), layout.log_height);
+        let free = rail.height() - 2. * seat_h - 12.;
+        let show_log =
+            rail.height() >= 33. * height && free - log_h - 6. >= height * 8. * text_scale;
+        let mut y = rail.top();
+        let mut opponent = Rect::NOTHING;
+        let mut viewer = Rect::NOTHING;
+        let mut decision = Rect::NOTHING;
+        let mut activity = None;
+        for pane in layout.rail {
+            let h = match pane {
+                Opponent | Viewer => seat_h,
+                Log if show_log => log_h,
+                Decision => (free - if show_log { log_h + 6. } else { 0. }).max(0.),
+                _ => continue,
+            };
+            let rect = Rect::from_min_size(egui::pos2(rail.left(), y), egui::vec2(rail.width(), h));
+            match pane {
+                Opponent => opponent = rect,
+                Viewer => viewer = rect,
+                Decision => decision = rect,
+                _ => activity = Some(rect),
+            }
+            y += h + 6.;
+        }
         Self {
-            left,
+            layout,
+            rail,
             table,
             opponent,
             viewer,
-            phases: right,
+            phases,
             activity,
             decision,
         }
     }
 
+    fn rows(&self, available: Rect, line: f32) -> (Rect, Rect) {
+        let h = available.height().max(0.);
+        let hand_h = (h * f32::from(self.layout.hand_height) / 100.)
+            .max(3.5 * line + 22.)
+            .min(h * 0.38);
+        let mut hand = available;
+        let mut field = available;
+        if self.layout.rows[0] == Pane::Hand {
+            hand.max.y = available.top() + hand_h;
+            field.min.y = (hand.bottom() + 6.).min(available.bottom());
+        } else {
+            hand.min.y = available.bottom() - hand_h;
+            field.max.y = (hand.top() - 6.).max(available.top());
+        }
+        (field, hand)
+    }
+
+    /// Reuse the board's responsive split calculations for the settings map.
+    pub(crate) fn diagram(&self, line: f32, columns: bool) -> Vec<(Pane, Rect)> {
+        use Pane::*;
+        let mut panes = if columns {
+            vec![(Players, self.rail), (Table, self.table)]
+        } else {
+            let (field, hand) = self.rows(self.table, line);
+            let mut rows = vec![
+                (Opponent, self.opponent),
+                (Decision, self.decision),
+                (Viewer, self.viewer),
+                (Battlefield, field),
+                (Hand, hand),
+            ];
+            if let Some(log) = self.activity {
+                rows.push((Log, log));
+            }
+            rows
+        };
+        if let Some(phases) = self.phases {
+            panes.push((Phases, phases));
+        }
+        panes
+    }
+
     pub(crate) fn decision(&self, ui: &mut Ui, show: impl FnOnce(&mut Ui)) {
         let mut form = region(ui, "decision", self.decision);
+        if self.layout.decision_text != 100 {
+            for font in form.style_mut().text_styles.values_mut() {
+                font.size *= f32::from(self.layout.decision_text) / 100.;
+            }
+        }
         scroll(&mut form, "form", show);
     }
 }
 
 fn region(ui: &mut Ui, name: impl std::hash::Hash + std::fmt::Debug, bounds: Rect) -> Ui {
+    use egui::emath::GuiRounding;
+    // The scroll offset is rounded to physical pixels. Align percentage-based
+    // pane edges with it so the last focused row can scroll completely into view.
+    let bounds = bounds.round_to_pixels(ui.ctx().pixels_per_point());
     let mut child = ui.new_child(
         egui::UiBuilder::new()
             .id_salt(name)
@@ -396,7 +476,6 @@ impl Board<'_> {
                 game.prompt,
                 Some(crate::replay::GamePrompt::Priority { .. })
             ),
-            #[cfg(all(test, feature = "gui-tests"))]
             Mode::Preview => false,
         }
     }
@@ -502,6 +581,26 @@ impl Board<'_> {
         });
     }
 
+    fn phase_label(&self, step: Step) -> &'static str {
+        if self.layout.short_phases {
+            match step {
+                Step::Draw => "Draw",
+                Step::PrecombatMain => "Main 1",
+                Step::BeginningCombat => "Combat",
+                Step::DeclareAttackers => "Attack",
+                Step::DeclareBlockers => "Block",
+                Step::FirstStrikeDamage => "First strike",
+                Step::CombatDamage => "Damage",
+                Step::EndCombat => "Combat end",
+                Step::PostcombatMain => "Main 2",
+                Step::End => "End",
+                _ => phase(step),
+            }
+        } else {
+            phase(step)
+        }
+    }
+
     fn phases(&self, ui: &mut Ui) {
         ui.label(RichText::new("TURN").small().color(ACCENT));
         if let Some(turn) = &self.view.turn {
@@ -515,13 +614,13 @@ impl Board<'_> {
                         .corner_radius(5)
                         .show(ui, |ui| {
                             ui.label(
-                                RichText::new(format!("› {}", phase(step)))
+                                RichText::new(format!("› {}", self.phase_label(step)))
                                     .strong()
                                     .color(MINT),
                             );
                         });
                 } else {
-                    ui.label(RichText::new(phase(step)).small().color(MUTED));
+                    ui.label(RichText::new(self.phase_label(step)).small().color(MUTED));
                 }
             }
         } else {
@@ -552,14 +651,14 @@ impl Board<'_> {
                         "Turn {} · P{} · {}",
                         turn.number,
                         turn.active.index() + 1,
-                        phase(turn.step)
+                        self.phase_label(turn.step)
                     ));
                 } else {
                     ui.label(format!(
                         "Turn {} · {} · {}",
                         turn.number,
                         player(turn.active),
-                        phase(turn.step)
+                        self.phase_label(turn.step)
                     ));
                 }
             } else {
@@ -589,9 +688,22 @@ impl Board<'_> {
         });
         ui.horizontal_wrapped(|ui| {
             let phases = collapsed || state.drawer == Some(Drawer::Phases);
+            let keys = Preferences::applied(ui.ctx());
             let mut toggle = |label: &str, drawer: Drawer| {
-                let button = ui.selectable_label(state.drawer == Some(drawer), label);
-                state.toggle(&button, drawer);
+                let key = match drawer {
+                    Drawer::Activity => Some(keys.log),
+                    Drawer::Zones => Some(keys.zones),
+                    _ => None,
+                };
+                let mut button = ui.selectable_label(state.drawer == Some(drawer), label);
+                let mut hotkey = false;
+                if let Some(key) = key
+                    && !matches!(self.mode, Mode::Preview)
+                {
+                    hotkey = shortcut(ui.ctx(), key);
+                    button = button.on_hover_text(format!("{label} ({key})"));
+                }
+                state.toggle(&button, drawer, hotkey);
             };
             toggle(
                 &format!("Stack · {}", self.view.stack.len()),

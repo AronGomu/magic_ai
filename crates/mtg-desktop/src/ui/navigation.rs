@@ -1,5 +1,6 @@
 //! Presentation controls borrow a verified replay. A row is just a canonical
 //! cursor and a public position, never a resumable game or an action packet.
+use super::preferences::{Preferences, shortcut};
 use super::{ACCENT, Replay, phase, player};
 use crate::replay::{DecisionKind, DecisionMarker, Navigation, Position};
 use eframe::egui::{self, Key, Modifiers, Ui};
@@ -39,7 +40,7 @@ impl Controls {
     pub fn keyboard(&mut self, ctx: &egui::Context, replay: &Replay) -> Option<usize> {
         let cursor = replay.cursor();
         let pressed = |m, key| ctx.input_mut(|input| input.consume_key(m, key));
-        if pressed(Modifiers::NONE, Key::D) {
+        if shortcut(ctx, Preferences::applied(ctx).decisions) {
             self.open = !self.open;
             self.page = None;
         }
@@ -86,7 +87,10 @@ impl Controls {
     pub fn toggle(&mut self, ui: &mut Ui) -> bool {
         if ui
             .selectable_label(self.open, "Decisions")
-            .on_hover_text("Decision list (D)")
+            .on_hover_text(format!(
+                "Decision list ({})",
+                Preferences::applied(ui.ctx()).decisions
+            ))
             .clicked()
         {
             self.open = !self.open;
@@ -113,7 +117,7 @@ impl Controls {
                     }
                 });
         });
-        ui.label("Arrows step frames. Shift + arrows step matching decisions. [ and ] jump games. D toggles this list.");
+        ui.label(format!("Arrows step frames. Shift + arrows step matching decisions. [ and ] jump games. {} toggles this list.",Preferences::applied(ui.ctx()).decisions));
         ui.horizontal_wrapped(|ui| {
             reset |= ui
                 .selectable_value(&mut self.actor, None, "Both players")

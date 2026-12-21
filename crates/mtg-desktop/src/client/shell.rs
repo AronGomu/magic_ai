@@ -1,5 +1,5 @@
 //! Client routes carry presentation state only. The session remains in ClientApp.
-use super::{ClientApp, PlayApp};
+use super::{ClientApp, PlayApp, settings::Settings};
 use crate::{live::State, ui::ReplayApp};
 use eframe::egui::{self, Color32, Id, Key, Response, RichText, Ui, ViewportCommand};
 use std::time::Duration;
@@ -40,6 +40,7 @@ pub(super) struct Shell {
     restore: Option<Id>,
     stopping: Option<Exit>,
     replay: Option<Box<ReplayApp>>,
+    settings: Option<Box<Settings>>,
 }
 
 impl Shell {
@@ -59,6 +60,7 @@ impl Shell {
 
     pub(super) fn back(&mut self) {
         self.replay = None;
+        self.settings = None;
         if let Some((route, focus)) = self.history.pop() {
             self.route = route;
             self.restore = Some(focus);
@@ -72,6 +74,22 @@ impl ClientApp {
     pub fn show(&mut self, root: &mut Ui) {
         let ctx = root.ctx().clone();
         let closing = ctx.input(|i| i.viewport().close_requested());
+        if let Some(settings) = &mut self.shell.settings
+            && settings.busy()
+        {
+            if closing {
+                ctx.send_viewport_cmd(ViewportCommand::CancelClose);
+            }
+            if settings.finish(&ctx) {
+                self.shell.back();
+            } else if settings.busy() {
+                egui::CentralPanel::default().show(root, |ui| {
+                    ui.label("Saving settings…");
+                });
+            }
+            ctx.request_repaint_after(Duration::from_millis(32));
+            return;
+        }
         if self.is_saving() {
             if closing {
                 ctx.send_viewport_cmd(ViewportCommand::CancelClose);
@@ -80,8 +98,7 @@ impl ClientApp {
                 self.leave(exit, &ctx);
             } else if self.is_saving() {
                 egui::CentralPanel::default().show(root, |ui| {
-                    ui.spinner();
-                    ui.label("Saving deck…");
+                    crate::ui::progress(ui, "Saving deck…");
                 });
                 ctx.request_repaint_after(Duration::from_millis(32));
             } else {
@@ -117,8 +134,7 @@ impl ClientApp {
                     ctx.send_viewport_cmd(ViewportCommand::CancelClose);
                 }
                 egui::CentralPanel::default().show(root, |ui| {
-                    ui.spinner();
-                    ui.label("Stopping the session before returning…");
+                    crate::ui::progress(ui, "Stopping the session before returning…");
                 });
                 ctx.request_repaint_after(Duration::from_millis(20));
                 return;
@@ -181,9 +197,14 @@ impl ClientApp {
             .active
             .as_mut()
             .is_some_and(|play| play.handle_keys(&ctx));
-        let escape = !handled
-            && !egui::Popup::is_any_open(&ctx)
-            && ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, Key::Escape));
+        // Escape clears egui's text focus before this frame is drawn.
+        let escape = if let Some(settings) = &self.shell.settings {
+            !settings.editing_text && crate::ui::preferences::take_key(&ctx, Key::Escape)
+        } else {
+            !handled
+                && !egui::Popup::is_any_open(&ctx)
+                && ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, Key::Escape))
+        };
         if escape
             && self
                 .shell
@@ -196,6 +217,10 @@ impl ClientApp {
         }
         if rematch {
             self.exit(Exit::Rematch, &ctx);
+            ctx.request_repaint();
+            return;
+        }
+        if (back || escape) && self.shell.settings.as_mut().is_some_and(|s| s.dismiss()) {
             ctx.request_repaint();
             return;
         }
@@ -229,6 +254,18 @@ impl ClientApp {
         }
         match self.shell.route {
             Route::Setup | Route::Review => self.setup(root),
+            Route::Settings => {
+                let settings = self
+                    .shell
+                    .settings
+                    .get_or_insert_with(|| Box::new(Settings::new(&ctx)));
+                if settings.show(root) {
+                    self.shell.back();
+                    ctx.request_repaint();
+                } else {
+                    settings.editing_text = ctx.text_edit_focused();
+                }
+            }
             Route::History => self
                 .shell
                 .replay
@@ -243,7 +280,6 @@ impl ClientApp {
                             Route::Home => home(ui, &mut self.shell),
                             Route::Library => self.library(ui),
                             Route::Editor => self.editor(ui),
-                            Route::Settings => settings(ui),
                             _ => unreachable!(),
                         }
                         follow_focus(ui);
@@ -377,21 +413,6 @@ pub(crate) fn follow_focus(ui: &mut Ui) {
     {
         control.scroll_to_me_animation(None, egui::style::ScrollAnimation::none());
     }
-}
-
-fn settings(ui: &mut Ui) {
-    ui.heading("Settings");
-    ui.label("Display scale for this session");
-    ui.horizontal_wrapped(|ui| {
-        for (scale, label) in [(1.0, "100%"), (1.25, "125%"), (1.5, "150%")] {
-            if ui
-                .selectable_label((ui.ctx().zoom_factor() - scale).abs() < 0.01, label)
-                .clicked()
-            {
-                ui.ctx().set_zoom_factor(scale);
-            }
-        }
-    });
 }
 
 fn home(ui: &mut Ui, shell: &mut Shell) {

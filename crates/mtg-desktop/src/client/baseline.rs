@@ -12,6 +12,7 @@ use std::{path::PathBuf, sync::mpsc};
 mod decision;
 mod frames;
 mod report;
+mod settings;
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 enum Case {

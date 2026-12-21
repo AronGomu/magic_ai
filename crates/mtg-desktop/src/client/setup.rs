@@ -25,8 +25,7 @@ impl ClientApp {
                                 reveal = self.error.is_some();
                             }
                             if self.pending.is_some() {
-                                ui.spinner();
-                                ui.label("Loading and checking match inputs…");
+                                crate::ui::progress(ui, "Loading and checking match inputs…");
                                 if ui.button("Cancel check").clicked() {
                                     self.invalidate();
                                 }

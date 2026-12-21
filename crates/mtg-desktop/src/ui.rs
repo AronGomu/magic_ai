@@ -5,6 +5,8 @@ pub(crate) mod archive;
 pub(crate) mod board;
 #[path = "ui/navigation.rs"]
 mod navigation;
+#[path = "ui/preferences.rs"]
+pub(crate) mod preferences;
 use crate::replay::{Content, GamePrompt, Inspection, Position, Replay};
 use eframe::egui::{self, Color32, RichText, Ui};
 use mtg_core::{
@@ -54,6 +56,19 @@ pub(crate) fn activation_effect_label(instructions: &[Instruction]) -> Option<St
         }
         _ => return None,
     })
+}
+
+pub(crate) fn progress(ui: &mut Ui, message: &str) {
+    if ui.visuals().image_loading_spinners {
+        ui.spinner();
+    }
+    ui.label(message);
+}
+
+/// Native window setup, distinct from inert and embedded test contexts.
+pub fn configure_local(ctx: &egui::Context) {
+    configure(ctx);
+    preferences::store::init(ctx, preferences::store::directory());
 }
 
 pub fn configure(ctx: &egui::Context) {
@@ -346,8 +361,7 @@ impl ReplayApp {
                     ui.separator();
                     ui.label(&self.title);
                     if self.pending.is_some() {
-                        ui.spinner();
-                        ui.label("Verifying recording…");
+                        crate::ui::progress(ui, "Verifying recording…");
                         if ui.button("Cancel replay load").clicked() {
                             self.pending = None;
                             self.error = None;
@@ -442,7 +456,10 @@ impl ReplayApp {
                 let projection = board::Board::replay(game, frame.position, other_hand)
                     .with_history(&self.history);
                 egui::CentralPanel::default().show(root, |ui| {
-                    let regions = board::Regions::measure(ui);
+                    let regions = board::Regions::with_layout(
+                        ui,
+                        preferences::Preferences::applied(ui.ctx()).replay,
+                    );
                     regions.decision(ui, |ui| projection.recorded(ui));
                     projection.show(ui, &regions, &mut self.board, replay.definitions());
                 });

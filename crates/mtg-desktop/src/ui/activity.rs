@@ -253,7 +253,6 @@ impl Board<'_> {
                 let title = match self.mode {
                     Mode::Live { title, .. } => title,
                     Mode::Replay(..) => "Recorded choice",
-                    #[cfg(all(test, feature = "gui-tests"))]
                     Mode::Preview => "Preview",
                 };
                 ui.label(format!("{title} · {}", player(actor)));
