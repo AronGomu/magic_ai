@@ -318,6 +318,11 @@ fn select_mode_targets(
             }
         }
     }
+    ui.small(format!(
+        "Targets selected · {} / {}",
+        selected.len(),
+        count.maximum
+    ));
 }
 
 fn select(
@@ -1381,6 +1386,7 @@ impl Form {
                 if let Some(intent) = submit(ui, "Pass priority", Some(Action::Pass)) {
                     return Some(intent);
                 }
+                ui.small("Enter or Space when focused.");
                 for id in &p.lands {
                     let face = p
                         .land_faces

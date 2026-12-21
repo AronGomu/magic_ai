@@ -55,7 +55,7 @@ const CASES: &[(Case, &str)] = &[
 ];
 
 // build_ui puts an 8-point margin around widget tests. The native app gets
-// the full viewport, including the 1100-point breakpoint for the choices rail.
+// the full viewport, including the space available for decision and phase rails.
 fn viewport(ui: &mut egui::Ui) -> egui::Ui {
     let rect = ui.ctx().viewport_rect();
     let mut root = ui.new_child(egui::UiBuilder::new().max_rect(rect));
@@ -136,7 +136,7 @@ fn presentation_matrix() {
                 );
                 if case == Case::Priority {
                     let pass = harness.get_by_label("Pass priority").rect();
-                    assert_eq!(pass.left() > size[0] / 2., w >= 1100, "{name}");
+                    assert!(pass.right() < size[0] / 2., "decision rail moved: {name}");
                 }
                 if case == Case::Failure {
                     harness.get_by_label("Desktop worker stopped before startup");
@@ -243,4 +243,168 @@ fn stale_and_cancelled_checks_never_replace_the_current_review() {
     app.invalidate();
     app.accept_validation((cancelled, Ok(Prepared::preview(Player::Two))));
     assert!(!app.is_loading() && app.prepared.is_none());
+}
+
+#[test]
+fn crowded_lanes_remain_private_and_drawers_never_send_commands() {
+    for hand in [0, 7, 14] {
+        for percent in [100, 150] {
+            let actor = if hand == 7 { Player::Two } else { Player::One };
+            let (tx, rx) = mpsc::channel();
+            let mut app = ClientApp {
+                human: actor,
+                active: Some(PlayApp::baseline(frames::crowded(actor, hand), actor, tx)),
+                ..Default::default()
+            };
+            let mut h = Harness::builder()
+                .with_size([1440., 950.])
+                .with_context_setup(move |ctx| {
+                    ui::configure(ctx);
+                    ctx.global_style_mut(|s| {
+                        for font in s.text_styles.values_mut() {
+                            font.size *= percent as f32 / 100.;
+                        }
+                    });
+                })
+                .build_ui(move |ui| app.show(&mut viewport(ui)));
+            for [w, height] in [[1440, 950], [1100, 960], [800, 600]] {
+                let size = [w as f32, height as f32];
+                h.set_size(egui::Vec2::from(size));
+                h.run_steps(3);
+                let name = format!("crowded-{w}-{percent}-{hand}");
+                h.get_by_label("Pass priority").focus();
+                h.run_steps(3);
+                let pass = h.get_by_label("Pass priority");
+                assert!(pass.is_focused());
+                assert!(
+                    egui::Rect::from_min_size(egui::Pos2::ZERO, size.into())
+                        .contains_rect(pass.rect()),
+                    "{name} {:?}",
+                    pass.rect()
+                );
+                h.get_by_label("YOUR HAND");
+                h.get_by_label("OPPONENT HAND · HIDDEN");
+                h.get_by_label_contains("Transformed from Watchtower");
+                h.get_by_label_contains("Attached to #4");
+                h.get_by_label_contains("1 damage");
+                if hand > 0 {
+                    assert_eq!(h.query_all_by_label("Grove Keeper").count(), hand - 3);
+                } else {
+                    h.get_by_label("Empty hand");
+                }
+                report::inspect(&mut h, &name, size, None);
+                let capture = |h: &mut Harness<'_>, suffix: &str| {
+                    if let Some(dir) = std::env::var_os("MAGIC_UI_TEST_OUTPUT") {
+                        h.render()
+                            .unwrap()
+                            .save(PathBuf::from(dir).join(format!("{name}{suffix}.png")))
+                            .unwrap();
+                    }
+                };
+                capture(&mut h, "");
+                if hand == 14 {
+                    h.query_all_by_label("Grove Keeper").last().unwrap().focus();
+                    h.run_steps(5);
+                    let last = h.query_all_by_label("Grove Keeper").last().unwrap();
+                    assert!(last.is_focused());
+                    assert!(
+                        last.rect().right() <= w as f32,
+                        "{name} out of reach {:?}",
+                        last.rect()
+                    );
+                    last.hover();
+                    h.run_steps(5);
+                    report::inspect(&mut h, &name, size, None);
+                    h.key_press(egui::Key::Enter);
+                    h.run_steps(3);
+                    h.get_by_label("Owner: Player 1");
+                    h.key_press(egui::Key::Escape);
+                    h.run_steps(4);
+                    assert!(
+                        h.query_all_by_label("Grove Keeper")
+                            .last()
+                            .unwrap()
+                            .is_focused()
+                    );
+                    assert!(rx.try_recv().is_err());
+                }
+                for drawer in ["Stack · 12", "Zones", "Log", "Phases"] {
+                    if drawer == "Phases" && h.query_by_label(drawer).is_none() {
+                        h.get_by_label("› Main phase");
+                        continue;
+                    }
+                    h.get_by_label(drawer).click_accesskit();
+                    h.run_steps(3);
+                    h.get_by_label("Return to battlefield");
+                    if drawer == "Stack · 12" {
+                        assert_eq!(
+                            h.query_all_by_label("River Scout — triggered ability")
+                                .count(),
+                            12
+                        );
+                        if hand == 14 {
+                            capture(&mut h, "-stack");
+                        }
+                    }
+                    report::inspect(&mut h, &name, size, None);
+                    h.key_press(egui::Key::Escape);
+                    h.run_steps(4);
+                    assert!(h.query_by_label("Return to battlefield").is_none());
+                    assert!(h.get_by_label(drawer).is_focused());
+                    assert!(rx.try_recv().is_err(), "{name} sent a command");
+                }
+            }
+        }
+    }
+}
+
+#[test]
+fn inert_board_uses_only_the_supplied_public_view() {
+    use crate::ui::board::{Board, BoardState, Regions};
+    let actor = Player::Two;
+    let view = frames::crowded(actor, 7).frame.unwrap().game.unwrap();
+    let defs = mtg_cards::turn_scenario_definitions();
+    let mut state = BoardState::default();
+    let mut h = Harness::builder()
+        .with_size([1440., 950.])
+        .with_context_setup(ui::configure)
+        .build_ui(move |ui| {
+            let regions = Regions::measure(ui);
+            Board::preview(&view, actor).show(ui, &regions, &mut state, &defs);
+        });
+    h.run_steps(3);
+    h.get_by_label("Preview · Player 2");
+    h.get_by_label("River Ward").click_accesskit();
+    h.run_steps(3);
+    h.get_by_label("Owner: Player 2");
+    assert!(h.query_by_label("Pass priority").is_none());
+    report::inspect(&mut h, "inert", [1440., 950.], None);
+}
+
+#[test]
+fn compact_target_draft_survives_inspection_and_resize() {
+    let (mut h, rx) = screen(Case::Targets, Player::Two, [1440., 950.], 1.5);
+    h.get_by_label("Targets selected · 0 / 2");
+    h.get_by_label("Cliff Sentry (#4)").click_accesskit();
+    h.run_steps(3);
+    h.get_by_label("Targets selected · 1 / 2");
+    h.set_size(egui::vec2(800., 600.));
+    h.run_steps(3);
+    h.get_by_label("Stack · 0").click_accesskit();
+    h.run_steps(3);
+    h.key_press(egui::Key::Escape);
+    h.run_steps(4);
+    h.get_by_label("Targets selected · 1 / 2");
+    h.get_by_label("River Scout (#5)").click_accesskit();
+    h.run_steps(3);
+    h.get_by_label("Targets selected · 2 / 2");
+    h.get_by_label("Continue to payment").focus();
+    h.run_steps(4);
+    let next = h.get_by_label("Continue to payment");
+    assert!(
+        next.is_focused() && next.rect().bottom() <= h.get_by_label("Player 2").rect().top(),
+        "{:?}",
+        next.rect()
+    );
+    assert!(rx.try_recv().is_err());
 }

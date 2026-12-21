@@ -95,11 +95,19 @@ quarantined thread or process-global admission permit.
 
 ## Playing a match
 
-The board displays life, mana, hands, library counts, controlled permanents,
-public graveyard/exile, stack and card state. Click cards or zone buttons to inspect
-them. Wide windows place choices beside the board; narrow windows place them
-above it in a scrollable page. Cards use text labels and state information; full
-Oracle text and art remain unfinished.
+During play the left column holds both players' life, mana, library and hand
+counts around the current choice. The center separates the two battlefields and
+keeps your hand below. Move through cards with Tab, then Enter to inspect.
+Scroll each half vertically and each row horizontally to reach crowded piles.
+Use **Stack**, **Zones** or **Log** for detail. Escape or **Return to battlefield**
+closes the drawer without submitting a move. **Phases** opens the turn and score
+summary when there is too little space for the right column. Setup and results
+keep their separate scrollable forms.
+
+Replay uses the same visible cards, with a recorded answer and transport instead
+of a live form. The other player's decision payload stays private. The activity
+panel summarizes the current observation. The board uses local text and state
+markers. Full Oracle text and art remain separate from this presentation.
 
 Choose play/draw, keep or mulligan, then select and order cards to bottom. During
 priority, buttons show the engine's available lands, mana sources, spells and

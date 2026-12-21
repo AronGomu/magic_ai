@@ -232,6 +232,38 @@ fn featured_board_stack_card_details_and_narrow_layout_render() {
     h.get_by_label("Next").click();
     h.run();
     assert_eq!(h.state().replay().unwrap().cursor(), index + 1);
+    let mut compact = Harness::builder()
+        .with_size([800., 600.])
+        .with_context_setup(|ctx| {
+            configure(ctx);
+            ctx.global_style_mut(|s| {
+                for font in s.text_styles.values_mut() {
+                    font.size *= 1.5;
+                }
+            });
+        })
+        .build_ui_state(
+            |ui, a: &mut ReplayApp| a.show(ui),
+            ReplayApp::from_replay(
+                Replay::game(record.clone(), &mtg_cards::turn_scenario_definitions()).unwrap(),
+                "Large replay",
+            ),
+        );
+    compact
+        .get_by_label("Timeline")
+        .set_value_accesskit(index as f64);
+    compact.run_steps(5);
+    compact.get_by_label("Recorded answer");
+    compact.get_by_label("Next");
+    compact.get_by_label("YOUR HAND");
+    assert!(compact.query_by_label("Pass priority").is_none());
+    capture(&mut compact, "board-compact-large");
+    compact.get_by_label("Phases").click_accesskit();
+    compact.run_steps(5);
+    compact.get_by_label("Return to battlefield");
+    compact.key_press(egui::Key::Escape);
+    compact.run_steps(5);
+    assert_eq!(compact.state().replay().unwrap().cursor(), index);
 }
 
 #[test]

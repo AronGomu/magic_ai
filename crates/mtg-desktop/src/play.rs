@@ -2,12 +2,14 @@
 use crate::{
     decisions::{Form, Intent},
     live::{Command, State, Update, Worker},
-    replay::{GameFrame, GamePrompt},
-    ui::{self, Detail, ReplayApp},
+    ui::{
+        ReplayApp,
+        board::{Board, BoardState, Regions},
+    },
 };
 use eframe::egui::{self, Color32, Ui};
 use mtg_core::{
-    ObjectId, Player,
+    Player,
     game::{Definitions, ManaPaymentPrompt},
 };
 use mtg_runner::{
@@ -35,8 +37,7 @@ pub struct PlayApp {
     form: Form,
     form_key: Option<(u64, Prompt)>,
     payment_form: Option<(ManaPaymentPrompt, Form)>,
-    selected: Option<ObjectId>,
-    detail: Detail,
+    board: BoardState,
     error: Option<String>,
     output: String,
     replay: Option<ReplayApp>,
@@ -81,8 +82,7 @@ impl PlayApp {
             form: Form::default(),
             form_key: None,
             payment_form: None,
-            selected: None,
-            detail: Detail::Stack,
+            board: Default::default(),
             error: None,
             output: String::new(),
             replay: None,
@@ -108,7 +108,7 @@ impl PlayApp {
     pub fn cancel(&mut self) {
         self.cancelling = true;
         self.inspect = false;
-        self.selected = None;
+        self.board = Default::default();
         self.pending = None;
         self.form = Form::default();
         self.form_key = None;
@@ -156,7 +156,7 @@ impl PlayApp {
             if update.frame.as_ref().map(|f| f.revision)
                 != self.update.frame.as_ref().map(|f| f.revision)
             {
-                self.selected = None;
+                self.board = Default::default();
                 self.form = Form::default();
                 self.form_key = None;
                 self.payment_form = None;
@@ -165,7 +165,20 @@ impl PlayApp {
             self.update = update;
         }
     }
+    pub(crate) fn dismiss_drawer(&mut self) -> bool {
+        if let Some(replay) = &mut self.replay {
+            replay.dismiss_drawer()
+        } else {
+            self.board.dismiss()
+        }
+    }
     pub fn show(&mut self, root: &mut Ui) {
+        if !egui::Popup::is_any_open(root.ctx())
+            && root.input(|i| i.key_pressed(egui::Key::Escape))
+            && self.dismiss_drawer()
+        {
+            root.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::Escape));
+        }
         self.render(root, false);
     }
 
@@ -186,7 +199,9 @@ impl PlayApp {
         }
         egui::Panel::top("live-header").show(root, |ui| {
             ui.horizontal_wrapped(|ui| {
-                ui.heading("MAGIC / PLAY");
+                if !embedded {
+                    ui.heading("MAGIC / PLAY");
+                }
                 ui.label(if self.development {
                     "Development match"
                 } else {
@@ -204,7 +219,7 @@ impl PlayApp {
                     )
                     .changed()
                 {
-                    self.selected = None;
+                    self.board = Default::default();
                     self.send(Command::Inspect(self.inspect));
                 }
                 if !embedded
@@ -221,7 +236,11 @@ impl PlayApp {
                 {
                     self.cancel();
                 }
-                if let Some(frame) = &self.update.frame {
+                if let Some(frame) = &self.update.frame
+                    && (frame.game.is_none()
+                        || ui.max_rect().width()
+                            > 36. * ui.text_style_height(&egui::TextStyle::Body))
+                {
                     ui.label(format!(
                         "Match score {} – {}",
                         frame.match_view.wins[0], frame.match_view.wins[1]
@@ -256,6 +275,22 @@ impl PlayApp {
             });
             return;
         };
+        if let Some(view) = &frame.game {
+            egui::CentralPanel::default().show(root, |ui| {
+                let regions = Regions::measure(ui);
+                regions.decision(ui, |ui| self.choices(ui, &frame));
+                let inspected = self
+                    .update
+                    .inspection
+                    .as_ref()
+                    .filter(|_| self.inspect)
+                    .and_then(|other| other.game.as_ref())
+                    .map(|v| v.state.own_hand.as_slice());
+                let board = Board::live(&frame, view, self.update.query.as_ref(), inspected);
+                board.show(ui, &regions, &mut self.board, &self.definitions);
+            });
+            return;
+        }
         let wide = root.available_width() >= 1100.0;
         if wide {
             egui::Panel::right("live-choices")
@@ -274,7 +309,7 @@ impl PlayApp {
                         self.choices(ui, &frame);
                         ui.separator();
                     }
-                    self.board(ui, &frame);
+                    self.match_decks(ui, &frame);
                 });
         });
     }
@@ -413,146 +448,42 @@ impl PlayApp {
             });
         }
     }
-    fn board(&mut self, ui: &mut Ui, frame: &Frame) {
-        if let Some(view) = &frame.game {
-            ui.heading(format!("Game {}", frame.match_view.completed_games + 1));
-            if let Some(turn) = &view.turn {
-                ui.label(format!(
-                    "Turn {} · Player {} · {}",
-                    turn.number,
-                    if turn.active == Player::One { 1 } else { 2 },
-                    ui::phase(turn.step)
-                ));
-            }
-            let game = GameFrame {
-                observation: view,
-                decision_actor: if let Status::Decision { actor, .. } = frame.status {
-                    Some(actor)
-                } else {
-                    None
-                },
-                prompt: frame.prompt.as_ref().and_then(replay_prompt),
-                previous_decision: None,
-                next_decision: None,
-                match_score: None,
-            };
-            let other = if self.inspect {
-                self.update
-                    .inspection
-                    .as_ref()
-                    .and_then(|f| f.game.as_ref())
-                    .map(|v| v.state.own_hand.as_slice())
-            } else {
-                None
-            };
-            ui::player_area(
-                ui,
-                &game,
-                self.human.opponent(),
-                other,
-                &mut self.selected,
-                &mut self.detail,
-                &self.definitions,
-            );
-            ui.add_space(10.0);
-            ui::player_area(
-                ui,
-                &game,
-                self.human,
-                Some(&view.state.own_hand),
-                &mut self.selected,
-                &mut self.detail,
-                &self.definitions,
-            );
-            ui.add_space(10.0);
-            ui::details(
-                ui,
-                &game,
-                other,
-                &mut self.selected,
-                &mut self.detail,
-                &self.definitions,
-            );
+    fn match_decks(&self, ui: &mut Ui, frame: &Frame) {
+        ui.heading(if self.update.state == State::Finished {
+            "Final decks"
+        } else if frame.match_view.completed_games == 0 {
+            "Match setup"
         } else {
-            ui.heading(if self.update.state == State::Finished {
-                "Final decks"
-            } else if frame.match_view.completed_games == 0 {
-                "Match setup"
-            } else {
-                "Between games"
-            });
-            ui.label(format!(
-                "{} games complete",
-                frame.match_view.completed_games
-            ));
-            ui.collapsing("Your main deck", |ui| {
-                for (card, count) in &frame.match_view.own_main {
-                    ui.label(format!("{count} {card}"));
-                }
-            });
-            ui.collapsing("Your sideboard", |ui| {
-                for (card, count) in &frame.match_view.own_sideboard {
-                    ui.label(format!("{count} {card}"));
-                }
-            });
-            if self.inspect
-                && let Some(other) = &self.update.inspection
-            {
-                ui.collapsing("Opponent's deck — private inspection", |ui| {
-                    for (card, count) in &other.match_view.own_main {
-                        ui.label(format!("{count} {card}"));
-                    }
-                    ui.label("Sideboard");
-                    for (card, count) in &other.match_view.own_sideboard {
-                        ui.label(format!("{count} {card}"));
-                    }
-                });
+            "Between games"
+        });
+        ui.label(format!(
+            "{} games complete",
+            frame.match_view.completed_games
+        ));
+        ui.collapsing("Your main deck", |ui| {
+            for (card, count) in &frame.match_view.own_main {
+                ui.label(format!("{count} {card}"));
             }
+        });
+        ui.collapsing("Your sideboard", |ui| {
+            for (card, count) in &frame.match_view.own_sideboard {
+                ui.label(format!("{count} {card}"));
+            }
+        });
+        if self.inspect
+            && let Some(other) = &self.update.inspection
+        {
+            ui.collapsing("Opponent's deck — private inspection", |ui| {
+                for (card, count) in &other.match_view.own_main {
+                    ui.label(format!("{count} {card}"));
+                }
+                ui.label("Sideboard");
+                for (card, count) in &other.match_view.own_sideboard {
+                    ui.label(format!("{count} {card}"));
+                }
+            });
         }
     }
-}
-fn replay_prompt(p: &Prompt) -> Option<GamePrompt<'_>> {
-    Some(match p {
-        Prompt::Replacement(p) => GamePrompt::Replacement(p),
-        Prompt::Legend(p) => GamePrompt::Legend(p),
-        Prompt::Opening(p) => GamePrompt::Opening(p),
-        Prompt::SiegeCast(p) => GamePrompt::SiegeCast(p),
-        Prompt::Resolution(p) => GamePrompt::Resolution(p),
-        Prompt::TriggerTarget(p) => GamePrompt::TriggerTarget(p),
-        Prompt::Triggers(p) => GamePrompt::Triggers(p),
-        Prompt::Turn(p) => GamePrompt::Turn(p),
-        Prompt::Priority(p) => GamePrompt::Priority {
-            sacrifices: None,
-            channels: None,
-            ninjutsu: None,
-            prompt: p,
-            casts: &[],
-            activations: &[],
-        },
-        // Match decisions and staged queries belong to the live form only.
-        Prompt::Match(_)
-        | Prompt::Modal(_)
-        | Prompt::ModeCast { .. }
-        | Prompt::TieredCast(_)
-        | Prompt::SplitCast(_)
-        | Prompt::DividedDamage(_)
-        | Prompt::ClassLevel(_)
-        | Prompt::Equip(_)
-        | Prompt::Fortify(_)
-        | Prompt::ArtifactActivation(_)
-        | Prompt::ArtifactReturn(_)
-        | Prompt::Crew(_)
-        | Prompt::SacrificeActivation(_)
-        | Prompt::ChannelActivation(_)
-        | Prompt::Ninjutsu(_)
-        | Prompt::TapActivation(_)
-        | Prompt::Activation(_)
-        | Prompt::Mana(_)
-        | Prompt::ManaPayment(_)
-        | Prompt::TargetedCast(_)
-        | Prompt::CreatureCast(_)
-        | Prompt::SpellCast(_) => return None,
-    })
 }
 impl eframe::App for PlayApp {
     fn ui(&mut self, ui: &mut Ui, _frame: &mut eframe::Frame) {
