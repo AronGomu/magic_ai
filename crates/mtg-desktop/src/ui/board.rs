@@ -68,9 +68,13 @@ impl BoardState {
         self.drawer.is_some() || self.pin.is_some()
     }
 
+    pub(super) fn activity_open(&self) -> bool {
+        self.drawer == Some(Drawer::Activity)
+    }
+
     pub(crate) fn advance(&mut self) {
         // Preserve only readers that re-project each row from the next view.
-        if self.drawer != Some(Drawer::Activity) {
+        if !self.activity_open() {
             let pin = self.pin.take();
             *self = Self {
                 pin,
@@ -243,7 +247,7 @@ impl<'a> Board<'a> {
         if let Some(rect) = regions.activity {
             let mut activity = region(&mut rail, "activity", rect);
             scroll(&mut activity, "activity-scroll", |ui| {
-                if state.drawer == Some(Drawer::Activity) {
+                if state.activity_open() {
                     ui.strong("Activity");
                     ui.weak("Log open on the board");
                 } else {
@@ -459,7 +463,7 @@ fn scroll(ui: &mut Ui, id: &'static str, show: impl FnOnce(&mut Ui)) {
 }
 
 // Scroll passive text without requiring a focus stop on every row.
-pub(super) fn page(ui: &Ui) {
+pub(crate) fn page(ui: &Ui) {
     if ui.is_enabled() && !ui.ctx().text_edit_focused() && !egui::Popup::is_any_open(ui.ctx()) {
         for (key, direction) in [(egui::Key::PageDown, -1.), (egui::Key::PageUp, 1.)] {
             if ui.input_mut(|i| i.consume_key(egui::Modifiers::NONE, key)) {

@@ -561,6 +561,7 @@ impl PlayApp {
                         self.choices(ui, &frame);
                         ui.separator();
                     }
+                    board::page(ui);
                     self.match_decks(ui, &frame);
                     board::follow(ui);
                 });

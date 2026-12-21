@@ -434,6 +434,12 @@ fn compact_results_reveal_the_focused_sideboard() {
         "sideboard is clipped at {:?}",
         side.rect()
     );
+    h.key_press(egui::Key::Space);
+    h.run_steps(15);
+    h.key_press(egui::Key::PageDown);
+    h.run_steps(5);
+    let card = h.get_by_label("15 Forest").rect();
+    assert!(h.ctx.viewport_rect().contains_rect(card), "{card:?}");
     assert!(rx.try_recv().is_err());
 }
 

@@ -463,7 +463,7 @@ impl ReplayApp {
                         preferences::Preferences::applied(ui.ctx()).replay,
                     );
                     regions.decision(ui, |ui| {
-                        if !self.board.drawer_open() {
+                        if !self.board.activity_open() {
                             board::page(ui);
                         }
                         projection.recorded(ui);
