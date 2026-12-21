@@ -4,7 +4,7 @@ pub(crate) mod board;
 use crate::replay::{Content, GamePrompt, Inspection, Position, Replay};
 use eframe::egui::{self, Color32, RichText, Ui};
 use mtg_core::{
-    ObjectId, Player, PublicObject, Zone,
+    ObjectId, Player, PublicObject,
     game::{
         Action, CastCostChoice, Effect, EmblemAbility, Instruction, LookChoice, SpellKind, Step,
         Target, View,
@@ -83,7 +83,6 @@ pub fn configure(ctx: &egui::Context) {
 pub(crate) enum Detail {
     Stack,
     Card,
-    Zone(Player, Zone),
 }
 
 pub struct ReplayApp {
@@ -97,7 +96,8 @@ pub struct ReplayApp {
     board: board::BoardState,
     playing: bool,
     last_step: Instant,
-    path_has_focus: bool,
+    editing_text: bool,
+    history: board::History,
 }
 impl Default for ReplayApp {
     fn default() -> Self {
@@ -112,7 +112,8 @@ impl Default for ReplayApp {
             board: Default::default(),
             playing: false,
             last_step: Instant::now(),
-            path_has_focus: false,
+            editing_text: false,
+            history: Default::default(),
         }
     }
 }
@@ -163,6 +164,7 @@ impl ReplayApp {
                 replay.set_perspective(self.perspective);
                 replay.set_inspection(self.inspect);
                 self.replay = Some(replay);
+                self.history = Default::default();
                 self.title = Path::new(&self.path)
                     .file_name()
                     .unwrap_or_default()
@@ -187,8 +189,12 @@ impl ReplayApp {
     }
 
     pub fn show(&mut self, root: &mut Ui) {
+        self.content(root);
+        self.editing_text = root.ctx().text_edit_focused();
+    }
+    fn content(&mut self, root: &mut Ui) {
         self.receive();
-        if !self.path_has_focus
+        if !self.editing_text
             && !egui::Popup::is_any_open(root.ctx())
             && root.input(|i| i.key_pressed(egui::Key::Escape))
             && self.dismiss_drawer()
@@ -208,7 +214,8 @@ impl ReplayApp {
         } else if dropped.len() > 1 {
             self.error = Some("Open one recording at a time".into());
         }
-        if !self.path_has_focus
+        if !self.editing_text
+            && !egui::Popup::is_any_open(&ctx)
             && let Some(replay) = &self.replay
         {
             let cursor = replay.cursor();
@@ -280,7 +287,6 @@ impl ReplayApp {
                             .desired_width((ui.available_width() - reserve).max(70.0))
                             .hint_text("Path to a game or match .json"),
                     );
-                    self.path_has_focus = entry.has_focus();
                     let submitted = entry.lost_focus()
                         && ui.input(|i| i.key_pressed(egui::Key::Enter));
                     entry.labelled_by(label.id);
@@ -328,7 +334,10 @@ impl ReplayApp {
                     ),
                     _ => None,
                 };
-                let projection = board::Board::replay(game, frame.position, other_hand);
+                self.history
+                    .rebuild(replay, frame.position, self.perspective);
+                let projection = board::Board::replay(game, frame.position, other_hand)
+                    .with_history(&self.history);
                 egui::CentralPanel::default().show(root, |ui| {
                     let regions = board::Regions::measure(ui);
                     regions.decision(ui, |ui| projection.recorded(ui));
@@ -336,6 +345,7 @@ impl ReplayApp {
                 });
             }
             Content::Match(frame) => {
+                self.history = Default::default();
                 egui::CentralPanel::default()
                     .frame(egui::Frame::new().fill(BG).inner_margin(24))
                     .show(root, |ui| {
@@ -746,26 +756,6 @@ pub(crate) fn details(
                 }
             } else {
                 ui.label("Select a visible card to inspect its state.");
-            }
-        }
-        Detail::Zone(actor, zone) => {
-            ui.heading(format!("{} · {:?}", player(actor), zone));
-            let cards: Vec<_> = view
-                .state
-                .public_objects
-                .iter()
-                .filter(|o| o.owner == actor && o.zone == zone)
-                .collect();
-            if cards.is_empty() {
-                ui.label("No cards in this zone");
-            }
-            for object in cards {
-                let b = ui.push_id(object.id.0, |ui| ui.button(&object.card)).inner;
-                actions(ui, object.id, b.rect);
-                if b.clicked() {
-                    *selected = Some(object.id);
-                    *detail = Detail::Card;
-                }
             }
         }
     }

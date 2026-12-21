@@ -13,10 +13,15 @@ use mtg_core::{
 };
 use mtg_runner::session::{Frame, Prompt, Status};
 
+#[path = "activity.rs"]
+mod activity;
+pub(crate) use activity::History;
 #[path = "actions.rs"]
 mod actions;
 #[path = "lanes.rs"]
 mod lanes;
+#[path = "zones.rs"]
+mod zones;
 
 const EDGE: Color32 = Color32::from_rgb(50, 70, 72);
 const MINT: Color32 = Color32::from_rgb(143, 219, 194);
@@ -41,6 +46,9 @@ pub(crate) struct BoardState {
     anchors: std::collections::BTreeMap<Target, Rect>,
     selected: Option<ObjectId>,
     drawer: Option<Drawer>,
+    log: activity::Filter,
+    zone: zones::Options,
+    pin: Option<zones::Pin>,
     opener: Option<Id>,
     restore: Option<Id>,
 }
@@ -51,36 +59,57 @@ enum Drawer {
     Phases,
     Activity,
     Zones,
+    Zone(Player, Zone),
 }
 
 impl BoardState {
     pub(crate) fn drawer_open(&self) -> bool {
-        self.drawer.is_some()
+        self.drawer.is_some() || self.pin.is_some()
+    }
+
+    pub(crate) fn advance(&mut self) {
+        // Preserve only readers that re-project each row from the next view.
+        if self.drawer != Some(Drawer::Activity) {
+            let pin = self.pin.take();
+            *self = Self {
+                pin,
+                ..Default::default()
+            };
+        }
     }
 
     pub(crate) fn dismiss(&mut self) -> bool {
-        if self.drawer.take().is_none() {
+        if self.drawer.take().is_some() {
+            self.restore = self.opener.take();
+        } else if let Some(pin) = self.pin.take() {
+            self.restore = pin.opener;
+        } else {
             return false;
         }
         self.selected = None;
-        self.restore = self.opener.take();
+        self.log = Default::default();
+        self.zone = Default::default();
         true
     }
 
-    fn toggle(&mut self, button: &Response, drawer: Drawer) {
-        if !button.clicked() {
-            return;
+    fn open(&mut self, drawer: Drawer, opener: Id) {
+        // Directory buttons disappear when their zone opens.
+        if !(self.drawer == Some(Drawer::Zones) && matches!(drawer, Drawer::Zone(..))) {
+            self.opener = Some(opener);
         }
-        if self.drawer == Some(drawer) {
-            self.dismiss();
-        } else {
-            // Zone buttons inside the zone directory disappear with it.
-            if !(self.drawer == Some(Drawer::Zones)
-                && matches!(drawer, Drawer::Info(Detail::Zone(..))))
-            {
-                self.opener = Some(button.id);
+        self.drawer = Some(drawer);
+        self.selected = None;
+        self.log = Default::default();
+        self.zone = Default::default();
+    }
+
+    fn toggle(&mut self, button: &Response, drawer: Drawer) {
+        if button.clicked() {
+            if self.drawer == Some(drawer) {
+                self.dismiss();
+            } else {
+                self.open(drawer, button.id);
             }
-            self.drawer = Some(drawer);
             button.ctx.request_repaint();
         }
     }
@@ -102,6 +131,7 @@ pub(crate) struct Board<'a> {
     number: u32,
     score: Option<([u8; 2], u32)>,
     mode: Mode<'a>,
+    history: Option<&'a History>,
     offers: Option<(u64, &'a Offers)>,
     inspected: Option<&'a [PublicObject]>,
 }
@@ -135,6 +165,7 @@ impl<'a> Board<'a> {
             number: score.completed_games + 1,
             score: Some((score.wins, score.draws)),
             offers,
+            history: None,
             mode: Mode::Live {
                 title: question,
                 priority: matches!(prompt, Some(Prompt::Priority(_))),
@@ -157,6 +188,7 @@ impl<'a> Board<'a> {
             number,
             score: game.match_score.map(|s| (s.wins, s.draws)),
             offers: None,
+            history: None,
             mode: Mode::Replay(game, checkpoint),
             inspected,
         }
@@ -170,9 +202,15 @@ impl<'a> Board<'a> {
             number: 1,
             score: None,
             offers: None,
+            history: None,
             mode: Mode::Preview,
             inspected: None,
         }
+    }
+
+    pub(crate) fn with_history(mut self, history: &'a History) -> Self {
+        self.history = Some(history);
+        self
     }
 
     pub(crate) fn show(
@@ -203,7 +241,14 @@ impl<'a> Board<'a> {
         }
         if let Some(rect) = regions.activity {
             let mut activity = region(&mut rail, "activity", rect);
-            scroll(&mut activity, "activity-scroll", |ui| self.activity(ui));
+            scroll(&mut activity, "activity-scroll", |ui| {
+                if state.drawer == Some(Drawer::Activity) {
+                    ui.strong("Activity");
+                    ui.weak("Log open on the board");
+                } else {
+                    self.activity(ui, None);
+                }
+            });
         }
         self.toolbar(&mut board, state, regions.phases.is_none());
         let available = board.available_rect_before_wrap();
@@ -221,13 +266,15 @@ impl<'a> Board<'a> {
         let mut field = region(&mut board, "field", middle);
         if state.drawer.is_some() {
             self.drawer(&mut field, state, defs);
+        } else if state.pin.is_some() {
+            self.pinned(&mut field, state, defs);
         } else {
             self.battlefield(&mut field, state, defs);
         }
         let mut hand_ui = region(&mut board, "hand", hand);
         self.hand(&mut hand_ui, viewer, state, defs);
         self.overlay(ui, state);
-        if state.chosen.is_some() {
+        if state.chosen.is_some() && state.drawer.is_some() {
             state.dismiss();
         }
     }
@@ -444,55 +491,6 @@ impl Board<'_> {
         });
     }
 
-    fn zone_buttons(&self, ui: &mut Ui, seat: Player, state: &mut BoardState) {
-        for (zone, name) in [(Zone::Graveyard, "graveyard"), (Zone::Exile, "exile")] {
-            let count = self
-                .view
-                .state
-                .public_objects
-                .iter()
-                .filter(|o| o.zone == zone && o.owner == seat)
-                .count();
-            let button = ui.small_button(format!("{} {name} ({count})", player(seat)));
-            state.toggle(&button, Drawer::Info(Detail::Zone(seat, zone)));
-        }
-    }
-
-    fn activity(&self, ui: &mut Ui) {
-        ui.label(RichText::new("ACTIVITY").small().color(ACCENT));
-        if let Mode::Replay(game, _) = self.mode
-            && let Some(previous) = &game.previous_decision
-        {
-            ui.label(format!(
-                "{} · {}",
-                player(previous.actor),
-                previous
-                    .action
-                    .map(action_label)
-                    .unwrap_or("private choice")
-            ));
-        }
-        if let Some(name) = &self.view.named_card {
-            ui.label(format!("Named · {name}"));
-        }
-        if !self.view.revealed_cards.is_empty() {
-            ui.label(format!(
-                "Revealed · {}",
-                self.view.revealed_cards.join(", ")
-            ));
-        }
-        if let Some(actor) = self.actor {
-            let title = match self.mode {
-                Mode::Live { title, .. } => title,
-                Mode::Replay(..) => "Recorded choice",
-                #[cfg(all(test, feature = "gui-tests"))]
-                Mode::Preview => "Preview",
-            };
-            ui.label(format!("{title} · {}", player(actor)));
-        }
-        ui.weak(format!("{} waiting on the stack", self.view.stack.len()));
-    }
-
     fn phases(&self, ui: &mut Ui) {
         ui.label(RichText::new("TURN").small().color(ACCENT));
         if let Some(turn) = &self.view.turn {
@@ -628,8 +626,43 @@ impl Board<'_> {
                     self.zone_buttons(ui, seat, state);
                 }
             }
-            Drawer::Activity => self.activity(ui),
+            Drawer::Zone(seat, zone) => self.zone_panel(ui, seat, zone, state, defs),
+            Drawer::Activity => self.activity(ui, Some(&mut state.log)),
             Drawer::Phases => self.phases(ui),
         });
+    }
+}
+
+/// Opening a new filter must also start a fresh text undo history, even if a
+/// different perspective later opens the very same drawer.
+#[derive(Default)]
+struct Search {
+    text: String,
+    session: Option<u64>,
+}
+
+impl Search {
+    fn show(&mut self, ui: &mut Ui, title: &'static str) {
+        use std::sync::atomic::{AtomicU64, Ordering};
+        static NEXT: AtomicU64 = AtomicU64::new(0);
+        let id = *self
+            .session
+            .get_or_insert_with(|| NEXT.fetch_add(1, Ordering::Relaxed));
+        ui.horizontal_wrapped(|ui| {
+            let label = ui.label(title);
+            let width = (ui.available_width() - 70.).clamp(72., 240.);
+            ui.add(
+                egui::TextEdit::singleline(&mut self.text)
+                    .id_salt((title, id))
+                    .desired_width(width),
+            )
+            .labelled_by(label.id);
+            if ui.button("Reset").clicked() {
+                *self = Self::default();
+            }
+        });
+    }
+    fn query(&self) -> String {
+        self.text.trim().to_lowercase()
     }
 }
