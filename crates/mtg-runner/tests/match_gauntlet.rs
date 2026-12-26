@@ -851,3 +851,131 @@ fn replacing_the_executable_during_resume_is_rejected_without_new_receipts() {
     );
     assert_eq!(files(&dir.join("attempts")).len(), 2);
 }
+
+#[test]
+fn large_35k_card_catalog_qualified_gauntlet_succeeds_fresh_and_parallel_resume() {
+    let tmp = Temp::new();
+    let c = config();
+    let mut catalog = test_catalog(&c);
+    for i in 0..35_429 {
+        catalog.cards.insert(
+            format!("Oracle Bulk Fixture Card {i:05}"),
+            Card {
+                oracle_id: Some(format!("00000000-0000-0000-0000-{i:012}")),
+                legacy_legal: Some(true),
+                copy_limit: Some(4),
+                implementation: Implementation::Unsupported,
+            },
+        );
+    }
+    assert_eq!(catalog.cards.len(), 35_432);
+    let compact_bytes = serde_json::to_vec(&catalog).unwrap();
+    assert!(
+        compact_bytes.len() > 5 * 1024 * 1024,
+        "35k catalog must exceed 5 MiB compact JSON (got {} bytes)",
+        compact_bytes.len()
+    );
+
+    // 1. Verify worker stdin directly accepts an unfiltered >5 MiB WorkerInit line
+    //    without hitting the old 4 MiB line-length crash.
+    {
+        use std::io::{BufRead, BufReader, Write};
+        let mut child = Running(
+            Command::new(executable())
+                .arg("gauntlet-worker")
+                .stdin(Stdio::piped())
+                .stdout(Stdio::piped())
+                .stderr(Stdio::inherit())
+                .spawn()
+                .unwrap(),
+        );
+        let mut stdin = child.0.stdin.take().unwrap();
+        let stdout = child.0.stdout.take().unwrap();
+        let init_line = serde_json::to_vec(&json!({ "catalog": catalog })).unwrap();
+        assert!(init_line.len() > 5 * 1024 * 1024);
+        let bad_req = serde_json::to_vec(&json!({
+            "input": {
+                "kind": "Match",
+                "input": {
+                    "setup": {
+                        "decks": c.decks,
+                        "first_chooser": "One",
+                        "seed": 2
+                    },
+                    "plans": c.plans,
+                    "max_games": c.max_games,
+                    "max_decisions": c.max_decisions,
+                    "work_per_decision": c.work_per_decision
+                }
+            },
+            "output": tmp.0.join("nonexistent-recording.json"),
+            "verify_only": true
+        }))
+        .unwrap();
+        let writer = thread::spawn(move || {
+            stdin.write_all(&init_line).unwrap();
+            stdin.write_all(b"\n").unwrap();
+            stdin.write_all(&bad_req).unwrap();
+            stdin.write_all(b"\n").unwrap();
+            stdin.flush().unwrap();
+            stdin
+        });
+        let mut line = String::new();
+        let read_bytes = BufReader::new(stdout).read_line(&mut line).unwrap();
+        assert!(read_bytes > 0, "worker must reply after >5 MiB init line");
+        let resp: Value = serde_json::from_str(&line).unwrap();
+        assert!(resp["result"]["Err"].is_string());
+        drop(writer.join().unwrap());
+    }
+
+    // 2. Fresh qualified match campaign with full 35,432-card catalog succeeds cleanly.
+    let dir = tmp.0.join("qualified-35k");
+    let fresh = gauntlet::run_qualified_matches(
+        c.clone(),
+        catalog.clone(),
+        &dir,
+        executable(),
+        2,
+        WATCHDOG,
+    )
+    .unwrap();
+    assert_accounted(&fresh);
+    assert_eq!(
+        (fresh.completed, fresh.resumed, fresh.technical_failures),
+        (2, 0, 0)
+    );
+
+    // 3. Parallel resume with 2 workers verifies all receipts cleanly.
+    let resumed = gauntlet::run_qualified_matches(
+        c.clone(),
+        catalog.clone(),
+        &dir,
+        executable(),
+        2,
+        WATCHDOG,
+    )
+    .unwrap();
+    assert_accounted(&resumed);
+    assert_eq!(
+        (
+            resumed.completed,
+            resumed.resumed,
+            resumed.technical_failures
+        ),
+        (2, 2, 0)
+    );
+    assert_eq!(resumed.outcomes, fresh.outcomes);
+
+    // 4. Changing even an unrelated card in the 35k catalog is still rejected by campaign.json.
+    let mut mutated = catalog;
+    mutated
+        .cards
+        .get_mut("Oracle Bulk Fixture Card 30000")
+        .unwrap()
+        .legacy_legal = Some(false);
+    assert!(
+        gauntlet::run_qualified_matches(c, mutated, &dir, executable(), 2, WATCHDOG)
+            .unwrap_err()
+            .contains("inputs or executable changed")
+    );
+}
