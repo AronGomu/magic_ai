@@ -57,11 +57,11 @@ impl SourceQualities {
     }
 
     pub(super) fn object(defs: &Definitions, state: &State, id: ObjectId) -> Self {
-        if let Some(current) = continuous::current(defs, state, id) {
-            return Self {
-                colors: current.colors,
-                types: current.types,
-            };
+        if let Some(qualities) = continuous::with_current(defs, state, id, |current| Self {
+            colors: current.colors.clone(),
+            types: current.types.clone(),
+        }) {
+            return qualities;
         }
         let faces = state.faces(&state.objects[&id]);
         Self {
@@ -269,6 +269,16 @@ fn restrictions<'a>(
     )
 }
 
+pub(super) fn has_any_protection(defs: &Definitions, s: &Snapshot, target: Target) -> bool {
+    restrictions(defs, s, target, None).any(|r| {
+        matches!(
+            r,
+            TargetingRestriction::ProtectionFromColors(_)
+                | TargetingRestriction::ProtectionFromCardTypes(_)
+        )
+    })
+}
+
 pub(super) fn protections<'a>(
     defs: &'a Definitions,
     s: &'a Snapshot,
@@ -329,11 +339,12 @@ pub(super) fn wards(
                 .then_some(source)
         })
         .peekable();
-    let characteristics =
-        (sources.peek().is_some() && continuous::active(defs, &s.state)).then(|| {
-            continuous::evaluate_state(defs, &s.state)
+    let characteristics = (sources.peek().is_some() && continuous::active(defs, &s.state)).then(
+        || {
+            continuous::evaluate_state_arc(defs, &s.state)
                 .expect("validated persisted continuous effects")
-        });
+        },
+    );
     let mut wards = Vec::new();
     for source in sources {
         let current = characteristics.as_ref().map(|values| &values[&source]);

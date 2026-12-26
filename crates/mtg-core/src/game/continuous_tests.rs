@@ -901,3 +901,225 @@ fn runtime_reconsiders_dependencies_after_each_effect_in_a_loop() {
         }
     }
 }
+
+#[test]
+fn stamp_ids_json_matches_btreemap_byte_for_byte() {
+    for def_count in [0usize, 1, 2, 10, 12] {
+        let mut expected = BTreeMap::new();
+        expected.insert("conditional".to_string(), 11u64);
+        expected.insert("equipment".to_string(), 12u64);
+        expected.insert("anthem".to_string(), 13u64);
+        expected.insert("adjustments".to_string(), 14u64);
+        let mut definitions = Vec::with_capacity(def_count);
+        for i in 0..def_count {
+            let id = 100 + i as u64;
+            expected.insert(format!("definition:{i}"), id);
+            definitions.push(id);
+        }
+        let stamp_ids = StampIds {
+            conditional: 11,
+            equipment: 12,
+            anthem: 13,
+            adjustments: 14,
+            definitions,
+            extra: BTreeMap::new(),
+        };
+        let actual_json = serde_json::to_string(&stamp_ids).unwrap();
+        let expected_json = serde_json::to_string(&expected).unwrap();
+        assert_eq!(actual_json, expected_json, "mismatch for def_count={def_count}");
+        let roundtrip: StampIds = serde_json::from_str(&actual_json).unwrap();
+        assert_eq!(roundtrip, stamp_ids);
+    }
+}
+
+#[test]
+fn cache_matches_uncached_across_mutations_attachments_rollbacks_and_fast_pass() {
+    let mut defs = defs();
+    defs.insert(
+        "moon".into(),
+        Definition::Enchantment {
+            cost: Default::default(),
+            static_abilities: Default::default(),
+            enter_triggers: vec![],
+            cast_triggers: vec![],
+        },
+    );
+    defs.set_continuous_effects(
+        "moon",
+        vec![StaticEffect {
+            selection: Selection::NonbasicLands,
+            changes: vec![Change::SetBasicLandTypes([BasicLandType::Mountain].into())],
+        }],
+    )
+    .unwrap();
+    defs.insert(
+        "dual".into(),
+        Definition::TypedLand {
+            types: [BasicLandType::Island, BasicLandType::Mountain].into(),
+            life_for_untapped: None,
+        },
+    );
+    defs.insert(
+        "steal".into(),
+        targeted(vec![Change::Control(B)], Duration::UntilCleanup),
+    );
+    defs.insert(
+        "sword".into(),
+        Definition::Equipment {
+            cost: Default::default(),
+            equip_cost: Default::default(),
+            power: 2,
+            toughness: 1,
+            keywords: [Keyword::Flying].into(),
+            cast_triggers: vec![],
+        },
+    );
+    let mut g = Game::with_turns(
+        &defs,
+        &setup(vec![
+            ("body", A, Zone::Battlefield),
+            ("dual", A, Zone::Battlefield),
+            ("sword", A, Zone::Battlefield),
+            ("moon", A, Zone::Hand),
+            ("bounce", A, Zone::Hand),
+            ("steal", A, Zone::Hand),
+            ("flight", A, Zone::Hand),
+        ]),
+    )
+    .unwrap();
+    let assert_cache_matches = |g: &Game<'_>, d: &Definitions| {
+        let s = &g.snapshot.state;
+        let sum = summary(d, s);
+        assert_eq!(sum, compute_summary(d, s));
+        if sum.active {
+            let cached = evaluate_state_arc(d, s).unwrap();
+            let fresh = evaluate_state_uncached(d, s, sum.any_devoid).unwrap();
+            assert_eq!(*cached, fresh);
+        }
+    };
+
+    // K=0 initial state, equipment attach, and temporary stat mutation.
+    assert_cache_matches(&g, &defs);
+    assert_eq!(g.observe(A).characteristics[&ObjectId(1)].stats, Some((2, 2)));
+    g.act(
+        A,
+        &Action::Equip {
+            source: ObjectId(3),
+            target: ObjectId(1),
+            payment: [0; 6],
+        },
+    )
+    .unwrap();
+    pair(&mut g);
+    assert_cache_matches(&g, &defs);
+    assert_eq!(g.observe(A).characteristics[&ObjectId(1)].stats, Some((4, 3)));
+    assert!(g.observe(A).characteristics[&ObjectId(1)]
+        .abilities
+        .contains("Flying"));
+
+    // Add continuous effect (Blood Moon).
+    cast(&mut g, 4, None);
+    let moon_id = g
+        .observe(A)
+        .state
+        .public_objects
+        .iter()
+        .find(|o| o.card == "moon" && o.zone == Zone::Battlefield)
+        .unwrap()
+        .id;
+    assert_cache_matches(&g, &defs);
+    assert_eq!(
+        g.observe(A).characteristics[&ObjectId(2)].subtypes,
+        ["Mountain".into()].into()
+    );
+
+    // 1st Action::Pass fast-path produces exact same snapshot as un-fast-pathed Pass.
+    let mut unfast = Game {
+        definitions: &defs,
+        snapshot: g.snapshot.clone(),
+    };
+    unfast.snapshot.clear_settled_pass();
+    g.act(A, &Action::Pass).unwrap();
+    unfast.act(A, &Action::Pass).unwrap();
+    assert_eq!(g.snapshot(), unfast.snapshot());
+    assert_eq!(
+        serde_json::to_vec(g.snapshot()).unwrap(),
+        serde_json::to_vec(unfast.snapshot()).unwrap()
+    );
+    assert_cache_matches(&g, &defs);
+
+    // Illegal action rollback preserves state and cache consistency.
+    let before = g.snapshot.clone();
+    assert!(g.act(A, &Action::Pass).is_err());
+    assert_eq!(g.snapshot, before);
+    assert_cache_matches(&g, &defs);
+
+    // Clone divergence: mutating a clone must not corrupt the original cache.
+    let mut cloned = g.snapshot.clone();
+    cloned.state.objects.get_mut(&ObjectId(1)).unwrap().temporary_stats = [3, 3];
+    assert_eq!(
+        evaluate_state_arc(&defs, &g.snapshot.state).unwrap()[&ObjectId(1)].stats,
+        Some((4, 3))
+    );
+    assert_eq!(
+        evaluate_state_arc(&defs, &cloned.state).unwrap()[&ObjectId(1)].stats,
+        Some((7, 6))
+    );
+
+    // Capacity error rollback leaves original snapshot and cache intact.
+    g.act(B, &Action::Pass).unwrap(); // advance to BeginningCombat so A has priority again
+    let before_cap = g.snapshot.clone();
+    let mut cap_game = Game {
+        definitions: &defs,
+        snapshot: g.snapshot.clone(),
+    };
+    cap_game.snapshot.state.layers.clock = u64::MAX;
+    assert_eq!(
+        cap_game.act(
+            A,
+            &Action::Cast {
+                spell: ObjectId(7),
+                target: Target::Object(ObjectId(1)),
+                payment: [0; 6],
+            }
+        ),
+        Ok(())
+    );
+    cap_game.act(A, &Action::Pass).unwrap();
+    let before_resolve = cap_game.snapshot.clone();
+    assert_eq!(cap_game.act(B, &Action::Pass), Err(Error::Capacity));
+    assert_eq!(cap_game.snapshot, before_resolve);
+    assert_cache_matches(&cap_game, &defs);
+    drop(cap_game);
+    assert_eq!(g.snapshot, before_cap);
+
+    // Control change + temporary UntilCleanup effect + zone change (bounce moon).
+    cast(&mut g, 6, Some(1));
+    assert_cache_matches(&g, &defs);
+    assert_eq!(g.observe(A).characteristics[&ObjectId(1)].controller, B);
+
+    cast(&mut g, 5, Some(moon_id.0));
+    assert_cache_matches(&g, &defs);
+    assert_eq!(
+        g.observe(A).characteristics[&ObjectId(2)].subtypes,
+        ["Island".into(), "Mountain".into()].into()
+    );
+
+    // Mutating Definitions invalidates EvalCache via DefsVersion.
+    let state_only = g.snapshot.state.clone();
+    let mut defs2 = defs.clone();
+    assert_eq!(
+        evaluate_state_arc(&defs2, &state_only).unwrap()[&ObjectId(1)].stats,
+        Some((4, 3))
+    );
+    if let Definition::Creature { stats, .. } = defs2.get_mut("body").unwrap() {
+        *stats = Stats::Fixed {
+            power: 9,
+            toughness: 9,
+        };
+    }
+    assert_eq!(
+        evaluate_state_arc(&defs2, &state_only).unwrap()[&ObjectId(1)].stats,
+        Some((11, 10))
+    );
+}

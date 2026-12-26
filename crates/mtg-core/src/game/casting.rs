@@ -605,6 +605,45 @@ pub(super) fn legal_targets(
         .filter(|target| spell_target(defs, s, source, effect, *target))
         .collect()
 }
+pub(super) fn has_legal_target(
+    defs: &Definitions,
+    s: &Snapshot,
+    source: &targeting::Source,
+    effect: &Effect,
+) -> bool {
+    if matches!(
+        effect,
+        Effect::Counter
+            | Effect::CounterAbility
+            | Effect::CounterTriggeredOrColorless
+            | Effect::CounterUnlessPay { .. }
+            | Effect::CounterUnlessPayWithTargetDiscount { .. }
+            | Effect::CounterInstantOrSorceryUnlessPay { .. }
+            | Effect::CounterNoncreatureAndExile
+            | Effect::CounterNoncreatureUnlessPay { .. }
+            | Effect::CounterIfColor { .. }
+            | Effect::CounterSpellAndCreateToken { .. }
+            | Effect::CounterSpellWithManaValue { .. }
+            | Effect::CounterSpellWithManaValueAtMost { .. }
+            | Effect::CounterCreatureSpellByStats { .. }
+            | Effect::CounterSpellOfColor { .. }
+    ) {
+        return s
+            .stack
+            .iter()
+            .any(|item| spell_target(defs, s, source, effect, Target::Object(item.object)));
+    }
+    [Target::Player(Player::One), Target::Player(Player::Two)]
+        .into_iter()
+        .chain(s.state.objects.keys().copied().map(Target::Object))
+        .chain(
+            s.stack
+                .iter()
+                .filter(|item| item.kind.is_ability())
+                .map(|item| Target::Object(item.object)),
+        )
+        .any(|target| spell_target(defs, s, source, effect, target))
+}
 impl Game<'_> {
     pub fn modal_prompt(&self, actor: Player, spell: ObjectId) -> Result<ModalPrompt, Error> {
         self.modal_prompt_for_payment(actor, spell, false)
@@ -735,6 +774,126 @@ impl Game<'_> {
     ) -> Result<CastPrompt, Error> {
         self.require_priority(actor)?;
         self.cast_prompt_in_window(actor, spell, staged)
+    }
+
+    pub(super) fn can_cast_targeted_in_window(
+        &self,
+        actor: Player,
+        spell: ObjectId,
+        staged: bool,
+        base_targets_only: bool,
+    ) -> bool {
+        let s = &self.snapshot;
+        let defs = self.definitions;
+        let Ok(cast) = definition(defs, s, actor, spell) else {
+            return false;
+        };
+        if matches!(
+            cast.effect,
+            Effect::CounterUnlessPayWithTargetDiscount { .. }
+        ) {
+            return self
+                .cast_prompt_in_window(actor, spell, staged)
+                .is_ok_and(|p| {
+                    if base_targets_only {
+                        !p.targets.is_empty()
+                    } else {
+                        p.has_targets()
+                    }
+                });
+        }
+        let scope = if cast.adventure.is_some() {
+            mana_payment::Scope::NoncreatureSpell
+        } else {
+            mana_payment::Scope::for_spell(defs, s, spell)
+        };
+        let available = scope.available(s, actor);
+        let base = permissions::mana_cost(s, actor, spell, cast.cost);
+        let modifiers = if let Some(name) = cast.adventure {
+            match spell_costs::for_alternate_characteristics(
+                defs,
+                s,
+                actor,
+                spell,
+                spell_costs::AlternateCharacteristics::Adventure(name),
+            ) {
+                Ok(m) => m,
+                Err(_) => return false,
+            }
+        } else {
+            match spell_costs::for_spell(defs, s, actor, spell) {
+                Ok(m) => m,
+                Err(_) => return false,
+            }
+        };
+        let Ok(cost) = modifiers.apply(&base) else {
+            return false;
+        };
+        let Ok(alternative_mana) = cast.alternative.map_or_else(
+            || Ok(ManaCost::default()),
+            |cost| modifiers.apply(&cost.mana_cost()),
+        ) else {
+            return false;
+        };
+        let mana_payable = !cast.requires_alternative && can_pay(&cost, &available);
+        let has_phyrexian = !cast.requires_alternative
+            && cast.discard_or_life.is_none()
+            && !matches!(
+                defs[&s.state.objects[&spell].card],
+                Definition::ReplicateSpell { .. }
+            )
+            && phyrexian::prompt(
+                &cost,
+                (!staged).then_some(available),
+                life::payable(defs, s, actor),
+            )
+            .is_some();
+        let has_alternative = cast.alternative.is_some_and(|c| {
+            (staged || can_pay(&alternative_mana, &available))
+                && alternative_prompt(defs, s, actor, spell, c).is_some()
+        });
+        if cast.requires_alternative && !has_alternative {
+            return false;
+        }
+        let kicker_effect = cast.kicker.and_then(|(additional, effect)| {
+            let total_cost = modifiers
+                .apply_with_additional_mana(&base, additional, 1)
+                .ok()?;
+            (staged || can_pay(&total_cost, &available)).then_some(effect)
+        });
+        if !staged
+            && !mana_payable
+            && !has_alternative
+            && !has_phyrexian
+            && kicker_effect.is_none()
+        {
+            return false;
+        }
+        if let Some(amount) = cast.discard_or_life
+            && !life::can_pay(defs, s, actor, u32::from(amount))
+            && !s
+                .state
+                .objects
+                .values()
+                .any(|object| discard_candidate(object, actor, spell))
+        {
+            return false;
+        }
+        let Ok(source) = cast.source(defs, s, actor, spell) else {
+            return false;
+        };
+        if has_legal_target(defs, s, &source, cast.effect) {
+            return true;
+        }
+        if base_targets_only {
+            return false;
+        }
+        if cast.tapped_gift_token.is_some()
+            && has_legal_target(defs, s, &source, &Effect::ReturnOpponentNonlandPermanent)
+        {
+            return true;
+        }
+        kicker_effect.is_some_and(|effect| has_legal_target(defs, s, &source, effect))
     }
 
     pub(super) fn cast_prompt_in_window(

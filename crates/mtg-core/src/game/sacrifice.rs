@@ -50,6 +50,12 @@ fn source_object<'a>(
     if o.zone != Zone::Battlefield || o.controller != actor {
         return Err(Error::IllegalObject);
     }
+    if prohibitions::split_second_active(defs, s) {
+        return Err(Error::Timing);
+    }
+    if defs.sacrifice_ability(&o.card).is_none() && defs.sacrifice_abilities(&o.card).is_empty() {
+        return Err(Error::IllegalObject);
+    }
     prohibitions::check_nonmana_activation(defs, s, source)?;
     Ok(o)
 }
@@ -201,7 +207,7 @@ pub(super) fn activate(
     s.state.next_id = s.state.next_id.checked_add(1).ok_or(Error::Capacity)?;
     mana_payment::deduct(s, actor, payment);
     if a.tap {
-        s.state.objects.get_mut(&source).unwrap().tapped = true;
+        s.state.set_tapped(source, true);
     }
     for instruction in &mut a.instructions {
         if let Instruction::DestroyNonlandsWithManaValueEqualToSourceCounters {

@@ -504,6 +504,17 @@ pub(super) fn act(game: &mut Game<'_>, actor: Player, action: &Action) -> Result
                     choice: ResolutionChoice::Devour { .. },
                 },
             ) => return Err(Error::Choice),
+            (None, None, Action::Pass)
+                if game.snapshot.passes == 0
+                    && game.require_priority(actor).is_ok()
+                    && game.snapshot.is_settled_for_first_pass(game.definitions) =>
+            {
+                game.snapshot.revealed_cards.clear();
+                game.snapshot.named_card = None;
+                game.snapshot.passes = 1;
+                game.snapshot.state.priority = actor.opponent();
+                return Ok(());
+            }
             (None, None, _) => (&game.snapshot, actor, action, vec![]),
         };
     let (mut staged, result) = stage_action(
@@ -549,8 +560,10 @@ pub(super) fn act(game: &mut Game<'_>, actor: Player, action: &Action) -> Result
     match result {
         Ok(()) => {
             prevention::retain_departed_sources(&mut staged.snapshot);
+            staged.snapshot.maybe_mark_settled_pass(game.definitions);
         }
         Err(Error::ReplacementRequired(prompt)) => {
+            staged.snapshot.clear_settled_pass();
             staged.snapshot.replacement = Some(Pending {
                 before: Box::new(before.clone()),
                 actor: original_actor,
@@ -560,6 +573,7 @@ pub(super) fn act(game: &mut Game<'_>, actor: Player, action: &Action) -> Result
             });
         }
         Err(Error::DevourRequired(prompt)) => {
+            staged.snapshot.clear_settled_pass();
             staged.snapshot.devour = Some(devour::Pending {
                 before: Box::new(before.clone()),
                 actor: original_actor,

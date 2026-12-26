@@ -117,6 +117,22 @@ pub struct TapAbilityPrompt {
 }
 
 impl Game<'_> {
+    pub(super) fn has_activation_target(&self, actor: Player, source: ObjectId) -> bool {
+        let Ok(effect) = activation_effect(self.definitions, &self.snapshot, actor, source) else {
+            return false;
+        };
+        let targeting_source = targeting::Source::ability(self.definitions, &self.snapshot, actor, source);
+        self.snapshot
+            .state
+            .objects
+            .keys()
+            .copied()
+            .map(Target::Object)
+            .any(|target| {
+                spell_target(self.definitions, &self.snapshot, &targeting_source, effect, target)
+            })
+    }
+
     pub fn activation_prompt(
         &self,
         actor: Player,
@@ -124,6 +140,7 @@ impl Game<'_> {
     ) -> Result<ActivationPrompt, Error> {
         self.require_priority(actor)?;
         let effect = activation_effect(self.definitions, &self.snapshot, actor, source)?;
+        let targeting_source = targeting::Source::ability(self.definitions, &self.snapshot, actor, source);
         Ok(ActivationPrompt {
             actor,
             source,
@@ -138,12 +155,7 @@ impl Game<'_> {
                     spell_target(
                         self.definitions,
                         &self.snapshot,
-                        &targeting::Source::ability(
-                            self.definitions,
-                            &self.snapshot,
-                            actor,
-                            source,
-                        ),
+                        &targeting_source,
                         effect,
                         *target,
                     )

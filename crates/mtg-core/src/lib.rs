@@ -226,27 +226,84 @@ pub struct Observation {
     pub hand_sizes: [usize; 2],
     pub library_sizes: [usize; 2],
 }
+/// Tracks mutable accesses to state fields that affect continuous-effect
+/// evaluation so caches stay sound without manual invalidation calls.
+#[derive(Debug, Clone, Default)]
+pub(crate) struct Versioned<T> {
+    inner: T,
+    version: u64,
+}
+impl<T> Versioned<T> {
+    pub(crate) const fn new(inner: T) -> Self {
+        Self { inner, version: 0 }
+    }
+    #[inline(always)]
+    pub(crate) fn version(&self) -> u64 {
+        self.version
+    }
+    /// Mutate without invalidating evaluation caches. Callers must only touch
+    /// fields that cannot affect continuous-effect evaluation or board summaries.
+    #[inline(always)]
+    pub(crate) fn inner_mut_unchecked(&mut self) -> &mut T {
+        &mut self.inner
+    }
+}
+impl<T: PartialEq> PartialEq for Versioned<T> {
+    fn eq(&self, other: &Self) -> bool {
+        self.inner == other.inner
+    }
+}
+impl<T: Eq> Eq for Versioned<T> {}
+impl<T: Serialize> Serialize for Versioned<T> {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        self.inner.serialize(serializer)
+    }
+}
+impl<'de, T: Deserialize<'de>> Deserialize<'de> for Versioned<T> {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        T::deserialize(deserializer).map(Self::new)
+    }
+}
+impl<T> std::ops::Deref for Versioned<T> {
+    type Target = T;
+    #[inline(always)]
+    fn deref(&self) -> &T {
+        &self.inner
+    }
+}
+impl<T> std::ops::DerefMut for Versioned<T> {
+    #[inline(always)]
+    fn deref_mut(&mut self) -> &mut T {
+        self.version = self.version.wrapping_add(1);
+        &mut self.inner
+    }
+}
+fn is_empty_versioned_map<K, V>(map: &Versioned<BTreeMap<K, V>>) -> bool {
+    map.inner.is_empty()
+}
 /// Scenario state: zone transitions and visibility only. Turn and stack rules
 /// are deliberately not simulated until supported by rules scenarios.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct State {
     #[serde(default)]
-    layers: game::continuous::Runtime,
+    layers: Versioned<game::continuous::Runtime>,
     #[serde(default, skip_serializing_if = "no_player_counters")]
     player_counters: PlayerCounters,
     /// Controllers of permanents that left the battlefield during this turn.
     #[serde(default)]
     permanent_left_battlefield_this_turn: [bool; 2],
-    objects: BTreeMap<ObjectId, Object>,
+    objects: Versioned<BTreeMap<ObjectId, Object>>,
     /// The physical front of each card with its back face up.
-    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
-    transformed_fronts: BTreeMap<ObjectId, String>,
+    #[serde(default, skip_serializing_if = "is_empty_versioned_map")]
+    transformed_fronts: Versioned<BTreeMap<ObjectId, String>>,
     /// Represented creature card for each physical card cast as an Adventure.
-    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
-    adventure_fronts: BTreeMap<ObjectId, String>,
+    #[serde(default, skip_serializing_if = "is_empty_versioned_map")]
+    adventure_fronts: Versioned<BTreeMap<ObjectId, String>>,
     next_id: u64,
     life: [i32; 2],
     priority: Player,
+    #[serde(skip)]
+    eval_cache: game::continuous::EvalCache,
 }
 #[derive(Debug, thiserror::Error, PartialEq, Eq)]
 pub enum RuleError {
@@ -271,16 +328,49 @@ impl Default for State {
             layers: Default::default(),
             player_counters: Default::default(),
             permanent_left_battlefield_this_turn: [false; 2],
-            objects: BTreeMap::new(),
-            transformed_fronts: BTreeMap::new(),
-            adventure_fronts: BTreeMap::new(),
+            objects: Versioned::new(BTreeMap::new()),
+            transformed_fronts: Versioned::new(BTreeMap::new()),
+            adventure_fronts: Versioned::new(BTreeMap::new()),
             next_id: 1,
             life: [20, 20],
             priority: Player::One,
+            eval_cache: Default::default(),
         }
     }
 }
 impl State {
+    #[inline(always)]
+    pub(crate) fn eval_stamp(&self, defs: &game::Definitions) -> game::continuous::EvalStamp {
+        game::continuous::EvalStamp::new(
+            self.objects.version(),
+            self.layers.version(),
+            self.transformed_fronts.version(),
+            self.adventure_fronts.version(),
+            defs.cache_id(),
+        )
+    }
+
+    #[inline(always)]
+    pub(crate) fn set_tapped(&mut self, id: ObjectId, tapped: bool) {
+        if let Some(object) = self.objects.inner_mut_unchecked().get_mut(&id) {
+            object.tapped = tapped;
+        }
+    }
+
+    pub(crate) fn untap_object(&mut self, id: ObjectId) {
+        let Some(object) = self.objects.get(&id) else {
+            return;
+        };
+        if !object.tapped {
+            return;
+        }
+        if object.counter_count(CounterKind::Stun) > 0 {
+            self.objects.get_mut(&id).unwrap().untap();
+        } else {
+            self.objects.inner_mut_unchecked().get_mut(&id).unwrap().tapped = false;
+        }
+    }
+
     pub fn player_counter(&self, player: Player, kind: PlayerCounterKind) -> u32 {
         self.player_counters[player.index()]
             .get(&kind)
@@ -388,7 +478,9 @@ impl State {
         object.permanent_copy = None;
         object.copy_additions = Default::default();
         object.exiled_with = None;
-        self.layers.clear_flying_counter(id);
+        if self.layers.has_flying_counter_stamp(id) {
+            self.layers.clear_flying_counter(id);
+        }
         if let Some(front) = self.transformed_fronts.remove(&id) {
             if object.zone == Zone::Stack && zone == Zone::Battlefield {
                 self.transformed_fronts.insert(new_id, front);
@@ -429,7 +521,7 @@ impl State {
         kind: CounterKind,
         amount: u16,
     ) -> Result<(), RuleError> {
-        let object = self.objects.get_mut(&id).ok_or(RuleError::UnknownObject)?;
+        let object = self.objects.get(&id).ok_or(RuleError::UnknownObject)?;
         if object.zone != Zone::Battlefield {
             return Err(RuleError::NotBattlefield);
         }
@@ -470,7 +562,7 @@ impl State {
         let remaining = u32::from(object.counter_count(kind)).saturating_sub(amount) as u16;
         if remaining == 0 {
             object.counters.remove(&kind);
-            if kind == CounterKind::Flying {
+            if kind == CounterKind::Flying && self.layers.has_flying_counter_stamp(id) {
                 self.layers.clear_flying_counter(id);
             }
         } else {

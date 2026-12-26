@@ -23,7 +23,7 @@ pub(super) fn gain_from(
     materialize(s, id, controller)
 }
 pub(super) fn materialize(s: &mut Snapshot, id: ObjectId, controller: Player) -> bool {
-    let Some(object) = s.state.objects.get_mut(&id) else {
+    let Some(object) = s.state.objects.get(&id) else {
         return false;
     };
     if object.zone != Zone::Battlefield {
@@ -32,7 +32,7 @@ pub(super) fn materialize(s: &mut Snapshot, id: ObjectId, controller: Player) ->
     if object.controller == controller {
         return true;
     }
-    object.controller = controller;
+    s.state.objects.get_mut(&id).unwrap().controller = controller;
     combat::remove_destination(s, id);
     s.tap_unready.insert(id);
     if let Some(turn) = s.turn.as_mut() {

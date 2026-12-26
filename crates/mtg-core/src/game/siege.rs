@@ -92,15 +92,22 @@ pub(super) fn initialize_protector(defs: &Definitions, s: &mut Snapshot, id: Obj
     }
 }
 pub(super) fn repair_protectors(defs: &Definitions, s: &mut Snapshot) -> bool {
+    let summary = continuous::summary(defs, &s.state);
+    if s.battle_protectors.is_empty() && !summary.any_battle && !summary.active {
+        return false;
+    }
     let before = s.battle_protectors.clone();
     s.battle_protectors
         .retain(|id, _| damageable::is_type(defs, &s.state, *id, CardType::Battle));
     // CR 310.11 defers protector repair while a battle is being attacked.
-    let ids: Vec<_> = s.state.objects.keys().copied().collect();
+    let ids: Vec<_> = s
+        .state
+        .objects
+        .values()
+        .filter(|o| o.zone == Zone::Battlefield && damageable::is_type(defs, &s.state, o.id, CardType::Battle))
+        .map(|o| o.id)
+        .collect();
     for id in ids {
-        if !damageable::is_type(defs, &s.state, id, CardType::Battle) {
-            continue;
-        }
         let controller = s.state.objects[&id].controller;
         let legal = if is_siege(defs, &s.state, id) {
             controller.opponent()
@@ -111,7 +118,9 @@ pub(super) fn repair_protectors(defs: &Definitions, s: &mut Snapshot) -> bool {
             s.battle_protectors.insert(id, legal);
         }
         // Battles cannot be attached, even if an effect attempts to do so.
-        s.state.objects.get_mut(&id).unwrap().attached_to = None;
+        if s.state.objects[&id].attached_to.is_some() {
+            s.state.objects.get_mut(&id).unwrap().attached_to = None;
+        }
     }
     before != s.battle_protectors
 }

@@ -19,6 +19,27 @@ pub enum Keyword {
     Hexproof,
     Flash,
 }
+impl Keyword {
+    pub(super) const fn as_str(self) -> &'static str {
+        match self {
+            Self::Shadow => "Shadow",
+            Self::Defender => "Defender",
+            Self::Flying => "Flying",
+            Self::Reach => "Reach",
+            Self::Haste => "Haste",
+            Self::Vigilance => "Vigilance",
+            Self::Menace => "Menace",
+            Self::FirstStrike => "FirstStrike",
+            Self::DoubleStrike => "DoubleStrike",
+            Self::Trample => "Trample",
+            Self::Deathtouch => "Deathtouch",
+            Self::Lifelink => "Lifelink",
+            Self::Indestructible => "Indestructible",
+            Self::Hexproof => "Hexproof",
+            Self::Flash => "Flash",
+        }
+    }
+}
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Attack {
     pub attacker: ObjectId,
@@ -269,7 +290,7 @@ pub(super) fn declare_attacks(
     }
     for id in &chosen {
         if !has_keyword(defs, &s.state, *id, Keyword::Vigilance) {
-            s.state.objects.get_mut(id).unwrap().tapped = true;
+            s.state.set_tapped(*id, true);
         }
     }
     let declared = attacks
@@ -300,59 +321,114 @@ pub(super) fn declare_attacks(
     Ok(())
 }
 pub(super) fn block_prompt(defs: &Definitions, s: &Snapshot) -> BlockPrompt {
+    struct BlockerInfo {
+        id: ObjectId,
+        controller: Player,
+        blocks_only_flying: bool,
+        shadow: bool,
+        flying_or_reach: bool,
+        qualities: Option<targeting::SourceQualities>,
+    }
+
+    let attackers = &s.turn.as_ref().unwrap().combat.attackers;
     let mut pairs = vec![];
     let mut menace = vec![];
-    for (attacker, attack) in &s.turn.as_ref().unwrap().combat.attackers {
-        if !is_creature(defs, s, *attacker, s.active) {
+    let mut valid_attackers = Vec::with_capacity(attackers.len());
+    let mut defending_players = [false; 2];
+    let mut any_protection = false;
+    for (&attacker, attack) in attackers {
+        if !is_creature(defs, s, attacker, s.active) {
             continue;
         }
-        if has_keyword(defs, &s.state, *attacker, Keyword::Menace) {
-            menace.push(*attacker);
+        if has_keyword(defs, &s.state, attacker, Keyword::Menace) {
+            menace.push(attacker);
         }
-        let attacker_flies = has_keyword(defs, &s.state, *attacker, Keyword::Flying);
-        for blocker in s.state.objects.values() {
-            if blocker.tapped
-                || !attack
-                    .defending_player
-                    .is_some_and(|p| is_creature(defs, s, blocker.id, p))
+        let Some(defending_player) = attack.defending_player else {
+            continue;
+        };
+        defending_players[defending_player.index()] = true;
+        let flies = has_keyword(defs, &s.state, attacker, Keyword::Flying);
+        let shadow = has_keyword(defs, &s.state, attacker, Keyword::Shadow);
+        let has_prot = targeting::has_any_protection(defs, s, Target::Object(attacker));
+        any_protection |= has_prot;
+        valid_attackers.push((attacker, defending_player, flies, shadow, has_prot));
+    }
+
+    if valid_attackers.is_empty() {
+        return BlockPrompt {
+            actor: s.active.opponent(),
+            legal_pairs: pairs,
+            menace_attackers: menace,
+        };
+    }
+
+    // Collect eligible untapped defending creatures once in deterministic ObjectId order.
+    let mut blockers = Vec::new();
+    for blocker in s.state.objects.values() {
+        if blocker.tapped
+            || blocker.zone != Zone::Battlefield
+            || !defending_players[blocker.controller.index()]
+            || !is_creature(defs, s, blocker.id, blocker.controller)
+        {
+            continue;
+        }
+        let mut cant_block = false;
+        let mut blocks_only_flying = false;
+        if let Some(abilities) = defs[&blocker.card].static_abilities() {
+            let has_cant = abilities.contains(&StaticAbility::CantBlock);
+            let has_only_flying = abilities.contains(&StaticAbility::BlocksOnlyFlying);
+            if (has_cant || has_only_flying) && continuous::printed_abilities(defs, &s.state, blocker.id) {
+                cant_block = has_cant;
+                blocks_only_flying = has_only_flying;
+            }
+        }
+        if cant_block {
+            continue;
+        }
+        let shadow = has_keyword(defs, &s.state, blocker.id, Keyword::Shadow);
+        let flying_or_reach = has_keyword(defs, &s.state, blocker.id, Keyword::Flying)
+            || has_keyword(defs, &s.state, blocker.id, Keyword::Reach);
+        let qualities = any_protection
+            .then(|| targeting::SourceQualities::object(defs, &s.state, blocker.id));
+        blockers.push(BlockerInfo {
+            id: blocker.id,
+            controller: blocker.controller,
+            blocks_only_flying,
+            shadow,
+            flying_or_reach,
+            qualities,
+        });
+    }
+
+    for (attacker, defending_player, attacker_flies, attacker_shadow, has_prot) in valid_attackers {
+        for blocker in &blockers {
+            if blocker.controller != defending_player {
+                continue;
+            }
+            if has_prot
+                && targeting::protections(
+                    defs,
+                    s,
+                    Target::Object(attacker),
+                    blocker.qualities.as_ref().unwrap(),
+                )
+                .next()
+                .is_some()
             {
                 continue;
             }
-            if targeting::protections(
-                defs,
-                s,
-                Target::Object(*attacker),
-                &targeting::SourceQualities::object(defs, &s.state, blocker.id),
-            )
-            .next()
-            .is_some()
-            {
+            if blocker.blocks_only_flying && !attacker_flies {
                 continue;
             }
-            if defs[&blocker.card]
-                .static_abilities()
-                .is_some_and(|abilities| {
-                    abilities.contains(&StaticAbility::CantBlock)
-                        || (!attacker_flies && abilities.contains(&StaticAbility::BlocksOnlyFlying))
-                })
-                && continuous::printed_abilities(defs, &s.state, blocker.id)
-            {
+            if attacker_shadow != blocker.shadow {
                 continue;
             }
-            if has_keyword(defs, &s.state, *attacker, Keyword::Shadow)
-                != has_keyword(defs, &s.state, blocker.id, Keyword::Shadow)
-            {
-                continue;
-            }
-            if attacker_flies
-                && !(has_keyword(defs, &s.state, blocker.id, Keyword::Flying)
-                    || has_keyword(defs, &s.state, blocker.id, Keyword::Reach))
-            {
+            if attacker_flies && !blocker.flying_or_reach {
                 continue;
             }
             pairs.push(Block {
                 blocker: blocker.id,
-                attacker: *attacker,
+                attacker,
             });
         }
     }
@@ -368,10 +444,15 @@ pub(super) fn declare_blockers(
     blocks: &[Block],
 ) -> Result<(), Error> {
     let prompt = block_prompt(defs, s);
+    let legal: std::collections::HashSet<(u64, u64)> = prompt
+        .legal_pairs
+        .iter()
+        .map(|pair| (pair.blocker.0, pair.attacker.0))
+        .collect();
     let mut used = BTreeSet::new();
     let mut counts = BTreeMap::new();
     for pair in blocks {
-        if !used.insert(pair.blocker) || !prompt.legal_pairs.contains(pair) {
+        if !used.insert(pair.blocker) || !legal.contains(&(pair.blocker.0, pair.attacker.0)) {
             return Err(Error::Choice);
         }
         *counts.entry(pair.attacker).or_insert(0usize) += 1;

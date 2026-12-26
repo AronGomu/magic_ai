@@ -23,8 +23,40 @@ enum SacrificeAbilities {
     Multiple(Vec<SacrificeAbility>),
 }
 
+static NEXT_DEFS_VERSION: std::sync::atomic::AtomicU64 =
+    std::sync::atomic::AtomicU64::new(1);
+
+#[derive(Debug)]
+struct DefsVersion(u64);
+impl DefsVersion {
+    fn fresh() -> Self {
+        Self(NEXT_DEFS_VERSION.fetch_add(1, std::sync::atomic::Ordering::Relaxed))
+    }
+    fn bump(&mut self) {
+        self.0 = NEXT_DEFS_VERSION.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    }
+}
+impl Default for DefsVersion {
+    fn default() -> Self {
+        Self::fresh()
+    }
+}
+impl Clone for DefsVersion {
+    fn clone(&self) -> Self {
+        Self::fresh()
+    }
+}
+impl PartialEq for DefsVersion {
+    fn eq(&self, _: &Self) -> bool {
+        true
+    }
+}
+impl Eq for DefsVersion {}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]
 pub struct Definitions {
+    #[serde(skip)]
+    version: DefsVersion,
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     continuous_effects: BTreeMap<String, Vec<continuous::StaticEffect>>,
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
@@ -83,6 +115,11 @@ impl std::ops::Deref for Definitions {
     }
 }
 impl Definitions {
+    #[inline(always)]
+    pub(crate) fn cache_id(&self) -> u64 {
+        self.version.0
+    }
+
     pub(super) fn tracks_first_spell_of_game(&self) -> bool {
         self.cards.values().any(|definition| {
             matches!(
@@ -186,6 +223,7 @@ impl Definitions {
         {
             return Err(Error::Unsupported(format!("Adventure: {card} / {spell}")));
         }
+        self.version.bump();
         self.adventures.insert(card.into(), spell.into());
         Ok(())
     }
@@ -227,6 +265,7 @@ impl Definitions {
         for effect in &effects {
             continuous::validate(&effect.changes)?;
         }
+        self.version.bump();
         self.continuous_effects.insert(name.into(), effects);
         Ok(())
     }
@@ -249,6 +288,7 @@ impl Definitions {
         colors: BTreeSet<Color>,
     ) -> Result<(), Error> {
         self.cards.get(name).ok_or(Error::Object)?;
+        self.version.bump();
         self.color_indicators.insert(name.into(), colors);
         Ok(())
     }
@@ -257,6 +297,7 @@ impl Definitions {
     }
     pub fn mark_split_second(&mut self, name: &str) -> Result<(), Error> {
         self.cards.get(name).ok_or(Error::Object)?;
+        self.version.bump();
         self.split_second.insert(name.into());
         Ok(())
     }
@@ -267,6 +308,7 @@ impl Definitions {
 
     pub fn mark_spell_uncounterable(&mut self, name: &str) -> Result<(), Error> {
         self.cards.get(name).ok_or(Error::Object)?;
+        self.version.bump();
         self.uncounterable_spells.insert(name.into());
         Ok(())
     }
@@ -278,6 +320,7 @@ impl Definitions {
     /// Printed characteristic-defining ability (CR 702.114a).
     pub fn mark_devoid(&mut self, name: &str) -> Result<(), Error> {
         self.cards.get(name).ok_or(Error::Object)?;
+        self.version.bump();
         self.devoid.insert(name.into());
         Ok(())
     }
@@ -306,6 +349,7 @@ impl Definitions {
     }
     pub fn set_controller_anthem(&mut self, name: &str, bonus: [i16; 2]) -> Result<(), Error> {
         self.cards.get(name).ok_or(Error::Object)?;
+        self.version.bump();
         self.controller_anthems.insert(name.into(), bonus);
         Ok(())
     }
@@ -337,6 +381,7 @@ impl Definitions {
                 "variable loyalty effects specify their own cost and effect".into(),
             ));
         }
+        self.version.bump();
         self.loyalty_abilities.insert(name.into(), abilities);
         Ok(())
     }
@@ -367,6 +412,7 @@ impl Definitions {
         }) {
             return Err(Error::IllegalObject);
         }
+        self.version.bump();
         if restrictions.is_empty() {
             self.targeting_restrictions.remove(name);
         } else {
@@ -396,6 +442,7 @@ impl Definitions {
         // Exhaustive destructuring deliberately makes new metadata a compile-time
         // obligation here rather than silently dropping it during registration.
         let Self {
+            version: _,
             continuous_effects,
             color_indicators,
             devoid,
@@ -508,6 +555,7 @@ impl Definitions {
                 return Err(name.clone());
             }
         }
+        self.version.bump();
         self.continuous_effects.extend(continuous_effects.clone());
         self.color_indicators.extend(color_indicators.clone());
         self.devoid.extend(devoid.clone());
@@ -552,6 +600,7 @@ impl Definitions {
                 "combat damage source requires a creature definition".into(),
             ));
         }
+        self.version.bump();
         if abilities.is_empty() {
             self.combat_damage_player_abilities.remove(name);
         } else {
@@ -580,6 +629,7 @@ impl Definitions {
                 "source return requires a graveyard mill watcher".into(),
             ));
         }
+        self.version.bump();
         if watchers.is_empty() {
             self.mill_watchers.remove(name);
         } else {
@@ -599,6 +649,7 @@ impl Definitions {
         ability: SacrificeAbility,
     ) -> Result<(), Error> {
         self.validate_sacrifice_ability(name, &ability)?;
+        self.version.bump();
         self.sacrifice_abilities
             .insert(name.into(), SacrificeAbilities::Single(ability));
         Ok(())
@@ -615,6 +666,7 @@ impl Definitions {
         for ability in &abilities {
             self.validate_sacrifice_ability(name, ability)?;
         }
+        self.version.bump();
         self.sacrifice_abilities
             .insert(name.into(), SacrificeAbilities::Multiple(abilities));
         Ok(())
@@ -684,6 +736,7 @@ impl Definitions {
         if ability.cost.has_phyrexian() {
             return Err(Error::Unsupported("Phyrexian Channel cost".into()));
         }
+        self.version.bump();
         self.channel_abilities.insert(name.into(), ability);
         Ok(())
     }
@@ -701,6 +754,7 @@ impl Definitions {
                 "ninjutsu definition for {name}"
             )));
         }
+        self.version.bump();
         self.ninjutsu_costs.insert(name.into(), cost);
         Ok(())
     }
@@ -730,6 +784,7 @@ impl Definitions {
                 "phase watcher requires a permanent source".into(),
             ));
         }
+        self.version.bump();
         if watchers.is_empty() {
             self.phase_watchers.remove(name);
         } else {
@@ -764,6 +819,7 @@ impl Definitions {
                 "death watcher requires a permanent source".into(),
             ));
         }
+        self.version.bump();
         if watchers.is_empty() {
             self.death_watchers.remove(name);
         } else {
@@ -799,6 +855,7 @@ impl Definitions {
                 "battlefield watcher requires a permanent source".into(),
             ));
         }
+        self.version.bump();
         if watchers == BattlefieldWatchers::default() {
             self.battlefield_watchers.remove(name);
         } else {
@@ -819,6 +876,19 @@ impl Definitions {
             .map_or(&[], |watchers| &watchers.own_entry)
     }
 
+    pub(super) fn has_entry_watchers(&self, name: &str) -> bool {
+        let has_inline = match &self[name] {
+            Definition::Creature { abilities, .. }
+            | Definition::TokenCreature { abilities, .. } => !abilities.entry_watchers.is_empty(),
+            _ => false,
+        };
+        has_inline
+            || self
+                .battlefield_watchers
+                .get(name)
+                .is_some_and(|watchers| !watchers.entry.is_empty())
+    }
+
     pub(super) fn entry_watchers(&self, name: &str) -> impl Iterator<Item = &EntryWatcher> {
         let inline = match &self[name] {
             Definition::Creature { abilities, .. }
@@ -831,6 +901,19 @@ impl Definitions {
                 .into_iter()
                 .flat_map(|watchers| &watchers.entry),
         )
+    }
+
+    pub(super) fn has_draw_watchers(&self, name: &str) -> bool {
+        let has_inline = match &self[name] {
+            Definition::Creature { abilities, .. }
+            | Definition::TokenCreature { abilities, .. } => !abilities.draw_watchers.is_empty(),
+            _ => false,
+        };
+        has_inline
+            || self
+                .battlefield_watchers
+                .get(name)
+                .is_some_and(|watchers| !watchers.draw.is_empty())
     }
 
     pub(super) fn draw_watchers(&self, name: &str) -> impl Iterator<Item = &DrawWatcher> {
@@ -861,6 +944,7 @@ impl Definitions {
         if self.cards[name].chooses_card_name() {
             return Err(Error::Unsupported("opening name choices".into()));
         }
+        self.version.bump();
         self.opening_battlefield.insert(name.into());
         Ok(())
     }
@@ -889,6 +973,7 @@ impl Definitions {
                 "graveyard replacement requires a permanent source".into(),
             ));
         }
+        self.version.bump();
         if rules.is_empty() {
             self.graveyard_replacements.remove(name);
         } else {
@@ -908,6 +993,7 @@ impl Definitions {
         name: &str,
         types: impl IntoIterator<Item = String>,
     ) -> Result<(), Error> {
+        self.version.bump();
         let types: BTreeSet<_> = types.into_iter().collect();
         match self.cards.get_mut(name).ok_or(Error::Object)? {
             Definition::TokenCreature { subtypes, .. } => *subtypes = types,
@@ -948,6 +1034,7 @@ impl Definitions {
     }
     /// Naming metadata is independent of implementation and format legality.
     pub fn set_nameable_cards(&mut self, names: impl IntoIterator<Item = String>) {
+        self.version.bump();
         self.nameable_cards = names.into_iter().collect();
     }
     pub fn can_name_card(&self, name: &str) -> bool {
@@ -958,6 +1045,7 @@ impl Definitions {
     }
     /// Oracle face names for which there is no nonland card or face with that name.
     pub fn set_land_only_names(&mut self, names: impl IntoIterator<Item = String>) {
+        self.version.bump();
         self.land_only_names = names.into_iter().collect();
     }
     pub fn can_name_nonland_card(&self, name: &str) -> bool {
@@ -968,6 +1056,7 @@ impl Definitions {
         if !matches!(self.get(name), Some(Definition::TargetedSpell { .. })) {
             return Err(Error::IllegalObject);
         }
+        self.version.bump();
         self.flashback_sacrifice.insert(name.into());
         Ok(())
     }
@@ -987,6 +1076,7 @@ impl Definitions {
         .flatten()
     }
     pub fn insert(&mut self, name: String, definition: Definition) -> Option<Definition> {
+        self.version.bump();
         self.continuous_effects.remove(&name);
         self.color_indicators.remove(&name);
         self.devoid.remove(&name);
@@ -1012,6 +1102,7 @@ impl Definitions {
         self.cards.insert(name, definition)
     }
     pub fn remove(&mut self, name: &str) -> Option<Definition> {
+        self.version.bump();
         self.continuous_effects.remove(name);
         self.color_indicators.remove(name);
         self.devoid.remove(name);
@@ -1040,9 +1131,11 @@ impl Definitions {
         removed
     }
     pub fn get_mut(&mut self, name: &str) -> Option<&mut Definition> {
+        self.version.bump();
         self.cards.get_mut(name)
     }
     pub fn retain(&mut self, mut keep: impl FnMut(&String, &mut Definition) -> bool) {
+        self.version.bump();
         self.cards.retain(|name, definition| keep(name, definition));
         self.adventures
             .retain(|card, spell| self.cards.contains_key(card) || self.cards.contains_key(spell));
@@ -1105,6 +1198,7 @@ impl Definitions {
         }) {
             return Err(Error::Unsupported("legendary nonpermanent".into()));
         }
+        self.version.bump();
         self.legendary.insert(name.into());
         Ok(())
     }
@@ -1115,6 +1209,7 @@ impl Definitions {
     /// Associate the printed Snow supertype with an existing definition.
     pub fn mark_snow(&mut self, name: &str) -> Result<(), Error> {
         self.cards.get(name).ok_or(Error::Object)?;
+        self.version.bump();
         self.snow.insert(name.into());
         Ok(())
     }
@@ -1131,6 +1226,7 @@ impl<const N: usize> From<[(String, Definition); N]> for Definitions {
 impl FromIterator<(String, Definition)> for Definitions {
     fn from_iter<T: IntoIterator<Item = (String, Definition)>>(cards: T) -> Self {
         Self {
+            version: DefsVersion::fresh(),
             continuous_effects: Default::default(),
             color_indicators: Default::default(),
             devoid: Default::default(),
