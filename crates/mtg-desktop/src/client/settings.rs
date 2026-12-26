@@ -231,7 +231,9 @@ impl Settings {
             && let Some(dir) = self.dir.clone()
         {
             let next = self.draft;
-            self.saving = Some(Job::start(move || store::save(&dir, next)));
+            self.saving = Some(Job::start_with_wake(Some(root.ctx().clone()), move || {
+                store::save(&dir, next)
+            }));
         }
         if self.busy() || self.preview.is_some() || before != self.draft {
             root.ctx().request_repaint();

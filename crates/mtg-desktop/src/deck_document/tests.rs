@@ -205,3 +205,70 @@ fn pinned_search_separates_names_faces_verdict_and_engine_support() {
     );
     assert!(!lookup.defined);
 }
+
+#[test]
+fn library_index_cache_hits_invalidates_and_recovers_from_corruption() {
+    let (dir, store) = store();
+    let decks_dir = dir.path().join("decks");
+    let index_path = decks_dir.join(".library-index.json");
+
+    let mut alpha = DeckDocument::new("Alpha").unwrap();
+    alpha
+        .replace_text("56 Island\n4 Lightning Bolt\nSB: 15 Mountain".into())
+        .unwrap();
+    alpha.order = vec!["Lightning Bolt".into(), "Island".into()];
+    alpha.folder = Some(Folder {
+        id: Id::new().unwrap(),
+        name: "Blue".into(),
+    });
+    store.save(&mut alpha).unwrap();
+
+    let mut beta = DeckDocument::new("Beta").unwrap();
+    beta.replace_text("60 Forest".into()).unwrap();
+    store.save(&mut beta).unwrap();
+
+    // First scan builds the index; second scan hits it and returns identical docs.
+    let first = store.scan().unwrap();
+    assert!(index_path.is_file());
+    let second = store.scan().unwrap();
+    assert_eq!(first.documents, second.documents);
+    assert!(second.errors.is_empty());
+
+    // Modified file invalidates only that entry.
+    alpha.title = "Alpha Updated".into();
+    store.save(&mut alpha).unwrap();
+    let after_modify = store.scan().unwrap();
+    assert!(
+        after_modify
+            .documents
+            .iter()
+            .any(|d| d.id == alpha.id && d.title == "Alpha Updated" && d.revision == 2)
+    );
+
+    // Added file is discovered immediately.
+    let mut gamma = DeckDocument::new("Gamma").unwrap();
+    gamma.replace_text("60 Plains".into()).unwrap();
+    store.save(&mut gamma).unwrap();
+    let after_add = store.scan().unwrap();
+    assert_eq!(after_add.documents.len(), 3);
+
+    // Deleted file is pruned from the listing and cache.
+    fs::remove_file(decks_dir.join(format!("{}.json", beta.id))).unwrap();
+    let after_delete = store.scan().unwrap();
+    assert_eq!(after_delete.documents.len(), 2);
+    assert!(after_delete.documents.iter().all(|d| d.id != beta.id));
+
+    // Corrupt, truncated, wrong-version, and out-of-bounds index files automatically rebuild.
+    for broken in [
+        b"{truncated".as_slice(),
+        br#"{"version":99,"cards":[],"entries":[]}"#,
+        br#"{"version":1,"cards":[],"entries":[["a.json",[0,0,0,0,0,0],"00000000000000000000000000000000",1,"X",null,"Legacy",[[99,4]],[],null,{},[],0,false]]}"#,
+    ] {
+        fs::write(&index_path, broken).unwrap();
+        let recovered = store.scan().unwrap();
+        assert_eq!(recovered.documents, after_delete.documents);
+        assert!(recovered.errors.is_empty());
+        // Follow-up scan succeeds from the newly rebuilt valid cache.
+        assert_eq!(store.scan().unwrap().documents, after_delete.documents);
+    }
+}

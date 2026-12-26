@@ -10,9 +10,10 @@ use crate::replay::{GameFrame, Position};
 use eframe::egui::{self, Align, Color32, Id, Layout, Rect, Response, RichText, Ui};
 use mtg_core::{
     ObjectId, Player, PublicObject, Zone,
-    game::{Definitions, EmblemAbility, Progress, Step, Target, View},
+    game::{CreatureState, Definitions, EmblemAbility, Progress, Step, Target, View},
 };
 use mtg_runner::session::{Frame, Prompt, Status};
+use std::collections::HashMap;
 
 #[path = "activity.rs"]
 mod activity;
@@ -128,6 +129,7 @@ enum Mode<'a> {
 
 pub(crate) struct Board<'a> {
     view: &'a View,
+    creatures: HashMap<u64, &'a CreatureState>,
     actor: Option<Player>,
     number: u32,
     score: Option<([u8; 2], u32)>,
@@ -136,6 +138,14 @@ pub(crate) struct Board<'a> {
     history: Option<&'a History>,
     offers: Option<(u64, &'a Offers)>,
     inspected: Option<&'a [PublicObject]>,
+}
+
+fn creature_map(view: &View) -> HashMap<u64, &CreatureState> {
+    let mut map = HashMap::with_capacity(view.creatures.len());
+    for c in &view.creatures {
+        map.entry(c.object.0).or_insert(c);
+    }
+    map
 }
 
 impl<'a> Board<'a> {
@@ -163,6 +173,7 @@ impl<'a> Board<'a> {
         let score = &frame.match_view;
         Self {
             view,
+            creatures: creature_map(view),
             actor,
             number: score.completed_games + 1,
             score: Some((score.wins, score.draws)),
@@ -187,6 +198,7 @@ impl<'a> Board<'a> {
         };
         Self {
             view: game.observation,
+            creatures: creature_map(game.observation),
             actor: game.decision_actor,
             number,
             score: game.match_score.map(|s| (s.wins, s.draws)),
@@ -201,6 +213,7 @@ impl<'a> Board<'a> {
     pub(crate) fn preview(view: &'a View, actor: Player) -> Self {
         Self {
             view,
+            creatures: creature_map(view),
             actor: Some(actor),
             number: 1,
             score: None,

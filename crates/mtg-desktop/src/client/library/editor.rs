@@ -24,6 +24,19 @@ pub(super) struct Draft {
     transfer: Option<Transfer>,
     from_import: bool,
     conflict: bool,
+    content_dirty: std::cell::Cell<(u64, bool)>,
+    list_ready_cache: std::cell::Cell<Option<(u64, bool)>>,
+}
+
+enum ImportPreview {
+    Valid {
+        main: u64,
+        side: u64,
+    },
+    Invalid {
+        message: String,
+        line_text: Option<String>,
+    },
 }
 
 enum Transfer {
@@ -31,6 +44,7 @@ enum Transfer {
         path: String,
         raw: String,
         error: Option<String>,
+        preview: Option<ImportPreview>,
     },
     Export(String),
 }
@@ -49,6 +63,8 @@ impl Draft {
             from_import,
             conflict: false,
             cards: Default::default(),
+            content_dirty: std::cell::Cell::new((0, false)),
+            list_ready_cache: std::cell::Cell::new(None),
         }
     }
 
@@ -58,14 +74,49 @@ impl Draft {
             path,
             raw: String::new(),
             error: None,
+            preview: None,
         });
         draft
     }
 
+    fn content_changed(&self) -> bool {
+        let rev = self.cards.doc_rev();
+        let (cached_rev, cached_dirty) = self.content_dirty.get();
+        if cached_rev == rev {
+            return cached_dirty;
+        }
+        let changed = self.value.deck != self.saved.deck
+            || self.value.order != self.saved.order
+            || self.value.printings != self.saved.printings
+            || self.value.unresolved != self.saved.unresolved;
+        self.content_dirty.set((rev, changed));
+        changed
+    }
+
+    fn list_ready(&self) -> bool {
+        let rev = self.cards.doc_rev();
+        if let Some((cached_rev, ready)) = self.list_ready_cache.get()
+            && cached_rev == rev
+        {
+            return ready;
+        }
+        let ready = self.value.list().is_ok();
+        self.list_ready_cache.set(Some((rev, ready)));
+        ready
+    }
+
     fn dirty(&self) -> bool {
-        self.value != self.saved
+        self.value.title != self.saved.title
+            || self.value.format_hint != self.saved.format_hint
+            || self.value.folder != self.saved.folder
+            || self.value.trashed != self.saved.trashed
+            || self.value.revision != self.saved.revision
+            || self.value.version != self.saved.version
+            || self.value.id != self.saved.id
+            || self.value.modified_ms != self.saved.modified_ms
             || self.folder != self.saved.folder.as_ref().map_or("", |f| &f.name)
-            || matches!(&self.transfer,Some(Transfer::Import{raw,..}) if !raw.is_empty())
+            || matches!(&self.transfer, Some(Transfer::Import { raw, .. }) if !raw.is_empty())
+            || self.content_changed()
     }
 
     fn document(&self, browser: &Browser) -> Result<DeckDocument, Error> {
@@ -180,7 +231,11 @@ impl ClientApp {
         self.library.saving = None;
         match result {
             Ok(doc) => {
+                let had_conflict = self.library.draft.as_ref().is_some_and(|d| d.conflict);
                 self.written(&doc);
+                if had_conflict {
+                    self.library.refresh();
+                }
                 Some(exit)
             }
             Err(error) => {
@@ -258,7 +313,9 @@ impl ClientApp {
                         "Legacy",
                     );
                 });
-                let [main, side] = doc.totals();
+                let [main, side] = draft.cards.totals(&draft.value);
+                let can_export = draft.list_ready();
+                let doc = &mut draft.value;
                 ui.horizontal_wrapped(|ui| {
                     ui.strong(format!("{main} main · {side} sideboard"));
                     if doc.unresolved.is_some() {
@@ -278,7 +335,7 @@ impl ClientApp {
                         draft.transfer = Some(Transfer::import(text));
                     }
                     if ui
-                        .add_enabled(doc.list().is_ok(), egui::Button::new("Export text"))
+                        .add_enabled(can_export, egui::Button::new("Export text"))
                         .clicked()
                     {
                         draft.transfer = Some(Transfer::Export(String::new()));
@@ -318,6 +375,7 @@ impl Transfer {
             path: String::new(),
             raw,
             error: None,
+            preview: None,
         }
     }
 
@@ -338,7 +396,12 @@ impl Transfer {
                     return Ok(TransferAction::Done);
                 }
             }
-            Self::Import { path, raw, error } => {
+            Self::Import {
+                path,
+                raw,
+                error,
+                preview,
+            } => {
                 ui.heading("Import preview");
                 ui.label("Use MTGO or Goldfish text. Paste one quantity and name per line. Use Sideboard or SB: for reserves.");
                 field(ui, "Import file", path, "/path/to/list.txt");
@@ -350,6 +413,7 @@ impl Transfer {
                         Ok(text) => {
                             *raw = text;
                             *error = None;
+                            *preview = None;
                         }
                         Err(e) => *error = Some(format!("Cannot read file. {e}")),
                     }
@@ -377,23 +441,39 @@ impl Transfer {
                     .inner;
                 if changed {
                     *error = None;
+                    *preview = None;
                 }
                 if raw.trim().is_empty() || error.is_some() {
                     return Ok(TransferAction::Stay);
                 }
-                let valid = match parse_import(raw) {
+                let computed = preview.get_or_insert_with(|| match parse_import(raw) {
                     Ok(deck) => {
                         let [main, side] = [&deck.main, &deck.sideboard]
                             .map(|s| s.values().map(|n| u64::from(*n)).sum::<u64>());
+                        ImportPreview::Valid { main, side }
+                    }
+                    Err(e) => {
+                        let line_text = match &e {
+                            mtg_cards::ImportError::Syntax { line, .. } => {
+                                raw.lines().nth(line - 1).map(str::to_owned)
+                            }
+                            _ => None,
+                        };
+                        ImportPreview::Invalid {
+                            message: e.to_string(),
+                            line_text,
+                        }
+                    }
+                });
+                let valid = match computed {
+                    ImportPreview::Valid { main, side } => {
                         ui.strong(format!("Preview · {main} main · {side} sideboard"));
                         ui.label("Apply replaces this draft’s list, display order and printing choices. Save separately to update the library.");
                         true
                     }
-                    Err(e) => {
-                        ui.colored_label(Color32::LIGHT_RED, e.to_string());
-                        if let mtg_cards::ImportError::Syntax { line, .. } = e
-                            && let Some(row) = raw.lines().nth(line - 1)
-                        {
+                    ImportPreview::Invalid { message, line_text } => {
+                        ui.colored_label(Color32::LIGHT_RED, message.as_str());
+                        if let Some(row) = line_text.as_deref() {
                             ui.monospace(row);
                         }
                         ui.label("You can keep this input for correction. The previous list will remain unavailable for play until resolved.");

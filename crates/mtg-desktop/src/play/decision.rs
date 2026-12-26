@@ -1,10 +1,8 @@
 //! The play host owns one decision at a time. An accepted funding preview
 //! can suspend an announcement, but never changes the session revision.
-use super::{
-    Command, Control, Definitions, Form, Frame, Intent, Player, State, Status, Ui, Update,
-};
+use super::{Command, Control, Definitions, Form, Intent, Player, State, Status, Ui, Update};
 use mtg_core::game::TurnPrompt;
-use mtg_runner::session::{Prompt, Query};
+use mtg_runner::session::{Frame, Prompt, Query};
 use std::sync::atomic::{AtomicU64, Ordering};
 
 fn actor(prompt: &Prompt) -> Player {

@@ -829,7 +829,7 @@ impl Form {
         announcement: &Action,
         staged: &[ManaUse],
     ) -> Option<Intent> {
-        self.board = Offers::default();
+        self.board.reset(None);
         let names = public_and_hand_names(frame);
         let displayed = match announcement {
             Action::Resolve {
@@ -1365,7 +1365,7 @@ impl Form {
         cast_form: CastForm,
         definitions: Option<&Definitions>,
     ) -> Option<Intent> {
-        self.board = Offers::for_prompt(prompt);
+        self.board.reset(Some(prompt));
         let names = names(frame, prompt);
         match prompt {
             Prompt::Match(match_play::Prompt::ChooseStarter { actor }) => {

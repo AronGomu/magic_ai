@@ -11,7 +11,7 @@ use eframe::egui::{self, Color32, Ui};
 use mtg_core::{Player, game::Definitions};
 use mtg_runner::{
     matches::Config,
-    session::{Control, Frame, Status},
+    session::{Control, Status},
 };
 
 #[path = "play/decision.rs"]
@@ -476,7 +476,8 @@ impl PlayApp {
                 ui.colored_label(Color32::LIGHT_RED, error);
             }
         });
-        let Some(frame) = self.update.frame.as_ref().filter(|_| !stopped).cloned() else {
+        let has_frame = !stopped && self.update.frame.is_some();
+        if !has_frame {
             egui::CentralPanel::default().show(root, |ui| {
                 if self.update.state == State::Cancelled {
                     ui.heading("Session cancelled");
@@ -494,8 +495,13 @@ impl PlayApp {
                 }
             });
             return;
-        };
-        if frame.game.is_none()
+        }
+        let has_game = self
+            .update
+            .frame
+            .as_ref()
+            .is_some_and(|frame| frame.game.is_some());
+        if !has_game
             && matches!(
                 decision::active(&self.update, self.human),
                 Some((
@@ -506,34 +512,44 @@ impl PlayApp {
                 ))
             )
         {
-            egui::CentralPanel::default().show(root, |ui| self.choices(ui, &frame));
+            egui::CentralPanel::default().show(root, |ui| self.choices(ui));
             return;
         }
-        if let Some(view) = &frame.game {
+        if has_game {
             egui::CentralPanel::default().show(root, |ui| {
                 let regions = Regions::measure(ui);
-                regions.decision(ui, |ui| self.choices(ui, &frame));
-                let inspected = self
-                    .update
-                    .inspection
-                    .as_ref()
-                    .filter(|other| {
-                        self.inspect
-                            && other.revision == frame.revision
-                            && other.match_view.completed_games == frame.match_view.completed_games
-                    })
-                    .and_then(|other| other.game.as_ref())
-                    .filter(|v| v.state.actor == self.human.opponent())
-                    .map(|v| v.state.own_hand.as_slice());
-                let offers = (!self.is_busy()
-                    && decision::active(&self.update, self.human).is_some())
-                .then(|| self.decision.offers());
-                let board =
-                    Board::live(&frame, view, self.update.query.as_ref(), inspected, offers)
-                        .with_history(&self.history);
-                board.show(ui, &regions, &mut self.board, &self.definitions);
+                regions.decision(ui, |ui| self.choices(ui));
+                let revision = {
+                    let Some(frame) = self.update.frame.as_ref() else {
+                        return;
+                    };
+                    let Some(view) = frame.game.as_ref() else {
+                        return;
+                    };
+                    let inspected = self
+                        .update
+                        .inspection
+                        .as_ref()
+                        .filter(|other| {
+                            self.inspect
+                                && other.revision == frame.revision
+                                && other.match_view.completed_games
+                                    == frame.match_view.completed_games
+                        })
+                        .and_then(|other| other.game.as_ref())
+                        .filter(|v| v.state.actor == self.human.opponent())
+                        .map(|v| v.state.own_hand.as_slice());
+                    let offers = (!self.is_busy()
+                        && decision::active(&self.update, self.human).is_some())
+                    .then(|| self.decision.offers());
+                    let board =
+                        Board::live(frame, view, self.update.query.as_ref(), inspected, offers)
+                            .with_history(&self.history);
+                    board.show(ui, &regions, &mut self.board, &self.definitions);
+                    frame.revision
+                };
                 if let Some(index) = self.board.take_choice()
-                    && let Some(command) = self.decision.choose(index, frame.revision)
+                    && let Some(command) = self.decision.choose(index, revision)
                 {
                     self.send(command);
                 }
@@ -548,7 +564,7 @@ impl PlayApp {
                     egui::ScrollArea::vertical()
                         .id_salt("choices-scroll")
                         .show(ui, |ui| {
-                            self.choices(ui, &frame);
+                            self.choices(ui);
                             board::follow(ui);
                         });
                 });
@@ -558,18 +574,19 @@ impl PlayApp {
                 .id_salt("live-board")
                 .show(ui, |ui| {
                     if !wide {
-                        self.choices(ui, &frame);
+                        self.choices(ui);
                         ui.separator();
                     }
                     board::page(ui);
-                    self.match_decks(ui, &frame);
+                    self.match_decks(ui);
                     board::follow(ui);
                 });
         });
     }
-    fn choices(&mut self, ui: &mut Ui, frame: &Frame) {
+    fn choices(&mut self, ui: &mut Ui) {
         if self.update.state == State::Finished {
-            let Status::Finished(result) = &frame.status else {
+            let Some(Status::Finished(result)) = self.update.frame.as_ref().map(|f| &f.status)
+            else {
                 ui.label("Match result unavailable.");
                 return;
             };
@@ -637,7 +654,10 @@ impl PlayApp {
             self.send(command);
         }
     }
-    fn match_decks(&self, ui: &mut Ui, frame: &Frame) {
+    fn match_decks(&self, ui: &mut Ui) {
+        let Some(frame) = self.update.frame.as_ref() else {
+            return;
+        };
         ui.heading(if self.update.state == State::Finished {
             "Final decks"
         } else if frame.match_view.completed_games == 0 {

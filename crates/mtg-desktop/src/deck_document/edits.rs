@@ -2,7 +2,7 @@
 //! annotations, leaving the title, storage revision and presentation intact.
 use super::{DeckDocument, Error};
 use mtg_cards::Deck;
-use std::collections::{BTreeMap, VecDeque};
+use std::collections::{BTreeMap, HashSet, VecDeque};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum Section {
@@ -113,9 +113,23 @@ impl Edit {
                 }
             }
             Self::Earlier(zone, ref name) | Self::Later(zone, ref name) => {
-                for key in doc.deck.main.keys().chain(doc.deck.sideboard.keys()) {
-                    if !doc.order.contains(key) {
-                        doc.order.push(key.clone());
+                if doc.order.len() > 64 || doc.deck.main.len() + doc.deck.sideboard.len() > 64 {
+                    let mut missing = Vec::new();
+                    {
+                        let mut present: HashSet<&str> =
+                            doc.order.iter().map(String::as_str).collect();
+                        for key in doc.deck.main.keys().chain(doc.deck.sideboard.keys()) {
+                            if present.insert(key.as_str()) {
+                                missing.push(key.clone());
+                            }
+                        }
+                    }
+                    doc.order.extend(missing);
+                } else {
+                    for key in doc.deck.main.keys().chain(doc.deck.sideboard.keys()) {
+                        if !doc.order.contains(key) {
+                            doc.order.push(key.clone());
+                        }
                     }
                 }
                 let index = doc
