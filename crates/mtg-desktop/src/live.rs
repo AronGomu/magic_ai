@@ -1,6 +1,9 @@
 //! Live Session runs only in a killable headless child. UI handles own snapshots;
 //! transport generations never replace canonical Session revisions.
-use crate::worker_process::{Endpoint, Event, Process, Request, SessionStart, Task};
+use crate::worker_process::{
+    DefinitionsPayload, Endpoint, Event, LiveSnapshot, Process, Request, SessionStart, Task,
+    filter_catalog_for_decks,
+};
 use mtg_core::{
     Player,
     game::{Action, Definitions, ManaUse},
@@ -100,12 +103,13 @@ impl Worker {
         human: Player,
         wake: impl Fn() + Send + Sync + 'static,
     ) -> Self {
+        let catalog = catalog.map(|catalog| filter_catalog_for_decks(catalog, &config.setup.decks));
         let process = Process::start(
             Task::Live(Box::new(SessionStart {
                 config,
                 catalog,
                 human,
-                definitions: mtg_cards::turn_scenario_definitions(),
+                definitions: DefinitionsPayload::turn_scenarios(),
             })),
             wake,
         );
@@ -115,8 +119,7 @@ impl Worker {
             cancelled_at: Mutex::new(None),
         }
     }
-    pub fn snapshot(&self) -> Update {
-        let snapshot = self.process.snapshot();
+    fn materialize(snapshot: LiveSnapshot) -> Update {
         let mut update = snapshot.update.unwrap_or(Update {
             sequence: 0,
             acknowledged: 0,
@@ -143,6 +146,14 @@ impl Worker {
             update.error = snapshot.failure;
         }
         update
+    }
+    pub fn snapshot(&self) -> Update {
+        Self::materialize(self.process.snapshot())
+    }
+    pub fn snapshot_if_newer(&self, last_sequence: u64) -> Option<Update> {
+        self.process
+            .snapshot_if_newer(last_sequence)
+            .map(Self::materialize)
     }
     /// Bounded in-memory command queue: never socket I/O on the UI thread.
     pub fn send(&self, command: Command) -> Result<u64, String> {
@@ -184,14 +195,14 @@ pub(crate) fn child_session(
     config: Config,
     catalog: Option<mtg_cards::Catalog>,
     human: Player,
-    definitions: Definitions,
+    definitions: &Definitions,
     endpoint: &mut Endpoint,
 ) -> Result<(), String> {
     let mut controls = [Control::Bot; 2];
     controls[human.index()] = Control::Human;
     let mut session = match catalog {
-        Some(catalog) => Session::new(config, &catalog, &definitions, controls)?,
-        None => Session::development(config, &definitions, controls)?,
+        Some(catalog) => Session::new(config, &catalog, definitions, controls)?,
+        None => Session::development(config, definitions, controls)?,
     };
     let (mut inspect, mut query, mut error, mut saved) = (false, None, None, None);
     let mut saved_sha256 = None;
@@ -302,7 +313,7 @@ pub(crate) fn child_session(
                 } => {
                     acknowledged = serial;
                     match session.recording() {
-                        Some(recording) => matches::verify(recording, &definitions)
+                        Some(recording) => matches::verify(recording, definitions)
                             .and_then(|()| publish(&temporary, &destination, recording))
                             .map(|digest| {
                                 saved = Some(destination);

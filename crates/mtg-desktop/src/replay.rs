@@ -1,10 +1,15 @@
 //! Read-only game/match navigation. Loading re-executes before exposing any frame.
 //! Privileged inspection is separate from actor observations and policy prompts.
+use crate::worker_process::{
+    DefinitionsPayload, StandardDefinitions, cached_damage_scenario_definitions,
+    cached_turn_scenario_definitions,
+};
 use mtg_core::{Player, game::*};
 use mtg_policy::match_play;
 use mtg_replay::rules::{self, Checkpoint, Decision, Recording};
 use mtg_runner::matches::{self, Event, Match, MatchRecording};
 use serde::{Deserialize, Serialize};
+use std::borrow::Cow;
 
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
@@ -33,14 +38,36 @@ pub fn load_development(input: &str) -> Result<Replay, Error> {
     }
     #[derive(serde::Deserialize)]
     struct Header {
+        schema: u32,
         case: Option<FlowHint>,
+        events: Option<serde::de::IgnoredAny>,
     }
     let header: Header = serde_json::from_str(input)?;
-    let definitions = match header.case.map(|c| c.flow) {
-        Some(rules::Flow::DamageBoundary) => mtg_cards::damage_scenario_definitions(),
-        _ => mtg_cards::turn_scenario_definitions(),
+    let standard = match header.case.as_ref().map(|c| c.flow) {
+        Some(rules::Flow::DamageBoundary) => StandardDefinitions::DamageBoundary,
+        _ => StandardDefinitions::TurnScenarios,
     };
-    Replay::from_json(input, &definitions)
+    let definitions = match standard {
+        StandardDefinitions::DamageBoundary => cached_damage_scenario_definitions(),
+        StandardDefinitions::TurnScenarios => cached_turn_scenario_definitions(),
+    };
+    match (
+        header.schema,
+        header.case.is_some(),
+        header.events.is_some(),
+    ) {
+        (rules::SCHEMA_VERSION, true, false) => Replay::game_with_definitions(
+            serde_json::from_str(input)?,
+            Cow::Borrowed(definitions),
+            Some(standard),
+        ),
+        (1, false, true) => Replay::game_match_with_definitions(
+            serde_json::from_str(input)?,
+            Cow::Borrowed(definitions),
+            Some(standard),
+        ),
+        _ => Err(Error::Unsupported),
+    }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -188,7 +215,8 @@ struct GameLocation {
 /// Owns immutable verified evidence. Seeking, perspective and inspection affect
 /// only presentation; no live game or policy is mutated or resumed from a replay.
 pub struct Replay {
-    definitions: Definitions,
+    definitions: Cow<'static, Definitions>,
+    definitions_kind: Option<StandardDefinitions>,
     document: Document,
     timeline: Vec<Position>,
     games: Vec<GameLocation>,
@@ -199,7 +227,7 @@ pub struct Replay {
 }
 #[derive(Serialize, Deserialize)]
 pub(crate) struct ReplayTransfer {
-    definitions: Definitions,
+    definitions: DefinitionsPayload,
     document: Document,
     timeline: Vec<Position>,
     games: Vec<GameLocation>,
@@ -212,6 +240,7 @@ impl Replay {
     pub(crate) fn into_transfer(self) -> ReplayTransfer {
         let Self {
             definitions,
+            definitions_kind,
             document,
             timeline,
             games,
@@ -220,6 +249,11 @@ impl Replay {
             perspective,
             inspect,
         } = self;
+        let definitions = match definitions_kind {
+            Some(StandardDefinitions::TurnScenarios) => DefinitionsPayload::turn_scenarios(),
+            Some(StandardDefinitions::DamageBoundary) => DefinitionsPayload::damage_boundary(),
+            None => DefinitionsPayload::Custom(Box::new(definitions.into_owned())),
+        };
         ReplayTransfer {
             definitions,
             document,
@@ -252,10 +286,18 @@ impl Replay {
         }
     }
     pub fn game(record: Recording, definitions: &Definitions) -> Result<Self, Error> {
-        rules::verify(&record, definitions).map_err(Error::Verification)?;
+        Self::game_with_definitions(record, Cow::Owned(definitions.clone()), None)
+    }
+    fn game_with_definitions(
+        record: Recording,
+        definitions: Cow<'static, Definitions>,
+        definitions_kind: Option<StandardDefinitions>,
+    ) -> Result<Self, Error> {
+        rules::verify(&record, definitions.as_ref()).map_err(Error::Verification)?;
         let count = record.checkpoints.len();
         Ok(Self {
-            definitions: definitions.clone(),
+            definitions,
+            definitions_kind,
             document: Document::Game(Box::new(record)),
             timeline: (0..count)
                 .map(|checkpoint| Position::Game {
@@ -275,8 +317,15 @@ impl Replay {
         })
     }
     pub fn game_match(record: MatchRecording, definitions: &Definitions) -> Result<Self, Error> {
-        matches::verify(&record, definitions).map_err(Error::Verification)?;
-        let mut game_match = Match::development(record.config.setup.clone(), definitions)
+        Self::game_match_with_definitions(record, Cow::Owned(definitions.clone()), None)
+    }
+    fn game_match_with_definitions(
+        record: MatchRecording,
+        definitions: Cow<'static, Definitions>,
+        definitions_kind: Option<StandardDefinitions>,
+    ) -> Result<Self, Error> {
+        matches::verify(&record, definitions.as_ref()).map_err(Error::Verification)?;
+        let mut game_match = Match::development(record.config.setup.clone(), definitions.as_ref())
             .map_err(Error::Verification)?;
         let mut states = vec![MatchFrameState::capture(&game_match)];
         let mut timeline = vec![Position::Match { applied_events: 0 }];
@@ -307,7 +356,8 @@ impl Replay {
             });
         }
         Ok(Self {
-            definitions: definitions.clone(),
+            definitions,
+            definitions_kind,
             document: Document::Match(Box::new(record)),
             timeline,
             games,
@@ -322,7 +372,7 @@ impl Replay {
     }
     /// Immutable definitions whose fingerprint was checked while loading.
     pub fn definitions(&self) -> &Definitions {
-        &self.definitions
+        self.definitions.as_ref()
     }
     pub fn game_count(&self) -> usize {
         self.games.len()
@@ -564,8 +614,11 @@ impl ReplayTransfer {
             perspective,
             inspect,
         } = self;
+        let definitions_kind = definitions.standard();
+        let definitions = definitions.resolve();
         Replay {
             definitions,
+            definitions_kind,
             document,
             timeline,
             games,

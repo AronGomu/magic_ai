@@ -255,3 +255,51 @@ fn saved_and_file_lists_have_identical_admission_for_either_seat() {
         assert!(error.contains(cause), "{error}");
     }
 }
+
+#[test]
+fn streaming_catalog_loader_handles_large_catalogs_and_rejects_malformed_json() {
+    let files = Files::new();
+    let mut request = files.request();
+    let mut catalog: Catalog =
+        serde_json::from_str(&std::fs::read_to_string(&request.catalog).unwrap()).unwrap();
+    for i in 0..2000 {
+        catalog.cards.insert(
+            format!("Unused Card \"{i}\""),
+            Card {
+                oracle_id: Some(format!("extra-{i}")),
+                legacy_legal: Some(false),
+                copy_limit: Some(4),
+                implementation: Implementation::Unsupported,
+            },
+        );
+    }
+    request.catalog = files.write(
+        "large-catalog.json",
+        &serde_json::to_string(&catalog).unwrap(),
+    );
+    let ready = selection::decks(request.clone()).unwrap();
+    assert_eq!(ready.oracle_id("Forest"), Some("synthetic-forest"));
+    assert_eq!(ready.oracle_id("Grizzly Bears"), Some("synthetic-bears"));
+    // Non-deck entries are filtered out during streaming deserialization.
+    assert_eq!(ready.oracle_id("Unused Card \"0\""), None);
+
+    // Malformed JSON inside a skipped entry still fails catalog loading.
+    let broken = format!(
+        r#"{{"cards":{{"Unused":[1,2,3,"broken"{},"Forest":{{"oracle_id":"synthetic-forest","legacy_legal":true,"copy_limit":null,"implementation":"validated"}}}}}}"#,
+        ""
+    );
+    request.catalog = files.write("broken-catalog.json", &broken);
+    assert!(
+        selection::decks(request.clone())
+            .unwrap_err()
+            .contains("Card catalog")
+    );
+
+    // Trailing garbage after a valid catalog JSON object is rejected.
+    request.catalog = files.write("trailing.json", r#"{"cards":{}} trailing"#);
+    assert!(
+        selection::decks(request)
+            .unwrap_err()
+            .contains("Card catalog")
+    );
+}

@@ -8,11 +8,15 @@ use mtg_core::{Player, game::Definitions};
 use mtg_runner::matches::Config;
 use serde::{Deserialize, Serialize};
 use std::{
+    borrow::Cow,
     collections::VecDeque,
     io::{Read, Write},
-    os::unix::{
-        fs::{DirBuilderExt, MetadataExt},
-        net::{UnixListener, UnixStream},
+    os::{
+        fd::{AsRawFd, FromRawFd, OwnedFd, RawFd},
+        unix::{
+            fs::{DirBuilderExt, MetadataExt},
+            net::{UnixListener, UnixStream},
+        },
     },
     path::{Path, PathBuf},
     process::{Child, Command as Exec, Stdio},
@@ -65,14 +69,93 @@ pub(crate) fn protocol_identity() -> &'static str {
 
 const VERSION: u32 = 1;
 const MAX_PACKET: usize = 128 * 1024 * 1024;
+const PUMP_BUDGET: usize = 1024 * 1024;
 static NEXT: AtomicU64 = AtomicU64::new(1);
+
+/// True when compiled as the production `mtg_desktop` crate rather than an
+/// exact-source integration harness that shadows `mtg_cards::turn_scenario_definitions`.
+fn standard_definitions_binding() -> bool {
+    option_env!("CARGO_CRATE_NAME") == Some("mtg_desktop")
+}
+
+pub(crate) fn cached_turn_scenario_definitions() -> &'static Definitions {
+    static DEFS: std::sync::OnceLock<Definitions> = std::sync::OnceLock::new();
+    DEFS.get_or_init(mtg_cards::turn_scenario_definitions)
+}
+
+pub(crate) fn cached_damage_scenario_definitions() -> &'static Definitions {
+    static DEFS: std::sync::OnceLock<Definitions> = std::sync::OnceLock::new();
+    DEFS.get_or_init(mtg_cards::damage_scenario_definitions)
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub(crate) enum StandardDefinitions {
+    TurnScenarios,
+    DamageBoundary,
+}
+
+#[derive(Serialize, Deserialize)]
+pub(crate) enum DefinitionsPayload {
+    TurnScenarios,
+    DamageBoundary,
+    Custom(Box<Definitions>),
+}
+impl DefinitionsPayload {
+    pub(crate) fn turn_scenarios() -> Self {
+        if standard_definitions_binding() {
+            Self::TurnScenarios
+        } else {
+            Self::Custom(Box::new(cached_turn_scenario_definitions().clone()))
+        }
+    }
+    pub(crate) fn damage_boundary() -> Self {
+        if standard_definitions_binding() {
+            Self::DamageBoundary
+        } else {
+            Self::Custom(Box::new(cached_damage_scenario_definitions().clone()))
+        }
+    }
+    #[cfg(any(feature = "gui", test))]
+    pub(crate) fn standard(&self) -> Option<StandardDefinitions> {
+        match self {
+            Self::TurnScenarios => Some(StandardDefinitions::TurnScenarios),
+            Self::DamageBoundary => Some(StandardDefinitions::DamageBoundary),
+            Self::Custom(_) => None,
+        }
+    }
+    pub(crate) fn resolve(self) -> Cow<'static, Definitions> {
+        match self {
+            Self::TurnScenarios => Cow::Borrowed(cached_turn_scenario_definitions()),
+            Self::DamageBoundary => Cow::Borrowed(cached_damage_scenario_definitions()),
+            Self::Custom(definitions) => Cow::Owned(*definitions),
+        }
+    }
+}
+
+pub(crate) fn filter_catalog_for_decks(
+    catalog: mtg_cards::Catalog,
+    decks: &[mtg_cards::Deck; 2],
+) -> mtg_cards::Catalog {
+    let mtg_cards::Catalog { cards: source } = catalog;
+    let mut cards = std::collections::BTreeMap::new();
+    for deck in decks {
+        for name in deck.main.keys().chain(deck.sideboard.keys()) {
+            if !cards.contains_key(name)
+                && let Some(card) = source.get(name)
+            {
+                cards.insert(name.clone(), card.clone());
+            }
+        }
+    }
+    mtg_cards::Catalog { cards }
+}
 
 #[derive(Serialize, Deserialize)]
 pub(crate) struct SessionStart {
     pub config: Config,
     pub catalog: Option<mtg_cards::Catalog>,
     pub human: Player,
-    pub definitions: Definitions,
+    pub definitions: DefinitionsPayload,
 }
 #[derive(Serialize, Deserialize)]
 pub(crate) enum Task {
@@ -111,6 +194,135 @@ struct Packet<T> {
     body: T,
 }
 
+#[derive(Default, Clone, Copy)]
+struct PumpStatus {
+    write_budget_exhausted: bool,
+    read_budget_exhausted: bool,
+}
+impl PumpStatus {
+    fn has_more_now(self) -> bool {
+        self.write_budget_exhausted || self.read_budget_exhausted
+    }
+}
+
+fn poll_fds(fds: &mut [libc::pollfd], timeout_ms: libc::c_int) -> Result<usize, String> {
+    // SAFETY: `fds` points to valid memory for `fds.len()` entries.
+    let rc = unsafe { libc::poll(fds.as_mut_ptr(), fds.len() as libc::nfds_t, timeout_ms) };
+    if rc >= 0 {
+        return Ok(rc as usize);
+    }
+    let err = std::io::Error::last_os_error();
+    if err.kind() == std::io::ErrorKind::Interrupted {
+        return Ok(0);
+    }
+    Err(format!("Worker poll failed: {err}"))
+}
+
+fn poll_timeout_ms(deadline: Option<Instant>, cap: Option<Duration>) -> libc::c_int {
+    let remaining = deadline.map(|d| d.saturating_duration_since(Instant::now()));
+    let effective = match (remaining, cap) {
+        (Some(r), Some(c)) => Some(r.min(c)),
+        (Some(r), None) => Some(r),
+        (None, Some(c)) => Some(c),
+        (None, None) => None,
+    };
+    match effective {
+        None => -1,
+        Some(d) if d.is_zero() => 0,
+        Some(d) => d
+            .as_nanos()
+            .div_ceil(1_000_000)
+            .min(libc::c_int::MAX as u128) as libc::c_int,
+    }
+}
+
+struct WakeFd {
+    fd: OwnedFd,
+}
+impl WakeFd {
+    #[cfg(target_os = "linux")]
+    fn new() -> Option<Self> {
+        // SAFETY: `eventfd` creates a new nonblocking cloexec fd or returns -1.
+        let fd = unsafe { libc::eventfd(0, libc::EFD_NONBLOCK | libc::EFD_CLOEXEC) };
+        if fd < 0 {
+            None
+        } else {
+            // SAFETY: `fd` is a valid, freshly owned file descriptor returned by eventfd.
+            Some(Self {
+                fd: unsafe { OwnedFd::from_raw_fd(fd) },
+            })
+        }
+    }
+    #[cfg(not(target_os = "linux"))]
+    fn new() -> Option<Self> {
+        None
+    }
+    fn as_raw_fd(&self) -> RawFd {
+        self.fd.as_raw_fd()
+    }
+    fn notify(&self) {
+        let increment: u64 = 1;
+        loop {
+            // SAFETY: writing an 8-byte u64 to a valid eventfd.
+            let rc = unsafe {
+                libc::write(
+                    self.fd.as_raw_fd(),
+                    (&increment as *const u64).cast(),
+                    std::mem::size_of::<u64>(),
+                )
+            };
+            if rc >= 0 {
+                return;
+            }
+            let err = std::io::Error::last_os_error();
+            if err.kind() == std::io::ErrorKind::Interrupted {
+                continue;
+            }
+            // EAGAIN means the counter is already saturated and readable.
+            return;
+        }
+    }
+    fn drain(&self) {
+        let mut value: u64 = 0;
+        loop {
+            // SAFETY: reading an 8-byte u64 from a valid nonblocking eventfd.
+            let rc = unsafe {
+                libc::read(
+                    self.fd.as_raw_fd(),
+                    (&mut value as *mut u64).cast(),
+                    std::mem::size_of::<u64>(),
+                )
+            };
+            if rc >= 0 {
+                return;
+            }
+            let err = std::io::Error::last_os_error();
+            if err.kind() == std::io::ErrorKind::Interrupted {
+                continue;
+            }
+            return;
+        }
+    }
+}
+
+#[cfg(target_os = "linux")]
+fn open_pidfd(pid: u32) -> Option<OwnedFd> {
+    let pid = libc::pid_t::try_from(pid).ok()?;
+    // SAFETY: `pidfd_open(pid, 0)` takes a pid and flags and returns an O_CLOEXEC fd or -1.
+    let fd = unsafe { libc::syscall(libc::SYS_pidfd_open, pid, 0 as libc::c_uint) as RawFd };
+    if fd < 0 {
+        None
+    } else {
+        // SAFETY: `fd` is a valid, freshly owned file descriptor returned by pidfd_open.
+        Some(unsafe { OwnedFd::from_raw_fd(fd) })
+    }
+}
+
+#[cfg(not(target_os = "linux"))]
+fn open_pidfd(_pid: u32) -> Option<OwnedFd> {
+    None
+}
+
 /// Framing is bounded; revision/actor legality remains exclusively in Session.
 /// This generation rejects bytes from any other process incarnation.
 pub(crate) struct Endpoint {
@@ -142,14 +354,15 @@ impl Endpoint {
         if bytes.len() > MAX_PACKET || self.output.len() + bytes.len() + 4 > MAX_PACKET + 4 {
             return Err("Desktop worker packet/queue exceeds limit".into());
         }
+        if self.output.is_empty() {
+            self.output.clear();
+        }
+        self.output.reserve(bytes.len() + 4);
         self.output.extend((bytes.len() as u32).to_be_bytes());
         self.output.extend(bytes);
         Ok(())
     }
-    fn pump(&mut self) -> Result<(), String> {
-        // A finite byte budget keeps cancellation/watchdog checks responsive.
-        const BUDGET: usize = 1024 * 1024;
-        let mut budget = BUDGET;
+    fn write_output(&mut self, mut budget: usize) -> Result<bool, String> {
         while !self.output.is_empty() && budget > 0 {
             let (bytes, _) = self.output.as_slices();
             match self.socket.write(&bytes[..bytes.len().min(budget)]) {
@@ -163,9 +376,18 @@ impl Endpoint {
                 Err(e) => return Err(e.to_string()),
             }
         }
-        self.read_input(BUDGET)
+        Ok(!self.output.is_empty() && budget == 0)
     }
-    fn read_input(&mut self, mut budget: usize) -> Result<(), String> {
+    fn pump(&mut self) -> Result<PumpStatus, String> {
+        // A finite byte budget keeps cancellation/watchdog checks responsive.
+        let write_budget_exhausted = self.write_output(PUMP_BUDGET)?;
+        let read_budget_exhausted = self.read_input(PUMP_BUDGET)?;
+        Ok(PumpStatus {
+            write_budget_exhausted,
+            read_budget_exhausted,
+        })
+    }
+    fn read_input(&mut self, mut budget: usize) -> Result<bool, String> {
         let mut chunk = [0; 65536];
         while !self.eof && budget > 0 {
             let limit = chunk.len().min(budget);
@@ -186,7 +408,7 @@ impl Endpoint {
                 Err(e) => return Err(e.to_string()),
             }
         }
-        Ok(())
+        Ok(!self.eof && budget == 0)
     }
     fn take<T: serde::de::DeserializeOwned>(&mut self) -> Result<Option<T>, String> {
         if self.input.len() < 4 {
@@ -218,7 +440,7 @@ impl Endpoint {
     }
     pub(crate) fn receive(&mut self, waiting: bool) -> Result<Option<Request>, String> {
         loop {
-            self.pump()?;
+            let status = self.pump()?;
             if let Some(message) = self.take()? {
                 return Ok(Some(message));
             }
@@ -228,14 +450,44 @@ impl Endpoint {
             if !waiting {
                 return Ok(None);
             }
-            thread::sleep(Duration::from_millis(2));
+            if !status.has_more_now() {
+                let mut events = libc::POLLIN;
+                if !self.output.is_empty() {
+                    events |= libc::POLLOUT;
+                }
+                poll_fds(
+                    &mut [libc::pollfd {
+                        fd: self.socket.as_raw_fd(),
+                        events,
+                        revents: 0,
+                    }],
+                    -1,
+                )?;
+            }
         }
     }
     pub(crate) fn send(&mut self, event: Event) -> Result<(), String> {
         self.queue(event)?;
         while !self.output.is_empty() {
-            self.pump()?;
-            thread::sleep(Duration::from_millis(1));
+            if self.write_output(PUMP_BUDGET)? {
+                continue;
+            }
+            if self.output.is_empty() {
+                break;
+            }
+            let mut events = libc::POLLOUT;
+            if !self.eof {
+                events |= libc::POLLIN;
+            }
+            let mut pollfd = [libc::pollfd {
+                fd: self.socket.as_raw_fd(),
+                events,
+                revents: 0,
+            }];
+            poll_fds(&mut pollfd, -1)?;
+            if pollfd[0].revents & libc::POLLIN != 0 {
+                self.read_input(PUMP_BUDGET)?;
+            }
         }
         Ok(())
     }
@@ -264,6 +516,7 @@ impl Drop for ShutdownGuard {
         for (owner, _) in &supervisors {
             if let Some(owner) = owner.upgrade() {
                 owner.stop.store(true, Ordering::Release);
+                owner.notify();
             }
         }
         for (_, handle) in supervisors {
@@ -275,6 +528,22 @@ impl Drop for ShutdownGuard {
 struct Shared {
     mailbox: Mutex<Mailbox>,
     stop: AtomicBool,
+    wake_fd: Option<WakeFd>,
+}
+impl Shared {
+    fn notify(&self) {
+        if let Some(fd) = &self.wake_fd {
+            fd.notify();
+        }
+    }
+    fn drain_wake(&self) {
+        if let Some(fd) = &self.wake_fd {
+            fd.drain();
+        }
+    }
+    fn wake_raw_fd(&self) -> Option<RawFd> {
+        self.wake_fd.as_ref().map(WakeFd::as_raw_fd)
+    }
 }
 pub(crate) struct Process {
     shared: Arc<Shared>,
@@ -312,6 +581,7 @@ impl Process {
                 done: false,
             }),
             stop: AtomicBool::new(false),
+            wake_fd: WakeFd::new(),
         });
         let (tx, rx) = mpsc::sync_channel(8);
         let owner = shared.clone();
@@ -379,7 +649,9 @@ impl Process {
         }
         self.commands
             .try_send(command)
-            .map_err(|e| format!("Cannot send worker command: {e}"))
+            .map_err(|e| format!("Cannot send worker command: {e}"))?;
+        self.shared.notify();
+        Ok(())
     }
     pub(crate) fn cancel(&self) {
         let mut box_ = self
@@ -391,6 +663,8 @@ impl Process {
             box_.sequence += 1;
             box_.replay = None;
         }
+        drop(box_);
+        self.shared.notify();
     }
     pub(crate) fn snapshot(&self) -> LiveSnapshot {
         let b = self
@@ -404,6 +678,22 @@ impl Process {
             cancelled: self.shared.stop.load(Ordering::Acquire),
             sequence: b.sequence,
         }
+    }
+    pub(crate) fn snapshot_if_newer(&self, last_sequence: u64) -> Option<LiveSnapshot> {
+        let b = self
+            .shared
+            .mailbox
+            .lock()
+            .unwrap_or_else(|p| p.into_inner());
+        if b.sequence <= last_sequence {
+            return None;
+        }
+        Some(LiveSnapshot {
+            update: b.live.clone(),
+            failure: b.failure.clone(),
+            cancelled: self.shared.stop.load(Ordering::Acquire),
+            sequence: b.sequence,
+        })
     }
     #[cfg(any(feature = "gui", test))]
     pub(crate) fn take_replay(&self) -> Option<Result<ReplayTransfer, String>> {
@@ -668,6 +958,7 @@ fn supervise(
             .map_err(|e| format!("Cannot start worker ({e}). {}", reinstall()))?,
         shared,
     };
+    let pidfd = open_pidfd(child.child.id());
     {
         let mut b = shared.mailbox.lock().unwrap_or_else(|p| p.into_inner());
         b.pid = Some(child.child.id());
@@ -675,6 +966,7 @@ fn supervise(
     }
     let mut deadline = Some(Instant::now() + timeout);
     let stream = loop {
+        shared.drain_wake();
         if shared.stop.load(Ordering::Acquire) {
             return Ok(());
         }
@@ -690,7 +982,36 @@ fn supervise(
         match listener.accept() {
             Ok((socket, _)) => break socket,
             Err(e) if e.kind() == std::io::ErrorKind::WouldBlock => {
-                thread::sleep(Duration::from_millis(5))
+                let mut fds = [libc::pollfd {
+                    fd: -1,
+                    events: 0,
+                    revents: 0,
+                }; 3];
+                fds[0] = libc::pollfd {
+                    fd: listener.as_raw_fd(),
+                    events: libc::POLLIN,
+                    revents: 0,
+                };
+                let mut nfds = 1;
+                if let Some(wake_fd) = shared.wake_raw_fd() {
+                    fds[nfds] = libc::pollfd {
+                        fd: wake_fd,
+                        events: libc::POLLIN,
+                        revents: 0,
+                    };
+                    nfds += 1;
+                }
+                if let Some(pfd) = pidfd.as_ref() {
+                    fds[nfds] = libc::pollfd {
+                        fd: pfd.as_raw_fd(),
+                        events: libc::POLLIN,
+                        revents: 0,
+                    };
+                    nfds += 1;
+                }
+                let cap = (shared.wake_raw_fd().is_none() || pidfd.is_none())
+                    .then_some(Duration::from_millis(5));
+                poll_fds(&mut fds[..nfds], poll_timeout_ms(deadline, cap))?;
             }
             Err(e) if e.kind() == std::io::ErrorKind::Interrupted => continue,
             Err(e) => return Err(e.to_string()),
@@ -705,15 +1026,18 @@ fn supervise(
     let mut completed_replay = false;
     let mut exit = None;
     loop {
+        shared.drain_wake();
         if shared.stop.load(Ordering::Acquire) {
             return Ok(());
         }
         if deadline.is_some_and(|d| Instant::now() >= d) {
             return Err("Desktop worker stopped making progress; child terminated".into());
         }
+        let mut queued_command = false;
         if endpoint.output.is_empty()
             && let Ok(request) = commands.try_recv()
         {
+            queued_command = true;
             let request = match request {
                 Request::Live {
                     serial,
@@ -742,8 +1066,11 @@ fn supervise(
             endpoint.queue(request)?;
             deadline = Some(Instant::now() + timeout);
         }
-        endpoint.pump()?;
+        let had_output = !endpoint.output.is_empty();
+        let status = endpoint.pump()?;
+        let mut delivered = false;
         while let Some(event) = endpoint.take::<Event>()? {
+            delivered = true;
             if shared.stop.load(Ordering::Acquire) {
                 return Ok(());
             }
@@ -792,6 +1119,9 @@ fn supervise(
         }
         if exit.is_none() {
             exit = child.child.try_wait().map_err(|e| e.to_string())?;
+            if exit.is_some() && !completed_replay && deadline.is_none() {
+                deadline = Some(Instant::now() + timeout);
+            }
         }
         if endpoint.eof {
             if !endpoint.input.is_empty() {
@@ -813,7 +1143,53 @@ fn supervise(
                 ));
             }
         }
-        thread::sleep(Duration::from_millis(5));
+        if status.has_more_now()
+            || queued_command
+            || delivered
+            || (had_output && endpoint.output.is_empty())
+        {
+            continue;
+        }
+        let mut fds = [libc::pollfd {
+            fd: -1,
+            events: 0,
+            revents: 0,
+        }; 3];
+        let mut nfds = 0;
+        if !endpoint.eof {
+            let mut events = libc::POLLIN;
+            if !endpoint.output.is_empty() {
+                events |= libc::POLLOUT;
+            }
+            fds[nfds] = libc::pollfd {
+                fd: endpoint.socket.as_raw_fd(),
+                events,
+                revents: 0,
+            };
+            nfds += 1;
+        }
+        if let Some(wake_fd) = shared.wake_raw_fd() {
+            fds[nfds] = libc::pollfd {
+                fd: wake_fd,
+                events: libc::POLLIN,
+                revents: 0,
+            };
+            nfds += 1;
+        }
+        if exit.is_none()
+            && let Some(pfd) = pidfd.as_ref()
+        {
+            fds[nfds] = libc::pollfd {
+                fd: pfd.as_raw_fd(),
+                events: libc::POLLIN,
+                revents: 0,
+            };
+            nfds += 1;
+        }
+        let cap = (shared.wake_raw_fd().is_none()
+            || (endpoint.eof && completed_replay && pidfd.is_none()))
+        .then_some(Duration::from_millis(5));
+        poll_fds(&mut fds[..nfds], poll_timeout_ms(deadline, cap))?;
     }
 }
 
@@ -859,13 +1235,16 @@ pub fn child_main() -> Result<(), String> {
         generation,
     )?;
     let result = match endpoint.receive(true)? {
-        Some(Request::Start(Task::Live(start))) => crate::live::child_session(
-            start.config,
-            start.catalog,
-            start.human,
-            start.definitions,
-            &mut endpoint,
-        ),
+        Some(Request::Start(Task::Live(start))) => {
+            let definitions = start.definitions.resolve();
+            crate::live::child_session(
+                start.config,
+                start.catalog,
+                start.human,
+                &definitions,
+                &mut endpoint,
+            )
+        }
         Some(Request::Start(Task::Replay(path))) => open_replay(&mut endpoint, &path, None),
         Some(Request::Start(Task::IndexedReplay(path, digest))) => {
             open_replay(&mut endpoint, &path, Some(digest))

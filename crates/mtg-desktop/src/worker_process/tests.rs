@@ -17,7 +17,7 @@ fn live_task() -> Task {
         config,
         catalog: None,
         human: Player::One,
-        definitions: definitions(),
+        definitions: DefinitionsPayload::Custom(Box::new(definitions())),
     }))
 }
 fn launch(name: &str, task: Task, timeout: Duration) -> Process {
@@ -89,6 +89,7 @@ fn cpu_child() {
         definitions,
         ..
     } = *start;
+    let definitions = definitions.resolve();
     let session = mtg_runner::session::Session::development(
         config,
         &definitions,
@@ -442,4 +443,290 @@ fn export_reservation_never_removes_preexisting_or_replaced_paths() {
     );
     drop(export);
     std::fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
+#[ignore = "child-only fixture; reexecuted by supervisor tests"]
+fn exit_before_connect_child() {
+    std::process::exit(2);
+}
+
+#[test]
+fn slow_throttled_peer_completes_large_transfer_cleanly() {
+    let (sender_sock, mut reader_sock) = UnixStream::pair().unwrap();
+    let mut sender = Endpoint::new(sender_sock, 7).unwrap();
+    // 2 MiB exceeds Linux's ~212 KiB AF_UNIX socket buffer by ~10x.
+    let payload = "x".repeat(2 * 1024 * 1024);
+    let expected = payload.clone();
+    let reader = thread::spawn(move || {
+        let mut received = Vec::new();
+        let mut buf = [0u8; 16 * 1024];
+        loop {
+            match reader_sock.read(&mut buf) {
+                Ok(0) => break,
+                Ok(n) => {
+                    received.extend_from_slice(&buf[..n]);
+                    thread::sleep(Duration::from_millis(2));
+                }
+                Err(e) if e.kind() == std::io::ErrorKind::Interrupted => continue,
+                Err(e) => panic!("throttled reader failed: {e}"),
+            }
+        }
+        received
+    });
+    sender.send(Event::Error(payload)).unwrap();
+    drop(sender);
+    let raw = reader.join().unwrap();
+    assert!(raw.len() > 4);
+    let len = u32::from_be_bytes(raw[..4].try_into().unwrap()) as usize;
+    assert_eq!(raw.len(), len + 4);
+    let packet: Packet<Event> = serde_json::from_slice(&raw[4..]).unwrap();
+    assert_eq!(packet.generation, 7);
+    match packet.body {
+        Event::Error(text) => assert_eq!(text, expected),
+        _ => panic!("expected Event::Error"),
+    }
+}
+
+#[test]
+fn cancel_wakes_idle_poll_supervisor_promptly() {
+    let process = launch("human_child", live_task(), Duration::from_secs(60));
+    let child = pid(&process);
+    until(|| process.snapshot().update.is_some());
+    // Allow supervisor to settle into idle poll(-1) waiting on human input.
+    thread::sleep(Duration::from_millis(50));
+    let start = Instant::now();
+    process.cancel();
+    until(|| process.is_stopped());
+    let elapsed = start.elapsed();
+    assert!(
+        elapsed < Duration::from_millis(500),
+        "idle cancel took {elapsed:?}; expected immediate eventfd wakeup"
+    );
+    assert_reaped(child);
+    process.join().unwrap();
+}
+
+#[test]
+fn abrupt_disconnect_and_early_exit_wake_supervisor_promptly() {
+    // 1. Early exit before connecting must wake accept() immediately via pidfd.
+    let start = Instant::now();
+    let process = launch(
+        "exit_before_connect_child",
+        live_task(),
+        Duration::from_secs(30),
+    );
+    let child = pid(&process);
+    until(|| process.is_stopped());
+    assert!(
+        start.elapsed() < Duration::from_secs(2),
+        "early exit took {:?}",
+        start.elapsed()
+    );
+    assert!(
+        process
+            .snapshot()
+            .failure
+            .unwrap()
+            .contains("exited before connecting")
+    );
+    assert_reaped(child);
+
+    // 2. Abrupt disconnect after connecting must wake poll() immediately via POLLHUP/POLLIN.
+    let start = Instant::now();
+    let process = launch("disconnected_child", live_task(), Duration::from_secs(30));
+    let child = pid(&process);
+    until(|| process.is_stopped());
+    assert!(
+        start.elapsed() < Duration::from_secs(2),
+        "abrupt disconnect took {:?}",
+        start.elapsed()
+    );
+    assert!(
+        process
+            .snapshot()
+            .failure
+            .unwrap()
+            .contains("disconnected unexpectedly")
+    );
+    assert_reaped(child);
+}
+
+#[test]
+fn definitions_payload_standard_and_custom_round_trip() {
+    let turn = DefinitionsPayload::turn_scenarios();
+    let turn_wire = serde_json::to_vec(&turn).unwrap();
+    if standard_definitions_binding() {
+        assert!(
+            turn_wire.len() < 64,
+            "standard turn definitions payload should be slim, got {} bytes",
+            turn_wire.len()
+        );
+    }
+    let decoded_turn: DefinitionsPayload = serde_json::from_slice(&turn_wire).unwrap();
+    assert_eq!(
+        decoded_turn.resolve().as_ref(),
+        cached_turn_scenario_definitions()
+    );
+
+    let damage = DefinitionsPayload::damage_boundary();
+    let damage_wire = serde_json::to_vec(&damage).unwrap();
+    if standard_definitions_binding() {
+        assert!(
+            damage_wire.len() < 64,
+            "standard damage definitions payload should be slim, got {} bytes",
+            damage_wire.len()
+        );
+    }
+    let decoded_damage: DefinitionsPayload = serde_json::from_slice(&damage_wire).unwrap();
+    assert_eq!(
+        decoded_damage.resolve().as_ref(),
+        cached_damage_scenario_definitions()
+    );
+
+    let custom = DefinitionsPayload::Custom(Box::new(definitions()));
+    let custom_wire = serde_json::to_vec(&custom).unwrap();
+    let decoded_custom: DefinitionsPayload = serde_json::from_slice(&custom_wire).unwrap();
+    assert!(decoded_custom.standard().is_none());
+    assert_eq!(decoded_custom.resolve().as_ref(), &definitions());
+}
+
+#[test]
+fn snapshot_if_newer_skips_unchanged_sequence() {
+    let process = launch("human_child", live_task(), Duration::from_secs(5));
+    until(|| process.snapshot().update.is_some());
+    let first = process.snapshot();
+    assert!(process.snapshot_if_newer(first.sequence).is_none());
+    assert!(process.snapshot_if_newer(first.sequence - 1).is_some());
+    process.cancel();
+    let cancelled = process
+        .snapshot_if_newer(first.sequence)
+        .expect("cancel must advance mailbox sequence");
+    assert!(cancelled.cancelled);
+    assert!(process.snapshot_if_newer(cancelled.sequence).is_none());
+    process.join().unwrap();
+}
+
+#[test]
+fn filter_catalog_for_decks_matches_full_catalog_validation_parity() {
+    use mtg_cards::{Card, Catalog, Deck, Implementation};
+    use std::collections::BTreeMap;
+
+    let valid_card = |id: &str, limit: Option<u32>| Card {
+        oracle_id: Some(id.into()),
+        legacy_legal: Some(true),
+        copy_limit: limit,
+        implementation: Implementation::Validated,
+    };
+    let mut full = Catalog {
+        cards: BTreeMap::from([
+            ("Forest".into(), valid_card("id-forest", None)),
+            ("Grizzly Bears".into(), valid_card("id-bears", Some(4))),
+            ("Bears Alias".into(), valid_card("id-bears", Some(4))),
+            (
+                "Illegal Card".into(),
+                Card {
+                    legacy_legal: Some(false),
+                    ..valid_card("id-illegal", Some(4))
+                },
+            ),
+            (
+                "Unverified Card".into(),
+                Card {
+                    legacy_legal: None,
+                    ..valid_card("id-unverified", Some(4))
+                },
+            ),
+            (
+                "Unsupported Card".into(),
+                Card {
+                    implementation: Implementation::Unsupported,
+                    ..valid_card("id-unsupported", Some(4))
+                },
+            ),
+            (
+                "Bad Oracle Id".into(),
+                Card {
+                    oracle_id: Some(" ".into()),
+                    ..valid_card("id-bad", Some(4))
+                },
+            ),
+        ]),
+    };
+    for i in 0..500 {
+        full.cards.insert(
+            format!("Unrelated Card {i}"),
+            Card {
+                oracle_id: Some(format!("id-extra-{i}")),
+                legacy_legal: Some(false),
+                copy_limit: Some(4),
+                implementation: Implementation::Unsupported,
+            },
+        );
+    }
+
+    let deck_cases = [
+        Deck::parse("56 Forest\n4 Grizzly Bears\n").unwrap(),
+        Deck::parse("56 Forest\n3 Grizzly Bears\nSB: 2 Bears Alias\n").unwrap(),
+        Deck::parse("56 Forest\n4 Unknown Card\n").unwrap(),
+        Deck::parse("56 Forest\n4 Illegal Card\n").unwrap(),
+        Deck::parse("56 Forest\n4 Unverified Card\n").unwrap(),
+        Deck::parse("56 Forest\n4 Unsupported Card\n").unwrap(),
+        Deck::parse("56 Forest\n4 Bad Oracle Id\n").unwrap(),
+    ];
+    let baseline = Deck::parse("60 Forest\n").unwrap();
+    for deck in deck_cases {
+        let pair = [deck.clone(), baseline.clone()];
+        let filtered = filter_catalog_for_decks(full.clone(), &pair);
+        assert!(filtered.cards.len() <= 3);
+        assert_eq!(
+            deck.validate_for_play(&filtered),
+            deck.validate_for_play(&full),
+            "validation parity mismatch for deck {deck:?}"
+        );
+    }
+}
+
+#[test]
+fn oversized_packet_header_is_rejected_without_allocation() {
+    let (mut peer, socket) = UnixStream::pair().unwrap();
+    let mut endpoint = Endpoint::new(socket, 1).unwrap();
+    let oversized = (MAX_PACKET as u32) + 1;
+    peer.write_all(&oversized.to_be_bytes()).unwrap();
+    endpoint.pump().unwrap();
+    match endpoint.take::<Event>() {
+        Err(err) => assert!(err.contains("exceeds limit"), "{err}"),
+        Ok(_) => panic!("expected oversized packet header rejection"),
+    }
+}
+
+#[test]
+#[ignore = "child-only fixture; reexecuted by supervisor tests"]
+fn throttled_blast_child() {
+    let mut endpoint = connect();
+    endpoint.receive(true).unwrap();
+    // Send a 4 MiB error event while supervisor might cancel mid-stream.
+    let _ = endpoint.send(Event::Error("z".repeat(4 * 1024 * 1024)));
+    forever();
+}
+
+#[test]
+fn cancel_interrupts_large_stream_without_hanging_or_leaking_child() {
+    let process = launch(
+        "throttled_blast_child",
+        live_task(),
+        Duration::from_secs(30),
+    );
+    let child = pid(&process);
+    // Cancel immediately while child is streaming a large multi-MiB packet.
+    process.cancel();
+    let start = Instant::now();
+    until(|| process.is_stopped());
+    assert!(
+        start.elapsed() < Duration::from_secs(2),
+        "cancel mid-stream took {:?}",
+        start.elapsed()
+    );
+    assert_reaped(child);
+    process.join().unwrap();
 }

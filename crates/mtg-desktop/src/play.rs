@@ -96,7 +96,7 @@ impl PlayApp {
             history,
             source,
             update,
-            definitions: mtg_cards::turn_scenario_definitions(),
+            definitions: crate::worker_process::cached_turn_scenario_definitions().clone(),
             human,
             development,
             inspect: false,
@@ -195,8 +195,13 @@ impl PlayApp {
         }
     }
     fn receive(&mut self) {
-        let Some(worker) = self.worker() else { return };
-        self.apply_update(worker.snapshot());
+        let update = {
+            let Some(worker) = self.worker() else { return };
+            worker.snapshot_if_newer(self.update.sequence)
+        };
+        if let Some(update) = update {
+            self.apply_update(update);
+        }
     }
 
     pub(crate) fn apply_update(&mut self, mut update: Update) {
