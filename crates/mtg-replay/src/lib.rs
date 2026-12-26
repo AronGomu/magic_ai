@@ -63,8 +63,75 @@ pub struct Recording {
     pub scenario: Scenario,
     pub checkpoints: Vec<String>,
 }
+struct Sha256Writer {
+    hasher: Sha256,
+    buf: [u8; 4096],
+    len: usize,
+}
+impl Sha256Writer {
+    fn new() -> Self {
+        Self {
+            hasher: Sha256::new(),
+            buf: [0; 4096],
+            len: 0,
+        }
+    }
+    #[inline]
+    fn push(&mut self, data: &[u8]) {
+        if data.len() <= self.buf.len() - self.len {
+            self.buf[self.len..self.len + data.len()].copy_from_slice(data);
+            self.len += data.len();
+        } else {
+            self.push_cold(data);
+        }
+    }
+    #[cold]
+    #[inline(never)]
+    fn push_cold(&mut self, data: &[u8]) {
+        if self.len > 0 {
+            self.hasher.update(&self.buf[..self.len]);
+            self.len = 0;
+        }
+        if data.len() >= self.buf.len() {
+            self.hasher.update(data);
+        } else {
+            self.buf[..data.len()].copy_from_slice(data);
+            self.len = data.len();
+        }
+    }
+    fn finalize(mut self) -> String {
+        if self.len > 0 {
+            self.hasher.update(&self.buf[..self.len]);
+            self.len = 0;
+        }
+        format!("{:x}", self.hasher.finalize())
+    }
+}
+impl std::io::Write for Sha256Writer {
+    #[inline]
+    fn write(&mut self, data: &[u8]) -> std::io::Result<usize> {
+        self.push(data);
+        Ok(data.len())
+    }
+    #[inline]
+    fn write_all(&mut self, data: &[u8]) -> std::io::Result<()> {
+        self.push(data);
+        Ok(())
+    }
+    #[inline]
+    fn flush(&mut self) -> std::io::Result<()> {
+        if self.len > 0 {
+            self.hasher.update(&self.buf[..self.len]);
+            self.len = 0;
+        }
+        Ok(())
+    }
+}
+
 pub fn hash<T: Serialize>(value: &T) -> Result<String, serde_json::Error> {
-    Ok(format!("{:x}", Sha256::digest(serde_json::to_vec(value)?)))
+    let mut writer = Sha256Writer::new();
+    serde_json::to_writer(&mut writer, value)?;
+    Ok(writer.finalize())
 }
 pub fn execute(scenario: &Scenario) -> Result<Recording, String> {
     if scenario.schema != SCHEMA {

@@ -1,9 +1,12 @@
 //! Diagnostic entry point for the verified presentation model, not the GUI.
 use mtg_core::Player;
 use mtg_desktop::live::{State, Worker};
-use mtg_desktop::replay::load_development;
+use mtg_desktop::replay::load_development_file;
 use mtg_runner::session::{Control, Status};
-use std::time::{Duration, Instant};
+use std::{
+    path::Path,
+    time::{Duration, Instant},
+};
 
 fn check_development(path: &str) -> Result<(), String> {
     let prepared = mtg_desktop::selection::development(path.into(), Player::One)?;
@@ -107,8 +110,7 @@ fn run() -> Result<(), String> {
     if checkpoint.is_some() && game.is_none() {
         return Err("--checkpoint requires --game".into());
     }
-    let input = std::fs::read_to_string(&path).map_err(|e| format!("{path}: {e}"))?;
-    let mut replay = load_development(&input).map_err(|e| e.to_string())?;
+    let mut replay = load_development_file(Path::new(&path))?;
     if let Some(game) = game {
         replay
             .seek_game(game, checkpoint.unwrap_or(0))

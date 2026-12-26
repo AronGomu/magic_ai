@@ -274,6 +274,15 @@ impl<'a> Match<'a> {
             record,
             self.definitions,
         )?;
+        self.accept_game_inner(record)
+    }
+    /// Accept a game recording that was just produced and seed-verified against
+    /// this match's current `GameRequest` by `GameLog::finish_seeded`.
+    pub(crate) fn accept_verified_game(&mut self, record: &Recording) -> Result<(), String> {
+        let _ = self.game_request()?.ok_or("match is not awaiting a game")?;
+        self.accept_game_inner(record)
+    }
+    fn accept_game_inner(&mut self, record: &Recording) -> Result<(), String> {
         let mut next = self.state.clone();
         for checkpoint in &record.checkpoints {
             for actor in [Player::One, Player::Two] {
@@ -348,24 +357,31 @@ pub struct MatchRecording {
     pub events: Vec<Event>,
     pub result: Summary,
 }
+pub(crate) fn source_hash_str() -> &'static str {
+    static HASH: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+    HASH.get_or_init(|| {
+        mtg_replay::hash(&[
+            include_str!("matches.rs"),
+            include_str!("seeded.rs"),
+            include_str!("session.rs"),
+            include_str!("recording.rs"),
+            include_str!("../../mtg-cards/src/lib.rs"),
+            include_str!("../../mtg-policy/src/match_play.rs"),
+            include_str!("lib.rs"),
+            include_str!("funding.rs"),
+            include_str!("../../mtg-policy/src/generalist.rs"),
+            include_str!("../../mtg-policy/src/controlled.rs"),
+            include_str!("../../mtg-policy/src/decisions.rs"),
+            include_str!("../../mtg-policy/src/opening.rs"),
+            include_str!("../../mtg-policy/src/rules.rs"),
+            include_str!("../../mtg-policy/src/lib.rs"),
+        ])
+        .expect("string serialization cannot fail")
+    })
+    .as_str()
+}
 pub(crate) fn source_hash() -> Result<String, String> {
-    mtg_replay::hash(&[
-        include_str!("matches.rs"),
-        include_str!("seeded.rs"),
-        include_str!("session.rs"),
-        include_str!("recording.rs"),
-        include_str!("../../mtg-cards/src/lib.rs"),
-        include_str!("../../mtg-policy/src/match_play.rs"),
-        include_str!("lib.rs"),
-        include_str!("funding.rs"),
-        include_str!("../../mtg-policy/src/generalist.rs"),
-        include_str!("../../mtg-policy/src/controlled.rs"),
-        include_str!("../../mtg-policy/src/decisions.rs"),
-        include_str!("../../mtg-policy/src/opening.rs"),
-        include_str!("../../mtg-policy/src/rules.rs"),
-        include_str!("../../mtg-policy/src/lib.rs"),
-    ])
-    .map_err(|e| e.to_string())
+    Ok(source_hash_str().to_owned())
 }
 pub(crate) fn game_case(request: GameRequest) -> Case {
     Case {
@@ -413,7 +429,17 @@ pub(crate) fn play(
 }
 
 pub fn verify(record: &MatchRecording, definitions: &Definitions) -> Result<(), String> {
-    verify_with_admission(record, definitions, None)
+    verify_with_admission_and_observer(record, definitions, None, |_, _| Ok(()))
+}
+
+/// Verify a match recording in a single pass while observing the verified
+/// `Match` state initially (`None`) and after each applied event (`Some(index)`).
+pub fn verify_with_observer(
+    record: &MatchRecording,
+    definitions: &Definitions,
+    on_state: impl FnMut(Option<usize>, &Match<'_>) -> Result<(), String>,
+) -> Result<(), String> {
+    verify_with_admission_and_observer(record, definitions, None, on_state)
 }
 
 pub fn verify_qualified(
@@ -421,7 +447,7 @@ pub fn verify_qualified(
     definitions: &Definitions,
     catalog: &Catalog,
 ) -> Result<(), String> {
-    verify_with_admission(record, definitions, Some(catalog))
+    verify_with_admission_and_observer(record, definitions, Some(catalog), |_, _| Ok(()))
 }
 
 pub(crate) fn verify_with_admission(
@@ -429,10 +455,19 @@ pub(crate) fn verify_with_admission(
     definitions: &Definitions,
     catalog: Option<&Catalog>,
 ) -> Result<(), String> {
+    verify_with_admission_and_observer(record, definitions, catalog, |_, _| Ok(()))
+}
+
+fn verify_with_admission_and_observer(
+    record: &MatchRecording,
+    definitions: &Definitions,
+    catalog: Option<&Catalog>,
+    mut on_state: impl FnMut(Option<usize>, &Match<'_>) -> Result<(), String>,
+) -> Result<(), String> {
     if record.schema != 1
-        || record.match_source_hash != source_hash()?
-        || record.engine_source_hash != rules::engine_source_hash()
-        || record.content_hash != mtg_replay::hash(definitions).map_err(|e| e.to_string())?
+        || record.match_source_hash != source_hash_str()
+        || record.engine_source_hash != rules::engine_source_hash_str()
+        || record.content_hash != definitions.content_hash().map_err(|e| e.to_string())?
     {
         return Err("incompatible match recording".into());
     }
@@ -447,7 +482,8 @@ pub(crate) fn verify_with_admission(
         Some(catalog) => Match::new(setup, catalog, definitions)?,
         None => Match::development(setup, definitions)?,
     };
-    for event in &record.events {
+    on_state(None, &game_match)?;
+    for (event_index, event) in record.events.iter().enumerate() {
         match event {
             Event::Decision { actor, action } => game_match.act(*actor, action)?,
             Event::Game(game) => {
@@ -459,6 +495,7 @@ pub(crate) fn verify_with_admission(
                 game_match.accept_game(game)?;
             }
         }
+        on_state(Some(event_index), &game_match)?;
     }
     if game_match.summary() != record.result || record.result.winner.is_none() {
         return Err("match result mismatch or incomplete match".into());

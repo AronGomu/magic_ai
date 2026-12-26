@@ -23,24 +23,282 @@ pub enum Error {
     Game(u32),
 }
 
+/// Single-pass parser for either a rules `Recording` or a `MatchRecording`.
+/// Avoids scanning multi-megabyte JSON inputs multiple times for header sniffing.
+enum ParsedDocument {
+    Game(Box<Recording>),
+    Match(Box<MatchRecording>),
+    Unsupported,
+}
+
+impl<'de> Deserialize<'de> for ParsedDocument {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        use serde::de::{self, IgnoredAny, MapAccess, Visitor};
+        use std::borrow::Cow;
+
+        const GAME_FIELDS: &[&str] = &[
+            "schema",
+            "engine_source_hash",
+            "content_hash",
+            "case",
+            "checkpoints",
+        ];
+        const MATCH_FIELDS: &[&str] = &[
+            "schema",
+            "match_source_hash",
+            "engine_source_hash",
+            "content_hash",
+            "config",
+            "events",
+            "result",
+        ];
+
+        struct DocumentVisitor;
+        impl<'de> Visitor<'de> for DocumentVisitor {
+            type Value = ParsedDocument;
+
+            fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                formatter.write_str("a rules or match recording object")
+            }
+
+            fn visit_map<A: MapAccess<'de>>(self, mut map: A) -> Result<Self::Value, A::Error> {
+                let mut schema: Option<u32> = None;
+                let mut match_source_hash: Option<String> = None;
+                let mut engine_source_hash: Option<String> = None;
+                let mut content_hash: Option<String> = None;
+                let mut case: Option<rules::Case> = None;
+                let mut checkpoints: Option<Vec<Checkpoint>> = None;
+                let mut config: Option<matches::Config> = None;
+                let mut events: Option<Vec<Event>> = None;
+                let mut result: Option<matches::Summary> = None;
+                let mut has_case = false;
+                let mut has_events = false;
+                let mut unsupported = false;
+                let mut unknown_field: Option<String> = None;
+
+                while let Some(key) = map.next_key::<Cow<'de, str>>()? {
+                    if unsupported {
+                        let _ = map.next_value::<IgnoredAny>()?;
+                        continue;
+                    }
+                    match key.as_ref() {
+                        "schema" => {
+                            if schema.is_some() {
+                                return Err(de::Error::duplicate_field("schema"));
+                            }
+                            let value: u32 = map.next_value()?;
+                            if (value != rules::SCHEMA_VERSION && value != 1)
+                                || (value == rules::SCHEMA_VERSION && has_events)
+                                || (value == 1 && has_case)
+                            {
+                                unsupported = true;
+                            }
+                            schema = Some(value);
+                        }
+                        "case" => {
+                            if has_case {
+                                return Err(de::Error::duplicate_field("case"));
+                            }
+                            has_case = true;
+                            if has_events || schema == Some(1) {
+                                unsupported = true;
+                                let _ = map.next_value::<IgnoredAny>()?;
+                            } else {
+                                case = Some(map.next_value()?);
+                            }
+                        }
+                        "events" => {
+                            if has_events {
+                                return Err(de::Error::duplicate_field("events"));
+                            }
+                            has_events = true;
+                            if has_case || schema == Some(rules::SCHEMA_VERSION) {
+                                unsupported = true;
+                                let _ = map.next_value::<IgnoredAny>()?;
+                            } else {
+                                events = Some(map.next_value()?);
+                            }
+                        }
+                        "engine_source_hash" => {
+                            if engine_source_hash.is_some() {
+                                return Err(de::Error::duplicate_field("engine_source_hash"));
+                            }
+                            engine_source_hash = Some(map.next_value()?);
+                        }
+                        "content_hash" => {
+                            if content_hash.is_some() {
+                                return Err(de::Error::duplicate_field("content_hash"));
+                            }
+                            content_hash = Some(map.next_value()?);
+                        }
+                        "checkpoints" => {
+                            if checkpoints.is_some() {
+                                return Err(de::Error::duplicate_field("checkpoints"));
+                            }
+                            if has_events || schema == Some(1) {
+                                unknown_field.get_or_insert_with(|| "checkpoints".into());
+                                let _ = map.next_value::<IgnoredAny>()?;
+                            } else {
+                                checkpoints = Some(map.next_value()?);
+                            }
+                        }
+                        "match_source_hash" => {
+                            if match_source_hash.is_some() {
+                                return Err(de::Error::duplicate_field("match_source_hash"));
+                            }
+                            if has_case || schema == Some(rules::SCHEMA_VERSION) {
+                                unknown_field.get_or_insert_with(|| "match_source_hash".into());
+                                let _ = map.next_value::<IgnoredAny>()?;
+                            } else {
+                                match_source_hash = Some(map.next_value()?);
+                            }
+                        }
+                        "config" => {
+                            if config.is_some() {
+                                return Err(de::Error::duplicate_field("config"));
+                            }
+                            if has_case || schema == Some(rules::SCHEMA_VERSION) {
+                                unknown_field.get_or_insert_with(|| "config".into());
+                                let _ = map.next_value::<IgnoredAny>()?;
+                            } else {
+                                config = Some(map.next_value()?);
+                            }
+                        }
+                        "result" => {
+                            if result.is_some() {
+                                return Err(de::Error::duplicate_field("result"));
+                            }
+                            if has_case || schema == Some(rules::SCHEMA_VERSION) {
+                                unknown_field.get_or_insert_with(|| "result".into());
+                                let _ = map.next_value::<IgnoredAny>()?;
+                            } else {
+                                result = Some(map.next_value()?);
+                            }
+                        }
+                        other => {
+                            unknown_field.get_or_insert_with(|| other.to_owned());
+                            let _ = map.next_value::<IgnoredAny>()?;
+                        }
+                    }
+                }
+
+                if unsupported {
+                    return Ok(ParsedDocument::Unsupported);
+                }
+                let Some(schema) = schema else {
+                    return Err(de::Error::missing_field("schema"));
+                };
+                match (schema, has_case, has_events) {
+                    (rules::SCHEMA_VERSION, true, false) => {
+                        if let Some(unknown) = unknown_field {
+                            return Err(de::Error::unknown_field(&unknown, GAME_FIELDS));
+                        }
+                        if match_source_hash.is_some() {
+                            return Err(de::Error::unknown_field("match_source_hash", GAME_FIELDS));
+                        }
+                        if config.is_some() {
+                            return Err(de::Error::unknown_field("config", GAME_FIELDS));
+                        }
+                        if result.is_some() {
+                            return Err(de::Error::unknown_field("result", GAME_FIELDS));
+                        }
+                        Ok(ParsedDocument::Game(Box::new(Recording {
+                            schema,
+                            engine_source_hash: engine_source_hash
+                                .ok_or_else(|| de::Error::missing_field("engine_source_hash"))?,
+                            content_hash: content_hash
+                                .ok_or_else(|| de::Error::missing_field("content_hash"))?,
+                            case: case.ok_or_else(|| de::Error::missing_field("case"))?,
+                            checkpoints: checkpoints
+                                .ok_or_else(|| de::Error::missing_field("checkpoints"))?,
+                        })))
+                    }
+                    (1, false, true) => {
+                        if let Some(unknown) = unknown_field {
+                            return Err(de::Error::unknown_field(&unknown, MATCH_FIELDS));
+                        }
+                        if checkpoints.is_some() {
+                            return Err(de::Error::unknown_field("checkpoints", MATCH_FIELDS));
+                        }
+                        Ok(ParsedDocument::Match(Box::new(MatchRecording {
+                            schema,
+                            match_source_hash: match_source_hash
+                                .ok_or_else(|| de::Error::missing_field("match_source_hash"))?,
+                            engine_source_hash: engine_source_hash
+                                .ok_or_else(|| de::Error::missing_field("engine_source_hash"))?,
+                            content_hash: content_hash
+                                .ok_or_else(|| de::Error::missing_field("content_hash"))?,
+                            config: config.ok_or_else(|| de::Error::missing_field("config"))?,
+                            events: events.ok_or_else(|| de::Error::missing_field("events"))?,
+                            result: result.ok_or_else(|| de::Error::missing_field("result"))?,
+                        })))
+                    }
+                    _ => Ok(ParsedDocument::Unsupported),
+                }
+            }
+        }
+
+        deserializer.deserialize_map(DocumentVisitor)
+    }
+}
+
+fn parse_document_reader<R: std::io::Read>(reader: R) -> Result<ParsedDocument, Error> {
+    use std::io::{BufRead, BufReader};
+    let mut reader = BufReader::with_capacity(64 * 1024, reader);
+    let prefix = reader.fill_buf().map_err(serde_json::Error::io)?;
+    if prefix.len() >= 2 && prefix[0] == 0x1f && prefix[1] == 0x8b {
+        let gz = BufReader::with_capacity(64 * 1024, flate2::read::GzDecoder::new(reader));
+        Ok(serde_json::from_reader(gz)?)
+    } else {
+        Ok(serde_json::from_reader(reader)?)
+    }
+}
+
+fn parse_document_slice(input: &[u8]) -> Result<ParsedDocument, Error> {
+    if input.len() >= 2 && input[0] == 0x1f && input[1] == 0x8b {
+        let gz = std::io::BufReader::with_capacity(64 * 1024, flate2::read::GzDecoder::new(input));
+        Ok(serde_json::from_reader(gz)?)
+    } else {
+        Ok(serde_json::from_slice(input)?)
+    }
+}
+
+fn finish_development(parsed: ParsedDocument) -> Result<Replay, Error> {
+    match parsed {
+        ParsedDocument::Game(record) => {
+            let definitions = match record.case.flow {
+                rules::Flow::DamageBoundary => mtg_cards::damage_scenario_definitions(),
+                _ => mtg_cards::turn_scenario_definitions(),
+            };
+            Replay::game_owned(*record, definitions)
+        }
+        ParsedDocument::Match(record) => {
+            Replay::game_match_owned(*record, mtg_cards::turn_scenario_definitions())
+        }
+        ParsedDocument::Unsupported => Err(Error::Unsupported),
+    }
+}
+
 /// Select the same development definition set as the runner's diagnostic CLI.
 /// Release deck admission is a separate, stricter path.
 pub fn load_development(input: &str) -> Result<Replay, Error> {
-    #[derive(serde::Deserialize)]
-    struct FlowHint {
-        #[serde(default)]
-        flow: rules::Flow,
-    }
-    #[derive(serde::Deserialize)]
-    struct Header {
-        case: Option<FlowHint>,
-    }
-    let header: Header = serde_json::from_str(input)?;
-    let definitions = match header.case.map(|c| c.flow) {
-        Some(rules::Flow::DamageBoundary) => mtg_cards::damage_scenario_definitions(),
-        _ => mtg_cards::turn_scenario_definitions(),
-    };
-    Replay::from_json(input, &definitions)
+    finish_development(serde_json::from_str(input)?)
+}
+
+/// Stream a JSON or gzip-compressed JSON recording directly from a reader.
+pub fn load_development_reader<R: std::io::Read>(reader: R) -> Result<Replay, Error> {
+    finish_development(parse_document_reader(reader)?)
+}
+
+/// Parse a JSON or gzip-compressed JSON recording from bytes in a single pass.
+pub fn load_development_slice(input: &[u8]) -> Result<Replay, Error> {
+    finish_development(parse_document_slice(input)?)
+}
+
+/// Open and stream a JSON or gzip-compressed JSON recording file from disk.
+pub fn load_development_file(path: &std::path::Path) -> Result<Replay, String> {
+    let file = std::fs::File::open(path).map_err(|e| format!("{}: {e}", path.display()))?;
+    load_development_reader(file).map_err(|e| e.to_string())
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -232,30 +490,31 @@ impl Replay {
         }
     }
     pub fn from_json(input: &str, definitions: &Definitions) -> Result<Self, Error> {
-        #[derive(serde::Deserialize)]
-        struct Header {
-            schema: u32,
-            case: Option<serde::de::IgnoredAny>,
-            events: Option<serde::de::IgnoredAny>,
+        match serde_json::from_str::<ParsedDocument>(input)? {
+            ParsedDocument::Game(record) => Self::game(*record, definitions),
+            ParsedDocument::Match(record) => Self::game_match(*record, definitions),
+            ParsedDocument::Unsupported => Err(Error::Unsupported),
         }
-        let header: Header = serde_json::from_str(input)?;
-        match (
-            header.schema,
-            header.case.is_some(),
-            header.events.is_some(),
-        ) {
-            (rules::SCHEMA_VERSION, true, false) => {
-                Self::game(serde_json::from_str(input)?, definitions)
-            }
-            (1, false, true) => Self::game_match(serde_json::from_str(input)?, definitions),
-            _ => Err(Error::Unsupported),
+    }
+    /// Parse a JSON or gzip-compressed JSON recording from a reader in a single pass.
+    pub fn from_reader<R: std::io::Read>(
+        reader: R,
+        definitions: &Definitions,
+    ) -> Result<Self, Error> {
+        match parse_document_reader(reader)? {
+            ParsedDocument::Game(record) => Self::game(*record, definitions),
+            ParsedDocument::Match(record) => Self::game_match(*record, definitions),
+            ParsedDocument::Unsupported => Err(Error::Unsupported),
         }
     }
     pub fn game(record: Recording, definitions: &Definitions) -> Result<Self, Error> {
-        rules::verify(&record, definitions).map_err(Error::Verification)?;
+        Self::game_owned(record, definitions.clone())
+    }
+    fn game_owned(record: Recording, definitions: Definitions) -> Result<Self, Error> {
+        rules::verify(&record, &definitions).map_err(Error::Verification)?;
         let count = record.checkpoints.len();
         Ok(Self {
-            definitions: definitions.clone(),
+            definitions,
             document: Document::Game(Box::new(record)),
             timeline: (0..count)
                 .map(|checkpoint| Position::Game {
@@ -275,39 +534,39 @@ impl Replay {
         })
     }
     pub fn game_match(record: MatchRecording, definitions: &Definitions) -> Result<Self, Error> {
-        matches::verify(&record, definitions).map_err(Error::Verification)?;
-        let mut game_match = Match::development(record.config.setup.clone(), definitions)
-            .map_err(Error::Verification)?;
-        let mut states = vec![MatchFrameState::capture(&game_match)];
-        let mut timeline = vec![Position::Match { applied_events: 0 }];
+        Self::game_match_owned(record, definitions.clone())
+    }
+    fn game_match_owned(record: MatchRecording, definitions: Definitions) -> Result<Self, Error> {
+        let mut states = Vec::with_capacity(record.events.len() + 1);
+        let mut timeline = Vec::with_capacity(record.events.len() + 1);
         let mut games = Vec::new();
-        for (event_index, event) in record.events.iter().enumerate() {
-            match event {
-                Event::Decision { actor, action } => game_match
-                    .act(*actor, action)
-                    .map_err(Error::Verification)?,
-                Event::Game(game) => {
+        matches::verify_with_observer(&record, &definitions, |event_index, game_match| {
+            if let Some(event_index) = event_index {
+                if let Event::Game(game) = &record.events[event_index] {
                     games.push(GameLocation {
                         event: event_index,
                         first_frame: timeline.len(),
                         checkpoints: game.checkpoints.len(),
                     });
-                    let number = u32::try_from(games.len())
-                        .map_err(|_| Error::Verification("too many games".into()))?;
+                    let number =
+                        u32::try_from(games.len()).map_err(|_| "too many games".to_string())?;
                     timeline.extend(
                         (0..game.checkpoints.len())
                             .map(|checkpoint| Position::Game { number, checkpoint }),
                     );
-                    game_match.accept_game(game).map_err(Error::Verification)?;
                 }
+                timeline.push(Position::Match {
+                    applied_events: event_index + 1,
+                });
+            } else {
+                timeline.push(Position::Match { applied_events: 0 });
             }
-            states.push(MatchFrameState::capture(&game_match));
-            timeline.push(Position::Match {
-                applied_events: event_index + 1,
-            });
-        }
+            states.push(MatchFrameState::capture(game_match));
+            Ok(())
+        })
+        .map_err(Error::Verification)?;
         Ok(Self {
-            definitions: definitions.clone(),
+            definitions,
             document: Document::Match(Box::new(record)),
             timeline,
             games,

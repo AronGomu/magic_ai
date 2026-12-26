@@ -1,5 +1,95 @@
 //! Printed characteristics shared by different mechanical definitions.
 use super::*;
+use sha2::{Digest, Sha256};
+use std::sync::{Arc, OnceLock};
+
+mod arc_string_set {
+    use serde::{Deserialize, Deserializer, Serialize, Serializer};
+    use std::collections::BTreeSet;
+    use std::sync::Arc;
+
+    pub fn serialize<S: Serializer>(
+        set: &Arc<BTreeSet<String>>,
+        serializer: S,
+    ) -> Result<S::Ok, S::Error> {
+        set.as_ref().serialize(serializer)
+    }
+
+    pub fn deserialize<'de, D: Deserializer<'de>>(
+        deserializer: D,
+    ) -> Result<Arc<BTreeSet<String>>, D::Error> {
+        BTreeSet::<String>::deserialize(deserializer).map(Arc::new)
+    }
+
+    pub fn is_empty(set: &Arc<BTreeSet<String>>) -> bool {
+        set.is_empty()
+    }
+}
+
+struct Sha256Writer {
+    hasher: Sha256,
+    buf: [u8; 4096],
+    len: usize,
+}
+impl Sha256Writer {
+    fn new() -> Self {
+        Self {
+            hasher: Sha256::new(),
+            buf: [0; 4096],
+            len: 0,
+        }
+    }
+    #[inline]
+    fn push(&mut self, data: &[u8]) {
+        if data.len() <= self.buf.len() - self.len {
+            self.buf[self.len..self.len + data.len()].copy_from_slice(data);
+            self.len += data.len();
+        } else {
+            self.push_cold(data);
+        }
+    }
+    #[cold]
+    #[inline(never)]
+    fn push_cold(&mut self, data: &[u8]) {
+        if self.len > 0 {
+            self.hasher.update(&self.buf[..self.len]);
+            self.len = 0;
+        }
+        if data.len() >= self.buf.len() {
+            self.hasher.update(data);
+        } else {
+            self.buf[..data.len()].copy_from_slice(data);
+            self.len = data.len();
+        }
+    }
+    fn finalize(mut self) -> String {
+        if self.len > 0 {
+            self.hasher.update(&self.buf[..self.len]);
+            self.len = 0;
+        }
+        format!("{:x}", self.hasher.finalize())
+    }
+}
+impl std::io::Write for Sha256Writer {
+    #[inline]
+    fn write(&mut self, data: &[u8]) -> std::io::Result<usize> {
+        self.push(data);
+        Ok(data.len())
+    }
+    #[inline]
+    fn write_all(&mut self, data: &[u8]) -> std::io::Result<()> {
+        self.push(data);
+        Ok(())
+    }
+    #[inline]
+    fn flush(&mut self) -> std::io::Result<()> {
+        if self.len > 0 {
+            self.hasher.update(&self.buf[..self.len]);
+            self.len = 0;
+        }
+        Ok(())
+    }
+}
 
 /// Printed battlefield event abilities that can be registered on any permanent.
 /// Creature and token definitions may also carry their existing inline watchers.
@@ -23,7 +113,7 @@ enum SacrificeAbilities {
     Multiple(Vec<SacrificeAbility>),
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[derive(Debug, Clone, Eq, Serialize, Deserialize, Default)]
 pub struct Definitions {
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     continuous_effects: BTreeMap<String, Vec<continuous::StaticEffect>>,
@@ -69,12 +159,83 @@ pub struct Definitions {
     legendary: BTreeSet<String>,
     #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
     snow: BTreeSet<String>,
-    #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
-    nameable_cards: BTreeSet<String>,
-    #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
-    land_only_names: BTreeSet<String>,
+    #[serde(
+        default,
+        skip_serializing_if = "arc_string_set::is_empty",
+        with = "arc_string_set"
+    )]
+    nameable_cards: Arc<BTreeSet<String>>,
+    #[serde(
+        default,
+        skip_serializing_if = "arc_string_set::is_empty",
+        with = "arc_string_set"
+    )]
+    land_only_names: Arc<BTreeSet<String>>,
     #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
     flashback_sacrifice: BTreeSet<String>,
+    #[serde(skip)]
+    content_hash_cache: Arc<OnceLock<String>>,
+}
+impl PartialEq for Definitions {
+    fn eq(&self, other: &Self) -> bool {
+        let Self {
+            continuous_effects,
+            color_indicators,
+            devoid,
+            split_second,
+            uncounterable_spells,
+            controller_anthems,
+            loyalty_abilities,
+            targeting_restrictions,
+            combat_damage_player_abilities,
+            mill_watchers,
+            phase_watchers,
+            sacrifice_abilities,
+            channel_abilities,
+            ninjutsu_costs,
+            death_watchers,
+            opening_battlefield,
+            graveyard_replacements,
+            creature_subtypes,
+            battlefield_watchers,
+            adventures,
+            cards,
+            legendary,
+            snow,
+            nameable_cards,
+            land_only_names,
+            flashback_sacrifice,
+            content_hash_cache: _,
+        } = self;
+        *continuous_effects == other.continuous_effects
+            && *color_indicators == other.color_indicators
+            && *devoid == other.devoid
+            && *split_second == other.split_second
+            && *uncounterable_spells == other.uncounterable_spells
+            && *controller_anthems == other.controller_anthems
+            && *loyalty_abilities == other.loyalty_abilities
+            && *targeting_restrictions == other.targeting_restrictions
+            && *combat_damage_player_abilities == other.combat_damage_player_abilities
+            && *mill_watchers == other.mill_watchers
+            && *phase_watchers == other.phase_watchers
+            && *sacrifice_abilities == other.sacrifice_abilities
+            && *channel_abilities == other.channel_abilities
+            && *ninjutsu_costs == other.ninjutsu_costs
+            && *death_watchers == other.death_watchers
+            && *opening_battlefield == other.opening_battlefield
+            && *graveyard_replacements == other.graveyard_replacements
+            && *creature_subtypes == other.creature_subtypes
+            && *battlefield_watchers == other.battlefield_watchers
+            && *adventures == other.adventures
+            && *cards == other.cards
+            && *legendary == other.legendary
+            && *snow == other.snow
+            && (Arc::ptr_eq(nameable_cards, &other.nameable_cards)
+                || *nameable_cards == other.nameable_cards)
+            && (Arc::ptr_eq(land_only_names, &other.land_only_names)
+                || *land_only_names == other.land_only_names)
+            && *flashback_sacrifice == other.flashback_sacrifice
+    }
 }
 impl std::ops::Deref for Definitions {
     type Target = BTreeMap<String, Definition>;
@@ -83,6 +244,31 @@ impl std::ops::Deref for Definitions {
     }
 }
 impl Definitions {
+    /// Cached SHA-256 hex digest of the canonical compact JSON serialization of `self`.
+    /// Produces the exact same digest as `Sha256::digest(serde_json::to_vec(self)?)`.
+    pub fn content_hash(&self) -> Result<&str, serde_json::Error> {
+        if let Some(cached) = self.content_hash_cache.get() {
+            return Ok(cached.as_str());
+        }
+        let mut writer = Sha256Writer::new();
+        serde_json::to_writer(&mut writer, self)?;
+        let digest = writer.finalize();
+        let _ = self.content_hash_cache.set(digest);
+        Ok(self
+            .content_hash_cache
+            .get()
+            .expect("content hash was just initialized")
+            .as_str())
+    }
+
+    fn invalidate_hash_cache(&mut self) {
+        if let Some(lock) = Arc::get_mut(&mut self.content_hash_cache) {
+            lock.take();
+        } else {
+            self.content_hash_cache = Arc::new(OnceLock::new());
+        }
+    }
+
     pub(super) fn tracks_first_spell_of_game(&self) -> bool {
         self.cards.values().any(|definition| {
             matches!(
@@ -187,6 +373,7 @@ impl Definitions {
             return Err(Error::Unsupported(format!("Adventure: {card} / {spell}")));
         }
         self.adventures.insert(card.into(), spell.into());
+        self.invalidate_hash_cache();
         Ok(())
     }
 
@@ -228,6 +415,7 @@ impl Definitions {
             continuous::validate(&effect.changes)?;
         }
         self.continuous_effects.insert(name.into(), effects);
+        self.invalidate_hash_cache();
         Ok(())
     }
     pub(super) fn continuous_effects(&self, name: &str) -> &[continuous::StaticEffect] {
@@ -250,6 +438,7 @@ impl Definitions {
     ) -> Result<(), Error> {
         self.cards.get(name).ok_or(Error::Object)?;
         self.color_indicators.insert(name.into(), colors);
+        self.invalidate_hash_cache();
         Ok(())
     }
     pub(super) fn color_indicator(&self, name: &str) -> Option<&BTreeSet<Color>> {
@@ -258,6 +447,7 @@ impl Definitions {
     pub fn mark_split_second(&mut self, name: &str) -> Result<(), Error> {
         self.cards.get(name).ok_or(Error::Object)?;
         self.split_second.insert(name.into());
+        self.invalidate_hash_cache();
         Ok(())
     }
 
@@ -268,6 +458,7 @@ impl Definitions {
     pub fn mark_spell_uncounterable(&mut self, name: &str) -> Result<(), Error> {
         self.cards.get(name).ok_or(Error::Object)?;
         self.uncounterable_spells.insert(name.into());
+        self.invalidate_hash_cache();
         Ok(())
     }
 
@@ -279,6 +470,7 @@ impl Definitions {
     pub fn mark_devoid(&mut self, name: &str) -> Result<(), Error> {
         self.cards.get(name).ok_or(Error::Object)?;
         self.devoid.insert(name.into());
+        self.invalidate_hash_cache();
         Ok(())
     }
     pub(super) fn has_devoid(&self, name: &str) -> bool {
@@ -307,6 +499,7 @@ impl Definitions {
     pub fn set_controller_anthem(&mut self, name: &str, bonus: [i16; 2]) -> Result<(), Error> {
         self.cards.get(name).ok_or(Error::Object)?;
         self.controller_anthems.insert(name.into(), bonus);
+        self.invalidate_hash_cache();
         Ok(())
     }
 
@@ -338,6 +531,7 @@ impl Definitions {
             ));
         }
         self.loyalty_abilities.insert(name.into(), abilities);
+        self.invalidate_hash_cache();
         Ok(())
     }
     pub fn loyalty_abilities(&self, name: &str) -> &[LoyaltyAbility] {
@@ -373,6 +567,7 @@ impl Definitions {
             self.targeting_restrictions
                 .insert(name.into(), restrictions);
         }
+        self.invalidate_hash_cache();
         Ok(())
     }
     pub fn targeting_restrictions(&self, name: &str) -> &[TargetingRestriction] {
@@ -422,6 +617,7 @@ impl Definitions {
             nameable_cards,
             land_only_names,
             flashback_sacrifice,
+            content_hash_cache: _,
         } = source;
         if let Some(card) = source.invalid_adventure() {
             return Err(card.into());
@@ -536,9 +732,22 @@ impl Definitions {
         self.cards.extend(cards.clone());
         self.legendary.extend(legendary.clone());
         self.snow.extend(snow.clone());
-        self.nameable_cards.extend(nameable_cards.clone());
-        self.land_only_names.extend(land_only_names.clone());
+        if !nameable_cards.is_empty() {
+            if self.nameable_cards.is_empty() {
+                self.nameable_cards = Arc::clone(nameable_cards);
+            } else if !Arc::ptr_eq(&self.nameable_cards, nameable_cards) {
+                Arc::make_mut(&mut self.nameable_cards).extend(nameable_cards.iter().cloned());
+            }
+        }
+        if !land_only_names.is_empty() {
+            if self.land_only_names.is_empty() {
+                self.land_only_names = Arc::clone(land_only_names);
+            } else if !Arc::ptr_eq(&self.land_only_names, land_only_names) {
+                Arc::make_mut(&mut self.land_only_names).extend(land_only_names.iter().cloned());
+            }
+        }
         self.flashback_sacrifice.extend(flashback_sacrifice.clone());
+        self.invalidate_hash_cache();
         Ok(())
     }
     pub fn set_combat_damage_player_abilities(
@@ -558,6 +767,7 @@ impl Definitions {
             self.combat_damage_player_abilities
                 .insert(name.into(), abilities);
         }
+        self.invalidate_hash_cache();
         Ok(())
     }
     pub fn combat_damage_player_abilities(&self, name: &str) -> &[CombatDamagePlayerAbility] {
@@ -585,6 +795,7 @@ impl Definitions {
         } else {
             self.mill_watchers.insert(name.into(), watchers);
         }
+        self.invalidate_hash_cache();
         Ok(())
     }
     pub fn mill_watchers(&self, name: &str) -> &[MillWatcher] {
@@ -601,6 +812,7 @@ impl Definitions {
         self.validate_sacrifice_ability(name, &ability)?;
         self.sacrifice_abilities
             .insert(name.into(), SacrificeAbilities::Single(ability));
+        self.invalidate_hash_cache();
         Ok(())
     }
 
@@ -617,6 +829,7 @@ impl Definitions {
         }
         self.sacrifice_abilities
             .insert(name.into(), SacrificeAbilities::Multiple(abilities));
+        self.invalidate_hash_cache();
         Ok(())
     }
 
@@ -685,6 +898,7 @@ impl Definitions {
             return Err(Error::Unsupported("Phyrexian Channel cost".into()));
         }
         self.channel_abilities.insert(name.into(), ability);
+        self.invalidate_hash_cache();
         Ok(())
     }
     pub fn channel_ability(&self, name: &str) -> Option<&ChannelAbility> {
@@ -702,6 +916,7 @@ impl Definitions {
             )));
         }
         self.ninjutsu_costs.insert(name.into(), cost);
+        self.invalidate_hash_cache();
         Ok(())
     }
 
@@ -735,6 +950,7 @@ impl Definitions {
         } else {
             self.phase_watchers.insert(name.into(), watchers);
         }
+        self.invalidate_hash_cache();
         Ok(())
     }
     pub fn phase_watchers(&self, name: &str) -> &[PhaseWatcher] {
@@ -769,6 +985,7 @@ impl Definitions {
         } else {
             self.death_watchers.insert(name.into(), watchers);
         }
+        self.invalidate_hash_cache();
         Ok(())
     }
     pub fn death_watchers(&self, name: &str) -> &[DeathWatcher] {
@@ -804,6 +1021,7 @@ impl Definitions {
         } else {
             self.battlefield_watchers.insert(name.into(), watchers);
         }
+        self.invalidate_hash_cache();
         Ok(())
     }
 
@@ -862,6 +1080,7 @@ impl Definitions {
             return Err(Error::Unsupported("opening name choices".into()));
         }
         self.opening_battlefield.insert(name.into());
+        self.invalidate_hash_cache();
         Ok(())
     }
     pub fn may_begin_on_battlefield(&self, name: &str) -> bool {
@@ -894,6 +1113,7 @@ impl Definitions {
         } else {
             self.graveyard_replacements.insert(name.into(), rules);
         }
+        self.invalidate_hash_cache();
         Ok(())
     }
     pub fn graveyard_replacements(&self, name: &str) -> &[GraveyardReplacement] {
@@ -927,6 +1147,7 @@ impl Definitions {
                 ));
             }
         }
+        self.invalidate_hash_cache();
         Ok(())
     }
     /// Printed subtypes only; battlefield additions are stored on object identities.
@@ -948,7 +1169,12 @@ impl Definitions {
     }
     /// Naming metadata is independent of implementation and format legality.
     pub fn set_nameable_cards(&mut self, names: impl IntoIterator<Item = String>) {
-        self.nameable_cards = names.into_iter().collect();
+        self.nameable_cards = Arc::new(names.into_iter().collect());
+        self.invalidate_hash_cache();
+    }
+    pub fn set_nameable_cards_shared(&mut self, names: Arc<BTreeSet<String>>) {
+        self.nameable_cards = names;
+        self.invalidate_hash_cache();
     }
     pub fn can_name_card(&self, name: &str) -> bool {
         self.nameable_cards.contains(name)
@@ -958,7 +1184,12 @@ impl Definitions {
     }
     /// Oracle face names for which there is no nonland card or face with that name.
     pub fn set_land_only_names(&mut self, names: impl IntoIterator<Item = String>) {
-        self.land_only_names = names.into_iter().collect();
+        self.land_only_names = Arc::new(names.into_iter().collect());
+        self.invalidate_hash_cache();
+    }
+    pub fn set_land_only_names_shared(&mut self, names: Arc<BTreeSet<String>>) {
+        self.land_only_names = names;
+        self.invalidate_hash_cache();
     }
     pub fn can_name_nonland_card(&self, name: &str) -> bool {
         self.can_name_card(name) && !self.land_only_names.contains(name)
@@ -969,6 +1200,7 @@ impl Definitions {
             return Err(Error::IllegalObject);
         }
         self.flashback_sacrifice.insert(name.into());
+        self.invalidate_hash_cache();
         Ok(())
     }
     pub(super) fn has_flashback_sacrifice(&self, name: &str) -> bool {
@@ -1009,6 +1241,7 @@ impl Definitions {
         self.battlefield_watchers.remove(&name);
         self.legendary.remove(&name);
         self.snow.remove(&name);
+        self.invalidate_hash_cache();
         self.cards.insert(name, definition)
     }
     pub fn remove(&mut self, name: &str) -> Option<Definition> {
@@ -1037,12 +1270,15 @@ impl Definitions {
         let removed = self.cards.remove(name);
         self.adventures
             .retain(|card, spell| self.cards.contains_key(card) || self.cards.contains_key(spell));
+        self.invalidate_hash_cache();
         removed
     }
     pub fn get_mut(&mut self, name: &str) -> Option<&mut Definition> {
+        self.invalidate_hash_cache();
         self.cards.get_mut(name)
     }
     pub fn retain(&mut self, mut keep: impl FnMut(&String, &mut Definition) -> bool) {
+        self.invalidate_hash_cache();
         self.cards.retain(|name, definition| keep(name, definition));
         self.adventures
             .retain(|card, spell| self.cards.contains_key(card) || self.cards.contains_key(spell));
@@ -1106,6 +1342,7 @@ impl Definitions {
             return Err(Error::Unsupported("legendary nonpermanent".into()));
         }
         self.legendary.insert(name.into());
+        self.invalidate_hash_cache();
         Ok(())
     }
     pub fn is_legendary(&self, name: &str) -> bool {
@@ -1116,6 +1353,7 @@ impl Definitions {
     pub fn mark_snow(&mut self, name: &str) -> Result<(), Error> {
         self.cards.get(name).ok_or(Error::Object)?;
         self.snow.insert(name.into());
+        self.invalidate_hash_cache();
         Ok(())
     }
 
@@ -1154,9 +1392,10 @@ impl FromIterator<(String, Definition)> for Definitions {
             cards: cards.into_iter().collect(),
             legendary: BTreeSet::new(),
             snow: BTreeSet::new(),
-            nameable_cards: BTreeSet::new(),
-            land_only_names: BTreeSet::new(),
+            nameable_cards: Arc::default(),
+            land_only_names: Arc::default(),
             flashback_sacrifice: BTreeSet::new(),
+            content_hash_cache: Arc::default(),
         }
     }
 }
@@ -1298,5 +1537,73 @@ mod m06_metadata_tests {
             defs.set_color_indicator("missing", Default::default()),
             Err(Error::Object)
         );
+    }
+
+    #[test]
+    fn shared_naming_sets_and_cached_content_hash_match_uncached_sha256_and_invalidate() {
+        let raw_hash = |defs: &Definitions| -> String {
+            format!("{:x}", Sha256::digest(serde_json::to_vec(defs).unwrap()))
+        };
+
+        let mut defs = Definitions::from([
+            (
+                "Island".into(),
+                Definition::BasicLand { mana: Mana::Blue },
+            ),
+            (
+                "Mountain".into(),
+                Definition::BasicLand { mana: Mana::Red },
+            ),
+        ]);
+        let nameable = Arc::new(BTreeSet::from([
+            "Island".to_string(),
+            "Lightning Bolt".to_string(),
+            "Ponder".to_string(),
+        ]));
+        let land_only = Arc::new(BTreeSet::from(["Island".to_string()]));
+        defs.set_nameable_cards_shared(Arc::clone(&nameable));
+        defs.set_land_only_names_shared(Arc::clone(&land_only));
+
+        let expected = raw_hash(&defs);
+        assert_eq!(defs.content_hash().unwrap(), expected);
+
+        // Clone shares the underlying naming Arcs and cached digest.
+        let cloned = defs.clone();
+        assert!(Arc::ptr_eq(&defs.nameable_cards, &cloned.nameable_cards));
+        assert!(Arc::ptr_eq(&defs.land_only_names, &cloned.land_only_names));
+        assert_eq!(cloned.content_hash().unwrap(), expected);
+
+        // Round-trip JSON is byte-identical and preserves equality regardless of cache state.
+        let encoded = serde_json::to_vec(&defs).unwrap();
+        let decoded: Definitions = serde_json::from_slice(&encoded).unwrap();
+        assert_eq!(decoded, defs);
+        assert_eq!(decoded.content_hash().unwrap(), expected);
+
+        // Mutating a clone invalidates ONLY the mutated clone's cache.
+        let mut removed = defs.clone();
+        removed.remove("Mountain");
+        assert_eq!(removed.content_hash().unwrap(), raw_hash(&removed));
+        assert_ne!(removed.content_hash().unwrap(), expected);
+        assert_eq!(defs.content_hash().unwrap(), expected);
+
+        let mut mutated = defs.clone();
+        *mutated.get_mut("Island").unwrap() = Definition::BasicLand { mana: Mana::Green };
+        assert_eq!(mutated.content_hash().unwrap(), raw_hash(&mutated));
+        assert_eq!(defs.content_hash().unwrap(), expected);
+
+        let mut renamed = defs.clone();
+        renamed.set_nameable_cards(["Brainstorm".into()]);
+        assert_eq!(renamed.content_hash().unwrap(), raw_hash(&renamed));
+        assert_eq!(defs.content_hash().unwrap(), expected);
+
+        let mut marked = defs.clone();
+        marked.mark_legendary("Island").unwrap();
+        assert_eq!(marked.content_hash().unwrap(), raw_hash(&marked));
+        assert_eq!(defs.content_hash().unwrap(), expected);
+
+        let mut merged = Definitions::default();
+        merged.extend_disjoint(&defs).unwrap();
+        assert!(Arc::ptr_eq(&merged.nameable_cards, &defs.nameable_cards));
+        assert_eq!(merged.content_hash().unwrap(), expected);
     }
 }

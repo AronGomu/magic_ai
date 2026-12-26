@@ -443,13 +443,19 @@ impl<'a> Session<'a> {
                 .map_err(|e| format!("self-play decision {index}, actor {actor:?}: {e}"))?;
                 game.log.push(decision, &game.game)?;
             } else {
-                let record = game.log.finish(
+                let request = self
+                    .game_match
+                    .game_request()?
+                    .ok_or("match is not awaiting a game")?;
+                let record = game.log.finish_seeded(
                     &game.game,
                     self.definitions,
-                    true,
+                    &request.opening,
+                    request.seed,
+                    self.config.max_decisions,
                     self.controls.contains(&Control::Human),
                 )?;
-                self.game_match.accept_game(&record)?;
+                self.game_match.accept_verified_game(&record)?;
                 self.events.push(Event::Game(Box::new(record)));
                 self.game = None;
             }
@@ -470,7 +476,11 @@ impl<'a> Session<'a> {
                 schema: 1,
                 match_source_hash: matches::source_hash()?,
                 engine_source_hash: rules::engine_source_hash(),
-                content_hash: mtg_replay::hash(self.definitions).map_err(|e| e.to_string())?,
+                content_hash: self
+                    .definitions
+                    .content_hash()
+                    .map_err(|e| e.to_string())?
+                    .to_owned(),
                 config: self.config.clone(),
                 events: std::mem::take(&mut self.events),
                 result: self.game_match.summary(),

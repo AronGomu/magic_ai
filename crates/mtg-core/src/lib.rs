@@ -510,12 +510,21 @@ impl State {
 }
 
 /// An explicit, portable random-outcome tape. Adapters share outcomes, not PRNG seeds.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Eq, Serialize, Deserialize)]
 pub struct RandomTape {
     values: Vec<u64>,
     cursor: usize,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     generator: Option<GameRandomGenerator>,
+    #[serde(skip)]
+    seed_verifier: Option<GameRandomGenerator>,
+}
+impl PartialEq for RandomTape {
+    fn eq(&self, other: &Self) -> bool {
+        self.values == other.values
+            && self.cursor == other.cursor
+            && self.generator == other.generator
+    }
 }
 /// Counter-mode SHA-256 stream; independent of policy state and host timing.
 /// Domain, integer byte order and rejection sampling are part of algorithm v1.
@@ -556,6 +565,17 @@ impl RandomTape {
             values: vec![],
             cursor: 0,
             generator: Some(GameRandomGenerator { seed, counter: 0 }),
+            seed_verifier: None,
+        }
+    }
+    /// Replay an explicit outcome tape while verifying each consumed draw against
+    /// the seeded generator in a single pass. Serializes identically to `new`.
+    pub fn verifying_seeded(values: Vec<u64>, seed: u64) -> Self {
+        Self {
+            values,
+            cursor: 0,
+            generator: None,
+            seed_verifier: Some(GameRandomGenerator { seed, counter: 0 }),
         }
     }
     pub fn outcomes(&self) -> &[u64] {
@@ -566,6 +586,7 @@ impl RandomTape {
             values,
             cursor: 0,
             generator: None,
+            seed_verifier: None,
         }
     }
     pub fn choose(&mut self, exclusive_bound: u64) -> Result<u64, &'static str> {
@@ -579,11 +600,24 @@ impl RandomTape {
             self.values.push(value);
             self.generator = Some(generator);
         }
+        if let Some(mut verifier) = self.seed_verifier.clone() {
+            let expected = verifier.choose(exclusive_bound)?;
+            let value = *self
+                .values
+                .get(self.cursor)
+                .ok_or("seeded random outcomes differ")?;
+            if value >= exclusive_bound || value != expected {
+                return Err("seeded random outcomes differ");
+            }
+            self.seed_verifier = Some(verifier);
+            self.cursor += 1;
+            return Ok(value);
+        }
         let value = *self
             .values
             .get(self.cursor)
             .ok_or("random tape exhausted")?;
-        if exclusive_bound == 0 || value >= exclusive_bound {
+        if value >= exclusive_bound {
             return Err("random outcome out of range");
         }
         self.cursor += 1;

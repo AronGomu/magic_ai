@@ -112,98 +112,105 @@ pub struct Recording {
     pub case: Case,
     pub checkpoints: Vec<Checkpoint>,
 }
-pub fn engine_source_hash() -> String {
-    hash(
-        &[
-            include_str!("../../mtg-core/src/lib.rs"),
-            include_str!("../../mtg-core/src/game.rs"),
-            include_str!("../../mtg-core/src/game/layers.rs"),
-            include_str!("../../mtg-core/src/game/creature_types.rs"),
-            include_str!("../../mtg-core/src/game/continuous.rs"),
-            include_str!("../../mtg-core/src/game/zones.rs"),
-            include_str!("../../mtg-core/src/game/definitions.rs"),
-            include_str!("../../mtg-core/src/game/destruction.rs"),
-            include_str!("../../mtg-core/src/game/prevention.rs"),
-            include_str!("../../mtg-core/src/game/life.rs"),
-            include_str!("../../mtg-core/src/game/phase_triggers.rs"),
-            include_str!("../../mtg-core/src/game/permissions.rs"),
-            include_str!("../../mtg-core/src/game/prohibitions.rs"),
-            include_str!("../../mtg-core/src/game/mills.rs"),
-            include_str!("../../mtg-core/src/game/radiation.rs"),
-            include_str!("../../mtg-core/src/game/combat_triggers.rs"),
-            include_str!("../../mtg-core/src/game/legends.rs"),
-            include_str!("../../mtg-core/src/game/casting.rs"),
-            include_str!("../../mtg-core/src/game/delve.rs"),
-            include_str!("../../mtg-core/src/game/escape.rs"),
-            include_str!("../../mtg-core/src/game/tiered.rs"),
-            include_str!("../../mtg-core/src/game/split.rs"),
-            include_str!("../../mtg-core/src/game/targeting.rs"),
-            include_str!("../../mtg-core/src/game/countering.rs"),
-            include_str!("../../mtg-core/src/game/qualification.rs"),
-            include_str!("../../mtg-core/src/game/damageable.rs"),
-            include_str!("../../mtg-core/src/game/siege.rs"),
-            include_str!("../../mtg-core/src/game/phyrexian.rs"),
-            include_str!("../../mtg-core/src/game/payments.rs"),
-            include_str!("../../mtg-core/src/game/divided.rs"),
-            include_str!("../../mtg-core/src/game/replicate.rs"),
-            include_str!("../../mtg-core/src/game/stack_copy.rs"),
-            include_str!("../../mtg-core/src/game/card_copy.rs"),
-            include_str!("../../mtg-core/src/game/graveyard_cast.rs"),
-            include_str!("../../mtg-core/src/game/permanent_copy.rs"),
-            include_str!("../../mtg-core/src/game/artifacts.rs"),
-            include_str!("../../mtg-core/src/game/channel.rs"),
-            include_str!("../../mtg-core/src/game/ninjutsu.rs"),
-            include_str!("../../mtg-core/src/game/sacrifice.rs"),
-            include_str!("../../mtg-core/src/game/amass.rs"),
-            include_str!("../../mtg-core/src/game/equipment.rs"),
-            include_str!("../../mtg-core/src/game/attachments.rs"),
-            include_str!("../../mtg-core/src/game/entries.rs"),
-            include_str!("../../mtg-core/src/game/entries/replacements.rs"),
-            include_str!("../../mtg-core/src/game/draws.rs"),
-            include_str!("../../mtg-core/src/game/deaths.rs"),
-            include_str!("../../mtg-core/src/game/devour.rs"),
-            include_str!("../../mtg-core/src/game/classes.rs"),
-            include_str!("../../mtg-core/src/game/loyalty.rs"),
-            include_str!("../../mtg-core/src/game/triggers.rs"),
-            include_str!("../../mtg-core/src/game/characteristics.rs"),
-            include_str!("../../mtg-core/src/game/turns.rs"),
-            include_str!("../../mtg-core/src/game/combat.rs"),
-            include_str!("../../mtg-core/src/game/control.rs"),
-            include_str!("../../mtg-core/src/game/lands.rs"),
-            include_str!("../../mtg-core/src/game/mana.rs"),
-            include_str!("../../mtg-core/src/game/mana_payment.rs"),
-            include_str!("../../mtg-core/src/game/spell_costs.rs"),
-            include_str!("../../mtg-core/src/game/named.rs"),
-            include_str!("../../mtg-core/src/game/named_search.rs"),
-            include_str!("../../mtg-core/src/game/library_search.rs"),
-            include_str!("../../mtg-core/src/game/opening.rs"),
-            include_str!("../../mtg-core/src/game/resolution.rs"),
-            include_str!("rules.rs"),
-            include_str!("../../../Cargo.lock"),
-            include_str!("../../mtg-cards/src/registration.rs"),
-            include_str!("../../mtg-cards/src/cantrip_family.rs"),
-            include_str!("../../mtg-cards/src/lib.rs"),
-            include_str!("../../mtg-cards/src/interaction_family.rs"),
-            include_str!("../../mtg-cards/src/veil_family.rs"),
-            include_str!("../../mtg-cards/src/veil_companions.rs"),
-            include_str!("../../mtg-cards/src/mistrise_companions.rs"),
-            include_str!("../../mtg-cards/src/negation_companions.rs"),
-            include_str!("../../mtg-cards/src/combat_family.rs"),
-            include_str!("../../mtg-cards/src/bilbo_family.rs"),
-            include_str!("../../mtg-cards/src/kaito_family.rs"),
-            include_str!("../../mtg-cards/src/damage_family.rs"),
-            include_str!("../../mtg-cards/src/spells_tokens_family.rs"),
-            include_str!("../../mtg-cards/src/graveyard_lands_family.rs"),
-            include_str!("../../mtg-cards/src/gust.rs"),
-            include_str!("../../mtg-cards/src/dauthi.rs"),
-            include_str!("../../mtg-cards/src/mill_watchers.rs"),
-            include_str!("../../mtg-cards/src/devour.rs"),
-        ]
-        .as_slice(),
-    )
-    .expect("string serialization cannot fail")
+pub fn engine_source_hash_str() -> &'static str {
+    static HASH: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+    HASH.get_or_init(|| {
+        hash(
+            &[
+                include_str!("../../mtg-core/src/lib.rs"),
+                include_str!("../../mtg-core/src/game.rs"),
+                include_str!("../../mtg-core/src/game/layers.rs"),
+                include_str!("../../mtg-core/src/game/creature_types.rs"),
+                include_str!("../../mtg-core/src/game/continuous.rs"),
+                include_str!("../../mtg-core/src/game/zones.rs"),
+                include_str!("../../mtg-core/src/game/definitions.rs"),
+                include_str!("../../mtg-core/src/game/destruction.rs"),
+                include_str!("../../mtg-core/src/game/prevention.rs"),
+                include_str!("../../mtg-core/src/game/life.rs"),
+                include_str!("../../mtg-core/src/game/phase_triggers.rs"),
+                include_str!("../../mtg-core/src/game/permissions.rs"),
+                include_str!("../../mtg-core/src/game/prohibitions.rs"),
+                include_str!("../../mtg-core/src/game/mills.rs"),
+                include_str!("../../mtg-core/src/game/radiation.rs"),
+                include_str!("../../mtg-core/src/game/combat_triggers.rs"),
+                include_str!("../../mtg-core/src/game/legends.rs"),
+                include_str!("../../mtg-core/src/game/casting.rs"),
+                include_str!("../../mtg-core/src/game/delve.rs"),
+                include_str!("../../mtg-core/src/game/escape.rs"),
+                include_str!("../../mtg-core/src/game/tiered.rs"),
+                include_str!("../../mtg-core/src/game/split.rs"),
+                include_str!("../../mtg-core/src/game/targeting.rs"),
+                include_str!("../../mtg-core/src/game/countering.rs"),
+                include_str!("../../mtg-core/src/game/qualification.rs"),
+                include_str!("../../mtg-core/src/game/damageable.rs"),
+                include_str!("../../mtg-core/src/game/siege.rs"),
+                include_str!("../../mtg-core/src/game/phyrexian.rs"),
+                include_str!("../../mtg-core/src/game/payments.rs"),
+                include_str!("../../mtg-core/src/game/divided.rs"),
+                include_str!("../../mtg-core/src/game/replicate.rs"),
+                include_str!("../../mtg-core/src/game/stack_copy.rs"),
+                include_str!("../../mtg-core/src/game/card_copy.rs"),
+                include_str!("../../mtg-core/src/game/graveyard_cast.rs"),
+                include_str!("../../mtg-core/src/game/permanent_copy.rs"),
+                include_str!("../../mtg-core/src/game/artifacts.rs"),
+                include_str!("../../mtg-core/src/game/channel.rs"),
+                include_str!("../../mtg-core/src/game/ninjutsu.rs"),
+                include_str!("../../mtg-core/src/game/sacrifice.rs"),
+                include_str!("../../mtg-core/src/game/amass.rs"),
+                include_str!("../../mtg-core/src/game/equipment.rs"),
+                include_str!("../../mtg-core/src/game/attachments.rs"),
+                include_str!("../../mtg-core/src/game/entries.rs"),
+                include_str!("../../mtg-core/src/game/entries/replacements.rs"),
+                include_str!("../../mtg-core/src/game/draws.rs"),
+                include_str!("../../mtg-core/src/game/deaths.rs"),
+                include_str!("../../mtg-core/src/game/devour.rs"),
+                include_str!("../../mtg-core/src/game/classes.rs"),
+                include_str!("../../mtg-core/src/game/loyalty.rs"),
+                include_str!("../../mtg-core/src/game/triggers.rs"),
+                include_str!("../../mtg-core/src/game/characteristics.rs"),
+                include_str!("../../mtg-core/src/game/turns.rs"),
+                include_str!("../../mtg-core/src/game/combat.rs"),
+                include_str!("../../mtg-core/src/game/control.rs"),
+                include_str!("../../mtg-core/src/game/lands.rs"),
+                include_str!("../../mtg-core/src/game/mana.rs"),
+                include_str!("../../mtg-core/src/game/mana_payment.rs"),
+                include_str!("../../mtg-core/src/game/spell_costs.rs"),
+                include_str!("../../mtg-core/src/game/named.rs"),
+                include_str!("../../mtg-core/src/game/named_search.rs"),
+                include_str!("../../mtg-core/src/game/library_search.rs"),
+                include_str!("../../mtg-core/src/game/opening.rs"),
+                include_str!("../../mtg-core/src/game/resolution.rs"),
+                include_str!("rules.rs"),
+                include_str!("../../../Cargo.lock"),
+                include_str!("../../mtg-cards/src/registration.rs"),
+                include_str!("../../mtg-cards/src/cantrip_family.rs"),
+                include_str!("../../mtg-cards/src/lib.rs"),
+                include_str!("../../mtg-cards/src/interaction_family.rs"),
+                include_str!("../../mtg-cards/src/veil_family.rs"),
+                include_str!("../../mtg-cards/src/veil_companions.rs"),
+                include_str!("../../mtg-cards/src/mistrise_companions.rs"),
+                include_str!("../../mtg-cards/src/negation_companions.rs"),
+                include_str!("../../mtg-cards/src/combat_family.rs"),
+                include_str!("../../mtg-cards/src/bilbo_family.rs"),
+                include_str!("../../mtg-cards/src/kaito_family.rs"),
+                include_str!("../../mtg-cards/src/damage_family.rs"),
+                include_str!("../../mtg-cards/src/spells_tokens_family.rs"),
+                include_str!("../../mtg-cards/src/graveyard_lands_family.rs"),
+                include_str!("../../mtg-cards/src/gust.rs"),
+                include_str!("../../mtg-cards/src/dauthi.rs"),
+                include_str!("../../mtg-cards/src/mill_watchers.rs"),
+                include_str!("../../mtg-cards/src/devour.rs"),
+            ]
+            .as_slice(),
+        )
+        .expect("string serialization cannot fail")
+    })
+    .as_str()
 }
-pub fn execute(case: &Case, definitions: &Definitions) -> Result<Recording, String> {
+pub fn engine_source_hash() -> String {
+    engine_source_hash_str().to_owned()
+}
+fn validate_case(case: &Case) -> Result<(), String> {
     if !matches!(
         (case.schema, case.flow),
         (2, Flow::DamageBoundary) | (3, Flow::DamageBoundary | Flow::Turns) | (4 | 5, _)
@@ -225,30 +232,68 @@ pub fn execute(case: &Case, definitions: &Definitions) -> Result<Recording, Stri
     {
         return Err("unreachable assertion".into());
     }
-    let mut game = match (case.flow, &case.setup, &case.opening) {
-        (Flow::DamageBoundary, Some(setup), None) => Game::new(definitions, setup),
-        (Flow::Turns, Some(setup), None) => {
+    Ok(())
+}
+fn start_case_game<'a>(
+    case: &Case,
+    definitions: &'a Definitions,
+    seed: Option<u64>,
+) -> Result<Game<'a>, String> {
+    match (case.flow, &case.setup, &case.opening, seed) {
+        (Flow::DamageBoundary, Some(setup), None, None) => Game::new(definitions, setup),
+        (Flow::Turns, Some(setup), None, None) => {
             Game::with_turns_and_random(definitions, setup, &case.random_outcomes)
         }
-        (Flow::BeginningTurns, Some(setup), None) => {
+        (Flow::BeginningTurns, Some(setup), None, None) => {
             Game::with_beginning_turns(definitions, setup, &case.random_outcomes)
         }
-        (Flow::Opening, None, Some(setup)) => Game::start(definitions, setup),
+        (Flow::Opening, None, Some(setup), None) => Game::start(definitions, setup),
+        (Flow::Opening, None, Some(setup), Some(seed)) => {
+            Game::start_verifying_seeded(definitions, setup, seed)
+        }
         _ => return Err("scenario must have exactly the setup required by its flow".into()),
     }
-    .map_err(|e| e.to_string())?;
-    let mut checkpoints = vec![checkpoint(&game)?];
-    check(case, 0, &game)?;
+    .map_err(|e| e.to_string())
+}
+pub fn execute(case: &Case, definitions: &Definitions) -> Result<Recording, String> {
+    execute_with_observer(case, definitions, None, |_, _| Ok(()))
+}
+/// Execute a rules case once, optionally binding every consumed random draw to
+/// `seed` (for `Flow::Opening`) and observing each checkpoint as it is produced.
+pub fn execute_with_observer(
+    case: &Case,
+    definitions: &Definitions,
+    seed: Option<u64>,
+    mut on_checkpoint: impl FnMut(usize, &Checkpoint) -> Result<(), String>,
+) -> Result<Recording, String> {
+    validate_case(case)?;
+    let mut game = start_case_game(case, definitions, seed)?;
+    let mut checkpoints = Vec::with_capacity(case.decisions.len() + 1);
+    let initial = checkpoint(&game)?;
+    check_view(case, 0, &initial.observations[0])?;
+    on_checkpoint(0, &initial)?;
+    checkpoints.push(initial);
     for (index, decision) in case.decisions.iter().enumerate() {
         game.act(decision.actor, &decision.action)
             .map_err(|e| format!("decision {index}: {e}"))?;
-        check(case, index + 1, &game)?;
-        checkpoints.push(checkpoint(&game)?);
+        let cp = checkpoint(&game)?;
+        check_view(case, index + 1, &cp.observations[0])?;
+        on_checkpoint(index + 1, &cp)?;
+        checkpoints.push(cp);
+    }
+    if seed.is_some()
+        && let Some(opening) = case.opening.as_ref()
+        && game.recorded_random_outcomes().len() != opening.random_outcomes.len()
+    {
+        return Err("seeded random outcomes differ".into());
     }
     Ok(Recording {
         schema: SCHEMA_VERSION,
         engine_source_hash: engine_source_hash(),
-        content_hash: hash(definitions).map_err(|e| e.to_string())?,
+        content_hash: definitions
+            .content_hash()
+            .map_err(|e| e.to_string())?
+            .to_owned(),
         case: case.clone(),
         checkpoints,
     })
@@ -433,8 +478,7 @@ fn checkpoint(game: &Game<'_>) -> Result<Checkpoint, String> {
         trigger_target_prompt,
     })
 }
-fn check(case: &Case, index: usize, game: &Game<'_>) -> Result<(), String> {
-    let view = game.observe(Player::One);
+fn check_view(case: &Case, index: usize, view: &View) -> Result<(), String> {
     for expected in case.assertions.iter().filter(|a| a.checkpoint == index) {
         if view.state.life != expected.life
             || view.stack.len() != expected.stack_size
@@ -458,22 +502,60 @@ fn check(case: &Case, index: usize, game: &Game<'_>) -> Result<(), String> {
     }
     Ok(())
 }
-pub fn verify(recording: &Recording, definitions: &Definitions) -> Result<(), String> {
+fn verify_stream(
+    recording: &Recording,
+    definitions: &Definitions,
+    seed: Option<u64>,
+) -> Result<(), String> {
     if recording.schema != SCHEMA_VERSION {
         return Err(format!(
             "incompatible rules recording schema {}; expected {} (schema-42 and earlier evidence requires its frozen verifier)",
             recording.schema, SCHEMA_VERSION
         ));
     }
-    if recording.engine_source_hash != engine_source_hash()
-        || recording.content_hash != hash(definitions).map_err(|e| e.to_string())?
+    if recording.engine_source_hash != engine_source_hash_str()
+        || recording.content_hash != definitions.content_hash().map_err(|e| e.to_string())?
     {
         return Err("incompatible rules recording version, engine source, or content".into());
     }
-    if execute(&recording.case, definitions)? != *recording {
+    validate_case(&recording.case)?;
+    let mut game = start_case_game(&recording.case, definitions, seed)?;
+    let initial = checkpoint(&game)?;
+    check_view(&recording.case, 0, &initial.observations[0])?;
+    if recording.checkpoints.first() != Some(&initial) {
         return Err("rules recording mismatch".into());
     }
+    for (index, decision) in recording.case.decisions.iter().enumerate() {
+        game.act(decision.actor, &decision.action)
+            .map_err(|e| format!("decision {index}: {e}"))?;
+        let cp = checkpoint(&game)?;
+        check_view(&recording.case, index + 1, &cp.observations[0])?;
+        if recording.checkpoints.get(index + 1) != Some(&cp) {
+            return Err("rules recording mismatch".into());
+        }
+    }
+    if recording.checkpoints.len() != recording.case.decisions.len() + 1 {
+        return Err("rules recording mismatch".into());
+    }
+    if seed.is_some()
+        && let Some(opening) = recording.case.opening.as_ref()
+        && game.recorded_random_outcomes().len() != opening.random_outcomes.len()
+    {
+        return Err("seeded random outcomes differ".into());
+    }
     Ok(())
+}
+pub fn verify(recording: &Recording, definitions: &Definitions) -> Result<(), String> {
+    verify_stream(recording, definitions, None)
+}
+/// Verify an `Opening` recording AND bind every consumed random outcome to
+/// `seed` in a single streaming replay pass (zero duplicate `Recording`).
+pub fn verify_opening_seeded(
+    recording: &Recording,
+    definitions: &Definitions,
+    seed: u64,
+) -> Result<(), String> {
+    verify_stream(recording, definitions, Some(seed))
 }
 
 #[cfg(test)]
@@ -1272,5 +1354,69 @@ mod talent_tests {
                 assert!(verify(&altered, &defs).is_err());
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod streaming_verify_tests {
+    use super::*;
+    use sha2::{Digest, Sha256};
+
+    #[test]
+    fn streaming_hash_matches_to_vec_sha256() {
+        let defs = mtg_cards::turn_scenario_definitions_ref();
+        let expected = format!("{:x}", Sha256::digest(serde_json::to_vec(defs).unwrap()));
+        assert_eq!(crate::hash(defs).unwrap(), expected);
+        assert_eq!(defs.content_hash().unwrap(), expected);
+        assert_eq!(engine_source_hash(), engine_source_hash_str());
+    }
+
+    #[test]
+    fn streaming_verify_rejects_first_middle_final_missing_and_extra_checkpoints() {
+        let defs = mtg_cards::turn_scenario_definitions_ref();
+        let case: Case = serde_json::from_str(include_str!(
+            "../../../fixtures/cantrips/ponderExplicitShuffle.json"
+        ))
+        .unwrap();
+        let recording = execute(&case, defs).unwrap();
+        verify(&recording, defs).unwrap();
+        assert!(recording.checkpoints.len() >= 5);
+
+        let mid = recording.checkpoints.len() / 2;
+        let last = recording.checkpoints.len() - 1;
+        for index in [0, mid, last] {
+            let mut tampered_hash = recording.clone();
+            tampered_hash.checkpoints[index].state_hash = "0".repeat(64);
+            assert_eq!(
+                verify(&tampered_hash, defs).unwrap_err(),
+                "rules recording mismatch",
+                "state_hash at checkpoint {index}"
+            );
+
+            let mut tampered_obs = recording.clone();
+            tampered_obs.checkpoints[index].observations[0].state.life[0] -= 1;
+            assert_eq!(
+                verify(&tampered_obs, defs).unwrap_err(),
+                "rules recording mismatch",
+                "observations at checkpoint {index}"
+            );
+        }
+
+        let mut truncated = recording.clone();
+        truncated.checkpoints.pop();
+        assert_eq!(
+            verify(&truncated, defs).unwrap_err(),
+            "rules recording mismatch"
+        );
+
+        let mut empty = recording.clone();
+        empty.checkpoints.clear();
+        assert_eq!(verify(&empty, defs).unwrap_err(), "rules recording mismatch");
+
+        let mut extra = recording.clone();
+        extra
+            .checkpoints
+            .push(extra.checkpoints.last().unwrap().clone());
+        assert_eq!(verify(&extra, defs).unwrap_err(), "rules recording mismatch");
     }
 }

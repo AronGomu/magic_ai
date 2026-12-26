@@ -29,39 +29,50 @@ pub use veil_companions::veil_original_definitions;
 pub use veil_family::veil_family;
 
 use serde::{Deserialize, Serialize};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
+use std::sync::{Arc, OnceLock};
 
-/// Public naming metadata, independent of playable definitions and deck legality.
-pub fn nameable_card_names() -> &'static std::collections::BTreeSet<String> {
-    static NAMES: std::sync::OnceLock<std::collections::BTreeSet<String>> =
-        std::sync::OnceLock::new();
+fn nameable_card_names_shared() -> &'static Arc<BTreeSet<String>> {
+    static NAMES: OnceLock<Arc<BTreeSet<String>>> = OnceLock::new();
     NAMES.get_or_init(|| {
         #[derive(Deserialize)]
         struct Catalogue {
-            names: std::collections::BTreeSet<String>,
+            names: BTreeSet<String>,
         }
-        serde_json::from_str::<Catalogue>(include_str!(
-            "../../../data/oracle/nameable-card-names.json"
-        ))
-        .expect("pinned generated naming catalogue")
-        .names
+        Arc::new(
+            serde_json::from_str::<Catalogue>(include_str!(
+                "../../../data/oracle/nameable-card-names.json"
+            ))
+            .expect("pinned generated naming catalogue")
+            .names,
+        )
     })
 }
 
-fn land_only_card_names() -> &'static std::collections::BTreeSet<String> {
-    static NAMES: std::sync::OnceLock<std::collections::BTreeSet<String>> =
-        std::sync::OnceLock::new();
+/// Public naming metadata, independent of playable definitions and deck legality.
+pub fn nameable_card_names() -> &'static BTreeSet<String> {
+    nameable_card_names_shared().as_ref()
+}
+
+fn land_only_card_names_shared() -> &'static Arc<BTreeSet<String>> {
+    static NAMES: OnceLock<Arc<BTreeSet<String>>> = OnceLock::new();
     NAMES.get_or_init(|| {
         #[derive(Deserialize)]
         struct Catalogue {
-            land_only_names: std::collections::BTreeSet<String>,
+            land_only_names: BTreeSet<String>,
         }
-        serde_json::from_str::<Catalogue>(include_str!(
-            "../../../data/oracle/land-only-card-names.json"
-        ))
-        .expect("pinned Oracle land names")
-        .land_only_names
+        Arc::new(
+            serde_json::from_str::<Catalogue>(include_str!(
+                "../../../data/oracle/land-only-card-names.json"
+            ))
+            .expect("pinned Oracle land names")
+            .land_only_names,
+        )
     })
+}
+
+fn land_only_card_names() -> &'static BTreeSet<String> {
+    land_only_card_names_shared().as_ref()
 }
 
 pub fn can_name_nonland_card(name: &str) -> bool {
@@ -270,13 +281,21 @@ pub struct Catalog {
     pub cards: BTreeMap<String, Card>,
 }
 
+/// Shared read-only definitions for controlled damage scenarios.
+pub fn damage_scenario_definitions_ref() -> &'static mtg_core::game::Definitions {
+    static DEFS: OnceLock<mtg_core::game::Definitions> = OnceLock::new();
+    DEFS.get_or_init(|| {
+        let mut defs = mtg_core::game::Definitions::default();
+        registration::register_families(&mut defs, &[damage_family::family()])
+            .expect("disjoint family");
+        defs
+    })
+}
+
 /// Definitions for controlled damage scenarios. Full card support (including
 /// casting the fixture creatures, combat, planeswalkers and battles) is pending.
 pub fn damage_scenario_definitions() -> mtg_core::game::Definitions {
-    let mut defs = mtg_core::game::Definitions::default();
-    registration::register_families(&mut defs, &[damage_family::family()])
-        .expect("disjoint family");
-    defs
+    damage_scenario_definitions_ref().clone()
 }
 
 mod dauthi;
@@ -286,38 +305,46 @@ mod devour;
 mod gust;
 mod mill_watchers;
 
+/// Shared read-only definitions for turn/opening/match scenarios.
+pub fn turn_scenario_definitions_ref() -> &'static mtg_core::game::Definitions {
+    static DEFS: OnceLock<mtg_core::game::Definitions> = OnceLock::new();
+    DEFS.get_or_init(|| {
+        let mut defs = damage_scenario_definitions();
+        // Damage-only fixture creatures must not become castable turn definitions.
+        defs.retain(|_, d| !matches!(d, mtg_core::game::Definition::CreatureFixture { .. }));
+        registration::register_families(
+            &mut defs,
+            &[
+                brazen_borrower_family::family(),
+                cantrip_family(),
+                chandra_family::family(),
+                bilbo_family::family(),
+                engineered_explosives_family::family(),
+                ethereal_forager_family::family(),
+                graveyard_lands_family::family(),
+                soul_guide_lantern_family::family(),
+                spells_tokens_family::family(),
+                interaction_family::family(),
+                kaito_family::family(),
+                veil_family(),
+                combat_family::family(),
+                gust::family(),
+                dauthi::family(),
+                mill_watchers::family(),
+                devour::family(),
+                delver_family::family(),
+                tamiyo_family::family(),
+            ],
+        )
+        .expect("disjoint turn families");
+        defs.set_nameable_cards_shared(Arc::clone(nameable_card_names_shared()));
+        defs.set_land_only_names_shared(Arc::clone(land_only_card_names_shared()));
+        defs
+    })
+}
+
 pub fn turn_scenario_definitions() -> mtg_core::game::Definitions {
-    let mut defs = damage_scenario_definitions();
-    // Damage-only fixture creatures must not become castable turn definitions.
-    defs.retain(|_, d| !matches!(d, mtg_core::game::Definition::CreatureFixture { .. }));
-    registration::register_families(
-        &mut defs,
-        &[
-            brazen_borrower_family::family(),
-            cantrip_family(),
-            chandra_family::family(),
-            bilbo_family::family(),
-            engineered_explosives_family::family(),
-            ethereal_forager_family::family(),
-            graveyard_lands_family::family(),
-            soul_guide_lantern_family::family(),
-            spells_tokens_family::family(),
-            interaction_family::family(),
-            kaito_family::family(),
-            veil_family(),
-            combat_family::family(),
-            gust::family(),
-            dauthi::family(),
-            mill_watchers::family(),
-            devour::family(),
-            delver_family::family(),
-            tamiyo_family::family(),
-        ],
-    )
-    .expect("disjoint turn families");
-    defs.set_nameable_cards(nameable_card_names().iter().cloned());
-    defs.set_land_only_names(land_only_card_names().iter().cloned());
-    defs
+    turn_scenario_definitions_ref().clone()
 }
 
 #[cfg(test)]
@@ -441,5 +468,28 @@ mod tests {
             count += 1;
         }
         assert_eq!(count, 20);
+    }
+
+    #[test]
+    fn cached_turn_and_damage_definitions_match_uncached_serde_sha256() {
+        use sha2::{Digest, Sha256};
+
+        for (reference, owned) in [
+            (
+                damage_scenario_definitions_ref(),
+                damage_scenario_definitions(),
+            ),
+            (turn_scenario_definitions_ref(), turn_scenario_definitions()),
+        ] {
+            let uncached = format!("{:x}", Sha256::digest(serde_json::to_vec(&owned).unwrap()));
+            assert_eq!(reference.content_hash().unwrap(), uncached);
+            assert_eq!(owned.content_hash().unwrap(), uncached);
+            assert_eq!(*reference, owned);
+        }
+        // Regression check against unmodified baseline turn_scenario_definitions content hash.
+        assert_eq!(
+            turn_scenario_definitions_ref().content_hash().unwrap(),
+            "a6de34f482656a33843df22720c5e18495abb89b920e088097a246e85e243ea1"
+        );
     }
 }

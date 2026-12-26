@@ -332,6 +332,23 @@ fn blocked_fifo_replay_is_killed_and_reaped_without_waiting_for_writer() {
     assert_eq!(replay.cursor(), 0);
     assert_reaped(child);
     replacement.join().unwrap();
+
+    // Also verify transparent gzip decompression inside the desktop worker process.
+    let gz_path = dir.join("fresh-replay.json.gz");
+    {
+        use flate2::{Compression, write::GzEncoder};
+        let mut enc = GzEncoder::new(std::fs::File::create(&gz_path).unwrap(), Compression::fast());
+        serde_json::to_writer(&mut enc, &recording).unwrap();
+        enc.finish().unwrap();
+    }
+    let gz_worker = launch("human_child", Task::Replay(gz_path), Duration::from_secs(5));
+    let child = pid(&gz_worker);
+    until(|| gz_worker.is_stopped());
+    let gz_replay = gz_worker.take_replay().unwrap().unwrap().into_replay();
+    assert_eq!(gz_replay.frame_count(), replay.frame_count());
+    assert_reaped(child);
+    gz_worker.join().unwrap();
+
     std::fs::remove_dir_all(dir).unwrap();
 }
 #[test]

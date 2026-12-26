@@ -462,6 +462,50 @@ fn cli_verifies_success_and_does_not_publish_a_technical_failure() {
     );
     let r: MatchRecording = serde_json::from_slice(&fs::read(&output).unwrap()).unwrap();
     assert_eq!(&r, recording());
+
+    // Transparent gzip verification for match-verify and rules-verify.
+    use flate2::{Compression, write::GzEncoder};
+    use std::io::Write;
+    let gz_match = dir.0.join("recording.json.gz");
+    {
+        let mut enc = GzEncoder::new(fs::File::create(&gz_match).unwrap(), Compression::fast());
+        enc.write_all(&fs::read(&output).unwrap()).unwrap();
+        enc.finish().unwrap();
+    }
+    let verified_gz = Command::new(env!("CARGO_BIN_EXE_mtg-runner"))
+        .arg("match-verify")
+        .arg(&gz_match)
+        .output()
+        .unwrap();
+    assert!(
+        verified_gz.status.success(),
+        "{}",
+        String::from_utf8_lossy(&verified_gz.stderr)
+    );
+    let first_game = r
+        .events
+        .iter()
+        .find_map(|e| match e {
+            Event::Game(g) => Some(g.as_ref()),
+            _ => None,
+        })
+        .unwrap();
+    let gz_game = dir.0.join("game.json.gz");
+    {
+        let mut enc = GzEncoder::new(fs::File::create(&gz_game).unwrap(), Compression::fast());
+        serde_json::to_writer(&mut enc, first_game).unwrap();
+        enc.finish().unwrap();
+    }
+    let verified_game_gz = Command::new(env!("CARGO_BIN_EXE_mtg-runner"))
+        .arg("rules-verify")
+        .arg(&gz_game)
+        .output()
+        .unwrap();
+    assert!(
+        verified_game_gz.status.success(),
+        "{}",
+        String::from_utf8_lossy(&verified_game_gz.stderr)
+    );
     let mut c = config();
     c.max_decisions = 1;
     fs::write(&input, serde_json::to_vec(&c).unwrap()).unwrap();

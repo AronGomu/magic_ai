@@ -269,6 +269,7 @@ pub fn self_play(
         max_decisions,
         work_per_decision,
         false,
+        None,
     )
 }
 
@@ -299,6 +300,7 @@ pub fn self_play_seeded(
         max_decisions,
         work_per_decision,
         true,
+        Some(seed),
     )
 }
 
@@ -309,6 +311,7 @@ fn finish_self_play(
     max_decisions: usize,
     work_per_decision: u64,
     export_random: bool,
+    seed: Option<u64>,
 ) -> Result<Recording, String> {
     let mut log = recording::GameLog::new(case, &game)?;
     let mut policy = GeneralistPolicy::new(definitions);
@@ -331,5 +334,5 @@ fn finish_self_play(
         .map_err(|e| format!("self-play decision {index}, actor {actor:?}: {e}"))?;
         log.push(decision, &game)?;
     }
-    log.finish(&game, definitions, export_random, false)
+    log.finish_consuming(&game, definitions, export_random, seed, false)
 }

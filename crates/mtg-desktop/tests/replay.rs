@@ -679,3 +679,129 @@ fn diagnostic_binary_verifies_before_output_and_requires_explicit_inspection() {
     assert!(String::from_utf8_lossy(&output.stderr).contains("unsupported recording"));
     std::fs::remove_dir_all(dir).unwrap();
 }
+
+#[test]
+fn single_pass_parser_handles_game_match_errors_and_transparent_gzip() {
+    use flate2::{Compression, write::GzEncoder};
+    use mtg_desktop::replay::{
+        load_development, load_development_file, load_development_reader, load_development_slice,
+    };
+    use std::io::Write;
+
+    let defs = turn_scenario_definitions();
+    let damage_record = scenario("fixtures/rules/testDamageOpponent.json");
+    let opening_record = opening();
+    let match_record = full_match();
+
+    // 1. Both struct key order and alphabetical (serde_json::Value) key order load identically.
+    let damage_json = serde_json::to_string(&damage_record).unwrap();
+    let loaded_damage = load_development(&damage_json).unwrap();
+    assert_eq!(loaded_damage.frame_count(), damage_record.checkpoints.len());
+
+    let opening_alpha = serde_json::to_value(&opening_record).unwrap().to_string();
+    let loaded_opening = load_development(&opening_alpha).unwrap();
+    assert_eq!(
+        loaded_opening.frame_count(),
+        opening_record.checkpoints.len()
+    );
+
+    let match_json = serde_json::to_string(match_record).unwrap();
+    let match_alpha = serde_json::to_value(match_record).unwrap().to_string();
+    let loaded_match = load_development(&match_json).unwrap();
+    let loaded_match_alpha = Replay::from_json(&match_alpha, &defs).unwrap();
+    assert_eq!(loaded_match.game_count(), match_record.result.games as usize);
+    assert_eq!(loaded_match.frame_count(), loaded_match_alpha.frame_count());
+
+    // 2. Unsupported schemas, missing discriminators, and conflicting case+events.
+    for unsupported in [
+        r#"{"schema":2,"case":{}}"#,
+        r#"{"schema":99,"events":[]}"#,
+        r#"{"schema":1}"#,
+        &format!(r#"{{"schema":{}}}"#, rules::SCHEMA_VERSION),
+        r#"{"schema":1,"events":[],"case":{}}"#,
+        &format!(
+            r#"{{"schema":{},"events":[],"case":{{}}}}"#,
+            rules::SCHEMA_VERSION
+        ),
+    ] {
+        assert!(
+            matches!(load_development(unsupported), Err(Error::Unsupported)),
+            "expected Unsupported for {unsupported}"
+        );
+        assert!(
+            matches!(Replay::from_json(unsupported, &defs), Err(Error::Unsupported)),
+            "expected Unsupported for {unsupported}"
+        );
+    }
+
+    // 3. Unknown fields and malformed JSON return Error::Parse.
+    let mut bad_match = serde_json::to_value(match_record).unwrap();
+    bad_match["extra_field"] = true.into();
+    assert!(matches!(
+        load_development(&bad_match.to_string()),
+        Err(Error::Parse(_))
+    ));
+    for malformed in ["{", "[]", "null", r#"{"case":{}}"#] {
+        assert!(
+            matches!(load_development(malformed), Err(Error::Parse(_))),
+            "expected Parse for {malformed}"
+        );
+    }
+
+    // 4. Transparent gzip decompression via slice, reader, file, and CLI binary.
+    let compress = |bytes: &[u8]| -> Vec<u8> {
+        let mut enc = GzEncoder::new(Vec::new(), Compression::fast());
+        enc.write_all(bytes).unwrap();
+        enc.finish().unwrap()
+    };
+    let opening_gz = compress(serde_json::to_vec(&opening_record).unwrap().as_slice());
+    let match_gz = compress(match_json.as_bytes());
+    assert_eq!(
+        load_development_slice(&opening_gz).unwrap().frame_count(),
+        opening_record.checkpoints.len()
+    );
+    assert_eq!(
+        Replay::from_reader(opening_gz.as_slice(), &defs)
+            .unwrap()
+            .frame_count(),
+        opening_record.checkpoints.len()
+    );
+    assert_eq!(
+        load_development_reader(match_gz.as_slice())
+            .unwrap()
+            .frame_count(),
+        loaded_match.frame_count()
+    );
+
+    // Corrupt gzip stream fails cleanly with Error::Parse.
+    assert!(matches!(
+        load_development_slice(&[0x1f, 0x8b, 0x08, 0x00, 0xff]),
+        Err(Error::Parse(_))
+    ));
+
+    let dir = std::env::temp_dir().join(format!(
+        "magic-desktop-replay-gz-{}",
+        std::process::id()
+    ));
+    std::fs::create_dir_all(&dir).unwrap();
+    let gz_path = dir.join("match.json.gz");
+    std::fs::write(&gz_path, &match_gz).unwrap();
+    assert_eq!(
+        load_development_file(&gz_path).unwrap().frame_count(),
+        loaded_match.frame_count()
+    );
+    let output = std::process::Command::new(env!("CARGO_BIN_EXE_mtg-desktop"))
+        .arg(&gz_path)
+        .args(["--frame", "0"])
+        .output()
+        .unwrap();
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let report: serde_json::Value = serde_json::from_slice(&output.stdout).unwrap();
+    assert_eq!(report["verified"], true);
+    assert_eq!(report["games"], match_record.result.games);
+    std::fs::remove_dir_all(dir).unwrap();
+}

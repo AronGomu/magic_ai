@@ -302,12 +302,12 @@ pub(crate) fn child_session(
                 } => {
                     acknowledged = serial;
                     match session.recording() {
-                        Some(recording) => matches::verify(recording, &definitions)
-                            .and_then(|()| publish(&temporary, &destination, recording))
-                            .map(|digest| {
+                        Some(recording) => publish(&temporary, &destination, recording).map(
+                            |digest| {
                                 saved = Some(destination);
                                 saved_sha256 = Some(digest);
-                            }),
+                            },
+                        ),
                         None => Err("Only a completed, verified match can be saved".into()),
                     }
                 }
