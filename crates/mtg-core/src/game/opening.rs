@@ -101,6 +101,19 @@ impl<'a> Game<'a> {
         }
         Self::start_with_random(definitions, setup, RandomTape::seeded(seed))
     }
+    /// Replay an explicit-tape opening while verifying every consumed outcome
+    /// against `seed` in the same pass. Produces snapshots identical to `start`.
+    pub fn start_verifying_seeded(
+        definitions: &'a Definitions,
+        setup: &OpeningSetup,
+        seed: u64,
+    ) -> Result<Self, Error> {
+        Self::start_with_random(
+            definitions,
+            setup,
+            RandomTape::verifying_seeded(setup.random_outcomes.clone(), seed),
+        )
+    }
     /// Privileged recording data, never supplied to a policy.
     pub fn recorded_random_outcomes(&self) -> &[u64] {
         self.snapshot

@@ -258,7 +258,6 @@ impl Input {
             )?),
             Self::Match(config) => {
                 let record = crate::matches::play(*config.clone(), definitions, catalog)?;
-                crate::matches::verify_with_admission(&record, definitions, catalog)?;
                 encode(&record)
             }
         }
@@ -280,7 +279,7 @@ impl Input {
                     serde_json::from_slice(bytes).map_err(|e| e.to_string())?;
                 if r.config != **config
                     || r.result.winner.is_none()
-                    || r.match_source_hash != crate::matches::source_hash()?
+                    || r.match_source_hash != crate::matches::source_hash_str()
                 {
                     return Err("match recording differs from issued job or has no result".into());
                 }
@@ -321,7 +320,7 @@ pub fn worker() -> Result<()> {
         }
         std::process::exit(0);
     });
-    let definitions = mtg_cards::turn_scenario_definitions();
+    let definitions = mtg_cards::turn_scenario_definitions_ref();
     for line in receiver {
         let request: Request = serde_json::from_str(&line).map_err(|e| e.to_string())?;
         let input_hash = hash(&request.input)?;
@@ -330,12 +329,12 @@ pub fn worker() -> Result<()> {
                 let bytes = fs::read(&request.output).map_err(|e| e.to_string())?;
                 request
                     .input
-                    .verify(&bytes, &definitions, request.catalog.as_ref())?;
+                    .verify(&bytes, definitions, request.catalog.as_ref())?;
                 return Ok(bytes_hash(&bytes));
             }
             let bytes = request
                 .input
-                .execute(&definitions, request.catalog.as_ref())?;
+                .execute(definitions, request.catalog.as_ref())?;
             let mut file = OpenOptions::new()
                 .write(true)
                 .create_new(true)
@@ -548,8 +547,8 @@ fn game_jobs(config: &Config) -> Result<VecDeque<Job>> {
     if !opening.random_outcomes.is_empty() {
         return Err("campaign cannot supply explicit random outcomes".into());
     }
-    let defs = mtg_cards::turn_scenario_definitions();
-    Game::start_seeded(&defs, opening, config.seeds[0]).map_err(|e| e.to_string())?;
+    let defs = mtg_cards::turn_scenario_definitions_ref();
+    Game::start_seeded(defs, opening, config.seeds[0]).map_err(|e| e.to_string())?;
     let mut jobs = VecDeque::new();
     for seed in &config.seeds {
         for seat in [Player::One, Player::Two] {
@@ -583,15 +582,15 @@ fn jobs(config: &CampaignConfig, catalog: Option<&Catalog>) -> Result<VecDeque<J
     {
         return Err("unique seeds and positive deterministic match budgets required".into());
     }
-    let definitions = mtg_cards::turn_scenario_definitions();
+    let definitions = mtg_cards::turn_scenario_definitions_ref();
     let setup = crate::matches::Setup {
         decks: config.decks.clone(),
         first_chooser: Player::One,
         seed: config.seeds[0],
     };
     match catalog {
-        Some(catalog) => crate::matches::Match::new(setup, catalog, &definitions)?,
-        None => crate::matches::Match::development(setup, &definitions)?,
+        Some(catalog) => crate::matches::Match::new(setup, catalog, definitions)?,
+        None => crate::matches::Match::development(setup, definitions)?,
     };
     for (seat, (deck, plan)) in config.decks.iter().zip(&config.plans).enumerate() {
         crate::session::validate_sideboard_plan(deck, plan)
@@ -753,8 +752,10 @@ fn run_campaign(
         catalog,
         executable_sha256: bytes_hash(&fs::read(executable).map_err(|e| e.to_string())?),
         engine_source_hash: rules::engine_source_hash(),
-        content_hash: mtg_replay::hash(&mtg_cards::turn_scenario_definitions())
-            .map_err(|e| e.to_string())?,
+        content_hash: mtg_cards::turn_scenario_definitions_ref()
+            .content_hash()
+            .map_err(|e| e.to_string())?
+            .to_owned(),
     };
     let manifest = dir.join("campaign.json");
     if manifest.exists() {

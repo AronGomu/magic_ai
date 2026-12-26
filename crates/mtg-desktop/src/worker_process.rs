@@ -817,11 +817,11 @@ fn supervise(
     }
 }
 
-fn read_replay(path: &Path) -> Result<String, String> {
+fn read_replay_bytes(path: &Path) -> Result<Vec<u8>, String> {
     let file = std::fs::File::open(path).map_err(|e| format!("Cannot open recording: {e}"))?;
-    let mut input = String::new();
+    let mut input = Vec::new();
     file.take((MAX_PACKET + 1) as u64)
-        .read_to_string(&mut input)
+        .read_to_end(&mut input)
         .map_err(|e| format!("Cannot read recording: {e}"))?;
     if input.len() > MAX_PACKET {
         return Err("Replay input exceeds 128 MiB limit".into());
@@ -835,15 +835,30 @@ fn open_replay(
     expected: Option<[u8; 32]>,
 ) -> Result<(), String> {
     use sha2::{Digest, Sha256};
-    let input = read_replay(path)?;
-    if let Some(expected) = expected
-        && <[u8; 32]>::from(Sha256::digest(input.as_bytes())) != expected
-    {
-        return Err(
-            "This file differs from the saved export. Locate the original recording.".into(),
-        );
-    }
-    let replay = crate::replay::load_development(&input).map_err(|e| e.to_string())?;
+    let replay = {
+        let input = read_replay_bytes(path)?;
+        if let Some(expected) = expected
+            && <[u8; 32]>::from(Sha256::digest(&input)) != expected
+        {
+            return Err(
+                "This file differs from the saved export. Locate the original recording.".into(),
+            );
+        }
+        if input.len() >= 2 && input[0] == 0x1f && input[1] == 0x8b {
+            let mut decoded = Vec::new();
+            flate2::read::GzDecoder::new(input.as_slice())
+                .take((MAX_PACKET + 1) as u64)
+                .read_to_end(&mut decoded)
+                .map_err(|e| format!("Cannot read recording: {e}"))?;
+            drop(input);
+            if decoded.len() > MAX_PACKET {
+                return Err("Replay input exceeds 128 MiB limit".into());
+            }
+            crate::replay::load_development_slice(&decoded).map_err(|e| e.to_string())?
+        } else {
+            crate::replay::load_development_slice(&input).map_err(|e| e.to_string())?
+        }
+    };
     endpoint.send(Event::Replay(Box::new(replay.into_transfer())))
 }
 
