@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "format": "MCX1",
+  "format_version": 1,
+  "source": {
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "manifest_sha256": "7b48e41dd27c77ccf75cb496b1f287e5a333098ee3fe850cafd7db4790066960"
+  },
+  "source_card_records": 39295,
+  "excluded_records_by_layout": {
+    "art_series": 2411,
+    "double_faced_token": 80,
+    "emblem": 89,
+    "front_card": 291,
+    "token": 939
+  },
+  "card_count": 35485,
+  "face_count": 1795,
+  "name_count": 37185,
+  "by_name_count": 37156,
+  "trigram_count": 9246,
+  "string_count": 112338,
+  "uncompressed_bytes": 11324888,
+  "uncompressed_sha256": "4a063ba198a08774bad86f1bf7f79d69af89f9ce14173a71b15abeeb6bc62db4",
+  "compressed_bytes": 3573642,
+  "sha256": "7ea945b312f85e4cac1e8e2d24dfdd44d5f2f9faca11439ef3cbe1d027b82a0e",
+  "playable_support_granted": false
+}
