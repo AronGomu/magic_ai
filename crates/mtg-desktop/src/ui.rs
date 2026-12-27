@@ -18,10 +18,7 @@ use mtg_core::{
 };
 use mtg_policy::match_play;
 use mtg_runner::matches::Phase;
-use std::{
-    path::Path,
-    time::{Duration, Instant},
-};
+use std::{path::Path, time::Instant};
 
 const BG: Color32 = Color32::from_rgb(16, 23, 27);
 const PANEL: Color32 = Color32::from_rgb(25, 35, 40);
@@ -163,9 +160,14 @@ impl ReplayApp {
             a.selected.is_some() || self.replay.is_some() || self.pending.is_some()
         }) {
             let indexing = self.indexing.take();
-            let root = self.archive.as_ref().and_then(|a| a.root.clone());
-            *self = Self::history_in(root);
-            self.indexing = indexing;
+            let mut archive = self.archive.take().unwrap();
+            archive.selected = None;
+            archive.clear_error();
+            *self = Self {
+                archive: Some(archive),
+                indexing,
+                ..Default::default()
+            };
             return true;
         }
         false
@@ -226,8 +228,8 @@ impl ReplayApp {
             self.indexing = None;
             if let Err(e) = result {
                 self.error = Some(format!("Could not update replay history. {e}"));
-            } else if let Some(archive) = &self.archive {
-                self.archive = Some(archive::Archive::load(archive.root.clone()));
+            } else if let Some(archive) = &mut self.archive {
+                archive.refresh_with_ctx(None, Some(ctx.clone()));
             }
         }
         let Some(result) = self
@@ -245,7 +247,8 @@ impl ReplayApp {
                     && let Some(previous) = archive.selected.as_ref()
                     && previous.path != entry.path
                 {
-                    self.indexing = Some(entry.remember(archive.root.clone()));
+                    self.indexing =
+                        Some(entry.remember_waking(archive.root.clone(), Some(ctx.clone())));
                 }
                 let mut replay = transfer.into_replay();
                 self.navigation = navigation::Controls::new(&replay);
@@ -338,14 +341,17 @@ impl ReplayApp {
             self.playing = false;
         }
         if self.playing {
-            if self.last_step.elapsed() >= self.navigation.delay() {
+            let delay = self.navigation.delay();
+            if self.last_step.elapsed() >= delay {
                 if let Some(replay) = &mut self.replay {
                     self.playing = replay.step_forward();
                 }
                 self.board = Default::default();
                 self.last_step = Instant::now();
             }
-            ctx.request_repaint_after(Duration::from_millis(50));
+            if self.playing {
+                ctx.request_repaint_after(delay.saturating_sub(self.last_step.elapsed()));
+            }
         }
         let short = root.available_height() < root.text_style_height(&egui::TextStyle::Body) * 32.;
         let margin = if short { 6 } else { 16 };
@@ -995,6 +1001,85 @@ fn deck_view(ui: &mut Ui, view: &match_play::View) {
             .collect::<Vec<_>>()
             .join(", ")
     });
+}
+
+#[cfg(test)]
+mod playback_tests {
+    use super::*;
+    use mtg_replay::rules::{self, Case};
+
+    #[test]
+    fn playback_repaint_delay_tracks_navigation_speed_instead_of_50ms() {
+        let case: Case = serde_json::from_str(include_str!(
+            "../../../fixtures/opening/londonMulliganIntoFirstTurn.json"
+        ))
+        .unwrap();
+        let defs = mtg_cards::turn_scenario_definitions();
+        let replay = Replay::game(rules::execute(&case, &defs).unwrap(), &defs).unwrap();
+        let mut app = ReplayApp::from_replay(replay, "Playback delay test");
+        let ctx = egui::Context::default();
+        configure(&ctx);
+
+        let run_once = |app: &mut ReplayApp, time: f64| {
+            let output = ctx.run_ui(
+                egui::RawInput {
+                    screen_rect: Some(egui::Rect::from_min_size(
+                        egui::Pos2::ZERO,
+                        egui::vec2(1200., 800.),
+                    )),
+                    time: Some(time),
+                    ..Default::default()
+                },
+                |ui| app.show(ui),
+            );
+            let delay = output.viewport_output[&egui::ViewportId::ROOT].repaint_delay;
+            output.drop_without_applying_deltas();
+            delay
+        };
+
+        let mut t = 0.0;
+        for _ in 0..4 {
+            t += 0.25;
+            let _ = run_once(&mut app, t);
+        }
+        app.toggle_playback();
+        // Let the Play -> Pause transition settle across animations, then inspect
+        // the steady playback repaint delay.
+        for _ in 0..3 {
+            t += 0.25;
+            let _ = run_once(&mut app, t);
+        }
+        app.last_step = Instant::now();
+        t += 0.25;
+        let delay_2x = run_once(&mut app, t);
+        assert!(
+            delay_2x >= std::time::Duration::from_millis(350)
+                && delay_2x <= std::time::Duration::from_millis(505),
+            "expected ~500 ms repaint delay at 2 steps/s, got {delay_2x:?}"
+        );
+
+        // At 1 step/s (1000 ms):
+        app.navigation.set_speed(1);
+        app.last_step = Instant::now();
+        t += 0.016;
+        let delay_1x = run_once(&mut app, t);
+        assert!(
+            delay_1x >= std::time::Duration::from_millis(850)
+                && delay_1x <= std::time::Duration::from_millis(1005),
+            "expected ~1000 ms repaint delay at 1 step/s, got {delay_1x:?}"
+        );
+
+        // At 4 steps/s (250 ms):
+        app.navigation.set_speed(4);
+        app.last_step = Instant::now();
+        t += 0.016;
+        let delay_4x = run_once(&mut app, t);
+        assert!(
+            delay_4x >= std::time::Duration::from_millis(150)
+                && delay_4x <= std::time::Duration::from_millis(255),
+            "expected ~250 ms repaint delay at 4 steps/s, got {delay_4x:?}"
+        );
+    }
 }
 
 #[cfg(all(test, feature = "gui-tests"))]

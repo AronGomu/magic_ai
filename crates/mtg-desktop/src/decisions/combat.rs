@@ -1,7 +1,42 @@
 //! Combat drafts are scoped to one TurnPrompt. Board and form edits are
 //! local until the same enabled confirmation emits the complete declaration.
 use super::*;
+use std::{collections::HashMap, sync::Arc};
 type Names = BTreeMap<ObjectId, String>;
+
+struct NameIndex<'a> {
+    names: &'a Names,
+    counts: HashMap<&'a str, u32>,
+}
+
+impl<'a> NameIndex<'a> {
+    fn new(names: &'a Names) -> Self {
+        let mut counts = HashMap::with_capacity(names.len());
+        for n in names.values() {
+            *counts.entry(n.as_str()).or_insert(0) += 1;
+        }
+        Self { names, counts }
+    }
+
+    // Keep existing accessible names for unique cards. Distinguish copies when
+    // the same text would otherwise appear twice in a list.
+    fn card(&self, id: ObjectId) -> String {
+        match self.names.get(&id) {
+            Some(title) if self.counts.get(title.as_str()).copied().unwrap_or(0) > 1 => {
+                format!("{title} (#{})", id.0)
+            }
+            Some(title) => title.clone(),
+            None => "Card or ability".into(),
+        }
+    }
+
+    fn display(&self, t: Target) -> String {
+        match t {
+            Target::Player(p) => player(p).into(),
+            Target::Object(id) => self.card(id),
+        }
+    }
+}
 
 #[derive(Default)]
 pub(super) struct Draft {
@@ -21,7 +56,7 @@ pub(super) enum Change {
     Damage(ObjectId, Target, u32),
 }
 
-fn offer(board: &mut Offers, on: Target, label: impl Into<String>, change: Change) {
+fn offer(board: &mut Offers, on: Target, label: impl Into<Arc<str>>, change: Change) {
     board.add(on, label, Edit::Combat(change));
 }
 
@@ -41,23 +76,7 @@ fn confirm(ui: &mut Ui, label: &str, action: Option<Action>, done: bool) -> Opti
         .map(|a| Intent::Submit(Response::Game(a)))
 }
 
-// Keep existing accessible names for unique cards. Distinguish copies when
-// the same text would otherwise appear twice in a list.
-fn card(names: &Names, id: ObjectId) -> String {
-    let title = name(names, id);
-    if names.values().filter(|n| **n == title).nth(1).is_some() {
-        target_label(names, Target::Object(id))
-    } else {
-        title
-    }
-}
-
-fn display(names: &Names, t: Target) -> String {
-    match t {
-        Target::Player(p) => player(p).into(),
-        Target::Object(id) => card(names, id),
-    }
-}
+// Keep existing accessible names for unique cards via NameIndex.
 
 impl Draft {
     pub(super) fn apply(&mut self, change: Change) {
@@ -93,10 +112,11 @@ impl Draft {
         board: &mut Offers,
     ) -> Option<Intent> {
         let done = std::mem::take(&mut self.done);
+        let index = NameIndex::new(names);
         match prompt {
-            TurnPrompt::Attackers(p) => self.attackers(ui, p, names, board, done),
-            TurnPrompt::Blockers(p) => self.blockers(ui, p, names, board, done),
-            TurnPrompt::CombatDamage(p) => self.assign(ui, p, names, board, step, done),
+            TurnPrompt::Attackers(p) => self.attackers(ui, p, &index, board, done),
+            TurnPrompt::Blockers(p) => self.blockers(ui, p, &index, board, done),
+            TurnPrompt::CombatDamage(p) => self.assign(ui, p, &index, board, step, done),
             TurnPrompt::Discard(_) => unreachable!("discard uses its own form"),
         }
     }
@@ -105,7 +125,7 @@ impl Draft {
         &mut self,
         ui: &mut Ui,
         p: &AttackPrompt,
-        names: &Names,
+        index: &NameIndex<'_>,
         board: &mut Offers,
         done: bool,
     ) -> Option<Intent> {
@@ -122,7 +142,7 @@ impl Draft {
                 egui::ComboBox::from_id_salt("all-at")
                     .selected_text(self.all_at.map_or_else(
                         || "Choose defender".into(),
-                        |t| format!("All at {}", display(names, t)),
+                        |t| format!("All at {}", index.display(t)),
                     ))
                     .show_ui(ui, |ui| {
                         for &t in &p.destinations {
@@ -130,7 +150,7 @@ impl Draft {
                                 .selectable_value(
                                     &mut self.all_at,
                                     Some(t),
-                                    format!("All at {}", display(names, t)),
+                                    format!("All at {}", index.display(t)),
                                 )
                                 .clicked()
                             {
@@ -165,12 +185,12 @@ impl Draft {
         let mut attacks = vec![];
         for &id in &p.candidates {
             ui.push_id(("attacker", id.0), |ui| {
-                let title = card(names, id);
+                let title = index.card(id);
                 let mut selected = self.attacks.contains_key(&id);
                 if p.required.contains(&id) {
                     ui.label(format!("Must attack: {title}"));
                 } else {
-                    let name = name(names, id);
+                    let name = name(index.names, id);
                     ui.horizontal_wrapped(|ui| {
                         if ui.checkbox(&mut selected, &name).changed() {
                             self.apply(Change::Select(id, selected));
@@ -199,12 +219,12 @@ impl Draft {
                     let label = ui.label(format!("{title} attacks"));
                     egui::ComboBox::from_id_salt("attack-destination")
                         .selected_text(
-                            to.map_or_else(|| "Choose defender".into(), |t| display(names, t)),
+                            to.map_or_else(|| "Choose defender".into(), |t| index.display(t)),
                         )
                         .show_ui(ui, |ui| {
                             for &t in &p.destinations {
                                 if ui
-                                    .selectable_value(to, Some(t), display(names, t))
+                                    .selectable_value(to, Some(t), index.display(t))
                                     .clicked()
                                 {
                                     ui.close();
@@ -217,7 +237,7 @@ impl Draft {
                         offer(
                             board,
                             t,
-                            format!("{title} attacks {}", display(names, t)),
+                            format!("{title} attacks {}", index.display(t)),
                             Change::Defend(id, t),
                         );
                     }
@@ -268,7 +288,7 @@ impl Draft {
         &mut self,
         ui: &mut Ui,
         p: &BlockPrompt,
-        names: &Names,
+        index: &NameIndex<'_>,
         board: &mut Offers,
         done: bool,
     ) -> Option<Intent> {
@@ -278,19 +298,38 @@ impl Draft {
         } else if ui.button("Clear all").clicked() {
             self.blocks.clear();
         }
+        let mut by_blocker: BTreeMap<ObjectId, Vec<&Block>> = BTreeMap::new();
+        let mut attacker_labels: HashMap<u64, String> = HashMap::new();
+        let mut block_offer_labels: HashMap<u64, Arc<str>> = HashMap::new();
+        for pair in &p.legal_pairs {
+            by_blocker.entry(pair.blocker).or_default().push(pair);
+            attacker_labels
+                .entry(pair.attacker.0)
+                .or_insert_with(|| index.card(pair.attacker));
+        }
+        block_offer_labels.reserve(attacker_labels.len());
+        for (&attacker, label) in &attacker_labels {
+            block_offer_labels.insert(attacker, Arc::from(format!("Block {label}")));
+        }
+        let remove_block_label: Arc<str> = Arc::from("Remove block");
+        board.reserve_choices(p.legal_pairs.len());
+
         let mut blocks = vec![];
-        for id in p
-            .legal_pairs
-            .iter()
-            .map(|b| b.blocker)
-            .collect::<BTreeSet<_>>()
-        {
+        for (id, pairs) in by_blocker {
             let from = Target::Object(id);
             let before = self.blocks.get(&id).copied();
             let mut selected = before;
-            let label = ui.label(format!("{} blocks", card(names, id)));
+            let label = ui.label(format!("{} blocks", index.card(id)));
             egui::ComboBox::from_id_salt(("block", id.0))
-                .selected_text(selected.map_or_else(|| "No block".into(), |a| card(names, a)))
+                .selected_text(selected.map_or_else(
+                    || "No block".into(),
+                    |a| {
+                        attacker_labels
+                            .get(&a.0)
+                            .cloned()
+                            .unwrap_or_else(|| index.card(a))
+                    },
+                ))
                 .show_ui(ui, |ui| {
                     if ui
                         .selectable_value(&mut selected, None, "No block")
@@ -298,12 +337,12 @@ impl Draft {
                     {
                         ui.close();
                     }
-                    for pair in p.legal_pairs.iter().filter(|b| b.blocker == id) {
+                    for pair in &pairs {
                         if ui
                             .selectable_value(
                                 &mut selected,
                                 Some(pair.attacker),
-                                card(names, pair.attacker),
+                                attacker_labels[&pair.attacker.0].as_str(),
                             )
                             .clicked()
                         {
@@ -316,26 +355,41 @@ impl Draft {
             if selected != before {
                 self.apply(Change::Block(id, selected));
             }
-            for pair in p.legal_pairs.iter().filter(|b| b.blocker == id) {
-                let t = pair.attacker;
-                if Some(t) == selected {
-                    blocks.push(pair.clone());
-                    line(board, id, Target::Object(t), "Block");
-                    offer(board, from, "Remove block", Change::Block(id, None));
-                } else {
-                    offer(
-                        board,
-                        from,
-                        format!("Block {}", card(names, t)),
-                        Change::Block(id, Some(t)),
-                    );
+            let mut selected_pair: Option<&Block> = None;
+            {
+                let mut batch = board.batch(from, pairs.len());
+                for pair in pairs {
+                    let t = pair.attacker;
+                    if Some(t) == selected {
+                        selected_pair = Some(pair);
+                        batch.add(
+                            Arc::clone(&remove_block_label),
+                            Edit::Combat(Change::Block(id, None)),
+                        );
+                    } else {
+                        batch.add(
+                            Arc::clone(&block_offer_labels[&t.0]),
+                            Edit::Combat(Change::Block(id, Some(t))),
+                        );
+                    }
                 }
             }
+            if let Some(pair) = selected_pair {
+                blocks.push(pair.clone());
+                line(board, id, Target::Object(pair.attacker), "Block");
+            }
         }
-        let valid = p
-            .menace_attackers
-            .iter()
-            .all(|id| blocks.iter().filter(|b| b.attacker == *id).count() != 1);
+        let valid = if p.menace_attackers.is_empty() {
+            true
+        } else {
+            let mut blocker_counts: HashMap<u64, usize> = HashMap::with_capacity(blocks.len());
+            for b in &blocks {
+                *blocker_counts.entry(b.attacker.0).or_insert(0) += 1;
+            }
+            p.menace_attackers
+                .iter()
+                .all(|id| blocker_counts.get(&id.0).copied().unwrap_or(0) != 1)
+        };
         if !valid {
             ui.label("Creatures with menace need at least two blockers.");
         }
@@ -351,7 +405,7 @@ impl Draft {
         &mut self,
         ui: &mut Ui,
         p: &DamagePrompt,
-        names: &Names,
+        index: &NameIndex<'_>,
         board: &mut Offers,
         step: Option<Step>,
         done: bool,
@@ -365,7 +419,7 @@ impl Draft {
         let mut valid = true;
         for source in &p.sources {
             let id = source.source;
-            let title = card(names, id);
+            let title = index.card(id);
             ui.strong(format!("{title} · {} damage", source.power));
             let mut damage = vec![];
             let mut total = 0u64;
@@ -375,11 +429,12 @@ impl Draft {
                 if single {
                     *n = source.power;
                 }
+                let recipient_label = index.display(to);
                 ui.push_id(("portion", id.0, i), |ui| {
                     ui.horizontal_wrapped(|ui| {
                         count_input(
                             ui,
-                            format!("{} · {}", i + 1, display(names, to)),
+                            format!("{} · {recipient_label}", i + 1),
                             n,
                             source.power,
                         );
@@ -395,7 +450,7 @@ impl Draft {
                     offer(
                         board,
                         to,
-                        format!("+1 from {title} to {}", display(names, to)),
+                        format!("+1 from {title} to {recipient_label}"),
                         Change::Damage(id, to, *n + 1),
                     );
                 }
@@ -404,7 +459,7 @@ impl Draft {
                         offer(
                             board,
                             to,
-                            format!("−1 from {title} to {}", display(names, to)),
+                            format!("−1 from {title} to {recipient_label}"),
                             Change::Damage(id, to, *n - 1),
                         );
                     }

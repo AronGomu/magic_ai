@@ -32,6 +32,11 @@ impl Controls {
         Duration::from_secs_f32(1.0 / f32::from(self.speed.max(1)))
     }
 
+    #[cfg(test)]
+    pub(super) fn set_speed(&mut self, speed: u8) {
+        self.speed = speed;
+    }
+
     fn includes(&self, replay: &Replay, marker: &DecisionMarker) -> bool {
         self.actor.is_none_or(|actor| actor == marker.actor)
             && (!self.hide_passes || !replay.visible_pass(marker.cursor))

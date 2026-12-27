@@ -6,7 +6,7 @@ use super::{
 };
 use crate::replay::Replay;
 use mtg_core::ObjectId;
-use std::collections::{BTreeMap, VecDeque};
+use std::collections::{HashMap, VecDeque};
 
 const LIMIT: usize = 96;
 
@@ -18,9 +18,11 @@ pub(crate) struct History {
     truncated: bool,
     missed: bool,
     // Keep only currently visible ids. Equal timestamps retain observation order.
-    seen: BTreeMap<ObjectId, (Zone, u64)>,
+    seen: HashMap<u64, (Zone, u64)>,
+    scratch: HashMap<u64, (Zone, u64)>,
 }
 
+#[derive(Debug, PartialEq, Eq)]
 struct Entry {
     at: u64,
     turn: Option<u32>,
@@ -28,7 +30,7 @@ struct Entry {
     text: String,
 }
 
-#[derive(Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Kind {
     Turn,
     Reveal,
@@ -70,10 +72,13 @@ impl History {
         let scope = (frame.match_view.completed_games + 1, human);
         let same = self.scope == Some(scope);
         if !same {
-            *self = Self {
-                scope: Some(scope),
-                ..Default::default()
-            };
+            self.scope = Some(scope);
+            self.last = None;
+            self.entries.clear();
+            self.truncated = false;
+            self.missed = false;
+            self.seen.clear();
+            self.scratch.clear();
         }
         let rev = frame.revision;
         if skipped {
@@ -95,7 +100,7 @@ impl History {
                 );
             }
             let previous = before.filter(|_| same).and_then(|f| f.game.as_ref());
-            self.observe(previous, view, rev);
+            self.observe(previous, view, rev, 0);
         }
         same
     }
@@ -108,11 +113,62 @@ impl History {
         if self.scope == scope && self.last == Some(checkpoint as u64) {
             return;
         }
-        *self = Self {
-            scope,
-            truncated: checkpoint >= LIMIT,
-            ..Default::default()
-        };
+        let window_start = (checkpoint + 1).saturating_sub(LIMIT);
+        if self.scope == scope && checkpoint > 0 && self.last == Some((checkpoint - 1) as u64) {
+            let mut step = replay.recent_observations(2);
+            if let (Some((prev_i, prev_view, _)), Some((curr_i, curr_view, decision))) =
+                (step.next(), step.next())
+                && prev_i == checkpoint - 1
+                && curr_i == checkpoint
+            {
+                if checkpoint >= LIMIT {
+                    self.truncated = true;
+                }
+                if let Some(d) = decision {
+                    self.add(
+                        curr_view,
+                        curr_i as u64,
+                        Kind::Decision,
+                        format!(
+                            "{} · {}",
+                            player(d.actor),
+                            d.action.map(action_label).unwrap_or("private choice")
+                        ),
+                    );
+                }
+                self.observe(
+                    Some(prev_view),
+                    curr_view,
+                    curr_i as u64,
+                    window_start as u64,
+                );
+                if window_start == 0
+                    || self
+                        .entries
+                        .front()
+                        .is_none_or(|e| e.at > window_start as u64)
+                {
+                    return;
+                }
+            }
+        }
+        self.rebuild_full(replay, scope, checkpoint, window_start);
+    }
+
+    fn rebuild_full(
+        &mut self,
+        replay: &Replay,
+        scope: Option<(u32, Player)>,
+        checkpoint: usize,
+        window_start: usize,
+    ) {
+        self.scope = scope;
+        self.last = None;
+        self.entries.clear();
+        self.truncated = checkpoint >= LIMIT;
+        self.missed = false;
+        self.seen.clear();
+        self.scratch.clear();
         let mut previous = None;
         for (i, view, decision) in replay.recent_observations(LIMIT) {
             if let Some(d) = decision {
@@ -127,7 +183,7 @@ impl History {
                     ),
                 );
             }
-            self.observe(previous, view, i as u64);
+            self.observe(previous, view, i as u64, window_start as u64);
             previous = Some(view);
         }
     }
@@ -146,13 +202,17 @@ impl History {
     }
 
     pub(super) fn seen(&self, id: ObjectId) -> Option<u64> {
-        self.seen.get(&id).map(|(_, at)| *at)
+        self.seen.get(&id.0).map(|(_, at)| *at)
     }
 
-    fn observe(&mut self, previous: Option<&View>, view: &View, at: u64) {
+    fn observe(&mut self, previous: Option<&View>, view: &View, at: u64, min_stamp: u64) {
         self.last = Some(at);
         let state = &view.state;
-        let mut visible = BTreeMap::new();
+        self.scratch.clear();
+        let needed = state.public_objects.len() + state.own_hand.len() + view.revealed_hand.len();
+        if self.scratch.capacity() < needed {
+            self.scratch.reserve(needed - self.scratch.capacity());
+        }
         for object in state
             .public_objects
             .iter()
@@ -161,12 +221,12 @@ impl History {
         {
             let since = self
                 .seen
-                .get(&object.id)
+                .get(&object.id.0)
                 .filter(|(zone, _)| *zone == object.zone)
-                .map_or(at, |(_, stamp)| *stamp);
-            visible.insert(object.id, (object.zone, since));
+                .map_or(at, |(_, stamp)| (*stamp).max(min_stamp));
+            self.scratch.insert(object.id.0, (object.zone, since));
         }
-        self.seen = visible;
+        std::mem::swap(&mut self.seen, &mut self.scratch);
         let step = |v: &View| v.turn.as_ref().map(|t| (t.number, t.active, t.step));
         if previous.is_none_or(|old| step(old) != step(view)) {
             let title = step(view).map_or_else(
@@ -322,6 +382,153 @@ impl Board<'_> {
                 ui.weak(format!("{title} · {}", player(actor)));
             }
             ui.weak(format!("{} waiting on the stack", self.view.stack.len()));
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use mtg_core::game::{Action, Game, Progress, Setup, SetupObject, TurnPrompt};
+    use mtg_replay::rules::{self, Case, Decision, Expected, Flow, Source};
+
+    fn multi_turn_replay(min_checkpoints: usize) -> Replay {
+        let defs = mtg_cards::turn_scenario_definitions();
+        let mut objects = Vec::new();
+        for i in 0..8 {
+            objects.push(SetupObject {
+                card: "Grizzly Bears".into(),
+                owner: if i % 2 == 0 { Player::One } else { Player::Two },
+                zone: Zone::Battlefield,
+            });
+            objects.push(SetupObject {
+                card: "Forest".into(),
+                owner: if i % 2 == 0 { Player::One } else { Player::Two },
+                zone: Zone::Battlefield,
+            });
+        }
+        for _ in 0..30 {
+            objects.push(SetupObject {
+                card: "Forest".into(),
+                owner: Player::One,
+                zone: Zone::Library,
+            });
+            objects.push(SetupObject {
+                card: "Forest".into(),
+                owner: Player::Two,
+                zone: Zone::Library,
+            });
+        }
+        let setup = Setup {
+            active: Player::One,
+            life: [20, 20],
+            objects,
+        };
+        let mut game = Game::with_turns(&defs, &setup).unwrap();
+        let mut decisions = Vec::with_capacity(min_checkpoints);
+        while decisions.len() < min_checkpoints {
+            let mut chosen = None;
+            for p in [Player::One, Player::Two] {
+                if let Ok(Some(tp)) = game.turn_prompt(p) {
+                    let action = match tp {
+                        TurnPrompt::Attackers(_) => {
+                            Action::DeclareAttackers { attackers: vec![] }
+                        }
+                        TurnPrompt::Blockers(_) => Action::DeclareBlockers { blocks: vec![] },
+                        TurnPrompt::Discard(d) => Action::Discard {
+                            cards: d.candidates[..d.count].to_vec(),
+                        },
+                        TurnPrompt::CombatDamage(_) => unreachable!(),
+                    };
+                    chosen = Some((p, action));
+                    break;
+                }
+            }
+            let (actor, action) = chosen.unwrap_or_else(|| {
+                for p in [Player::One, Player::Two] {
+                    if game.priority_prompt(p).is_ok() {
+                        return (p, Action::Pass);
+                    }
+                }
+                unreachable!()
+            });
+            game.act(actor, &action).unwrap();
+            decisions.push(Decision { actor, action });
+        }
+        let case = Case {
+            schema: 5,
+            flow: Flow::Turns,
+            name: "history_equivalence".into(),
+            source: Source {
+                engine: "test".into(),
+                revision: "0".into(),
+                file: "test".into(),
+                method: "test".into(),
+                license: "MIT".into(),
+            },
+            setup: Some(setup),
+            opening: None,
+            random_outcomes: vec![],
+            decisions,
+            assertions: vec![Expected {
+                checkpoint: 0,
+                life: [20, 20],
+                stack_size: 0,
+                progress: Progress::Active,
+                step: None,
+                creatures: None,
+                hand_sizes: None,
+                library_sizes: None,
+            }],
+        };
+        let rec = rules::execute(&case, &defs).unwrap();
+        Replay::game(rec, &defs).unwrap()
+    }
+
+    #[test]
+    fn incremental_forward_step_matches_full_rebuild_across_120_steps_and_seeks() {
+        let mut replay = multi_turn_replay(130);
+        let assert_eq_history = |inc: &History, full: &History, label: &str| {
+            assert_eq!(inc.scope, full.scope, "scope mismatch at {label}");
+            assert_eq!(inc.last, full.last, "last mismatch at {label}");
+            assert_eq!(
+                inc.truncated, full.truncated,
+                "truncated mismatch at {label}"
+            );
+            assert_eq!(inc.entries, full.entries, "entries mismatch at {label}");
+            assert_eq!(inc.seen, full.seen, "seen mismatch at {label}");
+        };
+
+        let mut inc = History::default();
+        for c in 0..replay.frame_count() {
+            replay.seek(c).unwrap();
+            let pos = replay.frame().position;
+            inc.rebuild(&replay, pos, Player::One);
+            let mut full = History::default();
+            full.rebuild(&replay, pos, Player::One);
+            assert_eq_history(&inc, &full, &format!("seq P1 checkpoint {c}"));
+        }
+
+        // Scope switches and backward/random seeks followed by +1 steps must also match.
+        let jumps = [
+            (Player::Two, 120),
+            (Player::Two, 121),
+            (Player::Two, 40),
+            (Player::Two, 41),
+            (Player::One, 95),
+            (Player::One, 96),
+            (Player::One, 97),
+            (Player::One, 0),
+            (Player::One, 1),
+        ];
+        for (viewer, c) in jumps {
+            replay.set_perspective(viewer);
+            replay.seek(c).unwrap();
+            let pos = replay.frame().position;
+            inc.rebuild(&replay, pos, viewer);
+            let mut full = History::default();
+            full.rebuild(&replay, pos, viewer);
+            assert_eq_history(&inc, &full, &format!("jump {viewer:?} checkpoint {c}"));
         }
     }
 }

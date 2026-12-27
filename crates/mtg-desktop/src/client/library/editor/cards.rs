@@ -1,7 +1,7 @@
 use super::{
     checks::Checks,
     search::Search,
-    view::{Group, Layout, PAGE, Sort, View},
+    view::{Group, Layout, OwnedProjection, PAGE, Sort, View},
 };
 use crate::{
     card_detail,
@@ -16,6 +16,16 @@ use std::sync::{
     mpsc::{Receiver, TryRecvError},
 };
 
+#[derive(Clone, Copy, PartialEq, Eq)]
+struct ProjectionKey {
+    doc_rev: u64,
+    sort: Sort,
+    group: Group,
+    expanded: bool,
+    index_ready: bool,
+    catalog_rev: u64,
+}
+
 #[derive(Default)]
 pub(super) struct Cards {
     history: History,
@@ -24,6 +34,9 @@ pub(super) struct Cards {
     index: Option<Arc<CardIndex>>,
     task: Option<Receiver<Arc<CardIndex>>>,
     view: View,
+    doc_rev: u64,
+    projections: [Option<(ProjectionKey, Arc<OwnedProjection>)>; 2],
+    totals_cache: Option<(u64, [u64; 2])>,
     scale: u16,
     pinned: Option<String>,
     reveal_pin: bool,
@@ -36,6 +49,21 @@ pub(super) struct Cards {
 struct Drag(Section, String);
 
 impl Cards {
+    pub fn doc_rev(&self) -> u64 {
+        self.doc_rev
+    }
+
+    pub fn totals(&mut self, doc: &DeckDocument) -> [u64; 2] {
+        if let Some((rev, totals)) = self.totals_cache
+            && rev == self.doc_rev
+        {
+            return totals;
+        }
+        let totals = doc.totals();
+        self.totals_cache = Some((self.doc_rev, totals));
+        totals
+    }
+
     pub fn escape(&mut self) -> bool {
         if !self.search.text.is_empty() {
             self.search.clear();
@@ -46,6 +74,7 @@ impl Cards {
 
     pub fn edit(&mut self, doc: &mut DeckDocument, edit: Edit) {
         self.error = self.history.edit(doc, edit).err().map(|e| e.to_string());
+        self.doc_rev = self.doc_rev.wrapping_add(1);
         self.view.page = [0; 2];
         if self.pinned.as_ref().is_some_and(|name| {
             !doc.deck.main.contains_key(name) && !doc.deck.sideboard.contains_key(name)
@@ -83,6 +112,7 @@ impl Cards {
             .clicked()
         {
             self.history.undo(doc);
+            self.doc_rev = self.doc_rev.wrapping_add(1);
             self.view.page = [0; 2];
             self.error = None;
             self.pinned = None;
@@ -92,7 +122,7 @@ impl Cards {
     pub fn show(&mut self, ui: &mut Ui, doc: &mut DeckDocument) {
         self.poll_index(ui);
         let mut action = None;
-        if let Some((section, name)) = self.checks.show(ui, doc) {
+        if let Some((section, name)) = self.checks.show(ui, doc, self.doc_rev) {
             self.jump = Some((section, name));
             self.search.destination = section;
         }
@@ -244,13 +274,33 @@ impl Cards {
         });
     }
 
-    fn section(&mut self, ui: &mut Ui, zone: Section, doc: &DeckDocument) -> Option<Edit> {
-        let projection = self.view.project(
+    fn projection(&mut self, zone: Section, doc: &DeckDocument) -> Arc<OwnedProjection> {
+        let key = ProjectionKey {
+            doc_rev: self.doc_rev,
+            sort: self.view.sort,
+            group: self.view.group,
+            expanded: self.view.expanded,
+            index_ready: self.index.is_some(),
+            catalog_rev: self.checks.catalog_rev(),
+        };
+        if let Some((cached_key, proj)) = &self.projections[zone as usize]
+            && *cached_key == key
+        {
+            return Arc::clone(proj);
+        }
+        let proj = Arc::new(self.view.project_owned(
             doc,
             zone,
             self.index.as_deref(),
             self.checks.catalog.as_ref(),
-        );
+        ));
+        self.projections[zone as usize] = Some((key, Arc::clone(&proj)));
+        proj
+    }
+
+    fn section(&mut self, ui: &mut Ui, zone: Section, doc: &DeckDocument) -> Option<Edit> {
+        let projection = self.projection(zone, doc);
+        let totals = self.totals(doc);
         let page = &mut self.view.page[zone as usize];
         let last = projection.len.saturating_sub(1) / PAGE;
         *page = (*page).min(last);
@@ -260,12 +310,7 @@ impl Cards {
             Color32::from_rgb(241, 203, 139)
         };
         let heading = ui.heading(
-            RichText::new(format!(
-                "{} · {}",
-                zone.title(),
-                doc.totals()[zone as usize]
-            ))
-            .color(accent),
+            RichText::new(format!("{} · {}", zone.title(), totals[zone as usize])).color(accent),
         );
         if let Some((section, name)) = &self.jump
             && *section == zone
@@ -274,7 +319,7 @@ impl Cards {
                 .groups
                 .iter()
                 .flat_map(|(_, rows)| rows)
-                .find(|r| r.name == name)
+                .find(|r| r.name == *name)
             {
                 *page = row.first / PAGE;
             } else {
@@ -305,20 +350,24 @@ impl Cards {
         if projection.len == 0 {
             ui.weak("No cards in this section.");
         }
+        let expanded = self.view.expanded;
         let mut action = None;
-        for (group, rows) in projection.groups {
-            let visible: Vec<_> = rows
-                .iter()
-                .flat_map(|r| {
-                    let len = if self.view.expanded {
-                        u64::from(r.count)
-                    } else {
-                        1
-                    };
-                    (start.max(r.first)..end.min(r.first + len))
-                        .map(move |cell| (r, cell - r.first))
-                })
-                .collect();
+        for (group, rows) in &projection.groups {
+            let row_len = |r: &super::view::OwnedRow| if expanded { u64::from(r.count) } else { 1 };
+            let first_idx = rows.partition_point(|r| r.first + row_len(r) <= start);
+            if first_idx >= rows.len() || rows[first_idx].first >= end {
+                continue;
+            }
+            let mut visible = Vec::with_capacity(PAGE as usize);
+            for r in &rows[first_idx..] {
+                if r.first >= end {
+                    break;
+                }
+                let len = row_len(r);
+                for cell in start.max(r.first)..end.min(r.first + len) {
+                    visible.push((r, cell - r.first));
+                }
+            }
             if visible.is_empty() {
                 continue;
             }
@@ -337,9 +386,9 @@ impl Cards {
                 ui.columns(columns, |cols| {
                     for (ui, &(row, copy)) in cols.iter_mut().zip(cells) {
                         let response = ui
-                            .push_id((zone, row.name, copy), |ui| {
+                            .push_id((zone, row.name.as_str(), copy), |ui| {
                                 if let Some(edit) =
-                                    self.row(ui, zone, doc, row.name, row.count, copy)
+                                    self.row(ui, zone, doc, &row.name, row.count, copy)
                                 {
                                     action = Some(edit);
                                 }
@@ -348,7 +397,7 @@ impl Cards {
                         if self
                             .jump
                             .as_ref()
-                            .is_some_and(|(z, n)| *z == zone && n == row.name)
+                            .is_some_and(|(z, n)| *z == zone && n == &row.name)
                         {
                             response.scroll_to_me_animation(
                                 Some(egui::Align::Center),

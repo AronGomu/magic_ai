@@ -1,7 +1,7 @@
 //! List, stack and gallery share exact counts and one bounded projection.
 use crate::deck_document::{CardIndex, CardInfo, DeckDocument, edits::Section};
 use mtg_cards::Catalog;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashMap};
 
 #[derive(Default, Debug, PartialEq, Eq, Clone, Copy)]
 pub(super) enum Layout {
@@ -108,14 +108,27 @@ impl Group {
     }
 }
 
+#[cfg(test)]
 pub(super) struct Row<'a> {
     pub name: &'a str,
     pub count: u32,
     pub first: u64,
 }
 
+#[cfg(test)]
 pub(super) struct Projection<'a> {
     pub groups: Vec<(String, Vec<Row<'a>>)>,
+    pub len: u64,
+}
+
+pub(super) struct OwnedRow {
+    pub name: String,
+    pub count: u32,
+    pub first: u64,
+}
+
+pub(super) struct OwnedProjection {
+    pub groups: Vec<(String, Vec<OwnedRow>)>,
     pub len: u64,
 }
 
@@ -131,6 +144,74 @@ pub(super) struct View {
 }
 
 impl View {
+    pub fn project_owned(
+        &self,
+        doc: &DeckDocument,
+        section: Section,
+        index: Option<&CardIndex>,
+        catalog: Option<&Catalog>,
+    ) -> OwnedProjection {
+        let mut groups = BTreeMap::<Header, Vec<OwnedRow>>::new();
+        for (name, &count) in section.rows(&doc.deck) {
+            let info = if self.group == Group::None {
+                None
+            } else {
+                index.and_then(|i| i.lookup(name, catalog).metadata)
+            };
+            groups
+                .entry(self.group.header(info))
+                .or_default()
+                .push(OwnedRow {
+                    name: name.clone(),
+                    count,
+                    first: 0,
+                });
+        }
+        let order_rank: Option<HashMap<&str, usize>> =
+            (self.sort == Sort::Custom && doc.order.len() > 64).then(|| {
+                let mut map = HashMap::with_capacity(doc.order.len());
+                for (i, k) in doc.order.iter().enumerate() {
+                    map.entry(k.as_str()).or_insert(i);
+                }
+                map
+            });
+        let mut len = 0u64;
+        let groups = groups
+            .into_iter()
+            .map(|(header, mut rows)| {
+                match self.sort {
+                    Sort::Name => (),
+                    Sort::Quantity => rows.sort_by_key(|r| std::cmp::Reverse(r.count)),
+                    Sort::Custom => {
+                        if let Some(rank) = &order_rank {
+                            rows.sort_by_key(|r| {
+                                rank.get(r.name.as_str()).copied().unwrap_or(usize::MAX)
+                            });
+                        } else {
+                            rows.sort_by_cached_key(|r| {
+                                doc.order
+                                    .iter()
+                                    .position(|k| k == &r.name)
+                                    .unwrap_or(usize::MAX)
+                            });
+                        }
+                    }
+                }
+                for row in &mut rows {
+                    row.first = len;
+                    len += if self.expanded {
+                        u64::from(row.count)
+                    } else {
+                        1
+                    };
+                }
+                (header.label(), rows)
+            })
+            .collect();
+        OwnedProjection { groups, len }
+    }
+
+    #[cfg(test)]
     pub fn project<'a>(
         &self,
         doc: &'a DeckDocument,
@@ -140,7 +221,11 @@ impl View {
     ) -> Projection<'a> {
         let mut groups = BTreeMap::<Header, Vec<_>>::new();
         for (name, &count) in section.rows(&doc.deck) {
-            let info = index.and_then(|i| i.lookup(name, catalog).metadata);
+            let info = if self.group == Group::None {
+                None
+            } else {
+                index.and_then(|i| i.lookup(name, catalog).metadata)
+            };
             groups
                 .entry(self.group.header(info))
                 .or_default()
@@ -150,6 +235,14 @@ impl View {
                     first: 0,
                 });
         }
+        let order_rank: Option<HashMap<&str, usize>> =
+            (self.sort == Sort::Custom && doc.order.len() > 64).then(|| {
+                let mut map = HashMap::with_capacity(doc.order.len());
+                for (i, k) in doc.order.iter().enumerate() {
+                    map.entry(k.as_str()).or_insert(i);
+                }
+                map
+            });
         let mut len = 0u64;
         let groups = groups
             .into_iter()
@@ -157,12 +250,18 @@ impl View {
                 match self.sort {
                     Sort::Name => (),
                     Sort::Quantity => rows.sort_by_key(|r| std::cmp::Reverse(r.count)),
-                    Sort::Custom => rows.sort_by_cached_key(|r| {
-                        doc.order
-                            .iter()
-                            .position(|k| k == r.name)
-                            .unwrap_or(usize::MAX)
-                    }),
+                    Sort::Custom => {
+                        if let Some(rank) = &order_rank {
+                            rows.sort_by_key(|r| rank.get(r.name).copied().unwrap_or(usize::MAX));
+                        } else {
+                            rows.sort_by_cached_key(|r| {
+                                doc.order
+                                    .iter()
+                                    .position(|k| k == r.name)
+                                    .unwrap_or(usize::MAX)
+                            });
+                        }
+                    }
                 }
                 for row in &mut rows {
                     row.first = len;
@@ -240,5 +339,33 @@ mod tests {
         }
         assert_eq!(doc.deck.text(), bytes);
         assert_eq!(doc.order, order);
+    }
+
+    #[test]
+    fn custom_sort_large_order_map_matches_linear_order_and_owned_projection() {
+        let mut doc = DeckDocument::new("Cube").unwrap();
+        for i in 0..120 {
+            let name = format!("Card {i:03}");
+            doc.deck.main.insert(name.clone(), (i % 4 + 1) as u32);
+            doc.order.push(name);
+        }
+        doc.order.reverse();
+        // Add a duplicate entry to confirm first-occurrence semantics.
+        doc.order.push("Card 119".into());
+
+        let view = View {
+            sort: Sort::Custom,
+            group: Group::None,
+            ..Default::default()
+        };
+        let borrowed = view.project(&doc, Section::Main, None, None);
+        let owned = view.project_owned(&doc, Section::Main, None, None);
+        assert_eq!(borrowed.len, 120);
+        assert_eq!(owned.len, 120);
+        let borrowed_names: Vec<&str> = borrowed.groups[0].1.iter().map(|r| r.name).collect();
+        let owned_names: Vec<&str> = owned.groups[0].1.iter().map(|r| r.name.as_str()).collect();
+        let expected: Vec<String> = (0..120).rev().map(|i| format!("Card {i:03}")).collect();
+        assert_eq!(borrowed_names, expected);
+        assert_eq!(owned_names, expected);
     }
 }

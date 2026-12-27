@@ -28,7 +28,7 @@ impl Board<'_> {
                 |active| active.types.contains(&kind),
             )
         };
-        if self.view.creatures.iter().any(|c| c.object == object.id) || has(CardType::Creature) {
+        if self.creatures.contains_key(&object.id.0) || has(CardType::Creature) {
             Group::Creatures
         } else if has(CardType::Land) {
             Group::Lands
@@ -196,9 +196,13 @@ impl Board<'_> {
             .id_salt(salt)
             .auto_shrink([false, true])
             .show(ui, |ui| {
+                let accesskit = ui
+                    .ctx()
+                    .accesskit_node_builder(ui.scope_id(), |_| ())
+                    .is_some();
                 ui.horizontal_top(|ui| {
                     for object in cards {
-                        let response = self.card(ui, object, state, defs);
+                        let response = self.card(ui, object, state, defs, accesskit);
                         if response.gained_focus() {
                             response
                                 .scroll_to_me_animation(None, egui::style::ScrollAnimation::none());
@@ -220,8 +224,54 @@ impl Board<'_> {
         object: &PublicObject,
         state: &mut BoardState,
         defs: &Definitions,
+        accesskit: bool,
     ) -> egui::Response {
-        let stats = self.view.creatures.iter().find(|c| c.object == object.id);
+        let height = ui.text_style_height(&egui::TextStyle::Button);
+        let in_hand = object.zone == Zone::Hand;
+        let squeezed = ui.clip_rect().height() < 4. * height;
+        let size = egui::vec2(
+            (height * 7.).clamp(112., 166.),
+            if squeezed {
+                height + 12.
+            } else if in_hand {
+                // Leave room for the hand label and count above the scrolling row.
+                let header =
+                    ui.text_style_height(&egui::TextStyle::Body) + ui.spacing().item_spacing.y;
+                (height * 4.4)
+                    .clamp(70., 94.)
+                    .min(ui.clip_rect().height() - header)
+            } else {
+                (height * 3.4).clamp(56., 78.)
+            },
+        );
+        let id = egui::Id::unique((
+            "board-card",
+            self.number,
+            self.view.state.actor.index(),
+            object.id.0,
+        ));
+        let selected = state.selected == Some(object.id);
+        let expected_rect = egui::Rect::from_min_size(ui.cursor().min, size);
+        // Skip text layout and painting for clipped off-screen cards in large lanes
+        // while keeping keyboard focusability and full AccessKit visibility.
+        if !accesskit && !selected && !ui.is_rect_visible(expected_rect) {
+            let response = ui
+                .allocate_ui_with_layout(size, Layout::top_down(Align::Min), |ui| {
+                    ui.scope_builder(egui::UiBuilder::new().scope_id(id), |ui| {
+                        ui.set_width(size.x);
+                        ui.allocate_exact_size(size, egui::Sense::click()).1
+                    })
+                    .inner
+                })
+                .inner;
+            if response.clicked() {
+                state.open(Drawer::Info(Detail::Card), response.id);
+                state.selected = Some(object.id);
+                ui.ctx().request_repaint();
+            }
+            return response;
+        }
+        let stats = self.creatures.get(&object.id.0).copied();
         let mut label = object.card.clone();
         if object.token {
             label.push_str("\nToken");
@@ -255,31 +305,6 @@ impl Board<'_> {
         if let Some(parent) = object.attached_to {
             label.push_str(&format!("\nAttached to #{}", parent.0));
         }
-        let height = ui.text_style_height(&egui::TextStyle::Button);
-        let in_hand = object.zone == Zone::Hand;
-        let squeezed = ui.clip_rect().height() < 4. * height;
-        let size = egui::vec2(
-            (height * 7.).clamp(112., 166.),
-            if squeezed {
-                height + 12.
-            } else if in_hand {
-                // Leave room for the hand label and count above the scrolling row.
-                let header =
-                    ui.text_style_height(&egui::TextStyle::Body) + ui.spacing().item_spacing.y;
-                (height * 4.4)
-                    .clamp(70., 94.)
-                    .min(ui.clip_rect().height() - header)
-            } else {
-                (height * 3.4).clamp(56., 78.)
-            },
-        );
-        let id = egui::Id::unique((
-            "board-card",
-            self.number,
-            self.view.state.actor.index(),
-            object.id.0,
-        ));
-        let selected = state.selected == Some(object.id);
         let accent = if object.tapped {
             MUTED
         } else if stats.is_some() {

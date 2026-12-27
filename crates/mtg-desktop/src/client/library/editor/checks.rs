@@ -13,7 +13,16 @@ pub(super) struct Checks {
     path: String,
     reading: Option<Receiver<Result<Catalog, String>>>,
     pub catalog: Option<Catalog>,
+    catalog_rev: u64,
+    cached: Option<CachedChecks>,
     error: Option<String>,
+}
+
+struct CachedChecks {
+    doc_rev: u64,
+    catalog_rev: u64,
+    issues: Vec<Issue>,
+    verdict: Option<Result<(), String>>,
 }
 
 #[derive(Debug)]
@@ -78,8 +87,14 @@ fn issues(doc: &DeckDocument, catalog: Option<&Catalog>) -> Vec<Issue> {
 }
 
 impl Checks {
+    pub fn catalog_rev(&self) -> u64 {
+        self.catalog_rev
+    }
+
     fn load(&mut self, ctx: egui::Context) {
         self.catalog = None;
+        self.catalog_rev = self.catalog_rev.wrapping_add(1);
+        self.cached = None;
         self.error = None;
         let path = self.path.clone();
         let (tx, rx) = mpsc::channel();
@@ -94,7 +109,12 @@ impl Checks {
         });
     }
 
-    pub fn show(&mut self, ui: &mut Ui, doc: &DeckDocument) -> Option<(Section, String)> {
+    pub fn show(
+        &mut self,
+        ui: &mut Ui,
+        doc: &DeckDocument,
+        doc_rev: u64,
+    ) -> Option<(Section, String)> {
         if let Some(rx) = &self.reading {
             let next = match rx.try_recv() {
                 Ok(data) => Some(data),
@@ -106,37 +126,58 @@ impl Checks {
             if let Some(data) = next {
                 self.reading = None;
                 match data {
-                    Ok(value) => self.catalog = Some(value),
+                    Ok(value) => {
+                        self.catalog = Some(value);
+                        self.catalog_rev = self.catalog_rev.wrapping_add(1);
+                        self.cached = None;
+                    }
                     Err(error) => self.error = Some(error),
                 }
             }
         }
-        let mut jump = None;
-        for issue in issues(doc, self.catalog.as_ref()) {
-            ui.horizontal_wrapped(|ui| {
-                ui.colored_label(Color32::GOLD, issue.text);
-                for (section, name) in issue.links {
-                    let label = format!("Show {} {name}", section.title())
-                        .trim_end()
-                        .to_owned();
-                    if ui.button(label).clicked() {
-                        jump = Some((section, name));
-                    }
-                }
+        let cache_hit = self
+            .cached
+            .as_ref()
+            .is_some_and(|c| c.doc_rev == doc_rev && c.catalog_rev == self.catalog_rev);
+        if !cache_hit {
+            let computed_issues = issues(doc, self.catalog.as_ref());
+            let verdict = self
+                .catalog
+                .as_ref()
+                .map(|cat| doc.deck.validate_for_play(cat).map(|_| ()).map_err(|e| e.to_string()));
+            self.cached = Some(CachedChecks {
+                doc_rev,
+                catalog_rev: self.catalog_rev,
+                issues: computed_issues,
+                verdict,
             });
         }
-        let verdict = self
-            .catalog
-            .as_ref()
-            .map(|cat| doc.deck.validate_for_play(cat));
-        let header = match &verdict {
+        let mut jump = None;
+        if let Some(cached) = &self.cached {
+            for issue in &cached.issues {
+                ui.horizontal_wrapped(|ui| {
+                    ui.colored_label(Color32::GOLD, &issue.text);
+                    for (section, name) in &issue.links {
+                        let label = format!("Show {} {name}", section.title())
+                            .trim_end()
+                            .to_owned();
+                        if ui.button(label).clicked() {
+                            jump = Some((*section, name.clone()));
+                        }
+                    }
+                });
+            }
+        }
+        let verdict = self.cached.as_ref().and_then(|c| c.verdict.as_ref());
+        let header = match verdict {
             _ if self.reading.is_some() => "Reading catalog…",
             _ if self.error.is_some() => "Catalog unavailable",
             None => "Check a local catalog",
             Some(_) if doc.unresolved.is_some() => "Pending import · checking previous list only",
-            Some(Ok(_)) => "Catalog checks passed · match review required",
+            Some(Ok(())) => "Catalog checks passed · match review required",
             Some(Err(_)) => "Catalog issues · expand for details",
         };
+        let verdict_error = verdict.and_then(|r| r.as_ref().err()).cloned();
         egui::CollapsingHeader::new(header)
             .id_salt("catalog-check")
             .show(ui, |ui| {
@@ -148,6 +189,8 @@ impl Checks {
                 ) {
                     self.reading = None;
                     self.catalog = None;
+                    self.catalog_rev = self.catalog_rev.wrapping_add(1);
+                    self.cached = None;
                     self.error = None;
                 }
                 let ready = !self.path.trim().is_empty() && self.reading.is_none();
@@ -157,8 +200,8 @@ impl Checks {
                 {
                     self.load(ui.ctx().clone());
                 }
-                if let Some(Err(e)) = verdict {
-                    ui.label(e.to_string());
+                if let Some(err) = &verdict_error {
+                    ui.label(err);
                 }
                 if let Some(err) = &self.error {
                     ui.colored_label(Color32::LIGHT_RED, err);
