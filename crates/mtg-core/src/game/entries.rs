@@ -588,7 +588,9 @@ fn detect_batch(
             ));
         }
         for source in s.state.objects.values().filter(|o| {
-            o.zone == Zone::Battlefield && continuous::printed_abilities(defs, &s.state, o.id)
+            o.zone == Zone::Battlefield
+                && defs.has_entry_watchers(&o.card)
+                && continuous::printed_abilities(defs, &s.state, o.id)
         }) {
             for watcher in defs.entry_watchers(&source.card) {
                 if (watcher.another && source.id == *id)

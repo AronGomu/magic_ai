@@ -12,6 +12,20 @@ pub struct AttachmentPrompt {
 pub type EquipPrompt = AttachmentPrompt;
 pub type FortifyPrompt = AttachmentPrompt;
 
+fn activation_target_with_source(
+    defs: &Definitions,
+    s: &Snapshot,
+    actor: Player,
+    source: ObjectId,
+    targeting_source: &targeting::Source,
+    target: ObjectId,
+    kind: Kind,
+) -> bool {
+    attachments::can_attach(defs, s, source, target, kind)
+        && s.state.objects[&target].controller == actor
+        && targeting::permits(defs, s, targeting_source, Target::Object(target))
+}
+
 fn activation_target(
     defs: &Definitions,
     s: &Snapshot,
@@ -20,17 +34,54 @@ fn activation_target(
     target: ObjectId,
     kind: Kind,
 ) -> bool {
-    attachments::can_attach(defs, s, source, target, kind)
-        && s.state.objects[&target].controller == actor
-        && targeting::permits(
-            defs,
-            s,
-            &targeting::Source::ability(defs, s, actor, source),
-            Target::Object(target),
-        )
+    let targeting_source = targeting::Source::ability(defs, s, actor, source);
+    activation_target_with_source(defs, s, actor, source, &targeting_source, target, kind)
 }
 
 impl Game<'_> {
+    pub(super) fn has_equip_target(&self, actor: Player, source: ObjectId, staged: bool) -> bool {
+        self.has_attachment_target(actor, source, Kind::Equipment, staged)
+    }
+
+    pub(super) fn has_fortify_target(&self, actor: Player, source: ObjectId, staged: bool) -> bool {
+        self.has_attachment_target(actor, source, Kind::Fortification, staged)
+    }
+
+    fn has_attachment_target(
+        &self,
+        actor: Player,
+        source: ObjectId,
+        kind: Kind,
+        staged: bool,
+    ) -> bool {
+        let Ok(cost) = activation_cost(self.definitions, &self.snapshot, actor, source, kind)
+        else {
+            return false;
+        };
+        let available = self.snapshot.mana[actor.index()];
+        if !staged && !can_pay(cost, &available) {
+            return false;
+        }
+        let targeting_source =
+            targeting::Source::ability(self.definitions, &self.snapshot, actor, source);
+        self.snapshot
+            .state
+            .objects
+            .values()
+            .filter(|o| o.zone == Zone::Battlefield && o.controller == actor)
+            .any(|o| {
+                activation_target_with_source(
+                    self.definitions,
+                    &self.snapshot,
+                    actor,
+                    source,
+                    &targeting_source,
+                    o.id,
+                    kind,
+                )
+            })
+    }
+
     pub fn equip_prompt(&self, actor: Player, source: ObjectId) -> Result<EquipPrompt, Error> {
         self.equip_prompt_for_payment(actor, source, false)
     }
@@ -70,6 +121,8 @@ impl Game<'_> {
         if !staged && !can_pay(cost, &available) {
             return Err(Error::Payment);
         }
+        let targeting_source =
+            targeting::Source::ability(self.definitions, &self.snapshot, actor, source);
         Ok(AttachmentPrompt {
             actor,
             source,
@@ -79,14 +132,16 @@ impl Game<'_> {
                 .snapshot
                 .state
                 .objects
-                .keys()
-                .copied()
+                .values()
+                .filter(|o| o.zone == Zone::Battlefield && o.controller == actor)
+                .map(|o| o.id)
                 .filter(|target| {
-                    activation_target(
+                    activation_target_with_source(
                         self.definitions,
                         &self.snapshot,
                         actor,
                         source,
+                        &targeting_source,
                         *target,
                         kind,
                     )

@@ -1020,6 +1020,25 @@ pub enum Progress {
     Winner(Player),
     Draw,
 }
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+struct SettledPassKey {
+    eval_stamp: continuous::EvalStamp,
+    active: Player,
+    life: [i32; 2],
+    failed_draw: [bool; 2],
+    has_turn: bool,
+    damage_hash: u64,
+    battle_protectors_hash: u64,
+}
+#[derive(Debug, Clone, Default)]
+struct SettledPassCache(Option<SettledPassKey>);
+impl PartialEq for SettledPassCache {
+    fn eq(&self, _: &Self) -> bool {
+        true
+    }
+}
+impl Eq for SettledPassCache {}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Snapshot {
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
@@ -1081,6 +1100,8 @@ pub struct Snapshot {
     mana_payment: Option<mana_payment::Funding>,
     #[serde(skip)]
     resolution_funding_probe: bool,
+    #[serde(skip)]
+    settled_pass: SettledPassCache,
     state: State,
     active: Player,
     mana: [[u16; 6]; 2],
@@ -1103,6 +1124,77 @@ pub struct Snapshot {
     failed_draw: [bool; 2],
     #[serde(default, skip_serializing_if = "Option::is_none")]
     legends: Option<legends::Pending>,
+}
+impl Snapshot {
+    fn compute_settled_pass_key(&self, defs: &Definitions) -> SettledPassKey {
+        const FNV_OFFSET: u64 = 0xcbf29ce484222325;
+        const FNV_PRIME: u64 = 0x100000001b3;
+        let mut damage_hash = FNV_OFFSET ^ (self.damage.len() as u64);
+        for (&id, &amount) in &self.damage {
+            damage_hash = (damage_hash ^ id.0).wrapping_mul(FNV_PRIME);
+            damage_hash = (damage_hash ^ u64::from(amount)).wrapping_mul(FNV_PRIME);
+        }
+        let mut battle_protectors_hash = FNV_OFFSET ^ (self.battle_protectors.len() as u64);
+        for (&id, &player) in &self.battle_protectors {
+            battle_protectors_hash = (battle_protectors_hash ^ id.0).wrapping_mul(FNV_PRIME);
+            battle_protectors_hash =
+                (battle_protectors_hash ^ (player.index() as u64)).wrapping_mul(FNV_PRIME);
+        }
+        SettledPassKey {
+            eval_stamp: self.state.eval_stamp(defs),
+            active: self.active,
+            life: self.state.life,
+            failed_draw: self.failed_draw,
+            has_turn: self.turn.is_some(),
+            damage_hash,
+            battle_protectors_hash,
+        }
+    }
+
+    pub(super) fn mark_settled_pass(&mut self, defs: &Definitions) {
+        self.settled_pass = SettledPassCache(Some(self.compute_settled_pass_key(defs)));
+    }
+
+    pub(super) fn clear_settled_pass(&mut self) {
+        self.settled_pass = SettledPassCache(None);
+    }
+
+    pub(super) fn maybe_mark_settled_pass(&mut self, defs: &Definitions) {
+        if self.progress == Progress::Active
+            && self.replacement.is_none()
+            && self.devour.is_none()
+            && self.legends.is_none()
+            && self.opening.is_none()
+            && self.resolving.is_none()
+            && self.waiting_triggers.is_empty()
+            && self.ordered_triggers.is_empty()
+            && self.next_trigger_batch.is_empty()
+            && self.deathtouch_damage.is_empty()
+            && self.departed_damage_sources.is_empty()
+            && self
+                .turn
+                .as_ref()
+                .is_none_or(|t| t.pending.is_none() && t.combat.attackers.is_empty() && t.combat.blockers.is_empty())
+        {
+            self.mark_settled_pass(defs);
+        } else {
+            self.clear_settled_pass();
+        }
+    }
+
+    pub(super) fn is_settled_for_first_pass(&self, defs: &Definitions) -> bool {
+        let Some(saved) = self.settled_pass.0 else {
+            return false;
+        };
+        self.deathtouch_damage.is_empty()
+            && self.departed_damage_sources.is_empty()
+            && self.next_trigger_batch.is_empty()
+            && self
+                .turn
+                .as_ref()
+                .is_none_or(|t| t.combat.attackers.is_empty() && t.combat.blockers.is_empty())
+            && saved == self.compute_settled_pass_key(defs)
+    }
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct View {
@@ -1895,6 +1987,7 @@ impl<'a> Game<'a> {
                 zone_decisions: Default::default(),
                 mana_payment: None,
                 resolution_funding_probe: false,
+                settled_pass: SettledPassCache(None),
                 state,
                 active: setup.active,
                 mana: [[0; 6]; 2],
@@ -1918,6 +2011,7 @@ impl<'a> Game<'a> {
         };
         siege::initialize_setup(game.definitions, &mut game.snapshot);
         state_based_actions(game.definitions, &mut game.snapshot)?;
+        game.snapshot.maybe_mark_settled_pass(game.definitions);
         Ok(game)
     }
     pub fn snapshot(&self) -> &Snapshot {
@@ -1941,6 +2035,20 @@ impl<'a> Game<'a> {
                 )
             })
             .collect();
+        let creatures = characteristics
+            .iter()
+            .filter_map(|(&id, value)| {
+                (value.zone == Zone::Battlefield)
+                    .then_some(value.stats)
+                    .flatten()
+                    .map(|(power, toughness)| CreatureState {
+                        object: id,
+                        power,
+                        toughness,
+                        damage: *self.snapshot.damage.get(&id).unwrap_or(&0),
+                    })
+            })
+            .collect();
         View {
             mana_flashback: self.snapshot.mana_flashback.clone(),
             attack_debuffs: self.snapshot.attack_debuffs.clone(),
@@ -1953,8 +2061,8 @@ impl<'a> Game<'a> {
             loyalty_used: self.snapshot.loyalty_used.clone(),
             battles: siege::visible(self.definitions, &self.snapshot),
             siege_cast: resolution::siege_prompt(self.definitions, &self.snapshot),
-            transformed_fronts: state.transformed_fronts.clone(),
-            adventure_fronts: state.adventure_fronts.clone(),
+            transformed_fronts: (*state.transformed_fronts).clone(),
+            adventure_fronts: (*state.adventure_fronts).clone(),
             targeting_restrictions,
             cast_colors_this_turn: self.snapshot.cast_colors_this_turn.clone(),
             uncounterable_players: countering::protected_players(self.definitions, &self.snapshot),
@@ -1978,22 +2086,7 @@ impl<'a> Game<'a> {
             mana: self.snapshot.mana,
             noncreature_spell_mana: self.snapshot.noncreature_spell_mana,
             stack: self.snapshot.stack.clone(),
-            creatures: self
-                .snapshot
-                .state
-                .objects
-                .keys()
-                .filter_map(|id| {
-                    creature_stats(self.definitions, &self.snapshot.state, *id).map(
-                        |(power, toughness)| CreatureState {
-                            object: *id,
-                            power,
-                            toughness,
-                            damage: *self.snapshot.damage.get(id).unwrap_or(&0),
-                        },
-                    )
-                })
-                .collect(),
+            creatures,
             progress: self.snapshot.progress.clone(),
             turn: self
                 .snapshot
@@ -2056,140 +2149,209 @@ impl<'a> Game<'a> {
             lands: vec![],
             land_faces: BTreeMap::new(),
         };
-        for (id, object) in &self.snapshot.state.objects {
-            if let Ok(face) =
-                turns::land_face_for_play(self.definitions, &self.snapshot, actor, object)
-            {
-                prompt.lands.push(*id);
-                if face != object.card {
-                    prompt.land_faces.insert(*id, face.into());
+        let has_exile_permissions = !self.snapshot.exile_play_permissions.is_empty()
+            || !self.snapshot.found_card_play_permissions.is_empty()
+            || !self.snapshot.adventure_permissions.is_empty();
+        for (&id, object) in self.snapshot.state.objects.iter() {
+            match object.zone {
+                Zone::Library | Zone::Stack => continue,
+                Zone::Battlefield => {
+                    if object.controller != actor {
+                        continue;
+                    }
+                    let def = &self.definitions[&object.card];
+                    if (self.definitions.sacrifice_ability(&object.card).is_some()
+                        || !self.definitions.sacrifice_abilities(&object.card).is_empty())
+                        && self
+                            .sacrifice_activation_prompt_for_payment(actor, id, staged)
+                            .is_ok()
+                    {
+                        prompt.sacrifice_ability_sources.push(id);
+                    }
+                    if matches!(def, Definition::Class { .. })
+                        && self
+                            .class_level_prompt_for_payment(actor, id, staged)
+                            .is_ok()
+                    {
+                        prompt.class_sources.push(id);
+                    }
+                    if matches!(def, Definition::Equipment { .. })
+                        && self.has_equip_target(actor, id, staged)
+                    {
+                        prompt.equip_sources.push(id);
+                    }
+                    if matches!(def, Definition::Fortification { .. })
+                        && self.has_fortify_target(actor, id, staged)
+                    {
+                        prompt.fortify_sources.push(id);
+                    }
+                    if matches!(def, Definition::Vehicle { .. })
+                        && let Ok(crew) = self.crew_prompt(actor, id)
+                        && crew.can_pay()
+                    {
+                        prompt
+                            .crew_sources
+                            .push(crew.source_option(self.definitions, &self.snapshot));
+                    }
+                    if !object.tapped
+                        && matches!(
+                            def,
+                            Definition::Artifact { .. }
+                                | Definition::VariableArtifact { .. }
+                                | Definition::Vehicle { .. }
+                                | Definition::Planeswalker { .. }
+                                | Definition::NonSiegeBattle { .. }
+                                | Definition::Siege { .. }
+                                | Definition::Enchantment { .. }
+                                | Definition::Class { .. }
+                                | Definition::Equipment { .. }
+                                | Definition::Fortification { .. }
+                        )
+                    {
+                        let face_def = self.snapshot.state.faces(object).definition(self.definitions);
+                        if matches!(
+                            face_def,
+                            Definition::Artifact {
+                                ability: Some(_),
+                                ..
+                            } | Definition::Vehicle {
+                                ability: Some(_),
+                                ..
+                            }
+                        ) && let Ok(activation) = self.artifact_activation_prompt(actor, id)
+                        {
+                            let has_targets = activation.has_targets();
+                            if activation.same_graveyard.is_some() {
+                                prompt.graveyard_exile_sources.push(GraveyardExileSource {
+                                    source: id,
+                                    has_targets,
+                                });
+                            } else if has_targets {
+                                prompt.artifact_ability_sources.push(id);
+                            }
+                        }
+                        if matches!(
+                            def,
+                            Definition::Artifact {
+                                ability: Some(ArtifactAbility::LinkedExile { .. }),
+                                ..
+                            }
+                        ) && let Ok(activation) =
+                            self.artifact_return_prompt_for_payment(actor, id, staged)
+                        {
+                            prompt.artifact_return_sources.push(ArtifactReturnSource {
+                                source: id,
+                                creature_count: activation.creatures.len(),
+                            });
+                        }
+                    }
+                    if !object.tapped
+                        && matches!(def, Definition::ActivatedLand { .. })
+                        && self.has_activation_target(actor, id)
+                    {
+                        prompt.targeted_ability_sources.push(id);
+                    }
+                    if !object.tapped && self.mana_prompt(actor, id).is_ok() {
+                        prompt.mana_sources.push(id);
+                    }
+                    if !object.tapped
+                        && self
+                            .snapshot
+                            .state
+                            .faces(object)
+                            .definition(self.definitions)
+                            .tap_ability()
+                            .is_some()
+                        && self
+                            .tap_ability_prompt_for_payment(actor, id, staged)
+                            .is_ok()
+                    {
+                        prompt.tap_ability_sources.push(id);
+                    }
+                    if matches!(def, Definition::FetchLand { .. } | Definition::BasicFetchLand)
+                        && lands::fetch_definition(self.definitions, &self.snapshot, actor, id)
+                            .is_ok()
+                    {
+                        prompt.fetch_sources.push(id);
+                    }
+                    continue;
                 }
-            }
-            if object.zone == Zone::Hand
-                && object.owner == actor
-                && self.definitions.channel_ability(&object.card).is_some()
-                && self.channel_prompt_for_payment(actor, *id, staged).is_ok()
-            {
-                prompt.channel_sources.push(*id);
-            }
-            if object.zone == Zone::Hand
-                && object.owner == actor
-                && self.definitions.ninjutsu_cost(&object.card).is_some()
-                && self.ninjutsu_prompt_for_payment(actor, *id, staged).is_ok()
-            {
-                prompt.ninjutsu_sources.push(*id);
-            }
-            if self
-                .sacrifice_activation_prompt_for_payment(actor, *id, staged)
-                .is_ok()
-            {
-                prompt.sacrifice_ability_sources.push(*id);
-            }
-            if self
-                .class_level_prompt_for_payment(actor, *id, staged)
-                .is_ok()
-            {
-                prompt.class_sources.push(*id);
-            }
-            if self
-                .equip_prompt_for_payment(actor, *id, staged)
-                .is_ok_and(|p| !p.targets.is_empty())
-            {
-                prompt.equip_sources.push(*id);
-            }
-            if matches!(
-                self.definitions[&object.card],
-                Definition::Fortification { .. }
-            ) && self
-                .fortify_prompt_for_payment(actor, *id, staged)
-                .is_ok_and(|p| !p.targets.is_empty())
-            {
-                prompt.fortify_sources.push(*id);
-            }
-            if matches!(self.definitions[&object.card], Definition::Vehicle { .. })
-                && let Ok(crew) = self.crew_prompt(actor, *id)
-                && crew.can_pay()
-            {
-                prompt
-                    .crew_sources
-                    .push(crew.source_option(self.definitions, &self.snapshot));
-            }
-            if matches!(
-                self.definitions[&object.card],
-                Definition::Artifact { .. }
-                    | Definition::VariableArtifact { .. }
-                    | Definition::Vehicle { .. }
-                    | Definition::Planeswalker { .. }
-                    | Definition::NonSiegeBattle { .. }
-                    | Definition::Siege { .. }
-                    | Definition::Enchantment { .. }
-                    | Definition::Class { .. }
-                    | Definition::Equipment { .. }
-                    | Definition::Fortification { .. }
-            ) {
-                if let Ok(activation) = self.artifact_activation_prompt(actor, *id) {
-                    let has_targets = activation.has_targets();
-                    if activation.same_graveyard.is_some() {
-                        prompt.graveyard_exile_sources.push(GraveyardExileSource {
-                            source: *id,
-                            has_targets,
+                Zone::Hand => {
+                    if object.owner != actor {
+                        continue;
+                    }
+                }
+                Zone::Graveyard => {
+                    if object.owner != actor || !object.is_card() {
+                        continue;
+                    }
+                    let def = &self.definitions[&object.card];
+                    let has_gy_cast = self.snapshot.mana_flashback.contains(&id)
+                        || self.definitions.has_flashback_sacrifice(&object.card)
+                        || matches!(
+                            def,
+                            Definition::AlternativeInstant {
+                                alternative: AlternativeCost::FlashbackSacrificeLand { .. },
+                                ..
+                            }
+                        )
+                        || def.static_abilities().is_some_and(|abilities| {
+                            abilities.contains(&StaticAbility::CastFromOwnGraveyard)
+                                || abilities
+                                    .iter()
+                                    .any(|a| matches!(a, StaticAbility::Escape { .. }))
                         });
-                    } else if has_targets {
-                        prompt.artifact_ability_sources.push(*id);
+                    if !has_gy_cast {
+                        continue;
                     }
                 }
-                if matches!(
-                    self.definitions[&object.card],
-                    Definition::Artifact {
-                        ability: Some(ArtifactAbility::LinkedExile { .. }),
-                        ..
+                Zone::Exile => {
+                    if !has_exile_permissions
+                        || !(permissions::has_play_origin(&self.snapshot, actor, object)
+                            || self.snapshot.adventure_permissions.get(&id) == Some(&actor))
+                    {
+                        continue;
                     }
-                ) && let Ok(activation) =
-                    self.artifact_return_prompt_for_payment(actor, *id, staged)
-                {
-                    prompt.artifact_return_sources.push(ArtifactReturnSource {
-                        source: *id,
-                        creature_count: activation.creatures.len(),
-                    });
-                }
-                if self
-                    .spell_cast_prompt_for_payment(actor, *id, staged)
-                    .is_ok()
-                {
-                    prompt.untargeted_spells.push(*id);
                 }
             }
-            if matches!(
-                self.definitions[&object.card],
-                Definition::ActivatedLand { .. }
-            ) && self
-                .activation_prompt(actor, *id)
-                .is_ok_and(|p| !p.targets.is_empty())
+            if object.zone != Zone::Graveyard
+                && let Ok(face) =
+                    turns::land_face_for_play(self.definitions, &self.snapshot, actor, object)
             {
-                prompt.targeted_ability_sources.push(*id);
+                prompt.lands.push(id);
+                if face != object.card {
+                    prompt.land_faces.insert(id, face.into());
+                }
             }
-            if self.mana_prompt(actor, *id).is_ok() {
-                prompt.mana_sources.push(*id);
-            }
-            if self
-                .snapshot
-                .state
-                .faces(object)
-                .definition(self.definitions)
-                .tap_ability()
-                .is_some()
-                && self
-                    .tap_ability_prompt_for_payment(actor, *id, staged)
-                    .is_ok()
-            {
-                prompt.tap_ability_sources.push(*id);
+            if object.zone == Zone::Hand {
+                if self.definitions.channel_ability(&object.card).is_some()
+                    && self.channel_prompt_for_payment(actor, id, staged).is_ok()
+                {
+                    prompt.channel_sources.push(id);
+                }
+                if self.definitions.ninjutsu_cost(&object.card).is_some()
+                    && self.ninjutsu_prompt_for_payment(actor, id, staged).is_ok()
+                {
+                    prompt.ninjutsu_sources.push(id);
+                }
             }
             match &self.definitions[&object.card] {
-                Definition::FetchLand { .. } | Definition::BasicFetchLand
-                    if lands::fetch_definition(self.definitions, &self.snapshot, actor, *id)
-                        .is_ok() =>
-                {
-                    prompt.fetch_sources.push(*id);
+                Definition::Artifact { .. }
+                | Definition::VariableArtifact { .. }
+                | Definition::Vehicle { .. }
+                | Definition::Planeswalker { .. }
+                | Definition::NonSiegeBattle { .. }
+                | Definition::Siege { .. }
+                | Definition::Enchantment { .. }
+                | Definition::Class { .. }
+                | Definition::Equipment { .. }
+                | Definition::Fortification { .. } => {
+                    if self
+                        .spell_cast_prompt_for_payment(actor, id, staged)
+                        .is_ok()
+                    {
+                        prompt.untargeted_spells.push(id);
+                    }
                 }
                 Definition::ReplicateSpell { .. }
                 | Definition::TargetedStormSpell { .. }
@@ -2201,62 +2363,58 @@ impl<'a> Game<'a> {
                 | Definition::TargetedKickerSpell { .. }
                 | Definition::GiftBounceSpell { .. }
                 | Definition::Aura { .. }
-                    if self
-                        .cast_prompt_in_window(actor, *id, staged)
-                        .is_ok_and(|p| p.has_targets()) =>
+                    if self.can_cast_targeted_in_window(actor, id, staged, false) =>
                 {
-                    prompt.spells.push(*id);
+                    prompt.spells.push(id);
                 }
                 Definition::DividedCreatureDamage { .. }
                     if self
-                        .divided_damage_prompt_in_window(actor, *id, staged)
+                        .divided_damage_prompt_in_window(actor, id, staged)
                         .is_ok() =>
                 {
-                    prompt.divided_damage_spells.push(*id);
+                    prompt.divided_damage_spells.push(id);
                 }
                 Definition::ModalSpell { .. } | Definition::ModalSpellWithCondition { .. }
                     if self
-                        .modal_prompt_in_window(actor, *id, staged)
+                        .modal_prompt_in_window(actor, id, staged)
                         .is_ok_and(|p| !p.modes.is_empty()) =>
                 {
-                    prompt.modal_spells.push(*id);
+                    prompt.modal_spells.push(id);
                 }
                 Definition::TieredSpell { .. }
-                    if self.tiered_prompt_in_window(actor, *id, staged).is_ok() =>
+                    if self.tiered_prompt_in_window(actor, id, staged).is_ok() =>
                 {
-                    prompt.tiered_spells.push(*id);
+                    prompt.tiered_spells.push(id);
                 }
                 Definition::SplitSpell { .. }
-                    if self.split_prompt_in_window(actor, *id, staged).is_ok() =>
+                    if self.split_prompt_in_window(actor, id, staged).is_ok() =>
                 {
-                    prompt.split_spells.push(*id);
+                    prompt.split_spells.push(id);
                 }
                 Definition::Creature { .. } => {
-                    if let Ok(cast) = self.creature_cast_prompt_for_payment(actor, *id, staged) {
-                        prompt.creature_spells.push(*id);
+                    if let Ok(cast) = self.creature_cast_prompt_for_payment(actor, id, staged) {
+                        prompt.creature_spells.push(id);
                         if object.zone == Zone::Graveyard && cast.escape.is_none() {
-                            prompt.graveyard_creature_casts.insert(*id);
+                            prompt.graveyard_creature_casts.insert(id);
                         }
                     }
                     if let Some(name) = self.definitions.adventure(&object.card) {
                         match self.definitions[name] {
                             Definition::Spell { .. }
                                 if self
-                                    .spell_cast_prompt_for_payment_in_window(actor, *id, staged)
+                                    .spell_cast_prompt_for_payment_in_window(actor, id, staged)
                                     .is_ok() =>
                             {
-                                prompt.untargeted_spells.push(*id);
+                                prompt.untargeted_spells.push(id);
                             }
                             Definition::Instant { .. } | Definition::TargetedSpell { .. }
-                                if self
-                                    .cast_prompt_in_window(actor, *id, staged)
-                                    .is_ok_and(|p| !p.targets.is_empty()) =>
+                                if self.can_cast_targeted_in_window(actor, id, staged, true) =>
                             {
-                                prompt.spells.push(*id);
+                                prompt.spells.push(id);
                             }
                             _ => continue,
                         }
-                        prompt.adventure_spells.insert(*id, name.to_owned());
+                        prompt.adventure_spells.insert(id, name.to_owned());
                     }
                 }
                 Definition::Spell { .. }
@@ -2265,10 +2423,10 @@ impl<'a> Game<'a> {
                 | Definition::VariableSpell { .. }
                 | Definition::SpellWithLifeCostX { .. }
                     if self
-                        .spell_cast_prompt_for_payment(actor, *id, staged)
+                        .spell_cast_prompt_for_payment(actor, id, staged)
                         .is_ok() =>
                 {
-                    prompt.untargeted_spells.push(*id);
+                    prompt.untargeted_spells.push(id);
                 }
                 _ => {}
             }
@@ -3878,12 +4036,12 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
         Effect::Fortify => matches!(target, Target::Object(id)
             if attachments::Kind::Fortification.recipient(definitions, s, id)),
         Effect::ChangeCharacteristics { target_type, .. } => {
-            matches!(target,Target::Object(id) if s.state.objects.get(&id).is_some_and(|o|o.zone==Zone::Battlefield && target_type.is_none_or(|t|continuous::types(definitions,&s.state,id).contains(&t))))
+            matches!(target,Target::Object(id) if s.state.objects.get(&id).is_some_and(|o|o.zone==Zone::Battlefield && target_type.is_none_or(|t|continuous::has_type(definitions,&s.state,id,t))))
         }
         Effect::GainControlOfPermanent { types, .. } => {
             matches!(target, Target::Object(id) if s.state.objects.get(&id)
                 .is_some_and(|o| o.zone == Zone::Battlefield)
-                && !types.is_disjoint(&continuous::types(definitions, &s.state, id)))
+                && continuous::has_any_type(definitions, &s.state, id, |t| types.contains(&t)))
         }
         Effect::TapArtifactOrCreatureAndStun { .. } => matches!(target, Target::Object(id)
             if damageable::is_type(definitions, &s.state, id, CardType::Artifact)
@@ -3894,7 +4052,7 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
         Effect::ReanimateCreatureAndLoseLife => matches!(target, Target::Object(id)
         if s.state.objects.get(&id).is_some_and(|object| {
             object.zone == Zone::Graveyard && object.is_card()
-                && continuous::types(definitions, &s.state, id).contains(&CardType::Creature)
+                && continuous::has_type(definitions, &s.state, id, CardType::Creature)
         })),
         Effect::ReturnOwnGraveyardCreatureToBattlefield { .. } => {
             matches!(target, Target::Object(_))
@@ -3926,7 +4084,8 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
         }
         Effect::ReturnLegendaryCreature => matches!(target, Target::Object(id)
             if creature_stats(definitions, &s.state, id).is_some()
-            && s.state.objects.get(&id).is_some_and(|o| continuous::current(definitions,&s.state,id).map(|v|v.supertypes.contains("Legendary")).unwrap_or_else(||definitions.is_legendary(&o.card)))),
+            && s.state.objects.contains_key(&id)
+            && continuous::is_legendary(definitions, &s.state, id)),
         Effect::GrantManaFlashback
         | Effect::ReturnGraveyardSpell
         | Effect::ReturnOwnGraveyardSpellWithMana { .. }
@@ -3950,7 +4109,7 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
             if damageable::is_type(definitions, &s.state, id, CardType::Creature)),
         Effect::DestroyCreatureNotOfColor { color, .. } => matches!(target, Target::Object(id)
             if damageable::is_type(definitions, &s.state, id, CardType::Creature)
-                && !continuous::colors(definitions, &s.state, id).contains(color)),
+                && !continuous::has_color(definitions, &s.state, id, *color)),
         // CR 700.12: any one of these current creature subtypes makes an outlaw.
         Effect::DestroyNonOutlawCreature => matches!(target, Target::Object(id)
             if characteristics::creature_subtypes(definitions, &s.state, id).is_some_and(|types|
@@ -3959,9 +4118,10 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
         Effect::DestroyColoredCreatureOrPlaneswalker { color, .. } => {
             matches!(target, Target::Object(id) if s.state.objects.get(&id).is_some_and(|object| {
                 object.zone == Zone::Battlefield
-                    && continuous::colors(definitions, &s.state, id).contains(color)
-                    && continuous::types(definitions, &s.state, id).iter().any(|kind|
-                        matches!(kind, CardType::Creature | CardType::Planeswalker))
+                    && continuous::has_color(definitions, &s.state, id, *color)
+                    && continuous::has_any_type(definitions, &s.state, id, |kind| {
+                        matches!(kind, CardType::Creature | CardType::Planeswalker)
+                    })
             }))
         }
         Effect::DestroyCreatureOrPlaneswalkerThenMaySearchBasicLandTapped => {
@@ -4015,7 +4175,7 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
                         .is_some_and(|(power, _)| power >= *minimum_power))
         }
         Effect::DestroyArtifact => {
-            matches!(target,Target::Object(id) if s.state.objects.get(&id).is_some_and(|o|o.zone==Zone::Battlefield && continuous::types(definitions,&s.state,o.id).contains(&CardType::Artifact)))
+            matches!(target,Target::Object(id) if s.state.objects.get(&id).is_some_and(|o|o.zone==Zone::Battlefield && continuous::has_type(definitions,&s.state,o.id,CardType::Artifact)))
         }
         Effect::DestroyArtifactOrEnchantmentAndGrantLife { .. }
         | Effect::DestroyOpponentArtifactOrEnchantment
@@ -4023,21 +4183,22 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
             if destruction::artifact_or_enchantment(definitions, &s.state, id)),
         Effect::DestroyCreatureOrEnchantment { .. } => matches!(target, Target::Object(id)
             if s.state.objects.get(&id).is_some_and(|o| o.zone == Zone::Battlefield)
-                && continuous::types(definitions, &s.state, id).iter().any(|t|
-                    matches!(t, CardType::Creature | CardType::Enchantment))),
+                && continuous::has_any_type(definitions, &s.state, id, |t| {
+                    matches!(t, CardType::Creature | CardType::Enchantment)
+                })),
         Effect::DestroyIfColor { .. } | Effect::DestroyPermanentOfColor { .. } => {
             matches!(target, Target::Object(id) if s.state.objects.get(&id).is_some_and(|o| {
                 o.zone == Zone::Battlefield
                     && match effect {
                         Effect::DestroyPermanentOfColor { color } => {
-                            continuous::colors(definitions, &s.state, id).contains(color)
+                            continuous::has_color(definitions, &s.state, id, *color)
                         }
                         _ => true,
                     }
             }))
         }
         Effect::CounterTriggeredOrColorless => {
-            matches!(target, Target::Object(id) if s.stack.iter().any(|item| item.object == id && (item.kind.is_triggered_ability() || (!item.kind.is_ability() && s.state.objects.get(&id).is_some_and(|o| continuous::colors(definitions,&s.state,o.id).is_empty())))))
+            matches!(target, Target::Object(id) if s.stack.iter().any(|item| item.object == id && (item.kind.is_triggered_ability() || (!item.kind.is_ability() && s.state.objects.get(&id).is_some_and(|o| continuous::is_colorless(definitions,&s.state,o.id))))))
         }
         Effect::CounterAbility => {
             matches!(target,Target::Object(id) if s.stack.iter().any(|item|item.object==id && item.kind.is_ability()))
@@ -4073,14 +4234,14 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
                             .is_some_and(|(power, toughness)| power <= *maximum || toughness <= *maximum)
                     }
                     Effect::CounterSpellOfColor { color } => {
-                        continuous::colors(definitions, &s.state, id).contains(color)
+                        continuous::has_color(definitions, &s.state, id, *color)
                     }
                     Effect::CounterInstantOrSorceryUnlessPay { .. } => {
                         characteristics::is_instant_or_sorcery(definitions, &s.state, id)
                     }
                     Effect::CounterNoncreatureAndExile | Effect::CounterNoncreatureUnlessPay { .. } => {
                         s.state.objects.contains_key(&id)
-                            && !continuous::types(definitions, &s.state, id).contains(&CardType::Creature)
+                            && !continuous::has_type(definitions, &s.state, id, CardType::Creature)
                     }
                     _ => true,
                 })

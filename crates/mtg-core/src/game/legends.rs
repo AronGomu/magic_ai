@@ -43,16 +43,10 @@ fn groups(defs: &Definitions, s: &Snapshot) -> Vec<LegendPrompt> {
         for object in s.state.objects.values().filter(|o| {
             o.zone == Zone::Battlefield
                 && o.controller == actor
-                && continuous::current(defs, &s.state, o.id)
-                    .map(|v| v.supertypes.contains("Legendary"))
-                    .unwrap_or_else(|| defs.is_legendary(&o.card))
+                && continuous::is_legendary(defs, &s.state, o.id)
         }) {
             names
-                .entry(
-                    continuous::current(defs, &s.state, object.id)
-                        .map(|v| v.name)
-                        .unwrap_or_else(|| object.card.clone()),
-                )
+                .entry(continuous::object_name(defs, &s.state, object.id))
                 .or_default()
                 .push(object.id);
         }

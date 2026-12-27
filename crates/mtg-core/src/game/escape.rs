@@ -83,9 +83,7 @@ fn candidates(
     source: ObjectId,
     minimum_card_types: usize,
 ) -> Result<EscapePrompt, Error> {
-    let current = continuous::active(defs, state)
-        .then(|| continuous::evaluate_state(defs, state))
-        .transpose()?;
+    let current = continuous::evaluated_arc(defs, state)?;
     Ok(EscapePrompt {
         minimum_card_types,
         candidates: characteristics::graveyard_cards(state, Some(actor))

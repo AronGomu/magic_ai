@@ -137,15 +137,36 @@ pub(super) fn prompt(
     if object.zone != Zone::Battlefield || object.controller != actor || object.tapped {
         return Err(Error::IllegalObject);
     }
-    let current = prohibitions::check_activation(defs, s, object)?;
+    let summary = continuous::summary(defs, &s.state);
     let definition = s.state.faces(object).definition(defs);
-    let ability = current_ability(definition, current.as_ref()).ok_or(Error::IllegalObject)?;
+    let (ability, has_printed, is_land) = if summary.active {
+        continuous::with_current(defs, &s.state, source, |value| {
+            (
+                current_ability(definition, Some(value)),
+                value.abilities.contains("printed"),
+                value.types.contains(&CardType::Land),
+            )
+        })
+        .unwrap_or_else(|| {
+            (
+                current_ability(definition, None),
+                true,
+                definition.has_card_type(CardType::Land),
+            )
+        })
+    } else {
+        (
+            definition.mana_ability(),
+            true,
+            definition.has_card_type(CardType::Land),
+        )
+    };
+    let ability = ability.ok_or(Error::IllegalObject)?;
+    prohibitions::check_activation_no_clone(defs, s, object)?;
     if ability.amount == 0 || !continuous::tap_ready(defs, s, source) {
         return Err(Error::IllegalObject);
     }
-    if current
-        .as_ref()
-        .is_none_or(|value| value.abilities.contains("printed"))
+    if has_printed
         && let Some(minimum) = definition
             .static_abilities()
             .into_iter()
@@ -159,9 +180,7 @@ pub(super) fn prompt(
             .objects
             .values()
             .filter(|object| object.zone == Zone::Battlefield && object.controller == actor)
-            .filter(|object| {
-                continuous::types(defs, &s.state, object.id).contains(&CardType::Artifact)
-            })
+            .filter(|object| continuous::has_type(defs, &s.state, object.id, CardType::Artifact))
             .take(minimum)
             .count()
             < minimum
@@ -175,10 +194,8 @@ pub(super) fn prompt(
     // production (CR 106.12b); the tap, sacrifice and damage still happen.
     let (choices, amount) = if ability.amount >= 2
         && !ability.choices.is_empty()
-        && current.as_ref().map_or_else(
-            || definition.card_types().contains(&CardType::Land),
-            |value| value.types.contains(&CardType::Land),
-        )
+        && is_land
+        && summary.any_replace_multiple_land_mana
         && continuous::battlefield_static_abilities(defs, &s.state)
             .any(|(_, _, ability)| ability == StaticAbility::ReplaceMultipleLandManaWithColorless)
     {
@@ -219,7 +236,7 @@ pub(super) fn activate(
     if !p.choices.contains(&mana) {
         return Err(Error::Choice);
     }
-    s.state.objects.get_mut(&source).unwrap().tapped = true;
+    s.state.set_tapped(source, true);
     let damage_source =
         (p.damage_controller > 0).then(|| prevention::Source::object(defs, s, source));
     if p.cost == ManaActivationCost::TapSacrifice {

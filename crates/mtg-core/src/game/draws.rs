@@ -168,7 +168,9 @@ pub(super) fn card_drawn(
     };
     let mut detected = vec![];
     for source in s.state.objects.values().filter(|o| {
-        o.zone == Zone::Battlefield && continuous::printed_abilities(defs, &s.state, o.id)
+        o.zone == Zone::Battlefield
+            && defs.has_draw_watchers(&o.card)
+            && continuous::printed_abilities(defs, &s.state, o.id)
     }) {
         for watcher in defs.draw_watchers(&source.card) {
             if watcher.player.matches(player, source.controller)

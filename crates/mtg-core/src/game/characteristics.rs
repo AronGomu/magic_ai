@@ -324,6 +324,77 @@ impl Definition {
     pub fn card_types(&self) -> BTreeSet<CardType> {
         card_types(self)
     }
+    pub(super) fn has_card_type(&self, kind: CardType) -> bool {
+        self.has_any_card_type(|t| t == kind)
+    }
+    pub(super) fn has_any_card_type(&self, predicate: impl Fn(CardType) -> bool) -> bool {
+        match self {
+            Self::Planeswalker { .. } | Self::PlaneswalkerBackFace { .. } => {
+                predicate(CardType::Planeswalker)
+            }
+            Self::NonSiegeBattle { .. } | Self::Siege { .. } => predicate(CardType::Battle),
+            Self::Class { .. } | Self::Aura { .. } | Self::Enchantment { .. } => {
+                predicate(CardType::Enchantment)
+            }
+            Self::Equipment { .. }
+            | Self::Fortification { .. }
+            | Self::TokenArtifact { .. }
+            | Self::Artifact { .. }
+            | Self::VariableArtifact { .. }
+            | Self::Vehicle { .. } => predicate(CardType::Artifact),
+            Self::BasicLand { .. }
+            | Self::ManaLand { .. }
+            | Self::TappedManaLand { .. }
+            | Self::ModalLandFace { .. }
+            | Self::UtilityLand { .. }
+            | Self::TypedLand { .. }
+            | Self::TriggeredLand { .. }
+            | Self::FetchLand { .. }
+            | Self::BasicFetchLand
+            | Self::ActivatedLand { .. } => predicate(CardType::Land),
+            Self::ArtifactLand { .. } => {
+                predicate(CardType::Artifact) || predicate(CardType::Land)
+            }
+            Self::CreatureLand { .. } => {
+                predicate(CardType::Creature) || predicate(CardType::Land)
+            }
+            Self::Instant { .. } | Self::AlternativeInstant { .. } => {
+                predicate(CardType::Instant)
+            }
+            Self::ReplicateSpell { timing, .. }
+            | Self::DividedCreatureDamage { timing, .. }
+            | Self::Spell { timing, .. }
+            | Self::StormSpell { timing, .. }
+            | Self::AlternativeSpell { timing, .. }
+            | Self::VariableSpell { timing, .. }
+            | Self::SpellWithLifeCostX { timing, .. }
+            | Self::TieredSpell { timing, .. }
+            | Self::SplitSpellHalf { timing, .. }
+            | Self::TargetedSpell { timing, .. }
+            | Self::TargetedSpellWithAlternative { timing, .. }
+            | Self::TargetedSpellWithDiscardOrLife { timing, .. }
+            | Self::TargetedKickerSpell { timing, .. }
+            | Self::GiftBounceSpell { timing, .. }
+            | Self::TargetedStormSpell { timing, .. }
+            | Self::ModalSpell { timing, .. }
+            | Self::ModalSpellWithCondition { timing, .. } => predicate(timing.card_type()),
+            Self::SplitSpell { types, .. } => types.iter().copied().any(predicate),
+            Self::TokenCreature {
+                additional_types, ..
+            }
+            | Self::Creature {
+                additional_types, ..
+            } => {
+                predicate(CardType::Creature) || additional_types.iter().copied().any(predicate)
+            }
+            Self::CreatureBackFace { .. } | Self::CreatureFixture { .. } => {
+                predicate(CardType::Creature)
+            }
+            Self::GraveyardFixture { types } | Self::CardFixture { types } => {
+                types.iter().copied().any(predicate)
+            }
+        }
+    }
     pub fn is_token(&self) -> bool {
         matches!(
             self,
@@ -497,14 +568,21 @@ pub(super) fn graveyard_types(
     state: &State,
     owner: Option<Player>,
 ) -> BTreeSet<CardType> {
+    if let Some(values) = continuous::evaluated_arc(defs, state)
+        .expect("validated persisted continuous effects")
+    {
+        return graveyard_cards(state, owner)
+            .flat_map(|o| values[&o.id].types.iter().copied())
+            .collect();
+    }
     graveyard_cards(state, owner)
-        .flat_map(|o| continuous::types(defs, state, o.id))
+        .flat_map(|o| state.faces(o).definition(defs).card_types())
         .collect()
 }
 pub(super) fn is_instant_or_sorcery(defs: &Definitions, state: &State, id: ObjectId) -> bool {
-    continuous::types(defs, state, id)
-        .iter()
-        .any(|kind| matches!(kind, CardType::Instant | CardType::Sorcery))
+    continuous::has_any_type(defs, state, id, |kind| {
+        matches!(kind, CardType::Instant | CardType::Sorcery)
+    })
 }
 fn modifier<'a>(
     defs: &'a Definitions,
@@ -533,10 +611,14 @@ pub(super) fn creature_stats(
     if object.zone != Zone::Battlefield {
         return None;
     }
-    if let Some(value) = continuous::current(defs, state, id) {
-        return (value.zone == Zone::Battlefield && value.types.contains(&CardType::Creature))
-            .then_some(value.stats)
-            .flatten();
+    let summary = continuous::summary(defs, state);
+    if summary.active {
+        return continuous::with_current(defs, state, id, |value| {
+            (value.zone == Zone::Battlefield && value.types.contains(&CardType::Creature))
+                .then_some(value.stats)
+                .flatten()
+        })
+        .flatten();
     }
 
     let def = state.faces(object).definition(defs);
@@ -553,22 +635,24 @@ pub(super) fn creature_stats(
     let counter_modifier = object.stat_counter_modifier();
     power += counter_modifier;
     toughness += counter_modifier;
-    for equipment in state
-        .objects
-        .values()
-        .filter(|o| o.zone == Zone::Battlefield && o.attached_to == Some(id))
-    {
-        if let Definition::Equipment {
-            power: p,
-            toughness: t,
-            ..
-        } = *state.faces(equipment).definition(defs)
+    if summary.any_attached_equipment {
+        for equipment in state
+            .objects
+            .values()
+            .filter(|o| o.zone == Zone::Battlefield && o.attached_to == Some(id))
         {
-            power += i32::from(p);
-            toughness += i32::from(t);
+            if let Definition::Equipment {
+                power: p,
+                toughness: t,
+                ..
+            } = *state.faces(equipment).definition(defs)
+            {
+                power += i32::from(p);
+                toughness += i32::from(t);
+            }
         }
     }
-    if defs.has_controller_anthems() {
+    if summary.any_controller_anthem {
         for source in state.objects.values().filter(|source| {
             source.zone == Zone::Battlefield && source.controller == object.controller
         }) {
@@ -615,13 +699,15 @@ pub(super) fn creature_spell_stats(
         .objects
         .get(&id)
         .filter(|object| object.zone == Zone::Stack)?;
-    if let Some(value) = continuous::current(defs, state, id) {
-        return value
+    if let Some(stats) = continuous::with_current(defs, state, id, |value| {
+        value
             .stats
-            .filter(|_| value.types.contains(&CardType::Creature));
+            .filter(|_| value.types.contains(&CardType::Creature))
+    }) {
+        return stats;
     }
     let def = state.faces(object).definition(defs);
-    if !def.card_types().contains(&CardType::Creature) {
+    if !def.has_card_type(CardType::Creature) {
         return None;
     }
     printed_stats(defs, state, object, def)
@@ -641,18 +727,16 @@ pub(super) fn creature_subtypes(
     if object.zone != Zone::Battlefield {
         return None;
     }
-    if let Some(value) = continuous::current(defs, state, id) {
-        return value
+    if let Some(subtypes) = continuous::with_current(defs, state, id, |value| {
+        value
             .types
             .contains(&CardType::Creature)
-            .then_some(value.subtypes);
+            .then(|| value.subtypes.clone())
+    }) {
+        return subtypes;
     }
     let face = state.faces(object);
-    if !face
-        .definition(defs)
-        .card_types()
-        .contains(&CardType::Creature)
-    {
+    if !face.definition(defs).has_card_type(CardType::Creature) {
         return None;
     }
     let mut types = defs.creature_subtypes(face.effective);
@@ -666,11 +750,15 @@ pub(super) fn has_keyword(
     id: ObjectId,
     keyword: Keyword,
 ) -> bool {
-    if let Some(value) = continuous::current(defs, state, id) {
-        return value.zone == Zone::Battlefield
-            && (matches!(keyword, Keyword::Indestructible | Keyword::Hexproof)
-                || value.types.contains(&CardType::Creature))
-            && value.abilities.contains(&format!("{keyword:?}"));
+    let summary = continuous::summary(defs, state);
+    if summary.active {
+        return continuous::with_current(defs, state, id, |value| {
+            value.zone == Zone::Battlefield
+                && (matches!(keyword, Keyword::Indestructible | Keyword::Hexproof)
+                    || value.types.contains(&CardType::Creature))
+                && value.abilities.contains(keyword.as_str())
+        })
+        .unwrap_or(false);
     }
     let Some(object) = state
         .objects
@@ -691,14 +779,15 @@ pub(super) fn has_keyword(
     };
     keywords.contains(&keyword)
         || modifier(defs, state, id).is_some_and(|effect| effect.keywords.contains(&keyword))
-        || state.objects.values().any(|equipment| {
-            equipment.zone == Zone::Battlefield
-                && equipment.attached_to == Some(id)
-                && matches!(
-                    state.faces(equipment).definition(defs),
-                    Definition::Equipment { keywords, .. } if keywords.contains(&keyword)
-                )
-        })
+        || (summary.any_attached_equipment
+            && state.objects.values().any(|equipment| {
+                equipment.zone == Zone::Battlefield
+                    && equipment.attached_to == Some(id)
+                    && matches!(
+                        state.faces(equipment).definition(defs),
+                        Definition::Equipment { keywords, .. } if keywords.contains(&keyword)
+                    )
+            }))
 }
 pub(super) fn must_attack(defs: &Definitions, state: &State, id: ObjectId) -> bool {
     continuous::printed_abilities(defs, state, id)

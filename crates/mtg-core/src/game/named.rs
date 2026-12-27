@@ -74,6 +74,9 @@ fn active_rules<'a>(
 }
 
 pub(super) fn restrictions(defs: &Definitions, s: &Snapshot) -> Vec<NamedCardRestriction> {
+    if !continuous::summary(defs, &s.state).any_named_card_rules {
+        return Vec::new();
+    }
     active_rules(defs, s)
         .map(
             |(source, name, spell_tax, disable_nonmana)| NamedCardRestriction {
@@ -100,8 +103,9 @@ pub fn nonmana_activation_restricted(name: &str, rules: &[NamedCardRestriction])
 }
 
 pub(super) fn blocks_nonmana_activation(defs: &Definitions, s: &Snapshot, name: &str) -> bool {
-    active_rules(defs, s)
-        .any(|(_, chosen, _, disable)| disable && defs.names(name).any(|name| name == chosen))
+    continuous::summary(defs, &s.state).any_named_card_rules
+        && active_rules(defs, s)
+            .any(|(_, chosen, _, disable)| disable && defs.names(name).any(|name| name == chosen))
 }
 
 #[cfg(test)]

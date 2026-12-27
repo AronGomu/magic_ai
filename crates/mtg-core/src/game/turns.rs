@@ -437,6 +437,7 @@ impl Game<'_> {
             combat: Combat::default(),
             pending: None,
         });
+        game.snapshot.mark_settled_pass(definitions);
         Ok(game)
     }
     /// Controlled setup at the beginning of the first turn, before its upkeep.
@@ -447,6 +448,7 @@ impl Game<'_> {
         outcomes: &[u64],
     ) -> Result<Game<'a>, Error> {
         let mut game = Self::with_turns(definitions, setup)?;
+        game.snapshot.clear_settled_pass();
         game.snapshot.game_random = Some(crate::RandomTape::new(outcomes.to_vec()));
         start_upkeep_or_draw(definitions, &mut game.snapshot)?;
         Ok(game)
@@ -681,8 +683,7 @@ pub(super) fn creature_timing(
 ) -> Result<(), Error> {
     if permissions::sorcery_timing(s, actor, id)
         || s.turn.is_some()
-            && continuous::current(defs, &s.state, id)
-                .map(|v| v.abilities.contains("Flash"))
+            && continuous::with_current(defs, &s.state, id, |v| v.abilities.contains("Flash"))
                 .unwrap_or_else(|| definition.has_flash())
     {
         Ok(())
@@ -1010,18 +1011,19 @@ fn finish_cleanup(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                 .map(|o| o.id),
         );
     }
-    let turn = s.turn.as_mut().unwrap();
-    for object in s
+    let controlled: Vec<ObjectId> = s
         .state
         .objects
-        .values_mut()
+        .values()
         .filter(|o| o.zone == Zone::Battlefield && o.controller == s.active)
-    {
-        if !locked.contains(&object.id) {
-            object.untap();
+        .map(|o| o.id)
+        .collect();
+    for id in controlled {
+        if !locked.contains(&id) {
+            s.state.untap_object(id);
         }
-        turn.ready.insert(object.id);
-        s.tap_unready.remove(&object.id);
+        s.turn.as_mut().unwrap().ready.insert(id);
+        s.tap_unready.remove(&id);
     }
     start_upkeep_or_draw(defs, s)?;
     if changed_characteristics {

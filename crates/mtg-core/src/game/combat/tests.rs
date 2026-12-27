@@ -566,3 +566,152 @@ fn optional_mill_binds_positive_damage_after_prevention() {
         }
     }
 }
+
+#[test]
+fn block_prompt_preserves_deterministic_order_with_evasion_protections_and_continuous_effects() {
+    let mk_creature = |cost: ManaCost, keywords: &[Keyword], statics: &[StaticAbility]| {
+        Definition::Creature {
+            additional_types: Default::default(),
+            cost,
+            stats: Stats::Fixed {
+                power: 2,
+                toughness: 2,
+            },
+            keywords: keywords.iter().copied().collect(),
+            abilities: CreatureAbilities {
+                static_abilities: statics.iter().cloned().collect(),
+                ..Default::default()
+            },
+        }
+    };
+    let red = ManaCost {
+        required: [0, 0, 0, 1, 0, 0],
+        ..Default::default()
+    };
+    let blue = ManaCost {
+        required: [0, 1, 0, 0, 0, 0],
+        ..Default::default()
+    };
+    let mut defs = Definitions::from([
+        ("menace_flyer".into(), mk_creature(red.clone(), &[Keyword::Menace, Keyword::Flying], &[])),
+        ("prot_red".into(), mk_creature(blue.clone(), &[], &[])),
+        ("shadow_att".into(), mk_creature(ManaCost::default(), &[Keyword::Shadow], &[])),
+        ("red_reach".into(), mk_creature(red.clone(), &[Keyword::Reach], &[])),
+        ("blue_flyer".into(), mk_creature(blue.clone(), &[Keyword::Flying], &[])),
+        ("only_flyers".into(), mk_creature(blue.clone(), &[], &[StaticAbility::BlocksOnlyFlying])),
+        ("cant_block".into(), mk_creature(blue.clone(), &[Keyword::Reach], &[StaticAbility::CantBlock])),
+        ("shadow_blk".into(), mk_creature(ManaCost::default(), &[Keyword::Shadow], &[])),
+        ("plain_blk".into(), mk_creature(ManaCost::default(), &[], &[])),
+        (
+            "erase_all".into(),
+            Definition::Enchantment {
+                cost: ManaCost::default(),
+                static_abilities: Default::default(),
+                enter_triggers: vec![],
+                cast_triggers: vec![],
+            },
+        ),
+    ]);
+    defs.set_targeting_restrictions(
+        "prot_red",
+        vec![TargetingRestriction::ProtectionFromColors([Color::Red].into())],
+    )
+    .unwrap();
+    defs.set_continuous_effects(
+        "erase_all",
+        vec![continuous::StaticEffect {
+            selection: continuous::Selection::Matching {
+                zone: Zone::Battlefield,
+                card_type: Some(CardType::Creature),
+                color: None,
+                controller: None,
+            },
+            changes: vec![layers::Change::RemoveAbilities],
+        }],
+    )
+    .unwrap();
+
+    let mut g = Game::with_turns(
+        &defs,
+        &Setup {
+            active: A,
+            life: [20, 20],
+            objects: vec![
+                // Attackers (IDs 1, 2, 3)
+                SetupObject { card: "menace_flyer".into(), owner: A, zone: Zone::Battlefield },
+                SetupObject { card: "prot_red".into(), owner: A, zone: Zone::Battlefield },
+                SetupObject { card: "shadow_att".into(), owner: A, zone: Zone::Battlefield },
+                // Blockers (IDs 4..=9)
+                SetupObject { card: "red_reach".into(), owner: B, zone: Zone::Battlefield },
+                SetupObject { card: "blue_flyer".into(), owner: B, zone: Zone::Battlefield },
+                SetupObject { card: "only_flyers".into(), owner: B, zone: Zone::Battlefield },
+                SetupObject { card: "cant_block".into(), owner: B, zone: Zone::Battlefield },
+                SetupObject { card: "shadow_blk".into(), owner: B, zone: Zone::Battlefield },
+                SetupObject { card: "plain_blk".into(), owner: B, zone: Zone::Battlefield },
+            ],
+        },
+    )
+    .unwrap();
+    // Tap plain_blk? No, keep untapped to verify ordinary blocking.
+    g.snapshot.turn.as_mut().unwrap().step = Step::DeclareAttackers;
+    g.snapshot.turn.as_mut().unwrap().pending = Some(Pending::Attackers);
+    declare_attackers(&defs, &mut g.snapshot, &[ObjectId(1), ObjectId(2), ObjectId(3)]).unwrap();
+    g.snapshot.turn.as_mut().unwrap().step = Step::DeclareBlockers;
+    g.snapshot.turn.as_mut().unwrap().pending = Some(Pending::Blockers);
+
+    let prompt = block_prompt(&defs, &g.snapshot);
+    assert_eq!(prompt.menace_attackers, vec![ObjectId(1)]);
+    // Exact order: grouped by attacker ascending (1, 2, 3), then blocker ascending!
+    // Attacker 1 (menace_flyer): red_reach (4) + blue_flyer (5). (only_flyers (6) lacks flying/reach; cant_block (7) can't block; shadow_blk (8) has shadow; plain_blk (9) lacks flying/reach)
+    // Attacker 2 (prot_red, non-flying): blue_flyer (5) + plain_blk (9). (red_reach (4) blocked by prot_red; only_flyers (6) blocks only flying; cant_block (7) can't block; shadow_blk (8) has shadow)
+    // Attacker 3 (shadow_att): shadow_blk (8) only.
+    assert_eq!(
+        prompt.legal_pairs,
+        vec![
+            Block { blocker: ObjectId(4), attacker: ObjectId(1) },
+            Block { blocker: ObjectId(5), attacker: ObjectId(1) },
+            Block { blocker: ObjectId(5), attacker: ObjectId(2) },
+            Block { blocker: ObjectId(9), attacker: ObjectId(2) },
+            Block { blocker: ObjectId(8), attacker: ObjectId(3) },
+        ]
+    );
+
+    // Single blocker on menace attacker is rejected; two blockers accepted!
+    let mut reject_snap = g.snapshot.clone();
+    assert_eq!(
+        declare_blockers(
+            &defs,
+            &mut reject_snap,
+            &[Block { blocker: ObjectId(4), attacker: ObjectId(1) }]
+        ),
+        Err(Error::Choice)
+    );
+    let mut accept_snap = g.snapshot.clone();
+    declare_blockers(
+        &defs,
+        &mut accept_snap,
+        &[
+            Block { blocker: ObjectId(4), attacker: ObjectId(1) },
+            Block { blocker: ObjectId(5), attacker: ObjectId(1) },
+            Block { blocker: ObjectId(9), attacker: ObjectId(2) },
+            Block { blocker: ObjectId(8), attacker: ObjectId(3) },
+        ],
+    )
+    .unwrap();
+
+    // With Dress Down (erase_all) on battlefield, all keywords, protections, and CantBlock/BlocksOnlyFlying vanish!
+    g.snapshot
+        .state
+        .insert("erase_all".into(), B, Zone::Battlefield)
+        .unwrap();
+    continuous::refresh(&defs, &mut g.snapshot).unwrap();
+    let erased_prompt = block_prompt(&defs, &g.snapshot);
+    assert!(erased_prompt.menace_attackers.is_empty());
+    let mut expected_all = Vec::new();
+    for attacker in [ObjectId(1), ObjectId(2), ObjectId(3)] {
+        for blocker in [4, 5, 6, 7, 8, 9].into_iter().map(ObjectId) {
+            expected_all.push(Block { blocker, attacker });
+        }
+    }
+    assert_eq!(erased_prompt.legal_pairs, expected_all);
+}
