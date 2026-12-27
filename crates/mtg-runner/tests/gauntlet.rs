@@ -282,3 +282,156 @@ fn supervisor_death_closes_workers_and_abandoned_jobs_resume() {
             .any(|p| json(p)["status"] == "interrupted")
     );
 }
+
+#[test]
+fn parallel_resume_verifies_multiple_receipts_and_detects_tampering() {
+    let tmp = Temp::new();
+    let dir = tmp.0.join("parallel-resume");
+    let mut cfg = config();
+    cfg.seeds = (1..=6).collect();
+    let fresh = gauntlet::run(cfg.clone(), &dir, executable(), 4, Duration::from_secs(30)).unwrap();
+    assert_eq!(
+        (fresh.requested, fresh.completed, fresh.resumed),
+        (12, 12, 0)
+    );
+    assert_eq!(fresh.technical_failures, 0);
+
+    // Full parallel resume across 4 workers verifies all 12 receipts cleanly.
+    let resumed =
+        gauntlet::run(cfg.clone(), &dir, executable(), 4, Duration::from_secs(30)).unwrap();
+    assert_eq!((resumed.completed, resumed.resumed), (12, 12));
+    assert_eq!(resumed.technical_failures, 0);
+    assert_eq!(resumed.outcomes, fresh.outcomes);
+    assert_eq!(files(&dir.join("attempts")).len(), 12);
+
+    // Watchdog during parallel resume fails closed cleanly.
+    assert!(
+        gauntlet::run(cfg.clone(), &dir, executable(), 4, Duration::from_nanos(1))
+            .unwrap_err()
+            .contains("watchdog expired during receipt verification")
+    );
+
+    // Tampering one recording with another seed's valid recording + matching digest/summary
+    // is still caught by seed-bound worker replay under parallel multi-worker verification.
+    let rec_path = dir.join("recordings/5-One.json");
+    let rec_orig = fs::read(&rec_path).unwrap();
+    let rcp_path = dir.join("receipts/5-One.json");
+    let rcp_orig = fs::read(&rcp_path).unwrap();
+    let wrong = fs::read(dir.join("recordings/1-One.json")).unwrap();
+    let donor_rcp = json(&dir.join("receipts/1-One.json"));
+    fs::write(&rec_path, &wrong).unwrap();
+    let mut rcp = json(&rcp_path);
+    rcp["recording_sha256"] = format!("{:x}", Sha256::digest(&wrong)).into();
+    rcp["result"] = donor_rcp["result"].clone();
+    rcp["decisions"] = donor_rcp["decisions"].clone();
+    fs::write(&rcp_path, serde_json::to_vec(&rcp).unwrap()).unwrap();
+    let err =
+        gauntlet::run(cfg.clone(), &dir, executable(), 4, Duration::from_secs(30)).unwrap_err();
+    assert!(err.contains("seeded"), "{err}");
+    fs::write(&rec_path, rec_orig).unwrap();
+    fs::write(&rcp_path, rcp_orig).unwrap();
+
+    // Corrupting a recording without updating receipt digest returns stale/corrupt under parallel resume.
+    let corrupt_path = dir.join("recordings/3-One.json");
+    let corrupt_orig = fs::read(&corrupt_path).unwrap();
+    fs::write(&corrupt_path, b"corrupt").unwrap();
+    let err =
+        gauntlet::run(cfg.clone(), &dir, executable(), 4, Duration::from_secs(30)).unwrap_err();
+    assert!(err.contains("stale or corrupt"), "{err}");
+    fs::write(&corrupt_path, corrupt_orig).unwrap();
+
+    // After restoring, parallel resume succeeds again.
+    let restored = gauntlet::run(cfg, &dir, executable(), 4, Duration::from_secs(30)).unwrap();
+    assert_eq!((restored.completed, restored.resumed), (12, 12));
+}
+
+#[test]
+fn worker_sigkill_mid_campaign_accounts_failure_and_recovers_on_resume() {
+    let tmp = Temp::new();
+    let dir = tmp.0.join("sigkill-worker");
+    let mut cfg = config();
+    cfg.seeds = (1..=6).collect();
+    let input = tmp.0.join("config.json");
+    fs::write(&input, serde_json::to_vec(&cfg).unwrap()).unwrap();
+    let process = Command::new(executable())
+        .arg("gauntlet")
+        .arg(&input)
+        .arg(&dir)
+        .args(["2", "30000"])
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+        .unwrap();
+    let children_path = format!("/proc/{}/task/{}/children", process.id(), process.id());
+    wait_for(|| {
+        dir.join("attempts/1-One-0.json").exists()
+            && fs::read_to_string(&children_path).is_ok_and(|s| !s.trim().is_empty())
+    });
+    let children = fs::read_to_string(&children_path).unwrap();
+    let victim = children.split_whitespace().next().unwrap().to_owned();
+    let status = Command::new("kill").args(["-9", &victim]).status().unwrap();
+    assert!(status.success());
+
+    let output = process.wait_with_output().unwrap();
+    assert!(!output.status.success());
+    let summary: Value = serde_json::from_slice(&output.stdout).unwrap();
+    assert!(summary["technical_failures"].as_u64().unwrap() >= 1);
+    assert!(summary["completed"].as_u64().unwrap() >= 1);
+    assert_eq!(
+        summary["requested"].as_u64().unwrap(),
+        summary["completed"].as_u64().unwrap() + summary["remaining"].as_u64().unwrap()
+    );
+    assert!(
+        files(&dir.join("attempts"))
+            .iter()
+            .any(|p| json(p)["status"] == "technical_failure")
+    );
+
+    // Resume finishes all remaining jobs cleanly without duplicating completed receipts.
+    let recovered = gauntlet::run(cfg, &dir, executable(), 2, Duration::from_secs(30)).unwrap();
+    assert_eq!(recovered.completed, 12);
+    assert_eq!(recovered.technical_failures, 0);
+    assert!(recovered.resumed >= 1);
+}
+
+#[test]
+fn executable_swap_mid_execution_prevents_new_receipts_and_fails_campaign() {
+    let tmp = Temp::new();
+    let dir = tmp.0.join("exec-swap");
+    let frozen = tmp.0.join("runner");
+    fs::copy(executable(), &frozen).unwrap();
+    let mut cfg = config();
+    cfg.seeds = (1..=6).collect();
+    let input = tmp.0.join("config.json");
+    fs::write(&input, serde_json::to_vec(&cfg).unwrap()).unwrap();
+    let errors = tmp.0.join("errors.log");
+    let mut process = Command::new(&frozen)
+        .arg("gauntlet")
+        .arg(&input)
+        .arg(&dir)
+        .args(["1", "30000"])
+        .stdout(Stdio::null())
+        .stderr(fs::File::create(&errors).unwrap())
+        .spawn()
+        .unwrap();
+    wait_for(|| dir.join("receipts/1-One.json").exists());
+
+    // Atomically replace the executable while the campaign is still running remaining jobs.
+    let replacement = tmp.0.join("replacement");
+    fs::copy(&frozen, &replacement).unwrap();
+    let mut bytes = fs::read(&replacement).unwrap();
+    bytes.push(0);
+    fs::write(&replacement, bytes).unwrap();
+    fs::rename(replacement, &frozen).unwrap();
+
+    assert!(!process.wait().unwrap().success());
+    let stderr = fs::read_to_string(&errors).unwrap();
+    assert!(
+        stderr.contains("executable changed during campaign"),
+        "{stderr}"
+    );
+    assert!(
+        files(&dir.join("receipts")).len() < 12,
+        "swapped executable must block subsequent receipt publication"
+    );
+}
