@@ -1,6 +1,6 @@
 //! Load and validate immutable match inputs before a native session starts.
 //! Catalog flags remain explicit input evidence, never inferred from definitions.
-use mtg_cards::{Catalog, Deck};
+use mtg_cards::{Card, Catalog, Deck};
 use mtg_core::Player;
 use mtg_desktop::deck_document::{DeckDocument, Id, parse_import};
 use mtg_policy::match_play::Plan;
@@ -8,8 +8,14 @@ use mtg_runner::{
     matches::{Config, Setup},
     session::{Control, Session},
 };
+use serde::de::{self, DeserializeSeed, MapAccess, Visitor};
 use sha2::{Digest, Sha256};
-use std::path::{Path, PathBuf};
+use std::{
+    borrow::Cow,
+    collections::{BTreeMap, HashSet},
+    fmt,
+    path::{Path, PathBuf},
+};
 
 #[derive(Debug, Clone)]
 pub struct DeckFiles {
@@ -106,7 +112,7 @@ fn read(path: &Path, role: &'static str, files: &mut Vec<InputFile>) -> Result<S
     if !metadata.is_file() {
         return Err(fail("choose a regular file".into()));
     }
-    let mut bytes = Vec::new();
+    let mut bytes = Vec::with_capacity(usize::try_from(metadata.len()).unwrap_or(0));
     source
         .read_to_end(&mut bytes)
         .map_err(|e| fail(e.to_string()))?;
@@ -155,6 +161,108 @@ fn read_deck(
     }
 }
 
+struct BorrowedStr<'de>(Cow<'de, str>);
+impl<'de> serde::Deserialize<'de> for BorrowedStr<'de> {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        struct StrVisitor;
+        impl<'de> Visitor<'de> for StrVisitor {
+            type Value = BorrowedStr<'de>;
+            fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+                formatter.write_str("a string")
+            }
+            fn visit_borrowed_str<E: de::Error>(self, v: &'de str) -> Result<Self::Value, E> {
+                Ok(BorrowedStr(Cow::Borrowed(v)))
+            }
+            fn visit_str<E: de::Error>(self, v: &str) -> Result<Self::Value, E> {
+                Ok(BorrowedStr(Cow::Owned(v.to_owned())))
+            }
+            fn visit_string<E: de::Error>(self, v: String) -> Result<Self::Value, E> {
+                Ok(BorrowedStr(Cow::Owned(v)))
+            }
+        }
+        deserializer.deserialize_str(StrVisitor)
+    }
+}
+
+struct FilteredCardsSeed<'a>(&'a HashSet<&'a str>);
+impl<'de, 'a> DeserializeSeed<'de> for FilteredCardsSeed<'a> {
+    type Value = BTreeMap<String, Card>;
+    fn deserialize<D: serde::Deserializer<'de>>(
+        self,
+        deserializer: D,
+    ) -> Result<Self::Value, D::Error> {
+        struct CardsVisitor<'a>(&'a HashSet<&'a str>);
+        impl<'de, 'a> Visitor<'de> for CardsVisitor<'a> {
+            type Value = BTreeMap<String, Card>;
+            fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+                formatter.write_str("a map of card names to catalog card records")
+            }
+            fn visit_map<A: MapAccess<'de>>(self, mut map: A) -> Result<Self::Value, A::Error> {
+                let mut cards = BTreeMap::new();
+                while let Some(key) = map.next_key::<BorrowedStr<'de>>()? {
+                    if self.0.contains(key.0.as_ref()) {
+                        let card = map.next_value::<Card>()?;
+                        cards.insert(key.0.into_owned(), card);
+                    } else {
+                        let _ = map.next_value::<de::IgnoredAny>()?;
+                    }
+                }
+                Ok(cards)
+            }
+        }
+        deserializer.deserialize_map(CardsVisitor(self.0))
+    }
+}
+
+struct FilteredCatalogSeed<'a>(&'a HashSet<&'a str>);
+impl<'de, 'a> DeserializeSeed<'de> for FilteredCatalogSeed<'a> {
+    type Value = Catalog;
+    fn deserialize<D: serde::Deserializer<'de>>(
+        self,
+        deserializer: D,
+    ) -> Result<Self::Value, D::Error> {
+        struct CatalogVisitor<'a>(&'a HashSet<&'a str>);
+        impl<'de, 'a> Visitor<'de> for CatalogVisitor<'a> {
+            type Value = Catalog;
+            fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+                formatter.write_str("struct Catalog")
+            }
+            fn visit_map<A: MapAccess<'de>>(self, mut map: A) -> Result<Self::Value, A::Error> {
+                let mut cards = None;
+                while let Some(key) = map.next_key::<BorrowedStr<'de>>()? {
+                    match key.0.as_ref() {
+                        "cards" => {
+                            if cards.is_some() {
+                                return Err(de::Error::duplicate_field("cards"));
+                            }
+                            cards = Some(map.next_value_seed(FilteredCardsSeed(self.0))?);
+                        }
+                        other => return Err(de::Error::unknown_field(other, &["cards"])),
+                    }
+                }
+                let cards = cards.ok_or_else(|| de::Error::missing_field("cards"))?;
+                let catalog = Catalog { cards };
+                // Compile-time check: if `Catalog` gains fields, update this visitor too.
+                let Catalog { cards: _ } = &catalog;
+                Ok(catalog)
+            }
+        }
+        deserializer.deserialize_struct("Catalog", &["cards"], CatalogVisitor(self.0))
+    }
+}
+
+/// Stream-deserialize a play admission catalog, keeping only entries needed by
+/// the two decks while still validating overall JSON syntax and Catalog schema.
+fn deserialize_filtered_catalog(
+    text: &str,
+    needed: &HashSet<&str>,
+) -> Result<Catalog, serde_json::Error> {
+    let mut de = serde_json::Deserializer::from_str(text);
+    let catalog = FilteredCatalogSeed(needed).deserialize(&mut de)?;
+    de.end()?;
+    Ok(catalog)
+}
+
 /// Inputs are ordered by role, independently of the chosen starting seat.
 /// A saved document supersedes only the matching role's file path.
 pub fn from_sources(
@@ -171,8 +279,18 @@ pub fn from_sources(
             &mut sources,
         ),
     ];
+    let needed: HashSet<&str> = lists
+        .iter()
+        .flatten()
+        .flat_map(|deck| {
+            deck.main
+                .keys()
+                .chain(deck.sideboard.keys())
+                .map(String::as_str)
+        })
+        .collect();
     let catalog = read(&request.catalog, "Card catalog", &mut sources.files).and_then(|text| {
-        serde_json::from_str::<Catalog>(&text).map_err(|e| {
+        deserialize_filtered_catalog(&text, &needed).map_err(|e| {
             format!("Card catalog: expected a play admission catalog with a cards map, not raw Oracle metadata: {e}")
         })
     });
@@ -197,7 +315,7 @@ fn admit(
     sources: Sources,
 ) -> Result<Prepared, String> {
     let mut errors = Vec::new();
-    let definitions = mtg_cards::turn_scenario_definitions();
+    let definitions = crate::worker_process::cached_turn_scenario_definitions();
     for (role, list) in ["Your deck", "Opponent deck"].into_iter().zip(&lists) {
         match list {
             Err(error) => errors.push(error.clone()),
@@ -253,7 +371,7 @@ fn admit(
         max_decisions: 10_000,
         work_per_decision: 10_000,
     };
-    Session::new(config.clone(), &catalog, &definitions, [Control::Human; 2])
+    Session::new(config.clone(), &catalog, definitions, [Control::Human; 2])
         .map_err(|e| format!("Match cannot start: {e}"))?;
     Ok(Prepared {
         config,
@@ -310,8 +428,8 @@ pub fn development(path: PathBuf, human: Player) -> Result<Prepared, String> {
 }
 
 fn development_inputs(config: Config, human: Player, sources: Sources) -> Result<Prepared, String> {
-    let definitions = mtg_cards::turn_scenario_definitions();
-    Session::development(config.clone(), &definitions, [Control::Human; 2])
+    let definitions = crate::worker_process::cached_turn_scenario_definitions();
+    Session::development(config.clone(), definitions, [Control::Human; 2])
         .map_err(|e| format!("Development fixture cannot start: {e}"))?;
     for (plan, deck) in config.plans.iter().zip(&config.setup.decks) {
         validate_plan(plan, deck)?;

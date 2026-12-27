@@ -6,36 +6,63 @@ use mtg_runner::session::{Control, Status};
 use std::time::{Duration, Instant};
 
 fn check_development(path: &str) -> Result<(), String> {
+    use std::sync::{Arc, Condvar, Mutex};
     let prepared = mtg_desktop::selection::development(path.into(), Player::One)?;
     let identity = prepared.files()[0].sha256.clone();
-    let worker = Worker::prepared(prepared, || {});
-    let start = Instant::now();
+    let signal = Arc::new((Mutex::new(0u64), Condvar::new()));
+    let wake_signal = Arc::clone(&signal);
+    let worker = Worker::prepared(prepared, move || {
+        let (lock, condvar) = &*wake_signal;
+        let mut generation = lock.lock().unwrap_or_else(|p| p.into_inner());
+        *generation += 1;
+        condvar.notify_all();
+    });
+    let deadline = Instant::now() + Duration::from_secs(10);
+    let (lock, condvar) = &*signal;
+    let mut last_sequence = None;
     let result = loop {
-        let update = worker.snapshot();
-        if let Some(error) = update.error {
-            break Err(error);
+        let seen_signal = *lock.lock().unwrap_or_else(|p| p.into_inner());
+        let update = match last_sequence {
+            None => Some(worker.snapshot()),
+            Some(seq) => worker.snapshot_if_newer(seq),
+        };
+        if let Some(update) = update {
+            last_sequence = Some(update.sequence);
+            if let Some(error) = update.error {
+                break Err(error);
+            }
+            if let Some(frame) = update.frame
+                && matches!(
+                    frame.status,
+                    Status::Decision {
+                        actor: Player::One,
+                        control: Control::Human
+                    }
+                )
+            {
+                break Ok(());
+            }
+            if !matches!(update.state, State::Starting | State::Running) {
+                break Err(format!(
+                    "Development worker ended before a human choice: {:?}",
+                    update.state
+                ));
+            }
         }
-        if let Some(frame) = update.frame
-            && matches!(
-                frame.status,
-                Status::Decision {
-                    actor: Player::One,
-                    control: Control::Human
-                }
-            )
-        {
-            break Ok(());
-        }
-        if !matches!(update.state, State::Starting | State::Running) {
-            break Err(format!(
-                "Development worker ended before a human choice: {:?}",
-                update.state
-            ));
-        }
-        if start.elapsed() >= Duration::from_secs(10) {
+        if Instant::now() >= deadline {
             break Err("Timed out waiting for a human choice. Check the matching desktop worker and try the bundled fixture.".into());
         }
-        std::thread::sleep(Duration::from_millis(10));
+        let mut guard = lock.lock().unwrap_or_else(|p| p.into_inner());
+        while *guard == seen_signal {
+            let remaining = deadline.saturating_duration_since(Instant::now());
+            if remaining.is_zero() {
+                break;
+            }
+            guard = condvar
+                .wait_timeout(guard, remaining)
+                .unwrap_or_else(|p| p.into_inner())
+                .0;
+        }
     };
     worker.cancel();
     let joined = worker.join();
