@@ -2,14 +2,17 @@
 use crate::{
     WorkBudget,
     decisions::TurnPolicy,
-    opening::{LandCountPolicy, OpeningPolicy},
+    opening::LandCountPolicy,
     rules::{
         DamagePolicy, RulesPolicy, cast_actor, first_alternative_payment,
         first_discard_or_life_payment, payment,
     },
 };
 use mtg_core::{ObjectId, PublicObject, game::*};
-use std::collections::BTreeMap;
+use std::{
+    collections::{BTreeMap, BTreeSet, HashMap, HashSet},
+    sync::Arc,
+};
 
 /// The host obtains the next requested prompt from the authoritative engine.
 /// No Game, Snapshot, library order or random tape enters this interface.
@@ -69,66 +72,277 @@ pub enum Choice {
     ManaSource(ObjectId),
     AbilitySource(ObjectId),
 }
-fn playable_cards(view: &View) -> impl Iterator<Item = &mtg_core::PublicObject> {
-    let exiled = |card| {
-        view.state
-            .public_objects
-            .iter()
-            .find(|o| o.id == card && o.zone == mtg_core::Zone::Exile)
-    };
-    view.state
-        .own_hand
-        .iter()
-        .chain(
-            view.exile_play_permissions
-                .iter()
-                .filter(|p| {
-                    p.player == view.state.actor
-                        && view.turn.as_ref().is_some_and(|t| t.number == p.turn)
-                })
-                .filter_map(move |p| exiled(p.card)),
-        )
-        .chain(
-            view.adventure_permissions
-                .iter()
-                .chain(&view.found_card_play_permissions)
-                .filter(|(_, player)| **player == view.state.actor)
-                .filter_map(move |(&card, _)| exiled(card)),
-        )
-}
-fn exile_lookup_work(view: &View) -> u64 {
-    (view.exile_play_permissions.len()
-        + view.adventure_permissions.len()
-        + view.found_card_play_permissions.len()) as u64
-        * view.state.public_objects.len() as u64
-}
-fn playable_lookup_work(view: &View) -> u64 {
-    view.state.own_hand.len() as u64 + exile_lookup_work(view)
+enum PublicLookup<'a> {
+    Sorted(&'a [PublicObject]),
+    Map(HashMap<u64, &'a PublicObject>),
 }
 
-fn casting_card<'a>(
+impl<'a> PublicLookup<'a> {
+    fn build(slice: &'a [PublicObject]) -> Self {
+        if slice.windows(2).all(|w| w[0].id < w[1].id) {
+            Self::Sorted(slice)
+        } else {
+            let mut map = HashMap::with_capacity(slice.len());
+            for object in slice {
+                map.insert(object.id.0, object);
+            }
+            Self::Map(map)
+        }
+    }
+
+    #[inline]
+    fn find(&self, id: ObjectId) -> Option<&'a PublicObject> {
+        match self {
+            Self::Sorted(slice) => slice
+                .binary_search_by_key(&id, |o| o.id)
+                .ok()
+                .map(|i| &slice[i]),
+            Self::Map(map) => map.get(&id.0).copied(),
+        }
+    }
+}
+
+enum CreatureLookup<'a> {
+    Sorted(&'a [CreatureState]),
+    Map(HashMap<u64, &'a CreatureState>),
+}
+
+impl<'a> CreatureLookup<'a> {
+    fn build(slice: &'a [CreatureState]) -> Self {
+        if slice.windows(2).all(|w| w[0].object < w[1].object) {
+            Self::Sorted(slice)
+        } else {
+            let mut map = HashMap::with_capacity(slice.len());
+            for creature in slice {
+                map.insert(creature.object.0, creature);
+            }
+            Self::Map(map)
+        }
+    }
+
+    #[inline]
+    fn find(&self, id: ObjectId) -> Option<&'a CreatureState> {
+        match self {
+            Self::Sorted(slice) => slice
+                .binary_search_by_key(&id, |c| c.object)
+                .ok()
+                .map(|i| &slice[i]),
+            Self::Map(map) => map.get(&id.0).copied(),
+        }
+    }
+}
+
+enum StackLookup<'a> {
+    Small(&'a [Spell]),
+    Map(HashMap<u64, &'a Spell>),
+}
+
+impl<'a> StackLookup<'a> {
+    fn build(slice: &'a [Spell]) -> Self {
+        if slice.len() <= 8 {
+            Self::Small(slice)
+        } else {
+            let mut map = HashMap::with_capacity(slice.len());
+            for spell in slice {
+                map.insert(spell.object.0, spell);
+            }
+            Self::Map(map)
+        }
+    }
+
+    #[inline]
+    fn find(&self, id: ObjectId) -> Option<&'a Spell> {
+        match self {
+            Self::Small(slice) => slice.iter().find(|s| s.object == id),
+            Self::Map(map) => map.get(&id.0).copied(),
+        }
+    }
+}
+
+enum PlayableCache<'a> {
+    HandOnly(&'a [PublicObject]),
+    Extended {
+        list: Vec<&'a PublicObject>,
+        by_id: HashMap<u64, &'a PublicObject>,
+    },
+}
+
+struct ViewIndex<'a> {
     view: &'a View,
-    spell: ObjectId,
-    budget: &mut WorkBudget,
-) -> Result<Option<&'a PublicObject>, String> {
-    if view.resolving.is_some() {
-        budget.spend(view.state.public_objects.len() as u64)?;
-        Ok(view.state.public_objects.iter().find(|object| {
-            object.id == spell
-                && object.zone == mtg_core::Zone::Graveyard
-                && object.owner == view.state.actor
-        }))
-    } else {
-        budget.spend(playable_lookup_work(view))?;
-        Ok(playable_cards(view).find(|object| object.id == spell))
+    public_by_id: Option<PublicLookup<'a>>,
+    creatures_by_id: Option<CreatureLookup<'a>>,
+    stack_by_id: Option<StackLookup<'a>>,
+    playable: Option<PlayableCache<'a>>,
+    own_battlefield_subtypes: Option<HashSet<String>>,
+}
+
+impl<'a> ViewIndex<'a> {
+    fn new(view: &'a View) -> Self {
+        Self {
+            view,
+            public_by_id: None,
+            creatures_by_id: None,
+            stack_by_id: None,
+            playable: None,
+            own_battlefield_subtypes: None,
+        }
+    }
+
+    fn ensure_public(&mut self, budget: &mut WorkBudget) -> Result<(), String> {
+        if self.public_by_id.is_none() {
+            let public = &self.view.state.public_objects;
+            budget.spend(public.len() as u64)?;
+            self.public_by_id = Some(PublicLookup::build(public));
+        }
+        Ok(())
+    }
+
+    fn ensure_creatures(&mut self, budget: &mut WorkBudget) -> Result<(), String> {
+        if self.creatures_by_id.is_none() {
+            let creatures = &self.view.creatures;
+            budget.spend(creatures.len() as u64)?;
+            self.creatures_by_id = Some(CreatureLookup::build(creatures));
+        }
+        Ok(())
+    }
+
+    fn ensure_stack(&mut self, budget: &mut WorkBudget) -> Result<(), String> {
+        if self.stack_by_id.is_none() {
+            let stack = &self.view.stack;
+            budget.spend(stack.len() as u64)?;
+            self.stack_by_id = Some(StackLookup::build(stack));
+        }
+        Ok(())
+    }
+
+    fn ensure_playable(&mut self, budget: &mut WorkBudget) -> Result<(), String> {
+        if self.playable.is_some() {
+            return Ok(());
+        }
+        let view = self.view;
+        let has_exile = !view.exile_play_permissions.is_empty()
+            || !view.adventure_permissions.is_empty()
+            || !view.found_card_play_permissions.is_empty();
+        if !has_exile {
+            budget.spend(view.state.own_hand.len() as u64)?;
+            self.playable = Some(PlayableCache::HandOnly(&view.state.own_hand));
+            return Ok(());
+        }
+        self.ensure_public(budget)?;
+        budget.spend(
+            (view.state.own_hand.len()
+                + view.exile_play_permissions.len()
+                + view.adventure_permissions.len()
+                + view.found_card_play_permissions.len()) as u64,
+        )?;
+        let actor = view.state.actor;
+        let cap = view.state.own_hand.len()
+            + view.exile_play_permissions.len()
+            + view.adventure_permissions.len()
+            + view.found_card_play_permissions.len();
+        let mut list = Vec::with_capacity(cap);
+        let mut by_id = HashMap::with_capacity(cap);
+        for card in &view.state.own_hand {
+            list.push(card);
+            by_id.entry(card.id.0).or_insert(card);
+        }
+        let public = self.public_by_id.as_ref().unwrap();
+        let turn_number = view.turn.as_ref().map(|t| t.number);
+        for perm in &view.exile_play_permissions {
+            if perm.player == actor
+                && turn_number == Some(perm.turn)
+                && let Some(card) = public.find(perm.card)
+                && card.zone == mtg_core::Zone::Exile
+            {
+                list.push(card);
+                by_id.entry(card.id.0).or_insert(card);
+            }
+        }
+        for (&card_id, &player) in view
+            .adventure_permissions
+            .iter()
+            .chain(&view.found_card_play_permissions)
+        {
+            if player == actor
+                && let Some(card) = public.find(card_id)
+                && card.zone == mtg_core::Zone::Exile
+            {
+                list.push(card);
+                by_id.entry(card.id.0).or_insert(card);
+            }
+        }
+        self.playable = Some(PlayableCache::Extended { list, by_id });
+        Ok(())
+    }
+
+    fn playable_card(
+        &mut self,
+        spell: ObjectId,
+        budget: &mut WorkBudget,
+    ) -> Result<Option<&'a PublicObject>, String> {
+        self.ensure_playable(budget)?;
+        budget.spend(1)?;
+        Ok(match self.playable.as_ref().unwrap() {
+            PlayableCache::HandOnly(hand) => hand.iter().find(|c| c.id == spell),
+            PlayableCache::Extended { by_id, .. } => by_id.get(&spell.0).copied(),
+        })
+    }
+
+    fn casting_card(
+        &mut self,
+        spell: ObjectId,
+        budget: &mut WorkBudget,
+    ) -> Result<Option<&'a PublicObject>, String> {
+        if self.view.resolving.is_some() {
+            self.ensure_public(budget)?;
+            budget.spend(1)?;
+            Ok(self
+                .public_by_id
+                .as_ref()
+                .unwrap()
+                .find(spell)
+                .filter(|object| {
+                    object.zone == mtg_core::Zone::Graveyard
+                        && object.owner == self.view.state.actor
+                }))
+        } else {
+            self.playable_card(spell, budget)
+        }
+    }
+
+    fn own_battlefield_subtypes(
+        &mut self,
+        tables: &CompiledTables,
+        budget: &mut WorkBudget,
+    ) -> Result<&HashSet<String>, String> {
+        if self.own_battlefield_subtypes.is_none() {
+            let actor = self.view.state.actor;
+            budget.spend(self.view.state.public_objects.len() as u64)?;
+            let mut set = HashSet::new();
+            for object in &self.view.state.public_objects {
+                if object.controller == actor && object.zone == mtg_core::Zone::Battlefield {
+                    for subtype in &object.added_subtypes {
+                        set.insert(subtype.clone());
+                    }
+                    if let Some(printed) = tables.subtypes.get(&object.card) {
+                        for subtype in printed {
+                            set.insert(subtype.clone());
+                        }
+                    }
+                }
+            }
+            self.own_battlefield_subtypes = Some(set);
+        }
+        Ok(self.own_battlefield_subtypes.as_ref().unwrap())
     }
 }
 
 fn vehicle_action(
-    view: &View,
+    index: &mut ViewIndex<'_>,
     p: &PriorityPrompt,
     budget: &mut WorkBudget,
 ) -> Result<Option<Choice>, String> {
+    let view = index.view;
     let attack = view.turn.as_ref().is_some_and(|turn| {
         turn.active == p.actor && matches!(turn.step, Step::PrecombatMain | Step::BeginningCombat)
     });
@@ -145,14 +359,23 @@ fn vehicle_action(
             .get(&id)
             .is_some_and(|c| c.types.contains(&CardType::Creature))
     };
-    if view.stack.is_empty() && (attack || block) {
-        let public = &view.state.public_objects;
-        budget.spend(p.crew_sources.len() as u64 * (1 + 2 * public.len() as u64))?;
+    if view.stack.is_empty() && (attack || block) && !p.crew_sources.is_empty() {
+        index.ensure_public(budget)?;
+        let public = index.public_by_id.as_ref().unwrap();
+        budget.spend(
+            view.state.public_objects.len() as u64 + p.crew_sources.len() as u64,
+        )?;
+        let mut exiled_links: HashMap<u64, Vec<ExileLink>> = HashMap::new();
+        for o in &view.state.public_objects {
+            if let Some(link) = o.exiled_with {
+                exiled_links.entry(link.source.0).or_default().push(link);
+            }
+        }
         for option in &p.crew_sources {
             if creature(option.source) || (attack && !option.ready_to_attack) {
                 continue;
             }
-            let Some(object) = public.iter().find(|o| o.id == option.source && !o.tapped) else {
+            let Some(object) = public.find(option.source).filter(|o| !o.tapped) else {
                 continue;
             };
             // The registered Vehicle needs a linked card to survive animation.
@@ -160,7 +383,10 @@ fn vehicle_action(
                 source: object.id,
                 copy: object.permanent_copy,
             };
-            if public.iter().any(|o| o.exiled_with == Some(link)) {
+            if exiled_links
+                .get(&object.id.0)
+                .is_some_and(|links| links.contains(&link))
+            {
                 return Ok(Some(Choice::CrewSource(object.id)));
             }
         }
@@ -348,35 +574,59 @@ fn targeted_action(
     Ok(prompt.targeted_action(target, recipient, payment))
 }
 
-pub struct ControlledPolicy {
-    sacrifice_abilities: std::collections::BTreeMap<String, Vec<SacrificeAbility>>,
-    loyalty_abilities: std::collections::BTreeMap<String, Vec<LoyaltyAbility>>,
-    subtypes: std::collections::BTreeMap<String, std::collections::BTreeSet<String>>,
-    graveyard_exile: std::collections::BTreeSet<String>,
-    conditional_removal: std::collections::BTreeMap<String, (u32, u32)>,
-    mana_abilities: std::collections::BTreeMap<String, ManaAbility>,
-    land_effects: std::collections::BTreeMap<String, Effect>,
-    graveyard_sweep_taps: std::collections::BTreeSet<String>,
-    legendary: std::collections::BTreeSet<String>,
-    mana_producing_spells: std::collections::BTreeMap<String, ManaProduction>,
-    nonbasic_damage: std::collections::BTreeMap<String, u16>,
-    artifact_sweeps: std::collections::BTreeSet<String>,
-    life_cost_creature_sweeps: std::collections::BTreeSet<String>,
-    untargeted_sacrifices: std::collections::BTreeMap<String, SacrificeFilter>,
-    modes: std::collections::BTreeMap<String, Vec<Effect>>,
-    types: std::collections::BTreeMap<String, std::collections::BTreeSet<CardType>>,
+const FLAG_GRAVEYARD_EXILE: u32 = 1 << 0;
+const FLAG_GRAVEYARD_SWEEP_TAP: u32 = 1 << 1;
+const FLAG_LEGENDARY: u32 = 1 << 2;
+const FLAG_ARTIFACT_SWEEP: u32 = 1 << 3;
+const FLAG_LIFE_COST_CREATURE_SWEEP: u32 = 1 << 4;
+const FLAG_SORCERY: u32 = 1 << 5;
+const FLAG_AURA: u32 = 1 << 6;
+const FLAG_FRIENDLY_BOUNCE: u32 = 1 << 7;
+const FLAG_CREATURE_REMOVAL: u32 = 1 << 8;
+const FLAG_CREATURE_OR_PW_REMOVAL: u32 = 1 << 9;
+const FLAG_NONBASIC_LAND: u32 = 1 << 10;
+const FLAG_STAGED_CAST: u32 = 1 << 11;
+const FLAG_TYPE_CREATURE: u32 = 1 << 12;
+const FLAG_TYPE_PLANESWALKER: u32 = 1 << 13;
+const FLAG_TYPE_LAND: u32 = 1 << 14;
+const FLAG_TRIGGERED_LAND: u32 = 1 << 15;
+const FLAG_PROTECTS_NEXT_SPELL: u32 = 1 << 16;
+
+struct CardSummary {
+    flags: u32,
+    mana_value: u32,
+    cost: Option<ManaCost>,
+    counter: Option<CounterKind>,
+    conditional_removal: Option<(u32, u32)>,
+    mana_production: Option<ManaProduction>,
+    nonbasic_damage: Option<u16>,
+    untargeted_sacrifice: Option<SacrificeFilter>,
+}
+
+struct CompiledTables {
+    cards: HashMap<String, CardSummary>,
+    sacrifice_abilities: HashMap<String, Vec<SacrificeAbility>>,
+    loyalty_abilities: HashMap<String, Vec<LoyaltyAbility>>,
+    subtypes: HashMap<String, BTreeSet<String>>,
+    mana_abilities: HashMap<String, ManaAbility>,
+    land_effects: HashMap<String, Effect>,
+    modes: HashMap<String, Vec<Effect>>,
+    attachment_costs: HashMap<String, (CardType, ManaCost)>,
+    class_costs: HashMap<String, Vec<ManaCost>>,
     opening: LandCountPolicy,
-    costs: std::collections::BTreeMap<String, ManaCost>,
-    staged_casts: std::collections::BTreeSet<String>,
-    sorceries: std::collections::BTreeSet<String>,
-    counters: std::collections::BTreeMap<String, CounterKind>,
-    attachment_costs: std::collections::BTreeMap<String, (CardType, ManaCost)>,
-    class_costs: std::collections::BTreeMap<String, Vec<ManaCost>>,
-    nonbasic_lands: std::collections::BTreeSet<String>,
-    auras: std::collections::BTreeSet<String>,
-    friendly_bounce: std::collections::BTreeSet<String>,
-    creature_removal: std::collections::BTreeSet<String>,
-    creature_or_planeswalker_removal: std::collections::BTreeSet<String>,
+    has_graveyard_sweep_taps: bool,
+    has_protection_sources: bool,
+}
+
+impl CompiledTables {
+    fn flags(&self, name: &str) -> u32 {
+        self.cards.get(name).map_or(0, |card| card.flags)
+    }
+}
+
+#[derive(Clone)]
+pub struct ControlledPolicy {
+    tables: Arc<CompiledTables>,
 }
 #[derive(Clone, Copy)]
 enum ManaProduction {
@@ -522,6 +772,34 @@ impl CounterKind {
     }
 }
 impl ControlledPolicy {
+    pub(crate) fn has_protection_sources(&self) -> bool {
+        self.tables.has_protection_sources
+    }
+
+    pub(crate) fn is_protection_source(&self, name: &str) -> bool {
+        (self.tables.flags(name) & FLAG_PROTECTS_NEXT_SPELL) != 0
+    }
+
+    pub(crate) fn is_land(&self, name: &str) -> bool {
+        (self.tables.flags(name) & FLAG_TYPE_LAND) != 0
+    }
+
+    pub(crate) fn is_triggered_land(&self, name: &str) -> bool {
+        (self.tables.flags(name) & FLAG_TRIGGERED_LAND) != 0
+    }
+
+    pub(crate) fn mana_value(&self, name: &str) -> Option<u32> {
+        self.tables.cards.get(name).map(|card| card.mana_value)
+    }
+
+    pub(crate) fn contains_card(&self, name: &str) -> bool {
+        self.tables.cards.contains_key(name)
+    }
+
+    pub(crate) fn mana_ability(&self, name: &str) -> Option<&ManaAbility> {
+        self.tables.mana_abilities.get(name)
+    }
+
     fn opposing_damageable_permanent(
         actor: mtg_core::Player,
         object: &layers::Characteristics,
@@ -534,11 +812,13 @@ impl ControlledPolicy {
 
     fn useful_removal(
         &self,
-        view: &View,
+        index: &mut ViewIndex<'_>,
         name: &str,
         budget: &mut WorkBudget,
     ) -> Result<bool, String> {
-        if self.creature_or_planeswalker_removal.contains(name) {
+        let view = index.view;
+        let flags = self.tables.flags(name);
+        if (flags & FLAG_CREATURE_OR_PW_REMOVAL) != 0 {
             // Priority and mana prompts precede the source-specific target prompt.
             budget.spend(view.characteristics.len() as u64)?;
             return Ok(view
@@ -546,12 +826,13 @@ impl ControlledPolicy {
                 .values()
                 .any(|object| Self::opposing_damageable_permanent(view.state.actor, object)));
         }
-        if self.creature_removal.contains(name) {
-            budget.spend(view.creatures.len() as u64 * view.state.public_objects.len() as u64)?;
+        if (flags & FLAG_CREATURE_REMOVAL) != 0 {
+            index.ensure_public(budget)?;
+            let public = index.public_by_id.as_ref().unwrap();
+            budget.spend(view.creatures.len() as u64)?;
             return Ok(view.creatures.iter().any(|creature| {
-                view.state.public_objects.iter().any(|object| {
-                    object.id == creature.object
-                        && object.controller != view.state.actor
+                public.find(creature.object).is_some_and(|object| {
+                    object.controller != view.state.actor
                         && self.removal_can_affect(view, name, object)
                 })
             }));
@@ -565,9 +846,11 @@ impl ControlledPolicy {
         spell: &str,
         object: &mtg_core::PublicObject,
     ) -> bool {
-        self.conditional_removal
+        self.tables
+            .cards
             .get(spell)
-            .is_none_or(|&(normal, revolt)| {
+            .and_then(|card| card.conditional_removal)
+            .is_none_or(|(normal, revolt)| {
                 let limit = if view.permanent_left_battlefield_this_turn[view.state.actor.index()] {
                     revolt
                 } else {
@@ -580,10 +863,11 @@ impl ControlledPolicy {
     }
     fn modal_targets(
         &self,
-        view: &View,
+        index: &mut ViewIndex<'_>,
         effect: &Effect,
         budget: &mut WorkBudget,
     ) -> Result<Vec<Target>, String> {
+        let view = index.view;
         if matches!(
             effect,
             Effect::CounterSpellByControllerGraveyardSize
@@ -651,6 +935,15 @@ impl ControlledPolicy {
         ) {
             return Ok(vec![]);
         }
+        match effect {
+            Effect::CounterIfColor { .. } | Effect::CounterSpellOfColor { .. } => {
+                index.ensure_stack(budget)?;
+            }
+            Effect::DamageCreature { .. } | Effect::DamageEachTarget { .. } => {
+                index.ensure_creatures(budget)?;
+            }
+            _ => {}
+        }
         let mut targets = vec![];
         for object in &view.state.public_objects {
             budget.spend(1)?;
@@ -659,14 +952,12 @@ impl ControlledPolicy {
             }
             let useful = match effect {
                 Effect::CounterIfColor { color } | Effect::CounterSpellOfColor { color } => {
-                    budget.spend(view.stack.len() as u64)?;
+                    let stack = index.stack_by_id.as_ref().unwrap();
                     view.characteristics
                         .get(&object.id)
                         .is_some_and(|c| c.colors.contains(color))
-                        && view.stack.iter().any(|s| {
-                            s.object == object.id
-                                && !s.kind.is_ability()
-                                && s.controller != view.state.actor
+                        && stack.find(object.id).is_some_and(|s| {
+                            !s.kind.is_ability() && s.controller != view.state.actor
                         })
                 }
                 Effect::DestroyIfColor { color } | Effect::DestroyPermanentOfColor { color } => {
@@ -683,18 +974,22 @@ impl ControlledPolicy {
                             .get(&object.id)
                             .is_some_and(|c| c.types.contains(&CardType::Artifact))
                 }
-                Effect::DamageCreature { .. } => {
-                    budget.spend(view.creatures.len() as u64)?;
-                    view.creatures.iter().any(|c| c.object == object.id)
-                }
+                Effect::DamageCreature { .. } => index
+                    .creatures_by_id
+                    .as_ref()
+                    .unwrap()
+                    .find(object.id)
+                    .is_some(),
                 Effect::DamageEachTarget { amount, .. } => {
-                    budget.spend(view.creatures.len() as u64)?;
                     object.zone == mtg_core::Zone::Battlefield
-                        && view.creatures.iter().any(|c| {
-                            c.object == object.id
-                                && i64::from(c.toughness) - i64::from(c.damage)
-                                    <= i64::from(*amount)
-                        })
+                        && index
+                            .creatures_by_id
+                            .as_ref()
+                            .unwrap()
+                            .find(object.id)
+                            .is_some_and(|c| {
+                                i64::from(c.toughness) - i64::from(c.damage) <= i64::from(*amount)
+                            })
                 }
                 Effect::ReturnNonlandPermanent => {
                     object.zone == mtg_core::Zone::Battlefield
@@ -719,10 +1014,11 @@ impl ControlledPolicy {
 
     fn useful_mode(
         &self,
-        view: &View,
+        index: &mut ViewIndex<'_>,
         effect: &Effect,
         budget: &mut WorkBudget,
     ) -> Result<bool, String> {
+        let view = index.view;
         match effect {
             Effect::SurveilThenDraw { draw, .. } => {
                 Ok(view.state.library_sizes[view.state.actor.index()] >= *draw)
@@ -747,21 +1043,21 @@ impl ControlledPolicy {
             Effect::EachOpponentSacrifices { filter } => {
                 Self::opponent_has_sacrifice(view, *filter, budget)
             }
-            _ => Ok(!self.modal_targets(view, effect, budget)?.is_empty()),
+            _ => Ok(!self.modal_targets(index, effect, budget)?.is_empty()),
         }
     }
     fn useful_modes(
         &self,
-        view: &View,
+        index: &mut ViewIndex<'_>,
         name: &str,
         budget: &mut WorkBudget,
     ) -> Result<bool, String> {
-        let Some(modes) = self.modes.get(name) else {
+        let Some(modes) = self.tables.modes.get(name) else {
             return Ok(false);
         };
         for effect in modes {
             budget.spend(1)?;
-            if self.useful_mode(view, effect, budget)? {
+            if self.useful_mode(index, effect, budget)? {
                 return Ok(true);
             }
         }
@@ -774,7 +1070,7 @@ impl ControlledPolicy {
         index: usize,
     ) -> Option<&LoyaltyAbility> {
         let current = view.characteristics.get(&source)?;
-        self.loyalty_abilities.get(&current.name)?.get(index)
+        self.tables.loyalty_abilities.get(&current.name)?.get(index)
     }
 
     fn useful_mana_spell(
@@ -800,17 +1096,17 @@ impl ControlledPolicy {
         let current = view.mana[actor.index()];
         for card in &view.state.own_hand {
             budget.spend(1)?;
-            if !self.staged_casts.contains(&card.card) {
-                continue;
-            }
-            let Some(types) = self.types.get(&card.card) else {
+            let Some(summary) = self.tables.cards.get(&card.card) else {
                 continue;
             };
-            let creature = types.contains(&CardType::Creature);
-            if !creature && !types.contains(&CardType::Planeswalker) {
+            if (summary.flags & FLAG_STAGED_CAST) == 0 {
                 continue;
             }
-            let Some(base) = self.costs.get(&card.card) else {
+            let creature = (summary.flags & FLAG_TYPE_CREATURE) != 0;
+            if !creature && (summary.flags & FLAG_TYPE_PLANESWALKER) == 0 {
+                continue;
+            }
+            let Some(base) = summary.cost.as_ref() else {
                 continue;
             };
             budget.spend(view.named_card_restrictions.len() as u64)?;
@@ -834,28 +1130,31 @@ impl ControlledPolicy {
         name: &str,
         budget: &mut WorkBudget,
     ) -> Result<bool, String> {
-        if let Some(&production) = self.mana_producing_spells.get(name) {
+        let Some(summary) = self.tables.cards.get(name) else {
+            return Ok(true);
+        };
+        if let Some(production) = summary.mana_production {
             return self.useful_mana_spell(view, production, budget);
         }
-        if self.artifact_sweeps.contains(name) {
+        if (summary.flags & FLAG_ARTIFACT_SWEEP) != 0 {
             return Ok(Self::opposing_artifact_threshold(view, budget)?.is_some());
         }
-        if self.life_cost_creature_sweeps.contains(name) {
+        if (summary.flags & FLAG_LIFE_COST_CREATURE_SWEEP) != 0 {
             return Ok(Self::creature_sweep_x(view, u16::MAX, budget)?.is_some());
         }
-        if let Some(&filter) = self.untargeted_sacrifices.get(name) {
+        if let Some(filter) = summary.untargeted_sacrifice {
             return Self::opponent_has_sacrifice(view, filter, budget);
         }
-        let Some(amount_per_land) = self.nonbasic_damage.get(name) else {
+        let Some(amount_per_land) = summary.nonbasic_damage else {
             return Ok(true);
         };
         let mut damage = [0u64; 2];
         for object in &view.state.public_objects {
             budget.spend(1)?;
             if object.zone == mtg_core::Zone::Battlefield
-                && self.nonbasic_lands.contains(&object.card)
+                && (self.tables.flags(&object.card) & FLAG_NONBASIC_LAND) != 0
             {
-                damage[object.controller.index()] += u64::from(*amount_per_land);
+                damage[object.controller.index()] += u64::from(amount_per_land);
             }
         }
         let actor = view.state.actor;
@@ -986,59 +1285,79 @@ impl ControlledPolicy {
         name: &str,
         budget: &mut WorkBudget,
     ) -> Result<bool, String> {
-        if !self.graveyard_exile.contains(name) {
+        if (self.tables.flags(name) & FLAG_GRAVEYARD_EXILE) == 0 {
             return Ok(true);
         }
         budget.spend(view.state.public_objects.len() as u64)?;
         Ok(view.state.public_objects.iter().any(|o| {
+            let flags = self.tables.flags(&o.card);
             o.zone == mtg_core::Zone::Graveyard
                 && o.owner != view.state.actor
                 && !o.token
                 && !o.spell_copy
                 && !o.card_copy
-                && (!self
-                    .types
-                    .get(&o.card)
-                    .is_some_and(|types| types.contains(&CardType::Land))
-                    || self.nonbasic_lands.contains(&o.card))
+                && ((flags & FLAG_TYPE_LAND) == 0 || (flags & FLAG_NONBASIC_LAND) != 0)
         }))
     }
     fn pending_costs(
         &self,
-        view: &View,
+        index: &mut ViewIndex<'_>,
         legacy_only: bool,
         budget: &mut WorkBudget,
     ) -> Result<Vec<ManaCost>, String> {
+        let view = index.view;
         let actor = view.state.actor;
         let sorcery_window = view.stack.is_empty()
             && view.turn.as_ref().is_some_and(|t| {
                 t.active == actor && matches!(t.step, Step::PrecombatMain | Step::PostcombatMain)
             });
         let mut costs = vec![];
-        budget.spend(exile_lookup_work(view))?;
-        for card in playable_cards(view) {
+        index.ensure_playable(budget)?;
+        let playable_owned;
+        let playable: &[&PublicObject];
+        let hand_slice;
+        let hand_only = match index.playable.as_ref().unwrap() {
+            PlayableCache::HandOnly(hand) => {
+                hand_slice = *hand;
+                playable = &[];
+                true
+            }
+            PlayableCache::Extended { list, .. } => {
+                hand_slice = &[];
+                playable_owned = list.clone();
+                playable = &playable_owned;
+                false
+            }
+        };
+        let count = if hand_only {
+            hand_slice.len()
+        } else {
+            playable.len()
+        };
+        for i in 0..count {
+            let card = if hand_only { &hand_slice[i] } else { playable[i] };
             budget.spend(1)?;
-            if legacy_only && self.staged_casts.contains(&card.card) {
+            let summary = self.tables.cards.get(&card.card);
+            let flags = summary.map_or(0, |s| s.flags);
+            if legacy_only && (flags & FLAG_STAGED_CAST) != 0 {
                 continue;
             }
             if !self.useful_graveyard_exile(view, &card.card, budget)? {
                 continue;
             }
-            if self.sorceries.contains(&card.card) && !sorcery_window {
+            if (flags & FLAG_SORCERY) != 0 && !sorcery_window {
                 continue;
             }
             if !self.useful_untargeted(view, &card.card, budget)? {
                 continue;
             }
-            if self.modes.contains_key(&card.card)
-                && !self.useful_modes(view, &card.card, budget)?
+            if self.tables.modes.contains_key(&card.card)
+                && !self.useful_modes(index, &card.card, budget)?
             {
                 continue;
             }
-            if let Some(kind) = self.counters.get(&card.card) {
-                budget.spend(
-                    view.stack.len() as u64 * (1 + view.state.public_objects.len() as u64),
-                )?;
+            if let Some(kind) = summary.and_then(|s| s.counter) {
+                budget.spend(view.stack.len() as u64)?;
                 if !view
                     .stack
                     .iter()
@@ -1047,10 +1366,10 @@ impl ControlledPolicy {
                     continue;
                 }
             }
-            if !self.useful_removal(view, &card.card, budget)? {
+            if !self.useful_removal(index, &card.card, budget)? {
                 continue;
             }
-            if let Some(cost) = self.costs.get(&card.card) {
+            if let Some(cost) = summary.and_then(|s| s.cost.as_ref()) {
                 budget.spend(view.named_card_restrictions.len() as u64)?;
                 costs.push(
                     view.spell_cost_modifiers
@@ -1079,16 +1398,16 @@ impl ControlledPolicy {
         if legacy_only {
             return Ok(costs);
         }
-        if let Some(cost) = self.pending_attachment_cost(view, budget)? {
+        if let Some(cost) = self.pending_attachment_cost(index, budget)? {
             costs.push(cost.clone());
         }
         if let Some(cost) = self.pending_class_cost(view, budget)? {
             costs.push(cost.clone());
         }
         for source in &view.state.public_objects {
-            if !self.sacrifice_abilities.contains_key(&source.card) {
+            let Some(abilities) = self.tables.sacrifice_abilities.get(&source.card) else {
                 continue;
-            }
+            };
             budget.spend(1 + view.named_card_restrictions.len() as u64)?;
             if source.controller != actor
                 || source.zone != mtg_core::Zone::Battlefield
@@ -1096,29 +1415,20 @@ impl ControlledPolicy {
             {
                 continue;
             }
-            if let Some(abilities) = self.sacrifice_abilities.get(&source.card) {
-                let [ability] = abilities.as_slice() else {
-                    // Staged funding gets its cost from the selected ability.
-                    continue;
-                };
-                if let Some(useful) = Self::useful_sacrifice_sweep(view, source, ability, budget)? {
-                    if useful {
-                        costs.push(ability.cost.clone());
-                    }
-                    continue;
-                }
-                budget.spend(view.state.public_objects.len() as u64)?;
-                if view.state.public_objects.iter().any(|o| {
-                    o.controller == actor
-                        && o.zone == mtg_core::Zone::Battlefield
-                        && (o.added_subtypes.contains(&ability.subtype)
-                            || self
-                                .subtypes
-                                .get(&o.card)
-                                .is_some_and(|ts| ts.contains(&ability.subtype)))
-                }) {
+            let [ability] = abilities.as_slice() else {
+                // Staged funding gets its cost from the selected ability.
+                continue;
+            };
+            if let Some(useful) = Self::useful_sacrifice_sweep(view, source, ability, budget)? {
+                if useful {
                     costs.push(ability.cost.clone());
                 }
+                continue;
+            }
+            let subtypes = index.own_battlefield_subtypes(&self.tables, budget)?;
+            budget.spend(1)?;
+            if subtypes.contains(&ability.subtype) {
+                costs.push(ability.cost.clone());
             }
         }
         Ok(costs)
@@ -1148,7 +1458,8 @@ impl ControlledPolicy {
             .filter(|o| o.zone == mtg_core::Zone::Battlefield && o.controller == actor)
             .filter(|o| !named_activation_restricted(view, o))
             .find_map(|o| {
-                self.class_costs
+                self.tables
+                    .class_costs
                     .get(&o.card)
                     .and_then(|costs| costs.get(usize::from(o.class_level.max(1) - 1)))
             }))
@@ -1156,9 +1467,10 @@ impl ControlledPolicy {
 
     fn pending_attachment_cost<'a>(
         &'a self,
-        view: &View,
+        index: &mut ViewIndex<'_>,
         budget: &mut WorkBudget,
     ) -> Result<Option<&'a ManaCost>, String> {
+        let view = index.view;
         let actor = view.state.actor;
         if !view.stack.is_empty()
             || !view.turn.as_ref().is_some_and(|t| {
@@ -1167,452 +1479,440 @@ impl ControlledPolicy {
         {
             return Ok(None);
         }
-        budget.spend(
-            view.state.public_objects.len() as u64
-                * (view.creatures.len() as u64 + view.named_card_restrictions.len() as u64 + 1),
-        )?;
-        let has_creature = view.creatures.iter().any(|c| {
-            view.state
-                .public_objects
-                .iter()
-                .any(|o| o.id == c.object && o.controller == actor)
-        });
-        let has_land = view.characteristics.values().any(|v| {
-            v.zone == mtg_core::Zone::Battlefield
-                && v.controller == actor
-                && v.types.contains(&CardType::Land)
-        });
-        Ok(view
-            .state
-            .public_objects
-            .iter()
-            .filter(|o| {
-                o.controller == actor
-                    && o.zone == mtg_core::Zone::Battlefield
-                    && o.attached_to.is_none()
-            })
-            .filter(|o| !named_activation_restricted(view, o))
-            .filter_map(|o| self.attachment_costs.get(&o.card))
-            .find_map(|(recipient, cost)| match recipient {
-                CardType::Land if has_land => Some(cost),
-                CardType::Creature if has_creature => Some(cost),
-                _ => None,
-            }))
+        budget.spend(view.state.public_objects.len() as u64)?;
+        let mut has_creature: Option<bool> = None;
+        let mut has_land: Option<bool> = None;
+        for object in &view.state.public_objects {
+            if object.controller != actor
+                || object.zone != mtg_core::Zone::Battlefield
+                || object.attached_to.is_some()
+            {
+                continue;
+            }
+            let Some((recipient, cost)) = self.tables.attachment_costs.get(&object.card) else {
+                continue;
+            };
+            budget.spend(1 + view.named_card_restrictions.len() as u64)?;
+            if named_activation_restricted(view, object) {
+                continue;
+            }
+            match recipient {
+                CardType::Creature => {
+                    let exists = match has_creature {
+                        Some(v) => v,
+                        None => {
+                            index.ensure_public(budget)?;
+                            let public = index.public_by_id.as_ref().unwrap();
+                            budget.spend(view.creatures.len() as u64)?;
+                            let v = view.creatures.iter().any(|c| {
+                                public.find(c.object).is_some_and(|o| o.controller == actor)
+                            });
+                            has_creature = Some(v);
+                            v
+                        }
+                    };
+                    if exists {
+                        return Ok(Some(cost));
+                    }
+                }
+                CardType::Land => {
+                    let exists = match has_land {
+                        Some(v) => v,
+                        None => {
+                            budget.spend(view.characteristics.len() as u64)?;
+                            let v = view.characteristics.values().any(|v| {
+                                v.zone == mtg_core::Zone::Battlefield
+                                    && v.controller == actor
+                                    && v.types.contains(&CardType::Land)
+                            });
+                            has_land = Some(v);
+                            v
+                        }
+                    };
+                    if exists {
+                        return Ok(Some(cost));
+                    }
+                }
+                _ => {}
+            }
+        }
+        Ok(None)
     }
+
     pub fn new(definitions: &Definitions) -> Self {
-        Self {
-            sacrifice_abilities: definitions
-                .keys()
-                .filter_map(|name| {
-                    let abilities = definitions.sacrifice_abilities(name);
-                    (!abilities.is_empty()).then(|| (name.clone(), abilities.to_vec()))
-                })
-                .collect(),
-            loyalty_abilities: definitions
-                .keys()
-                .filter_map(|name| {
-                    let abilities = definitions.loyalty_abilities(name);
-                    (!abilities.is_empty()).then(|| (name.clone(), abilities.to_vec()))
-                })
-                .collect(),
-            subtypes: definitions
-                .keys()
-                .map(|name| (name.clone(), definitions.creature_subtypes(name)))
-                .collect(),
-            graveyard_exile: definitions
-                .iter()
-                .filter_map(|(name, def)| {
-                    matches!(
-                        def,
-                        Definition::TargetedSpell {
-                            effect: Effect::SearchGraveyardCardName,
-                            ..
-                        } | Definition::Instant {
-                            effect: Effect::SearchGraveyardCardName,
-                            ..
-                        } | Definition::AlternativeInstant {
-                            effect: Effect::SearchGraveyardCardName,
-                            ..
-                        } | Definition::ReplicateSpell {
-                            effect: Effect::SearchGraveyardCardName,
+        let mut cards = HashMap::with_capacity(definitions.len());
+        let mut sacrifice_abilities = HashMap::new();
+        let mut loyalty_abilities = HashMap::new();
+        let mut subtypes = HashMap::new();
+        let mut mana_abilities = HashMap::new();
+        let mut land_effects = HashMap::new();
+        let mut modes = HashMap::new();
+        let mut attachment_costs = HashMap::new();
+        let mut class_costs = HashMap::new();
+        let mut opening_lands = HashSet::new();
+        let mut has_graveyard_sweep_taps = false;
+        let mut has_protection_sources = false;
+
+        for (name, def) in definitions.iter() {
+            let mut flags = 0u32;
+
+            let sac = definitions.sacrifice_abilities(name);
+            if !sac.is_empty() {
+                sacrifice_abilities.insert(name.clone(), sac.to_vec());
+            }
+            let loyalty = definitions.loyalty_abilities(name);
+            if !loyalty.is_empty() {
+                loyalty_abilities.insert(name.clone(), loyalty.to_vec());
+            }
+            let card_subtypes = definitions.creature_subtypes(name);
+            if !card_subtypes.is_empty() {
+                subtypes.insert(name.clone(), card_subtypes);
+            }
+            if matches!(
+                def,
+                Definition::TargetedSpell {
+                    effect: Effect::SearchGraveyardCardName,
+                    ..
+                } | Definition::Instant {
+                    effect: Effect::SearchGraveyardCardName,
+                    ..
+                } | Definition::AlternativeInstant {
+                    effect: Effect::SearchGraveyardCardName,
+                    ..
+                } | Definition::ReplicateSpell {
+                    effect: Effect::SearchGraveyardCardName,
+                    ..
+                }
+            ) {
+                flags |= FLAG_GRAVEYARD_EXILE;
+            }
+            if def.tap_ability().is_some_and(|ability| {
+                matches!(
+                    ability.instructions.as_slice(),
+                    [
+                        Instruction::ExileSourceAndAllGraveyards,
+                        Instruction::Draw { count: 1 }
+                    ]
+                )
+            }) {
+                flags |= FLAG_GRAVEYARD_SWEEP_TAP;
+                has_graveyard_sweep_taps = true;
+            }
+            let conditional_removal = if let Definition::TargetedSpell {
+                effect:
+                    Effect::DestroyCreatureByManaValue {
+                        maximum,
+                        revolt_maximum,
+                    },
+                ..
+            } = def
+            {
+                Some((*maximum, *revolt_maximum))
+            } else {
+                None
+            };
+            if let Some(ability) = def.mana_ability() {
+                mana_abilities.insert(name.clone(), ability);
+            }
+            if let Definition::ActivatedLand { effect, .. } = def {
+                land_effects.insert(name.clone(), effect.clone());
+            }
+            if definitions.is_legendary(name) {
+                flags |= FLAG_LEGENDARY;
+            }
+            let mut mana_production = None;
+            let mut nonbasic_damage = None;
+            if let Definition::Spell { instructions, .. } = def {
+                mana_production = ManaProduction::from_instructions(instructions);
+                if let [Instruction::DamageEachPlayerForNonbasicLands { amount_per_land }] =
+                    instructions.as_slice()
+                {
+                    nonbasic_damage = Some(*amount_per_land);
+                }
+            }
+            if let Definition::VariableSpell { instructions, .. } = def
+                && instructions.as_slice()
+                    == [Instruction::DestroyArtifactsWithManaValueAtMostX]
+            {
+                flags |= FLAG_ARTIFACT_SWEEP;
+            }
+            if let Definition::SpellWithLifeCostX { instructions, .. } = def
+                && instructions.as_slice()
+                    == [Instruction::ReduceCreatureStatsByXUntilEndOfTurn]
+            {
+                flags |= FLAG_LIFE_COST_CREATURE_SWEEP;
+            }
+            if let Definition::ModalSpell {
+                modes: card_modes, ..
+            }
+            | Definition::ModalSpellWithCondition {
+                modes: card_modes, ..
+            } = def
+            {
+                modes.insert(name.clone(), card_modes.clone());
+            }
+            let card_types = def.card_types();
+            if card_types.contains(&CardType::Creature) {
+                flags |= FLAG_TYPE_CREATURE;
+            }
+            if card_types.contains(&CardType::Planeswalker) {
+                flags |= FLAG_TYPE_PLANESWALKER;
+            }
+            if card_types.contains(&CardType::Land) {
+                flags |= FLAG_TYPE_LAND;
+            }
+            if LandCountPolicy::is_opening_land(def) {
+                opening_lands.insert(name.clone());
+            }
+            if !def.has_flash()
+                && matches!(
+                    def,
+                    Definition::Creature { .. }
+                        | Definition::Planeswalker { .. }
+                        | Definition::NonSiegeBattle { .. }
+                        | Definition::Siege { .. }
+                        | Definition::Enchantment { .. }
+                        | Definition::Class { .. }
+                        | Definition::Artifact { .. }
+                        | Definition::Vehicle { .. }
+                        | Definition::Equipment { .. }
+                        | Definition::Fortification { .. }
+                        | Definition::Aura { .. }
+                        | Definition::Spell {
+                            timing: SpellTiming::Sorcery,
                             ..
                         }
-                    )
-                    .then_some(name.clone())
-                })
-                .collect(),
-            graveyard_sweep_taps: definitions
-                .iter()
-                .filter(|(_, definition)| {
-                    definition.tap_ability().is_some_and(|ability| {
-                        matches!(
-                            ability.instructions.as_slice(),
-                            [
-                                Instruction::ExileSourceAndAllGraveyards,
-                                Instruction::Draw { count: 1 }
-                            ]
-                        )
-                    })
-                })
-                .map(|(name, _)| name.clone())
-                .collect(),
-            conditional_removal: definitions
-                .iter()
-                .filter_map(|(name, def)| {
-                    if let Definition::TargetedSpell {
-                        effect:
-                            Effect::DestroyCreatureByManaValue {
-                                maximum,
-                                revolt_maximum,
-                            },
-                        ..
-                    } = def
-                    {
-                        Some((name.clone(), (*maximum, *revolt_maximum)))
-                    } else {
-                        None
+                        | Definition::AlternativeSpell {
+                            timing: SpellTiming::Sorcery,
+                            ..
+                        }
+                        | Definition::VariableSpell {
+                            timing: SpellTiming::Sorcery,
+                            ..
+                        }
+                        | Definition::SpellWithLifeCostX {
+                            timing: SpellTiming::Sorcery,
+                            ..
+                        }
+                        | Definition::TieredSpell {
+                            timing: SpellTiming::Sorcery,
+                            ..
+                        }
+                        | Definition::ReplicateSpell {
+                            timing: SpellTiming::Sorcery,
+                            ..
+                        }
+                        | Definition::TargetedSpell {
+                            timing: SpellTiming::Sorcery,
+                            ..
+                        }
+                        | Definition::TargetedSpellWithAlternative {
+                            timing: SpellTiming::Sorcery,
+                            ..
+                        }
+                        | Definition::TargetedKickerSpell {
+                            timing: SpellTiming::Sorcery,
+                            ..
+                        }
+                        | Definition::GiftBounceSpell {
+                            timing: SpellTiming::Sorcery,
+                            ..
+                        }
+                        | Definition::TargetedStormSpell {
+                            timing: SpellTiming::Sorcery,
+                            ..
+                        }
+                        | Definition::DividedCreatureDamage {
+                            timing: SpellTiming::Sorcery,
+                            ..
+                        }
+                        | Definition::ModalSpell {
+                            timing: SpellTiming::Sorcery,
+                            ..
+                        }
+                        | Definition::ModalSpellWithCondition {
+                            timing: SpellTiming::Sorcery,
+                            ..
+                        }
+                )
+            {
+                flags |= FLAG_SORCERY;
+            }
+            let counter = match def {
+                Definition::ReplicateSpell { effect, .. }
+                | Definition::Instant { effect, .. }
+                | Definition::AlternativeInstant { effect, .. }
+                | Definition::TargetedSpellWithAlternative { effect, .. }
+                | Definition::TargetedSpell { effect, .. }
+                | Definition::TargetedStormSpell { effect, .. } => match effect {
+                    Effect::Counter
+                    | Effect::CounterUnlessPay { .. }
+                    | Effect::CounterUnlessPayWithTargetDiscount { .. } => Some(CounterKind::Spell),
+                    Effect::CounterInstantOrSorceryUnlessPay { .. } => {
+                        Some(CounterKind::InstantOrSorcery)
                     }
-                })
-                .collect(),
-            mana_abilities: definitions
-                .iter()
-                .filter_map(|(name, def)| def.mana_ability().map(|ability| (name.clone(), ability)))
-                .collect(),
-            land_effects: definitions
-                .iter()
-                .filter_map(|(name, def)| {
-                    if let Definition::ActivatedLand { effect, .. } = def {
-                        Some((name.clone(), effect.clone()))
-                    } else {
-                        None
+                    Effect::CounterNoncreatureAndExile
+                    | Effect::CounterNoncreatureUnlessPay { .. } => Some(CounterKind::Noncreature),
+                    Effect::CounterSpellWithManaValue { value } => {
+                        Some(CounterKind::ManaValue(*value))
                     }
-                })
-                .collect(),
-            legendary: definitions
-                .keys()
-                .filter(|name| definitions.is_legendary(name))
-                .cloned()
-                .collect(),
-            mana_producing_spells: definitions
-                .iter()
-                .filter_map(|(name, definition)| {
-                    let Definition::Spell { instructions, .. } = definition else {
-                        return None;
-                    };
-                    ManaProduction::from_instructions(instructions)
-                        .map(|production| (name.clone(), production))
-                })
-                .collect(),
-            nonbasic_damage: definitions
-                .iter()
-                .filter_map(|(name, definition)| {
-                    if let Definition::Spell { instructions, .. } = definition
-                        && let [Instruction::DamageEachPlayerForNonbasicLands { amount_per_land }] =
-                            instructions.as_slice()
-                    {
-                        Some((name.clone(), *amount_per_land))
-                    } else {
-                        None
+                    Effect::CounterSpellWithManaValueAtMost { maximum } => {
+                        Some(CounterKind::ManaValueAtMost(*maximum))
                     }
-                })
-                .collect(),
-            artifact_sweeps: definitions
-                .iter()
-                .filter_map(|(name, definition)| match definition {
-                    Definition::VariableSpell { instructions, .. }
-                        if instructions.as_slice()
-                            == [Instruction::DestroyArtifactsWithManaValueAtMostX] =>
-                    {
-                        Some(name.clone())
+                    Effect::CounterCreatureSpellByStats { maximum } => {
+                        Some(CounterKind::CreatureByStats(*maximum))
                     }
+                    Effect::CounterAbility => Some(CounterKind::Ability),
+                    Effect::CounterTriggeredOrColorless => Some(CounterKind::TriggeredOrColorless),
                     _ => None,
-                })
-                .collect(),
-            life_cost_creature_sweeps: definitions
-                .iter()
-                .filter_map(|(name, definition)| {
-                    if let Definition::SpellWithLifeCostX { instructions, .. } = definition
-                        && instructions.as_slice()
-                            == [Instruction::ReduceCreatureStatsByXUntilEndOfTurn]
-                    {
-                        Some(name.clone())
-                    } else {
-                        None
-                    }
-                })
-                .collect(),
-            modes: definitions
-                .iter()
-                .filter_map(|(n, d)| {
-                    if let Definition::ModalSpell { modes, .. }
-                    | Definition::ModalSpellWithCondition { modes, .. } = d
-                    {
-                        Some((n.clone(), modes.clone()))
-                    } else {
-                        None
-                    }
-                })
-                .collect(),
-            types: definitions
-                .iter()
-                .map(|(n, d)| (n.clone(), d.card_types()))
-                .collect(),
-            opening: LandCountPolicy::new(definitions),
-            sorceries: definitions
-                .iter()
-                .filter_map(|(name, definition)| {
-                    if definition.has_flash() {
-                        return None;
-                    }
-                    matches!(
-                        definition,
-                        Definition::Creature { .. }
-                            | Definition::Planeswalker { .. }
-                            | Definition::NonSiegeBattle { .. }
-                            | Definition::Siege { .. }
-                            | Definition::Enchantment { .. }
-                            | Definition::Class { .. }
-                            | Definition::Artifact { .. }
-                            | Definition::Vehicle { .. }
-                            | Definition::Equipment { .. }
-                            | Definition::Fortification { .. }
-                            | Definition::Aura { .. }
-                            | Definition::Spell {
-                                timing: SpellTiming::Sorcery,
-                                ..
-                            }
-                            | Definition::AlternativeSpell {
-                                timing: SpellTiming::Sorcery,
-                                ..
-                            }
-                            | Definition::VariableSpell {
-                                timing: SpellTiming::Sorcery,
-                                ..
-                            }
-                            | Definition::SpellWithLifeCostX {
-                                timing: SpellTiming::Sorcery,
-                                ..
-                            }
-                            | Definition::TieredSpell {
-                                timing: SpellTiming::Sorcery,
-                                ..
-                            }
-                            | Definition::ReplicateSpell {
-                                timing: SpellTiming::Sorcery,
-                                ..
-                            }
-                            | Definition::TargetedSpell {
-                                timing: SpellTiming::Sorcery,
-                                ..
-                            }
-                            | Definition::TargetedSpellWithAlternative {
-                                timing: SpellTiming::Sorcery,
-                                ..
-                            }
-                            | Definition::TargetedKickerSpell {
-                                timing: SpellTiming::Sorcery,
-                                ..
-                            }
-                            | Definition::GiftBounceSpell {
-                                timing: SpellTiming::Sorcery,
-                                ..
-                            }
-                            | Definition::TargetedStormSpell {
-                                timing: SpellTiming::Sorcery,
-                                ..
-                            }
-                            | Definition::DividedCreatureDamage {
-                                timing: SpellTiming::Sorcery,
-                                ..
-                            }
-                            | Definition::ModalSpell {
-                                timing: SpellTiming::Sorcery,
-                                ..
-                            }
-                            | Definition::ModalSpellWithCondition {
-                                timing: SpellTiming::Sorcery,
-                                ..
-                            }
-                    )
-                    .then_some(name.clone())
-                })
-                .collect(),
-            counters: definitions
-                .iter()
-                .filter_map(|(name, definition)| {
-                    let effect = match definition {
-                        Definition::ReplicateSpell { effect, .. }
-                        | Definition::Instant { effect, .. }
-                        | Definition::AlternativeInstant { effect, .. }
-                        | Definition::TargetedSpellWithAlternative { effect, .. }
-                        | Definition::TargetedSpell { effect, .. }
-                        | Definition::TargetedStormSpell { effect, .. } => effect,
-                        _ => return None,
-                    };
-                    match effect {
-                        Effect::Counter
-                        | Effect::CounterUnlessPay { .. }
-                        | Effect::CounterUnlessPayWithTargetDiscount { .. } => {
-                            Some((name.clone(), CounterKind::Spell))
-                        }
-                        Effect::CounterInstantOrSorceryUnlessPay { .. } => {
-                            Some((name.clone(), CounterKind::InstantOrSorcery))
-                        }
-                        Effect::CounterNoncreatureAndExile
-                        | Effect::CounterNoncreatureUnlessPay { .. } => {
-                            Some((name.clone(), CounterKind::Noncreature))
-                        }
-                        Effect::CounterSpellWithManaValue { value } => {
-                            Some((name.clone(), CounterKind::ManaValue(*value)))
-                        }
-                        Effect::CounterSpellWithManaValueAtMost { maximum } => {
-                            Some((name.clone(), CounterKind::ManaValueAtMost(*maximum)))
-                        }
-                        Effect::CounterCreatureSpellByStats { maximum } => {
-                            Some((name.clone(), CounterKind::CreatureByStats(*maximum)))
-                        }
-                        Effect::CounterAbility => Some((name.clone(), CounterKind::Ability)),
-                        Effect::CounterTriggeredOrColorless => {
-                            Some((name.clone(), CounterKind::TriggeredOrColorless))
-                        }
-                        _ => None,
-                    }
-                })
-                .collect(),
-            class_costs: definitions
-                .iter()
-                .filter_map(|(name, d)| match d {
-                    Definition::Class { levels, .. } => Some((
+                },
+                _ => None,
+            };
+            match def {
+                Definition::Class { levels, .. } => {
+                    class_costs.insert(
                         name.clone(),
                         levels.iter().map(|l| l.cost.clone()).collect(),
-                    )),
-                    _ => None,
-                })
-                .collect(),
-            attachment_costs: definitions
-                .iter()
-                .filter_map(|(name, d)| match d {
-                    Definition::Equipment { equip_cost, .. } => {
-                        Some((name.clone(), (CardType::Creature, equip_cost.clone())))
+                    );
+                }
+                Definition::Equipment { equip_cost, .. } => {
+                    attachment_costs.insert(name.clone(), (CardType::Creature, equip_cost.clone()));
+                }
+                Definition::Fortification { fortify_cost, .. } => {
+                    attachment_costs.insert(name.clone(), (CardType::Land, fortify_cost.clone()));
+                }
+                Definition::Aura { .. } => {
+                    flags |= FLAG_AURA;
+                }
+                Definition::TriggeredLand { .. } => {
+                    flags |= FLAG_TRIGGERED_LAND;
+                }
+                Definition::UtilityLand { tap_ability, .. }
+                    if matches!(
+                        tap_ability.instructions.as_slice(),
+                        [Instruction::NextSpellCantBeCounteredThisTurn]
+                    ) =>
+                {
+                    flags |= FLAG_PROTECTS_NEXT_SPELL;
+                    has_protection_sources = true;
+                }
+                _ => {}
+            }
+            if matches!(
+                def,
+                Definition::TargetedSpell {
+                    effect: Effect::ReturnNonlandPermanentAndDrawIfControlled,
+                    ..
+                }
+            ) {
+                flags |= FLAG_FRIENDLY_BOUNCE;
+            }
+            if matches!(
+                def,
+                Definition::DividedCreatureDamage { .. }
+                    | Definition::TargetedSpell {
+                        effect: Effect::DestroyCreatureByManaValue { .. },
+                        ..
                     }
-                    Definition::Fortification { fortify_cost, .. } => {
-                        Some((name.clone(), (CardType::Land, fortify_cost.clone())))
+                    | Definition::Instant {
+                        effect: Effect::ExileCreatureAndGainLife,
+                        ..
                     }
-                    _ => None,
-                })
-                .collect(),
-            auras: definitions
-                .iter()
-                .filter(|(_, definition)| matches!(definition, Definition::Aura { .. }))
-                .map(|(name, _)| name.clone())
-                .collect(),
-            friendly_bounce: definitions
-                .iter()
-                .filter_map(|(name, d)| {
-                    matches!(
-                        d,
-                        Definition::TargetedSpell {
-                            effect: Effect::ReturnNonlandPermanentAndDrawIfControlled,
-                            ..
-                        }
-                    )
-                    .then_some(name.clone())
-                })
-                .collect(),
-            creature_removal: definitions
-                .iter()
-                .filter_map(|(name, d)| {
-                    matches!(
-                        d,
-                        Definition::DividedCreatureDamage { .. }
-                            | Definition::TargetedSpell {
-                                effect: Effect::DestroyCreatureByManaValue { .. },
-                                ..
-                            }
-                            | Definition::Instant {
-                                effect: Effect::ExileCreatureAndGainLife,
-                                ..
-                            }
-                    )
-                    .then_some(name.clone())
-                })
-                .collect(),
-            creature_or_planeswalker_removal: definitions
-                .iter()
-                .filter_map(|(name, definition)| {
-                    let effect = match definition {
-                        Definition::Instant { effect, .. }
-                        | Definition::AlternativeInstant { effect, .. }
-                        | Definition::TargetedSpellWithDiscardOrLife { effect, .. }
-                        | Definition::TargetedSpell { effect, .. }
-                        | Definition::TargetedKickerSpell { effect, .. }
-                        | Definition::ReplicateSpell { effect, .. } => effect,
-                        _ => return None,
-                    };
-                    (matches!(
-                        effect,
-                        Effect::DamageToCreatureOrPlaneswalker { .. }
-                            | Effect::DestroyColoredCreatureOrPlaneswalker { .. }
-                    ) || matches!(effect, Effect::DestroyPermanentWithTypes { types, .. }
-                            if types.len() == 2 && types.contains(&CardType::Creature)
-                                && types.contains(&CardType::Planeswalker)))
-                    .then_some(name.clone())
-                })
-                .collect(),
-            untargeted_sacrifices: definitions
-                .iter()
-                .filter_map(|(name, definition)| {
-                    let instructions = match definition {
-                        Definition::Spell { instructions, .. }
-                        | Definition::AlternativeSpell { instructions, .. } => instructions,
-                        _ => return None,
-                    };
-                    let [Instruction::EachOpponentSacrifices { filter }] = instructions.as_slice()
-                    else {
-                        return None;
-                    };
-                    Some((name.clone(), *filter))
-                })
-                .collect(),
-            nonbasic_lands: definitions
-                .iter()
-                .filter_map(|(name, d)| d.is_nonbasic_land().then_some(name.clone()))
-                .collect(),
-            staged_casts: definitions
-                .iter()
-                .filter(|(_, def)| {
-                    matches!(
-                        def,
-                        Definition::Creature { .. }
-                            | Definition::Artifact { .. }
-                            | Definition::Vehicle { .. }
-                            | Definition::Planeswalker { .. }
-                            | Definition::NonSiegeBattle { .. }
-                            | Definition::Siege { .. }
-                            | Definition::Enchantment { .. }
-                            | Definition::Class { .. }
-                            | Definition::Equipment { .. }
-                            | Definition::Fortification { .. }
-                            | Definition::Spell { .. }
-                            | Definition::AlternativeSpell { .. }
-                            | Definition::VariableSpell { .. }
-                            | Definition::SpellWithLifeCostX { .. }
-                            | Definition::TieredSpell { .. }
-                    )
-                })
-                .map(|(name, _)| name.clone())
-                .collect(),
-            costs: definitions
-                .iter()
-                // The combined cost is a characteristic, never a payable casting cost.
-                .filter(|(_, d)| !matches!(d, Definition::SplitSpell { .. }))
-                .filter(|(_, d)| {
-                    !d.static_abilities().is_some_and(|abilities| {
-                        abilities.contains(&StaticAbility::CantSpendManaToCast)
-                    })
-                })
-                .filter_map(|(name, d)| d.mana_cost().map(|cost| (name.clone(), cost.clone())))
-                .collect(),
+            ) {
+                flags |= FLAG_CREATURE_REMOVAL;
+            }
+            if let Definition::Instant { effect, .. }
+            | Definition::AlternativeInstant { effect, .. }
+            | Definition::TargetedSpellWithDiscardOrLife { effect, .. }
+            | Definition::TargetedSpell { effect, .. }
+            | Definition::TargetedKickerSpell { effect, .. }
+            | Definition::ReplicateSpell { effect, .. } = def
+                && (matches!(
+                    effect,
+                    Effect::DamageToCreatureOrPlaneswalker { .. }
+                        | Effect::DestroyColoredCreatureOrPlaneswalker { .. }
+                ) || matches!(effect, Effect::DestroyPermanentWithTypes { types, .. }
+                    if types.len() == 2
+                        && types.contains(&CardType::Creature)
+                        && types.contains(&CardType::Planeswalker)))
+            {
+                flags |= FLAG_CREATURE_OR_PW_REMOVAL;
+            }
+            let untargeted_sacrifice = match def {
+                Definition::Spell { instructions, .. }
+                | Definition::AlternativeSpell { instructions, .. } => {
+                    if let [Instruction::EachOpponentSacrifices { filter }] =
+                        instructions.as_slice()
+                    {
+                        Some(*filter)
+                    } else {
+                        None
+                    }
+                }
+                _ => None,
+            };
+            if def.is_nonbasic_land() {
+                flags |= FLAG_NONBASIC_LAND;
+            }
+            if matches!(
+                def,
+                Definition::Creature { .. }
+                    | Definition::Artifact { .. }
+                    | Definition::Vehicle { .. }
+                    | Definition::Planeswalker { .. }
+                    | Definition::NonSiegeBattle { .. }
+                    | Definition::Siege { .. }
+                    | Definition::Enchantment { .. }
+                    | Definition::Class { .. }
+                    | Definition::Equipment { .. }
+                    | Definition::Fortification { .. }
+                    | Definition::Spell { .. }
+                    | Definition::AlternativeSpell { .. }
+                    | Definition::VariableSpell { .. }
+                    | Definition::SpellWithLifeCostX { .. }
+                    | Definition::TieredSpell { .. }
+            ) {
+                flags |= FLAG_STAGED_CAST;
+            }
+            // The combined cost is a characteristic, never a payable casting cost.
+            let cost = if !matches!(def, Definition::SplitSpell { .. })
+                && !def.static_abilities().is_some_and(|abilities| {
+                    abilities.contains(&StaticAbility::CantSpendManaToCast)
+                }) {
+                def.mana_cost().cloned()
+            } else {
+                None
+            };
+            cards.insert(
+                name.clone(),
+                CardSummary {
+                    flags,
+                    mana_value: def.mana_value(),
+                    cost,
+                    counter,
+                    conditional_removal,
+                    mana_production,
+                    nonbasic_damage,
+                    untargeted_sacrifice,
+                },
+            );
+        }
+
+        Self {
+            tables: Arc::new(CompiledTables {
+                cards,
+                sacrifice_abilities,
+                loyalty_abilities,
+                subtypes,
+                mana_abilities,
+                land_effects,
+                modes,
+                attachment_costs,
+                class_costs,
+                opening: LandCountPolicy::from_lands(opening_lands),
+                has_graveyard_sweep_taps,
+                has_protection_sources,
+            }),
         }
     }
     pub fn choose(
@@ -1638,6 +1938,7 @@ impl ControlledPolicy {
                 payment(cost, available, budget)
             }
         };
+        let mut index = ViewIndex::new(view);
         let action = match prompt {
             Prompt::ResolutionCast(options) => {
                 if view.resolving.as_ref().map(|r| r.decision_actor) != Some(view.state.actor) {
@@ -1654,7 +1955,7 @@ impl ControlledPolicy {
                     ResolutionCastOptions::Modal(modes) => {
                         for (mode, cast) in modes {
                             budget.spend(1)?;
-                            if self.useful_mode(view, &mode.effect, budget)? {
+                            if self.useful_mode(&mut index, &mode.effect, budget)? {
                                 let next = Prompt::ModeCast {
                                     mode: mode.index,
                                     cast,
@@ -1675,31 +1976,32 @@ impl ControlledPolicy {
                 if !cast_actor(view, p.actor) {
                     return Err("divided-damage prompt does not match actor observation".into());
                 }
-                budget.spend(
-                    p.candidates.len() as u64
-                        * (1 + view.state.public_objects.len() as u64
-                            + view.creatures.len() as u64),
-                )?;
+                index.ensure_public(budget)?;
+                index.ensure_creatures(budget)?;
+                budget.spend(1 + p.candidates.len() as u64)?;
+                let public = index.public_by_id.as_ref().unwrap();
+                let creatures = index.creatures_by_id.as_ref().unwrap();
                 let mut targets: Vec<_> = p
                     .candidates
                     .iter()
-                    .filter_map(|id| {
-                        if !view.state.public_objects.iter().any(|o| {
-                            o.id == *id
-                                && o.controller != p.actor
-                                && o.zone == mtg_core::Zone::Battlefield
+                    .filter_map(|&id| {
+                        if !public.find(id).is_some_and(|o| {
+                            o.controller != p.actor && o.zone == mtg_core::Zone::Battlefield
                         }) {
                             return None;
                         }
-                        view.creatures.iter().find(|c| c.object == *id).map(|c| {
+                        creatures.find(id).map(|c| {
                             (
                                 (i64::from(c.toughness) - i64::from(c.damage)).max(1) as u64,
-                                *id,
+                                id,
                             )
                         })
                     })
                     .collect();
-                budget.spend(targets.len() as u64 * (1 + targets.len() as u64))?;
+                budget.spend(
+                    targets.len() as u64
+                        * (1 + u64::from(targets.len().checked_ilog2().unwrap_or(0))),
+                )?;
                 targets.sort();
                 let Some((_, first)) = targets.first().copied() else {
                     return Ok(Choice::Action(Action::Pass));
@@ -1775,16 +2077,17 @@ impl ControlledPolicy {
                 let mut modes = Vec::new();
                 for mode in &p.modes {
                     budget.spend(1)?;
-                    if !self.useful_mode(view, &mode.effect, budget)? {
+                    if !self.useful_mode(&mut index, &mode.effect, budget)? {
                         continue;
                     }
                     let choices = multiple
                         .targets
                         .get(&mode.index)
                         .ok_or("missing modal targets")?;
-                    let mut targets = self.modal_targets(view, &mode.effect, budget)?;
-                    budget.spend(choices.candidates.len() as u64 * targets.len() as u64)?;
-                    targets.retain(|target| choices.candidates.contains(target));
+                    let mut targets = self.modal_targets(&mut index, &mode.effect, budget)?;
+                    budget.spend((choices.candidates.len() + targets.len()) as u64)?;
+                    let allowed: BTreeSet<_> = choices.candidates.iter().copied().collect();
+                    targets.retain(|target| allowed.contains(target));
                     targets.truncate(choices.count.maximum);
                     if choices.count.allows(targets.len()) {
                         modes.push(ModeSelection {
@@ -1813,7 +2116,7 @@ impl ControlledPolicy {
                 let mut fallback = None;
                 for mode in &p.modes {
                     budget.spend(1)?;
-                    if self.useful_mode(view, &mode.effect, budget)? {
+                    if self.useful_mode(&mut index, &mode.effect, budget)? {
                         let choice = Choice::ModeCast {
                             spell: p.spell,
                             mode: mode.index,
@@ -1837,28 +2140,32 @@ impl ControlledPolicy {
                 if !cast_actor(view, cast.actor) {
                     return Err("modal target prompt does not match actor observation".into());
                 }
-                let card = casting_card(view, cast.spell, budget)?
+                let card = index
+                    .casting_card(cast.spell, budget)?
                     .ok_or("modal spell missing from the actor observation")?;
                 let effect = self
+                    .tables
                     .modes
                     .get(&card.card)
                     .and_then(|m| m.get(mode))
                     .ok_or("invalid mode prompt")?;
-                let mut desired = self.modal_targets(view, effect, budget)?;
+                let mut desired = self.modal_targets(&mut index, effect, budget)?;
                 if matches!(effect, Effect::DamageEachTarget { .. }) {
                     let opponent = Target::Player(cast.actor.opponent());
                     if !desired.contains(&opponent) {
                         desired.push(opponent);
                     }
                 }
-                budget.spend(cast.targets.len() as u64 * desired.len() as u64)?;
+                budget.spend((cast.targets.len() + desired.len()) as u64)?;
                 let targets = if matches!(effect, Effect::DamageEachTarget { .. }) {
-                    desired.retain(|target| cast.targets.contains(target));
+                    let allowed: BTreeSet<_> = cast.targets.iter().copied().collect();
+                    desired.retain(|target| allowed.contains(target));
                     desired.truncate(cast.target_count.maximum);
                     desired
                 } else {
+                    let wanted: BTreeSet<_> = desired.iter().copied().collect();
                     let mut filtered = cast.clone();
-                    filtered.targets.retain(|t| desired.contains(t));
+                    filtered.targets.retain(|t| wanted.contains(t));
                     if filtered.targets.is_empty() {
                         vec![]
                     } else {
@@ -1879,8 +2186,9 @@ impl ControlledPolicy {
                     return Err("trigger target prompt does not match actor observation".into());
                 }
                 if let Some(amount) = p.divided_damage {
-                    budget
-                        .spend(p.targets.len() as u64 * view.state.public_objects.len() as u64)?;
+                    index.ensure_public(budget)?;
+                    budget.spend(p.targets.len() as u64)?;
+                    let public = index.public_by_id.as_ref().unwrap();
                     let assignments = p
                         .targets
                         .iter()
@@ -1888,12 +2196,9 @@ impl ControlledPolicy {
                             let Target::Object(id) = target else {
                                 return None;
                             };
-                            view.state
-                                .public_objects
-                                .iter()
-                                .any(|object| {
-                                    object.id == *id && object.controller == p.actor.opponent()
-                                })
+                            public
+                                .find(*id)
+                                .is_some_and(|object| object.controller == p.actor.opponent())
                                 .then_some(DamageAllocation {
                                     target: *id,
                                     amount,
@@ -1925,14 +2230,14 @@ impl ControlledPolicy {
                         ..
                     }
                 ) {
-                    budget
-                        .spend(p.targets.len() as u64 * view.state.public_objects.len() as u64)?;
+                    index.ensure_public(budget)?;
+                    budget.spend(p.targets.len() as u64)?;
+                    let public = index.public_by_id.as_ref().unwrap();
                     p.targets
                         .iter()
                         .find(|&&target| {
-                            view.state.public_objects.iter().any(|o| {
-                                target == Target::Object(o.id) && o.owner == p.actor.opponent()
-                            })
+                            matches!(target, Target::Object(id)
+                                if public.find(id).is_some_and(|o| o.owner == p.actor.opponent()))
                         })
                         .or_else(|| p.targets.first())
                 } else {
@@ -1969,7 +2274,7 @@ impl ControlledPolicy {
                     abilities: p.abilities.iter().map(|t| t.object).collect(),
                 }
             }
-            Prompt::Opening(p) => self.opening.opening(view, p, budget)?,
+            Prompt::Opening(p) => self.tables.opening.choose_opening(view, p, budget)?,
             Prompt::Turn(p) => TurnPolicy.turn(view, p, budget)?,
             Prompt::SiegeCast(p) => {
                 budget.spend(1)?;
@@ -2036,29 +2341,28 @@ impl ControlledPolicy {
                 }
             }
             Prompt::TargetedCast(p) => {
-                budget.spend(
-                    p.targets.len() as u64
-                        * (1 + view.stack.len() as u64 + view.state.public_objects.len() as u64),
-                )?;
-                budget.spend(p.targets.len() as u64 * view.state.public_objects.len() as u64)?;
-                let card = casting_card(view, p.spell, budget)?;
+                index.ensure_public(budget)?;
+                index.ensure_stack(budget)?;
+                budget.spend(1 + 2 * p.targets.len() as u64)?;
+                let card = index.casting_card(p.spell, budget)?;
                 let spell_name = p
                     .adventure
                     .as_deref()
                     .or_else(|| card.map(|o| o.card.as_str()));
-                if spell_name.is_some_and(|name| self.auras.contains(name)) {
+                let spell_flags = spell_name.map_or(0, |name| self.tables.flags(name));
+                if (spell_flags & FLAG_AURA) != 0 {
                     return Ok(Choice::Action(targeted_action(view, p, funding, budget)?));
                 }
-                let allow_friendly =
-                    spell_name.is_some_and(|name| self.friendly_bounce.contains(name));
-                let creature_or_planeswalker = spell_name
-                    .is_some_and(|name| self.creature_or_planeswalker_removal.contains(name));
+                let allow_friendly = (spell_flags & FLAG_FRIENDLY_BOUNCE) != 0;
+                let creature_or_planeswalker = (spell_flags & FLAG_CREATURE_OR_PW_REMOVAL) != 0;
+                let is_graveyard_exile = (spell_flags & FLAG_GRAVEYARD_EXILE) != 0;
+                let public = index.public_by_id.as_ref().unwrap();
+                let stack = index.stack_by_id.as_ref().unwrap();
                 let enemy_target = p.targets.iter().any(|target| {
-                    view.state.public_objects.iter().any(|o| {
-                        o.zone == mtg_core::Zone::Battlefield
-                            && o.controller != p.actor
-                            && *target == Target::Object(o.id)
-                    })
+                    matches!(target, Target::Object(id)
+                        if public.find(*id).is_some_and(|o| {
+                            o.zone == mtg_core::Zone::Battlefield && o.controller != p.actor
+                        }))
                 });
                 let mut filtered = p.clone();
                 if filtered.discard_or_life.as_ref().is_some_and(|choice| {
@@ -2088,30 +2392,27 @@ impl ControlledPolicy {
                             if view.characteristics.get(id).is_some_and(|object|
                                 Self::opposing_damageable_permanent(view.state.actor, object)));
                     }
-                    if spell_name.is_some_and(|name| self.graveyard_exile.contains(name))
-                        && !view.state.public_objects.iter().any(|o| {
-                            *target == Target::Object(o.id)
-                                && o.owner != p.actor
-                                && o.zone == mtg_core::Zone::Graveyard
+                    let public_obj = match target {
+                        Target::Object(id) => public.find(*id),
+                        Target::Player(_) => None,
+                    };
+                    if is_graveyard_exile
+                        && !public_obj.is_some_and(|o| {
+                            o.owner != p.actor && o.zone == mtg_core::Zone::Graveyard
                         })
                     {
                         return false;
                     }
-                    !view.state.public_objects.iter().any(|o| {
-                        *target == Target::Object(o.id)
-                            && spell_name
-                                .is_some_and(|name| !self.removal_can_affect(view, name, o))
+                    !public_obj.is_some_and(|o| {
+                        spell_name.is_some_and(|name| !self.removal_can_affect(view, name, o))
                     }) && *target != Target::Player(p.actor)
-                        && !view.state.public_objects.iter().any(|o| {
+                        && !public_obj.is_some_and(|o| {
                             o.zone == mtg_core::Zone::Battlefield
                                 && o.controller == p.actor
                                 && (!allow_friendly || enemy_target)
-                                && *target == Target::Object(o.id)
                         })
-                        && !view
-                            .stack
-                            .iter()
-                            .any(|s| *target == Target::Object(s.object) && s.controller == p.actor)
+                        && !matches!(target, Target::Object(id)
+                            if stack.find(*id).is_some_and(|s| s.controller == p.actor))
                 });
                 if let Some(kicker) = &mut filtered.kicker {
                     budget.spend(kicker.targets.len() as u64)?;
@@ -2178,16 +2479,18 @@ impl ControlledPolicy {
                     return Err("cast prompt does not match actor observation".into());
                 }
                 if let Some(variable) = p.x {
-                    let card = casting_card(view, p.spell, budget)?
+                    let card = index
+                        .casting_card(p.spell, budget)?
                         .ok_or("variable-cost spell absent from actor observation")?;
-                    let x = if self.artifact_sweeps.contains(&card.card) {
+                    let flags = self.tables.flags(&card.card);
+                    let x = if (flags & FLAG_ARTIFACT_SWEEP) != 0 {
                         let Some(x) = Self::opposing_artifact_threshold(view, budget)?
                             .filter(|&x| x <= variable.maximum)
                         else {
                             return Ok(Choice::Action(Action::Pass));
                         };
                         x
-                    } else if self.life_cost_creature_sweeps.contains(&card.card) {
+                    } else if (flags & FLAG_LIFE_COST_CREATURE_SWEEP) != 0 {
                         let Some(x) = Self::creature_sweep_x(view, variable.maximum, budget)?
                         else {
                             return Ok(Choice::Action(Action::Pass));
@@ -2302,12 +2605,12 @@ impl ControlledPolicy {
                 }
                 let (candidates, cost) =
                     selected.map_or((&p.candidates, &p.cost), |o| (&o.candidates, &o.cost));
-                budget.spend(candidates.len() as u64 * view.state.public_objects.len() as u64)?;
-                if candidates.iter().any(|id| {
-                    !view.state.public_objects.iter().any(|o| {
-                        o.id == *id
-                            && o.zone == mtg_core::Zone::Battlefield
-                            && o.controller == p.actor
+                index.ensure_public(budget)?;
+                budget.spend(candidates.len() as u64)?;
+                let public = index.public_by_id.as_ref().unwrap();
+                if candidates.iter().any(|&id| {
+                    !public.find(id).is_some_and(|o| {
+                        o.zone == mtg_core::Zone::Battlefield && o.controller == p.actor
                     })
                 }) {
                     return Err("sacrifice candidate absent from public observation".into());
@@ -2356,17 +2659,16 @@ impl ControlledPolicy {
                 if p.actor != view.state.actor || p.actor != view.state.priority {
                     return Err("ninjutsu prompt does not match actor observation".into());
                 }
-                budget.spend(1 + p.attackers.len() as u64 * (1 + view.creatures.len() as u64))?;
+                index.ensure_creatures(budget)?;
+                budget.spend(1 + p.attackers.len() as u64)?;
+                let creatures = index.creatures_by_id.as_ref().unwrap();
                 let attacker = p
                     .attackers
                     .iter()
                     .copied()
                     .min_by_key(|id| {
                         (
-                            view.creatures
-                                .iter()
-                                .find(|c| c.object == *id)
-                                .map_or(0, |c| c.power),
+                            creatures.find(*id).map_or(0, |c| c.power),
                             view.mana_values.get(id).copied().unwrap_or_default(),
                             *id,
                         )
@@ -2408,14 +2710,16 @@ impl ControlledPolicy {
                     }));
                 }
                 if let Some(targets) = &p.graveyard_targets {
-                    budget.spend(
-                        targets.len() as u64 * (1 + view.state.public_objects.len() as u64),
-                    )?;
-                    let card = view
-                        .state
-                        .public_objects
+                    index.ensure_public(budget)?;
+                    budget.spend(targets.len() as u64)?;
+                    let public = index.public_by_id.as_ref().unwrap();
+                    let card = targets
                         .iter()
-                        .filter(|o| o.zone == mtg_core::Zone::Graveyard && targets.contains(&o.id))
+                        .filter_map(|&id| {
+                            public
+                                .find(id)
+                                .filter(|o| o.zone == mtg_core::Zone::Graveyard)
+                        })
                         .max_by_key(|o| {
                             (
                                 view.characteristics
@@ -2550,21 +2854,18 @@ impl ControlledPolicy {
                 }
             }
             Prompt::Legend(p) => {
-                budget.spend(
-                    1 + p.candidates.len() as u64 * view.state.public_objects.len() as u64,
-                )?;
+                index.ensure_public(budget)?;
+                budget.spend(1 + p.candidates.len() as u64)?;
                 if p.actor != view.state.actor || p.candidates.len() < 2 {
                     return Err("legend prompt does not match actor observation".into());
                 }
+                let public = index.public_by_id.as_ref().unwrap();
                 let mut keep = None;
-                for id in &p.candidates {
-                    let o = view
-                        .state
-                        .public_objects
-                        .iter()
-                        .find(|o| {
-                            o.id == *id
-                                && o.controller == p.actor
+                for &id in &p.candidates {
+                    let o = public
+                        .find(id)
+                        .filter(|o| {
+                            o.controller == p.actor
                                 && o.card == p.name
                                 && o.zone == mtg_core::Zone::Battlefield
                         })
@@ -2582,19 +2883,13 @@ impl ControlledPolicy {
                 if p.actor != view.state.actor || p.actor != view.state.priority {
                     return Err("activation prompt does not match actor observation".into());
                 }
-                let mut target = None;
-                for candidate in &p.targets {
-                    for object in &view.state.public_objects {
-                        budget.spend(1)?;
-                        if *candidate == Target::Object(object.id) && object.controller != p.actor {
-                            target = Some(*candidate);
-                            break;
-                        }
-                    }
-                    if target.is_some() {
-                        break;
-                    }
-                }
+                index.ensure_public(budget)?;
+                budget.spend(p.targets.len() as u64)?;
+                let public = index.public_by_id.as_ref().unwrap();
+                let target = p.targets.iter().copied().find(|candidate| {
+                    matches!(candidate, Target::Object(id)
+                        if public.find(*id).is_some_and(|object| object.controller != p.actor))
+                });
                 match target {
                     Some(target) => Action::ActivateLand {
                         source: p.source,
@@ -2622,7 +2917,7 @@ impl ControlledPolicy {
                     return Err("mana prompt does not match actor observation".into());
                 }
                 let mut choice = p.choices[0];
-                let costs = self.pending_costs(view, funding == FundingMode::Staged, budget)?;
+                let costs = self.pending_costs(&mut index, funding == FundingMode::Staged, budget)?;
                 'costs: for cost in costs {
                     if cost.has_hybrid() {
                         budget.spend(1024)?;
@@ -2704,7 +2999,7 @@ impl ControlledPolicy {
                     return Ok(Choice::ArtifactReturnSource(option.source));
                 }
                 if funding != FundingMode::Announce
-                    && let Some(choice) = vehicle_action(view, p, budget)?
+                    && let Some(choice) = vehicle_action(&mut index, p, budget)?
                 {
                     return Ok(choice);
                 }
@@ -2729,69 +3024,83 @@ impl ControlledPolicy {
                 {
                     return Ok(Choice::Action(Action::ActivateFetch { source: *source }));
                 }
-                for source in &p.targeted_ability_sources {
-                    budget.spend(view.state.public_objects.len() as u64)?;
-                    let name = &view
-                        .state
-                        .public_objects
-                        .iter()
-                        .find(|o| o.id == *source)
-                        .ok_or("land ability source absent")?
-                        .card;
-                    for object in &view.state.public_objects {
+                if !p.targeted_ability_sources.is_empty() {
+                    index.ensure_public(budget)?;
+                    let public = index.public_by_id.as_ref().unwrap();
+                    let mut has_opposing_nonbasic: Option<bool> = None;
+                    let mut has_opposing_legendary_creature: Option<bool> = None;
+                    for source in &p.targeted_ability_sources {
                         budget.spend(1)?;
-                        let useful = match self.land_effects.get(name) {
-                            Some(Effect::DestroyNonbasicLand) => {
-                                self.nonbasic_lands.contains(&object.card)
-                            }
+                        let name = &public
+                            .find(*source)
+                            .ok_or("land ability source absent")?
+                            .card;
+                        let useful = match self.tables.land_effects.get(name) {
+                            Some(Effect::DestroyNonbasicLand) => match has_opposing_nonbasic {
+                                Some(v) => v,
+                                None => {
+                                    budget.spend(view.state.public_objects.len() as u64)?;
+                                    let v = view.state.public_objects.iter().any(|object| {
+                                        object.zone == mtg_core::Zone::Battlefield
+                                            && object.controller != p.actor
+                                            && (self.tables.flags(&object.card)
+                                                & FLAG_NONBASIC_LAND)
+                                                != 0
+                                    });
+                                    has_opposing_nonbasic = Some(v);
+                                    v
+                                }
+                            },
                             Some(Effect::ReturnLegendaryCreature) => {
-                                self.legendary.contains(&object.card)
-                                    && self
-                                        .types
-                                        .get(&object.card)
-                                        .is_some_and(|types| types.contains(&CardType::Creature))
+                                match has_opposing_legendary_creature {
+                                    Some(v) => v,
+                                    None => {
+                                        budget.spend(view.state.public_objects.len() as u64)?;
+                                        let v = view.state.public_objects.iter().any(|object| {
+                                            let flags = self.tables.flags(&object.card);
+                                            object.zone == mtg_core::Zone::Battlefield
+                                                && object.controller != p.actor
+                                                && (flags & FLAG_LEGENDARY) != 0
+                                                && (flags & FLAG_TYPE_CREATURE) != 0
+                                        });
+                                        has_opposing_legendary_creature = Some(v);
+                                        v
+                                    }
+                                }
                             }
                             _ => false,
                         };
-                        if object.zone == mtg_core::Zone::Battlefield
-                            && object.controller != p.actor
-                            && useful
-                        {
+                        if useful {
                             return Ok(Choice::AbilitySource(*source));
                         }
                     }
                 }
                 // Do not counter our own stack entries. Target selection remains
                 // a separate engine prompt, not a product of all payments/targets.
-                for spell in &p.divided_damage_spells {
-                    budget.spend(
-                        view.creatures.len() as u64 * (1 + view.state.public_objects.len() as u64),
-                    )?;
+                if let Some(&spell) = p.divided_damage_spells.first() {
+                    index.ensure_public(budget)?;
+                    let public = index.public_by_id.as_ref().unwrap();
+                    budget.spend(view.creatures.len() as u64)?;
                     if view.creatures.iter().any(|c| {
-                        view.state.public_objects.iter().any(|o| {
-                            o.id == c.object
-                                && o.controller != p.actor
-                                && o.zone == mtg_core::Zone::Battlefield
+                        public.find(c.object).is_some_and(|o| {
+                            o.controller != p.actor && o.zone == mtg_core::Zone::Battlefield
                         })
                     }) {
-                        return Ok(Choice::DividedDamageCast(*spell));
+                        return Ok(Choice::DividedDamageCast(spell));
                     }
                 }
                 for spell in &p.modal_spells {
-                    budget.spend(playable_lookup_work(view))?;
-                    if let Some(card) = playable_cards(view).find(|o| o.id == *spell)
-                        && self.useful_modes(view, &card.card, budget)?
+                    if let Some(card) = index.playable_card(*spell, budget)?
+                        && self.useful_modes(&mut index, &card.card, budget)?
                     {
                         return Ok(Choice::ModalCast(*spell));
                     }
                 }
                 for spell in &p.spells {
-                    budget.spend(1)?;
-                    budget.spend(playable_lookup_work(view))?;
-                    if let Some(card) = playable_cards(view).find(|o| o.id == *spell)
+                    if let Some(card) = index.playable_card(*spell, budget)?
                         && let name = p.adventure_spells.get(spell).unwrap_or(&card.card)
                         && (!self.useful_graveyard_exile(view, name, budget)?
-                            || !self.useful_removal(view, name, budget)?)
+                            || !self.useful_removal(&mut index, name, budget)?)
                     {
                         continue;
                     }
@@ -2804,8 +3113,7 @@ impl ControlledPolicy {
                     return Ok(Choice::CreatureCast(*spell));
                 }
                 for spell in &p.untargeted_spells {
-                    budget.spend(playable_lookup_work(view))?;
-                    if let Some(card) = playable_cards(view).find(|o| o.id == *spell)
+                    if let Some(card) = index.playable_card(*spell, budget)?
                         && self.useful_untargeted(
                             view,
                             p.adventure_spells.get(spell).unwrap_or(&card.card),
@@ -2821,76 +3129,83 @@ impl ControlledPolicy {
                     return Ok(Choice::ChannelSource(*source));
                 }
                 if !p.tap_ability_sources.is_empty()
-                    && !self.graveyard_sweep_taps.is_empty()
+                    && self.tables.has_graveyard_sweep_taps
                     && view.state.library_sizes[p.actor.index()] > 0
                 {
-                    let public = &view.state.public_objects;
-                    budget.spend(public.len() as u64 * (1 + p.tap_ability_sources.len() as u64))?;
-                    if public.iter().any(|o| {
+                    index.ensure_public(budget)?;
+                    let public_slice = &view.state.public_objects;
+                    budget.spend(public_slice.len() as u64 + p.tap_ability_sources.len() as u64)?;
+                    let public = index.public_by_id.as_ref().unwrap();
+                    if public_slice.iter().any(|o| {
                         o.zone == mtg_core::Zone::Graveyard
                             && o.owner != p.actor
                             && !o.token
                             && !o.spell_copy
                             && !o.card_copy
                     }) && let Some(source) = p.tap_ability_sources.iter().find(|&&id| {
-                        public
-                            .iter()
-                            .any(|o| o.id == id && self.graveyard_sweep_taps.contains(&o.card))
+                        public.find(id).is_some_and(|o| {
+                            (self.tables.flags(&o.card) & FLAG_GRAVEYARD_SWEEP_TAP) != 0
+                        })
                     }) {
                         return Ok(Choice::TapAbilitySource(*source));
                     }
                 }
-                for source in &p.sacrifice_ability_sources {
-                    let card = view
-                        .state
-                        .public_objects
-                        .iter()
-                        .find(|o| o.id == *source)
-                        .ok_or("missing sacrifice source")?;
-                    let abilities = self
-                        .sacrifice_abilities
-                        .get(&card.card)
-                        .ok_or("missing sacrifice metadata")?;
-                    let [ability] = abilities.as_slice() else {
-                        for ability in abilities {
-                            budget.spend(1)?;
-                            if (funding == FundingMode::Announce
-                                || ability
-                                    .cost
-                                    .mana_payment(view.mana[p.actor.index()])
-                                    .is_some())
-                                && Self::useful_sacrifice_option(
-                                    view,
-                                    &ability.instructions,
-                                    budget,
-                                )?
-                            {
-                                return Ok(Choice::SacrificeSource(*source));
+                if !p.sacrifice_ability_sources.is_empty() {
+                    index.ensure_public(budget)?;
+                    for source in &p.sacrifice_ability_sources {
+                        let card = index
+                            .public_by_id
+                            .as_ref()
+                            .unwrap()
+                            .find(*source)
+                            .ok_or("missing sacrifice source")?;
+                        let abilities = self
+                            .tables
+                            .sacrifice_abilities
+                            .get(&card.card)
+                            .ok_or("missing sacrifice metadata")?;
+                        let [ability] = abilities.as_slice() else {
+                            for ability in abilities {
+                                budget.spend(1)?;
+                                if (funding == FundingMode::Announce
+                                    || ability
+                                        .cost
+                                        .mana_payment(view.mana[p.actor.index()])
+                                        .is_some())
+                                    && Self::useful_sacrifice_option(
+                                        view,
+                                        &ability.instructions,
+                                        budget,
+                                    )?
+                                {
+                                    return Ok(Choice::SacrificeSource(*source));
+                                }
                             }
-                        }
-                        continue;
-                    };
-                    if Self::useful_sacrifice_sweep(view, card, ability, budget)? == Some(false) {
-                        continue;
-                    }
-                    let counter = ability.instructions.iter().find_map(|i| {
-                        if let Instruction::ChooseExiledForFreePlay { counter } = i {
-                            Some(*counter)
-                        } else {
-                            None
-                        }
-                    });
-                    if let Some(counter) = counter {
-                        budget.spend(view.state.public_objects.len() as u64)?;
-                        if !view.state.public_objects.iter().any(|o| {
-                            o.zone == mtg_core::Zone::Exile
-                                && o.owner != p.actor
-                                && o.counters.get(&counter).copied().unwrap_or(0) > 0
-                        }) {
+                            continue;
+                        };
+                        if Self::useful_sacrifice_sweep(view, card, ability, budget)? == Some(false)
+                        {
                             continue;
                         }
+                        let counter = ability.instructions.iter().find_map(|i| {
+                            if let Instruction::ChooseExiledForFreePlay { counter } = i {
+                                Some(*counter)
+                            } else {
+                                None
+                            }
+                        });
+                        if let Some(counter) = counter {
+                            budget.spend(view.state.public_objects.len() as u64)?;
+                            if !view.state.public_objects.iter().any(|o| {
+                                o.zone == mtg_core::Zone::Exile
+                                    && o.owner != p.actor
+                                    && o.counters.get(&counter).copied().unwrap_or(0) > 0
+                            }) {
+                                continue;
+                            }
+                        }
+                        return Ok(Choice::SacrificeSource(*source));
                     }
-                    return Ok(Choice::SacrificeSource(*source));
                 }
                 let mut recovery = None;
                 let mut ninja_emblem = None;
@@ -2931,25 +3246,22 @@ impl ControlledPolicy {
                     if let (Some(Effect::TapCreatureAndStun { .. }), Some(Target::Object(target))) =
                         (&ability.effect, target)
                     {
-                        budget.spend(
-                            (2 * view.state.public_objects.len() + view.creatures.len()) as u64,
-                        )?;
-                        let power = view
-                            .creatures
-                            .iter()
-                            .find(|c| c.object == *target)
-                            .map_or(0, |c| c.power);
+                        index.ensure_public(budget)?;
+                        index.ensure_creatures(budget)?;
+                        budget.spend(1)?;
+                        let public = index.public_by_id.as_ref().unwrap();
+                        let creatures = index.creatures_by_id.as_ref().unwrap();
+                        let power = creatures.find(*target).map_or(0, |c| c.power);
                         if power >= 2
-                            && view
-                                .state
-                                .public_objects
-                                .iter()
-                                .any(|o| o.id == *target && o.controller == p.actor.opponent())
-                            && view.state.public_objects.iter().any(|o| {
-                                o.id == *source
-                                    && o.counters.get(&mtg_core::CounterKind::Loyalty).is_some_and(
-                                        |&count| i32::from(count) + i32::from(ability.delta) > 0,
-                                    )
+                            && public
+                                .find(*target)
+                                .is_some_and(|o| o.controller == p.actor.opponent())
+                            && public.find(*source).is_some_and(|o| {
+                                o.counters
+                                    .get(&mtg_core::CounterKind::Loyalty)
+                                    .is_some_and(|&count| {
+                                        i32::from(count) + i32::from(ability.delta) > 0
+                                    })
                             })
                             && creature_stun.is_none_or(|(prior, _)| power > prior)
                         {
@@ -2960,15 +3272,16 @@ impl ControlledPolicy {
                         ability.effect,
                         Some(Effect::ReturnOwnGraveyardSpellWithMana { .. })
                     ) {
-                        budget.spend(view.state.public_objects.len() as u64)?;
-                        let can_spare = view.state.public_objects.iter().any(|object| {
-                            object.id == *source
-                                && object
-                                    .counters
-                                    .get(&mtg_core::CounterKind::Loyalty)
-                                    .is_some_and(|count| {
-                                        i32::from(*count) + i32::from(ability.delta) > 0
-                                    })
+                        index.ensure_public(budget)?;
+                        budget.spend(1)?;
+                        let public = index.public_by_id.as_ref().unwrap();
+                        let can_spare = public.find(*source).is_some_and(|object| {
+                            object
+                                .counters
+                                .get(&mtg_core::CounterKind::Loyalty)
+                                .is_some_and(|count| {
+                                    i32::from(*count) + i32::from(ability.delta) > 0
+                                })
                         });
                         if can_spare && recovery.is_none() {
                             recovery = Some(action);
@@ -2985,21 +3298,19 @@ impl ControlledPolicy {
                     if option.maximum_x < 2 {
                         continue;
                     }
-                    budget.spend((option.targets.len() as u64).saturating_mul(
-                        view.state.public_objects.len() as u64 + view.creatures.len() as u64,
-                    ))?;
+                    index.ensure_public(budget)?;
+                    index.ensure_creatures(budget)?;
+                    budget.spend(option.targets.len() as u64)?;
+                    let public = index.public_by_id.as_ref().unwrap();
+                    let creatures = index.creatures_by_id.as_ref().unwrap();
                     let target = option.targets.iter().copied().find(|target| {
                         let Target::Object(id) = target else {
                             return false;
                         };
-                        view.state.public_objects.iter().any(|object| {
-                            object.id == *id
-                                && object.controller == p.actor.opponent()
-                                && !object.tapped
-                        }) && view
-                            .creatures
-                            .iter()
-                            .any(|creature| creature.object == *id && creature.power >= 2)
+                        public
+                            .find(*id)
+                            .is_some_and(|object| object.controller == p.actor.opponent() && !object.tapped)
+                            && creatures.find(*id).is_some_and(|creature| creature.power >= 2)
                     });
                     if let Some(target) = target {
                         return Ok(Choice::Action(Action::ActivateLoyaltyWithX {
@@ -3056,26 +3367,24 @@ impl ControlledPolicy {
                 if let Some(source) = p.class_sources.first() {
                     return Ok(Choice::ClassSource(*source));
                 }
-                for source in &p.equip_sources {
-                    budget.spend(view.state.public_objects.len() as u64)?;
-                    if view
-                        .state
-                        .public_objects
-                        .iter()
-                        .any(|o| o.id == *source && o.attached_to.is_none())
-                    {
-                        return Ok(Choice::EquipSource(*source));
+                if !p.equip_sources.is_empty() {
+                    index.ensure_public(budget)?;
+                    budget.spend(p.equip_sources.len() as u64)?;
+                    let public = index.public_by_id.as_ref().unwrap();
+                    for &source in &p.equip_sources {
+                        if public.find(source).is_some_and(|o| o.attached_to.is_none()) {
+                            return Ok(Choice::EquipSource(source));
+                        }
                     }
                 }
-                for source in &p.fortify_sources {
-                    budget.spend(view.state.public_objects.len() as u64)?;
-                    if view
-                        .state
-                        .public_objects
-                        .iter()
-                        .any(|o| o.id == *source && o.attached_to.is_none())
-                    {
-                        return Ok(Choice::FortifySource(*source));
+                if !p.fortify_sources.is_empty() {
+                    index.ensure_public(budget)?;
+                    budget.spend(p.fortify_sources.len() as u64)?;
+                    let public = index.public_by_id.as_ref().unwrap();
+                    for &source in &p.fortify_sources {
+                        if public.find(source).is_some_and(|o| o.attached_to.is_none()) {
+                            return Ok(Choice::FortifySource(source));
+                        }
                     }
                 }
                 if let Some(&spell) = p.tiered_spells.first()
@@ -3088,27 +3397,22 @@ impl ControlledPolicy {
                 }
                 if funding != FundingMode::Announce
                     && !self
-                        .pending_costs(view, funding == FundingMode::Staged, budget)?
+                        .pending_costs(&mut index, funding == FundingMode::Staged, budget)?
                         .is_empty()
                 {
-                    budget
-                        .spend((p.mana_sources.len() + view.state.public_objects.len()) as u64)?;
-                    let sources: std::collections::BTreeMap<_, _> = view
-                        .state
-                        .public_objects
-                        .iter()
-                        .map(|o| (o.id, &o.card))
-                        .collect();
+                    index.ensure_public(budget)?;
+                    budget.spend(p.mana_sources.len() as u64)?;
+                    let public = index.public_by_id.as_ref().unwrap();
                     let source = p
                         .mana_sources
                         .iter()
-                        .filter_map(|id| {
-                            let ability = self.mana_abilities.get(*sources.get(id)?)?;
+                        .filter_map(|&id| {
+                            let ability = self.tables.mana_abilities.get(&public.find(id)?.card)?;
                             (ability.damage_controller == 0
                                 || view.state.life[p.actor.index()]
                                     > i32::from(ability.damage_controller))
                             .then_some((
-                                *id,
+                                id,
                                 (
                                     ability.cost == ManaActivationCost::TapSacrifice,
                                     ability.damage_controller,
@@ -3206,4 +3510,258 @@ fn useful_tier<'a>(
         }
     }
     Ok(best)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use mtg_core::{Player, Zone};
+
+    fn wide_board_defs() -> Definitions {
+        Definitions::from([
+            (
+                "Grizzly Bears".into(),
+                Definition::Creature {
+                    cost: ManaCost {
+                        generic: 1,
+                        required: [0, 0, 0, 0, 1, 0],
+                        ..Default::default()
+                    },
+                    stats: Stats::Fixed {
+                        power: 2,
+                        toughness: 2,
+                    },
+                    additional_types: Default::default(),
+                    abilities: Default::default(),
+                    keywords: Default::default(),
+                },
+            ),
+            ("Island".into(), Definition::BasicLand { mana: Mana::Blue }),
+            ("Swamp".into(), Definition::BasicLand { mana: Mana::Black }),
+            (
+                "Mountain".into(),
+                Definition::BasicLand { mana: Mana::Red },
+            ),
+            (
+                "Equipment".into(),
+                Definition::Equipment {
+                    cost: ManaCost {
+                        generic: 1,
+                        ..Default::default()
+                    },
+                    equip_cost: ManaCost {
+                        generic: 1,
+                        ..Default::default()
+                    },
+                    power: 1,
+                    toughness: 1,
+                    keywords: Default::default(),
+                    cast_triggers: vec![],
+                },
+            ),
+            (
+                "Push".into(),
+                Definition::TargetedSpell {
+                    cost: ManaCost {
+                        required: [0, 0, 1, 0, 0, 0],
+                        ..Default::default()
+                    },
+                    timing: SpellTiming::Instant,
+                    effect: Effect::DestroyCreatureByManaValue {
+                        maximum: 2,
+                        revolt_maximum: 4,
+                    },
+                },
+            ),
+            (
+                "Swords".into(),
+                Definition::Instant {
+                    cost: ManaCost {
+                        required: [1, 0, 0, 0, 0, 0],
+                        ..Default::default()
+                    },
+                    effect: Effect::ExileCreatureAndGainLife,
+                },
+            ),
+            (
+                "Abrade".into(),
+                Definition::ModalSpell {
+                    cost: ManaCost {
+                        generic: 1,
+                        required: [0, 0, 0, 1, 0, 0],
+                        ..Default::default()
+                    },
+                    timing: SpellTiming::Instant,
+                    modes: vec![
+                        Effect::DamageCreature { amount: 3 },
+                        Effect::DestroyArtifact,
+                    ],
+                },
+            ),
+            (
+                "Pyrokinesis".into(),
+                Definition::DividedCreatureDamage {
+                    cost: ManaCost {
+                        generic: 4,
+                        required: [0, 0, 0, 2, 0, 0],
+                        ..Default::default()
+                    },
+                    timing: SpellTiming::Instant,
+                    amount: 4,
+                    minimum_targets: 0,
+                    alternative: Some(AlternativeCost::PayLifeAndExile {
+                        life: 0,
+                        color: Color::Red,
+                    }),
+                },
+            ),
+        ])
+    }
+
+    #[test]
+    fn wide_board_controlled_policy_stays_within_10k_budget_at_n30_and_n60() {
+        let defs = wide_board_defs();
+        let mut policy = ControlledPolicy::new(&defs);
+        for n in [30usize, 60] {
+            let mut objects = Vec::new();
+            for _ in 0..(n / 2) {
+                objects.push(SetupObject {
+                    card: "Grizzly Bears".into(),
+                    owner: Player::One,
+                    zone: Zone::Battlefield,
+                });
+            }
+            for _ in 0..(n - n / 2) {
+                objects.push(SetupObject {
+                    card: "Grizzly Bears".into(),
+                    owner: Player::Two,
+                    zone: Zone::Battlefield,
+                });
+            }
+            for _ in 0..n {
+                objects.push(SetupObject {
+                    card: "Island".into(),
+                    owner: Player::One,
+                    zone: Zone::Graveyard,
+                });
+                objects.push(SetupObject {
+                    card: "Island".into(),
+                    owner: Player::Two,
+                    zone: Zone::Graveyard,
+                });
+            }
+            let swamp_id = ObjectId((objects.len() + 1) as u64);
+            objects.push(SetupObject {
+                card: "Swamp".into(),
+                owner: Player::One,
+                zone: Zone::Battlefield,
+            });
+            objects.push(SetupObject {
+                card: "Mountain".into(),
+                owner: Player::One,
+                zone: Zone::Battlefield,
+            });
+            objects.push(SetupObject {
+                card: "Equipment".into(),
+                owner: Player::One,
+                zone: Zone::Battlefield,
+            });
+            let push_id = ObjectId((objects.len() + 1) as u64);
+            objects.push(SetupObject {
+                card: "Push".into(),
+                owner: Player::One,
+                zone: Zone::Hand,
+            });
+            objects.push(SetupObject {
+                card: "Swords".into(),
+                owner: Player::One,
+                zone: Zone::Hand,
+            });
+            objects.push(SetupObject {
+                card: "Abrade".into(),
+                owner: Player::One,
+                zone: Zone::Hand,
+            });
+
+            let mut game = Game::with_turns(
+                &defs,
+                &Setup {
+                    active: Player::One,
+                    life: [20, 20],
+                    objects: objects.clone(),
+                },
+            )
+            .unwrap();
+            let view = game.observe(Player::One);
+            let prio = game.priority_prompt(Player::One).unwrap();
+            let choice = policy
+                .choose(
+                    &view,
+                    Prompt::Priority(&prio),
+                    &mut WorkBudget { remaining: 10_000 },
+                )
+                .unwrap();
+            assert_eq!(choice, Choice::ManaSource(swamp_id));
+
+            game.act(
+                Player::One,
+                &Action::TapLand {
+                    source: swamp_id,
+                    mana: Mana::Black,
+                },
+            )
+            .unwrap();
+            let view_cast = game.observe(Player::One);
+            let prio_cast = game.priority_prompt(Player::One).unwrap();
+            assert_eq!(
+                policy
+                    .choose(
+                        &view_cast,
+                        Prompt::Priority(&prio_cast),
+                        &mut WorkBudget { remaining: 10_000 },
+                    )
+                    .unwrap(),
+                Choice::TargetedCast(push_id)
+            );
+            let cast_prompt = game.cast_prompt(Player::One, push_id).unwrap();
+            assert!(matches!(
+                policy
+                    .choose(
+                        &view_cast,
+                        Prompt::TargetedCast(&cast_prompt),
+                        &mut WorkBudget { remaining: 10_000 },
+                    )
+                    .unwrap(),
+                Choice::Action(Action::Cast { spell, .. }) if spell == push_id
+            ));
+
+            let pyro_id = ObjectId((objects.len() + 1) as u64);
+            objects.push(SetupObject {
+                card: "Pyrokinesis".into(),
+                owner: Player::One,
+                zone: Zone::Hand,
+            });
+            let div_game = Game::with_turns(
+                &defs,
+                &Setup {
+                    active: Player::One,
+                    life: [20, 20],
+                    objects,
+                },
+            )
+            .unwrap();
+            let view_div = div_game.observe(Player::One);
+            let div_prompt = div_game.divided_damage_prompt(Player::One, pyro_id).unwrap();
+            assert!(matches!(
+                policy
+                    .choose(
+                        &view_div,
+                        Prompt::DividedDamage(&div_prompt),
+                        &mut WorkBudget { remaining: 10_000 },
+                    )
+                    .unwrap(),
+                Choice::Action(Action::CastDividedDamage { spell, .. }) if spell == pyro_id
+            ));
+        }
+    }
 }

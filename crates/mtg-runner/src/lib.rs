@@ -69,6 +69,11 @@ pub fn choose_decision(
     Ok(Decision { actor, action })
 }
 
+pub(crate) struct OrdinaryCostCheck {
+    pub(crate) cost: mtg_core::game::ManaCost,
+    pub(crate) available: [u16; 6],
+}
+
 fn finish_choice(
     game: &Game<'_>,
     view: &mtg_core::game::View,
@@ -77,6 +82,17 @@ fn finish_choice(
     budget: &mut WorkBudget,
     announce: bool,
 ) -> Result<Choice, String> {
+    Ok(finish_choice_with_cost(game, view, policy, choice, budget, announce)?.0)
+}
+
+fn finish_choice_with_cost(
+    game: &Game<'_>,
+    view: &mtg_core::game::View,
+    policy: &mut impl DecisionPolicy,
+    choice: Choice,
+    budget: &mut WorkBudget,
+    announce: bool,
+) -> Result<(Choice, Option<OrdinaryCostCheck>), String> {
     let actor = view.state.actor;
     let mut choose = |prompt: Prompt<'_>, budget: &mut WorkBudget| {
         if announce {
@@ -97,152 +113,222 @@ fn finish_choice(
         other => other,
     };
     Ok(match choice {
-        Choice::DividedDamageCast(id) => choose(
-            Prompt::DividedDamage(
-                &game
-                    .divided_damage_prompt_for_payment(actor, id, announce)
-                    .map_err(|e| e.to_string())?,
-            ),
-            budget,
-        )?,
-        Choice::ModeCast { spell, mode } => choose(
-            Prompt::ModeCast {
-                mode,
-                cast: &game
-                    .mode_cast_prompt_for_payment(actor, spell, mode, announce)
-                    .map_err(|e| e.to_string())?,
-            },
-            budget,
-        )?,
-        Choice::TieredCast(id) => choose(
-            Prompt::TieredCast(
-                &game
-                    .tiered_prompt_for_payment(actor, id, announce)
-                    .map_err(|e| e.to_string())?,
-            ),
-            budget,
-        )?,
-        Choice::SplitCast(id) => choose(
-            Prompt::SplitCast(
-                &game
-                    .split_prompt_for_payment(actor, id, announce)
-                    .map_err(|e| e.to_string())?,
-            ),
-            budget,
-        )?,
-        Choice::ClassSource(id) => choose(
-            Prompt::ClassLevel(
-                &game
-                    .class_level_prompt_for_payment(actor, id, announce)
-                    .map_err(|e| e.to_string())?,
-            ),
-            budget,
-        )?,
-        Choice::EquipSource(id) => choose(
-            Prompt::Equip(
-                &game
-                    .equip_prompt_for_payment(actor, id, announce)
-                    .map_err(|e| e.to_string())?,
-            ),
-            budget,
-        )?,
-        Choice::FortifySource(id) => choose(
-            Prompt::Fortify(
-                &game
-                    .fortify_prompt_for_payment(actor, id, announce)
-                    .map_err(|e| e.to_string())?,
-            ),
-            budget,
-        )?,
-        Choice::SacrificeSource(id) => choose(
-            Prompt::SacrificeActivation(
-                &game
-                    .sacrifice_activation_prompt_for_payment(actor, id, announce)
-                    .map_err(|e| e.to_string())?,
-            ),
-            budget,
-        )?,
-        Choice::ChannelSource(id) => choose(
-            Prompt::ChannelActivation(
-                &game
-                    .channel_prompt_for_payment(actor, id, announce)
-                    .map_err(|e| e.to_string())?,
-            ),
-            budget,
-        )?,
-        Choice::NinjutsuSource(id) => choose(
-            Prompt::Ninjutsu(
-                &game
-                    .ninjutsu_prompt_for_payment(actor, id, announce)
-                    .map_err(|e| e.to_string())?,
-            ),
-            budget,
-        )?,
-        Choice::ArtifactSource(id) => choose(
-            Prompt::ArtifactActivation(
-                &game
-                    .artifact_activation_prompt(actor, id)
-                    .map_err(|e| e.to_string())?,
-            ),
-            budget,
-        )?,
-        Choice::ArtifactReturnSource(id) => choose(
-            Prompt::ArtifactReturn(
-                &game
-                    .artifact_return_prompt_for_payment(actor, id, announce)
-                    .map_err(|e| e.to_string())?,
-            ),
-            budget,
-        )?,
-        Choice::TapAbilitySource(id) => choose(
-            Prompt::TapActivation(
-                &game
-                    .tap_ability_prompt_for_payment(actor, id, announce)
-                    .map_err(|e| e.to_string())?,
-            ),
-            budget,
-        )?,
-        Choice::CrewSource(id) => choose(
-            Prompt::Crew(&game.crew_prompt(actor, id).map_err(|e| e.to_string())?),
-            budget,
-        )?,
-        Choice::AbilitySource(id) => choose(
-            Prompt::Activation(
-                &game
-                    .activation_prompt(actor, id)
-                    .map_err(|e| e.to_string())?,
-            ),
-            budget,
-        )?,
-        Choice::ManaSource(id) => choose(
-            Prompt::Mana(&game.mana_prompt(actor, id).map_err(|e| e.to_string())?),
-            budget,
-        )?,
-        Choice::TargetedCast(id) => choose(
-            Prompt::TargetedCast(
-                &game
-                    .cast_prompt_for_payment(actor, id, announce)
-                    .map_err(|e| e.to_string())?,
-            ),
-            budget,
-        )?,
-        Choice::CreatureCast(id) => choose(
-            Prompt::CreatureCast(
-                &game
-                    .creature_cast_prompt_for_payment(actor, id, announce)
-                    .map_err(|e| e.to_string())?,
-            ),
-            budget,
-        )?,
-        Choice::SpellCast(id) => choose(
-            Prompt::SpellCast(
-                &game
-                    .spell_cast_prompt_for_payment(actor, id, announce)
-                    .map_err(|e| e.to_string())?,
-            ),
-            budget,
-        )?,
-        action => action,
+        Choice::DividedDamageCast(id) => (
+            choose(
+                Prompt::DividedDamage(
+                    &game
+                        .divided_damage_prompt_for_payment(actor, id, announce)
+                        .map_err(|e| e.to_string())?,
+                ),
+                budget,
+            )?,
+            None,
+        ),
+        Choice::ModeCast { spell, mode } => (
+            choose(
+                Prompt::ModeCast {
+                    mode,
+                    cast: &game
+                        .mode_cast_prompt_for_payment(actor, spell, mode, announce)
+                        .map_err(|e| e.to_string())?,
+                },
+                budget,
+            )?,
+            None,
+        ),
+        Choice::TieredCast(id) => (
+            choose(
+                Prompt::TieredCast(
+                    &game
+                        .tiered_prompt_for_payment(actor, id, announce)
+                        .map_err(|e| e.to_string())?,
+                ),
+                budget,
+            )?,
+            None,
+        ),
+        Choice::SplitCast(id) => (
+            choose(
+                Prompt::SplitCast(
+                    &game
+                        .split_prompt_for_payment(actor, id, announce)
+                        .map_err(|e| e.to_string())?,
+                ),
+                budget,
+            )?,
+            None,
+        ),
+        Choice::ClassSource(id) => (
+            choose(
+                Prompt::ClassLevel(
+                    &game
+                        .class_level_prompt_for_payment(actor, id, announce)
+                        .map_err(|e| e.to_string())?,
+                ),
+                budget,
+            )?,
+            None,
+        ),
+        Choice::EquipSource(id) => (
+            choose(
+                Prompt::Equip(
+                    &game
+                        .equip_prompt_for_payment(actor, id, announce)
+                        .map_err(|e| e.to_string())?,
+                ),
+                budget,
+            )?,
+            None,
+        ),
+        Choice::FortifySource(id) => (
+            choose(
+                Prompt::Fortify(
+                    &game
+                        .fortify_prompt_for_payment(actor, id, announce)
+                        .map_err(|e| e.to_string())?,
+                ),
+                budget,
+            )?,
+            None,
+        ),
+        Choice::SacrificeSource(id) => (
+            choose(
+                Prompt::SacrificeActivation(
+                    &game
+                        .sacrifice_activation_prompt_for_payment(actor, id, announce)
+                        .map_err(|e| e.to_string())?,
+                ),
+                budget,
+            )?,
+            None,
+        ),
+        Choice::ChannelSource(id) => (
+            choose(
+                Prompt::ChannelActivation(
+                    &game
+                        .channel_prompt_for_payment(actor, id, announce)
+                        .map_err(|e| e.to_string())?,
+                ),
+                budget,
+            )?,
+            None,
+        ),
+        Choice::NinjutsuSource(id) => (
+            choose(
+                Prompt::Ninjutsu(
+                    &game
+                        .ninjutsu_prompt_for_payment(actor, id, announce)
+                        .map_err(|e| e.to_string())?,
+                ),
+                budget,
+            )?,
+            None,
+        ),
+        Choice::ArtifactSource(id) => (
+            choose(
+                Prompt::ArtifactActivation(
+                    &game
+                        .artifact_activation_prompt(actor, id)
+                        .map_err(|e| e.to_string())?,
+                ),
+                budget,
+            )?,
+            None,
+        ),
+        Choice::ArtifactReturnSource(id) => (
+            choose(
+                Prompt::ArtifactReturn(
+                    &game
+                        .artifact_return_prompt_for_payment(actor, id, announce)
+                        .map_err(|e| e.to_string())?,
+                ),
+                budget,
+            )?,
+            None,
+        ),
+        Choice::TapAbilitySource(id) => (
+            choose(
+                Prompt::TapActivation(
+                    &game
+                        .tap_ability_prompt_for_payment(actor, id, announce)
+                        .map_err(|e| e.to_string())?,
+                ),
+                budget,
+            )?,
+            None,
+        ),
+        Choice::CrewSource(id) => (
+            choose(
+                Prompt::Crew(&game.crew_prompt(actor, id).map_err(|e| e.to_string())?),
+                budget,
+            )?,
+            None,
+        ),
+        Choice::AbilitySource(id) => (
+            choose(
+                Prompt::Activation(
+                    &game
+                        .activation_prompt(actor, id)
+                        .map_err(|e| e.to_string())?,
+                ),
+                budget,
+            )?,
+            None,
+        ),
+        Choice::ManaSource(id) => (
+            choose(
+                Prompt::Mana(&game.mana_prompt(actor, id).map_err(|e| e.to_string())?),
+                budget,
+            )?,
+            None,
+        ),
+        Choice::TargetedCast(id) => {
+            let prompt = game
+                .cast_prompt_for_payment(actor, id, announce)
+                .map_err(|e| e.to_string())?;
+            let cost_check = (prompt.kicker.is_none()
+                && prompt.discard_or_life.is_none()
+                && prompt.phyrexian.is_none()
+                && prompt.alternative.is_none()
+                && prompt.replicate.is_none()
+                && prompt.target_costs.is_empty())
+            .then(|| OrdinaryCostCheck {
+                cost: prompt.cost.clone(),
+                available: prompt.available,
+            });
+            (choose(Prompt::TargetedCast(&prompt), budget)?, cost_check)
+        }
+        Choice::CreatureCast(id) => {
+            let prompt = game
+                .creature_cast_prompt_for_payment(actor, id, announce)
+                .map_err(|e| e.to_string())?;
+            let cost_check = (prompt.convoke.is_none()
+                && prompt.delve.is_none()
+                && prompt.escape.is_none()
+                && prompt.alternative.is_none()
+                && prompt.x.is_none())
+            .then(|| OrdinaryCostCheck {
+                cost: prompt.cost.clone(),
+                available: prompt.available,
+            });
+            (choose(Prompt::CreatureCast(&prompt), budget)?, cost_check)
+        }
+        Choice::SpellCast(id) => {
+            let prompt = game
+                .spell_cast_prompt_for_payment(actor, id, announce)
+                .map_err(|e| e.to_string())?;
+            let cost_check = (prompt.convoke.is_none()
+                && prompt.delve.is_none()
+                && prompt.escape.is_none()
+                && prompt.alternative.is_none()
+                && prompt.x.is_none())
+            .then(|| OrdinaryCostCheck {
+                cost: prompt.cost.clone(),
+                available: prompt.available,
+            });
+            (choose(Prompt::SpellCast(&prompt), budget)?, cost_check)
+        }
+        action => (action, None),
     })
 }
 

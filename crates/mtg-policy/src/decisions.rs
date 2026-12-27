@@ -1,8 +1,74 @@
 //! Deterministic development decisions for controlled turn and cantrip fixtures.
 //! Inputs are actor-visible observations and engine prompts, never snapshots.
 use crate::WorkBudget;
-use mtg_core::game::*;
-use std::collections::BTreeSet;
+use mtg_core::{ObjectId, game::*};
+use std::collections::{HashMap, HashSet};
+
+enum IdSet {
+    Inline { base: u64, words: [u64; 4] },
+    Dense { base: u64, words: Vec<u64> },
+    Sparse(HashSet<u64>),
+}
+
+impl IdSet {
+    fn from_bounds(min: u64, max: u64) -> Self {
+        let span = max.saturating_sub(min);
+        if span < 256 {
+            Self::Inline {
+                base: min,
+                words: [0; 4],
+            }
+        } else if span < 4096 {
+            Self::Dense {
+                base: min,
+                words: vec![0; (span as usize / 64) + 1],
+            }
+        } else {
+            Self::Sparse(HashSet::new())
+        }
+    }
+
+    #[inline]
+    fn contains(&self, id: u64) -> bool {
+        match self {
+            Self::Inline { base, words } => {
+                let off = id.wrapping_sub(*base);
+                off < 256 && (words[(off >> 6) as usize] & (1u64 << (off & 63))) != 0
+            }
+            Self::Dense { base, words } => {
+                let Some(off) = id.checked_sub(*base) else {
+                    return false;
+                };
+                let idx = (off >> 6) as usize;
+                idx < words.len() && (words[idx] & (1u64 << (off & 63))) != 0
+            }
+            Self::Sparse(set) => set.contains(&id),
+        }
+    }
+
+    #[inline]
+    fn insert(&mut self, id: u64) -> bool {
+        match self {
+            Self::Inline { base, words } => {
+                let off = id.wrapping_sub(*base);
+                let word = &mut words[(off >> 6) as usize];
+                let bit = 1u64 << (off & 63);
+                let fresh = (*word & bit) == 0;
+                *word |= bit;
+                fresh
+            }
+            Self::Dense { base, words } => {
+                let off = id - *base;
+                let word = &mut words[(off >> 6) as usize];
+                let bit = 1u64 << (off & 63);
+                let fresh = (*word & bit) == 0;
+                *word |= bit;
+                fresh
+            }
+            Self::Sparse(set) => set.insert(id),
+        }
+    }
+}
 
 #[derive(Default)]
 pub struct TurnPolicy;
@@ -51,34 +117,129 @@ impl TurnPolicy {
             TurnPrompt::Blockers(p) => {
                 // Assign each blocker once, in prompt order. Menace receives two
                 // available blockers together or none, never an illegal singleton.
-                let mut used = BTreeSet::new();
-                let mut considered = BTreeSet::new();
-                let mut blocks = vec![];
+                budget.spend(p.legal_pairs.len() as u64)?;
+                if p.legal_pairs.is_empty() {
+                    return Ok(Action::DeclareBlockers { blocks: vec![] });
+                }
+                let mut min_att = u64::MAX;
+                let mut max_att = 0u64;
+                let mut min_blk = u64::MAX;
+                let mut max_blk = 0u64;
                 for pair in &p.legal_pairs {
-                    budget.spend(1)?;
-                    if !considered.insert(pair.attacker) {
-                        continue;
+                    let a = pair.attacker.0;
+                    let b = pair.blocker.0;
+                    if a < min_att {
+                        min_att = a;
                     }
-                    let needed = if p.menace_attackers.contains(&pair.attacker) {
-                        2
-                    } else {
-                        1
-                    };
-                    let mut chosen = vec![];
-                    for candidate in &p.legal_pairs {
-                        budget.spend(1)?;
-                        if candidate.attacker == pair.attacker && !used.contains(&candidate.blocker)
-                        {
-                            chosen.push(candidate.clone());
-                            if chosen.len() == needed {
-                                break;
-                            }
+                    if a > max_att {
+                        max_att = a;
+                    }
+                    if b < min_blk {
+                        min_blk = b;
+                    }
+                    if b > max_blk {
+                        max_blk = b;
+                    }
+                }
+                let menace = if p.menace_attackers.is_empty() {
+                    None
+                } else {
+                    let mut set = IdSet::from_bounds(min_att, max_att);
+                    for id in &p.menace_attackers {
+                        if id.0 >= min_att && id.0 <= max_att {
+                            set.insert(id.0);
                         }
                     }
-                    if chosen.len() == needed {
-                        for block in chosen {
-                            used.insert(block.blocker);
-                            blocks.push(block);
+                    Some(set)
+                };
+                // Detect whether legal_pairs is already grouped in contiguous runs
+                // per attacker (the engine's normal order), avoiding per-attacker Vec allocations.
+                let mut seen_attackers = IdSet::from_bounds(min_att, max_att);
+                let mut contiguous = true;
+                let mut prev_attacker = None;
+                for pair in &p.legal_pairs {
+                    if prev_attacker != Some(pair.attacker) {
+                        if !seen_attackers.insert(pair.attacker.0) {
+                            contiguous = false;
+                            break;
+                        }
+                        prev_attacker = Some(pair.attacker);
+                    }
+                }
+                let mut used = IdSet::from_bounds(min_blk, max_blk);
+                let mut blocks = Vec::new();
+                if contiguous {
+                    let mut start = 0;
+                    let pairs = &p.legal_pairs;
+                    while start < pairs.len() {
+                        let attacker = pairs[start].attacker;
+                        let mut end = start + 1;
+                        while end < pairs.len() && pairs[end].attacker == attacker {
+                            end += 1;
+                        }
+                        let needed = if menace.as_ref().is_some_and(|m| m.contains(attacker.0)) {
+                            2
+                        } else {
+                            1
+                        };
+                        let mut chosen: [Option<&Block>; 2] = [None, None];
+                        let mut count = 0usize;
+                        for candidate in &pairs[start..end] {
+                            budget.spend(1)?;
+                            if !used.contains(candidate.blocker.0) {
+                                chosen[count] = Some(candidate);
+                                count += 1;
+                                if count == needed {
+                                    break;
+                                }
+                            }
+                        }
+                        if count == needed {
+                            for block in chosen.into_iter().take(count).flatten() {
+                                used.insert(block.blocker.0);
+                                blocks.push(block.clone());
+                            }
+                        }
+                        start = end;
+                    }
+                } else {
+                    let mut attacker_index: HashMap<u64, usize> = HashMap::new();
+                    let mut by_attacker: Vec<(ObjectId, Vec<&Block>)> = Vec::new();
+                    for pair in &p.legal_pairs {
+                        if let Some((last_attacker, list)) = by_attacker.last_mut()
+                            && *last_attacker == pair.attacker
+                        {
+                            list.push(pair);
+                        } else if let Some(&idx) = attacker_index.get(&pair.attacker.0) {
+                            by_attacker[idx].1.push(pair);
+                        } else {
+                            attacker_index.insert(pair.attacker.0, by_attacker.len());
+                            by_attacker.push((pair.attacker, vec![pair]));
+                        }
+                    }
+                    for (attacker, candidates) in by_attacker {
+                        let needed = if menace.as_ref().is_some_and(|m| m.contains(attacker.0)) {
+                            2
+                        } else {
+                            1
+                        };
+                        let mut chosen: [Option<&Block>; 2] = [None, None];
+                        let mut count = 0usize;
+                        for candidate in candidates {
+                            budget.spend(1)?;
+                            if !used.contains(candidate.blocker.0) {
+                                chosen[count] = Some(candidate);
+                                count += 1;
+                                if count == needed {
+                                    break;
+                                }
+                            }
+                        }
+                        if count == needed {
+                            for block in chosen.into_iter().take(count).flatten() {
+                                used.insert(block.blocker.0);
+                                blocks.push(block.clone());
+                            }
                         }
                     }
                 }
@@ -518,5 +679,161 @@ impl TurnPolicy {
             ResolutionPrompt::Shuffle { .. } => ResolutionChoice::Shuffle { shuffle: false },
         };
         Ok(Action::Resolve { choice })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use mtg_core::{Player, Zone};
+    use std::collections::BTreeSet;
+
+    fn reference_blockers(p: &BlockPrompt) -> Vec<Block> {
+        let mut used = BTreeSet::new();
+        let mut considered = BTreeSet::new();
+        let mut blocks = vec![];
+        for pair in &p.legal_pairs {
+            if !considered.insert(pair.attacker) {
+                continue;
+            }
+            let needed = if p.menace_attackers.contains(&pair.attacker) {
+                2
+            } else {
+                1
+            };
+            let mut chosen = vec![];
+            for candidate in &p.legal_pairs {
+                if candidate.attacker == pair.attacker && !used.contains(&candidate.blocker) {
+                    chosen.push(candidate.clone());
+                    if chosen.len() == needed {
+                        break;
+                    }
+                }
+            }
+            if chosen.len() == needed {
+                for block in chosen {
+                    used.insert(block.blocker);
+                    blocks.push(block);
+                }
+            }
+        }
+        blocks
+    }
+
+    fn combat_blockers_state(n: usize) -> (View, TurnPrompt) {
+        let defs = Definitions::from([(
+            "Grizzly Bears".into(),
+            Definition::Creature {
+                cost: ManaCost {
+                    generic: 1,
+                    required: [0, 0, 0, 0, 1, 0],
+                    ..Default::default()
+                },
+                stats: Stats::Fixed {
+                    power: 2,
+                    toughness: 2,
+                },
+                additional_types: Default::default(),
+                abilities: Default::default(),
+                keywords: Default::default(),
+            },
+        )]);
+        let mut objects = Vec::with_capacity(2 * n);
+        for owner in [Player::One, Player::Two] {
+            for _ in 0..n {
+                objects.push(SetupObject {
+                    card: "Grizzly Bears".into(),
+                    owner,
+                    zone: Zone::Battlefield,
+                });
+            }
+        }
+        let mut game = Game::with_turns(
+            &defs,
+            &Setup {
+                active: Player::One,
+                life: [20, 20],
+                objects,
+            },
+        )
+        .unwrap();
+        let mut policy = TurnPolicy;
+        loop {
+            let actor = game.decision_actor().unwrap();
+            if let Some(prompt @ TurnPrompt::Blockers(_)) = game.turn_prompt(actor).unwrap() {
+                return (game.observe(actor), prompt);
+            }
+            let action = if let Some(tp) = game.turn_prompt(actor).unwrap() {
+                policy
+                    .turn(
+                        &game.observe(actor),
+                        &tp,
+                        &mut WorkBudget { remaining: 10_000 },
+                    )
+                    .unwrap()
+            } else {
+                Action::Pass
+            };
+            game.act(actor, &action).unwrap();
+        }
+    }
+
+    #[test]
+    fn wide_combat_blockers_28x28_and_60x60_stay_within_10k_budget_and_match_reference() {
+        let mut policy = TurnPolicy;
+        for n in [4, 12, 28, 60] {
+            let (view, prompt) = combat_blockers_state(n);
+            let TurnPrompt::Blockers(ref blockers_prompt) = prompt else {
+                unreachable!()
+            };
+            let mut budget = WorkBudget { remaining: 10_000 };
+            let action = policy.turn(&view, &prompt, &mut budget).unwrap();
+            let Action::DeclareBlockers { blocks } = action else {
+                panic!("expected DeclareBlockers");
+            };
+            assert_eq!(blocks.len(), n);
+            assert_eq!(blocks, reference_blockers(blockers_prompt));
+        }
+
+        // Also verify interleaved pairs + menace attackers match the reference order exactly.
+        let (view, _) = combat_blockers_state(4);
+        let interleaved = BlockPrompt {
+            actor: view.state.actor,
+            menace_attackers: vec![ObjectId(2), ObjectId(3)],
+            legal_pairs: vec![
+                Block {
+                    attacker: ObjectId(3),
+                    blocker: ObjectId(5),
+                },
+                Block {
+                    attacker: ObjectId(1),
+                    blocker: ObjectId(6),
+                },
+                Block {
+                    attacker: ObjectId(2),
+                    blocker: ObjectId(5),
+                },
+                Block {
+                    attacker: ObjectId(2),
+                    blocker: ObjectId(7),
+                },
+                Block {
+                    attacker: ObjectId(2),
+                    blocker: ObjectId(8),
+                },
+                Block {
+                    attacker: ObjectId(1),
+                    blocker: ObjectId(7),
+                },
+            ],
+        };
+        let mut budget = WorkBudget { remaining: 10_000 };
+        let Action::DeclareBlockers { blocks } = policy
+            .turn(&view, &TurnPrompt::Blockers(interleaved.clone()), &mut budget)
+            .unwrap()
+        else {
+            panic!("expected DeclareBlockers");
+        };
+        assert_eq!(blocks, reference_blockers(&interleaved));
     }
 }
