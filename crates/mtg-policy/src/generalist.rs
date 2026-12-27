@@ -51,27 +51,14 @@ impl DecisionPolicy for ControlledPolicy {
     }
 }
 
+#[derive(Clone)]
 pub struct GeneralistPolicy {
     staged: ControlledPolicy,
-    definitions: Definitions,
-    protection_sources: BTreeSet<String>,
 }
 impl GeneralistPolicy {
     pub fn new(definitions: &Definitions) -> Self {
         Self {
             staged: ControlledPolicy::new(definitions),
-            definitions: definitions.clone(),
-            protection_sources: definitions
-                .iter()
-                .filter_map(|(name, definition)| match definition {
-                    Definition::UtilityLand { tap_ability, .. }
-                        if protects_next_spell(&tap_ability.instructions) =>
-                    {
-                        Some(name.clone())
-                    }
-                    _ => None,
-                })
-                .collect(),
         }
     }
 
@@ -118,10 +105,7 @@ impl GeneralistPolicy {
                 return Ok(true);
             }
             if current.abilities.contains("printed")
-                && let Some(ability) = self
-                    .definitions
-                    .get(&object.card)
-                    .and_then(Definition::mana_ability)
+                && let Some(ability) = self.staged.mana_ability(&object.card)
             {
                 budget.spend(ability.choices.len() as u64)?;
                 if ability.choices.contains(&Mana::Blue) {
@@ -133,9 +117,7 @@ impl GeneralistPolicy {
     }
 
     fn land(&self, name: &str) -> bool {
-        self.definitions
-            .get(name)
-            .is_some_and(|d| d.card_types().contains(&CardType::Land))
+        self.staged.is_land(name)
     }
     // Retain development through three lands; after that prefer spells. This
     // counts only our hand and public battlefield, never the unseen library.
@@ -172,10 +154,7 @@ impl GeneralistPolicy {
         cards.sort_by_key(|o| {
             (
                 self.land(&o.card) != need_land,
-                self.definitions
-                    .get(&o.card)
-                    .map(|d| d.mana_value())
-                    .unwrap_or(u32::MAX),
+                self.staged.mana_value(&o.card).unwrap_or(u32::MAX),
                 o.id,
             )
         });
@@ -211,7 +190,7 @@ impl DecisionPolicy for GeneralistPolicy {
         budget: &mut WorkBudget,
     ) -> Result<Vec<ObjectId>, String> {
         let actor = view.state.actor;
-        if self.protection_sources.is_empty()
+        if !self.staged.has_protection_sources()
             || view.state.priority != actor
             || !view.stack.is_empty()
             || !view.turn.as_ref().is_some_and(|t| {
@@ -248,7 +227,7 @@ impl DecisionPolicy for GeneralistPolicy {
                 object.zone == Zone::Battlefield
                     && object.controller == actor
                     && !object.tapped
-                    && self.protection_sources.contains(&object.card)
+                    && self.staged.is_protection_source(&object.card)
             })
             .map(|object| object.id)
             .collect();
@@ -378,31 +357,29 @@ impl DecisionPolicy for GeneralistPolicy {
                 for o in &view.state.public_objects {
                     if o.controller == view.state.actor
                         && o.zone == Zone::Battlefield
-                        && let Some(ability) =
-                            self.definitions.get(&o.card).and_then(|d| d.mana_ability())
+                        && let Some(ability) = self.staged.mana_ability(&o.card)
                     {
                         budget.spend(ability.choices.len() as u64)?;
-                        for mana in ability.choices {
+                        for &mana in &ability.choices {
                             colors.insert(mana);
                         }
                     }
                 }
                 let mut best = None;
                 for o in cards {
-                    let definition = self
-                        .definitions
-                        .get(&o.card)
-                        .ok_or("search candidate metadata missing")?;
-                    let ability = definition.mana_ability();
-                    let choices = ability
-                        .as_ref()
+                    if !self.staged.contains_card(&o.card) {
+                        return Err("search candidate metadata missing".into());
+                    }
+                    let choices = self
+                        .staged
+                        .mana_ability(&o.card)
                         .map(|a| a.choices.as_slice())
                         .unwrap_or(&[]);
                     budget.spend(choices.len() as u64)?;
                     let novel = choices.iter().filter(|m| !colors.contains(*m)).count();
                     let key = (
                         std::cmp::Reverse(novel),
-                        matches!(definition, Definition::TriggeredLand { .. }),
+                        self.staged.is_triggered_land(&o.card),
                         o.id,
                     );
                     if best.as_ref().is_none_or(|(previous, _)| key < *previous) {

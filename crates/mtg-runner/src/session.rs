@@ -125,6 +125,7 @@ pub struct Session<'a> {
     config: Config,
     controls: [Control; 2],
     game_match: Match<'a>,
+    bot_policy: Option<GeneralistPolicy>,
     game: Option<ActiveGame<'a>>,
     events: Vec<Event>,
     recording: Option<MatchRecording>,
@@ -171,6 +172,7 @@ impl<'a> Session<'a> {
             config,
             controls,
             game_match,
+            bot_policy: None,
             game: None,
             events: vec![],
             recording: None,
@@ -460,11 +462,11 @@ impl<'a> Session<'a> {
             let game = Game::start_seeded(self.definitions, &request.opening, request.seed)
                 .map_err(|e| e.to_string())?;
             let log = GameLog::new(matches::game_case(request), &game)?;
-            self.game = Some(ActiveGame {
-                game,
-                log,
-                policy: GeneralistPolicy::new(self.definitions),
-            });
+            let policy = self
+                .bot_policy
+                .get_or_insert_with(|| GeneralistPolicy::new(self.definitions))
+                .clone();
+            self.game = Some(ActiveGame { game, log, policy });
         } else if self.game_match.summary().winner.is_some() {
             self.recording = Some(MatchRecording {
                 schema: 1,

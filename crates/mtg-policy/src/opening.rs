@@ -2,7 +2,7 @@
 //! Archetype plans, pregame abilities and the release generalist strategy remain.
 use crate::WorkBudget;
 use mtg_core::game::{Action, Definition, Definitions, OpeningPrompt, View};
-use std::collections::BTreeSet;
+use std::collections::{BTreeSet, HashSet};
 
 pub trait OpeningPolicy {
     fn opening(
@@ -12,38 +12,44 @@ pub trait OpeningPolicy {
         budget: &mut WorkBudget,
     ) -> Result<Action, String>;
 }
+#[derive(Clone)]
 pub struct LandCountPolicy {
-    lands: BTreeSet<String>,
+    lands: HashSet<String>,
 }
 impl LandCountPolicy {
+    pub(crate) fn is_opening_land(def: &Definition) -> bool {
+        matches!(
+            def,
+            Definition::BasicLand { .. }
+                | Definition::ManaLand { .. }
+                | Definition::ArtifactLand { .. }
+                | Definition::TappedManaLand { .. }
+                | Definition::UtilityLand { .. }
+                | Definition::TypedLand { .. }
+                | Definition::CreatureLand { .. }
+                | Definition::TriggeredLand { .. }
+                | Definition::FetchLand { .. }
+                | Definition::BasicFetchLand
+                | Definition::ActivatedLand { .. }
+        )
+    }
+
+    pub(crate) fn from_lands(lands: HashSet<String>) -> Self {
+        Self { lands }
+    }
+
     pub fn new(definitions: &Definitions) -> Self {
         Self {
             lands: definitions
                 .iter()
-                .filter_map(|(name, def)| {
-                    matches!(
-                        def,
-                        Definition::BasicLand { .. }
-                            | Definition::ManaLand { .. }
-                            | Definition::ArtifactLand { .. }
-                            | Definition::TappedManaLand { .. }
-                            | Definition::UtilityLand { .. }
-                            | Definition::TypedLand { .. }
-                            | Definition::CreatureLand { .. }
-                            | Definition::TriggeredLand { .. }
-                            | Definition::FetchLand { .. }
-                            | Definition::BasicFetchLand
-                            | Definition::ActivatedLand { .. }
-                    )
-                    .then_some(name.clone())
-                })
+                .filter_map(|(name, def)| Self::is_opening_land(def).then_some(name.clone()))
                 .collect(),
         }
     }
 }
-impl OpeningPolicy for LandCountPolicy {
-    fn opening(
-        &mut self,
+impl LandCountPolicy {
+    pub(crate) fn choose_opening(
+        &self,
         view: &View,
         prompt: &OpeningPrompt,
         budget: &mut WorkBudget,
@@ -118,6 +124,16 @@ impl OpeningPolicy for LandCountPolicy {
                 }
             }
         })
+    }
+}
+impl OpeningPolicy for LandCountPolicy {
+    fn opening(
+        &mut self,
+        view: &View,
+        prompt: &OpeningPrompt,
+        budget: &mut WorkBudget,
+    ) -> Result<Action, String> {
+        self.choose_opening(view, prompt, budget)
     }
 }
 #[cfg(test)]
